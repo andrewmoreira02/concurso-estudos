@@ -39,7 +39,7 @@ function paceSegments(actual,expected,total){
 function pct(n,total){return n===null?"—":new Intl.NumberFormat("pt-BR",{maximumFractionDigits:2}).format(100*n/Math.max(1,total))+"%";}
 function paceBar(actual,expected,total){
  const track=el("div",undefined,"ce-pace-track");
- track.setAttribute("role","img");track.setAttribute("aria-label","Estudado: "+pct(actual,total)+"; meta: "+pct(expected,total)+(expected===null?" não calculada":actual<expected?"; atraso":actual>expected?"; adiantamento":"; no ritmo"));
+ track.setAttribute("role","img");track.setAttribute("aria-label","Lido: "+pct(actual,total)+"; meta: "+pct(expected,total)+(expected===null?" não calculada":actual<expected?"; atraso":actual>expected?"; adiantamento":"; no ritmo"));
  for(const part of paceSegments(actual,expected,total)){
   const segment=el("span",undefined,"ce-pace-segment "+part.kind);
   segment.style.width=part.width+"%";track.append(segment);
@@ -57,11 +57,11 @@ function render(){
  const date=today(),rule=config.priority_windows.find(x=>x.from<=date&&date<=x.through),exam=rule?.exam;
  host.replaceChildren(el("h2","Progresso do edital · IMA"));
  if(exam!=="ima"){para("Sem indicador curricular configurado para o concurso prioritário. Consulte o planejamento.");return;}
- const lessons=config.adaptive_study.lessons,confirmed=read("ce_study_confirmed_v1",{})?.confirmed||{},availability=read("ce_available_days_v1",[]);
+ const lessons=config.adaptive_study.lessons,availability=read("ce_available_days_v1",[]);
  const days=Array.isArray(availability)?[...new Set(availability.filter(x=>Number.isInteger(x)&&x>=0&&x<7))]:[];
- const api=window.CECurriculum,normalized={...confirmed};
- for(const [id,entries] of curriculum.byLesson)for(const m of new Set(entries.map(u=>u.module)))normalized[exam+':'+id+':'+m]=entries.filter(u=>u.module===m).every(u=>api.studied(u,confirmed,curriculum));
- const daily=calcDaily(lessons,normalized,exam,date),groups=groupStats(matrix,lessons,confirmed,exam),effort=api.stats(curriculum,confirmed),stats={...groups,total:effort.total,confirmed:effort.done};
+ const api=window.CECurriculum,values=api.readings(curriculum),normalized={};
+ for(const [id,entries] of curriculum.byLesson)for(const m of new Set(entries.map(u=>u.module)))normalized[exam+':'+id+':'+m]=entries.filter(u=>u.module===m).every(u=>values.get(u.lesson)?.has(u.section));
+ const daily=calcDaily(lessons,normalized,exam,date),groups=groupStats(matrix,lessons,normalized,exam),effort=api.stats(curriculum,values),stats={...groups,total:effort.total,confirmed:effort.done};
  const policy=config.curriculum_pace?.[exam],start=policy?.start||rule.from,deadline=config.exams[exam].deadline,revisionDays=policy?.revision_days??14,target=dateAdd(deadline,-revisionDays-1);
  const totalDays=days.length?availableBetween(start,dateAdd(target,1),days):0;
  const elapsed=totalDays?availableBetween(start,date<start?start:date>target?dateAdd(target,1):date,days):0;
@@ -69,7 +69,7 @@ function render(){
  const diff=expected===null?null:stats.confirmed-expected;
  const comparison=el("div",undefined,"ce-pace-comparison");
  const head=el("div",undefined,"ce-pace-head");
- head.append(el("strong",pct(stats.confirmed,stats.total)+" estudado","ce-pace-value"),el("strong",diff===null?"Meta não calculada":diff>0?"Adiantado":diff<0?"Atrasado":"No ritmo","ce-pace-status "+(diff===null?"unknown":diff<0?"late":diff>0?"ahead":"onpace")));
+ head.append(el("strong",pct(stats.confirmed,stats.total)+" lido","ce-pace-value"),el("strong",diff===null?"Meta não calculada":diff>0?"Adiantado":diff<0?"Atrasado":"No ritmo","ce-pace-status "+(diff===null?"unknown":diff<0?"late":diff>0?"ahead":"onpace")));
  comparison.append(head,paceBar(stats.confirmed,expected,stats.total));
  const caption=el("div",undefined,"ce-pace-caption");
  caption.append(el("span","Meta até hoje: "+pct(expected,stats.total)),el("span",diff===null?"Selecione os dias disponíveis":(diff>0?"+":"")+new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(100*diff/Math.max(1,stats.total))+" p.p."));
@@ -85,7 +85,7 @@ function render(){
  details.append(el("summary","Detalhes da previsão e da cobertura"));
  host.append(details);
  const detailPara=t=>details.append(el("p",t));
- detailPara("Estimativa de esforço teórico: "+stats.confirmed+" de "+stats.total+" minutos ponderados confirmados. "+effort.allocated+" minutos já vinculados às aulas diárias; "+effort.remainingUnmapped+" reservados a conteúdos ainda sem vínculo granular. Inclui fundamentos de programação a auditar no edital. Questões não alteram esta barra; não mede domínio nem cobertura oficial auditada.");
+ detailPara("Estimativa de esforço teórico: "+stats.confirmed+" de "+stats.total+" minutos ponderados lidos. "+effort.allocated+" minutos já vinculados às aulas diárias; "+effort.remainingUnmapped+" reservados a conteúdos ainda sem vínculo granular. Inclui fundamentos de programação a auditar no edital. Questões não alteram esta barra; não mede domínio nem cobertura oficial auditada.");
  detailPara("Início: "+label(start)+". Revisão reservada: "+revisionDays+" dias. "+(totalDays?"Meta média por dia disponível: "+pct(stats.total/totalDays,stats.total)+".":"Configure a disponibilidade para calcular a meta diária."));
  detailPara("Aulas diárias: "+daily.status.toLowerCase()+". "+daily.late+" módulo(s) de datas anteriores pendentes. A aula de hoje ainda não conta como atraso.");
  if(daily.next)details.append(link("Próxima aula pendente",daily.next.url));
@@ -95,15 +95,15 @@ function render(){
  const remaining=availableBetween(date,dateAdd(target,1),days);
  if(remaining)detailPara("Ritmo necessário: "+((stats.total-stats.confirmed)/remaining).toFixed(2).replace(".",",")+" minutos de teoria estimada por dia disponível (aproximação).");
  else if(stats.confirmed<stats.total)detailPara("Prazo teórico esgotado ou sem dias disponíveis; replanejar.");
- const key="ce_curriculum_pace_observations_v1:"+exam;
- const signature=JSON.stringify(["effort-v1",stats.total,[...curriculum.units.values()].map(u=>[u.id,u.minutes,u.group]),days,start,target]);
+ const key="ce_curriculum_pace_reading_observations_v2:"+exam;
+ const signature=JSON.stringify(["reading-effort-v2",stats.total,[...curriculum.units.values()].map(u=>[u.id,u.minutes,u.group]),days,start,target]);
  let history=read(key,{signature,observations:[]});
  if(history?.signature!==signature||!Array.isArray(history?.observations))history={signature,observations:[]};
  history.observations=history.observations.filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o?.date||"")&&o.date<date&&Number.isInteger(o.count)&&o.count>=0&&o.count<=stats.total).slice(-89);
  history.observations.push({date,count:stats.confirmed});
  try{localStorage.setItem(key,JSON.stringify(history));}catch{}
  const obs=history.observations,first=obs[0],span=availableBetween(first.date,date,days),calendarSpan=(Date.parse(date)-Date.parse(first.date))/86400000,velocity=span>0?(stats.confirmed-first.count)/span:0;
- if(stats.confirmed===stats.total&&stats.total>0)detailPara("Todo o esforço estimado está confirmado; ainda é necessária auditoria integral do edital.");
+ if(stats.confirmed===stats.total&&stats.total>0)detailPara("Todo o esforço estimado está marcado como Lido; ainda é necessária auditoria integral do edital.");
  else if(obs.length>=3&&calendarSpan>=7&&velocity>0){
  let need=Math.ceil((stats.total-stats.confirmed)/velocity),projected=date;for(let i=0;i<730&&need>0;i++){projected=dateAdd(projected,1);if(days.includes((new Date(projected+"T12:00:00Z").getUTCDay()+6)%7))need--;}
  detailPara(need?"Projeção provisória excede dois anos no ritmo observado.":"Previsão provisória de fechamento: "+label(projected)+(projected>target?" — após a meta de teoria.":" — dentro da meta teórica."));
@@ -116,5 +116,5 @@ function render(){
 }
 function safeRender(){try{render();}catch(e){host.replaceChildren(el("h2","Ritmo de preparação"),el("p","Não foi possível calcular o indicador. Confira os dados do planejamento."));}}
 Promise.all(["dados/concursos.json","dados/cobertura-ima.json"].map(url=>fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}))).then(async ([c,m])=>{config=c;matrix=m;curriculum=await window.CECurriculum.load("",c,m);safeRender();}).catch(()=>{host.replaceChildren(el("h2","Ritmo de preparação"),el("p","Dados curriculares indisponíveis."));});
-for(const event of ["storage","concurso:progress-change","concurso:adaptive-update","concurso:sync-status","focus"])addEventListener(event,safeRender);
+for(const event of ["storage","concurso:read-change","concurso:progress-change","concurso:adaptive-update","concurso:sync-status","focus"])addEventListener(event,safeRender);
 })();

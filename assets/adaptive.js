@@ -1,7 +1,7 @@
 /* Recomendações locais (não é a tarefa editorial horária do ChatGPT).
  * Ao abrir o site e após marcações/sincronização:
  * consulta os dados públicos do plano e o progresso privado já sincronizado.
- * Não gera aulas inexistentes; não atribui Estudado/Avaliado a partir de Lido.
+ * Não gera aulas inexistentes; Lido não gera avaliação ou domínio.
  * Não envia progresso ao GitHub nem modifica planos oficiais ou arquivos privados.
  */
 (() => {
@@ -51,30 +51,15 @@ function readSet(id){
  }
  return out;
 }
-// Estudo é declaração explícita por módulo e por edital. Nunca deriva de Lido.
-function studyRecord(){
- const doc=parse(studyKey,{});
- return isRecord(doc?.confirmed)?doc.confirmed:{};
-}
+// Módulo integralmente lido somente quando todas as subseções estão marcadas.
+// Não altera o histórico de estudo legado nem usa respostas para conceder leitura.
 function studiedModules(exam,lesson){
- const entries=studyRecord(),out=new Set();
- if(!exam)return out;
+ const seen=readSet(lesson.id),out=new Set();
+ if(!exam||!lesson.subjects?.[exam])return out;
  for(let i=1;i<=lesson.sections_per_module.length;i++){
-  const sections=exam==='ima'?curriculum?.byLesson.get(lesson.id)?.filter(u=>u.module===i):null;
-  if(sections?.length?sections.every(u=>window.CECurriculum.studied(u,entries,curriculum)):entries[exam+':'+lesson.id+':'+i]===true)out.add(i);
+  if(Array.from({length:lesson.sections_per_module[i-1]},(_,j)=>sectionId(lesson,i,j+1)).every(id=>seen.has(id)))out.add(i);
  }
  return out;
-}
-function setStudyModule(exam,lesson,module,studied){
- if(!config?.exams?.[exam]||!lesson.subjects?.[exam]||!Number.isInteger(module)||module<1||module>lesson.sections_per_module.length)return false;
- const doc=parse(studyKey,{}),values={...(isRecord(doc?.confirmed)?doc.confirmed:{})};
- values[exam+':'+lesson.id+':'+module]=studied===true;
- if(exam==='ima')for(const u of curriculum?.byLesson.get(lesson.id)?.filter(u=>u.module===module)||[])values[window.CECurriculum.key(u.id)]=studied===true;
- try{
-  localStorage.setItem(studyKey,JSON.stringify({version:1,confirmed:values,updatedAt:new Date().toISOString()}));
-  dispatchEvent(new CustomEvent('concurso:progress-change'));
-  return true;
- }catch{return false;}
 }
 const SUBJECT_CODE={
  'Conhecimentos Específicos (TI)':'ti','Tecnologia da Informação':'ti',
@@ -91,7 +76,7 @@ function subjectEvidence(exam,lessons){
   const totalRead=relevant.reduce((n,l)=>n+l.read,0),totalSections=relevant.reduce((n,l)=>n+l.total,0);
   const assessment=logs.filter(x=>x.subject===SUBJECT_CODE[name]);
   const valid=assessment.reduce((n,x)=>n+x.valid,0),correct=assessment.reduce((n,x)=>n+x.correct,0);
-  const gap=modules?1-confirmed/modules:1;
+  const gap=totalSections?1-totalRead/totalSections:1;
   // Erros corrigidos em questões realmente enviadas aumentam a prioridade,
   // mas nem acertos nem Lido autorizam percentual de domínio.
   const errorBoost=valid?Math.min(0.25,(valid-correct)/valid*0.25*Math.min(1,valid/6)):0;
@@ -120,23 +105,16 @@ function courseState(lesson,exam){
   for(let step=1;step<=modules[m-1];step++){
    const id=sectionId(lesson,m,step);
    if(seen.has(id)){read++;countThis++;}
-   else if(!firstUnread&&!studied.has(m))firstUnread={module:m,step,id};
+   else if(!firstUnread)firstUnread={module:m,step,id};
   }
   if(countThis===modules[m-1]){completed++;lastFinished=m;}
  }
  const subject=lesson.subjects?.[exam]||'';
  const weight=(config.exams?.[exam]?.subjects||[]).find(pair=>pair[0]===subject)?.[1]||0;
  const totalQuestions=config.exams?.[exam]?.total||0;
- const ratio=count?read/count:0,studiedCount=studied.size,studyRatio=modules.length?studiedCount/modules.length:0;
- // Quando já há estudo confirmado, priorizar o primeiro módulo ainda sem confirmação,
- // inclusive se suas etapas foram marcadas como Lido. Sem confirmação, preservar a
- // primeira subseção não lida para não reiniciar conteúdo automaticamente.
- const first=read===count?firstNotStudied:studiedCount>0?(firstNotStudied?(
-  (()=>{for(let step=1;step<=modules[firstNotStudied.module-1];step++){
-   const id=sectionId(lesson,firstNotStudied.module,step);
-   if(!seen.has(id))return {module:firstNotStudied.module,step,id};
-  }return firstNotStudied;})()
- ):null):(firstUnread||firstNotStudied);
+ const ratio=count?read/count:0,studiedCount=studied.size,studyRatio=ratio;
+ // Retomar sempre na primeira subseção não lida, sem exigir confirmação duplicada.
+ const first=firstUnread;
  const inProgress=(read>0&&read<count)||(studiedCount>0&&studiedCount<modules.length);
  return {...lesson,read,total:count,completed,first,lastFinished,weight,totalQuestions,subject,ratio,
   studiedCount,studyRatio,inProgress,score:0};
@@ -199,7 +177,7 @@ function model(){
  const casanCourses=lessons.filter(l=>l.subjects?.casan&&l.weight>0);
  const allCourseModules=exam==='casan'&&casanCourses.length>0&&casanCourses.every(l=>l.studiedCount===l.sections_per_module.length);
  // Além dos módulos publicados, o edital contém lacunas documentais: confirmação separada, explícita e reversível.
- const extraReady=allCourseModules&&studyRecord()['casan:edital:pendencias']===true;
+ const extraReady=allCourseModules;
  const rank=new Map(subjects.map((x,i)=>[x.name,i]));
  const scoreBySubject=new Map(subjects.map(x=>[x.name,x.priority]));
  for(const lesson of lessons)lesson.score=(scoreBySubject.get(lesson.subject)||0)*(1-lesson.studyRatio);
@@ -227,22 +205,22 @@ function model(){
  // Em reta final, priorizar lacunas essenciais de teoria. Treinos são opções, não tarefas obrigatórias.
  if(examDue)picks.push({type:'plan',title:'Hoje é a prova CASAN: apenas revisão leve e orientações oficiais',
   href:'planejamento.html',description:'Não iniciar teoria extensa nem um simulado longo no dia da prova. A data não comprova comparecimento.'});
- // Primeiro uma aula por disciplina, na ordem do peso ainda sem estudo confirmado;
+ // Primeiro uma aula por disciplina, na ordem do peso ainda sem leitura registrada;
  // se restarem vagas, continuar outras aulas dos mesmos temas.
  const chosen=[],seenSubject=new Set();
  for(const l of sorted)if(!seenSubject.has(l.subject)){chosen.push(l);seenSubject.add(l.subject);}
  for(const l of sorted)if(!chosen.includes(l))chosen.push(l);
  for(const c of chosen.slice(0,examDue?0:lastDays?3:due.length?2:3)){
   const stats=subjects.find(x=>x.name===c.subject);
-  const isRead=readSet(c.id).has(c.first.id);
+  
   picks.push({type:'lesson',title:c.title+' · '+(c.module_titles?.[c.first.module-1]||'Módulo '+c.first.module)+' · etapa '+c.first.module+'.'+c.first.step,
    href:continueHref(c),
    description:c.subject+': '+c.weight+'/'+c.totalQuestions+' questões no edital. '+
-    (stats?stats.confirmed+'/'+stats.modules+' módulos com estudo confirmado na disciplina. ':'')+
-    c.studiedCount+'/'+c.sections_per_module.length+' módulos confirmados nesta aula, '+
+    (stats?stats.confirmed+'/'+stats.modules+' módulos integralmente lidos na disciplina. ':'')+
+    c.studiedCount+'/'+c.sections_per_module.length+' módulos lidos nesta aula, '+
     c.read+'/'+c.total+' subseções Lido.'+
     (stats?.valid?' Questões enviadas na disciplina: '+stats.correct+'/'+stats.valid+' acertos.':' Sem avaliação registrada nesta disciplina.')+
-    (isRead?' A etapa já tem Lido, mas o módulo não tem estudo confirmado.':' Priorizar a próxima etapa não lida.')+
+    ' Priorizar a próxima etapa não lida.'+
     ' Leitura e acertos isolados não são domínio.'});
  }
  // Recomendar uma faixa exata somente após confirmação EXPLÍCITA de estudo em módulo.
@@ -272,10 +250,10 @@ function model(){
  }
  if(nextBlock&&!examDue){
   const {set,c,from,to,questionModules}=nextBlock;
-  picks.push({type:'quiz',title:'Questões '+from+'–'+to+' · '+set.title+' (opcional após estudo confirmado)',
+  picks.push({type:'quiz',title:'Questões '+from+'–'+to+' · '+set.title+' (opcional após leitura registrada)',
    href:set.href+'?de='+from+'&ate='+to,
    description:'Somente '+(to-from+1)+' questão(ões) do assunto, em página separada. '+
-    'Ligadas apenas ao(s) módulo(s) '+questionModules.join(', ')+' com estudo confirmado, sem antecipar temas de módulos não estudados. Questões opcionais na reta final.'});
+    'Ligadas apenas ao(s) módulo(s) '+questionModules.join(', ')+' com leitura concluída, sem antecipar temas de módulos não estudados. Questões opcionais na reta final.'});
  }
  if(due.length){
   const d=due[0];
@@ -292,7 +270,7 @@ function model(){
    while(end<set.question_ids.length&&end-first<5&&!attempted.has(set.question_ids[end]))end++;
    picks.push({type:'quiz',title:'Bateria extra após o conteúdo · '+set.title+' · questões '+(first+1)+'–'+end,
     href:set.href+'?de='+(first+1)+'&ate='+end,
-    description:'Reserva de 25 questões em cinco blocos, separada das aulas. Módulos CASAN e lacunas restantes foram confirmados explicitamente; isto não comprova domínio. Somente respostas enviadas registram avaliação.'});
+    description:'Reserva de 25 questões em cinco blocos, separada das aulas. Módulos CASAN disponíveis foram lidos; tópicos sem aula continuam como lacunas; isto não comprova domínio. Somente respostas enviadas registram avaliação.'});
   }
  }
  if(scheduledQuiz&&exam===(scheduledQuiz.id==='questions-reta-final'?'casan':'ima')&&!examDue){
@@ -304,11 +282,11 @@ function model(){
  let imaSuggestedQuestion=null,imaSuggestedLesson=null;
  if(exam==='ima'&&lessons.some(l=>l.daily)){
    const daily=lessons.filter(l=>l.daily).sort((a,b)=>a.date.localeCompare(b.date));
-   const pending=daily.find(l=>l.studiedCount===l.sections_per_module.length&&l.question_ids?.some(id=>!attempted.has(id)));
-   const next=daily.find(l=>l.studiedCount<l.sections_per_module.length);
+   const pending=daily.find(l=>l.read===l.total&&l.question_ids?.some(id=>!attempted.has(id)));
+   const next=daily.find(l=>l.read<l.total);
    picks.length=0;
-   if(pending){imaSuggestedQuestion={type:'quiz',title:'Questão sugerida · '+pending.title,href:pending.question_href,description:'Questões da aula diária com estudo confirmado. Apenas respostas enviadas registram avaliação.'};if(imaPhase!=='coverage'||!next)picks.push(imaSuggestedQuestion);}
-   if(next){imaSuggestedLesson={type:'lesson',title:next.title,href:continueHref(next),description:'Aula diária: núcleo de 120 minutos, ajustável à disponibilidade. Lido não é Estudado.'};if(imaPhase!=='final'||!pending)picks.push(imaSuggestedLesson);}
+   if(pending){imaSuggestedQuestion={type:'quiz',title:'Questão sugerida · '+pending.title,href:pending.question_href,description:'Questões da aula diária marcada como Lido. Apenas respostas enviadas registram avaliação.'};if(imaPhase!=='coverage'||!next)picks.push(imaSuggestedQuestion);}
+   if(next){imaSuggestedLesson={type:'lesson',title:next.title,href:continueHref(next),description:'Aula diária: núcleo de 120 minutos, ajustável à disponibilidade. Lido não comprova domínio.'};if(imaPhase!=='final'||!pending)picks.push(imaSuggestedLesson);}
    if(due.length)picks.push({type:'review',title:'Revisão pendente: '+due[0].topic,href:'revisoes.html',description:'Revisão baseada exclusivamente em respostas enviadas.'});
    if(!pending&&!next)picks.push({type:'plan',title:'Continuar cobertura do edital IMA',href:'planejamento.html',description:'Outros tópicos do edital permanecem pendentes.'});
  }
@@ -317,7 +295,7 @@ function model(){
   if(!exam)picks.push({type:'plan',title:'Revisar a prioridade do concurso',href:'planejamento.html',
    description:'As janelas cadastradas terminaram; não seguir concursos antigos automaticamente.'});
   else picks.push({type:'review',title:'Verificar retenção com questões',href:'revisoes.html',
-   description:'Os módulos com materiais foram confirmados como estudados; confirmar estudo não comprova domínio. Responda quizzes para registrar avaliação.'});
+   description:'Os módulos com materiais foram marcados como Lido; leitura não comprova domínio. Responda quizzes para registrar avaliação.'});
  }
  const path=location.pathname;
  const active=lessons.find(l=>path.endsWith('/'+l.url)||path.endsWith(l.url));
@@ -376,7 +354,7 @@ function orderCatalog(data){
    for(const label of catalog.querySelectorAll('[data-ce-course-count="'+course.id+'"]'))label.textContent=course.read+' de '+course.total;
  }
  const count=$('catalogCount');
- if(count)count.textContent=cards.filter(card=>!card.hidden).length+' aula(s) disponíveis; ordenadas por peso, estudo confirmado, evidências de questões e leitura para continuidade.';
+ if(count)count.textContent=cards.filter(card=>!card.hidden).length+' aula(s) disponíveis; ordenadas por peso, leitura registrada, evidências de questões e leitura para continuidade.';
 }
 function renderStudyPriority(data){
  const summary=$('cePrioritySubjects'),modulesHost=$('ceStudyModules');
@@ -390,7 +368,7 @@ function renderStudyPriority(data){
  const caption=el('caption','','Ordem das disciplinas — '+config.exams[data.exam].name);
  table.append(caption);
  const head=document.createElement('thead'),row=document.createElement('tr');
- for(const title of ['Ordem / disciplina','Peso no edital','Módulos estudados','Leitura declarada','Questões enviadas']){
+ for(const title of ['Ordem / disciplina','Peso no edital','Módulos lidos','Leitura declarada','Questões enviadas']){
   const th=el('th','',title);th.scope='col';row.append(th);
  }
  head.append(row);table.append(head);
@@ -400,60 +378,19 @@ function renderStudyPriority(data){
   const name=el('th','',String(i+1)+'. '+subject.name);name.scope='row';tr.append(name);
   for(const field of [
    subject.weight+' de '+config.exams[data.exam].total,
-   subject.modules?subject.confirmed+' de '+subject.modules+' confirmados':'Sem aula catalogada',
+   subject.modules?subject.confirmed+' de '+subject.modules+' lidos':'Sem aula catalogada',
    subject.totalSections?subject.totalRead+' de '+subject.totalSections+' Lido':'Sem material',
    subject.valid?subject.correct+' acertos / '+subject.valid+' válidas':'Sem respostas registradas'
   ])tr.append(el('td','',field));
   body.append(tr);
  }
  table.append(body);summary.append(table);
- summary.append(el('p','note-small','Critério: questões da disciplina × proporção de módulos sem estudo confirmado, com acréscimo limitado por erros efetivamente registrados. Aulas de uma mesma disciplina não multiplicam seu peso. Prazos de revisões e simulado agendado podem antecipar questões. Acerto em amostra pequena não equivale a domínio.'));
- const previous=new Set([...modulesHost.querySelectorAll('details[data-study-lesson][open]')].map(n=>n.dataset.studyLesson));
+ summary.append(el('p','note-small','Critério: questões da disciplina × proporção de subseções ainda não lidas, com acréscimo limitado por erros efetivamente registrados. Aulas de uma mesma disciplina não multiplicam seu peso. Prazos de revisões e simulado agendado podem antecipar questões. Acerto em amostra pequena não equivale a domínio.'));
  modulesHost.replaceChildren();
  const bySubjects=data.subjects.flatMap(x=>data.lessons.filter(l=>l.subject===x.name));
  for(const lesson of bySubjects){
-  const details=document.createElement('details');details.dataset.studyLesson=lesson.id;
-  details.className='ce-study-lesson';details.open=previous.has(lesson.id);
-  const heading=el('summary','',lesson.title+' · '+lesson.studiedCount+'/'+lesson.sections_per_module.length+' módulos com estudo confirmado');
-  details.append(heading);
-  const options=el('div','ce-study-options');
-  for(let m=1;m<=lesson.sections_per_module.length;m++){
-   const label=el('label','ce-study-check');
-   const check=document.createElement('input');check.type='checkbox';
-   check.checked=studiedModules(data.exam,lesson).has(m);
-   check.setAttribute('aria-label','Estudei o módulo '+m+' de '+lesson.title+' para '+config.exams[data.exam].name);
-   check.addEventListener('change',()=>{
-    const ok=setStudyModule(data.exam,lesson,m,check.checked);
-    const status=$('ceStudyStatus');
-    if(status)status.textContent=ok?
-     'Confirmação de estudo atualizada. O próximo foco e a ordem foram recalculados, sem alterar Lido ou notas.':
-     'Não foi possível gravar a confirmação de estudo.';
-    if(!ok)check.checked=!check.checked;
-   });
-   label.append(check,document.createTextNode('Módulo '+m+' · '+(lesson.module_titles?.[m-1]||'Conteúdo do módulo')));
-   options.append(label);
-  }
-  details.append(options);modulesHost.append(details);
- }
- if(data.exam==='casan'){
-  const label=el('label','ce-study-check');
-  const check=document.createElement('input');check.type='checkbox';
-  check.checked=studyRecord()['casan:edital:pendencias']===true;
-  check.disabled=!data.allCourseModules;
-  check.setAttribute('aria-label','Confirmar estudo dos tópicos do edital CASAN sem aula catalogada');
-  check.addEventListener('change',()=>{
-    const before=parse(studyKey,{}),values={...(isRecord(before?.confirmed)?before.confirmed:{})};
-    values['casan:edital:pendencias']=check.checked;
-    try{
-     localStorage.setItem(studyKey,JSON.stringify({version:1,confirmed:values,updatedAt:new Date().toISOString()}));
-     dispatchEvent(new CustomEvent('concurso:progress-change'));
-    }catch{check.checked=!check.checked;const status=$('ceStudyStatus');if(status)status.textContent='Não foi possível salvar esta confirmação.';}
-  });
-  const note=data.allCourseModules?
-   'Confirmação final: estudei também os pontos ainda sem aula completa (por exemplo, Delphi, APF, governança, BPMN, sistemas operacionais, Atualidades e demais itens da matriz). Isso é declaração de estudo, não avaliação. Ao confirmar, serão sugeridas as 25 questões extras. Pode desmarcar.':
-   'As 25 questões extras serão sugeridas após confirmar todos os módulos CASAN disponíveis acima e, separadamente, os tópicos do edital ainda não cobertos integralmente. Não é preciso marcar algo que você não estudou.';
-  label.append(check,document.createTextNode(note));
-  modulesHost.append(label);
+  const row=el('p','note-small',lesson.title+' · '+lesson.read+'/'+lesson.total+' subseções Lido');
+  const link=anchor(lesson.url,'Abrir aula');row.append(document.createTextNode(' · '),link);modulesHost.append(row);
  }
 }
 function render(data){
@@ -482,7 +419,7 @@ function render(data){
      const rec=data.imaSuggestedQuestion||data.imaSuggestedLesson;
      const quiz=rec?.type==='quiz';
      if(title)title.textContent=quiz?'Questão sugerida':rec?'Aula sugerida':'Próxima atividade';
-     if(eyebrow)eyebrow.textContent=quiz?'IMA-SC · após estudo confirmado':rec?'IMA-SC · aula diária':'IMA-SC · continuidade';
+     if(eyebrow)eyebrow.textContent=quiz?'IMA-SC · após leitura registrada':rec?'IMA-SC · aula diária':'IMA-SC · continuidade';
      if(desc)desc.textContent=rec?.description||'Consulte o catálogo e o planejamento para continuar a cobertura do edital.';
      if(link){
        link.href=localHref(rec?.href||'aulas.html#lessonCatalog');
@@ -505,10 +442,10 @@ function render(data){
    practiceHint.append(el('p','note-small','Conteúdo declarado concluído: '+extra.description));
    practiceHint.append(anchor(extra.href,'Abrir '+extra.title,true));
   }else if(specific){
-   practiceHint.append(el('p','note-small','Estudo de módulo confirmado: '+specific.description));
+   practiceHint.append(el('p','note-small','Leitura do módulo registrada: '+specific.description));
    practiceHint.append(anchor(specific.href,'Abrir apenas '+specific.title,true));
   }else{
-   practiceHint.append(el('p','note-small','Ainda não há bloco individual recomendado por estudo confirmado. A prioridade é avançar nos tópicos de maior retorno. Os sete conjuntos temáticos e os cinco blocos extras ficam disponíveis abaixo; a recomendação dos extras depende de conclusão declarada de todo o conteúdo.'));
+   practiceHint.append(el('p','note-small','Ainda não há bloco individual recomendado por leitura registrada. A prioridade é avançar nos tópicos de maior retorno. Os sete conjuntos temáticos e os cinco blocos extras ficam disponíveis abaixo; a recomendação dos extras depende de conclusão declarada de todo o conteúdo.'));
   }
  }
  if(signature!==renderedSignature&&details){
@@ -520,7 +457,7 @@ function render(data){
      const quantity=data.unreadEquivalents.toFixed(2).replace('.',',');
      const deficit=Math.max(0,Math.ceil((data.minEquivalents-data.unreadEquivalents)-1e-9));
      const message=data.exam==='ima'
-       ?'Aulas diárias: '+quantity+' equivalentes ainda não lidas (meta: '+data.minEquivalents+'). Acervo não conta no estoque diário. Leitura, estudo e avaliação são evidências separadas.'
+       ?'Aulas diárias: '+quantity+' equivalentes ainda não lidas (meta: '+data.minEquivalents+'). Acervo não conta no estoque diário. Leitura e avaliação são indicadores separados.'
        :'Fila de leitura: '+quantity+' aulas completas equivalentes ainda não lidas (meta: '+data.minEquivalents+'). '+(deficit>0?'Faltam '+deficit+' aula(s) integralmente não lida(s) para a reserva mínima; a tarefa editorial do GPT deverá produzi-las.':'Reserva mínima atendida com material já publicado.');
      details.append(el('p','ce-adaptive-queue',message));
    }
@@ -534,7 +471,7 @@ function render(data){
      details.append(current);
    }
    if(data.exam==='casan'&&data.daysRemaining!==null&&data.daysRemaining>=0&&data.daysRemaining<=2)
-    details.append(el('p','ce-adaptive-urgency','Prazo CASAN: '+data.daysRemaining+' dia(s) até 22/11. Conteúdo prioritário primeiro; questões pontuais apenas se houver tempo ou após estudo confirmado.'));
+    details.append(el('p','ce-adaptive-urgency','Prazo CASAN: '+data.daysRemaining+' dia(s) até 22/11. Conteúdo prioritário primeiro; questões pontuais apenas se houver tempo ou após leitura registrada.'));
    const recommendationList=el('div','ce-adaptive-list');
    for(const [i,rec] of data.picks.entries()){
      const item=el('article','ce-adaptive-item');
@@ -548,7 +485,7 @@ function render(data){
    if(data.agenda.length&&document.body.dataset.workspace==='planning'){
      details.append(el('p','ce-adaptive-agenda','Agenda prevista para hoje (não comprova execução): '+data.agenda.join(' · ')+'.'));
    }
-   details.append(el('p','ce-adaptive-disclaimer','Recomendação baseada no peso do edital, estudo explicitamente confirmado por módulo, prazos e erros realmente registrados. Lido é separado; não presume domínio nem marca atividades realizadas.'));
+   details.append(el('p','ce-adaptive-disclaimer','Recomendação baseada no peso do edital, leitura registrada por subseção, prazos e erros realmente registrados. Não presume domínio nem marca atividades realizadas.'));
  }
  const primary=data.picks[0];
  for(const id of ['dynamicFocusLink','nextLessonLink']){

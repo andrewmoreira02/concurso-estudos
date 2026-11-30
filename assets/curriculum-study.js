@@ -31,19 +31,25 @@ function build(matrix,lessons,sources){
  for(const g of groups.values())if(g.allocated>g.minutes)throw Error("Esforço excede reserva: "+g.id);
  return {groups,units,byLesson,total:[...groups.values()].reduce((n,g)=>n+g.minutes,0)};
 }
-function studied(u,confirmed,model){
- const k=key(u.id);
- if(typeof confirmed[k]==="boolean")return confirmed[k];
- const refs=model?.units.get(u.id)?.refs||u.refs||[u];
- return refs.some(r=>confirmed["ima:"+r.lesson+":"+r.module]===true);
+// A leitura registrada em cada HTML é a única fonte de crédito. Confirmações legadas
+// continuam armazenadas para histórico/backup, mas não são convertidas em leitura.
+function readings(model,storage=globalThis.localStorage){
+ const result=new Map();
+ for(const id of model.byLesson.keys()){
+  try{const v=JSON.parse(storage.getItem("ce_lesson_read_v1:"+id)||"{}");result.set(id,new Set(Array.isArray(v.read)?v.read.filter(x=>typeof x==="string"):[]));}
+  catch{result.set(id,new Set());}
+ }
+ return result;
 }
-function stats(model,confirmed){
+function isRead(u,values,model){
+ const refs=model?.units.get(u.id)?.refs||u.refs||[u];
+ return refs.some(r=>values instanceof Map&&values.get(r.lesson)?.has(r.section));
+}
+function stats(model,values){
  let done=0,allocated=0;
- for(const u of model.units.values()){allocated+=u.minutes;if(studied(u,confirmed,model))done+=u.minutes;}
+ for(const u of model.units.values()){allocated+=u.minutes;if(isRead(u,values,model))done+=u.minutes;}
  return {total:model.total,done,allocated,remainingUnmapped:model.total-allocated};
 }
-function read(){try{return JSON.parse(localStorage.getItem("ce_study_confirmed_v1")||"{}")||{};}catch{return {};}}
-function write(values){const doc=read();localStorage.setItem("ce_study_confirmed_v1",JSON.stringify({...doc,version:1,confirmed:{...(doc.confirmed||{}),...values},updatedAt:new Date().toISOString()}));window.dispatchEvent(new CustomEvent("concurso:progress-change"));}
 async function load(prefix="",config=null,matrix=null){
  const fetchJSON=async p=>{const r=await fetch(prefix+p,{cache:"no-store"});if(!r.ok)throw Error(p+" indisponível");return r.json();};
  const [c,m]=await Promise.all([config||fetchJSON("dados/concursos.json"),matrix||fetchJSON("dados/cobertura-ima.json")]);
@@ -51,6 +57,6 @@ async function load(prefix="",config=null,matrix=null){
  const sources=await Promise.all(lessons.filter(l=>l.daily&&l.subjects?.ima).map(l=>fetchJSON("dados/aulas-diarias/"+l.id+".json")));
  return build(m,lessons,sources);
 }
-const api={key,build,studied,stats,read,write,load};
+const api={key,build,isRead,stats,readings,load};
 if(typeof module==="object"&&module.exports)module.exports=api;else root.CECurriculum=api;
 })(typeof globalThis==="object"?globalThis:this);
