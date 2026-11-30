@@ -94,13 +94,13 @@ try{
  assert(ptMerged['pt19-1-1']===true,'Português não foi propagado');
  const engMerged=await phone.evaluate(key=>JSON.parse(localStorage.getItem(key)),eng);
  assert(engMerged.includes('1.1'),'Engenharia não foi propagada');
- // Módulos Estudados só entram na prioridade quando explicitamente confirmados.
+ // Histórico Estudei antigo continua sincronizável, mas não há novo checkbox.
  await pc.goto(base+'/planejamento.html',{waitUntil:'domcontentloaded'});
  await pc.locator('#cePrioritySubjects table').waitFor({timeout:12000});
  await pc.locator('.ce-study-confirm > summary').click();
- const studied=pc.locator('details[data-study-lesson="rlm"]');
- await studied.locator('summary').click();
- await studied.locator('input[type="checkbox"]').first().check();
+ assert(await pc.locator('#ceStudyModules input[type=checkbox]').count()===0,'Checkbox Estudei não foi removido do plano');
+ await pc.evaluate(()=>localStorage.setItem('ce_study_confirmed_v1',JSON.stringify({version:1,confirmed:{'casan:rlm:1':true}})));
+ await syncPage(pc);
  for(let attempt=0;attempt<110&&remote.get('study:casan:rlm:1')!==true;attempt++)await new Promise(done=>setTimeout(done,100));
  assert(remote.get('study:casan:rlm:1')===true,'Estudo confirmado não foi sincronizado');
  assert(!remote.has('study:ima:rlm:1'),'Confirmação de CASAN foi transferida ao IMA');
@@ -115,7 +115,7 @@ try{
  assert(remote.get('study:casan:rlm:1')===false,'Desmarcação de Estudado não foi sincronizada');
  await syncPage(pc);
  await pc.waitForFunction(()=>JSON.parse(localStorage.getItem('ce_study_confirmed_v1')||'{}').confirmed?.['casan:rlm:1']===false,null,{timeout:12000});
- console.log('OK: estudo confirmado reversível por módulo, sincronizado e isolado entre CASAN e IMA.');
+ console.log('OK: histórico legado sincronizado e isolado entre CASAN e IMA, sem checkbox.');
 
  await phone.evaluate(key=>{
    const data=JSON.parse(localStorage.getItem(key));data.readSections=data.readSections.filter(x=>x!=='m4-s1');localStorage.setItem(key,JSON.stringify(data));

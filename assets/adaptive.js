@@ -11,7 +11,7 @@ const prefix = location.pathname.includes('/aulas/') ? '../' : '';
 const rlmKey='concursos_rlm_sections_read_v3';
 const engKey='concurso_eng_qualidade_steps_v1';
 const ptKey='concursos:casan2026:portugues:2026-11-19:subsections:v1';
-const logsKey='ce_question_logs_v1', reviewKey='ce_review_done_v1',planKey='ce_plan_done_v1',studyKey='ce_study_confirmed_v1';
+const logsKey='ce_question_logs_v1', reviewKey='ce_review_done_v1',planKey='ce_plan_done_v1';
 let curriculum=null,config=null,questionSets=[],imaMicroUnits=[],panel=null,details=null,status=null,button=null,refreshing=false,nextRefresh=false,renderedSignature='';
 const parse=(key,fallback)=>{try{const text=localStorage.getItem(key);const value=text===null?null:JSON.parse(text);return value===null?fallback:value;}catch{return fallback;}};
 const isRecord=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -98,10 +98,9 @@ function continueHref(course){
 function courseState(lesson,exam){
  const seen=readSet(lesson.id),studied=studiedModules(exam,lesson);
  const modules=lesson.sections_per_module,count=modules.reduce((sum,n)=>sum+n,0);
- let read=0,firstUnread=null,firstNotStudied=null,completed=0,lastFinished=0;
+ let read=0,firstUnread=null,completed=0,lastFinished=0;
  for(let m=1;m<=modules.length;m++){
   let countThis=0;
-  if(!studied.has(m)&&!firstNotStudied)firstNotStudied={module:m,step:1,id:sectionId(lesson,m,1)};
   for(let step=1;step<=modules[m-1];step++){
    const id=sectionId(lesson,m,step);
    if(seen.has(id)){read++;countThis++;}
@@ -176,7 +175,7 @@ function model(){
  const subjects=subjectEvidence(exam,lessons);
  const casanCourses=lessons.filter(l=>l.subjects?.casan&&l.weight>0);
  const allCourseModules=exam==='casan'&&casanCourses.length>0&&casanCourses.every(l=>l.studiedCount===l.sections_per_module.length);
- // Além dos módulos publicados, o edital contém lacunas documentais: confirmação separada, explícita e reversível.
+ // A leitura de módulos publicados libera prática extra; lacunas não publicadas continuam lacunas.
  const extraReady=allCourseModules;
  const rank=new Map(subjects.map((x,i)=>[x.name,i]));
  const scoreBySubject=new Map(subjects.map(x=>[x.name,x.priority]));
@@ -223,7 +222,7 @@ function model(){
     ' Priorizar a próxima etapa não lida.'+
     ' Leitura e acertos isolados não são domínio.'});
  }
- // Recomendar uma faixa exata somente após confirmação EXPLÍCITA de estudo em módulo.
+ // Recomendar uma faixa exata após leitura integral do módulo correspondente.
  // O link inclui os limites; o quiz não carrega outros itens do banco.
  const attempted=new Set(getSessionLogs().filter(l=>l.exam===exam).flatMap(l=>Array.isArray(l.questionIds)?l.questionIds:[]));
  const availableQuestionSets=exam==='casan'?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:0;
@@ -235,7 +234,7 @@ function model(){
  let nextBlock=null;
  for(const c of eligible){
   const set=questionSets.find(x=>x.id===topicMap[c.id]);if(!set)continue;
-  // Um módulo estudado não libera questões de tópicos ainda não estudados.
+  // Um módulo lido não libera questões de tópicos ainda não lidos.
   const confirmed=studiedModules(exam,c);
   const belongsToStudied=id=>confirmed.has(set.module_by_question?.[id]);
   const from=set.question_ids.findIndex(id=>!attempted.has(id)&&belongsToStudied(id));
@@ -354,7 +353,7 @@ function orderCatalog(data){
    for(const label of catalog.querySelectorAll('[data-ce-course-count="'+course.id+'"]'))label.textContent=course.read+' de '+course.total;
  }
  const count=$('catalogCount');
- if(count)count.textContent=cards.filter(card=>!card.hidden).length+' aula(s) disponíveis; ordenadas por peso, leitura registrada, evidências de questões e leitura para continuidade.';
+ if(count)count.textContent=cards.filter(card=>!card.hidden).length+' aula(s) disponíveis; ordenadas por peso, leitura registrada e evidências de questões.';
 }
 function renderStudyPriority(data){
  const summary=$('cePrioritySubjects'),modulesHost=$('ceStudyModules');
@@ -445,7 +444,7 @@ function render(data){
    practiceHint.append(el('p','note-small','Leitura do módulo registrada: '+specific.description));
    practiceHint.append(anchor(specific.href,'Abrir apenas '+specific.title,true));
   }else{
-   practiceHint.append(el('p','note-small','Ainda não há bloco individual recomendado por leitura registrada. A prioridade é avançar nos tópicos de maior retorno. Os sete conjuntos temáticos e os cinco blocos extras ficam disponíveis abaixo; a recomendação dos extras depende de conclusão declarada de todo o conteúdo.'));
+   practiceHint.append(el('p','note-small','Ainda não há bloco individual recomendado por leitura registrada. A prioridade é avançar nos tópicos de maior retorno. Os sete conjuntos temáticos e os cinco blocos extras ficam disponíveis abaixo; a recomendação dos extras depende da leitura dos módulos disponíveis; lacunas permanecem abertas.'));
   }
  }
  if(signature!==renderedSignature&&details){

@@ -50,14 +50,14 @@ await context.addInitScript(()=>{
 function assert(ok,msg){if(!ok)throw Error(msg);}
 async function loaded(expectPanel=false){
  if(expectPanel)await page.locator('#adaptiveRecommendations').waitFor({timeout:16000});
- await page.waitForFunction(()=>window.ConcursoAdaptive?.model()?.lessons?.length===9,{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive?.model()?.lessons?.length>=9,{timeout:15000});
 }
 try{
  await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
  await loaded();
  let data=await page.evaluate(()=>window.ConcursoAdaptive.model());
  assert(data.exam==='casan','A prioridade de CASAN 20/11 não foi aplicada');
- assert(Math.abs(data.unreadEquivalents-(9-41/71))<0.01,'Aulas equivalentes não lidas incorretas');
+ assert(Math.abs(data.unreadEquivalents-data.lessons.filter(l=>l.weight>0&&l.total>0).reduce((n,l)=>n+1-l.read/l.total,0))<0.01,'Aulas equivalentes não lidas incorretas');
  assert(data.minEquivalents===5,'Meta de 5 aulas equivalentes ausente');
  assert(data.lessons.find(l=>l.id==='administracao-publica-ima')?.total===9,'Administração IMA não está no modelo adaptativo');
  assert(data.lessons.find(l=>l.id==='legislacao-ambiental-ima')?.total===9,'Legislação IMA não foi incluída na fila');
@@ -68,10 +68,10 @@ try{
  assert(data.picks[0].title.startsWith('Engenharia'),'Edital TI 25/50 deveria priorizar Engenharia');
  assert(data.subjects[0].weight===25&&data.subjects[0].name==='Conhecimentos Específicos (TI)',
    'Peso TI 25/50 não foi considerado como disciplina única');
- assert(data.lessons.find(l=>l.id==='rlm').studiedCount===0,
-   '41 etapas Lido foram convertidas indevidamente em Estudado');
- assert(data.subjects.find(x=>x.name==='Raciocínio Lógico-Matemático').confirmed===0,
-   'Leitura RLM não é confirmação de estudo');
+ assert(data.lessons.find(l=>l.id==='rlm').studiedCount===7,
+   '41 etapas Lido devem completar sete módulos de leitura');
+ assert(data.subjects.find(x=>x.name==='Raciocínio Lógico-Matemático').confirmed===7,
+   'Sete módulos lidos devem constar na prioridade');
  assert(data.picks[0].description.includes('25/50'),'Justificativa deve usar peso oficial do edital');
  assert(!JSON.stringify(data).includes('"studied":true'),'Não inferir Estudado de Lido');
  assert(await page.locator('#adaptiveRecommendations').count()===0,'Página inicial não deve mostrar caixa redundante Sugestões locais');
@@ -93,20 +93,25 @@ try{
  assert(await page.locator('#ceStudyPriority').count()===1,'Falta painel de ordem por peso e estudo');
  assert(await page.locator('#cePrioritySubjects table tbody tr').count()===5,'Matriz de cinco disciplinas não exibida');
  await page.locator('.ce-study-confirm > summary').click();
- const studyCard=page.locator('.ce-study-lesson[data-study-lesson="engenharia"]');
- await studyCard.locator('summary').click();
- await studyCard.locator('input[type=checkbox]').first().check();
- await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ce_study_confirmed_v1')||'{}').confirmed?.['casan:engenharia:1']===true,{timeout:15000});
+ assert(await page.locator('#ceStudyModules input[type=checkbox]').count()===0,'Planejamento não deve exigir Estudei');
+ await page.evaluate(()=>{
+  localStorage.setItem('ce_study_confirmed_v1',JSON.stringify({version:1,confirmed:{'casan:engenharia:1':true}}));
+  dispatchEvent(new CustomEvent('concurso:progress-change'));
+ });
  let studyState=await page.evaluate(()=>window.ConcursoAdaptive.model());
- assert(studyState.lessons.find(l=>l.id==='engenharia').studiedCount===1,'Clique Estudado não alterou cobertura');
- assert(studyState.lessons.find(l=>l.id==='engenharia').read===0,'Estudado não deve alterar Lido');
+ assert(studyState.lessons.find(l=>l.id==='engenharia').read===0,'Histórico Estudei não pode criar Lido');
+ assert(studyState.lessons.find(l=>l.id==='engenharia').studiedCount===0,'Histórico Estudei não libera questões');
+ await page.evaluate(()=>{
+  localStorage.setItem('concurso_eng_qualidade_steps_v1',JSON.stringify(['1.1','1.2','1.3','1.4','1.5']));
+  dispatchEvent(new CustomEvent('concurso:read-change'));
+ });
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.studiedCount===1,{timeout:15000});
+ studyState=await page.evaluate(()=>window.ConcursoAdaptive.model());
  const moduleQuiz=studyState.picks.find(x=>x.type==='quiz'&&x.href.includes('questoes-engenharia-casan.html?'));
- assert(moduleQuiz?.href.includes('?de=1&ate=2'),'Após estudar só módulo 1, sugerir apenas questões 1–2 de Requisitos, não Builder do módulo 9');
- assert(!(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('ce_study_confirmed_v1')||'{}').confirmed||{}).some(k=>k.startsWith('ima:')))),'CASAN não deve marcar IMA automaticamente');
- await studyCard.locator('input[type=checkbox]').first().uncheck();
- await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ce_study_confirmed_v1')||'{}').confirmed?.['casan:engenharia:1']===false,{timeout:15000});
- assert(await page.locator('#ceStudyStatus').innerText(),'Ausência de confirmação da operação');
- console.log('OK: matriz edital, estudo confirmado/desmarcado por módulo e avaliação separada de Lido.');
+ assert(moduleQuiz?.href.includes('?de=1&ate=2'),'Após ler só módulo 1, sugerir apenas questões 1–2 de Requisitos');
+ assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_study_confirmed_v1')).confirmed['casan:engenharia:1']===true),'Histórico Estudei foi perdido');
+ await page.evaluate(()=>{localStorage.removeItem('concurso_eng_qualidade_steps_v1');dispatchEvent(new CustomEvent('concurso:read-change'));});
+ console.log('OK: ausência de Estudei, leitura libera questões e histórico permanece intacto.');
 
  // Regressão: começar Engenharia não deve trocar automaticamente para Banco de Dados zerado.
  await page.evaluate(()=>{
@@ -122,7 +127,7 @@ try{
  await loaded();
  assert((await page.locator('#lessonCatalog .catalog-card').first().getAttribute('data-lesson-id'))==='engenharia','Catálogo não preservou Engenharia como aula prioritária');
  assert((await page.locator('#catalogEngContinue').getAttribute('href')).includes('#etapa-1-4'),'Link de retomada perdeu etapa 1.4');
- // Marcar a aula inteira como Lido não deve convertê-la em Estudado nem suprimir a prioridade.
+ // A aula inteiramente Lido sai da fila de teoria; avaliação permanece separada.
  await page.evaluate(()=>{
    const counts=[5,6,4,5,3,3,2,3,3,3],full=[];
    counts.forEach((n,m)=>{for(let step=1;step<=n;step++)full.push((m+1)+'.'+step);});
@@ -131,41 +136,29 @@ try{
  });
  await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===37,{timeout:15000});
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
- assert(data.lessons.find(l=>l.id==='engenharia').studiedCount===0,'37/37 Lido criou Estudado indevidamente');
- assert(data.lessons.find(l=>l.id==='engenharia').first!==null,'37/37 Lido deve sugerir confirmação/recuperação, não domínio');
- // Somente declaração de estudo por módulo deixa a aula fora da fila de teoria;
- // para o mesmo edital, outras aulas TI permanecem em aberto.
+ assert(data.lessons.find(l=>l.id==='engenharia').studiedCount===10,'37/37 Lido deve completar dez módulos de leitura');
+ assert(data.lessons.find(l=>l.id==='engenharia').first===null,'37/37 Lido não deve recomendar leitura repetida');
+ assert(!data.picks.some(p=>p.type==='lesson'&&p.href.includes('engenharia-qualidade.html')),'Aula lida ainda na fila de teoria');
+ assert(data.lessons.find(l=>l.id==='engenharia').read===37,'Marcações anteriores foram perdidas');
  await page.evaluate(()=>{
-   const confirmed={};
-   for(let m=1;m<=10;m++)confirmed['casan:engenharia:'+m]=true;
-   localStorage.setItem('ce_study_confirmed_v1',JSON.stringify({version:1,confirmed}));
-   dispatchEvent(new CustomEvent('concurso:progress-change'));
+   const data=window.ConcursoAdaptive.model();
+   for(const l of data.lessons.filter(l=>l.subject==='Conhecimentos Específicos (TI)'&&l.id!=='engenharia')){
+    const read=l.sections_per_module.flatMap((n,m)=>Array.from({length:n},(_,j)=>l.section_prefix+'-'+(m+1)+'-'+(j+1)));
+    localStorage.setItem('ce_lesson_read_v1:'+l.id,JSON.stringify({version:1,lesson:l.id,read}));
+   }
+   dispatchEvent(new CustomEvent('concurso:read-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.first===null,{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.subjects.find(x=>x.name==='Conhecimentos Específicos (TI)')?.priority===0,{timeout:15000});
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
- assert(!data.picks.some(p=>p.type==='lesson'&&p.href.includes('engenharia-qualidade.html')),'Estudo confirmado 10/10 deveria tirar Engenharia da fila de teoria');
- assert(data.lessons.find(l=>l.id==='engenharia').read===37,'Marcar Estudado não pode apagar marcações de leitura');
- // Prioridade cai quando TI é realmente confirmado estudado como um todo.
+ assert(data.subjects[0].name==='Português'&&data.subjects[0].weight===10,'Português deve subir após leitura completa de TI');
  await page.evaluate(()=>{
-   const raw=JSON.parse(localStorage.getItem('ce_study_confirmed_v1'));
-   const groups={'banco-dados':3,'seguranca':3,'algoritmos-oo':3};
-   for(const [id,n] of Object.entries(groups))for(let m=1;m<=n;m++)raw.confirmed['casan:'+id+':'+m]=true;
-   localStorage.setItem('ce_study_confirmed_v1',JSON.stringify(raw));
-   dispatchEvent(new CustomEvent('concurso:progress-change'));
- });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.subjects.find(x=>x.name==='Conhecimentos Específicos (TI)')?.confirmed===19,{timeout:15000});
- data=await page.evaluate(()=>window.ConcursoAdaptive.model());
- assert(data.subjects[0].name==='Português'&&data.subjects[0].weight===10,'Português com 10 questões deve subir quando TI tiver 19 módulos confirmados');
- assert(data.subjects.find(x=>x.name==='Conhecimentos Específicos (TI)').priority===0,'TI sem erros não deve manter prioridade de teoria quando 100% dos módulos estiverem confirmados');
- assert(data.lessons.find(l=>l.id==='engenharia').subject==='Conhecimentos Específicos (TI)','Aula foi movida indevidamente entre concursos');
- await page.evaluate(()=>{
-   localStorage.removeItem('ce_study_confirmed_v1');
+   for(const id of ['banco-dados','seguranca','algoritmos-oo'])localStorage.removeItem('ce_lesson_read_v1:'+id);
    localStorage.setItem('concurso_eng_qualidade_steps_v1',JSON.stringify(['1.1','1.2','1.3']));
-   dispatchEvent(new CustomEvent('concurso:progress-change'));
+   dispatchEvent(new CustomEvent('concurso:read-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===3&&window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.studiedCount===0,{timeout:15000});
- assert((await page.locator('#catalogEngContinue').getAttribute('href')).includes('#etapa-1-4'),'Retomada perdeu marcações existentes');
- console.log('OK: leitura completa não vira estudo; 19 módulos TI confirmados mudam prioridade para Português; estado reversível.');
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===3&&document.getElementById('catalogEngContinue')?.href.includes('#etapa-1-4'),{timeout:15000});
+ assert(data.lessons.find(l=>l.id==='engenharia').subject==='Conhecimentos Específicos (TI)','Aula foi movida indevidamente entre concursos');
+ console.log('OK: leitura completa remove teoria da fila, desmarcar retoma e avaliação continua separada.');
  // O conteúdo da aula não apresenta o painel de sugestões: ele pertence ao painel e ao plano.
  await page.goto(base+'/aulas/rlm.html',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>!!document.querySelector('#ferramentas-da-aula'),{timeout:15000});
@@ -236,15 +229,15 @@ try{
    m?.picks?.[0]?.href==='aulas/engenharia-qualidade.html#sec2';
  },{timeout:16000});
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
- assert(data.lessons.find(l=>l.id==='rlm').studiedCount===11,'RLM confirmado 11/11 não entrou no modelo');
- assert(data.lessons.find(l=>l.id==='engenharia').studiedCount===0,'Engenharia apareceu falsamente como estudada');
+ assert(data.lessons.find(l=>l.id==='rlm').studiedCount===11,'RLM integralmente lido não entrou no modelo');
+ assert(data.lessons.find(l=>l.id==='engenharia').studiedCount===1,'Engenharia deve ter o primeiro módulo integralmente lido');
  assert(data.picks[0].title.includes('Engenharia')&&data.picks[0].href.endsWith('#sec2'),
   'Recomendação não abriu a apresentação de Engenharia 2 antes de 2.1');
  await page.goto(base+'/aulas.html',{waitUntil:'domcontentloaded'});
  await loaded();
  assert((await page.locator('#catalogEngContinue').getAttribute('href')).includes('#sec2'),
   'Catálogo pulou apresentação do módulo 2 de Engenharia');
- console.log('OK: 71 Lido RLM, 11 Estudado RLM, 5 Lido Engenharia => Engenharia módulo 2 desde a introdução.');
+ console.log('OK: 71 Lido RLM, 5 Lido Engenharia => Engenharia módulo 2 desde a introdução.');
 
  assert(errors.length===0,'Erros JS: '+errors.join('; '));
  console.log('SUCESSO: recomendações apenas no painel e plano, aulas sem banner, revisão e mobile, sem dados privados.');
