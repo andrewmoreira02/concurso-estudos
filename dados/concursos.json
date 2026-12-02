@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-02",
   "timezone": "America/Sao_Paulo",
   "purpose": "Dados públicos do planejamento do site. Não contém registros pessoais de leitura, notas ou desempenho.",
   "disclaimer": "Informações de editais registradas em 13–18/11/2026; conferir retificações antes de tomar decisões. Agenda é sugestão, não comprova execução.",
@@ -259,6 +259,14 @@
           "title": "Revisão e recuperação da primeira semana",
           "detail": "Revisar erros registrados ou recuperar aulas pendentes; descanso se necessário.",
           "href": "revisoes.html"
+        }
+      ],
+      "2026-12-07": [
+        {
+          "id": "ima-2026-12-07",
+          "title": "Aula 07 — Redes TCP/IP, endereçamento, roteamento e serviços",
+          "detail": "Núcleo sugerido de 120 minutos; data não comprova execução. Questões separadas somente com fonte validada.",
+          "href": "aulas/ima-2026-12-07.html"
         }
       ]
     },
@@ -962,6 +970,28 @@
           "furb2023-as-q7-ad-v1"
         ],
         "legacy_sections": []
+      },
+      {
+        "id": "ima-2026-12-07",
+        "title": "Aula 07 — Redes TCP/IP, endereçamento, roteamento e serviços",
+        "url": "aulas/ima-2026-12-07.html",
+        "section_prefix": "d07",
+        "sections_per_module": [
+          3,
+          3
+        ],
+        "module_titles": [
+          "Fundamentos TCP/IP e endereçamento",
+          "Encaminhamento e serviços de infraestrutura"
+        ],
+        "subjects": {
+          "ima": "Tecnologia da Informação"
+        },
+        "status": "disponivel",
+        "daily": true,
+        "date": "2026-12-07",
+        "question_ids": [],
+        "legacy_sections": []
       }
     ],
     "minimum_unread_equivalents": 5,
@@ -1004,7 +1034,7 @@
   },
   "ima_daily_lesson_policy": {
     "version": 1,
-    "updated": "2026-11-29",
+    "updated": "2026-12-02",
     "minimum_daily_lessons": 5,
     "minimum_question_sets": 5,
     "availability_note": "Retomada em 30/11/2026. Núcleo de 120 min e até 120 min opcionais. Datas de agenda não comprovam estudo; IDs e URLs originais preservados.",

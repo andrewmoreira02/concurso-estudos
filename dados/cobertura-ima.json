@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-24",
+  "updated": "2026-12-02",
   "exam": "IMA-SC 2027 — Analista de Informática",
   "date": "2027-02-14",
   "title": "Matriz por tópicos do Anexo V IMA/SC 001/2026 — Analista de Informática (ANA)",
@@ -84,9 +84,34 @@
         {
           "id": "TI-05",
           "title": "Redes TCP/IP, roteamento, sub-redes, NAT, DNS e DHCP",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Sem aula completa sobre cálculo CIDR/sub-redes e funcionamento dos protocolos; conteúdo novo prioritário.",
+          "depth": "parcial",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-07.html#d07-1-1",
+              "label": "Camadas, encapsulamento e transporte"
+            },
+            {
+              "href": "aulas/ima-2026-12-07.html#d07-1-2",
+              "label": "IPv4, máscara e prefixo CIDR"
+            },
+            {
+              "href": "aulas/ima-2026-12-07.html#d07-1-3",
+              "label": "Sub-redes, VLSM e sumarização"
+            },
+            {
+              "href": "aulas/ima-2026-12-07.html#d07-2-1",
+              "label": "Roteamento, gateway, ARP e escolha de rota"
+            },
+            {
+              "href": "aulas/ima-2026-12-07.html#d07-2-2",
+              "label": "NAT, PAT e endereços privados"
+            },
+            {
+              "href": "aulas/ima-2026-12-07.html#d07-2-3",
+              "label": "DNS, DHCP e diagnóstico de conectividade"
+            }
+          ],
+          "note": "Teoria de TCP/IP, IPv4/CIDR, VLSM, roteamento, NAT/PAT, DNS e DHCP disponibilizada na Aula 07; aprofundamentos e prática FURB específica ainda pendentes. 105 minutos canônicos dentro do orçamento de 160 minutos.",
           "practice": null,
           "effort_minutes": 160
         },
