@@ -520,3 +520,8 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 ## 02/12/2026 — Reposição da fila de aulas diárias IMA
 - Acrescentada Aula 07, agendada para 07/12, sobre TCP/IP, IPv4/CIDR, VLSM, roteamento, NAT, DNS e DHCP; seis subseções e 105 minutos de esforço editorial canônico em TI-05 (orçamento de 160 minutos preservado), com 15 minutos de retomada. Agenda e catálogo contêm cinco aulas de 02 a 07/12, mantendo o dia de recuperação de 06/12. Não representa execução pessoal.
 - JSON e HTML segundo contrato de gerar-aula.mjs, catálogo, painel, planejamento e matriz atualizados; conferência de estrutura, âncoras, controles Lido, exemplos numéricos e equivalência dos blocos utilizados com o HTML anterior. Não foi executado Node ou navegador nesta sessão; CI, Pages e auditoria mobile ainda precisam de confirmação. Questões FURB de redes aguardam verificação de caderno e gabarito final; sem inclusão de itens sem fonte. Nenhum dado privado publicado.
+
+
+## 05/12/2026 — Reposição de aulas e questões IMA
+- Aula 07 recebe 4 questões autorais; novas aulas 08–11 (ITIL, Java, Python, PHP/Laravel), cada uma com quatro subseções, esforço canônico e quatro questões autorais com distratores. Agenda 07–11/12, catálogo, painel e matriz vinculados. Preservados IDs de leitura e orçamento total. Nenhum progresso pessoal inferido.
+- TI-13, TI-24 e TI-25 passam de lacuna a parcial; TI-23 ampliado. Spring, frameworks Python e demais lacunas exigem novas aulas. Curadoria FURB pendente: itens novos autorais, não atribuídos à banca. Gerador e controles conferidos; CI, mobile e deploy pendentes.

@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-09",
+  "date": "2026-12-09",
+  "title": "Aula 09 — Java 11+, concorrência e Streams",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 minutos de teoria e exemplos; 20 de retomada e prática. Ajuste conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d09-1",
+      "title": "Linguagem e coleções",
+      "sections": [
+        {
+          "title": "Tipos, referências, igualdade e exceções",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "java-tipos-excecoes",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Java é estaticamente tipado. Primitivos armazenam valores; variáveis de referência apontam para objetos. Parâmetros são passados por valor: uma referência é copiada, não o objeto.",
+                {
+                  "term": "==",
+                  "text": "Compara valores primitivos ou identidade de referência."
+                },
+                {
+                  "term": "equals",
+                  "text": "Compara igualdade lógica quando implementado; objetos iguais devem ter mesmo hashCode."
+                },
+                {
+                  "term": "Exceções verificadas",
+                  "text": "Devem ser capturadas ou declaradas. RuntimeException e subclasses não exigem declaração. try-with-resources libera AutoCloseable."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "String a = new String(\"IMA\");\nString b = new String(\"IMA\");\nSystem.out.println(a == b); // false\nSystem.out.println(a.equals(b)); // true"
+            },
+            {
+              "type": "example",
+              "situation": "Duas instâncias String têm o mesmo texto.",
+              "steps": [
+                "new cria objetos distintos.",
+                "== verifica identidade.",
+                "equals compara conteúdo."
+              ],
+              "conclusion": "Identidade falsa, igualdade lógica verdadeira."
+            },
+            {
+              "type": "warning",
+              "text": "Java não passa objetos por referência; copia referências por valor."
+            }
+          ],
+          "id": "d09-1-1"
+        },
+        {
+          "title": "List, Set, Map, generics e imutabilidade",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "java-colecoes-generics",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "List",
+                  "text": "Sequência ordenada, aceita repetição. ArrayList normalmente oferece acesso por índice constante."
+                },
+                {
+                  "term": "Set",
+                  "text": "Elementos distintos segundo regra de igualdade; HashSet não garante ordem."
+                },
+                {
+                  "term": "Map",
+                  "text": "Relaciona chaves a valores. HashMap usa equals e hashCode."
+                },
+                {
+                  "term": "Generics",
+                  "text": "Restringem tipos em compilação. List<String> não é subtipo de List<Object>; curingas controlam leitura/escrita."
+                },
+                "List.of cria lista não modificável, sem null. Isso não garante imutabilidade profunda."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "List<String> nomes = List.of(\"Ana\", \"Bia\", \"Ana\");\nSet<String> unicos = new HashSet<>(nomes);\nSystem.out.println(unicos.size()); // 2"
+            },
+            {
+              "type": "example",
+              "situation": "Manter um cadastro por identificador.",
+              "steps": [
+                "Use Map<String, Cadastro>.",
+                "put com chave existente substitui valor.",
+                "Se isso não for desejado, avalie putIfAbsent e regras de negócio."
+              ],
+              "conclusion": "Map expressa acesso por chave."
+            }
+          ],
+          "id": "d09-1-2"
+        }
+      ]
+    },
+    {
+      "id": "mod-d09-2",
+      "title": "Processamento e paralelismo",
+      "sections": [
+        {
+          "title": "Streams, lambdas e operações intermediárias",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "java-streams-lambdas",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Stream representa sequência processada, não coleção armazenada. Operações intermediárias são preguiçosas até a operação terminal.",
+                {
+                  "term": "filter",
+                  "text": "Mantém elementos que satisfazem predicado."
+                },
+                {
+                  "term": "map",
+                  "text": "Transforma elementos."
+                },
+                {
+                  "term": "reduce",
+                  "text": "Combina elementos. Em paralelo, respeite associatividade e identidade."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "List<Integer> notas = List.of(3, 5, 8, 10);\nint soma = notas.stream()\n    .filter(n -> n >= 5)\n    .mapToInt(n -> n)\n    .sum(); // 23"
+            },
+            {
+              "type": "example",
+              "situation": "Somar notas maiores ou iguais a 5.",
+              "steps": [
+                "filter mantém 5, 8 e 10.",
+                "mapToInt produz IntStream.",
+                "sum executa o processamento: 5 + 8 + 10."
+              ],
+              "conclusion": "Resultado 23 sem alteração da lista original."
+            },
+            {
+              "type": "warning",
+              "text": "Stream consumida não é reutilizável. parallelStream não garante ganho de desempenho."
+            }
+          ],
+          "id": "d09-2-1"
+        },
+        {
+          "title": "Threads, race condition, synchronized e executores",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "java-concorrencia",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Thread",
+                  "text": "Unidade de execução que pode compartilhar memória. Concorrência não exige execução simultânea; paralelismo exige."
+                },
+                {
+                  "term": "Condição de corrida",
+                  "text": "Resultado depende de ordem não coordenada de operações."
+                },
+                {
+                  "term": "synchronized",
+                  "text": "Exclusão mútua pelo monitor e garantias de visibilidade."
+                },
+                {
+                  "term": "volatile",
+                  "text": "Visibilidade e ordenação, mas não atomicidade de incremento composto."
+                },
+                {
+                  "term": "ExecutorService",
+                  "text": "Gerencia tarefas; submit devolve Future. Encerrar adequadamente."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "AtomicInteger contador = new AtomicInteger(0);\n// Em várias threads:\ncontador.incrementAndGet();"
+            },
+            {
+              "type": "example",
+              "situation": "Duas threads executam contador++ partindo de 0.",
+              "steps": [
+                "Ambas podem ler 0.",
+                "Cada uma calcula 1 e escreve 1.",
+                "O resultado incorreto pode ser 1.",
+                "AtomicInteger.incrementAndGet executa incremento atômico."
+              ],
+              "conclusion": "Visibilidade sozinha não resolve atomicidade."
+            },
+            {
+              "type": "warning",
+              "text": "volatile int não torna contador++ atômico."
+            }
+          ],
+          "id": "d09-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FURB — edital IMA",
+      "url": "https://concursos.furb.br/informacoes/584"
+    },
+    {
+      "label": "Oracle — Java SE 11",
+      "url": "https://docs.oracle.com/en/java/javase/11/docs/api/index.html"
+    },
+    {
+      "label": "Oracle — Java Tutorials",
+      "url": "https://docs.oracle.com/javase/tutorial/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — 4 questões autorais",
+      "href": "questoes-ima-2026-12-09.html"
+    }
+  ]
+}

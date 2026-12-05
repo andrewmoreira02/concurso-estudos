@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-09",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 09 — Java 11+, concorrência e Streams",
+  "topic": "Java 11+",
+  "questions": [
+    {
+      "id": "ima-java-1-q1",
+      "prompt": "Duas Strings criadas separadamente com new String(\"IMA\"). Qual resultado?",
+      "options": {
+        "a": "== true, equals false",
+        "b": "== false, equals true",
+        "c": "Ambas false",
+        "d": "Ambas true"
+      },
+      "correct": "b",
+      "kind": "autoral",
+      "explanation": "Objetos diferentes, conteúdo igual.",
+      "distractors": {
+        "a": "Inverte identidade e igualdade.",
+        "c": "equals é verdadeiro.",
+        "d": "new cria objetos distintos."
+      }
+    },
+    {
+      "id": "ima-java-1-q2",
+      "prompt": "Qual estrutura associa chaves únicas a valores?",
+      "options": {
+        "a": "List",
+        "b": "Stream",
+        "c": "Map",
+        "d": "Thread"
+      },
+      "correct": "c",
+      "kind": "autoral",
+      "explanation": "Map associa chave a valor.",
+      "distractors": {
+        "a": "Sequência.",
+        "b": "Processamento.",
+        "d": "Execução."
+      }
+    },
+    {
+      "id": "ima-java-2-q1",
+      "prompt": "Qual operação de Stream é intermediária?",
+      "options": {
+        "a": "filter",
+        "b": "count",
+        "c": "sum",
+        "d": "collect"
+      },
+      "correct": "a",
+      "kind": "autoral",
+      "explanation": "filter é intermediária e preguiçosa.",
+      "distractors": {
+        "b": "Terminal.",
+        "c": "Terminal em streams numéricas.",
+        "d": "Terminal."
+      }
+    },
+    {
+      "id": "ima-java-2-q2",
+      "prompt": "Qual operação garante incremento atômico concorrente?",
+      "options": {
+        "a": "volatile int x; x++",
+        "b": "String.valueOf(x)",
+        "c": "Thread.sleep(1)",
+        "d": "AtomicInteger.incrementAndGet()"
+      },
+      "correct": "d",
+      "kind": "autoral",
+      "explanation": "Incremento atômico fornecido por AtomicInteger.",
+      "distractors": {
+        "a": "Incremento composto não atômico.",
+        "b": "Conversão.",
+        "c": "Atraso não sincroniza."
+      }
+    }
+  ]
+}

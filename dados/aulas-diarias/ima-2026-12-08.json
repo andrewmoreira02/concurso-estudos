@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-08",
+  "date": "2026-12-08",
+  "title": "Aula 08 — ITIL 4 e gestão de serviços de TI",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 minutos de teoria e exemplos; 20 de retomada e prática. Ajuste conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d08-1",
+      "title": "Governança e criação de valor",
+      "sections": [
+        {
+          "title": "Serviço, valor, utilidade e garantia",
+          "curriculum": {
+            "group": "TI-13",
+            "id": "itil-valor-servico",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Um serviço facilita resultados desejados pelo consumidor sem que ele tenha de gerenciar todos os custos e riscos específicos envolvidos. Valor é cocriado entre provedor e consumidor. Uma saída, como um relatório, não é necessariamente o resultado desejado, como reduzir o tempo de análise.",
+                {
+                  "term": "Utilidade",
+                  "text": "Adequação à finalidade: o que o serviço faz. Um portal permite protocolar solicitações."
+                },
+                {
+                  "term": "Garantia",
+                  "text": "Adequação ao uso: disponibilidade, capacidade, continuidade e segurança nas condições acordadas."
+                }
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Portal permite emitir protocolo, mas está indisponível no expediente.",
+              "steps": [
+                "Identifique a função de protocolar.",
+                "Identifique a condição de disponibilidade.",
+                "A função existe, mas a condição não é atendida."
+              ],
+              "conclusion": "Há utilidade; a garantia é insuficiente."
+            },
+            {
+              "type": "tip",
+              "text": "Utilidade = serve para quê; garantia = funciona nas condições necessárias."
+            }
+          ],
+          "id": "d08-1-1"
+        },
+        {
+          "title": "SVS, cadeia de valor e quatro dimensões",
+          "curriculum": {
+            "group": "TI-13",
+            "id": "itil-svs-dimensoes",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Sistema de valor de serviço (SVS)",
+                  "text": "Integra princípios orientadores, governança, cadeia de valor de serviço, práticas e melhoria contínua; transforma oportunidade e demanda em valor."
+                },
+                {
+                  "term": "Cadeia de valor",
+                  "text": "Planejar, melhorar, engajar, desenhar e transicionar, obter/construir, entregar e suportar. Fluxos combinam atividades, sem sequência rígida universal."
+                },
+                {
+                  "term": "Quatro dimensões",
+                  "text": "Organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos."
+                },
+                "Governança avalia, direciona e monitora; gestão executa de acordo com essa direção. Os princípios orientadores incluem foco no valor, começar de onde se está, progredir iterativamente com feedback, colaborar e promover visibilidade, pensar e trabalhar holisticamente, manter simplicidade e praticidade, otimizar e automatizar."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Fluxo de valor ilustrativo",
+              "steps": [
+                {
+                  "label": "Engajar",
+                  "detail": "Entender demanda."
+                },
+                {
+                  "label": "Desenhar e transicionar",
+                  "detail": "Planejar solução."
+                },
+                {
+                  "label": "Obter/construir",
+                  "detail": "Implementar componentes."
+                },
+                {
+                  "label": "Entregar e suportar",
+                  "detail": "Operar e medir."
+                }
+              ],
+              "explanation": [
+                "É um fluxo possível, não uma sequência obrigatória. Planejar e melhorar podem atuar em todo o fluxo."
+              ]
+            },
+            {
+              "type": "warning",
+              "text": "Quatro dimensões não são os componentes do SVS; cadeia de valor não é sinônimo de SVS."
+            }
+          ],
+          "id": "d08-1-2"
+        }
+      ]
+    },
+    {
+      "id": "mod-d08-2",
+      "title": "Práticas e indicadores",
+      "sections": [
+        {
+          "title": "Incidentes, problemas, requisições e Service Desk",
+          "curriculum": {
+            "group": "TI-13",
+            "id": "itil-incidente-problema",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Incidente",
+                  "text": "Interrupção não planejada ou redução da qualidade. Objetivo: restaurar rapidamente a operação normal."
+                },
+                {
+                  "term": "Problema",
+                  "text": "Causa ou causa potencial de um ou mais incidentes. Busca reduzir recorrências e impacto."
+                },
+                {
+                  "term": "Requisição",
+                  "text": "Solicitação predefinida e acordada, como acesso padrão."
+                },
+                {
+                  "term": "Service Desk",
+                  "text": "Ponto de contato com usuários; registra, comunica e encaminha demandas. Não precisa resolver tudo tecnicamente."
+                }
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Falhas diárias de acesso são contornadas reiniciando o serviço.",
+              "steps": [
+                "Registre cada falha como incidente e restaure.",
+                "Investigue causa como problema.",
+                "Documente o contorno enquanto a causa não é eliminada."
+              ],
+              "conclusion": "Restaurar e investigar causa são objetivos diferentes."
+            }
+          ],
+          "id": "d08-2-1"
+        },
+        {
+          "title": "Mudanças, SLA, OLA e melhoria contínua",
+          "curriculum": {
+            "group": "TI-13",
+            "id": "itil-mudancas-sla",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Habilitação de mudança",
+                  "text": "Maximiza mudanças bem-sucedidas por avaliação de risco, autorização e calendário. Mudança padrão é de baixo risco e pré-autorizada; normal segue avaliação apropriada; emergencial recebe tratamento acelerado."
+                },
+                {
+                  "term": "SLA",
+                  "text": "Acordo provedor-cliente sobre níveis de serviço, refletindo necessidades."
+                },
+                {
+                  "term": "OLA",
+                  "text": "Acordo operacional interno que apoia o SLA."
+                },
+                "Melhoria contínua compara situação atual e objetivo, define ações, mede e acompanha resultados."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "SLA de 99,5% em 30 dias, medição contínua sem exclusões.",
+              "steps": [
+                "30 × 24 × 60 = 43.200 minutos.",
+                "43.200 × 0,005 = 216 minutos tolerados.",
+                "Se a indisponibilidade for 180 minutos: (43.200 − 180) ÷ 43.200 ≈ 99,583%."
+              ],
+              "conclusion": "SLA atingido sob essas premissas."
+            },
+            {
+              "type": "warning",
+              "text": "SLA não é OLA. Emergencial não significa ausência de controle."
+            }
+          ],
+          "id": "d08-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FURB — edital IMA",
+      "url": "https://concursos.furb.br/informacoes/584"
+    },
+    {
+      "label": "PeopleCert — ITIL",
+      "url": "https://www.peoplecert.org/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — 4 questões autorais",
+      "href": "questoes-ima-2026-12-08.html"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-05",
   "timezone": "America/Sao_Paulo",
   "purpose": "Dados públicos do planejamento do site. Não contém registros pessoais de leitura, notas ou desempenho.",
   "disclaimer": "Informações de editais registradas em 13–18/11/2026; conferir retificações antes de tomar decisões. Agenda é sugestão, não comprova execução.",
@@ -267,6 +267,68 @@
           "title": "Aula 07 — Redes TCP/IP, endereçamento, roteamento e serviços",
           "detail": "Núcleo sugerido de 120 minutos; data não comprova execução. Questões separadas somente com fonte validada.",
           "href": "aulas/ima-2026-12-07.html"
+        },
+        {
+          "id": "questoes-ima-2026-12-07",
+          "title": "Questões da aula diária — 4 autorais",
+          "detail": "Avaliação somente após envio; questões autorais identificadas.",
+          "href": "aulas/questoes-ima-2026-12-07.html"
+        }
+      ],
+      "2026-12-08": [
+        {
+          "id": "ima-2026-12-08",
+          "title": "Aula 08 — ITIL 4 e gestão de serviços de TI",
+          "detail": "Núcleo sugerido de 120 minutos; data não comprova execução.",
+          "href": "aulas/ima-2026-12-08.html"
+        },
+        {
+          "id": "questoes-ima-2026-12-08",
+          "title": "Questões da aula diária — 4 autorais",
+          "detail": "Avaliação somente após envio; questões autorais identificadas.",
+          "href": "aulas/questoes-ima-2026-12-08.html"
+        }
+      ],
+      "2026-12-09": [
+        {
+          "id": "ima-2026-12-09",
+          "title": "Aula 09 — Java 11+, concorrência e Streams",
+          "detail": "Núcleo sugerido de 120 minutos; data não comprova execução.",
+          "href": "aulas/ima-2026-12-09.html"
+        },
+        {
+          "id": "questoes-ima-2026-12-09",
+          "title": "Questões da aula diária — 4 autorais",
+          "detail": "Avaliação somente após envio; questões autorais identificadas.",
+          "href": "aulas/questoes-ima-2026-12-09.html"
+        }
+      ],
+      "2026-12-10": [
+        {
+          "id": "ima-2026-12-10",
+          "title": "Aula 10 — Python 3, estruturas, funções e geradores",
+          "detail": "Núcleo sugerido de 120 minutos; data não comprova execução.",
+          "href": "aulas/ima-2026-12-10.html"
+        },
+        {
+          "id": "questoes-ima-2026-12-10",
+          "title": "Questões da aula diária — 4 autorais",
+          "detail": "Avaliação somente após envio; questões autorais identificadas.",
+          "href": "aulas/questoes-ima-2026-12-10.html"
+        }
+      ],
+      "2026-12-11": [
+        {
+          "id": "ima-2026-12-11",
+          "title": "Aula 11 — PHP 8+ e Laravel: aplicação web e persistência",
+          "detail": "Núcleo sugerido de 120 minutos; data não comprova execução.",
+          "href": "aulas/ima-2026-12-11.html"
+        },
+        {
+          "id": "questoes-ima-2026-12-11",
+          "title": "Questões da aula diária — 4 autorais",
+          "detail": "Avaliação somente após envio; questões autorais identificadas.",
+          "href": "aulas/questoes-ima-2026-12-11.html"
         }
       ]
     },
@@ -990,7 +1052,120 @@
         "status": "disponivel",
         "daily": true,
         "date": "2026-12-07",
-        "question_ids": [],
+        "question_ids": [
+          "ima-redes-1-q1",
+          "ima-redes-1-q2",
+          "ima-redes-2-q1",
+          "ima-redes-2-q2"
+        ],
+        "legacy_sections": []
+      },
+      {
+        "id": "ima-2026-12-08",
+        "title": "Aula 08 — ITIL 4 e gestão de serviços de TI",
+        "url": "aulas/ima-2026-12-08.html",
+        "section_prefix": "d08",
+        "sections_per_module": [
+          2,
+          2
+        ],
+        "module_titles": [
+          "Governança e criação de valor",
+          "Práticas e indicadores"
+        ],
+        "subjects": {
+          "ima": "Tecnologia da Informação"
+        },
+        "status": "disponivel",
+        "daily": true,
+        "date": "2026-12-08",
+        "question_ids": [
+          "ima-itil-1-q1",
+          "ima-itil-1-q2",
+          "ima-itil-2-q1",
+          "ima-itil-2-q2"
+        ],
+        "legacy_sections": []
+      },
+      {
+        "id": "ima-2026-12-09",
+        "title": "Aula 09 — Java 11+, concorrência e Streams",
+        "url": "aulas/ima-2026-12-09.html",
+        "section_prefix": "d09",
+        "sections_per_module": [
+          2,
+          2
+        ],
+        "module_titles": [
+          "Linguagem e coleções",
+          "Processamento e paralelismo"
+        ],
+        "subjects": {
+          "ima": "Tecnologia da Informação"
+        },
+        "status": "disponivel",
+        "daily": true,
+        "date": "2026-12-09",
+        "question_ids": [
+          "ima-java-1-q1",
+          "ima-java-1-q2",
+          "ima-java-2-q1",
+          "ima-java-2-q2"
+        ],
+        "legacy_sections": []
+      },
+      {
+        "id": "ima-2026-12-10",
+        "title": "Aula 10 — Python 3, estruturas, funções e geradores",
+        "url": "aulas/ima-2026-12-10.html",
+        "section_prefix": "d10",
+        "sections_per_module": [
+          2,
+          2
+        ],
+        "module_titles": [
+          "Semântica e estruturas",
+          "Abstração e avaliação preguiçosa"
+        ],
+        "subjects": {
+          "ima": "Tecnologia da Informação"
+        },
+        "status": "disponivel",
+        "daily": true,
+        "date": "2026-12-10",
+        "question_ids": [
+          "ima-python-1-q1",
+          "ima-python-1-q2",
+          "ima-python-2-q1",
+          "ima-python-2-q2"
+        ],
+        "legacy_sections": []
+      },
+      {
+        "id": "ima-2026-12-11",
+        "title": "Aula 11 — PHP 8+ e Laravel: aplicação web e persistência",
+        "url": "aulas/ima-2026-12-11.html",
+        "section_prefix": "d11",
+        "sections_per_module": [
+          2,
+          2
+        ],
+        "module_titles": [
+          "PHP e fluxo web",
+          "Persistência e ferramentas"
+        ],
+        "subjects": {
+          "ima": "Tecnologia da Informação"
+        },
+        "status": "disponivel",
+        "daily": true,
+        "date": "2026-12-11",
+        "question_ids": [
+          "ima-php-1-q1",
+          "ima-php-1-q2",
+          "ima-php-2-q1",
+          "ima-php-2-q2"
+        ],
         "legacy_sections": []
       }
     ],
@@ -1034,7 +1209,7 @@
   },
   "ima_daily_lesson_policy": {
     "version": 1,
-    "updated": "2026-12-02",
+    "updated": "2026-12-05",
     "minimum_daily_lessons": 5,
     "minimum_question_sets": 5,
     "availability_note": "Retomada em 30/11/2026. Núcleo de 120 min e até 120 min opcionais. Datas de agenda não comprovam estudo; IDs e URLs originais preservados.",

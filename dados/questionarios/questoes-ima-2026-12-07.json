@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-07",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 07 — Redes TCP/IP, endereçamento, roteamento e serviços",
+  "topic": "Redes TCP/IP",
+  "questions": [
+    {
+      "id": "ima-redes-1-q1",
+      "prompt": "Quantos endereços utilizáveis por hosts há em uma sub-rede IPv4 convencional /27?",
+      "options": {
+        "a": "14",
+        "b": "30",
+        "c": "32",
+        "d": "62"
+      },
+      "correct": "b",
+      "kind": "autoral",
+      "explanation": "32 − 27 = 5 bits; 2⁵ = 32, menos rede e broadcast = 30.",
+      "distractors": {
+        "a": "/28.",
+        "c": "Total, não hosts.",
+        "d": "/26."
+      }
+    },
+    {
+      "id": "ima-redes-1-q2",
+      "prompt": "Rotas 10.0.0.0/8 e 10.1.0.0/16. Para 10.1.2.3, qual é preferida inicialmente?",
+      "options": {
+        "a": "/8",
+        "b": "Gateway padrão",
+        "c": "/16",
+        "d": "Sempre a rota mais nova"
+      },
+      "correct": "c",
+      "kind": "autoral",
+      "explanation": "A correspondência mais longa é /16.",
+      "distractors": {
+        "a": "Menos específica.",
+        "b": "Só na ausência de rota mais específica.",
+        "d": "Idade não substitui prefixo mais longo."
+      }
+    },
+    {
+      "id": "ima-redes-2-q1",
+      "prompt": "Qual protocolo concede endereço IPv4, máscara e gateway?",
+      "options": {
+        "a": "DHCP",
+        "b": "DNS",
+        "c": "ARP",
+        "d": "ICMP"
+      },
+      "correct": "a",
+      "kind": "autoral",
+      "explanation": "DHCP fornece parâmetros por concessão.",
+      "distractors": {
+        "b": "Resolve nomes.",
+        "c": "Resolve IPv4 para MAC local.",
+        "d": "Mensagens de controle."
+      }
+    },
+    {
+      "id": "ima-redes-2-q2",
+      "prompt": "O que diferencia PAT de NAT apenas por endereço?",
+      "options": {
+        "a": "Criptografa",
+        "b": "Resolve nomes",
+        "c": "Garante segurança",
+        "d": "Distingue fluxos também por portas"
+      },
+      "correct": "d",
+      "kind": "autoral",
+      "explanation": "PAT distingue fluxos por portas para compartilhar endereço externo.",
+      "distractors": {
+        "a": "Não criptografa.",
+        "b": "Não resolve nomes.",
+        "c": "Não é política de segurança."
+      }
+    }
+  ]
+}

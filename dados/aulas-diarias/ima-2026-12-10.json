@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-10",
+  "date": "2026-12-10",
+  "title": "Aula 10 — Python 3, estruturas, funções e geradores",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 minutos de teoria e exemplos; 20 de retomada e prática. Ajuste conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d10-1",
+      "title": "Semântica e estruturas",
+      "sections": [
+        {
+          "title": "Tipos, mutabilidade, identidade e cópias",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "python-tipos-copias",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Nomes em Python vinculam-se a objetos. Atribuição não copia o objeto.",
+                {
+                  "term": "list",
+                  "text": "Sequência mutável."
+                },
+                {
+                  "term": "tuple",
+                  "text": "Sequência imutável, que pode conter objeto mutável."
+                },
+                {
+                  "term": "dict",
+                  "text": "Chaves hashable para valores; preserva inserção nas versões modernas."
+                },
+                {
+                  "term": "set",
+                  "text": "Elementos hashable distintos, sem ordem garantida."
+                },
+                "== compara igualdade, is compara identidade. Use is None para o singleton None."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "a = [1, 2]\nb = a\nc = a.copy()\nb.append(3)\nprint(a, c) # [1, 2, 3] [1, 2]"
+            },
+            {
+              "type": "example",
+              "situation": "Três nomes representam duas listas.",
+              "steps": [
+                "b aponta para o mesmo objeto de a.",
+                "c é cópia superficial.",
+                "Alterar b altera a, mas c possui estrutura externa própria."
+              ],
+              "conclusion": "Cópia superficial ainda compartilha objetos internos."
+            },
+            {
+              "type": "warning",
+              "text": "Não use is para comparar valores de strings ou números em geral."
+            }
+          ],
+          "id": "d10-1-1"
+        },
+        {
+          "title": "Argumentos, escopo, comprehensions e exceções",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "python-funcoes-escopo",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Reatribuir parâmetro não reatribui o nome do chamador; alterar objeto mutável compartilhado pode ser observado.",
+                {
+                  "term": "*args e **kwargs",
+                  "text": "Agrupam argumentos posicionais extras em tupla e nomeados em dicionário."
+                },
+                {
+                  "term": "LEGB",
+                  "text": "Local, enclosing, global, builtins. nonlocal permite reatribuir nome envolvente."
+                },
+                {
+                  "term": "Comprehension",
+                  "text": "Expressão transforma; condição filtra."
+                },
+                "Argumentos padrão são avaliados na definição, não a cada chamada. try/except trata exceções; finally normalmente executa limpeza."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "def incluir(valor, itens=None):\n    if itens is None:\n        itens = []\n    itens.append(valor)\n    return itens\n\nquadrados = [x*x for x in range(5) if x % 2 == 0]\n# [0, 4, 16]"
+            },
+            {
+              "type": "example",
+              "situation": "Cada chamada sem argumento deve produzir lista própria.",
+              "steps": [
+                "Evite padrão [].",
+                "Use None.",
+                "Crie lista dentro da função quando receber None."
+              ],
+              "conclusion": "Chamadas não acumulam resultados involuntariamente."
+            }
+          ],
+          "id": "d10-1-2"
+        }
+      ]
+    },
+    {
+      "id": "mod-d10-2",
+      "title": "Abstração e avaliação preguiçosa",
+      "sections": [
+        {
+          "title": "Iteráveis, iteradores e geradores com yield",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "python-iteradores-geradores",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Iterável",
+                  "text": "Objeto do qual iter() obtém iterador."
+                },
+                {
+                  "term": "Iterador",
+                  "text": "Produz valores com next() e sinaliza fim por StopIteration."
+                },
+                {
+                  "term": "Gerador",
+                  "text": "Iterador de função com yield ou expressão geradora; suspende e retoma mantendo estado."
+                },
+                "Geradores evitam materializar todos os resultados, úteis em arquivos extensos. Converter para list materializa."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "def pares(limite):\n    for n in range(limite):\n        if n % 2 == 0:\n            yield n\n\ng = pares(5)\nprint(next(g)) # 0\nprint(list(g)) # [2, 4]\nprint(list(g)) # []"
+            },
+            {
+              "type": "example",
+              "situation": "Consuma parcialmente o gerador.",
+              "steps": [
+                "next(g) obtém 0.",
+                "list(g) retoma e obtém 2 e 4.",
+                "Exaurido, não produz novos valores."
+              ],
+              "conclusion": "Para repetir, crie novo gerador."
+            },
+            {
+              "type": "tip",
+              "text": "yield suspende; return encerra."
+            }
+          ],
+          "id": "d10-2-1"
+        },
+        {
+          "title": "Decoradores, closures, with e testes básicos",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "python-decoradores-contexto",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Funções são objetos de primeira classe. Closure captura referências de escopo envolvente.",
+                {
+                  "term": "Decorador",
+                  "text": "@d sobre f equivale a f = d(f). functools.wraps preserva metadados."
+                },
+                {
+                  "term": "Context manager",
+                  "text": "with organiza aquisição/liberação de recursos por __enter__ e __exit__."
+                },
+                {
+                  "term": "Pytest",
+                  "text": "Descoberta por convenções, assert, fixtures e parametrização. Verifique comportamento observável."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "from functools import wraps\n\ndef dobrar(f):\n    @wraps(f)\n    def wrapper(*args, **kwargs):\n        return 2 * f(*args, **kwargs)\n    return wrapper\n\n@dobrar\ndef valor():\n    return 3\n\nassert valor() == 6"
+            },
+            {
+              "type": "example",
+              "situation": "Aplicar @dobrar.",
+              "steps": [
+                "Decorador recebe função original.",
+                "Retorna wrapper.",
+                "valor() invoca wrapper e retorna 6."
+              ],
+              "conclusion": "Comportamento adicional sem alterar corpo original."
+            },
+            {
+              "type": "warning",
+              "text": "Decorador é aplicado na definição; wrapper normalmente executa a cada chamada."
+            }
+          ],
+          "id": "d10-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FURB — edital IMA",
+      "url": "https://concursos.furb.br/informacoes/584"
+    },
+    {
+      "label": "Python — tutorial oficial",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+      "label": "Pytest — documentação",
+      "url": "https://docs.pytest.org/en/stable/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — 4 questões autorais",
+      "href": "questoes-ima-2026-12-10.html"
+    }
+  ]
+}

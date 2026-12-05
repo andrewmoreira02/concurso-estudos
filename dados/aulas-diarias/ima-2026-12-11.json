@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-11",
+  "date": "2026-12-11",
+  "title": "Aula 11 — PHP 8+ e Laravel: aplicação web e persistência",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 minutos de teoria e exemplos; 20 de retomada e prática. Ajuste conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d11-1",
+      "title": "PHP e fluxo web",
+      "sections": [
+        {
+          "title": "Tipagem, arrays, comparação e funções PHP",
+          "curriculum": {
+            "group": "TI-25",
+            "id": "php-tipos-arrays",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "PHP é dinamicamente tipado, com declarações de tipos em parâmetros, propriedades e retornos. declare(strict_types=1) afeta coerção de argumentos escalares nas chamadas feitas naquele arquivo; não torna a linguagem estaticamente tipada.",
+                {
+                  "term": "Array",
+                  "text": "Mapa ordenado que atua como lista ou dicionário."
+                },
+                {
+                  "term": "==",
+                  "text": "Comparação não estrita, pode converter tipos."
+                },
+                {
+                  "term": "===",
+                  "text": "Mesmo tipo e valor."
+                },
+                {
+                  "term": "??",
+                  "text": "Alternativa se expressão inexistente ou null."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "<?php\n$dados = [\"nome\" => \"IMA\", \"ativo\" => true];\n$nome = $dados[\"nome\"] ?? \"Sem nome\";\nvar_dump(\"5\" == 5); // true\nvar_dump(\"5\" === 5); // false"
+            },
+            {
+              "type": "example",
+              "situation": "Identificador chega como string '5', mas regra exige inteiro.",
+              "steps": [
+                "Comparação frouxa pode aceitar.",
+                "=== distingue tipo.",
+                "Valide e converta explicitamente quando permitido."
+              ],
+              "conclusion": "Comparação estrita evita coerções inesperadas."
+            }
+          ],
+          "id": "d11-1-1"
+        },
+        {
+          "title": "MVC, rotas, controllers, middleware e Blade",
+          "curriculum": {
+            "group": "TI-25",
+            "id": "laravel-mvc-middleware",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Rota",
+                  "text": "Associa método HTTP e caminho a ação."
+                },
+                {
+                  "term": "Middleware",
+                  "text": "Intercepta requisição ou resposta, por exemplo autenticação."
+                },
+                {
+                  "term": "Controller",
+                  "text": "Coordena caso de uso, delegando regras e persistência."
+                },
+                {
+                  "term": "Blade",
+                  "text": "Template; {{ expressão }} escapa saída HTML por padrão. {!! !!} não escapa."
+                }
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Fluxo de requisição Laravel",
+              "steps": [
+                {
+                  "label": "HTTP",
+                  "detail": "Cliente envia método e caminho."
+                },
+                {
+                  "label": "Rota e middleware",
+                  "detail": "Localizam ação e verificam condições."
+                },
+                {
+                  "label": "Controller e serviços",
+                  "detail": "Executam caso de uso."
+                },
+                {
+                  "label": "Resposta",
+                  "detail": "HTML ou JSON."
+                }
+              ],
+              "explanation": [
+                "Middleware depende da configuração. MVC separa responsabilidades."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "Route::get('/licencas', [LicencaController::class, 'index'])\n    ->middleware('auth');"
+            },
+            {
+              "type": "warning",
+              "text": "Autenticação não substitui autorização por recurso."
+            }
+          ],
+          "id": "d11-1-2"
+        }
+      ]
+    },
+    {
+      "id": "mod-d11-2",
+      "title": "Persistência e ferramentas",
+      "sections": [
+        {
+          "title": "Eloquent, relacionamentos, migrations e transações",
+          "curriculum": {
+            "group": "TI-25",
+            "id": "laravel-eloquent-migrations",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Eloquent",
+                  "text": "ORM que representa registros por modelos; hasMany e belongsTo expressam relação um-para-muitos e inversa."
+                },
+                {
+                  "term": "Migration",
+                  "text": "Evolui esquema versionado. Seeder popula dados."
+                },
+                {
+                  "term": "N+1",
+                  "text": "Consulta inicial seguida de consulta por registro para relação. Eager loading com with pode reduzir repetição."
+                },
+                "Transações agrupam operações que devem confirmar ou reverter juntas. Validação e restrições continuam necessárias."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "$licencas = Licenca::with('solicitante')->get();\nDB::transaction(function () use ($dados) {\n    Licenca::create($dados);\n    // operações relacionadas\n});"
+            },
+            {
+              "type": "example",
+              "situation": "Exibir 100 licenças com solicitante.",
+              "steps": [
+                "Uma consulta lista licenças.",
+                "Lazy loading pode fazer mais uma por licença.",
+                "with carrega relacionados antecipadamente; relação simples costuma precisar de duas consultas."
+              ],
+              "conclusion": "Eager loading reduz N+1; quantidade depende da relação."
+            },
+            {
+              "type": "warning",
+              "text": "ORM não dispensa validação; raw SQL concatenado pode introduzir injeção."
+            }
+          ],
+          "id": "d11-2-1"
+        },
+        {
+          "title": "Composer, Artisan, PHPUnit e Pest",
+          "curriculum": {
+            "group": "TI-25",
+            "id": "laravel-composer-testes",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Composer",
+                  "text": "Gerenciador de dependências. composer.json declara restrições; composer.lock registra versões resolvidas. install usa lock quando presente; update resolve e atualiza."
+                },
+                {
+                  "term": "Artisan",
+                  "text": "CLI Laravel para migrate, make:model, test."
+                },
+                {
+                  "term": "PHPUnit",
+                  "text": "Framework de testes, assertions, casos e suítes."
+                },
+                {
+                  "term": "Pest",
+                  "text": "Framework construído sobre PHPUnit com sintaxe expressiva."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "public function test_pagina_exige_login(): void\n{\n    $response = $this->get('/licencas');\n    $response->assertRedirect('/login');\n}"
+            },
+            {
+              "type": "example",
+              "situation": "Reproduzir dependências no CI.",
+              "steps": [
+                "Versione composer.json e composer.lock da aplicação.",
+                "Execute composer install.",
+                "Execute testes e migrations em ambiente isolado."
+              ],
+              "conclusion": "Lock favorece reprodutibilidade."
+            },
+            {
+              "type": "warning",
+              "text": "Redirecionamento pressupõe rota web de login configurada; API pode responder 401."
+            }
+          ],
+          "id": "d11-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FURB — edital IMA",
+      "url": "https://concursos.furb.br/informacoes/584"
+    },
+    {
+      "label": "PHP — manual",
+      "url": "https://www.php.net/manual/pt_BR/"
+    },
+    {
+      "label": "Laravel — documentação",
+      "url": "https://laravel.com/docs"
+    },
+    {
+      "label": "Composer — documentação",
+      "url": "https://getcomposer.org/doc/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — 4 questões autorais",
+      "href": "questoes-ima-2026-12-11.html"
+    }
+  ]
+}

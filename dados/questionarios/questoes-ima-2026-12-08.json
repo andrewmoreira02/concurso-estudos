@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-08",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 08 — ITIL 4 e gestão de serviços de TI",
+  "topic": "ITIL 4",
+  "questions": [
+    {
+      "id": "ima-itil-1-q1",
+      "prompt": "Sistema tem função exigida mas falha na disponibilidade acordada. Qual aspecto está deficiente?",
+      "options": {
+        "a": "Utilidade",
+        "b": "Garantia",
+        "c": "Demanda",
+        "d": "Portfólio"
+      },
+      "correct": "b",
+      "kind": "autoral",
+      "explanation": "Garantia é adequação ao uso, incluindo disponibilidade.",
+      "distractors": {
+        "a": "Função presente.",
+        "c": "Demanda não é atributo de qualidade.",
+        "d": "Não é atributo em questão."
+      }
+    },
+    {
+      "id": "ima-itil-1-q2",
+      "prompt": "Qual é uma das quatro dimensões?",
+      "options": {
+        "a": "Governança",
+        "b": "Engajar",
+        "c": "Parceiros e fornecedores",
+        "d": "Melhoria contínua"
+      },
+      "correct": "c",
+      "kind": "autoral",
+      "explanation": "Parceiros e fornecedores é uma dimensão.",
+      "distractors": {
+        "a": "Componente SVS.",
+        "b": "Atividade da cadeia.",
+        "d": "Componente SVS e prática."
+      }
+    },
+    {
+      "id": "ima-itil-2-q1",
+      "prompt": "Qual prática restaura rapidamente um serviço interrompido?",
+      "options": {
+        "a": "Incidentes",
+        "b": "Problemas",
+        "c": "Níveis de serviço",
+        "d": "Fornecedores"
+      },
+      "correct": "a",
+      "kind": "autoral",
+      "explanation": "Incidentes priorizam restauração.",
+      "distractors": {
+        "b": "Investiga causas.",
+        "c": "Trata níveis acordados.",
+        "d": "Trata fornecimento."
+      }
+    },
+    {
+      "id": "ima-itil-2-q2",
+      "prompt": "Em 30 dias de medição contínua sem exclusões, qual tolerância em minutos corresponde a SLA 99,5%?",
+      "options": {
+        "a": "43,2",
+        "b": "120",
+        "c": "432",
+        "d": "216"
+      },
+      "correct": "d",
+      "kind": "autoral",
+      "explanation": "43.200 × 0,005 = 216.",
+      "distractors": {
+        "a": "0,1%.",
+        "b": "Não corresponde a 0,5%.",
+        "c": "1%."
+      }
+    }
+  ]
+}

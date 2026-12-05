@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-10",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 10 — Python 3, estruturas, funções e geradores",
+  "topic": "Python 3",
+  "questions": [
+    {
+      "id": "ima-python-1-q1",
+      "prompt": "Após a=[1]; b=a; b.append(2), qual valor de a?",
+      "options": {
+        "a": "[1]",
+        "b": "[1, 2]",
+        "c": "[2]",
+        "d": "None"
+      },
+      "correct": "b",
+      "kind": "autoral",
+      "explanation": "Ambos apontam para mesma lista.",
+      "distractors": {
+        "a": "Objeto compartilhado.",
+        "c": "append não substitui conteúdo.",
+        "d": "a continua apontando para lista."
+      }
+    },
+    {
+      "id": "ima-python-1-q2",
+      "prompt": "Por que evitar lista mutável como argumento padrão quando cada chamada deve criar lista própria?",
+      "options": {
+        "a": "Listas proibidas",
+        "b": "Parâmetros globais",
+        "c": "Padrão avaliado na definição e compartilhado",
+        "d": "Listas imutáveis"
+      },
+      "correct": "c",
+      "kind": "autoral",
+      "explanation": "Objeto padrão é reutilizado.",
+      "distractors": {
+        "a": "Listas permitidas.",
+        "b": "Parâmetros locais.",
+        "d": "Listas mutáveis."
+      }
+    },
+    {
+      "id": "ima-python-2-q1",
+      "prompt": "Qual palavra suspende gerador e produz valor?",
+      "options": {
+        "a": "yield",
+        "b": "raise",
+        "c": "pass",
+        "d": "del"
+      },
+      "correct": "a",
+      "kind": "autoral",
+      "explanation": "yield produz e suspende.",
+      "distractors": {
+        "b": "Exceção.",
+        "c": "Operação vazia.",
+        "d": "Remove vínculo ou elemento."
+      }
+    },
+    {
+      "id": "ima-python-2-q2",
+      "prompt": "@d sobre def f() equivale conceitualmente a qual atribuição?",
+      "options": {
+        "a": "d = f()",
+        "b": "f = d()",
+        "c": "f = f(d)",
+        "d": "f = d(f)"
+      },
+      "correct": "d",
+      "kind": "autoral",
+      "explanation": "Decorador recebe f original e resultado é vinculado a f.",
+      "distractors": {
+        "a": "Chama f.",
+        "b": "Não passa f.",
+        "c": "Chama f, não d."
+      }
+    }
+  ]
+}
