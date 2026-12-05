@@ -9,7 +9,7 @@ async function init(){
  catch{host.append(el('p','ce-coverage-error','Não foi possível carregar a matriz. Consulte o edital oficial no portal FURB.'));return;}
  host.append(el('p','ce-coverage-eyebrow','IMA-SC · Analista de Informática · FURB · 14/02/2027 · 60 questões'));
  host.append(el('h2','', 'Cobertura do IMA — Anexo V por matéria'));
- host.append(el('p','', 'Matriz do cargo de Analista de Informática (ANA), inclusive matérias comuns e legislação ambiental específica ANA. “Desenvolvido” indica material existente, nunca leitura comprovada, retenção ou acerto. Os 66 agrupamentos cobrem os eixos do Anexo V; não substituem a conferência de cada dispositivo do edital e das retificações. Não confunda a legislação ambiental do grupo ANF com a do cargo ANA.'));
+ host.append(el('p','', 'Matriz do cargo de Analista de Informática (ANA), inclusive matérias comuns e legislação ambiental específica ANA. “Desenvolvido” indica material existente, nunca leitura comprovada, retenção ou acerto. Os agrupamentos mapeiam provisoriamente os eixos do Anexo V; não substituem a conferência de cada dispositivo do edital e das retificações. Não confunda a legislação ambiental do grupo ANF com a do cargo ANA.'));
  const sources=el('p','ce-coverage-sources');
  for(const [url,label] of [[data.source.official,'Edital e retificações FURB'],[data.source.pdf,'Anexo V no PDF oficial do IMA/SC']]){
   const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a,' · ');
@@ -32,6 +32,8 @@ async function init(){
  const sections=[];
  for(const area of data.areas){
    const section=el('section','ce-coverage-area');const h=el('h3','',area.label+' · '+area.questions+' questões');section.append(h);
+   const areaCounts=area.topics.reduce((acc,t)=>(acc[t.depth]=(acc[t.depth]||0)+1,acc),{});
+   section.append(el('p','ce-coverage-count',area.topics.length+' grupos: '+(areaCounts.desenvolvido||0)+' desenvolvidos, '+(areaCounts.parcial||0)+' parciais, '+(areaCounts.lacuna||0)+' lacunas. Cobertura editorial, não aprendizagem.'));
    const table=el('table','ce-coverage-table'),thead=el('thead'),header=el('tr');
    for(const head of ['Edital','Cobertura','Aula / verificação'])header.append(el('th','',head));
    thead.append(header);table.append(thead);
