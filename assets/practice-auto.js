@@ -128,7 +128,12 @@ function questionElement(q,index){
  const adapted=q.kind==='adaptada';
  const legend=el('legend','Questão '+(index+1)+' · '+(subjects[q.subject]||q.subject)+' — '+q.prompt);
  f.append(legend);
- if(adapted){
+ if(q.generated){
+   const source=el('p',q.kind==='autoral'?'Questão autoral de reserva.':q.kind+' · '+q.source.bank+' · '+q.source.year+' · '+q.source.role+' · '+q.source.question);
+   if(q.source?.url){const a=el('a',' Fonte');a.href=q.source.url;a.rel='noopener noreferrer';a.target='_blank';source.append(a);}
+   if(q.source?.answer_key_url){const a=el('a',' Gabarito oficial');a.href=q.source.answer_key_url;a.rel='noopener noreferrer';a.target='_blank';source.append(a);}
+   f.append(source);
+ }else if(adapted){
    const source=el('div','','ce-original-source');
    source.append(el('strong','Adaptação de tema de prova '+q.source.bank+' '+q.source.year+' · '+(q.source.role||'Analista de Sistemas')+' · questão '+q.source.question_number));
    source.append(el('p','Questão adaptada, com enunciado e todas as alternativas nesta página. O gabarito desta versão foi conferido separadamente e não é a letra obrigatoriamente igual à prova histórica.'));
@@ -143,7 +148,7 @@ function questionElement(q,index){
    if(refs.childNodes.length)source.append(refs);
    f.append(source);
  }else f.append(el('p','Questão autoral de reserva, com enunciado e alternativas completos.'));
- for(const k of adapted?['a','b','c','d','e']:['a','b','c','d']){
+ for(const k of q.generated?Object.keys(q.options).sort():adapted?['a','b','c','d','e']:['a','b','c','d']){
    const label=el('label');
    const input=document.createElement('input');input.type='radio';input.name=q.id;input.value=k;input.required=true;
    label.append(input,el('span',k.toUpperCase()+'. '+q.options[k]));f.append(label);
@@ -372,6 +377,91 @@ function openReview(task){
  stage.append(quiz);
  stage.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+/* Diagnóstico e simulado de leitura: usa apenas registros locais e o banco publicado. */
+let dailyPool=[],dailyFailures=0;
+async function loadDailyPool(){
+ const daily=(config.adaptive_study?.lessons||[]).filter(l=>l.daily&&l.subjects?.ima);
+ const results=await Promise.allSettled(daily.map(async l=>{
+  const get=async url=>{const r=await fetch(root+url,{cache:'no-store'});if(!r.ok)throw Error(url);return r.json();};
+  const lesson=await get('dados/aulas-diarias/'+l.id+'.json');
+  const sections=(lesson.modules||[]).flatMap(m=>m.sections||[]).map(s=>s.id);
+  const paths=(lesson.questions||[]).map(q=>q.href).filter(h=>/^questoes-[a-z0-9-]+\.html$/.test(h));
+  const data=await Promise.all(paths.map(h=>get('dados/questionarios/'+h.replace(/\.html$/,'.json'))));
+  return data.flatMap(d=>d.exam==='ima'&&Array.isArray(d.questions)?d.questions.filter(q=>{
+   const k=Object.keys(q.options||{}).sort().join('');
+   return !q.annulled&&!(q.blocks||[]).length&&/^[a-zA-Z0-9_-]{1,60}$/.test(q.id||'')&&['abcd','abcde'].includes(k)&&k.includes(q.correct)&&typeof q.prompt==='string'&&typeof q.explanation==='string'&&['autoral','adaptada','real'].includes(q.kind)&&subjects[d.subject==='mixed'?q.subject:d.subject]&&(q.kind==='autoral'||(q.source?.bank&&/^https:\/\//.test(q.source.url||'')&&(q.kind!=='real'||/^https:\/\//.test(q.source.answer_key_url||''))));
+  }).map(q=>({...q,subject:d.subject==='mixed'?q.subject:d.subject,topic:d.topic,lesson:l.id,sections,href:'aulas/'+d.id+'.html',exams:['ima'],whyWrong:Object.entries(q.distractors||{}).map(([k,v])=>k.toUpperCase()+': '+v).join(' | '),generated:true})):[]);
+ }));
+ dailyFailures=results.filter(x=>x.status==='rejected').length;
+ const byId=new Map();for(const x of results)if(x.status==='fulfilled')for(const q of x.value)if(!byId.has(q.id))byId.set(q.id,q);
+ dailyPool=[...byId.values()];
+}
+function dailyRead(q){
+ const v=parse('ce_lesson_read_v1:'+q.lesson,{});
+ return q.sections.length>0&&Array.isArray(v.read)&&q.sections.every(s=>v.read.includes(s));
+}
+function imaEvidence(){
+ const sessions=[...new Map(logs().filter(s=>s.exam==='ima').map(s=>[s.id,s])).values()];
+ const attempts=new Map(),topics=new Map(),byId=new Map(dailyPool.map(q=>[q.id,q]));
+ for(const s of sessions){
+  const wrong=new Set(Array.isArray(s.wrongQuestionIds)?s.wrongQuestionIds:[]);
+  const key=s.subject+'|'+s.topic;
+  const t=topics.get(key)||{subject:s.subject,topic:s.topic,valid:0,errors:0,sessions:0};
+  t.valid+=s.valid;t.errors+=s.valid-s.correct;t.sessions++;topics.set(key,t);
+  for(const id of new Set(Array.isArray(s.questionIds)?s.questionIds:[])){
+   const a=attempts.get(id)||{count:0,errors:0};a.count++;if(wrong.has(id))a.errors++;attempts.set(id,a);
+  }
+ }
+ return {attempts,topics:[...topics.values()],byId};
+}
+function renderDiagnostic(){
+ const host=document.getElementById('ce-ima-diagnostic');if(!host)return;
+ host.replaceChildren(el('h2','Diagnóstico de dificuldades · IMA'));
+ const {attempts,topics,byId}=imaEvidence();
+ host.append(el('p','Somente sessões enviadas para o IMA. Erros recorrentes indicam necessidade de revisão; não diagnosticam a causa nem comprovam domínio.'));
+ const ranked=topics.filter(t=>t.errors>0).sort((a,b)=>b.errors-a.errors||b.valid-a.valid);
+ if(!ranked.length){host.append(el('p',topics.length?'Nenhum erro nas sessões válidas registradas. A ausência de erro não comprova retenção.':'Ainda não há sessões IMA registradas.'));return;}
+ const list=el('ul');for(const t of ranked.slice(0,8))list.append(el('li',t.topic+' — '+t.errors+' erro(s) em '+t.valid+' respostas válidas; '+t.sessions+' sessão(ões).'));
+ host.append(list);
+ const repeat=[...attempts].filter(([id,a])=>a.errors>=2).sort((a,b)=>b[1].errors-a[1].errors);
+ if(repeat.length){host.append(el('h3','Questões com erro repetido'));const ul=el('ul');for(const [id,a] of repeat.slice(0,8)){const q=byId.get(id);const li=el('li',(q?.topic||id)+' — '+a.errors+' erros em '+a.count+' envios registrados.');if(q){const link=el('a',' Rever questões do tema');link.href=q.href;li.append(' ',link);}ul.append(li);}host.append(ul);}
+}
+function adaptiveSelection(pool,size,weights,evidence){
+ const order=Object.keys(weights);const sum=Object.values(weights).reduce((a,b)=>a+b,0);if(!sum)return [];
+ const quotas=order.map(subject=>({subject,n:Math.floor(size*weights[subject]/sum),r:size*weights[subject]/sum%1}));
+ let extra=size-quotas.reduce((n,q)=>n+q.n,0);for(const q of [...quotas].sort((a,b)=>b.r-a.r))if(extra-->0)q.n++;
+ const rank=q=>q.kind==='autoral'?2:q.source?.bank==='FURB'?0:1;
+ const selected=[];
+ for(const {subject,n} of quotas){
+  const a=pool.filter(q=>q.subject===subject).sort((x,y)=>{
+   const ax=evidence.attempts.get(x.id)||{count:0,errors:0},ay=evidence.attempts.get(y.id)||{count:0,errors:0};
+   return Number(ay.errors>=2)-Number(ax.errors>=2)||rank(x)-rank(y)||Number(ax.count>0)-Number(ay.count>0)||ay.errors-ax.errors||x.id.localeCompare(y.id);
+  });
+  selected.push(...a.slice(0,n));
+ }
+ return selected;
+}
+function mountAdaptivePractice(){
+ const host=document.getElementById('ce-ima-adaptive');if(!host)return;
+ host.replaceChildren(el('h2','Simulado adaptativo · IMA'));
+ host.append(el('p','Treino de até 10 questões, distribuídas pelos pesos do edital. Prioriza erros repetidos, questões de fonte FURB e itens inéditos; não completa cotas com matérias fora do peso. Somente questões de aulas diárias integralmente marcadas Lido por padrão. Itens com elementos visuais ficam nas páginas originais.'));
+ if(dailyFailures)host.append(el('p',dailyFailures+' aula(s) com banco indisponível; a seleção é parcial.'));
+ const stage=el('div');const controls=el('div',undefined,'button-bar');
+ for(const [label,all] of [['Montar com aulas lidas',false],['Diagnóstico de todo o banco diário',true]]){
+  const b=el('button',label,'ui-btn');b.type='button';b.addEventListener('click',()=>{
+   const labels={'Tecnologia da Informação':'ti','Conhecimentos Específicos (TI)':'ti','Português':'portugues','Raciocínio Lógico-Matemático':'rlm','Administração Pública':'adm','Legislação Ambiental':'legislacao'};
+   const weights=Object.fromEntries((config.exams?.ima?.subjects||[]).filter(([k,n])=>labels[k]&&Number.isFinite(n)&&n>0).map(([k,n])=>[labels[k],n]));
+   const pool=dailyPool.filter(q=>all||dailyRead(q));
+   const items=adaptiveSelection(pool,10,weights,imaEvidence());stage.replaceChildren();
+   if(!items.length){stage.append(el('p','Nenhuma questão elegível. Marque as subseções lidas ou escolha o diagnóstico de todo o banco diário.'));return;}
+   stage.append(el('p',items.length+' de 10 questões disponíveis nesta seleção. '+(items.length<10?'Cotas incompletas: ainda faltam questões elegíveis em uma ou mais disciplinas. ':'')+(all?'Diagnóstico inclui assuntos ainda não lidos. ':'')+'Seleção não equivale a prova completa da banca.'));
+   stage.append(buildForm(items,'ima','Simulado adaptativo IMA','Banco diário publicado; procedência por questão'));
+  });controls.append(b);
+ }
+ host.append(controls,stage);
+}
+
 async function renderReview(){
  const stage=document.getElementById('reviewAutoList');
  if(!stage)return;
@@ -387,7 +477,7 @@ async function init(){
  const practice=document.querySelector('[data-ce-practice]');
  const reviews=document.getElementById('reviewAutoList');
  if(!practice&&!reviews)return;
- try{await load();if(practice)await renderPractice();if(reviews){await renderReview();listen();}}
+ try{await load();if(practice)await renderPractice();if(reviews){await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){await loadDailyPool();renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
  catch(error){
    const stage=practice||reviews;
    stage?.replaceChildren(el('p','Não foi possível carregar as questões: '+error.message+'. O progresso salvo não foi alterado.'));
