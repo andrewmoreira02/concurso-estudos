@@ -58,7 +58,7 @@ function render(){
  host.replaceChildren(el("h2","Progresso do edital · IMA"));
  if(exam!=="ima"){para("Sem indicador curricular configurado para o concurso prioritário. Consulte o planejamento.");return;}
  const lessons=config.adaptive_study.lessons,availability=read("ce_available_days_v1",[]);
- const days=Array.isArray(availability)?[...new Set(availability.filter(x=>Number.isInteger(x)&&x>=0&&x<7))]:[];
+ const days=Array.isArray(availability)?[...new Set(availability.filter(x=>Number.isInteger(x)&&x>=0&&x<7))].sort((a,b)=>a-b):[];
  const api=window.CECurriculum,values=api.readings(curriculum),normalized={};
  for(const [id,entries] of curriculum.byLesson)for(const m of new Set(entries.map(u=>u.module)))normalized[exam+':'+id+':'+m]=entries.filter(u=>u.module===m).every(u=>values.get(u.lesson)?.has(u.section));
  const daily=calcDaily(lessons,normalized,exam,date),groups=groupStats(matrix,lessons,normalized,exam),effort=api.stats(curriculum,values),stats={...groups,total:effort.total,confirmed:effort.done};
@@ -96,9 +96,20 @@ function render(){
  if(remaining)detailPara("Ritmo necessário: "+((stats.total-stats.confirmed)/remaining).toFixed(2).replace(".",",")+" minutos de teoria estimada por dia disponível (aproximação).");
  else if(stats.confirmed<stats.total)detailPara("Prazo teórico esgotado ou sem dias disponíveis; replanejar.");
  const key="ce_curriculum_pace_reading_observations_v2:"+exam;
- const signature=JSON.stringify(["reading-effort-v2",stats.total,[...curriculum.units.values()].map(u=>[u.id,u.minutes,u.group]),days,start,target]);
+ const unitSignature=[...curriculum.units.values()].map(u=>[u.id,u.minutes,u.group]).sort((a,b)=>a[0].localeCompare(b[0]));
+ const signature=JSON.stringify(["reading-effort-v2",stats.total,unitSignature,days,start,target]);
  let history=read(key,{signature,observations:[]});
- if(history?.signature!==signature||!Array.isArray(history?.observations))history={signature,observations:[]};
+ // A publicação de uma unidade adicional não apaga a série anterior se orçamento,
+ // calendário e unidades já existentes permanecerem semanticamente compatíveis.
+ function compatible(previous){
+  try{
+   const [version,total,units,oldDays,oldStart,oldTarget]=JSON.parse(previous);
+   const current=new Map(unitSignature.map(u=>[u[0],JSON.stringify(u)]));
+   return version==="reading-effort-v2"&&total===stats.total&&JSON.stringify(oldDays)===JSON.stringify(days)&&oldStart===start&&oldTarget===target&&Array.isArray(units)&&units.every(u=>current.get(u[0])===JSON.stringify(u));
+  }catch{return false;}
+ }
+ if(!Array.isArray(history?.observations)||(!compatible(history?.signature)&&history?.signature!==signature))history={signature,observations:[]};
+ else history.signature=signature;
  history.observations=history.observations.filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o?.date||"")&&o.date<date&&Number.isInteger(o.count)&&o.count>=0&&o.count<=stats.total).slice(-89);
  history.observations.push({date,count:stats.confirmed});
  try{localStorage.setItem(key,JSON.stringify(history));}catch{}
