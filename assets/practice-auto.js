@@ -298,7 +298,19 @@ function getTasks(){
  return tasks.sort((a,b)=>a.finished-b.finished||a.date.localeCompare(b.date)||b.session.valid-b.session.correct);
 }
 function pickFor(task){
- const s=task.session;const rank=q=>q.kind!=='adaptada'?3:s.exam==='casan'?(q.source?.bank==='Instituto AOCP'?0:1):(q.source?.bank==='FURB'?0:1);
+ const s=task.session;
+ // Questões diárias: retomar exatamente o conteúdo em que houve erro, sem
+ // misturar questões de TI de assuntos diferentes nem importar notas CASAN.
+ if(s.exam==='ima'){
+  const wrong=new Set(Array.isArray(s.wrongQuestionIds)?s.wrongQuestionIds:[]);
+  const missed=dailyPool.filter(q=>q.subject===s.subject&&wrong.has(q.id));
+  if(missed.length){
+   const topics=new Set(missed.map(q=>q.topic));
+   const related=dailyPool.filter(q=>q.subject===s.subject&&topics.has(q.topic)&&!wrong.has(q.id));
+   return [...missed,...related].slice(0,4);
+  }
+ }
+ const rank=q=>q.kind!=='adaptada'?3:s.exam==='casan'?(q.source?.bank==='Instituto AOCP'?0:1):(q.source?.bank==='FURB'?0:1);
  const all=bank.questions.filter(q=>q.exams.includes(s.exam)&&q.subject===s.subject)
  .sort((a,b)=>rank(a)-rank(b));
  const topic=norm(s.topic);
@@ -425,7 +437,7 @@ function renderDiagnostic(){
  const list=el('ul');for(const t of ranked.slice(0,8))list.append(el('li',t.topic+' — '+t.errors+' erro(s) em '+t.valid+' respostas válidas; '+t.sessions+' sessão(ões).'));
  host.append(list);
  const repeat=[...attempts].filter(([id,a])=>a.errors>=2).sort((a,b)=>b[1].errors-a[1].errors);
- if(repeat.length){host.append(el('h3','Questões com erro repetido'));const ul=el('ul');for(const [id,a] of repeat.slice(0,8)){const q=byId.get(id);const li=el('li',(q?.topic||id)+' — '+a.errors+' erros em '+a.count+' envios registrados.');if(q){const link=el('a',' Rever questões do tema');link.href=q.href;li.append(' ',link);}ul.append(li);}host.append(ul);}
+ if(repeat.length){host.append(el('h3','Questões com erro repetido'));const ul=el('ul');for(const [id,a] of repeat.slice(0,8)){const q=byId.get(id);const li=el('li',(q?.topic||id)+' — '+a.errors+' erros em '+a.count+' envios registrados.');if(q){const link=el('a',' Rever questões do tema');link.href=q.href;li.append(' ',link);const theory=el('a',' Retomar teoria');theory.href='aulas/'+q.lesson+'.html';li.append(' · ',theory);}ul.append(li);}host.append(ul);}
 }
 function adaptiveSelection(pool,size,weights,evidence){
  const order=Object.keys(weights);const sum=Object.values(weights).reduce((a,b)=>a+b,0);if(!sum)return [];
