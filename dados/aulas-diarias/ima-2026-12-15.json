@@ -50,6 +50,12 @@
             {
               "type": "warning",
               "text": "async não torna código bloqueante automaticamente não bloqueante. Não armazene dados sensíveis em logs de requisição."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Pydantic pode converter string numérica em inteiro em modo permissivo; se o contrato exigir inteiro JSON sem coerção, configure validação estrita. Quantidade positiva exige restrição adicional. Dependências FastAPI permitem aplicar controles de autenticação e autorização."
+              ]
             }
           ]
         },
@@ -116,6 +122,12 @@
             {
               "type": "tip",
               "text": "makemigrations escreve o plano; migrate aplica."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "QuerySet preguiçoso geralmente executa consulta somente quando avaliado. Para ForeignKey ou OneToOne, select_related é frequentemente adequado; para relações reversas um-para-muitos ou muitos-para-muitos, prefetch_related é apropriado. Verifique a quantidade de consultas."
+              ]
             }
           ]
         }
@@ -189,6 +201,12 @@
             {
               "type": "warning",
               "text": "flush não equivale a commit. Uma Session que falhou pode precisar de rollback antes de continuar."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Use uma Session por unidade de trabalho, fechando-a ao terminar. Um bloco session.begin() confirma na saída normal e reverte em exceção. Engine fornece infraestrutura de conexões; Session acompanha o estado de persistência."
+              ]
             }
           ]
         },
@@ -231,6 +249,12 @@
             {
               "type": "tip",
               "text": "Fixture prepara; parametrize multiplica casos; assert verifica."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Fixture com yield permite preparação e limpeza após o teste. Parametrização avalia várias entradas com o mesmo corpo de teste. Testes de integração devem verificar também contrato HTTP e efeitos persistidos."
+              ]
             }
           ]
         }
@@ -261,7 +285,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — autorais identificadas",
+      "label": "Questionário diário — 8 questões autorais",
       "href": "questoes-ima-2026-12-15.html"
     }
   ]

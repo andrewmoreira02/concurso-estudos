@@ -85,6 +85,78 @@
       },
       "kind": "autoral",
       "id": "ima-d14-q4"
+    },
+    {
+      "id": "ima-aud-14-1-v1",
+      "prompt": "Uma API aceita quantidade inteira e estritamente positiva. O modelo tem apenas quantidade: int. O que falta?",
+      "options": {
+        "a": "Template HTML",
+        "b": "Restrição de valor maior que zero",
+        "c": "Migration Django",
+        "d": "Substituir ASGI por SQL"
+      },
+      "correct": "b",
+      "explanation": "O tipo inteiro não exclui zero ou negativos; declare a regra de domínio.",
+      "distractors": {
+        "a": "Não impõe regra de valor.",
+        "c": "Não é requisito do FastAPI.",
+        "d": "São tecnologias distintas."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-14-2-v1",
+      "prompt": "Qual estratégia Django é adequada para carregar antecipadamente uma coleção reversa de itens de várias vistorias?",
+      "options": {
+        "a": "prefetch_related",
+        "b": "makemigrations",
+        "c": "runserver",
+        "d": "select_related para qualquer relação um-para-muitos"
+      },
+      "correct": "a",
+      "explanation": "prefetch_related busca relações e associa os resultados, sendo adequado a coleções.",
+      "distractors": {
+        "b": "Gera migrations.",
+        "c": "Inicia servidor.",
+        "d": "select_related é voltado a relações de valor único."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-14-3-v1",
+      "prompt": "Uma Session SQLAlchemy executou flush, mas ocorreu exceção antes do commit. Qual ação trata a transação?",
+      "options": {
+        "a": "Assumir confirmação",
+        "b": "Criar outro Engine",
+        "c": "Executar rollback da transação não confirmada",
+        "d": "Ignorar a exceção"
+      },
+      "correct": "c",
+      "explanation": "Flush sincroniza operações na transação; rollback desfaz operações não confirmadas.",
+      "distractors": {
+        "a": "Flush não confirma.",
+        "b": "Não confirma outra transação.",
+        "d": "Compromete a unidade de trabalho."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-14-4-v1",
+      "prompt": "Fixture Pytest abre um recurso que deve ser fechado depois do teste. Qual padrão é adequado?",
+      "options": {
+        "a": "Apenas pytest.mark.parametrize",
+        "b": "Deixar recurso aberto",
+        "c": "Executar migrate em produção",
+        "d": "Fixture com yield e limpeza após yield"
+      },
+      "correct": "d",
+      "explanation": "Pytest executa teardown após yield quando a preparação chega ao yield.",
+      "distractors": {
+        "a": "Parametriza entradas.",
+        "b": "Vaza recursos.",
+        "c": "Produção não é ambiente de teste."
+      },
+      "kind": "autoral"
     }
   ]
 }
