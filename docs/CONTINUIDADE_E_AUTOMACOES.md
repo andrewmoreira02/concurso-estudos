@@ -626,3 +626,7 @@ As aulas 01–05 conservam suas auditorias anteriores (contador 1), mas entram e
 
 ## 06/12/2026 — Comando Faça e reservas paralelas
 - A regra vigente está em `AGENTS.md` e `docs/REGRA_AUDITORIA_PARALELA.md`: comando manual isolado Faça = cinco auditorias integradas; rotina horária = uma. Ambos usam `dados/auditoria-aulas.json`, campo `parallel_audit`, sem redefinir contadores. Reservar atomicamente via SHA, excluir leases alheios, retomar checkpoints livres, publicar sobre HEAD com ref sem force e lock global para integração; concluir via CAS idempotente. `scripts/auditoria-paralela.mjs` implementa transformações de estado e `scripts/verificar-auditoria-paralela.mjs` testa o rodízio. Nenhum progresso pessoal ou auditoria foi alterado por esta configuração. A exclusividade depende de todos agentes seguirem o protocolo; teste de concorrência remota ainda não confirmado.
+
+### 06/12/2026 — Retomada da auditoria integrada 07–10
+- Redes, ITIL 4, Java e Python: 18 subseções aprofundadas, 20 questões autorais novas; 36 questões no total (12/8/8/8), duas vinculadas a cada subseção. IDs antigos e gabaritos preservados; autorais sem atribuição de banca. Pesquisa de provas FURB não validou caderno e gabarito final para novos itens equivalentes nesta rodada.
+- HTMLs gerados a partir das fontes canônicas; catálogo e agenda sincronizados com os IDs dos questionários. Contadores sujeitos ao aceite de testes mobile, navegação, quiz e deploy. Nenhum dado privado alterado.
