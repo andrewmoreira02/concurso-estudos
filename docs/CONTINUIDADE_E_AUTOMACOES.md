@@ -564,3 +564,10 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 
 ## 05/12/2026 — Rodada manual 4 de 5: aulas 33–37
 - Cinco aulas, 20 subseções e 20 questões, duas adaptações FURB 2025 bloco 02 (55, 80) e 18 autorais. SQL avançado, APIs e eventos, gestão de serviços/projetos, Português ortografia e morfologia, sintaxe e semântica. Geradores compartilhados executados; matriz preliminar 52 desenvolvidos, 14 parciais. Orçamento total preservado; CI/deploy pendentes. Progresso pessoal não publicado nem alterado.
+
+
+## 05/12/2026 — Rodada manual 5 de 5: aulas 38–42
+- Cinco novas aulas diárias e cinco conjuntos de quatro questões autorais identificadas. Lógica proposicional; dedução, regularidades e raciocínio espacial/temporal; Constituição Federal; processo administrativo federal e orçamento público; Código Ambiental catarinense e IMA. Fontes legais oficiais citadas nos JSONs. Não atribuir itens autorais à FURB; curadoria continua pendente.
+- Catálogo com 42 aulas; 59 grupos desenvolvidos, 7 parciais e nenhuma lacuna integral na matriz preliminar de 66 grupos. Isso não comprova verticalização integral ou domínio. Orçamento total estimado preservado. Os sete grupos parciais continuam na prioridade de aprofundamento; conferir vínculo curricular do bloco constitucional de ingresso e responsabilidade estatal antes de considerar auditoria concluída.
+- Commit cdd51e5d44306812a7cd4095fdeba35a16ce02d1 confirmado em main; geradores aprovados no run 47599690768. Auditorias mobile e deploy Pages ainda não confirmados. Nenhum progresso pessoal publicado ou alterado.
+- Consolidação das cinco passadas manuais: 25 aulas adicionais (18–42), 101 questões nos 25 conjuntos, 100 subseções se confirmadas pelos JSONs gerados. Total de 42 aulas. Não inferir leitura ou avaliação pelo calendário. Próximo foco editorial: completar os sete grupos parcialmente desenvolvidos e realizar auditoria atômica e correção mobile.
