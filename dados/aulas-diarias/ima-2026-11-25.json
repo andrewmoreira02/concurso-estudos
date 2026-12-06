@@ -285,7 +285,8 @@
               "type": "text",
               "paragraphs": [
                 "INNER JOIN mantém pares de linhas que satisfazem a condição de junção; LEFT JOIN mantém todas as linhas da tabela à esquerda, preenchendo com NULL as colunas à direita quando não houver correspondência. A condição deve descrever a relação correta; omiti-la pode produzir um produto cartesiano.",
-                "Quando há várias linhas correspondentes, a junção aumenta o número de linhas. Por isso a contagem posterior deve ser feita com consciência: COUNT(o.id) conta ordens, COUNT(*) em LEFT JOIN conta inclusive a linha do cliente sem ordem."
+                "Quando há várias linhas correspondentes, a junção aumenta o número de linhas. Por isso a contagem posterior deve ser feita com consciência: COUNT(o.id) conta ordens, COUNT(*) em LEFT JOIN conta inclusive a linha do cliente sem ordem.",
+                "RIGHT JOIN preserva todas as linhas da direita, mesmo sem correspondência à esquerda. FULL OUTER JOIN preserva as linhas sem par de ambos os lados, além das correspondências; preenche as colunas ausentes com NULL. Exemplo: A(id) contém 1 e 2, B(id) contém 2 e 3. Na junção por igualdade, INNER retorna (2,2); LEFT retorna também (1,NULL); RIGHT retorna também (NULL,3); FULL retorna os três pares. CROSS JOIN combina todas as linhas de A com todas as linhas de B, sem condição de igualdade. A ordem das linhas não é garantida sem ORDER BY."
               ]
             },
             {
