@@ -72,6 +72,12 @@
             {
               "type": "tip",
               "text": "1.1 texto; 2 frames sobre TCP; 3 QUIC sobre UDP."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "HTTP/2 usa HPACK para compressão de campos de cabeçalho; HTTP/3 usa QPACK. A multiplexação HTTP/2 sobre TCP mantém dependência da entrega ordenada da conexão; QUIC reduz bloqueio entre streams, embora compartilhe mecanismos de controle de congestionamento."
+              ]
             }
           ]
         },
@@ -140,6 +146,12 @@
             {
               "type": "tip",
               "text": "SFTP via SSH; FTPS via TLS; NTP ajusta tempo."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "FTP ativo e passivo diferem em quem inicia a conexão de dados; modo passivo é comum atrás de NAT. SFTP usa SSH e não os canais de controle e dados do FTP. NTP sincroniza relógios, não arquivos."
+              ]
             }
           ]
         }
@@ -265,6 +277,12 @@
                 "Aplique política explícita de acesso e teste tráfego permitido e negado."
               ],
               "conclusion": "A VLAN isola broadcast; o firewall controla comunicação autorizada."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Um trunk 802.1Q transporta múltiplas VLANs; uma porta access normalmente atende uma VLAN. Comunicação entre VLANs exige encaminhamento de camada 3. Política explícita restringe fluxos autorizados; VLAN não cifra dados."
+              ]
             }
           ]
         },
@@ -320,6 +338,12 @@
             {
               "type": "warning",
               "text": "Capture somente tráfego autorizado; dados pessoais e credenciais podem aparecer em arquivos de captura."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "tcpdump e Wireshark podem observar SYN, SYN-ACK e ACK numa conexão TCP. Confirmar o handshake TCP não comprova TLS nem resposta da aplicação. Filtros de captura BPF e filtros de exibição Wireshark usam sintaxes diferentes."
+              ]
             }
           ]
         }
@@ -366,7 +390,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — 1 adaptadas FURB e 3 autorais",
+      "label": "Questionário diário — 8 questões: 1 adaptação FURB e 7 autorais",
       "href": "questoes-ima-2026-12-16.html"
     }
   ]

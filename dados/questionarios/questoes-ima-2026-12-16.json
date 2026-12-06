@@ -94,6 +94,78 @@
       },
       "kind": "autoral",
       "id": "ima-d15-q4"
+    },
+    {
+      "id": "ima-aud-15-1-v1",
+      "prompt": "Qual associação entre versões HTTP e compressão de campos está correta?",
+      "options": {
+        "a": "HTTP/2 usa QPACK; HTTP/3 usa HPACK",
+        "b": "HTTP/2 usa HPACK; HTTP/3 usa QPACK",
+        "c": "Ambas usam FTP",
+        "d": "HTTP/3 não permite compressão"
+      },
+      "correct": "b",
+      "explanation": "HPACK é usado em HTTP/2; QPACK foi projetado para HTTP/3.",
+      "distractors": {
+        "a": "Associações invertidas.",
+        "c": "FTP é outro protocolo.",
+        "d": "HTTP/3 usa QPACK."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-15-2-v1",
+      "prompt": "Qual afirmação diferencia SFTP e FTPS?",
+      "options": {
+        "a": "SFTP usa SSH; FTPS protege FTP com TLS",
+        "b": "Ambos usam NTP",
+        "c": "FTPS não usa criptografia",
+        "d": "SFTP é FTP passivo sem autenticação"
+      },
+      "correct": "a",
+      "explanation": "SFTP opera sobre SSH; FTPS acrescenta TLS ao FTP.",
+      "distractors": {
+        "b": "NTP sincroniza tempo.",
+        "c": "TLS protege tráfego.",
+        "d": "SFTP não é modo passivo do FTP."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-15-3-v1",
+      "prompt": "Duas VLANs devem comunicar-se somente por política de acesso autorizada. Qual solução atende?",
+      "options": {
+        "a": "Ligar portas no mesmo switch",
+        "b": "Desativar segmentação",
+        "c": "Roteamento inter-VLAN com filtragem apropriada",
+        "d": "Habilitar somente NTP"
+      },
+      "correct": "c",
+      "explanation": "Encaminhamento de camada 3 permite comunicação; filtragem restringe fluxos.",
+      "distractors": {
+        "a": "Não cria roteamento por si só.",
+        "b": "Remove separação.",
+        "d": "Não controla comunicação."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-15-4-v1",
+      "prompt": "Uma captura autorizada mostra conclusão do handshake TCP na porta 443. Qual conclusão é sustentada?",
+      "options": {
+        "a": "Certificado TLS está necessariamente válido",
+        "b": "Aplicação retornou 200",
+        "c": "DNS está necessariamente correto",
+        "d": "Conexão TCP estabelecida; TLS e aplicação ainda precisam ser verificados"
+      },
+      "correct": "d",
+      "explanation": "Handshake TCP comprova o transporte, não as etapas posteriores.",
+      "distractors": {
+        "a": "TLS é posterior ao TCP.",
+        "b": "Nenhuma resposta HTTP foi indicada.",
+        "c": "A captura não demonstra resolução DNS."
+      },
+      "kind": "autoral"
     }
   ]
 }
