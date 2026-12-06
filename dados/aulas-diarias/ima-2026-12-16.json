@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-16",
+  "date": "2026-12-16",
+  "title": "Aula 15 — Protocolos e segurança de redes",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 minutos de teoria e exemplos; 15 de recuperação e prática. Ajuste à disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d15-1",
+      "title": "Protocolos de aplicação e transporte seguro",
+      "sections": [
+        {
+          "id": "d15-1-1",
+          "title": "HTTP/1.1, HTTP/2, HTTP/3 e HTTPS",
+          "curriculum": {
+            "group": "TI-06",
+            "id": "http-versoes-tls",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "HTTP define semântica de requisições e respostas, não depende de uma única representação no fio. HTTP/1.1 permite conexões persistentes e representação textual do cabeçalho. HTTP/2 usa frames binários, multiplexação de streams e compressão HPACK, normalmente sobre TCP.",
+                "HTTP/3 utiliza QUIC sobre UDP, com TLS 1.3 integrado e fluxos independentes. A perda de um pacote pode bloquear dados do mesmo fluxo, mas não exige bloquear todos os fluxos de uma conexão como a entrega ordenada TCP. UDP não torna HTTP/3 não confiável: QUIC implementa entrega confiável para seus streams.",
+                "HTTPS é HTTP protegido por TLS (ou QUIC com TLS integrado). O cliente verifica cadeia de confiança, nome do servidor, validade e políticas de certificado; o servidor prova posse da chave correspondente. TLS proporciona confidencialidade, integridade e autenticação do servidor em configuração típica. SSL antigo é obsoleto."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Comparação de transporte",
+              "headers": [
+                "Versão",
+                "Transporte típico",
+                "Multiplexação"
+              ],
+              "rows": [
+                [
+                  "HTTP/1.1",
+                  "TCP; TLS com HTTPS",
+                  "Não multiplexa streams como HTTP/2"
+                ],
+                [
+                  "HTTP/2",
+                  "TCP; normalmente TLS",
+                  "Streams binários"
+                ],
+                [
+                  "HTTP/3",
+                  "QUIC sobre UDP",
+                  "Streams QUIC"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um navegador baixa 20 recursos de um portal, e um pacote de dados se perde.",
+              "steps": [
+                "Em HTTP/2 sobre uma conexão TCP, a entrega em ordem pode atrasar dados de streams diferentes.",
+                "Em HTTP/3, a recuperação do fluxo afetado não impõe a mesma dependência de ordenação TCP a todos os fluxos.",
+                "Compare latência, qualidade de rede e configuração antes de afirmar que uma versão será sempre mais rápida."
+              ],
+              "conclusion": "O ganho de QUIC está na arquitetura de transporte, não na ausência de confiabilidade."
+            },
+            {
+              "type": "warning",
+              "text": "TLS não prova que o aplicativo é seguro, nem elimina SQL injection ou falhas de autorização."
+            },
+            {
+              "type": "tip",
+              "text": "1.1 texto; 2 frames sobre TCP; 3 QUIC sobre UDP."
+            }
+          ]
+        },
+        {
+          "id": "d15-1-2",
+          "title": "FTP, SFTP, SSH e NTP",
+          "curriculum": {
+            "group": "TI-06",
+            "id": "ftp-sftp-ssh-ntp",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "FTP tradicional separa canal de controle e canal de dados; por padrão não protege credenciais e conteúdo com criptografia. FTPS adiciona TLS ao FTP. SFTP é um protocolo de transferência de arquivos sobre SSH, não uma simples versão do FTP com uma letra acrescentada.",
+                "SSH fornece comunicação autenticada e criptografada para administração remota e outros serviços. A autenticação do servidor por chave de host deve ser verificada; a identidade do cliente pode usar chaves ou outros métodos. A porta TCP 22 é convencional, não obrigatória.",
+                "NTP sincroniza relógios pela rede, normalmente UDP 123. Sincronização correta permite ordenar eventos, validar certificados e apoiar auditoria. NTP não é sistema de autorização; NTS pode adicionar proteção criptográfica quando suportado."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Portas convencionais",
+              "headers": [
+                "Serviço",
+                "Porta",
+                "Proteção típica"
+              ],
+              "rows": [
+                [
+                  "FTP controle",
+                  "TCP 21",
+                  "Não criptografado por padrão"
+                ],
+                [
+                  "SSH / SFTP",
+                  "TCP 22",
+                  "SSH"
+                ],
+                [
+                  "NTP",
+                  "UDP 123",
+                  "Depende da configuração"
+                ],
+                [
+                  "HTTPS",
+                  "TCP 443 / UDP 443",
+                  "TLS ou QUIC/TLS"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Dois servidores registram o mesmo incidente; o relógio do segundo está 4 minutos adiantado.",
+              "steps": [
+                "Compare timestamps e fuso; não conclua causalidade só pela ordem aparente.",
+                "Sincronize fontes de tempo confiáveis e monitore desvio.",
+                "Correlacione eventos com identificador de requisição e horário UTC."
+              ],
+              "conclusion": "Relógios coerentes são essenciais para diagnóstico e auditoria, mas não substituem correlação."
+            },
+            {
+              "type": "warning",
+              "text": "SFTP e FTPS não são sinônimos; trocar a porta não substitui proteção criptográfica."
+            },
+            {
+              "type": "tip",
+              "text": "SFTP via SSH; FTPS via TLS; NTP ajusta tempo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-d15-2",
+      "title": "Segmentação e diagnóstico",
+      "sections": [
+        {
+          "id": "d15-2-1",
+          "title": "VLAN, firewall, proxy, WAF e VPN",
+          "curriculum": {
+            "group": "TI-07",
+            "id": "vlan-firewall-vpn",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "VLAN separa domínios de broadcast logicamente na camada de enlace. Tráfego entre VLANs requer roteamento, sujeito a políticas; VLAN não equivale a criptografia. IEEE 802.1Q identifica VLANs em enlaces que transportam múltiplas VLANs.",
+                "Firewall filtra tráfego segundo regras, estados e, em algumas tecnologias, aplicações. WAF foca requisições de aplicações web, podendo detectar padrões maliciosos; não substitui firewall de rede nem correção do código. Proxy direto intermedeia clientes; proxy reverso intermedeia serviços publicados.",
+                "VPN cria canal lógico protegido entre pontos ou usuários. IPsec protege tráfego IP e pode operar em modo túnel ou transporte; OpenVPN utiliza mecanismos TLS para estabelecer túneis. VPN não dá autorização universal nem substitui autenticação de aplicações."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Separação de portal público e dados internos",
+              "steps": [
+                {
+                  "label": "Internet",
+                  "detail": "Requisições públicas"
+                },
+                {
+                  "label": "Proxy reverso / WAF",
+                  "detail": "Inspeção HTTP e encaminhamento"
+                },
+                {
+                  "label": "VLAN da aplicação",
+                  "detail": "Serviço web com políticas próprias"
+                },
+                {
+                  "label": "Firewall interno",
+                  "detail": "Permite apenas tráfego necessário"
+                },
+                {
+                  "label": "VLAN de dados",
+                  "detail": "Banco não exposto diretamente"
+                }
+              ],
+              "explanation": [
+                "A defesa em profundidade reduz exposição, mas cada serviço continua responsável por autenticação e autorização."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um servidor administrativo deve aceitar SSH apenas de uma estação de gestão autorizada.",
+              "steps": [
+                "Defina política de entrada padrão restritiva e confirme a origem da estação.",
+                "Crie exceção limitada ao endereço autorizado, protocolo TCP e porta 22.",
+                "Revise regras anteriores e teste acesso permitido e negado de forma controlada."
+              ],
+              "conclusion": "O escopo de origem, destino, protocolo e porta importa; uma regra isolada não corrige permissões amplas preexistentes."
+            },
+            {
+              "type": "warning",
+              "text": "Não aplique regras de firewall em produção sem plano de acesso alternativo e teste autorizado."
+            },
+            {
+              "type": "tip",
+              "text": "VLAN segmenta; firewall filtra; WAF inspeciona web; VPN protege o túnel."
+            }
+          ]
+        },
+        {
+          "id": "d15-2-2",
+          "title": "ICMP, Wireshark, tcpdump e investigação de falhas",
+          "curriculum": {
+            "group": "TI-07",
+            "id": "icmp-captura-diagnostico",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "ICMP carrega mensagens de controle e diagnóstico na camada de rede. Echo request/reply é usado por ping; ICMP também pode indicar destinos inalcançáveis e tempo excedido. Bloqueio de echo não prova indisponibilidade do serviço.",
+                "tcpdump captura pacotes segundo interface e filtros BPF; Wireshark analisa pacotes e oferece filtros de captura e de exibição distintos. Captura criptografada pode mostrar endereços, portas e metadados sem revelar automaticamente o conteúdo TLS.",
+                "Para investigar falha, delimite a origem, verifique resolução DNS, rota, conexão de transporte, negociação TLS e resposta de aplicação. Colete somente tráfego autorizado e minimize dados sensíveis."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "ping -c 3 192.0.2.10\n# Captura autorizada em laboratório:\ntcpdump -ni eth0 'host 192.0.2.10 and tcp port 443'\n# Filtro de exibição Wireshark:\n# ip.addr == 192.0.2.10 && tcp.port == 443"
+            },
+            {
+              "type": "example",
+              "situation": "O DNS resolve corretamente, mas a conexão TCP 443 não completa.",
+              "steps": [
+                "Verifique rota e política de firewall.",
+                "Observe se há tentativa de SYN e resposta SYN-ACK na captura autorizada.",
+                "Se não houver resposta, investigue filtragem, serviço desligado ou rota; não atribua causa única sem evidência."
+              ],
+              "conclusion": "A sequência de evidências reduz hipóteses sem adivinhar o ponto de falha."
+            },
+            {
+              "type": "warning",
+              "text": "Um ping bem-sucedido não confirma HTTPS operacional; um ping bloqueado não prova que HTTPS falhou."
+            },
+            {
+              "type": "tip",
+              "text": "DNS → rota → transporte → TLS → aplicação."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V, p. 60",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "HTTP Semantics RFC 9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110"
+    },
+    {
+      "label": "HTTP/2 RFC 9113",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113"
+    },
+    {
+      "label": "HTTP/3 RFC 9114",
+      "url": "https://www.rfc-editor.org/rfc/rfc9114"
+    },
+    {
+      "label": "QUIC RFC 9000",
+      "url": "https://www.rfc-editor.org/rfc/rfc9000"
+    },
+    {
+      "label": "SSH RFC 4251",
+      "url": "https://www.rfc-editor.org/rfc/rfc4251"
+    },
+    {
+      "label": "NTP RFC 5905",
+      "url": "https://www.rfc-editor.org/rfc/rfc5905"
+    },
+    {
+      "label": "Wireshark",
+      "url": "https://www.wireshark.org/docs/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questões da aula — 1 adaptadas FURB e 3 autorais",
+      "href": "questoes-ima-2026-12-16.html"
+    }
+  ]
+}
