@@ -118,15 +118,23 @@
         {
           "id": "TI-06",
           "title": "HTTP/1.1, HTTP/2, HTTP/3, TLS/SSL, FTP/SFTP, SSH e NTP",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/seguranca.html#seg-3-1",
               "label": "APIs e segurança"
+            },
+            {
+              "href": "aulas/ima-2026-12-16.html#d15-1-1",
+              "label": "HTTP/1.1, HTTP/2, HTTP/3 e HTTPS"
+            },
+            {
+              "href": "aulas/ima-2026-12-16.html#d15-1-2",
+              "label": "FTP, SFTP, SSH e NTP"
             }
           ],
-          "note": "HTTPS/REST aparecem, porém HTTP/3, SFTP, SSH, NTP e comparação de versões carecem de estudo.",
-          "practice": null,
+          "note": "Aula 15 explica versões HTTP, TLS e serviços, com tabela e exemplos; aprofundamentos e curadoria FURB continuam possíveis.",
+          "practice": "aulas/questoes-ima-2026-12-16.html",
           "effort_minutes": 110
         },
         {
@@ -137,10 +145,18 @@
             {
               "href": "aulas/seguranca.html#seg-1-2",
               "label": "Defesas de rede"
+            },
+            {
+              "href": "aulas/ima-2026-12-16.html#d15-2-1",
+              "label": "VLAN, firewall, WAF, proxy e VPN"
+            },
+            {
+              "href": "aulas/ima-2026-12-16.html#d15-2-2",
+              "label": "ICMP, Wireshark e tcpdump"
             }
           ],
-          "note": "Conceitos de defesa presentes, mas configuração e diagnóstico não tratados de modo sistemático.",
-          "practice": null,
+          "note": "Aula 15 cobre conceitos e diagnóstico com exemplos; faltam aprofundamentos de configuração, protocolos de VPN e filtros.",
+          "practice": "aulas/questoes-ima-2026-12-16.html",
           "effort_minutes": 140
         },
         {
@@ -423,7 +439,7 @@
         {
           "id": "TI-23",
           "title": "Java 11+, concorrência, Streams, Spring Boot/Data JPA/Security, Hibernate, Maven, Gradle, JUnit e Mockito",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/algoritmos-oo.html#alg-2-1",
@@ -448,10 +464,26 @@
             {
               "href": "aulas/ima-2026-12-09.html#d09-2-2",
               "label": "Threads, race condition, synchronized e executores"
+            },
+            {
+              "href": "aulas/ima-2026-12-14.html#d13-1-1",
+              "label": "Spring Boot, IoC e MVC"
+            },
+            {
+              "href": "aulas/ima-2026-12-14.html#d13-1-2",
+              "label": "JPA, Hibernate e Data JPA"
+            },
+            {
+              "href": "aulas/ima-2026-12-14.html#d13-2-1",
+              "label": "Spring Security"
+            },
+            {
+              "href": "aulas/ima-2026-12-14.html#d13-2-2",
+              "label": "Maven, Gradle, JUnit e Mockito"
             }
           ],
-          "note": "Aula 09 cobre tipos, coleções, exceções, Streams e concorrência. Spring Boot/Data JPA/Security, Hibernate, Maven/Gradle e JUnit/Mockito pendentes.",
-          "practice": "aulas/questoes-ima-2026-12-09.html",
+          "note": "Aulas 09 e 13 desenvolvem os assuntos Java listados, com exemplos; aprofundar prática FURB e validar semanticamente a cobertura atômica.",
+          "practice": "aulas/questoes-ima-2026-12-14.html",
           "effort_minutes": 240
         },
         {
@@ -474,10 +506,26 @@
             {
               "href": "aulas/ima-2026-12-10.html#d10-2-2",
               "label": "Decoradores, closures, with e testes básicos"
+            },
+            {
+              "href": "aulas/ima-2026-12-15.html#d14-1-1",
+              "label": "FastAPI e ASGI"
+            },
+            {
+              "href": "aulas/ima-2026-12-15.html#d14-1-2",
+              "label": "Django MVT e ORM"
+            },
+            {
+              "href": "aulas/ima-2026-12-15.html#d14-2-1",
+              "label": "SQLAlchemy"
+            },
+            {
+              "href": "aulas/ima-2026-12-15.html#d14-2-2",
+              "label": "Pytest"
             }
           ],
-          "note": "Aula 10 cobre Python, estruturas, funções, decoradores, iteradores e geradores; introdução a Pytest. FastAPI, Django, SQLAlchemy e aprofundamento de testes pendentes.",
-          "practice": "aulas/questoes-ima-2026-12-10.html",
+          "note": "Aulas 10 e 14 desenvolvem Python, geradores/decoradores e frameworks; aprofundar orientação a objetos específica de Python e questões FURB. Não declarar cobertura integral.",
+          "practice": "aulas/questoes-ima-2026-12-15.html",
           "effort_minutes": 200
         },
         {
@@ -509,10 +557,27 @@
         {
           "id": "TI-26",
           "title": "IA generativa e LLMs, prompts zero/few-shot, chain-of-thought, JSON, prompt injection e LGPD",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Tópico novo do edital: requer conteúdo crítico de segurança, avaliação de respostas e privacidade.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-17.html#d16-1-1",
+              "label": "LLMs e alucinações"
+            },
+            {
+              "href": "aulas/ima-2026-12-17.html#d16-1-2",
+              "label": "Engenharia de prompts"
+            },
+            {
+              "href": "aulas/ima-2026-12-17.html#d16-2-1",
+              "label": "Saídas estruturadas"
+            },
+            {
+              "href": "aulas/ima-2026-12-17.html#d16-2-2",
+              "label": "Prompt injection, jailbreak, governança e LGPD"
+            }
+          ],
+          "note": "Aula 16 cobre os itens do grupo com exemplos, validação, privacidade e segurança; não equivale a domínio nem auditoria atômica.",
+          "practice": "aulas/questoes-ima-2026-12-17.html",
           "effort_minutes": 130
         },
         {
@@ -532,10 +597,27 @@
         {
           "id": "TI-28",
           "title": "Observabilidade: logs, métricas, traces, Prometheus, Grafana, ELK e LGTM",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Ausência de aula sobre sinais de observabilidade e stack de monitoramento.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-18.html#d17-1-1",
+              "label": "Logs, métricas e traces"
+            },
+            {
+              "href": "aulas/ima-2026-12-18.html#d17-1-2",
+              "label": "Prometheus e PromQL"
+            },
+            {
+              "href": "aulas/ima-2026-12-18.html#d17-2-1",
+              "label": "Grafana, ELK e LGTM"
+            },
+            {
+              "href": "aulas/ima-2026-12-18.html#d17-2-2",
+              "label": "Diagnóstico de logs e SLO"
+            }
+          ],
+          "note": "Aula 17 desenvolve os assuntos do grupo com exemplos e comandos; aprofundamentos e curadoria de novas questões permanecem possíveis.",
+          "practice": "aulas/questoes-ima-2026-12-18.html",
           "effort_minutes": 100
         },
         {
