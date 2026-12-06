@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-18",
+  "date": "2026-12-18",
+  "title": "Aula 17 — Observabilidade, Prometheus, Grafana, ELK e LGTM",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 minutos de teoria e exemplos; 20 de recuperação e prática. Ajuste à disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d17-1",
+      "title": "Sinais e indicadores",
+      "sections": [
+        {
+          "id": "d17-1-1",
+          "title": "Logs, métricas, traces e correlação",
+          "curriculum": {
+            "group": "TI-28",
+            "id": "observabilidade-sinais",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Monitoramento acompanha estados e indicadores conhecidos. Observabilidade é a capacidade de compreender o estado interno a partir de sinais externos, inclusive investigar situações não previstas. Os três sinais usuais são logs, métricas e traces; cada um oferece perspectivas diferentes.",
+                "Logs registram eventos discretos com contexto, timestamp e severidade. Métricas agregam valores numéricos ao longo do tempo. Traces acompanham uma requisição por serviços mediante spans, contexto e relações de causalidade. Correlacione sinais por serviço, tempo e identificador de trace.",
+                "Instrumentação deve coletar informação suficiente sem expor segredos ou dados pessoais. Amostragem reduz volume de traces; agregação reduz cardinalidade de métricas. Métricas não devem ter rótulos ilimitados como identificadores únicos de requisição."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Sinais",
+              "headers": [
+                "Sinal",
+                "Pergunta",
+                "Exemplo"
+              ],
+              "rows": [
+                [
+                  "Métrica",
+                  "Quanto e quando?",
+                  "Taxa de erros por minuto"
+                ],
+                [
+                  "Log",
+                  "O que aconteceu?",
+                  "Falha de validação registrada"
+                ],
+                [
+                  "Trace",
+                  "Onde ocorreu atraso?",
+                  "Span de consulta SQL de 700 ms"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Latência de uma API sobe de 100 ms para 800 ms no percentil 95.",
+              "steps": [
+                "A métrica mostra magnitude e início do desvio.",
+                "O trace indica que o maior tempo está no serviço de banco.",
+                "Os logs correlacionados mostram timeout; confirme a causa antes de corrigir."
+              ],
+              "conclusion": "Cada sinal reduz incerteza de uma forma diferente."
+            },
+            {
+              "type": "tip",
+              "text": "Métrica quantifica; log detalha; trace conecta etapas."
+            },
+            {
+              "type": "warning",
+              "text": "Não suponha que correlação temporal prova causalidade."
+            }
+          ]
+        },
+        {
+          "id": "d17-1-2",
+          "title": "Prometheus: séries temporais, tipos e PromQL",
+          "curriculum": {
+            "group": "TI-28",
+            "id": "prometheus-metricas",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Prometheus coleta métricas de alvos instrumentados por scraping periódico no modelo típico pull. Uma série temporal é identificada pelo nome da métrica e conjunto de labels. Exporters expõem métricas de sistemas que não possuem instrumentação própria.",
+                "Counter cresce monotonicamente entre reinicializações; gauge pode subir e descer. Histogram agrega observações em buckets e permite estimar quantis; summary pode calcular quantis no cliente e tem propriedades diferentes de agregação.",
+                "PromQL consulta séries temporais. rate estima taxa por segundo de crescimento de counters numa janela, tratando resets; não é adequado como interpretação geral de gauges. Alertmanager recebe alertas e pode agrupar, deduplicar, silenciar e encaminhar notificações."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "sum(rate(http_requests_total[5m]))\n# Taxa de erros HTTP 5xx:\nsum(rate(http_requests_total{status=~\"5..\"}[5m]))"
+            },
+            {
+              "type": "example",
+              "situation": "Em cinco minutos, um contador passa de 1000 a 1600 sem reinicialização.",
+              "steps": [
+                "A variação é 600 requisições.",
+                "Cinco minutos são 300 segundos.",
+                "Taxa média aproximada: 600 ÷ 300 = 2 requisições por segundo."
+              ],
+              "conclusion": "rate calcula taxa, não total acumulado; na prática considera amostras e extrapolação."
+            },
+            {
+              "type": "table",
+              "title": "Tipos de métricas",
+              "headers": [
+                "Tipo",
+                "Exemplo"
+              ],
+              "rows": [
+                [
+                  "Counter",
+                  "Total de requisições"
+                ],
+                [
+                  "Gauge",
+                  "Conexões ativas"
+                ],
+                [
+                  "Histogram",
+                  "Distribuição de latência"
+                ],
+                [
+                  "Summary",
+                  "Quantis calculados no cliente"
+                ]
+              ]
+            },
+            {
+              "type": "warning",
+              "text": "Não use ID de usuário, token ou URL irrestrita como label. Cardinalidade elevada aumenta custo e risco."
+            },
+            {
+              "type": "tip",
+              "text": "Counter acumula; gauge varia; histograma distribui."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-d17-2",
+      "title": "Plataformas e investigação",
+      "sections": [
+        {
+          "id": "d17-2-1",
+          "title": "Grafana, ELK e LGTM: responsabilidades",
+          "curriculum": {
+            "group": "TI-28",
+            "id": "stacks-observabilidade",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Grafana visualiza e consulta dados por fontes configuradas, produz dashboards e alertas; não substitui automaticamente o armazenamento das métricas e dos logs. Prometheus pode ser uma fonte de dados para Grafana.",
+                "ELK combina Elasticsearch para indexar e pesquisar dados, Logstash para processamento e transformação de eventos, e Kibana para exploração e visualização. Beats e agentes podem participar da coleta, mas não fazem parte das três letras originais.",
+                "LGTM reúne Loki para logs, Grafana para visualização, Tempo para traces e Mimir para armazenamento escalável de métricas compatíveis com Prometheus. OpenTelemetry padroniza instrumentação e exportação de telemetria; Collector recebe, processa e exporta sinais, não é por si só um armazenamento de longo prazo."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Ferramentas e papéis",
+              "headers": [
+                "Ferramenta",
+                "Papel principal"
+              ],
+              "rows": [
+                [
+                  "Elasticsearch",
+                  "Busca e indexação"
+                ],
+                [
+                  "Logstash",
+                  "Processamento de eventos"
+                ],
+                [
+                  "Kibana",
+                  "Exploração e visualização"
+                ],
+                [
+                  "Loki",
+                  "Logs"
+                ],
+                [
+                  "Grafana",
+                  "Painéis e alertas"
+                ],
+                [
+                  "Tempo",
+                  "Traces"
+                ],
+                [
+                  "Mimir",
+                  "Métricas em escala"
+                ]
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Pipeline de telemetria",
+              "steps": [
+                {
+                  "label": "Aplicação",
+                  "detail": "Instrumenta logs, métricas e spans"
+                },
+                {
+                  "label": "Collector/agente",
+                  "detail": "Recebe, transforma e encaminha"
+                },
+                {
+                  "label": "Backends",
+                  "detail": "Armazenam e permitem consultar sinais"
+                },
+                {
+                  "label": "Grafana",
+                  "detail": "Correlaciona painéis e alertas"
+                }
+              ],
+              "explanation": [
+                "A ferramenta de visualização e o backend de armazenamento exercem responsabilidades distintas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um serviço falha apenas em requisições que passam por dois microsserviços específicos.",
+              "steps": [
+                "Use trace distribuído para localizar spans lentos ou com erro.",
+                "Correlacione trace_id nos logs de Loki ou outro backend.",
+                "Compare métricas de erro e latência no período no Grafana."
+              ],
+              "conclusion": "A composição de sinais permite investigar dependências, não apenas visualizar gráficos."
+            },
+            {
+              "type": "warning",
+              "text": "LGTM não é sinônimo de ELK, e Grafana não é substituto universal de Prometheus."
+            },
+            {
+              "type": "tip",
+              "text": "Loki Logs; Grafana visualiza; Tempo Traces; Mimir Métricas."
+            }
+          ]
+        },
+        {
+          "id": "d17-2-2",
+          "title": "Diagnóstico de logs, SLI/SLO e alertas úteis",
+          "curriculum": {
+            "group": "TI-28",
+            "id": "observabilidade-diagnostico-slo",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "SLI é uma medida de serviço, como proporção de requisições bem-sucedidas. SLO é objetivo definido para o indicador em uma janela. SLA é compromisso formal, frequentemente com consequências acordadas. A meta não equivale ao valor medido.",
+                "Alertas úteis devem indicar sintomas relevantes e ações esperadas. Evite alertar por todo evento de log isolado; considere janela, volume e impacto. Em Linux, journalctl permite filtrar por unidade systemd e intervalo; grep -E utiliza expressões regulares estendidas e -i ignora diferenças de maiúsculas e minúsculas.",
+                "Proteja logs com controle de acesso e retenção. Não grave senhas, credenciais, tokens ou dados pessoais desnecessários. Normalize timestamps e confirme fuso horário antes de comparar registros."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "journalctl -u portal.service --since '09:00' --until '09:15' -o json\ngrep -Ei '(erro|falha)' /var/log/portal.log"
+            },
+            {
+              "type": "example",
+              "situation": "Em uma janela definida, ocorreram 9900 sucessos em 10000 requisições, com SLO de 99,5%.",
+              "steps": [
+                "SLI = 9900 ÷ 10000 × 100 = 99%.",
+                "O objetivo é 99,5%; houve 0,5 ponto percentual abaixo da meta.",
+                "A tolerância nessa amostra seria 50 falhas; ocorreram 100. Investigue impacto e causa."
+              ],
+              "conclusion": "Objetivo e indicador são distintos; SLA depende de acordo formal e janela contratada."
+            },
+            {
+              "type": "warning",
+              "text": "Não compare percentuais de janelas diferentes sem explicitar denominadores e critérios."
+            },
+            {
+              "type": "tip",
+              "text": "SLI mede; SLO estabelece meta; SLA formaliza compromisso."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V, p. 60",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Prometheus",
+      "url": "https://prometheus.io/docs/introduction/overview/"
+    },
+    {
+      "label": "Grafana",
+      "url": "https://grafana.com/docs/"
+    },
+    {
+      "label": "Elastic Stack",
+      "url": "https://www.elastic.co/docs/"
+    },
+    {
+      "label": "OpenTelemetry",
+      "url": "https://opentelemetry.io/docs/"
+    },
+    {
+      "label": "Grafana LGTM",
+      "url": "https://grafana.com/oss/"
+    },
+    {
+      "label": "journalctl",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questões da aula — 2 adaptadas FURB e 3 autorais",
+      "href": "questoes-ima-2026-12-18.html"
+    }
+  ]
+}
