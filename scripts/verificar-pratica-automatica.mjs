@@ -19,7 +19,15 @@ const server=createServer(async(req,res)=>{
   const url=new URL(req.url,'http://127.0.0.1');
   const file=resolve(root,'.'+decodeURIComponent(url.pathname));
   if(!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}
-  const bytes=await readFile(file);
+  let bytes=await readFile(file);
+  // Cenário histórico do sábado CASAN. Produção mantém IMA como prioridade.
+  if(url.pathname==='/dados/concursos.json'){
+    const cfg=JSON.parse(bytes.toString('utf8'));
+    if(!cfg.priority_windows.some(w=>w.exam==='casan'&&w.from<='2026-11-21'&&w.through>='2026-11-21')){
+      cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'casan',contest:'CASAN 2026 · AOCP',title:'CASAN — cenário histórico de teste',desc:'Fixture sintética de véspera.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local do teste'});
+    }
+    bytes=Buffer.from(JSON.stringify(cfg),'utf8');
+  }
   const type=extname(file)==='.js'?'text/javascript':extname(file)==='.json'?'application/json':extname(file)==='.css'?'text/css':'text/html';
   res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});
   res.end(bytes);
