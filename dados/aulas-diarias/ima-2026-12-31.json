@@ -42,6 +42,15 @@
             {
               "type": "warning",
               "text": "CD pode significar delivery ou deployment; leia o contexto."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "CAMS",
+                  "text": "Cultura envolve cooperação; automação reduz tarefas repetitivas; medição acompanha fluxo e estabilidade; compartilhamento dissemina aprendizados. Ferramentas por si sós não garantem cultura DevOps."
+                }
+              ]
             }
           ]
         },
@@ -100,6 +109,15 @@
             {
               "type": "warning",
               "text": "Cache não comprova que artefato foi aprovado."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Dependências",
+                  "text": "GitHub Actions permite dependências de jobs com needs; GitLab utiliza stages e needs. Em testes independentes iniciados simultaneamente, a duração é o máximo dos tempos, não sua soma. O artefato aprovado deve ser promovido de forma rastreável."
+                }
+              ]
             }
           ]
         }
@@ -160,6 +178,15 @@
             {
               "type": "warning",
               "text": "Não versionar state com segredos em repositório público."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Convergência",
+                  "text": "Terraform init prepara backend e dependências; plan mostra mudanças propostas; apply realiza alterações. Ansible usa inventário e playbooks. Módulos declarativos favorecem idempotência; alterações manuais podem produzir drift."
+                }
+              ]
             }
           ]
         },
@@ -193,6 +220,15 @@
             {
               "type": "warning",
               "text": "Blue-Green não significa necessariamente repartir tráfego gradualmente."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Métricas de rollout",
+                  "text": "Compare erros divididos pelo total de requisições de cada versão. Estabeleça limiar de promoção antes do rollout. Reverter aplicação não necessariamente reverte migrações ou efeitos externos."
+                }
+              ]
             }
           ]
         }

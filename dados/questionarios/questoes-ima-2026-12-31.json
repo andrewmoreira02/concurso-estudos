@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d27-q4"
+    },
+    {
+      "id": "ima-d27-integrada-1-v1",
+      "kind": "autoral",
+      "prompt": "Equipe automatiza deploy, mas oculta lições dos incidentes. Qual dimensão de CAMS é diretamente prejudicada?",
+      "options": {
+        "a": "Compilação",
+        "b": "Armazenamento",
+        "c": "Provisionamento",
+        "d": "Virtualização",
+        "e": "Compartilhamento"
+      },
+      "correct": "e",
+      "explanation": "Sharing envolve disseminar conhecimento e feedback.",
+      "distractors": {
+        "a": "Não é dimensão CAMS.",
+        "b": "Não é dimensão CAMS.",
+        "c": "É tarefa de infraestrutura.",
+        "d": "É técnica de infraestrutura."
+      }
+    },
+    {
+      "id": "ima-d27-integrada-2-v1",
+      "kind": "autoral",
+      "prompt": "Build leva 4 min; testes paralelos 3 e 7 min; deploy posterior 2 min. Sem filas, qual duração mínima?",
+      "options": {
+        "a": "9 min",
+        "b": "16 min",
+        "c": "13 min",
+        "d": "11 min",
+        "e": "7 min"
+      },
+      "correct": "c",
+      "explanation": "4 + max(3,7) + 2 = 13 min.",
+      "distractors": {
+        "a": "Ignora etapas.",
+        "b": "Soma testes paralelos.",
+        "d": "Desconsidera deploy.",
+        "e": "Conta só teste mais longo."
+      }
+    },
+    {
+      "id": "ima-d27-integrada-3-v1",
+      "kind": "autoral",
+      "prompt": "Ao reexecutar playbook declarativo, pacote já está no estado desejado. Qual resultado caracteriza idempotência?",
+      "options": {
+        "a": "Duplicar instalação",
+        "b": "Não alterar o estado",
+        "c": "Apagar inventário",
+        "d": "Criar nova máquina",
+        "e": "Ignorar falhas"
+      },
+      "correct": "b",
+      "explanation": "Repetir mantém o estado desejado.",
+      "distractors": {
+        "a": "Duplicação contraria idempotência.",
+        "c": "Inventário define alvos.",
+        "d": "Criar sempre gera novos efeitos.",
+        "e": "Idempotência não dispensa tratar falhas."
+      }
+    },
+    {
+      "id": "ima-d27-integrada-4-v1",
+      "kind": "autoral",
+      "prompt": "Canary: 8 erros em 200 requisições. Estável: 18 em 1.800. Qual diferença entre taxas?",
+      "options": {
+        "a": "10 p.p.",
+        "b": "1 p.p.",
+        "c": "4 p.p.",
+        "d": "3 p.p.",
+        "e": "26 p.p."
+      },
+      "correct": "d",
+      "explanation": "8/200 = 4%; 18/1800 = 1%; diferença 3 p.p.",
+      "distractors": {
+        "a": "Não se compara contagem bruta.",
+        "b": "1% é taxa estável.",
+        "c": "4% é taxa canary.",
+        "e": "26 é soma de erros."
+      }
     }
   ]
 }
