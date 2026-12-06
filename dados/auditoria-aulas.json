@@ -4,9 +4,9 @@
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
-      "count": 0,
+      "count": 1,
       "initial_order": 1,
-      "last_audit": null,
+      "last_audit": "2026-12-06",
       "history": [
         {
           "date": "2026-12-06",
@@ -21,6 +21,21 @@
           "commits": [
             "eb77f08415d8942375f41e248606f1bcab5c8418",
             "df001c0202748c037c2d8e3fe67e30d499ecad46"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "status": "corrigida",
+          "note": "Retomada da auditoria anterior: gerador, mobile e navegação aprovados no commit df001c0202748c037c2d8e3fe67e30d499ecad46; comparação até 214669e389a0b351bcf4169f606345eb3e7fde16 não alterou a aula 01 nem dependências didáticas; deploy Pages confirmado pelo run 47604300237. Acesso direto HTTP indisponível no ambiente; confirmação pelo workflow oficial.",
+          "runs": [
+            47603439108,
+            47603439077,
+            47603439099,
+            47604300237
+          ],
+          "commits": [
+            "df001c0202748c037c2d8e3fe67e30d499ecad46",
+            "214669e389a0b351bcf4169f606345eb3e7fde16"
           ]
         }
       ]
