@@ -26,7 +26,11 @@
               "paragraphs": [
                 "Monitoramento acompanha estados e indicadores conhecidos. Observabilidade é a capacidade de compreender o estado interno a partir de sinais externos, inclusive investigar situações não previstas. Os três sinais usuais são logs, métricas e traces; cada um oferece perspectivas diferentes.",
                 "Logs registram eventos discretos com contexto, timestamp e severidade. Métricas agregam valores numéricos ao longo do tempo. Traces acompanham uma requisição por serviços mediante spans, contexto e relações de causalidade. Correlacione sinais por serviço, tempo e identificador de trace.",
-                "Instrumentação deve coletar informação suficiente sem expor segredos ou dados pessoais. Amostragem reduz volume de traces; agregação reduz cardinalidade de métricas. Métricas não devem ter rótulos ilimitados como identificadores únicos de requisição."
+                "Instrumentação deve coletar informação suficiente sem expor segredos ou dados pessoais. Amostragem reduz volume de traces; agregação e seleção de labels podem reduzir cardinalidade de métricas. Métricas não devem ter rótulos ilimitados como identificadores únicos de requisição.",
+                {
+                  "term": "Correlação",
+                  "text": "Um span representa operação com duração e atributos; spans de um trace compartilham trace_id. Métricas detectam anomalias agregadas, enquanto logs e traces investigam requisições individuais. Ausência de trace amostrado não prova ausência de falha."
+                }
               ]
             },
             {
@@ -89,7 +93,11 @@
               "paragraphs": [
                 "Prometheus coleta métricas de alvos instrumentados por scraping periódico no modelo típico pull. Uma série temporal é identificada pelo nome da métrica e conjunto de labels. Exporters expõem métricas de sistemas que não possuem instrumentação própria.",
                 "Counter cresce monotonicamente entre reinicializações; gauge pode subir e descer. Histogram agrega observações em buckets e permite estimar quantis; summary pode calcular quantis no cliente e tem propriedades diferentes de agregação.",
-                "PromQL consulta séries temporais. rate estima taxa por segundo de crescimento de counters numa janela, tratando resets; não é adequado como interpretação geral de gauges. Alertmanager recebe alertas e pode agrupar, deduplicar, silenciar e encaminhar notificações."
+                "PromQL consulta séries temporais. rate estima taxa por segundo de crescimento de counters numa janela, tratando resets; não é adequado como interpretação geral de gauges. Alertmanager recebe alertas e pode agrupar, deduplicar, silenciar e encaminhar notificações.",
+                {
+                  "term": "PromQL",
+                  "text": "O p95 é um limiar abaixo do qual ficam aproximadamente 95% das observações. Em histogramas clássicos, histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))) estima p95 agregado. Quantis de summaries não devem ser simplesmente promediados entre instâncias."
+                }
               ]
             },
             {
@@ -162,7 +170,11 @@
               "paragraphs": [
                 "Grafana visualiza e consulta dados por fontes configuradas, produz dashboards e alertas; não substitui automaticamente o armazenamento das métricas e dos logs. Prometheus pode ser uma fonte de dados para Grafana.",
                 "ELK combina Elasticsearch para indexar e pesquisar dados, Logstash para processamento e transformação de eventos, e Kibana para exploração e visualização. Beats e agentes podem participar da coleta, mas não fazem parte das três letras originais.",
-                "LGTM reúne Loki para logs, Grafana para visualização, Tempo para traces e Mimir para armazenamento escalável de métricas compatíveis com Prometheus. OpenTelemetry padroniza instrumentação e exportação de telemetria; Collector recebe, processa e exporta sinais, não é por si só um armazenamento de longo prazo."
+                "LGTM reúne Loki para logs, Grafana para visualização, Tempo para traces e Mimir para armazenamento escalável de métricas compatíveis com Prometheus. OpenTelemetry padroniza instrumentação e exportação de telemetria; Collector recebe, processa e exporta sinais, não é por si só um armazenamento de longo prazo.",
+                {
+                  "term": "Backends",
+                  "text": "Loki indexa labels de streams e permite filtrar conteúdo durante consultas; não é equivalente à indexação textual do Elasticsearch. O Collector OpenTelemetry recebe, processa e exporta sinais para backends; não é o armazenamento de longo prazo por definição."
+                }
               ]
             },
             {
@@ -262,7 +274,11 @@
               "paragraphs": [
                 "SLI é uma medida de serviço, como proporção de requisições bem-sucedidas. SLO é objetivo definido para o indicador em uma janela. SLA é compromisso formal, frequentemente com consequências acordadas. A meta não equivale ao valor medido.",
                 "Alertas úteis devem indicar sintomas relevantes e ações esperadas. Evite alertar por todo evento de log isolado; considere janela, volume e impacto. Em Linux, journalctl permite filtrar por unidade systemd e intervalo; grep -E utiliza expressões regulares estendidas e -i ignora diferenças de maiúsculas e minúsculas.",
-                "Proteja logs com controle de acesso e retenção. Não grave senhas, credenciais, tokens ou dados pessoais desnecessários. Normalize timestamps e confirme fuso horário antes de comparar registros."
+                "Proteja logs com controle de acesso e retenção. Não grave senhas, credenciais, tokens ou dados pessoais desnecessários. Normalize timestamps e confirme fuso horário antes de comparar registros.",
+                {
+                  "term": "Orçamento de erros",
+                  "text": "SLO de 99,9% em 10.000 requisições elegíveis permite dez falhas; 25 falhas consomem 250% do orçamento. A janela e exclusões devem ser definidas antes da medição. Em journalctl, -p err..alert inclui o intervalo de prioridades, inclusive crit; -o json gera registros JSON separados por linha."
+                }
               ]
             },
             {
@@ -320,11 +336,19 @@
     {
       "label": "journalctl",
       "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    },
+    {
+      "label": "OpenTelemetry — sinais",
+      "url": "https://opentelemetry.io/docs/concepts/signals/"
+    },
+    {
+      "label": "Prometheus — histogramas e summaries",
+      "url": "https://prometheus.io/docs/practices/histograms/"
     }
   ],
   "questions": [
     {
-      "label": "Questões da aula — 2 adaptadas FURB e 3 autorais",
+      "label": "Questões da aula — 9 itens (2 adaptadas FURB; 7 autorais)",
       "href": "questoes-ima-2026-12-18.html"
     }
   ]

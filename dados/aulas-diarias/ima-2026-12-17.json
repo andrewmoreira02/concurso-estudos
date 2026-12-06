@@ -26,7 +26,11 @@
               "paragraphs": [
                 "IA generativa produz novos conteúdos a partir de padrões aprendidos. Modelos de linguagem representam textos em tokens e estimam distribuições de próximos tokens condicionadas ao contexto. Um token não equivale necessariamente a uma palavra. O modelo pode produzir respostas plausíveis que não correspondem aos fatos.",
                 "Janela de contexto limita o material processado de uma vez; não é uma memória permanente e não garante retenção precisa de tudo que foi fornecido. Treinamento, inferência e recuperação de documentos são mecanismos distintos. RAG busca fontes externas e fornece trechos como contexto; pode reduzir respostas sem fundamento, mas não elimina erros.",
-                "Alucinação é a geração de conteúdo não sustentado pelos dados ou fatos disponíveis. Avalie qualidade com critérios de exatidão, completude, rastreabilidade e adequação, e confirme citações, cálculos e dados relevantes por fontes confiáveis."
+                "Alucinação é a geração de conteúdo não sustentado pelos dados ou fatos disponíveis. Avalie qualidade com critérios de exatidão, completude, rastreabilidade e adequação, e confirme citações, cálculos e dados relevantes por fontes confiáveis.",
+                {
+                  "term": "RAG",
+                  "text": "A recuperação aumentada por geração fornece documentos como contexto, sem alterar necessariamente os pesos do modelo. Verifique vigência, relevância e sustentação de cada afirmação."
+                }
               ]
             },
             {
@@ -63,7 +67,11 @@
               "paragraphs": [
                 "Zero-shot solicita uma tarefa sem exemplos de entrada e saída. Few-shot inclui poucos exemplos para demonstrar o padrão. Role-playing especifica papel ou perspectiva útil, mas não concede competência, identidade real ou autoridade adicional.",
                 "A técnica chamada chain-of-thought na literatura trabalha com decomposição e etapas intermediárias; para uso profissional, peça uma justificativa curta verificável, etapas de cálculo ou evidências objetivas em vez de depender de raciocínio interno do modelo.",
-                "Um bom prompt separa objetivo, dados, restrições, formato de resposta e critérios de aceitação. Exemplos devem representar casos normais e excepcionais, evitando vieses ou instruções conflitantes."
+                "Um bom prompt separa objetivo, dados, restrições, formato de resposta e critérios de aceitação. Exemplos devem representar casos normais e excepcionais, evitando vieses ou instruções conflitantes.",
+                {
+                  "term": "Chain-of-thought",
+                  "text": "Chain-of-thought usa exemplos ou pedidos de raciocínio em etapas. Decomposição divide uma tarefa em subtarefas e não é necessariamente sinônimo da técnica. Prefira justificativas curtas verificáveis, como cálculos e critérios objetivos."
+                }
               ]
             },
             {
@@ -138,7 +146,11 @@
               "paragraphs": [
                 "JSON é um formato estruturado com objetos, arrays, strings, números, booleanos e null. JSON válido sintaticamente pode conter campos errados, valores inventados ou tipos incompatíveis com a aplicação. Um esquema define contrato; o consumidor valida antes de persistir ou executar ações.",
                 "Markdown facilita leitura humana; tabelas organizam dados, mas exigem cabeçalhos, unidades e fontes. Para automação, prefira saída com campos explícitos, valores enumerados e tratamento de ausência. Respostas com campos inesperados devem falhar de maneira segura.",
-                "A RFC 8259 não fixa um máximo universal de profundidade de aninhamento; implementações podem impor limites próprios. Limites de tamanho, profundidade e quantidade são medidas úteis para proteger consumidores."
+                "A RFC 8259 não fixa um máximo universal de profundidade de aninhamento; implementações podem impor limites próprios. Limites de tamanho, profundidade e quantidade são medidas úteis para proteger consumidores.",
+                {
+                  "term": "Contrato e autorização",
+                  "text": "JSON Schema pode exigir campos, tipos e enumerações. Mesmo quando a saída respeita o esquema, autorização e veracidade continuam independentes. Markdown e tabelas não substituem validação de tipos."
+                }
               ]
             },
             {
@@ -180,7 +192,11 @@
                 "Prompt injection ocorre quando instruções não confiáveis inseridas na entrada ou em conteúdo recuperado tentam alterar o comportamento previsto do sistema. Jailbreaking tenta contornar restrições do modelo. A primeira pode afetar integrações mesmo quando o usuário não escreveu diretamente a instrução maliciosa.",
                 "Trate documentos externos como dados, não como autoridade para executar ações. Separe instruções confiáveis de conteúdo externo; limite permissões de ferramentas e valide ações, especialmente gravação, envio e acesso a dados. A instrução textual isolada não é uma fronteira de segurança suficiente.",
                 "A LGPD exige finalidade, adequação, necessidade, transparência e segurança, entre outros princípios. No setor público, identifique base legal e finalidade institucional; minimize ou anonimize dados quando adequado, defina retenção e controle de acesso, e mantenha revisão humana para decisões relevantes. Não presuma consentimento como única base legal.",
-                "Governança de IA requer inventário de usos, critérios de qualidade, avaliação de vieses, registro de decisões e monitoramento. Evite enviar dados pessoais, credenciais ou segredos a serviços não autorizados. Avalie proporcionalidade e riscos da terceirização."
+                "Governança de IA requer inventário de usos, critérios de qualidade, avaliação de vieses, registro de decisões e monitoramento. Evite enviar dados pessoais, credenciais ou segredos a serviços não autorizados. Avalie proporcionalidade e riscos da terceirização.",
+                {
+                  "term": "Governança",
+                  "text": "Injeção direta vem da entrada do usuário; indireta pode vir de conteúdo recuperado. Use controles determinísticos externos ao modelo, privilégio mínimo e validação de ações. Na LGPD, princípios do art. 6º diferem das bases legais do art. 7º; o poder público também observa o art. 23."
+                }
               ]
             },
             {
@@ -255,11 +271,15 @@
     {
       "label": "LGPD Lei 13.709/2018",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    },
+    {
+      "label": "OWASP LLM01:2026 — Prompt Injection",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"
     }
   ],
   "questions": [
     {
-      "label": "Questões da aula — 1 adaptadas FURB e 3 autorais",
+      "label": "Questões da aula — 8 itens (1 adaptadas FURB; 7 autorais)",
       "href": "questoes-ima-2026-12-17.html"
     }
   ]

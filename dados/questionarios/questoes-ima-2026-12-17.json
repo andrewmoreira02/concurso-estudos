@@ -94,6 +94,86 @@
       },
       "kind": "autoral",
       "id": "ima-d16-q4"
+    },
+    {
+      "id": "ima-d16-audit-1-v1",
+      "prompt": "Um RAG encontra uma norma revogada e outra vigente. O modelo cita a revogada. Qual correção é adequada?",
+      "options": {
+        "a": "Aumentar temperatura",
+        "b": "Filtrar vigência e conferir evidência",
+        "c": "Trocar Markdown por JSON",
+        "d": "Aceitar a citação por ser fluente",
+        "e": "Aumentar tokens sem verificar documentos"
+      },
+      "correct": "b",
+      "explanation": "Recuperação textual não garante vigência; selecionar versões válidas e confirmar evidência trata a causa.",
+      "distractors": {
+        "a": "Temperatura não corrige a fonte.",
+        "c": "Formato não corrige vigência.",
+        "d": "Fluência não prova validade.",
+        "e": "Mais tokens não resolvem fonte revogada."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d16-audit-2-v1",
+      "prompt": "Três pares de exemplos são inseridos no prompt para classificar um novo documento. O que ocorre?",
+      "options": {
+        "a": "Fine-tuning obrigatório",
+        "b": "Zero-shot",
+        "c": "Few-shot no contexto, sem alteração obrigatória de pesos",
+        "d": "Autorização real concedida ao modelo",
+        "e": "Treinamento completo do LLM"
+      },
+      "correct": "c",
+      "explanation": "Os exemplos orientam a inferência em contexto.",
+      "distractors": {
+        "a": "Fine-tuning é outro processo.",
+        "b": "Zero-shot não inclui exemplos.",
+        "d": "Prompt não concede autorização.",
+        "e": "Exemplos não implicam retreinamento."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d16-audit-3-v1",
+      "prompt": "JSON válido contém status permitido e identificador de um processo que o usuário não pode acessar. Qual controle falta?",
+      "options": {
+        "a": "Autorização sobre o recurso",
+        "b": "Validação exclusivamente sintática",
+        "c": "Troca para tabela",
+        "d": "Remoção do status",
+        "e": "Mais exemplos no prompt"
+      },
+      "correct": "a",
+      "explanation": "Um identificador válido pode apontar para recurso não autorizado; valide permissões no servidor.",
+      "distractors": {
+        "b": "Sintaxe não verifica acesso.",
+        "c": "Formato não controla acesso.",
+        "d": "Status não define acesso ao recurso.",
+        "e": "Exemplos não são barreira de acesso."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d16-audit-4-v1",
+      "prompt": "Um órgão quer resumir documentos com dados pessoais por IA. Qual desenho é adequado?",
+      "options": {
+        "a": "Enviar tudo e apagar nomes depois",
+        "b": "Presumir consentimento como única base",
+        "c": "Confiar em promessa textual do modelo",
+        "d": "Definir finalidade e base legal, minimizar dados e restringir acesso",
+        "e": "Dispensar controles por se tratar de automação"
+      },
+      "correct": "d",
+      "explanation": "Fundamento legal, finalidade, minimização e controles de segurança devem ser definidos antes do tratamento.",
+      "distractors": {
+        "a": "Minimização deve anteceder o envio quando possível.",
+        "b": "Existem outras bases legais.",
+        "c": "Promessas não substituem controles.",
+        "e": "Automação não elimina obrigações."
+      },
+      "kind": "autoral"
     }
   ]
 }

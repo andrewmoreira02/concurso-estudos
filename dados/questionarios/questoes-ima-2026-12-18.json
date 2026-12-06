@@ -123,6 +123,86 @@
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       },
       "id": "ima-d17-q5"
+    },
+    {
+      "id": "ima-d17-audit-1-v1",
+      "prompt": "Como localizar uma requisição lenta sem multiplicar séries Prometheus por requisição?",
+      "options": {
+        "a": "Label trace_id em cada métrica",
+        "b": "Somente média de latência",
+        "c": "Correlacionar logs e spans por trace_id e limitar labels de métricas",
+        "d": "Usar senha como identificador",
+        "e": "Criar contador por evento"
+      },
+      "correct": "c",
+      "explanation": "Correlacionar os sinais preserva diagnóstico individual sem alta cardinalidade.",
+      "distractors": {
+        "a": "IDs únicos criam muitas séries.",
+        "b": "Média oculta caudas.",
+        "d": "Credenciais não devem ser registradas.",
+        "e": "Um contador por evento cria cardinalidade elevada."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d17-audit-2-v1",
+      "prompt": "Dois servidores expõem contadores. Qual consulta calcula taxa total por segundo nos últimos cinco minutos tratando resets por série?",
+      "options": {
+        "a": "sum(rate(http_requests_total[5m]))",
+        "b": "rate(sum(http_requests_total)[5m])",
+        "c": "sum(http_requests_total)",
+        "d": "avg(http_requests_total)",
+        "e": "count(http_requests_total)"
+      },
+      "correct": "a",
+      "explanation": "rate trata resets por série antes da soma.",
+      "distractors": {
+        "b": "Essa expressão não é um range selector válido e agregar antes perde resets individuais.",
+        "c": "Soma totais acumulados.",
+        "d": "Média dos totais não é taxa.",
+        "e": "Conta séries."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d17-audit-3-v1",
+      "prompt": "Qual associação LGTM oferece, na ordem, backend de traces, logs e métricas?",
+      "options": {
+        "a": "Grafana, Mimir, Loki",
+        "b": "Loki, Tempo, Grafana",
+        "c": "Mimir, Grafana, Tempo",
+        "d": "Elasticsearch, Logstash, Kibana",
+        "e": "Tempo, Loki, Mimir"
+      },
+      "correct": "e",
+      "explanation": "Tempo recebe traces, Loki logs e Mimir métricas. Grafana visualiza fontes.",
+      "distractors": {
+        "a": "Grafana é visualização e Mimir é métrica.",
+        "b": "Loki e Tempo estão invertidos.",
+        "c": "Mimir não é traces.",
+        "d": "ELK é outra pilha, voltada principalmente a logs."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d17-audit-4-v1",
+      "prompt": "Em 20.000 requisições, SLO 99,5% de sucesso, ocorreram 140 falhas. Qual leitura está correta?",
+      "options": {
+        "a": "SLI 99,5% e orçamento 140",
+        "b": "SLI 99,3%; orçamento 100 falhas excedido em 40",
+        "c": "SLI 0,7% e meta atingida",
+        "d": "Orçamento 200 falhas",
+        "e": "SLI 99,7% e meta atingida"
+      },
+      "correct": "b",
+      "explanation": "19.860/20.000 = 99,3%; 0,5% de 20.000 = 100; excesso de 40.",
+      "distractors": {
+        "a": "Confunde meta e medida.",
+        "c": "0,7% é taxa de falhas.",
+        "d": "200 equivale a 1%.",
+        "e": "Não decorre da contagem."
+      },
+      "kind": "autoral"
     }
   ]
 }
