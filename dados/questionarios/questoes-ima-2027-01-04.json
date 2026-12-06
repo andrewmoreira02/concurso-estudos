@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d29-q4"
+    },
+    {
+      "id": "ima-d29-integrada-1-v1",
+      "kind": "autoral",
+      "prompt": "Aplicação aumenta réplicas durante pico e reduz depois. Qual característica?",
+      "options": {
+        "a": "Backup",
+        "b": "Elasticidade",
+        "c": "Imutabilidade obrigatória",
+        "d": "Nuvem privada necessariamente",
+        "e": "Desconexão"
+      },
+      "correct": "b",
+      "explanation": "Ajuste bidirecional conforme demanda caracteriza elasticidade.",
+      "distractors": {
+        "a": "Backup recupera dados.",
+        "c": "Não descreve capacidade.",
+        "d": "Não identifica modelo de implantação.",
+        "e": "Cloud pressupõe acesso pela rede."
+      }
+    },
+    {
+      "id": "ima-d29-integrada-2-v1",
+      "kind": "autoral",
+      "prompt": "Instituição usa dois provedores públicos independentes sem nuvem privada. Qual afirmação é correta?",
+      "options": {
+        "a": "É necessariamente privada",
+        "b": "É obrigatoriamente híbrida",
+        "c": "Deixa de ser pública",
+        "d": "É multicloud sem implicar necessariamente híbrida",
+        "e": "É SaaS por definição"
+      },
+      "correct": "d",
+      "explanation": "Multicloud descreve múltiplos provedores.",
+      "distractors": {
+        "a": "Serviços são públicos.",
+        "b": "Híbrida exige composição integrada, não apenas vários provedores.",
+        "c": "Modelo público continua aplicável.",
+        "e": "Modelo de serviço depende da oferta."
+      }
+    },
+    {
+      "id": "ima-d29-integrada-3-v1",
+      "kind": "autoral",
+      "prompt": "Host de 32 GiB recebe quatro VMs de 8 GiB cada. Qual conclusão é adequada?",
+      "options": {
+        "a": "Alocação nominal esgota 32 GiB, sem garantir margem para host e overhead",
+        "b": "Cada VM tem 32 GiB físicos exclusivos",
+        "c": "Snapshot substitui dimensionamento",
+        "d": "Hipervisor elimina contenção",
+        "e": "Nunca haverá pressão"
+      },
+      "correct": "a",
+      "explanation": "4 × 8 = 32 GiB; é preciso considerar host, overhead e carga.",
+      "distractors": {
+        "b": "Cada VM tem alocação informada.",
+        "c": "Snapshot não cria capacidade.",
+        "d": "Recursos são finitos.",
+        "e": "Soma nominal não assegura ausência de pressão."
+      }
+    },
+    {
+      "id": "ima-d29-integrada-4-v1",
+      "kind": "autoral",
+      "prompt": "Aplicação precisa conservar arquivos após substituição do Pod. Qual opção?",
+      "options": {
+        "a": "Apenas camada gravável do contêiner",
+        "b": "Memória do processo",
+        "c": "Aumentar réplicas sem volume",
+        "d": "Trocar tag da imagem",
+        "e": "Armazenamento persistente apropriado, como volume associado a PVC"
+      },
+      "correct": "e",
+      "explanation": "PVC e volume adequado desacoplam dados do ciclo do Pod.",
+      "distractors": {
+        "a": "Camada pode ser perdida.",
+        "b": "Memória é volátil.",
+        "c": "Réplicas não garantem persistência de arquivos.",
+        "d": "Tag identifica imagem."
+      }
     }
   ]
 }

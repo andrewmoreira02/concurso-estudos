@@ -103,6 +103,86 @@
       },
       "kind": "autoral",
       "id": "ima-d30-q4"
+    },
+    {
+      "id": "ima-d30-integrada-1-v1",
+      "kind": "autoral",
+      "prompt": "Qual associação está correta?",
+      "options": {
+        "a": "SHA-256 é cifra simétrica",
+        "b": "ECDH é assinatura",
+        "c": "ECDSA é assinatura; ECDH é acordo de chaves",
+        "d": "AES usa par público/privado",
+        "e": "RSA-PSS é compressão"
+      },
+      "correct": "c",
+      "explanation": "São mecanismos distintos de curvas elípticas.",
+      "distractors": {
+        "a": "SHA-256 produz resumo.",
+        "b": "ECDH estabelece segredo.",
+        "d": "AES usa chave simétrica.",
+        "e": "RSA-PSS é assinatura."
+      }
+    },
+    {
+      "id": "ima-d30-integrada-2-v1",
+      "kind": "autoral",
+      "prompt": "Por que usuários com mesma senha e salts BCrypt distintos tendem a ter hashes diferentes?",
+      "options": {
+        "a": "O cálculo inclui salt próprio",
+        "b": "BCrypt decifra a senha",
+        "c": "Salt substitui autenticação",
+        "d": "Custo converte hash em certificado",
+        "e": "Senha torna-se chave pública"
+      },
+      "correct": "a",
+      "explanation": "Salt distinto altera parâmetros do cálculo.",
+      "distractors": {
+        "b": "Hash não é reversível.",
+        "c": "Salt não autentica sozinho.",
+        "d": "Custo controla esforço.",
+        "e": "Senha não vira chave pública."
+      }
+    },
+    {
+      "id": "ima-d30-integrada-3-v1",
+      "kind": "autoral",
+      "prompt": "Documento assinado digitalmente permanece legível. Qual propriedade não é fornecida só pela assinatura?",
+      "options": {
+        "a": "Integridade",
+        "b": "Autenticidade com confiança adequada",
+        "c": "Verificação pública",
+        "d": "Confidencialidade",
+        "e": "Detecção de alteração"
+      },
+      "correct": "d",
+      "explanation": "Assinar não cifra; sigilo requer outro mecanismo.",
+      "distractors": {
+        "a": "Alterações podem invalidar assinatura.",
+        "b": "Confiança na chave sustenta autenticação.",
+        "c": "Assinatura assimétrica permite verificação pública.",
+        "e": "Verificação detecta alterações conforme esquema."
+      }
+    },
+    {
+      "id": "ima-d30-integrada-4-v1",
+      "kind": "autoral",
+      "prompt": "Aplicativo precisa acessar somente agenda do usuário mediante autorização sem receber sua senha. Qual tecnologia?",
+      "options": {
+        "a": "AES-GCM",
+        "b": "OAuth 2.0",
+        "c": "BCrypt",
+        "d": "Certificado como permissão universal",
+        "e": "RAID"
+      },
+      "correct": "b",
+      "explanation": "OAuth permite delegar acesso limitado via autorização e tokens.",
+      "distractors": {
+        "a": "AES protege dados.",
+        "c": "BCrypt verifica senhas.",
+        "d": "Certificado não substitui política de autorização.",
+        "e": "RAID trata armazenamento."
+      }
     }
   ]
 }

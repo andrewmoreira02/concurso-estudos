@@ -103,6 +103,86 @@
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       },
       "id": "ima-d28-q4"
+    },
+    {
+      "id": "ima-d28-integrada-1-v1",
+      "kind": "autoral",
+      "prompt": "CPU de um núcleo: uma thread aguarda disco; outra está pronta. Qual ação é coerente?",
+      "options": {
+        "a": "Executar a thread pronta",
+        "b": "Executar ambas simultaneamente no mesmo núcleo necessariamente",
+        "c": "Destruir a thread bloqueada",
+        "d": "Apagar o espaço de endereços",
+        "e": "Criar outro núcleo por software"
+      },
+      "correct": "a",
+      "explanation": "A espera por E/S permite despachar outra thread pronta.",
+      "distractors": {
+        "b": "Concorrência não exige paralelismo físico.",
+        "c": "Bloqueio não é término.",
+        "d": "Troca de contexto preserva o processo.",
+        "e": "Escalonamento não cria núcleos físicos."
+      }
+    },
+    {
+      "id": "ima-d28-integrada-2-v1",
+      "kind": "autoral",
+      "prompt": "Um processo provoca falta de página. Qual conclusão é válida sem informação adicional?",
+      "options": {
+        "a": "Houve obrigatoriamente leitura de disco",
+        "b": "É necessário resolver a falta; disco pode não ser usado",
+        "c": "A RAM está danificada",
+        "d": "O processo terminou",
+        "e": "CPU foi desativada"
+      },
+      "correct": "b",
+      "explanation": "A causa da falta determina se é necessária E/S.",
+      "distractors": {
+        "a": "Faltas menores podem ser resolvidas na RAM.",
+        "c": "Não indica falha física necessariamente.",
+        "d": "Pode continuar após tratamento.",
+        "e": "A CPU executa o tratamento."
+      }
+    },
+    {
+      "id": "ima-d28-integrada-3-v1",
+      "kind": "autoral",
+      "prompt": "Qual modo octal corresponde a rwxr-x---?",
+      "options": {
+        "a": "640",
+        "b": "777",
+        "c": "705",
+        "d": "660",
+        "e": "750"
+      },
+      "correct": "e",
+      "explanation": "rwx=7, r-x=5, ---=0.",
+      "distractors": {
+        "a": "6 é rw-, não rwx.",
+        "b": "Concede rwx a todos.",
+        "c": "Grupo fica sem acesso.",
+        "d": "Não inclui execução."
+      }
+    },
+    {
+      "id": "ima-d28-integrada-4-v1",
+      "kind": "autoral",
+      "prompt": "Dois órgãos trocam JSON válido, mas interpretam valor=100 como reais e centavos. Qual lacuna?",
+      "options": {
+        "a": "Interoperabilidade física",
+        "b": "Clock",
+        "c": "Interoperabilidade semântica",
+        "d": "Memória virtual",
+        "e": "Compilação"
+      },
+      "correct": "c",
+      "explanation": "Os sistemas precisam concordar sobre unidade e significado.",
+      "distractors": {
+        "a": "A transmissão já funciona.",
+        "b": "Clock não define significado.",
+        "d": "Memória não resolve interpretação.",
+        "e": "Compilação não estabelece semântica."
+      }
     }
   ]
 }

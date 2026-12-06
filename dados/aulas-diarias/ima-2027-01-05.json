@@ -42,6 +42,15 @@
             {
               "type": "warning",
               "text": "AES sozinho não especifica modo nem autenticação."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Mecanismos criptográficos",
+                  "text": "RSA pode ser empregado em assinatura (RSA-PSS) ou cifragem (RSA-OAEP). Em ECC, ECDSA é assinatura e ECDH é acordo de chaves. Assinatura não deve ser descrita simplesmente como cifragem do documento com chave privada."
+                }
+              ]
             }
           ]
         },
@@ -75,6 +84,15 @@
             {
               "type": "warning",
               "text": "SHA-256 com salt sozinho continua sendo função rápida."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Senhas",
+                  "text": "Salt individual acompanha o hash e não é segredo. O custo do BCrypt é configurável conforme capacidade e risco. Verificação de senha recalcula resultado conforme parâmetros da biblioteca; não recupera o texto original."
+                }
+              ]
             }
           ]
         }
@@ -114,6 +132,15 @@
             {
               "type": "warning",
               "text": "Certificado válido não torna todo documento verdadeiro."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Cadeia de confiança",
+                  "text": "Assinatura digital auxilia integridade, autenticidade e não repúdio quando associada a controle da chave, identificação e regras jurídicas. Autoridade certificadora assina o certificado; signatário assina documento. Validação considera cadeia, validade, finalidade e status aplicável."
+                }
+              ]
             }
           ]
         },
@@ -173,6 +200,15 @@
             {
               "type": "warning",
               "text": "JWT decodificado não é JWT verificado."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Delegação",
+                  "text": "OAuth 2.0 delega acesso limitado a recursos; OIDC acrescenta autenticação e ID Token. Access token é apresentado ao servidor de recursos conforme contrato; ID Token destina-se ao cliente. MFA usa categorias distintas de fatores."
+                }
+              ]
             }
           ]
         }

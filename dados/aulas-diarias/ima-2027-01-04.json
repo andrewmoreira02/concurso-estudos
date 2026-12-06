@@ -64,6 +64,15 @@
             {
               "type": "warning",
               "text": "SaaS não transfere toda responsabilidade sobre identidades."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Características essenciais",
+                  "text": "A definição NIST inclui autosserviço sob demanda, acesso amplo via rede, agrupamento de recursos, elasticidade rápida e serviço medido. Elasticidade ajusta capacidade à demanda crescente ou decrescente; escalabilidade é acomodar crescimento."
+                }
+              ]
             }
           ]
         },
@@ -127,6 +136,15 @@
             {
               "type": "warning",
               "text": "Multicloud não é sinônimo de backup e não elimina lock-in."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Implantação",
+                  "text": "Híbrida combina infraestruturas de nuvem distintas ligadas por tecnologia de integração. Usar AWS e GCP pode ser multicloud sem nuvem privada. NIST também descreve nuvem comunitária, destinada a comunidade com requisitos comuns."
+                }
+              ]
             }
           ]
         }
@@ -166,6 +184,15 @@
             {
               "type": "warning",
               "text": "Snapshot local não protege contra perda do armazenamento."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Hipervisores",
+                  "text": "Hipervisor tipo 1 executa diretamente sobre hardware ou integra a camada de virtualização do host; tipo 2 executa sobre SO hospedeiro convencional. Hyper-V é arquitetura tipo 1; KVM integra virtualização ao kernel Linux, tipicamente com QEMU."
+                }
+              ]
             }
           ]
         },
@@ -225,6 +252,15 @@
             {
               "type": "warning",
               "text": "Contêiner não contém obrigatoriamente um sistema operacional completo."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Persistência",
+                  "text": "Pods são substituíveis. Deployment administra ReplicaSets e atualizações; Service fornece acesso estável a endpoints selecionados. PersistentVolume e PersistentVolumeClaim desacoplam dados da vida do Pod conforme configuração."
+                }
+              ]
             }
           ]
         }

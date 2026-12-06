@@ -42,6 +42,15 @@
             {
               "type": "warning",
               "text": "Thread não equivale a processo independente; compartilhamento exige sincronização."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Contexto de execução",
+                  "text": "Cada thread tem pilha, registradores e contador de programa próprios. A troca de contexto permite ao escalonador alternar tarefas; processos e threads podem disputar recursos, inclusive em um núcleo."
+                }
+              ]
             }
           ]
         },
@@ -75,6 +84,15 @@
             {
               "type": "warning",
               "text": "Swap não aumenta velocidade da RAM."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Memória virtual",
+                  "text": "Page fault pode decorrer de primeira alocação, copy-on-write ou página ausente da RAM. Nem todas as faltas requerem disco. A TLB guarda traduções recentes; muitas faltas com E/S e baixa produtividade podem indicar thrashing."
+                }
+              ]
             }
           ]
         }
@@ -118,6 +136,15 @@
             {
               "type": "warning",
               "text": "chmod 777 indiscriminado viola menor privilégio."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Permissões e serviços",
+                  "text": "Em arquivo, x permite execução conforme condições; em diretório, x permite travessia. Modo 750: rwx para proprietário, r-x para grupo e nenhuma permissão para outros. systemctl administra unidades do systemd; journalctl consulta registros."
+                }
+              ]
             }
           ]
         },
@@ -151,6 +178,15 @@
             {
               "type": "warning",
               "text": "REST e SOAP não são a mesma coisa; interoperabilidade também depende de significado."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Semântica",
+                  "text": "Sistemas podem trocar JSON válido e discordar sobre o sentido de campo, por exemplo valor em reais ou centavos. Contratos, dicionários e vocabulários comuns reduzem risco; validação sintática não garante significado."
+                }
+              ]
             }
           ]
         }
