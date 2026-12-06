@@ -600,3 +600,5 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 ## 06/12/2026 — Conclusão das auditorias 02 e 03
 - Aula 02: os quatro workflows do commit 671a5f0bb16cd10d8ffec8d91a05db14b5c7e76e terminaram com sucesso; contador 0→1 (bd1629c614560a6cfe7d61b0cbfd9154598ae286).
 - Aula 03: seis subseções e quatro questões revisadas; exemplos e PKCE/JWT atualizados, RFCs 9700/8725 acrescentadas. Gerador e Pages aprovados; Chromium sobre artefato oficial em 320, 360, 390, 430 e 768px sem overflow, Próxima/Lido e correção de bloco testados com armazenamento de teste. Contador 0→1 por aceite direcionado comprovado. Bateria global 47605366902/47605367006 ainda em execução; verificar e corrigir eventual regressão. Sem dados pessoais alterados.
+
+- Aula 04: aprofundados regime jurídico-administrativo, organização, poderes, autotutela e processo; fontes legais oficiais; seis subseções e seis questões conferidas. Gerador e Pages aprovados; teste direcionado Chromium em cinco larguras sobre artefato 15968728618, leitura e quiz com dados sintéticos aprovados; contador 0→1. Bateria global 47605761655/47605761716 ainda em execução.
