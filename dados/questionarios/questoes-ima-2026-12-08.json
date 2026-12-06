@@ -22,7 +22,11 @@
         "a": "Função presente.",
         "c": "Demanda não é atributo de qualidade.",
         "d": "Não é atributo em questão."
-      }
+      },
+      "section_ids": [
+        "d08-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-itil-1-q2",
@@ -40,7 +44,11 @@
         "a": "Componente SVS.",
         "b": "Atividade da cadeia.",
         "d": "Componente SVS e prática."
-      }
+      },
+      "section_ids": [
+        "d08-1-2"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-itil-2-q1",
@@ -58,7 +66,11 @@
         "b": "Investiga causas.",
         "c": "Trata níveis acordados.",
         "d": "Trata fornecimento."
-      }
+      },
+      "section_ids": [
+        "d08-2-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-itil-2-q2",
@@ -76,6 +88,98 @@
         "a": "0,1%.",
         "b": "Não corresponde a 0,5%.",
         "c": "1%."
+      },
+      "section_ids": [
+        "d08-2-2"
+      ],
+      "difficulty": "básica"
+    },
+    {
+      "id": "ima-audit-08-1-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Portal tem função desejada mas capacidade insuficiente no pico. Qual diagnóstico?",
+      "options": {
+        "a": "Utilidade ausente",
+        "b": "Utilidade presente, garantia insuficiente",
+        "c": "Valor sempre assegurado",
+        "d": "Capacidade não afeta garantia"
+      },
+      "correct": "b",
+      "explanation": "Função atende finalidade, capacidade é condição de uso.",
+      "distractors": {
+        "a": "A função existe.",
+        "c": "Valor depende do resultado e condições.",
+        "d": "Capacidade integra garantia."
+      }
+    },
+    {
+      "id": "ima-audit-08-2-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual decisão exemplifica otimizar e automatizar?",
+      "options": {
+        "a": "Automatizar fluxo defeituoso",
+        "b": "Eliminar métricas",
+        "c": "Remover etapas desnecessárias antes de automatizar",
+        "d": "Escolher ferramenta antes de entender demanda"
+      },
+      "correct": "c",
+      "explanation": "Otimização precede automação.",
+      "distractors": {
+        "a": "Automatiza desperdício.",
+        "b": "Métricas verificam resultado.",
+        "d": "A demanda orienta solução."
+      }
+    },
+    {
+      "id": "ima-audit-08-3-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Falhas repetidas são restauradas com reinício. A causa está em investigação. Qual interpretação?",
+      "options": {
+        "a": "Incidentes; investigação de problema; reinício pode ser contorno",
+        "b": "São requisições",
+        "c": "Reinício resolve definitivamente a causa",
+        "d": "Service Desk deve resolver tudo sozinho"
+      },
+      "correct": "a",
+      "explanation": "Incidente restaura; problema investiga causa.",
+      "distractors": {
+        "b": "Interrupções não planejadas são incidentes.",
+        "c": "Contorno pode não eliminar a causa.",
+        "d": "Escalonamento é possível."
+      }
+    },
+    {
+      "id": "ima-audit-08-4-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "SLA de 99,5% em 160 horas mensais sem exclusões permite quantos minutos de indisponibilidade?",
+      "options": {
+        "a": "216",
+        "b": "48",
+        "c": "80",
+        "d": "4,8"
+      },
+      "correct": "b",
+      "explanation": "160×60×0,005=48.",
+      "distractors": {
+        "a": "216 corresponde a 30 dias contínuos.",
+        "c": "80 não corresponde a 0,5%.",
+        "d": "4,8 equivale a 0,05%."
       }
     }
   ]
