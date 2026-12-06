@@ -24,21 +24,33 @@
         {
           "id": "TI-01",
           "title": "Hardware, software; Windows e Linux: processos, memória e arquivos",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-8-1",
               "label": "SO e processos"
+            },
+            {
+              "href": "aulas/ima-2027-01-02.html#d28-1-1",
+              "label": "Hardware, software, processos e threads"
+            },
+            {
+              "href": "aulas/ima-2027-01-02.html#d28-1-2",
+              "label": "Memória, paginação, swap e desempenho"
+            },
+            {
+              "href": "aulas/ima-2027-01-02.html#d28-2-1",
+              "label": "Arquivos, permissões e administração Windows/Linux"
             }
           ],
-          "note": "Exemplo de SO disponível; gerenciamento de memória, arquivos e ferramentas Linux/Windows não cobertos integralmente.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-02.html",
           "effort_minutes": 90
         },
         {
           "id": "TI-02",
           "title": "Cliente-servidor, SOA e arquiteturas distribuídas",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-3-1",
@@ -47,38 +59,58 @@
             {
               "href": "aulas/engenharia-qualidade.html#etapa-3-2",
               "label": "SOA e microsserviços"
+            },
+            {
+              "href": "aulas/ima-2027-01-02.html#d28-2-2",
+              "label": "Cliente-servidor, SOA, contratos e interoperabilidade"
             }
           ],
-          "note": "A arquitetura é apresentada, mas requer contratos, falhas de rede e casos aplicados.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-02.html",
           "effort_minutes": 100
         },
         {
           "id": "TI-03",
           "title": "Nuvem IaaS/PaaS/SaaS, pública/privada/híbrida/multicloud e AWS/Azure/GCP",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-8-3",
               "label": "Nuvem"
+            },
+            {
+              "href": "aulas/ima-2027-01-04.html#d29-1-1",
+              "label": "IaaS, PaaS, SaaS e responsabilidade compartilhada"
+            },
+            {
+              "href": "aulas/ima-2027-01-04.html#d29-1-2",
+              "label": "Nuvem pública, privada, híbrida, multicloud e serviços"
             }
           ],
-          "note": "Modelos básicos estudáveis; serviços específicos AWS/Azure/GCP não aprofundados.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-04.html",
           "effort_minutes": 120
         },
         {
           "id": "TI-04",
           "title": "Virtualização Hyper-V/KVM, Docker e orquestração básica",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-8-2",
               "label": "VM × contêineres"
+            },
+            {
+              "href": "aulas/ima-2027-01-04.html#d29-2-1",
+              "label": "Virtualização, hipervisores Hyper-V e KVM"
+            },
+            {
+              "href": "aulas/ima-2027-01-04.html#d29-2-2",
+              "label": "Docker, imagens, volumes e orquestração"
             }
           ],
-          "note": "Docker e VM explicados; diferenças práticas Hyper-V/KVM e orquestração pendentes.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-04.html",
           "effort_minutes": 100
         },
         {
@@ -176,21 +208,33 @@
         {
           "id": "TI-09",
           "title": "AES/RSA/ECC, SHA-256/BCrypt, assinatura, certificados e ICP-Brasil",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/seguranca.html#seg-1-2",
               "label": "Criptografia e controles"
+            },
+            {
+              "href": "aulas/ima-2027-01-05.html#d30-1-1",
+              "label": "Criptografia simétrica e assimétrica: AES, RSA e ECC"
+            },
+            {
+              "href": "aulas/ima-2027-01-05.html#d30-1-2",
+              "label": "Hash SHA-256, salt e BCrypt"
+            },
+            {
+              "href": "aulas/ima-2027-01-05.html#d30-2-1",
+              "label": "Assinatura digital, certificados e ICP-Brasil"
             }
           ],
-          "note": "Diferenças cifra/hash/assinatura introduzidas; PKI, ECC e ICP-Brasil requerem aprofundamento.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-05.html",
           "effort_minutes": 120
         },
         {
           "id": "TI-10",
           "title": "IAM, MFA, SSO, RBAC, ABAC, OAuth2 e OpenID Connect",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/seguranca.html#seg-2-1",
@@ -199,16 +243,20 @@
             {
               "href": "aulas/seguranca.html#seg-2-2",
               "label": "Tokens"
+            },
+            {
+              "href": "aulas/ima-2027-01-05.html#d30-2-2",
+              "label": "IAM, MFA, SSO, RBAC, ABAC, OAuth2 e OIDC"
             }
           ],
-          "note": "Aula de OAuth/REST disponível; esquemas de autorização e OIDC ainda precisam ampliar.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-05.html",
           "effort_minutes": 100
         },
         {
           "id": "TI-11",
           "title": "OWASP Top 10, SAST/DAST/SCA, DevSecOps e código seguro",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/seguranca.html#seg-3-1",
@@ -217,24 +265,40 @@
             {
               "href": "aulas/seguranca.html#seg-3-2",
               "label": "Proteções"
+            },
+            {
+              "href": "aulas/ima-2027-01-06.html#d31-2-2",
+              "label": "SAST, DAST, SCA e código seguro"
             }
           ],
-          "note": "OWASP tratado; ferramentas SAST, DAST e SCA não aprofundadas.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-06.html",
           "effort_minutes": 140
         },
         {
           "id": "TI-12",
           "title": "Phishing, ransomware, DDoS, NGFW, IDS/IPS, SIEM, EDR, resposta a incidentes, backup 3-2-1 e Zero Trust",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/seguranca.html#seg-1-1",
               "label": "Engenharia social"
+            },
+            {
+              "href": "aulas/ima-2027-01-06.html#d31-1-1",
+              "label": "Phishing, malware, ransomware, DDoS, spoofing e força bruta"
+            },
+            {
+              "href": "aulas/ima-2027-01-06.html#d31-1-2",
+              "label": "NGFW, IDS, IPS, SIEM e EDR"
+            },
+            {
+              "href": "aulas/ima-2027-01-06.html#d31-2-1",
+              "label": "Incidentes, vulnerabilidades, backup 3-2-1, DRP e Zero Trust"
             }
           ],
-          "note": "Há base de ameaças, mas operações SOC, ferramentas e continuidade/DRP exigem aula própria.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-06.html",
           "effort_minutes": 170
         },
         {
@@ -350,7 +414,7 @@
         {
           "id": "TI-18",
           "title": "BPMN 2.0, UML 2.x, OO, GoF e SOLID",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-2-1",
@@ -363,16 +427,24 @@
             {
               "href": "aulas/algoritmos-oo.html#alg-2-1",
               "label": "OO"
+            },
+            {
+              "href": "aulas/ima-2027-01-07.html#d32-1-1",
+              "label": "BPMN 2.0: eventos, atividades, gateways e fluxos"
+            },
+            {
+              "href": "aulas/ima-2027-01-07.html#d32-1-2",
+              "label": "Pools, lanes, mensagens e diferença entre BPMN e UML"
             }
           ],
-          "note": "UML e GoF desenvolvidos; BPMN ainda sem aula dedicada.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-07.html",
           "effort_minutes": 140
         },
         {
           "id": "TI-19",
           "title": "MVC, arquitetura hexagonal, DDD, microsserviços, SOA",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-3-1",
@@ -381,10 +453,18 @@
             {
               "href": "aulas/engenharia-qualidade.html#etapa-3-2",
               "label": "Microsserviços"
+            },
+            {
+              "href": "aulas/ima-2027-01-07.html#d32-2-1",
+              "label": "Arquiteturas em camadas, MVC, hexagonal e DDD"
+            },
+            {
+              "href": "aulas/ima-2027-01-07.html#d32-2-2",
+              "label": "Microsserviços, SOA e decisões de distribuição"
             }
           ],
-          "note": "MVC, hexagonal e DDD necessitam demonstrações adicionais.",
-          "practice": null,
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-07.html",
           "effort_minutes": 110
         },
         {

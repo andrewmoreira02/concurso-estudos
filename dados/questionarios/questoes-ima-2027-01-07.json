@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-07",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 32 — Engenharia de software: BPMN 2.0 e arquiteturas de sistemas",
+  "topic": "Engenharia de software: BPMN 2.0 e arquiteturas de sistemas",
+  "questions": [
+    {
+      "prompt": "Qual símbolo BPMN representa gateway exclusivo?",
+      "options": {
+        "a": "Círculo de borda grossa",
+        "b": "Retângulo de cantos arredondados",
+        "c": "Losango com X",
+        "d": "Linha de associação",
+        "e": "Pool"
+      },
+      "correct": "c",
+      "explanation": "Gateway XOR é losango, frequentemente com marcador X.",
+      "distractors": {
+        "a": "Evento final.",
+        "b": "Atividade.",
+        "d": "Associação.",
+        "e": "Participante."
+      },
+      "kind": "autoral",
+      "id": "ima-d32-q1"
+    },
+    {
+      "prompt": "Qual fluxo deve representar comunicação entre pools distintos?",
+      "options": {
+        "a": "Sequência",
+        "b": "Mensagem",
+        "c": "Fluxo de token entre lanes obrigatoriamente",
+        "d": "Associação como execução",
+        "e": "Herança UML"
+      },
+      "correct": "b",
+      "explanation": "Fluxo de mensagem liga participantes distintos.",
+      "distractors": {
+        "a": "Dentro do processo.",
+        "c": "Lane é subdivisão.",
+        "d": "Não conduz execução.",
+        "e": "Outra notação."
+      },
+      "kind": "autoral",
+      "id": "ima-d32-q2"
+    },
+    {
+      "prompt": "Na arquitetura hexagonal, qual é a função de adaptador?",
+      "options": {
+        "a": "Trocar regra de negócio pelo banco",
+        "b": "Eliminar abstrações",
+        "c": "Criar seis servidores obrigatórios",
+        "d": "Traduzir interação externa para contratos das portas",
+        "e": "Garantir consistência global automática"
+      },
+      "correct": "d",
+      "explanation": "Adaptadores ligam infraestrutura às portas do núcleo.",
+      "distractors": {
+        "a": "Regra deve ser protegida.",
+        "b": "Portas são abstrações.",
+        "c": "Não é requisito.",
+        "e": "Distribuição precisa de controles."
+      },
+      "kind": "autoral",
+      "id": "ima-d32-q3"
+    },
+    {
+      "prompt": "Qual é uma consequência possível de microsserviços?",
+      "options": {
+        "a": "Falhas parciais e complexidade de integração",
+        "b": "Ausência total de latência",
+        "c": "Eliminação de observabilidade",
+        "d": "Todas as transações são locais por definição",
+        "e": "Nenhuma necessidade de contrato"
+      },
+      "correct": "a",
+      "explanation": "Distribuição adiciona complexidade operacional e comunicação.",
+      "distractors": {
+        "b": "Há rede.",
+        "c": "Observabilidade importa.",
+        "d": "Processos atravessam serviços.",
+        "e": "Contratos são essenciais."
+      },
+      "kind": "autoral",
+      "id": "ima-d32-q4"
+    }
+  ]
+}

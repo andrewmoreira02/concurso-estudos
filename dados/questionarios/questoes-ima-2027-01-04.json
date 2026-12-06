@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-04",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 29 — Nuvem, virtualização, contêineres e orquestração",
+  "topic": "Nuvem, virtualização, contêineres e orquestração",
+  "questions": [
+    {
+      "prompt": "Aplicação própria em runtime gerenciado, sem gestão direta do SO, aproxima-se de:",
+      "options": {
+        "a": "SaaS somente",
+        "b": "PaaS",
+        "c": "DNS",
+        "d": "Hipervisor",
+        "e": "NTP"
+      },
+      "correct": "b",
+      "explanation": "PaaS abstrai parte da plataforma para desenvolvimento.",
+      "distractors": {
+        "a": "SaaS é aplicação pronta.",
+        "c": "Serviço de nomes.",
+        "d": "Virtualização.",
+        "e": "Sincronização de tempo."
+      },
+      "kind": "autoral",
+      "id": "ima-d29-q1"
+    },
+    {
+      "prompt": "Qual conjunto reúne serviços de armazenamento de objetos?",
+      "options": {
+        "a": "EC2, Azure VM, Compute Engine",
+        "b": "S3, Azure Blob Storage, Cloud Storage",
+        "c": "RDS, Cloud SQL, SSH",
+        "d": "Hyper-V, KVM, Redis",
+        "e": "Kafka, DNS, NTP"
+      },
+      "correct": "b",
+      "explanation": "Os três serviços são de armazenamento de objetos.",
+      "distractors": {
+        "a": "Computação.",
+        "c": "Bancos e acesso remoto.",
+        "d": "Tecnologias distintas.",
+        "e": "Serviços distintos."
+      },
+      "kind": "autoral",
+      "id": "ima-d29-q2"
+    },
+    {
+      "prompt": "Qual distinção entre VM e contêiner é usual?",
+      "options": {
+        "a": "Contêiner sempre tem kernel independente",
+        "b": "VM sempre compartilha kernel convidado com outra VM",
+        "c": "VM executa SO convidado; contêiner usualmente compartilha kernel do host",
+        "d": "Contêiner não precisa isolamento",
+        "e": "VM não utiliza memória"
+      },
+      "correct": "c",
+      "explanation": "VM virtualiza hardware; contêiner isola processos.",
+      "distractors": {
+        "a": "Em geral compartilha.",
+        "b": "VM tem kernel convidado.",
+        "d": "Isolamento importa.",
+        "e": "Usa memória."
+      },
+      "kind": "autoral",
+      "id": "ima-d29-q3"
+    },
+    {
+      "prompt": "Em Kubernetes, qual objeto mantém réplicas desejadas de aplicações típicas?",
+      "options": {
+        "a": "Parquet",
+        "b": "Hash",
+        "c": "TTL",
+        "d": "Deployment",
+        "e": "Certificado"
+      },
+      "correct": "d",
+      "explanation": "Deployment administra ReplicaSets e réplicas de Pods.",
+      "distractors": {
+        "a": "Formato.",
+        "b": "Função.",
+        "c": "Expiração.",
+        "e": "Identidade."
+      },
+      "kind": "autoral",
+      "id": "ima-d29-q4"
+    }
+  ]
+}

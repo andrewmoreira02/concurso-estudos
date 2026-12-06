@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-06",
+  "date": "2027-01-06",
+  "title": "Aula 31 — Segurança operacional: ameaças, SOC, incidentes e DevSecOps",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 de teoria e exemplos e 15 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-31-1",
+      "title": "Ameaças e controles",
+      "sections": [
+        {
+          "id": "d31-1-1",
+          "title": "Phishing, malware, ransomware, DDoS, spoofing e força bruta",
+          "curriculum": {
+            "group": "TI-12",
+            "id": "ameacas-defesas-soc",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Engenharia social explora confiança e pressão. Phishing usa comunicação enganosa; malware é software malicioso; ransomware pode cifrar ou exfiltrar dados para extorsão. DDoS busca indisponibilidade por carga distribuída; spoofing falsifica identidade/origem em contexto específico; força bruta tenta combinações repetidamente.",
+                "Defesas são em camadas: MFA e conscientização, filtragem, limitação de requisições e proteção anti-DDoS, segmentação, atualizações, menor privilégio, backups e monitoramento. Controle adequado depende do vetor e do ativo.",
+                "Indicadores de ataque precisam de investigação; alto volume de requisições pode ser legítimo. Não classifique usuário ou causa sem evidência."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Serviço recebe milhares de tentativas de login e usuários relatam mensagens falsas.",
+              "steps": [
+                "Separe tentativa de credencial e engenharia social.",
+                "Use MFA, limitação e monitoramento; preserve logs.",
+                "Avalie impacto, contenha acessos indevidos e comunique pelo fluxo oficial."
+              ],
+              "conclusion": "Controles de prevenção e detecção são complementares."
+            },
+            {
+              "type": "warning",
+              "text": "Antivírus isolado não resolve todas as ameaças."
+            }
+          ]
+        },
+        {
+          "id": "d31-1-2",
+          "title": "NGFW, IDS, IPS, SIEM e EDR",
+          "curriculum": {
+            "group": "TI-12",
+            "id": "ngfw-ids-ips-siem-edr",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Firewall aplica regras de tráfego; NGFW inclui inspeção e recursos adicionais conforme produto. IDS detecta e alerta; IPS pode bloquear tráfego em linha. WAF protege aplicações web em nível de requisição HTTP conforme política.",
+                "SIEM coleta e correlaciona eventos de fontes diversas, gera alertas e apoia investigação. EDR coleta telemetria e responde em endpoints, por exemplo isolando equipamento conforme política. SOC é função/equipe/processo de monitoramento e resposta; não é produto único.",
+                "Alertas precisam de contexto, ajuste de regras, severidade e triagem. Falsos positivos e negativos existem; monitore cobertura, qualidade dos logs e tempo de resposta."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Controles",
+              "headers": [
+                "Controle",
+                "Função"
+              ],
+              "rows": [
+                [
+                  "NGFW",
+                  "Filtrar/inspecionar tráfego"
+                ],
+                [
+                  "IDS/IPS",
+                  "Detectar / detectar e bloquear"
+                ],
+                [
+                  "SIEM",
+                  "Centralizar e correlacionar eventos"
+                ],
+                [
+                  "EDR",
+                  "Detectar e responder em endpoints"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "EDR sinaliza execução suspeita em estação e SIEM correlaciona logins atípicos.",
+              "steps": [
+                "Correlacione identificadores e tempo das fontes.",
+                "Avalie evidências e impacto; contenha conforme procedimento.",
+                "Investigue escopo, preserve evidências e registre decisão."
+              ],
+              "conclusion": "SIEM correlaciona, EDR atua no endpoint, IPS pode bloquear rede."
+            },
+            {
+              "type": "warning",
+              "text": "IDS não é automaticamente IPS."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-31-2",
+      "title": "Resposta, recuperação e desenvolvimento",
+      "sections": [
+        {
+          "id": "d31-2-1",
+          "title": "Incidentes, vulnerabilidades, backup 3-2-1, DRP e Zero Trust",
+          "curriculum": {
+            "group": "TI-12",
+            "id": "incidentes-backup-drp-zero-trust",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Gestão de vulnerabilidades identifica, avalia, prioriza, trata e verifica exposição. Resposta a incidentes prepara, detecta, analisa, contém, recupera e incorpora aprendizados, conforme framework vigente. Preservação de evidências e comunicação são fundamentais.",
+                "Regra 3-2-1: três cópias incluindo original, dois tipos de mídia e uma cópia fora do local; estratégias modernas acrescentam cópias isoladas/imutáveis e testes. RPO mede perda temporal tolerável; RTO mede tempo-alvo de recuperação. Continuidade mantém funções críticas; DRP organiza recuperação após desastre.",
+                "Zero Trust evita confiança implícita baseada apenas em localização de rede, avalia identidade, dispositivo, contexto e recurso continuamente conforme política. Segmentação e menor privilégio limitam impacto."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "RPO de 4h e RTO de 2h; última cópia recuperável é de 6h antes do incidente.",
+              "steps": [
+                "Perda temporal potencial de 6h supera RPO de 4h.",
+                "Recuperar em 90min atende RTO de 2h, mas não corrige violação de RPO.",
+                "Revise frequência, isolamento e testes de cópias."
+              ],
+              "conclusion": "RPO e RTO são metas diferentes."
+            },
+            {
+              "type": "warning",
+              "text": "Backup feito não equivale a recuperação testada."
+            }
+          ]
+        },
+        {
+          "id": "d31-2-2",
+          "title": "SAST, DAST, SCA e código seguro",
+          "curriculum": {
+            "group": "TI-11",
+            "id": "sast-dast-sca-devsecops",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "SAST analisa código/artefatos sem executar aplicação; DAST testa aplicação em execução externamente; SCA identifica componentes, dependências e vulnerabilidades/licenças conhecidas. Técnicas são complementares e não garantem segurança total.",
+                "DevSecOps integra segurança ao ciclo, da ameaça e requisitos até operação. Use validação de entrada, parametrização de consultas, codificação de saída adequada, autorização por recurso, proteção de segredos, revisão e testes.",
+                "Vulnerabilidade conhecida exige avaliar versão, exposição, exploitabilidade e impacto. Trate falsos positivos e defina critérios de promoção. Atualização deve passar por testes, sem adiar correções críticas indevidamente."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Análises",
+              "headers": [
+                "Método",
+                "Objeto principal"
+              ],
+              "rows": [
+                [
+                  "SAST",
+                  "Código/artefato sem execução"
+                ],
+                [
+                  "DAST",
+                  "Aplicação em execução"
+                ],
+                [
+                  "SCA",
+                  "Dependências e componentes"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Pipeline encontra dependência com vulnerabilidade e teste DAST detecta falha na aplicação.",
+              "steps": [
+                "SCA identifica componente e versão; confira se está em uso e alternativas.",
+                "SAST/revisão ajudam localizar fluxo de código; DAST observa comportamento externo.",
+                "Corrija e reteste, documentando risco residual."
+              ],
+              "conclusion": "Segurança precisa de múltiplas evidências e controle contínuo."
+            },
+            {
+              "type": "warning",
+              "text": "SAST não substitui DAST nem revisão de dependências."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "NIST — resposta a incidentes",
+      "url": "https://csrc.nist.gov/projects/incident-response"
+    },
+    {
+      "label": "CISA — ransomware",
+      "url": "https://www.cisa.gov/stopransomware"
+    },
+    {
+      "label": "OWASP — DevSecOps",
+      "url": "https://owasp.org/www-project-devsecops-guideline/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-06.html"
+    }
+  ]
+}

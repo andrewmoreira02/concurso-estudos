@@ -556,3 +556,7 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 ## 05/12/2026 — Rodada manual 2 de 5: aulas 23–27
 - Cinco aulas, 20 subseções, 20 questões autorais complementares, sem atribuição falsa à FURB. Fonte de legislação consolidada e guias oficiais consultados; busca dirigida na prova FURB 2025 não retornou itens equivalentes para DevOps/improbidade, caderno SED 2026 em ZIP não acessível na sessão. Curadoria permanece pendente.
 - Sistema métrico e geometria, ética/IA pública, improbidade, LAI/LGPD e DevOps. Grupos sem conteúdo passam a ter teoria dedicada; matriz preliminar 33 desenvolvidos, 33 parciais, 0 lacunas, sem auditoria atômica integral. Orçamento e progresso preservados. Geradores executados e estrutura conferida; CI/deploy pendentes.
+
+
+## 05/12/2026 — Rodada manual 3 de 5: aulas 28–32
+- Cinco aulas e cinco conjuntos, 20 questões (4 adaptações FURB 2025 Bloco 02 questões 82, 97, 76 e 70; 16 autorais). Hardware/Windows/Linux/cliente-servidor, cloud/virtualização, criptografia/IAM, SOC/DevSecOps e BPMN/arquiteturas. SVG BPMN com notação e alternativa textual. Geradores compartilhados executados; matriz preliminar 43 desenvolvidos, 23 parciais. Sem dados privados ou alteração de orçamento. CI e publicação pendentes.

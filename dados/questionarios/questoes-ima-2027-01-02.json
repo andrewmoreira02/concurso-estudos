@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-02",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 28 — Infraestrutura: hardware, sistemas operacionais e cliente-servidor",
+  "topic": "Infraestrutura: hardware, sistemas operacionais e cliente-servidor",
+  "questions": [
+    {
+      "prompt": "Em Linux, qual comando seleciona arquivos regulares de modo exatamente 640 em /srv/documentos?",
+      "options": {
+        "a": "find /srv/documentos -type f -perm 640",
+        "b": "find /srv/documentos -type d -perm 640",
+        "c": "find /srv/documentos -type f -perm -640",
+        "d": "ls 640 /srv/documentos",
+        "e": "chmod 640 /srv/documentos"
+      },
+      "correct": "a",
+      "explanation": "-type f filtra arquivos regulares e -perm sem prefixo corresponde ao modo exato.",
+      "distractors": {
+        "b": "Seleciona diretórios.",
+        "c": "Prefixo - verifica bits incluídos, não modo exato.",
+        "d": "Não faz busca com permissões.",
+        "e": "Altera permissões, não pesquisa."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 82 (gabarito oficial E)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d28-q1"
+    },
+    {
+      "prompt": "Qual diferença entre processo e thread é correta?",
+      "options": {
+        "a": "Threads sempre possuem espaços totalmente separados",
+        "b": "Processo não possui recursos",
+        "c": "Threads de um processo compartilham recursos e possuem contextos de execução",
+        "d": "Thread não pode ser bloqueada",
+        "e": "Concorrência exige núcleos distintos"
+      },
+      "correct": "c",
+      "explanation": "Threads compartilham recursos do processo e têm contexto próprio.",
+      "distractors": {
+        "a": "Não necessariamente.",
+        "b": "Possui recursos.",
+        "d": "Pode aguardar E/S.",
+        "e": "Pode alternar execução."
+      },
+      "kind": "autoral",
+      "id": "ima-d28-q2"
+    },
+    {
+      "prompt": "Uso intenso de paginação com degradação e substituição frequente de páginas caracteriza:",
+      "options": {
+        "a": "RAID",
+        "b": "Thrashing",
+        "c": "SLA",
+        "d": "Cache hit",
+        "e": "TLS"
+      },
+      "correct": "b",
+      "explanation": "Thrashing é pressão de memória com substituições excessivas.",
+      "distractors": {
+        "a": "Armazenamento redundante.",
+        "c": "Acordo de serviço.",
+        "d": "Acerto em cache.",
+        "e": "Protocolo."
+      },
+      "kind": "autoral",
+      "id": "ima-d28-q3"
+    },
+    {
+      "prompt": "Em integração, contrato que define vocabulário compartilhado melhora especialmente:",
+      "options": {
+        "a": "Velocidade da CPU",
+        "b": "Tamanho da RAM",
+        "c": "Criptografia simétrica",
+        "d": "Interoperabilidade semântica",
+        "e": "Somente layout"
+      },
+      "correct": "d",
+      "explanation": "Semântica permite interpretar dados trocados de modo consistente.",
+      "distractors": {
+        "a": "Recurso físico.",
+        "b": "Recurso físico.",
+        "c": "Proteção.",
+        "e": "Apresentação."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 97 (gabarito oficial D)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d28-q4"
+    }
+  ]
+}

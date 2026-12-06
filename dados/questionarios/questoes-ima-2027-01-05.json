@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-05",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 30 — Criptografia, assinaturas, certificados, IAM e autorização",
+  "topic": "Criptografia, assinaturas, certificados, IAM e autorização",
+  "questions": [
+    {
+      "prompt": "Qual modo AES oferece cifragem autenticada quando usado com parâmetros corretos?",
+      "options": {
+        "a": "ECB",
+        "b": "CBC sem MAC",
+        "c": "GCM",
+        "d": "CTR sem autenticação",
+        "e": "Apenas SHA-256"
+      },
+      "correct": "c",
+      "explanation": "GCM é modo autenticado, com requisitos como nonce correto.",
+      "distractors": {
+        "a": "Não autentica.",
+        "b": "Não autentica sozinho.",
+        "d": "Não autentica sozinho.",
+        "e": "Hash não é modo AES."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 76 (gabarito oficial A)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d30-q1"
+    },
+    {
+      "prompt": "Para guardar senha, por que BCrypt é preferível a SHA-256 direto?",
+      "options": {
+        "a": "BCrypt decifra senha",
+        "b": "BCrypt permite custo ajustável e salt",
+        "c": "BCrypt torna toda senha invulnerável",
+        "d": "BCrypt é certificado",
+        "e": "SHA-256 não é hash"
+      },
+      "correct": "b",
+      "explanation": "Custo e salt individual dificultam tentativas em massa.",
+      "distractors": {
+        "a": "Não é reversível.",
+        "c": "Não há garantia absoluta.",
+        "d": "Não é certificado.",
+        "e": "É hash rápido."
+      },
+      "kind": "autoral",
+      "id": "ima-d30-q2"
+    },
+    {
+      "prompt": "Qual procedimento é adequado antes de confiar em JWT de acesso?",
+      "options": {
+        "a": "Aceitar algoritmo indicado sem política",
+        "b": "Decodificar base64 e confiar",
+        "c": "Ignorar expiração",
+        "d": "Validar assinatura, algoritmo permitido, emissor e audiência conforme contexto",
+        "e": "Somente ocultar botão"
+      },
+      "correct": "d",
+      "explanation": "Validação de token precede uso para autorização.",
+      "distractors": {
+        "a": "Algoritmo precisa ser permitido.",
+        "b": "Decodificar não verifica.",
+        "c": "Expiração importa.",
+        "e": "Interface não protege servidor."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 70 (gabarito oficial D)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d30-q3"
+    },
+    {
+      "prompt": "Uma política autoriza leitura quando cargo, unidade e horário satisfazem condições. Qual modelo é mais característico?",
+      "options": {
+        "a": "ABAC",
+        "b": "SaaS",
+        "c": "BPMN",
+        "d": "BCrypt",
+        "e": "RAID"
+      },
+      "correct": "a",
+      "explanation": "ABAC avalia atributos e contexto.",
+      "distractors": {
+        "b": "Modelo cloud.",
+        "c": "Modelagem.",
+        "d": "Senha.",
+        "e": "Discos."
+      },
+      "kind": "autoral",
+      "id": "ima-d30-q4"
+    }
+  ]
+}

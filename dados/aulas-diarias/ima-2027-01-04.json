@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-04",
+  "date": "2027-01-04",
+  "title": "Aula 29 — Nuvem, virtualização, contêineres e orquestração",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 de teoria e exemplos e 15 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-29-1",
+      "title": "Modelos e serviços de nuvem",
+      "sections": [
+        {
+          "id": "d29-1-1",
+          "title": "IaaS, PaaS, SaaS e responsabilidade compartilhada",
+          "curriculum": {
+            "group": "TI-03",
+            "id": "cloud-modelos-servico",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Cloud oferece acesso sob demanda a recursos compartilhados, elasticidade e serviço medido. Elasticidade ajusta recursos à demanda; escalabilidade é capacidade de suportar crescimento. Pagamento por uso não garante custo menor sem governança.",
+                "IaaS disponibiliza infraestrutura virtualizada; cliente gerencia sistema e aplicação conforme serviço. PaaS abstrai maior parte da plataforma de execução; cliente foca código/dados. SaaS entrega aplicação pronta ao usuário. Responsabilidade de segurança depende do serviço e contrato, mas dados e acessos continuam relevantes.",
+                "Alta disponibilidade depende de arquitetura, regiões/zonas e dependências; não é automática em toda oferta."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Modelos",
+              "headers": [
+                "Modelo",
+                "Exemplo de responsabilidade do cliente"
+              ],
+              "rows": [
+                [
+                  "IaaS",
+                  "SO, configuração da aplicação, dados"
+                ],
+                [
+                  "PaaS",
+                  "Aplicação, dados, identidades"
+                ],
+                [
+                  "SaaS",
+                  "Uso, acessos e configuração disponível"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Órgão necessita executar aplicação própria sem administrar patches de sistema operacional.",
+              "steps": [
+                "IaaS exigiria gestão de SO da VM.",
+                "PaaS fornece runtime gerenciado conforme oferta.",
+                "Avalie suporte a linguagem, dados, segurança e portabilidade."
+              ],
+              "conclusion": "PaaS pode reduzir carga operacional, mantendo responsabilidade sobre aplicação e dados."
+            },
+            {
+              "type": "warning",
+              "text": "SaaS não transfere toda responsabilidade sobre identidades."
+            }
+          ]
+        },
+        {
+          "id": "d29-1-2",
+          "title": "Nuvem pública, privada, híbrida, multicloud e serviços",
+          "curriculum": {
+            "group": "TI-03",
+            "id": "cloud-implantacao-provedores",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Nuvem pública usa infraestrutura de provedor oferecida a múltiplos clientes; privada destina-se ao uso exclusivo de organização; híbrida integra ambientes distintos com mecanismos de integração. Multicloud utiliza múltiplos provedores; pode ou não envolver nuvem privada.",
+                "Exemplos de computação: AWS EC2, Azure Virtual Machines e Google Compute Engine. Armazenamento de objetos: Amazon S3, Azure Blob Storage e Google Cloud Storage. Banco relacional gerenciado: Amazon RDS, Azure SQL Database e Cloud SQL, com diferenças de motores e gestão.",
+                "Região e zona tratam localização e domínios de falha. IAM, rede privada, criptografia e logs devem ser projetados. Escolha serviço por requisitos, não por equivalência nominal."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Serviços equivalentes por categoria",
+              "headers": [
+                "Categoria",
+                "AWS",
+                "Azure",
+                "GCP"
+              ],
+              "rows": [
+                [
+                  "VM",
+                  "EC2",
+                  "Virtual Machines",
+                  "Compute Engine"
+                ],
+                [
+                  "Objetos",
+                  "S3",
+                  "Blob Storage",
+                  "Cloud Storage"
+                ],
+                [
+                  "SQL gerenciado",
+                  "RDS",
+                  "Azure SQL Database",
+                  "Cloud SQL"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Armazenar documentos e executar aplicação em provedor com possibilidade de migração.",
+              "steps": [
+                "Use serviço de objetos para arquivos, não presuma disco local permanente.",
+                "Escolha computação conforme controle e operação desejados.",
+                "Planeje exportação dos dados, dependências, custos de transferência e permissões."
+              ],
+              "conclusion": "Escolha arquitetura pela necessidade e risco."
+            },
+            {
+              "type": "warning",
+              "text": "Multicloud não é sinônimo de backup e não elimina lock-in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-29-2",
+      "title": "Isolamento e operação",
+      "sections": [
+        {
+          "id": "d29-2-1",
+          "title": "Virtualização, hipervisores Hyper-V e KVM",
+          "curriculum": {
+            "group": "TI-04",
+            "id": "hyperv-kvm-maquinas-virtuais",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Máquina virtual apresenta hardware virtual e executa sistema convidado isolado. Hipervisor administra CPU, memória e dispositivos virtuais. Hyper-V é tecnologia de virtualização da Microsoft; KVM integra recursos de virtualização ao kernel Linux, com componentes de espaço de usuário como QEMU em implementações comuns.",
+                "Snapshot registra estado de VM ou disco em determinado instante; não substitui backup externo testado. Overcommit pode alocar virtualmente mais recursos do que físicos, mas risco surge quando demanda simultânea excede capacidade.",
+                "Virtualização facilita isolamento e recuperação, porém depende de hardening, atualizações do host, segregação e capacidade. Comparar hipervisores exige considerar arquitetura, licenciamento e operação."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Host com 32 GiB de RAM hospeda 4 VMs de 8 GiB.",
+              "steps": [
+                "Alocação nominal soma 32 GiB.",
+                "Reserve memória para host e overhead; soma nominal não garante capacidade.",
+                "Monitore consumo real, contenção e política de recuperação."
+              ],
+              "conclusion": "Capacidade precisa considerar recursos do host e carga."
+            },
+            {
+              "type": "warning",
+              "text": "Snapshot local não protege contra perda do armazenamento."
+            }
+          ]
+        },
+        {
+          "id": "d29-2-2",
+          "title": "Docker, imagens, volumes e orquestração",
+          "curriculum": {
+            "group": "TI-04",
+            "id": "docker-orquestracao-basica",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Contêiner usa isolamento do sistema operacional, normalmente compartilha kernel com host, e empacota aplicação e dependências em imagem. Imagem é modelo versionado; contêiner é instância. Volumes preservam dados fora da camada gravável efêmera conforme configuração.",
+                "Dockerfile descreve construção; registry armazena imagens. Use tags imutáveis ou digest quando necessário, menor privilégio, imagens verificadas e análise de vulnerabilidades. Não inclua segredos na imagem.",
+                "Orquestração mantém estado desejado, replicas, rede e atualizações. Kubernetes usa Pod como unidade básica; Deployment administra réplicas; Service fornece acesso estável a Pods selecionados. Estado persistente requer estratégia própria."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "VM × contêiner",
+              "headers": [
+                "Aspecto",
+                "VM",
+                "Contêiner"
+              ],
+              "rows": [
+                [
+                  "Kernel",
+                  "Convidado próprio",
+                  "Compartilhado no modelo usual"
+                ],
+                [
+                  "Isolamento",
+                  "Hardware virtualizado",
+                  "Processos e namespaces/cgroups"
+                ],
+                [
+                  "Persistência",
+                  "Disco virtual/externo",
+                  "Volumes ou serviços externos"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Aplicação com três réplicas perde um Pod.",
+              "steps": [
+                "Deployment observa divergência do estado desejado.",
+                "Controladores procuram manter três réplicas.",
+                "Service direciona tráfego conforme configuração e endpoints disponíveis; dados persistentes não devem depender de disco efêmero do Pod."
+              ],
+              "conclusion": "Orquestração reconcilia estado desejado, não garante ausência de falhas."
+            },
+            {
+              "type": "warning",
+              "text": "Contêiner não contém obrigatoriamente um sistema operacional completo."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "NIST — definição de cloud",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-145/final"
+    },
+    {
+      "label": "AWS",
+      "url": "https://docs.aws.amazon.com/"
+    },
+    {
+      "label": "Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/"
+    },
+    {
+      "label": "Google Cloud",
+      "url": "https://cloud.google.com/docs"
+    },
+    {
+      "label": "Docker",
+      "url": "https://docs.docker.com/"
+    },
+    {
+      "label": "Kubernetes",
+      "url": "https://kubernetes.io/docs/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-04.html"
+    }
+  ]
+}

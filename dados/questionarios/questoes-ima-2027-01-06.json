@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-06",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 31 — Segurança operacional: ameaças, SOC, incidentes e DevSecOps",
+  "topic": "Segurança operacional: ameaças, SOC, incidentes e DevSecOps",
+  "questions": [
+    {
+      "prompt": "Qual ferramenta centraliza eventos e correlaciona alertas de múltiplas fontes?",
+      "options": {
+        "a": "SIEM",
+        "b": "BPMN",
+        "c": "BCrypt",
+        "d": "Parquet",
+        "e": "DDL"
+      },
+      "correct": "a",
+      "explanation": "SIEM consolida eventos e correlação.",
+      "distractors": {
+        "b": "Processos.",
+        "c": "Senha.",
+        "d": "Formato.",
+        "e": "Comandos de definição."
+      },
+      "kind": "autoral",
+      "id": "ima-d31-q1"
+    },
+    {
+      "prompt": "Backup recuperável 6h antes do incidente, RPO 4h. Qual conclusão?",
+      "options": {
+        "a": "RPO atendido porque 6>4",
+        "b": "RTO necessariamente violado",
+        "c": "RPO não atendido",
+        "d": "Zero Trust elimina necessidade de backup",
+        "e": "Não é possível existir RPO"
+      },
+      "correct": "c",
+      "explanation": "Perda potencial de 6h supera tolerância de 4h.",
+      "distractors": {
+        "a": "Meta é perda máxima.",
+        "b": "RTO é tempo de recuperação.",
+        "d": "Backup é necessário.",
+        "e": "É meta válida."
+      },
+      "kind": "autoral",
+      "id": "ima-d31-q2"
+    },
+    {
+      "prompt": "Qual análise procura componentes vulneráveis e dependências?",
+      "options": {
+        "a": "DAST",
+        "b": "SCA",
+        "c": "SLA",
+        "d": "DNS",
+        "e": "OLAP"
+      },
+      "correct": "b",
+      "explanation": "SCA analisa componentes de software.",
+      "distractors": {
+        "a": "Testa aplicação executada.",
+        "c": "Acordo.",
+        "d": "Nomes.",
+        "e": "Análise de dados."
+      },
+      "kind": "autoral",
+      "id": "ima-d31-q3"
+    },
+    {
+      "prompt": "Zero Trust significa principalmente:",
+      "options": {
+        "a": "Confiar em toda rede interna",
+        "b": "Desativar autenticação",
+        "c": "Isolar todos os serviços sem comunicação",
+        "d": "Não conceder confiança implícita só por localização, avaliar acesso",
+        "e": "Substituir backups por logs"
+      },
+      "correct": "d",
+      "explanation": "A confiança é avaliada conforme identidade, contexto e políticas.",
+      "distractors": {
+        "a": "Contraria princípio.",
+        "b": "Autenticação importa.",
+        "c": "Não exige isolamento absoluto.",
+        "e": "Logs não substituem backup."
+      },
+      "kind": "autoral",
+      "id": "ima-d31-q4"
+    }
+  ]
+}

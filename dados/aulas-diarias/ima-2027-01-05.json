@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-05",
+  "date": "2027-01-05",
+  "title": "Aula 30 — Criptografia, assinaturas, certificados, IAM e autorização",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 de teoria e exemplos e 15 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-30-1",
+      "title": "Proteção criptográfica",
+      "sections": [
+        {
+          "id": "d30-1-1",
+          "title": "Criptografia simétrica e assimétrica: AES, RSA e ECC",
+          "curriculum": {
+            "group": "TI-09",
+            "id": "aes-rsa-ecc-cifras",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Criptografia simétrica usa segredo compartilhado para cifrar e decifrar; AES é cifra de bloco. Modos autenticados como GCM combinam confidencialidade e autenticação de dados quando usados corretamente. Nonce deve respeitar exigências de unicidade, e chaves precisam de gestão segura.",
+                "Criptografia assimétrica utiliza pares de chaves pública/privada. RSA e técnicas baseadas em curvas elípticas (ECC) oferecem mecanismos de assinatura, acordo ou cifragem conforme algoritmo/protocolo. Não se deve chamar toda operação assimétrica de cifrar com a chave privada.",
+                "Sistemas híbridos usam assimetria para estabelecer/autenticar chaves e simetria para volumes de dados. Segurança depende de algoritmo, parâmetros, implementação, aleatoriedade e validação."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Aplicação transmite arquivo grande e quer detectar alterações.",
+              "steps": [
+                "Estabeleça chave de sessão por mecanismo autenticado.",
+                "Use cifra autenticada suportada, como AES-GCM, com parâmetros corretos.",
+                "Verifique etiqueta de autenticação antes de aceitar o conteúdo."
+              ],
+              "conclusion": "Confidencialidade e integridade exigem propriedades explícitas."
+            },
+            {
+              "type": "warning",
+              "text": "AES sozinho não especifica modo nem autenticação."
+            }
+          ]
+        },
+        {
+          "id": "d30-1-2",
+          "title": "Hash SHA-256, salt e BCrypt",
+          "curriculum": {
+            "group": "TI-09",
+            "id": "hash-bcrypt-senhas",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Função hash produz resumo de tamanho fixo; propriedades criptográficas incluem resistência a pré-imagem e colisão. Hash não é criptografia reversível. SHA-256 é adequado a integridade em contextos apropriados, mas é rápido demais para armazenamento direto de senhas.",
+                "BCrypt é função de derivação/hash de senha com salt e fator de custo. Salt individual reduz reaproveitamento de tabelas pré-computadas, não precisa ser secreto. Ajuste de custo torna tentativas mais caras. Outras funções de senha também existem; use biblioteca segura.",
+                "Hash não autenticado de arquivo não prova origem se atacante puder substituir arquivo e resumo. MAC usa chave compartilhada para autenticação; assinatura digital permite verificação pública."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Dois usuários têm mesma senha.",
+              "steps": [
+                "BCrypt com salts distintos gera valores armazenados distintos.",
+                "Na autenticação, biblioteca usa parâmetros e salt armazenados para verificar candidato.",
+                "Não decifre senha; não registre senha em logs."
+              ],
+              "conclusion": "Armazenamento de senha usa verificação, não recuperação de texto."
+            },
+            {
+              "type": "warning",
+              "text": "SHA-256 com salt sozinho continua sendo função rápida."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-30-2",
+      "title": "Identidade e controle de acesso",
+      "sections": [
+        {
+          "id": "d30-2-1",
+          "title": "Assinatura digital, certificados e ICP-Brasil",
+          "curriculum": {
+            "group": "TI-09",
+            "id": "pki-assinatura-icp",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Assinatura digital associa mensagem a chave privada e permite verificação com chave pública, protegendo autenticidade e integridade conforme algoritmo e confiança. Não fornece sigilo por si só. Verificação normalmente requer mensagem ou representação autenticada vinculada.",
+                "Certificado vincula chave pública a identidade/atributos mediante assinatura de autoridade certificadora. Validação inclui cadeia de confiança, validade, finalidade, identidade esperada e tratamento de revogação conforme política. Certificado autoassinado não é automaticamente confiável.",
+                "ICP-Brasil é infraestrutura nacional de certificação digital com cadeia de confiança e políticas próprias, administrada conforme legislação e normas aplicáveis. Assinaturas eletrônicas têm categorias e efeitos conforme contexto jurídico; não confundir certificado com assinatura em documento."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Receber documento assinado digitalmente por fornecedor.",
+              "steps": [
+                "Verifique a assinatura contra o documento recebido.",
+                "Valide certificado, cadeia, identidade e política aplicável.",
+                "Mudança em documento após assinatura pode invalidar verificação."
+              ],
+              "conclusion": "Verificação demonstra vínculo criptográfico e contexto de confiança, não verdade material de toda afirmação."
+            },
+            {
+              "type": "warning",
+              "text": "Certificado válido não torna todo documento verdadeiro."
+            }
+          ]
+        },
+        {
+          "id": "d30-2-2",
+          "title": "IAM, MFA, SSO, RBAC, ABAC, OAuth2 e OIDC",
+          "curriculum": {
+            "group": "TI-10",
+            "id": "iam-rbac-abac-oidc",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "IAM administra identidades, autenticação, autorização e ciclo de vida de acessos. MFA usa fatores de categorias diferentes; duas senhas continuam sendo fator de conhecimento. SSO permite autenticar uma vez e acessar serviços integrados, sem eliminar controles por serviço.",
+                "RBAC atribui permissões por papéis; ABAC decide com atributos do sujeito, recurso, ação e contexto. Menor privilégio, revisão periódica e remoção de acesso ao desligamento reduzem risco.",
+                "OAuth 2.0 é framework de autorização delegada; OpenID Connect acrescenta camada de identidade e ID Token. Access token é usado para recursos conforme contrato; ID token não substitui genericamente access token. Tokens JWT assinados requerem validação de assinatura, algoritmo permitido, emissor, audiência, tempo e demais regras do contexto."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Diferenças",
+              "headers": [
+                "Conceito",
+                "Papel"
+              ],
+              "rows": [
+                [
+                  "RBAC",
+                  "Papéis e permissões"
+                ],
+                [
+                  "ABAC",
+                  "Atributos e políticas"
+                ],
+                [
+                  "OAuth2",
+                  "Autorização delegada"
+                ],
+                [
+                  "OIDC",
+                  "Identidade sobre OAuth2"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Usuário autenticado tenta consultar relatório de outra unidade.",
+              "steps": [
+                "SSO identifica usuário, mas não autoriza automaticamente o relatório.",
+                "Avalie papel e atributos, como unidade e ação.",
+                "Servidor valida token e aplica autorização ao recurso; não confie apenas no botão oculto."
+              ],
+              "conclusion": "Autenticação responde quem; autorização decide o que pode fazer."
+            },
+            {
+              "type": "warning",
+              "text": "JWT decodificado não é JWT verificado."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "NIST — criptografia",
+      "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+    },
+    {
+      "label": "ITI — ICP-Brasil",
+      "url": "https://www.gov.br/iti/pt-br/assuntos/icp-brasil"
+    },
+    {
+      "label": "OpenID Connect",
+      "url": "https://openid.net/developers/how-connect-works/"
+    },
+    {
+      "label": "OAuth 2.0",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-05.html"
+    }
+  ]
+}

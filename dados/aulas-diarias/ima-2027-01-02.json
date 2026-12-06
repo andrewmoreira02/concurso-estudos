@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-02",
+  "date": "2027-01-02",
+  "title": "Aula 28 — Infraestrutura: hardware, sistemas operacionais e cliente-servidor",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 de teoria e exemplos e 15 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-28-1",
+      "title": "Recursos do sistema operacional",
+      "sections": [
+        {
+          "id": "d28-1-1",
+          "title": "Hardware, software, processos e threads",
+          "curriculum": {
+            "group": "TI-01",
+            "id": "hardware-so-recursos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Hardware é componente físico; software é conjunto de instruções e dados. CPU executa instruções, RAM guarda dados voláteis, armazenamento mantém dados persistentes, dispositivos de E/S interagem com exterior. Cache de CPU é pequena memória rápida próxima ao processamento.",
+                "Sistema operacional intermedeia hardware e aplicações, administra processos, memória, arquivos e dispositivos. Processo possui espaço de endereçamento e recursos; threads de um mesmo processo compartilham recursos como memória, mas têm contexto de execução próprio.",
+                "Escalonamento distribui tempo de CPU; estado pronto aguarda CPU, bloqueado aguarda evento/E/S, em execução usa processador. Concorrência não exige execução física simultânea; paralelismo pode usar múltiplos núcleos."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um serviço tem quatro threads e um núcleo; duas aguardam disco.",
+              "steps": [
+                "Escalonador alterna threads prontas no núcleo.",
+                "Threads bloqueadas aguardam conclusão da E/S.",
+                "O sistema pode executar trabalho de outra thread enquanto uma aguarda."
+              ],
+              "conclusion": "Concorrência pode melhorar utilização sem quatro núcleos."
+            },
+            {
+              "type": "warning",
+              "text": "Thread não equivale a processo independente; compartilhamento exige sincronização."
+            }
+          ]
+        },
+        {
+          "id": "d28-1-2",
+          "title": "Memória, paginação, swap e desempenho",
+          "curriculum": {
+            "group": "TI-01",
+            "id": "memoria-virtual-paginacao",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Memória virtual dá a cada processo visão de endereços; mapeamentos traduzem páginas virtuais em quadros físicos. Proteções de acesso isolam processos. Falta de página ocorre quando tradução/página precisa ser resolvida; nem toda falta implica leitura de disco.",
+                "Swap ou arquivo de paginação pode suportar páginas fora da RAM, mas armazenamento é mais lento. Pressão excessiva de memória pode levar a thrashing. Cache de arquivos usa RAM disponível para acelerar E/S; memória aparentemente ocupada não prova vazamento.",
+                "Vazamento mantém objetos/recursos sem necessidade; diagnose tendência com carga, processos e memória disponível. Windows usa ferramentas como Gerenciador de Tarefas e Resource Monitor; Linux oferece ps, top, free e informações em /proc."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Servidor tem 8 GiB de RAM e processo cresce de 500 MiB a 3 GiB durante carga estável.",
+              "steps": [
+                "Compare tendência com quantidade de requisições e cache esperado.",
+                "Observe paginação, consumo por processo e latência.",
+                "Investigue retenção de objetos ou recursos em vez de concluir por uso isolado."
+              ],
+              "conclusion": "Diagnóstico combina memória, carga e sintomas."
+            },
+            {
+              "type": "warning",
+              "text": "Swap não aumenta velocidade da RAM."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-28-2",
+      "title": "Arquivos, serviços e arquitetura",
+      "sections": [
+        {
+          "id": "d28-2-1",
+          "title": "Arquivos, permissões e administração Windows/Linux",
+          "curriculum": {
+            "group": "TI-01",
+            "id": "arquivos-linux-windows-permissoes",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Sistemas de arquivos organizam diretórios, metadados e conteúdo. Caminhos absolutos e relativos dependem do ambiente. Linux usa permissões r/w/x para proprietário, grupo e outros; ACL pode ampliar controle. Windows NTFS usa permissões e listas de controle de acesso, com herança e combinação de regras.",
+                "Notação octal: r=4, w=2, x=1. 640 significa proprietário rw-, grupo r--, outros ---. Em diretórios, x permite atravessar; r permite listar nomes, w permite alterações conforme demais permissões. Use chmod/chown com escopo mínimo.",
+                "Linux find filtra caminhos, -type f seleciona arquivos regulares, -perm 640 busca modo exato; ps/top observam processos. Windows PowerShell usa Get-Process e Get-Service. Serviços são geridos por mecanismos como systemd e Service Control Manager."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "find /srv/documentos -type f -perm 640\nls -l /srv/documentos\n# Windows PowerShell:\nGet-Process\nGet-Service"
+            },
+            {
+              "type": "example",
+              "situation": "Localizar arquivos regulares com modo exatamente 640 em uma pasta de auditoria autorizada.",
+              "steps": [
+                "Decomponha 640: 6=4+2, 4=leitura, 0=sem acesso.",
+                "Use find com -type f e -perm 640, sem prefixo de correspondência parcial.",
+                "Revise resultado antes de alterar permissões; não modifique automaticamente."
+              ],
+              "conclusion": "O filtro identifica modo exato, não permissões efetivas de toda ACL."
+            },
+            {
+              "type": "warning",
+              "text": "chmod 777 indiscriminado viola menor privilégio."
+            }
+          ]
+        },
+        {
+          "id": "d28-2-2",
+          "title": "Cliente-servidor, SOA, contratos e interoperabilidade",
+          "curriculum": {
+            "group": "TI-02",
+            "id": "cliente-servidor-soa-contratos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Cliente solicita serviço; servidor processa e responde, podendo haver camadas intermediárias. SOA organiza capacidades como serviços com contratos e interoperabilidade. Serviços podem usar HTTP/REST, SOAP ou mensageria conforme requisito; SOA não obriga um protocolo único.",
+                "Contratos definem formato, semântica, erros, versões e autenticação. Interoperabilidade técnica permite troca; semântica garante interpretação compatível; organizacional alinha processos. Timeouts, retries limitados e idempotência tratam falhas de rede, mas retries indiscriminados podem duplicar efeitos.",
+                "Monólito, SOA e microsserviços não se distinguem só por HTTP. A decisão envolve acoplamento, distribuição, transações e operação. Integrações devem tratar indisponibilidade parcial."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um cliente envia solicitação de cadastro e perde a resposta.",
+              "steps": [
+                "Timeout não prova que servidor deixou de gravar.",
+                "Use identificador de idempotência ou consulte estado antes de repetir.",
+                "Contrato informa códigos de resposta, política de repetição e versão."
+              ],
+              "conclusion": "Falhas distribuídas exigem tratamento explícito."
+            },
+            {
+              "type": "warning",
+              "text": "REST e SOAP não são a mesma coisa; interoperabilidade também depende de significado."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "Microsoft Learn — Windows",
+      "url": "https://learn.microsoft.com/en-us/windows/"
+    },
+    {
+      "label": "Linux kernel docs",
+      "url": "https://docs.kernel.org/"
+    },
+    {
+      "label": "GNU Findutils",
+      "url": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-02.html"
+    }
+  ]
+}

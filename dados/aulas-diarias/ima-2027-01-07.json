@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-07",
+  "date": "2027-01-07",
+  "title": "Aula 32 — Engenharia de software: BPMN 2.0 e arquiteturas de sistemas",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 110 de teoria e exemplos e 10 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-32-1",
+      "title": "Modelagem de processos",
+      "sections": [
+        {
+          "id": "d32-1-1",
+          "title": "BPMN 2.0: eventos, atividades, gateways e fluxos",
+          "curriculum": {
+            "group": "TI-18",
+            "id": "bpmn-eventos-tarefas-gateways",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "BPMN modela processos de negócio. Evento inicial é círculo de contorno fino; evento final círculo com borda grossa; evento intermediário tem borda dupla. Atividade/tarefa é retângulo com cantos arredondados. Gateway é losango que controla divergência/convergência do fluxo.",
+                "Gateway exclusivo (XOR) escolhe alternativa conforme condição; paralelo (AND, +) ativa ramos e, em sincronização, espera tokens dos ramos esperados; inclusivo (OR, círculo) permite um ou vários ramos conforme condições e regras. Fluxo de sequência liga elementos dentro do processo.",
+                "Pools representam participantes; lanes subdividem responsabilidades. Fluxo de mensagem conecta participantes distintos; não use sequência para atravessar fronteira de pools. Associação liga artefatos/informações, não conduz token como sequência."
+              ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/bpmn-ima-gateway.svg",
+              "alt": "Evento inicial circular, tarefa Verificar, gateway exclusivo losango, caminhos Completo e Incompleto para tarefas distintas e eventos finais.",
+              "caption": "BPMN — decisão exclusiva com símbolos padronizados",
+              "explanation": [
+                "Círculo fino inicia, retângulo arredondado representa tarefa, losango com X separa caminhos exclusivos, círculo grosso encerra. Setas sólidas indicam sequência."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Analisar requerimento; se documentação completa, seguir análise; senão solicitar complemento.",
+              "steps": [
+                "Evento inicial inicia processo.",
+                "Tarefa verifica documentos; XOR seleciona exatamente um caminho.",
+                "Caminhos terminam ou convergem conforme modelo; não usar AND para decisão mutuamente exclusiva."
+              ],
+              "conclusion": "Gateway XOR representa escolha; AND representa execução paralela."
+            },
+            {
+              "type": "warning",
+              "text": "Gateway não é tarefa que executa trabalho."
+            }
+          ]
+        },
+        {
+          "id": "d32-1-2",
+          "title": "Pools, lanes, mensagens e diferença entre BPMN e UML",
+          "curriculum": {
+            "group": "TI-18",
+            "id": "bpmn-pools-lanes-uml",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Pool delimita participante do processo, lane atribui responsabilidade interna. Mensagem é comunicação entre pools e pode conectar eventos/atividades conforme BPMN. Sequência representa ordem de execução dentro do mesmo processo.",
+                "Processo pode usar evento intermediário de mensagem ou temporizador e subprocesso para decompor atividades. Modele exceções e condições explicitamente; não confunda regra de negócio com detalhe de implementação.",
+                "UML modela estrutura e comportamento de sistemas: diagrama de classes, sequência, atividades, estados, casos de uso etc. BPMN enfatiza fluxo de negócio e comunicação entre participantes. Ambos podem ter diagramas comportamentais, mas notações e finalidade não são idênticas."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Comparação",
+              "headers": [
+                "Notação",
+                "Foco"
+              ],
+              "rows": [
+                [
+                  "BPMN",
+                  "Processos e participantes"
+                ],
+                [
+                  "UML classes",
+                  "Estrutura estática"
+                ],
+                [
+                  "UML sequência",
+                  "Interações no tempo"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Requerente envia documento ao órgão, que analisa e devolve decisão.",
+              "steps": [
+                "Represente Requerente e Órgão como participantes.",
+                "Use fluxo de mensagem entre pools e sequência dentro de cada processo.",
+                "Se houver setores internos, use lanes para responsabilidades."
+              ],
+              "conclusion": "Fronteiras distinguem comunicação e execução interna."
+            },
+            {
+              "type": "warning",
+              "text": "Pool não equivale a classe UML."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-32-2",
+      "title": "Arquitetura e domínio",
+      "sections": [
+        {
+          "id": "d32-2-1",
+          "title": "Arquiteturas em camadas, MVC, hexagonal e DDD",
+          "curriculum": {
+            "group": "TI-19",
+            "id": "camadas-mvc-hexagonal-ddd",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Arquitetura em camadas separa responsabilidades, como apresentação, aplicação/domínio e persistência. MVC separa modelo, visão e controlador, especialmente em interação com interface. Não são necessariamente a mesma divisão.",
+                "Arquitetura hexagonal (portas e adaptadores) protege núcleo de regras de negócio de detalhes externos. Portas descrevem contratos de entrada/saída; adaptadores traduzem HTTP, persistência ou mensageria. Dependências relevantes apontam para abstrações do núcleo conforme projeto.",
+                "DDD modela domínio com linguagem ubíqua, entidades identificáveis, objetos de valor, agregados e contextos delimitados. Bounded context explicita limites semânticos; não significa que cada entidade vira microsserviço."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Regra calcula prazo de análise e precisa funcionar em REST e tarefa agendada.",
+              "steps": [
+                "Coloque regra no domínio/caso de uso, não no controlador HTTP.",
+                "Defina portas para repositório e acionamento.",
+                "Implemente adaptadores REST e agendamento, reutilizando regra e testes."
+              ],
+              "conclusion": "Separação protege regra de negócio contra infraestrutura."
+            },
+            {
+              "type": "warning",
+              "text": "Hexagonal não significa obrigatoriamente seis camadas."
+            }
+          ]
+        },
+        {
+          "id": "d32-2-2",
+          "title": "Microsserviços, SOA e decisões de distribuição",
+          "curriculum": {
+            "group": "TI-19",
+            "id": "microsservicos-distribuicao",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Microsserviços são serviços orientados a capacidades com implantação independente, contratos e limites explícitos. Monólito modular pode ser melhor quando equipe e escala não justificam distribuição. SOA é estilo mais amplo de organização por serviços.",
+                "Distribuição introduz latência, falhas parciais, consistência entre serviços, observabilidade e coordenação de versões. Banco por serviço é prática comum de autonomia, não regra física universal. Evite transações distribuídas complexas sem necessidade; padrões de compensação e eventos tratam processos que atravessam serviços.",
+                "Escolha limites por domínio, coesão e acoplamento. Circuit breaker interrompe chamadas repetidas a dependência problemática; timeout limita espera; retry deve ser controlado e considerar idempotência."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Sistema de licenças chama serviço externo indisponível.",
+              "steps": [
+                "Timeout impede espera ilimitada.",
+                "Circuit breaker pode reduzir chamadas que falham repetidamente.",
+                "Registre estado pendente, retome de modo controlado, sem duplicar efeito."
+              ],
+              "conclusion": "Distribuição exige estratégia explícita para falha e consistência."
+            },
+            {
+              "type": "warning",
+              "text": "Dividir aplicação em muitos serviços não garante melhor arquitetura."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "OMG — BPMN 2.0",
+      "url": "https://www.omg.org/spec/BPMN/2.0/"
+    },
+    {
+      "label": "OMG — UML",
+      "url": "https://www.omg.org/spec/UML/"
+    },
+    {
+      "label": "Microsoft — arquitetura",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-07.html"
+    }
+  ]
+}
