@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T19:11:37.656Z",
+  "updated_at": "2026-12-06T19:14:04.830Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -1755,46 +1755,10 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "ima-2026-12-30": {
-        "execution_id": "audit-20261206-1902-9f4c28a1",
-        "reserved_at": "2026-12-06T19:02:38.802Z",
-        "expires_at": "2026-12-06T21:02:38.802Z",
-        "status": "reserved"
-      },
       "ima-2026-12-23": {
         "execution_id": "audit-20261206-1601-f24c9e71",
         "reserved_at": "2026-12-06T19:04:00.000Z",
         "expires_at": "2026-12-06T21:04:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-24": {
-        "execution_id": "audit-20261206-1902-9f4c28a1",
-        "reserved_at": "2026-12-06T19:02:38.802Z",
-        "expires_at": "2026-12-06T21:02:38.802Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-26": {
-        "execution_id": "audit-20261206-1902-9f4c28a1",
-        "reserved_at": "2026-12-06T19:02:38.802Z",
-        "expires_at": "2026-12-06T21:02:38.802Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-28": {
-        "execution_id": "audit-20261206-1902-9f4c28a1",
-        "reserved_at": "2026-12-06T19:02:38.802Z",
-        "expires_at": "2026-12-06T21:02:38.802Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-29": {
-        "execution_id": "audit-20261206-1902-9f4c28a1",
-        "reserved_at": "2026-12-06T19:02:38.802Z",
-        "expires_at": "2026-12-06T21:02:38.802Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261206-1902-9f4c28a1",
-        "reserved_at": "2026-12-06T19:08:53.186Z",
-        "expires_at": "2026-12-06T21:08:53.186Z",
         "status": "reserved"
       }
     },
@@ -1816,68 +1780,332 @@
         "counter_after": 0
       },
       "ima-2026-12-24": {
-        "execution_id": "audit-20261206-1325-8c4e7b1f",
-        "at": "2026-12-06T16:29:00Z",
+        "execution_id": "audit-20261206-1902-9f4c28a1",
+        "at": "2026-12-06T19:14:04.830Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "fe71425537409ecfc3c23669348e3c63fb3b6a7f",
+          "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 8,
+        "adapted": 0,
+        "section_map": {
+          "d22-1-1": [
+            "ima-d22-q1",
+            "ima-audit-d22-1-v1"
+          ],
+          "d22-1-2": [
+            "ima-d22-q2",
+            "ima-audit-d22-2-v1"
+          ],
+          "d22-2-1": [
+            "ima-d22-q3",
+            "ima-audit-d22-3-v1"
+          ],
+          "d22-2-2": [
+            "ima-d22-q4",
+            "ima-audit-d22-4-v1"
+          ]
+        },
         "findings": [
-          "Reforçar zeugma, elipse e preservação de modalidade na reescrita.",
-          "Quatro questões autorais existentes: respostas B, C, A, D."
+          "Funções contextuais, elipse e zeugma, variação regional e modalidade"
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
+        "verified": [
+          "HTML e JSON originais abertos; geração original reproduzida byte a byte",
+          "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
+          "Commits na branch principal confirmados; catálogo e agenda sincronizados",
+          "CI geradores aprovado no commit final 927e6f3"
+        ],
+        "runs": [
+          47689913165,
+          47689913196,
+          47689913228,
+          47690111370,
+          47690111437,
+          47690111487
         ],
         "pending": [
-          "Publicar correções e complementos em JSON/HTML gerados",
-          "Curadoria FURB com gabarito final",
-          "Testes integrados e deploy"
+          "CI mobile e navegação em execução",
+          "Inspeção visual e testes sintéticos de quiz/registro/revisões",
+          "Confirmar Pages por workflow e artefato; acesso direto indisponível",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
-        "counter_before": 0,
-        "counter_after": 0
+        "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo.",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-8c4e7b1f",
+          "at": "2026-12-06T16:29:00Z",
+          "findings": [
+            "Reforçar zeugma, elipse e preservação de modalidade na reescrita.",
+            "Quatro questões autorais existentes: respostas B, C, A, D."
+          ],
+          "pending": [
+            "Publicar correções e complementos em JSON/HTML gerados",
+            "Curadoria FURB com gabarito final",
+            "Testes integrados e deploy"
+          ],
+          "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
+          "counter_before": 0,
+          "counter_after": 0
+        }
       },
       "ima-2026-12-26": {
-        "execution_id": "audit-20261206-1325-8c4e7b1f",
-        "at": "2026-12-06T16:29:00Z",
+        "execution_id": "audit-20261206-1902-9f4c28a1",
+        "at": "2026-12-06T19:14:04.830Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "fe71425537409ecfc3c23669348e3c63fb3b6a7f",
+          "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 8,
+        "adapted": 0,
+        "section_map": {
+          "d23-1-1": [
+            "ima-d23-q1",
+            "ima-audit-d23-1-v1"
+          ],
+          "d23-1-2": [
+            "ima-d23-q2",
+            "ima-d23-q3",
+            "ima-audit-d23-2-v1"
+          ],
+          "d23-2-1": [
+            "ima-audit-d23-3-v1"
+          ],
+          "d23-2-2": [
+            "ima-d23-q4",
+            "ima-audit-d23-4-v1"
+          ]
+        },
         "findings": [
-          "Sem avaliação específica de vazão ou escala (d23-2-1); complementar Pitágoras.",
-          "Quatro questões autorais existentes: respostas B, C, D, E."
+          "Conversão de unidades, volume, vazão, escala e Pitágoras"
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
+        "verified": [
+          "HTML e JSON originais abertos; geração original reproduzida byte a byte",
+          "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
+          "Commits na branch principal confirmados; catálogo e agenda sincronizados",
+          "CI geradores aprovado no commit final 927e6f3"
+        ],
+        "runs": [
+          47689913165,
+          47689913196,
+          47689913228,
+          47690111370,
+          47690111437,
+          47690111487
         ],
         "pending": [
-          "Publicar correções e complementos em JSON/HTML gerados",
-          "Curadoria FURB com gabarito final",
-          "Testes integrados e deploy"
+          "CI mobile e navegação em execução",
+          "Inspeção visual e testes sintéticos de quiz/registro/revisões",
+          "Confirmar Pages por workflow e artefato; acesso direto indisponível",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
-        "counter_before": 0,
-        "counter_after": 0
+        "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo.",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-8c4e7b1f",
+          "at": "2026-12-06T16:29:00Z",
+          "findings": [
+            "Sem avaliação específica de vazão ou escala (d23-2-1); complementar Pitágoras.",
+            "Quatro questões autorais existentes: respostas B, C, D, E."
+          ],
+          "pending": [
+            "Publicar correções e complementos em JSON/HTML gerados",
+            "Curadoria FURB com gabarito final",
+            "Testes integrados e deploy"
+          ],
+          "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
+          "counter_before": 0,
+          "counter_after": 0
+        }
       },
       "ima-2026-12-28": {
-        "execution_id": "audit-20261206-1325-8c4e7b1f",
-        "at": "2026-12-06T16:29:00Z",
+        "execution_id": "audit-20261206-1902-9f4c28a1",
+        "at": "2026-12-06T19:14:04.830Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "62ff05072b44654bc1440022a453b38727b1f17f",
+          "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 8,
+        "adapted": 0,
+        "section_map": {
+          "d24-1-1": [
+            "ima-d24-q1",
+            "ima-audit-d24-1-v1"
+          ],
+          "d24-1-2": [
+            "ima-d24-q2",
+            "ima-audit-d24-2-v1"
+          ],
+          "d24-2-1": [
+            "ima-d24-q3",
+            "ima-audit-d24-3-v1"
+          ],
+          "d24-2-2": [
+            "ima-d24-q4",
+            "ima-audit-d24-4-v1"
+          ]
+        },
         "findings": [
-          "Complementar acurácia global ponderada e supervisão efetiva com casos aplicados.",
-          "Quatro questões autorais existentes: respostas D, B, A, E."
+          "Prevenção, detecção, tratamento, conflitos, acurácia ponderada e supervisão humana"
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
+        "verified": [
+          "HTML e JSON originais abertos; geração original reproduzida byte a byte",
+          "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
+          "Commits na branch principal confirmados; catálogo e agenda sincronizados",
+          "CI geradores aprovado no commit final 927e6f3"
+        ],
+        "runs": [
+          47689913165,
+          47689913196,
+          47689913228,
+          47690111370,
+          47690111437,
+          47690111487
         ],
         "pending": [
-          "Publicar correções e complementos em JSON/HTML gerados",
-          "Curadoria FURB com gabarito final",
-          "Testes integrados e deploy"
+          "CI mobile e navegação em execução",
+          "Inspeção visual e testes sintéticos de quiz/registro/revisões",
+          "Confirmar Pages por workflow e artefato; acesso direto indisponível",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
-        "counter_before": 0,
-        "counter_after": 0
+        "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo.",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-8c4e7b1f",
+          "at": "2026-12-06T16:29:00Z",
+          "findings": [
+            "Complementar acurácia global ponderada e supervisão efetiva com casos aplicados.",
+            "Quatro questões autorais existentes: respostas D, B, A, E."
+          ],
+          "pending": [
+            "Publicar correções e complementos em JSON/HTML gerados",
+            "Curadoria FURB com gabarito final",
+            "Testes integrados e deploy"
+          ],
+          "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
+          "counter_before": 0,
+          "counter_after": 0
+        }
       },
       "ima-2026-12-29": {
-        "execution_id": "audit-20261206-1325-8c4e7b1f",
-        "at": "2026-12-06T16:29:00Z",
+        "execution_id": "audit-20261206-1902-9f4c28a1",
+        "at": "2026-12-06T19:14:04.830Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "78b35c25e0d7d4162a6e4917d99e8091ee363b65",
+          "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 8,
+        "adapted": 0,
+        "section_map": {
+          "d25-1-1": [
+            "ima-d25-q1",
+            "ima-audit-d25-1-v1"
+          ],
+          "d25-1-2": [
+            "ima-d25-q2",
+            "ima-audit-d25-2-v1"
+          ],
+          "d25-2-1": [
+            "ima-d25-q3",
+            "ima-audit-d25-3-v1"
+          ],
+          "d25-2-2": [
+            "ima-d25-q4",
+            "ima-audit-d25-4-v1"
+          ]
+        },
         "findings": [
-          "Corrigir classificação por ato único conforme art. 17 §10-D; aprofundar prescrição e art. 11.",
-          "Quatro questões autorais existentes: respostas C, A, D, B. Texto legal consultado em https://www.planalto.gov.br/ccivil_03/leis/l8429compilada.htm."
+          "Art. 17 §10-D, art. 11 e STF ADIs 7156/7236 (01/07/2026) sobre prescrição"
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
+        "verified": [
+          "HTML e JSON originais abertos; geração original reproduzida byte a byte",
+          "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
+          "Commits na branch principal confirmados; catálogo e agenda sincronizados",
+          "CI geradores aprovado no commit final 927e6f3"
+        ],
+        "runs": [
+          47689913165,
+          47689913196,
+          47689913228,
+          47690111370,
+          47690111437,
+          47690111487
         ],
         "pending": [
-          "Publicar correções e complementos em JSON/HTML gerados",
-          "Curadoria FURB com gabarito final",
-          "Testes integrados e deploy"
+          "CI mobile e navegação em execução",
+          "Inspeção visual e testes sintéticos de quiz/registro/revisões",
+          "Confirmar Pages por workflow e artefato; acesso direto indisponível",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
-        "counter_before": 0,
-        "counter_after": 0
+        "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo.",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-8c4e7b1f",
+          "at": "2026-12-06T16:29:00Z",
+          "findings": [
+            "Corrigir classificação por ato único conforme art. 17 §10-D; aprofundar prescrição e art. 11.",
+            "Quatro questões autorais existentes: respostas C, A, D, B. Texto legal consultado em https://www.planalto.gov.br/ccivil_03/leis/l8429compilada.htm."
+          ],
+          "pending": [
+            "Publicar correções e complementos em JSON/HTML gerados",
+            "Curadoria FURB com gabarito final",
+            "Testes integrados e deploy"
+          ],
+          "next_action": "Retomar a revisão já realizada; regenerar e publicar arquivos reservados sobre HEAD atual; testar antes de incrementar. Limite de chamadas na sessão impediu a publicação do lote.",
+          "counter_before": 0,
+          "counter_after": 0
+        }
       },
       "ima-2026-12-11": {
         "execution_id": "audit-20261206-1601-7d8a62ef4c",
@@ -2744,6 +2972,74 @@
             }
           }
         ]
+      },
+      "ima-2026-12-30": {
+        "execution_id": "audit-20261206-1902-9f4c28a1",
+        "at": "2026-12-06T19:14:04.830Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "62ff05072b44654bc1440022a453b38727b1f17f",
+          "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 2,
+        "questions_before": 8,
+        "questions_after": 10,
+        "added_questions": 2,
+        "autoral": 10,
+        "adapted": 0,
+        "section_map": {
+          "d26-1-1": [
+            "ima-d26-q1",
+            "ima-d26-integrada-1-v1"
+          ],
+          "d26-1-2": [
+            "ima-d26-q2",
+            "ima-d26-integrada-2-v1",
+            "ima-audit-d26-2-v1"
+          ],
+          "d26-2-1": [
+            "ima-d26-q3",
+            "ima-d26-integrada-3-v1"
+          ],
+          "d26-2-2": [
+            "ima-d26-q4",
+            "ima-d26-integrada-4-v1",
+            "ima-audit-d26-4-v1"
+          ]
+        },
+        "findings": [
+          "Prazo de recurso LAI e compartilhamento de dados LGPD"
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
+        "verified": [
+          "HTML e JSON originais abertos; geração original reproduzida byte a byte",
+          "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
+          "Commits na branch principal confirmados; catálogo e agenda sincronizados",
+          "CI geradores aprovado no commit final 927e6f3"
+        ],
+        "runs": [
+          47689913165,
+          47689913196,
+          47689913228,
+          47690111370,
+          47690111437,
+          47690111487
+        ],
+        "pending": [
+          "CI mobile e navegação em execução",
+          "Inspeção visual e testes sintéticos de quiz/registro/revisões",
+          "Confirmar Pages por workflow e artefato; acesso direto indisponível",
+          "Auditoria semântica integral do edital não certificada"
+        ],
+        "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo."
       }
     },
     "completed": {
