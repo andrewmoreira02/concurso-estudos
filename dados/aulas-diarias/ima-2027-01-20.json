@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-20",
+  "date": "2027-01-20",
+  "title": "Aula 43 — Segurança da informação, problemas de RLM e revisão do Código Ambiental",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação, Raciocínio Lógico-Matemático e Legislação Ambiental",
+  "description": "Núcleo sugerido de 120 minutos: 105 de aprofundamento teórico e exemplos, 15 de recuperação ativa e questões separadas.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-43-1",
+      "title": "Segurança da informação e raciocínio quantitativo",
+      "sections": [
+        {
+          "id": "d43-1-1",
+          "title": "CIA, autenticidade e não repúdio: propriedades e controles",
+          "curriculum": {
+            "group": "TI-08",
+            "id": "seg-propriedades-controles",
+            "minutes": 35
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Confidencialidade",
+                  "text": "Limita divulgação a pessoas e processos autorizados. Criptografia e controle de acesso ajudam, mas dados podem vazar depois de decifrados por usuário autorizado."
+                },
+                {
+                  "term": "Integridade",
+                  "text": "Protege contra alteração ou destruição indevida. Hash comparado com referência confiável detecta mudanças; MAC e assinaturas podem verificar integridade com autenticação."
+                },
+                {
+                  "term": "Disponibilidade",
+                  "text": "Dados e serviços acessíveis quando necessários. Redundância, tolerância a falhas, recuperação, capacidade e proteção contra indisponibilidade contribuem."
+                },
+                {
+                  "term": "Autenticidade",
+                  "text": "Permite verificar que identidade, mensagem ou origem são genuínas. MFA auxilia autenticação de pessoas; certificados e assinaturas podem autenticar entidades e mensagens."
+                },
+                {
+                  "term": "Não repúdio",
+                  "text": "Evidência para dificultar que participante negue uma ação efetivamente praticada. Assinatura digital, identidade vinculada à chave, proteção da chave, carimbo de tempo e trilhas de auditoria podem contribuir; a validade da evidência depende de contexto e procedimentos."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Propriedade mais diretamente comprometida",
+              "headers": [
+                "Evento",
+                "Propriedade"
+              ],
+              "rows": [
+                [
+                  "Exposição de relatórios restritos",
+                  "Confidencialidade"
+                ],
+                [
+                  "Alteração indevida de valores",
+                  "Integridade"
+                ],
+                [
+                  "Servidor inacessível",
+                  "Disponibilidade"
+                ],
+                [
+                  "Mensagem atribuída a remetente falso",
+                  "Autenticidade"
+                ],
+                [
+                  "Falta de evidência de autoria de aprovação",
+                  "Não repúdio"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um sistema permite confirmar licenças com credenciais compartilhadas. Um arquivo assinado digitalmente também contém dados sigilosos.",
+              "steps": [
+                "Credenciais compartilhadas enfraquecem a atribuição individual da confirmação.",
+                "Assinatura pode comprovar integridade e origem conforme cadeia de confiança; não cifra automaticamente o conteúdo.",
+                "Use contas individuais, autenticação forte, registros protegidos e criptografia quando for necessária confidencialidade."
+              ],
+              "conclusion": "Cada controle tem objetivo próprio; combine controles sem confundir suas garantias."
+            },
+            {
+              "type": "warning",
+              "text": "Hash não é criptografia reversível; assinatura digital não assegura sigilo; backup sem restauração testada não garante disponibilidade."
+            },
+            {
+              "type": "tip",
+              "text": "CIA: quem pode ver, o que pode mudar e quando o serviço funciona."
+            }
+          ]
+        },
+        {
+          "id": "d43-1-2",
+          "title": "Problemas com porcentagem, taxas, áreas e tempo",
+          "curriculum": {
+            "group": "RLM-05",
+            "id": "rlm-taxas-problemas-integrados",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Em problemas aritméticos, identifique base de comparação, grandeza pedida e unidade. Percentuais sucessivos multiplicam fatores; não se somam automaticamente. Uma redução de 20% seguida de aumento de 20% resulta em 0,8×1,2=0,96 do valor inicial.",
+                "Taxas de trabalho ou vazão devem usar a mesma unidade de tempo. Taxas independentes e simultâneas podem ser somadas sob hipóteses de constância. Vazamento ou consumo entra como taxa negativa.",
+                "Em figuras compostas, decomponha em formas conhecidas, subtraia recortes e mantenha unidades quadradas para área. Para problemas temporais, calcule duração, não a diferença textual entre horários."
+              ]
+            },
+            {
+              "type": "fraction-formula",
+              "title": "Tempo para completar uma quantidade",
+              "left": "t =",
+              "numerator": "Q",
+              "denominator": "r",
+              "aria": "tempo igual à quantidade dividida pela taxa líquida constante",
+              "legend": [
+                {
+                  "symbol": "t",
+                  "meaning": "tempo"
+                },
+                {
+                  "symbol": "Q",
+                  "meaning": "quantidade a completar"
+                },
+                {
+                  "symbol": "r",
+                  "meaning": "taxa líquida positiva por unidade de tempo"
+                }
+              ],
+              "explanation": "Válida para taxa líquida constante e quantidade inicial descontada, com unidades compatíveis."
+            },
+            {
+              "type": "example",
+              "situation": "Um reservatório de 360 L está vazio. Entram 30 L/min e saem 6 L/min simultaneamente.",
+              "steps": [
+                "Taxa líquida: 30−6=24 L/min.",
+                "Tempo: 360÷24=15 min.",
+                "Verificação: 450 L entram e 90 L saem, restando 360 L."
+              ],
+              "conclusion": "A taxa líquida, não a de entrada isolada, determina o tempo."
+            },
+            {
+              "type": "example",
+              "situation": "Uma área retangular de 12 m por 8 m tem recorte quadrado de lado 2 m.",
+              "steps": [
+                "Área externa: 12×8=96 m².",
+                "Área do recorte: 2×2=4 m².",
+                "Área útil: 92 m²."
+              ],
+              "conclusion": "Área útil exige subtrair superfícies, não comprimentos."
+            },
+            {
+              "type": "warning",
+              "text": "Se o problema fornecer velocidades diferentes, use distância total dividida pelo tempo total; não faça média simples sem verificar as condições."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-43-2",
+      "title": "Código Estadual do Meio Ambiente — complemento do Título II",
+      "sections": [
+        {
+          "id": "d43-2-1",
+          "title": "Competências e recursos administrativos: arts. 10 a 23",
+          "curriculum": {
+            "group": "AMB-04",
+            "id": "sc-codigo-competencias-recursos",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O recorte exigido para Analista de Controle Administrativo abrange Títulos I e II. A organização do SISEMA distingue funções de coordenação, deliberação, execução e julgamento. Arts. 10 a 14 tratam da estrutura e competências; art. 15 disciplina a PMA; arts. 16 a 23 tratam das JARIAs.",
+                "A Secretaria ambiental formula, coordena e supervisiona políticas; o CONSEMA exerce funções colegiadas consultivas, deliberativas e recursais. O IMA atua na execução ambiental, inclusive sistemas informatizados, licenciamento e fiscalização no âmbito de suas competências. A PMA desempenha policiamento ambiental e articulação de fiscalização.",
+                "O recurso à JARIA ocorre após a imposição de penalidade pelo órgão competente; decisão da JARIA pode ser recorrida ao CONSEMA. O agente que lavrou a notificação ou auto não julga o respectivo recurso na JARIA. A lei prevê mandato de dois anos, recondução por igual período e publicidade do julgamento, ressalvado sigilo industrial.",
+                "A compilação oficial informa declaração de inconstitucionalidade do inciso III do art. 15. Não memorize esse inciso como vigente; consulte a redação consolidada e a decisão indicada na fonte."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Mapa de competências",
+              "headers": [
+                "Artigos",
+                "Foco"
+              ],
+              "rows": [
+                [
+                  "10–12",
+                  "Estrutura do sistema e CONSEMA"
+                ],
+                [
+                  "13",
+                  "Órgão central"
+                ],
+                [
+                  "14–15",
+                  "IMA e PMA"
+                ],
+                [
+                  "16–23",
+                  "JARIAs e recurso"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma penalidade ambiental aplicada pelo órgão competente é impugnada administrativamente.",
+              "steps": [
+                "Identifique o procedimento e a autoridade competente.",
+                "No âmbito recursal previsto no art. 16, a JARIA decide como instância intermediária.",
+                "Da decisão da JARIA pode caber recurso ao CONSEMA, observados os requisitos."
+              ],
+              "conclusion": "Diferencie executor e julgador recursal; o mesmo agente autuante não julga o recurso respectivo na JARIA."
+            },
+            {
+              "type": "warning",
+              "text": "A existência de competência estadual não elimina as competências de outros entes; o inciso declarado inconstitucional não deve ser tratado como regra vigente."
+            }
+          ]
+        },
+        {
+          "id": "d43-2-2",
+          "title": "FEPEMA e FCAD: arts. 24 a 27",
+          "curriculum": {
+            "group": "AMB-04",
+            "id": "sc-codigo-fundos-ambientais",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "FEPEMA",
+                  "text": "Fundo ligado à Secretaria ambiental, disciplinado no art. 24. Recebe multas dos órgãos executores e outras receitas previstas; destina recursos a proteção, recuperação ambiental e fortalecimento institucional. A Secretaria presta contas semestralmente ao CONSEMA. Na atuação de consórcio municipal, a lei direciona a multa ao fundo municipal respectivo."
+                },
+                {
+                  "term": "FCAD",
+                  "text": "Arts. 25 a 27. Gerencia, entre outras fontes, recursos de organismos e fundos, doações e compensação ambiental referida na lei. As destinações incluem unidades de conservação, recuperação ou uso sustentável de recursos e projetos de desenvolvimento sustentável. Há relatório financeiro semestral ao CONSEMA."
+                },
+                "A versão compilada apresenta inconsistência de sigla no art. 27: FCDA, embora a denominação do fundo nos arts. 25–26 use FCAD. Para prova, identifique a denominação legal e observe a redação literal se a pergunta for sobre artigo específico."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Comparação",
+              "headers": [
+                "Fundo",
+                "Origem característica",
+                "Finalidade"
+              ],
+              "rows": [
+                [
+                  "FEPEMA",
+                  "Multas ambientais e outras fontes legais",
+                  "Proteção ambiental e fortalecimento do SISEMA"
+                ],
+                [
+                  "FCAD",
+                  "Compensação ambiental, doações e fundos",
+                  "Conservação e desenvolvimento sustentável"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma questão afirma que os dois fundos têm a mesma fonte de receita e são intercambiáveis.",
+              "steps": [
+                "Verifique art. 24 para FEPEMA.",
+                "Compare arts. 25 e 26 para fontes e aplicações do FCAD.",
+                "Observe que ambos têm relação com política ambiental, mas disciplina e destinações próprias."
+              ],
+              "conclusion": "Finalidade ambiental comum não torna os fundos juridicamente idênticos."
+            },
+            {
+              "type": "tip",
+              "text": "FEPEMA: proteção e multas; FCAD: compensação e desenvolvimento."
+            },
+            {
+              "type": "warning",
+              "text": "O Título III inicia no art. 28; não confundir recorte do edital com o Código inteiro."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FURB — edital IMA 001/2026",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "NIST — glossário de segurança",
+      "url": "https://csrc.nist.gov/glossary"
+    },
+    {
+      "label": "ALESC — Lei 14.675/2009 compilada",
+      "url": "https://leis.alesc.sc.gov.br/ato-normativo/16618/compilado"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário de recuperação — 5 questões autorais",
+      "href": "questoes-ima-2027-01-20.html"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-20",
+  "exam": "ima",
+  "subject": "mixed",
+  "title": "Questões · Aula 43 — Segurança da informação, problemas de RLM e revisão do Código Ambiental",
+  "topic": "Segurança, RLM e Código Ambiental",
+  "questions": [
+    {
+      "id": "ima-d43-q1",
+      "subject": "ti",
+      "prompt": "Um arquivo tem assinatura digital válida e permanece legível a todos. Qual propriedade a assinatura não garante por si só?",
+      "options": {
+        "a": "Integridade",
+        "b": "Autenticidade da origem, conforme confiança",
+        "c": "Confidencialidade",
+        "d": "Verificação com chave pública",
+        "e": "Evidência de autoria"
+      },
+      "correct": "c",
+      "explanation": "A assinatura não cifra automaticamente os dados.",
+      "distractors": {
+        "a": "Pode verificar alteração.",
+        "b": "Pode verificar origem com confiança.",
+        "d": "É parte da verificação.",
+        "e": "Pode contribuir para evidência."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d43-q2",
+      "subject": "ti",
+      "prompt": "A recuperação de serviço após falha de disco contribui diretamente para:",
+      "options": {
+        "a": "Não repúdio apenas",
+        "b": "Disponibilidade",
+        "c": "Autenticidade da mensagem apenas",
+        "d": "Sigilo absoluto",
+        "e": "Anonimato"
+      },
+      "correct": "b",
+      "explanation": "Recuperação restabelece acesso ao serviço.",
+      "distractors": {
+        "a": "Não é a finalidade direta.",
+        "c": "Não verifica origem.",
+        "d": "Não garante sigilo.",
+        "e": "Não é anonimização."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d43-q3",
+      "subject": "rlm",
+      "prompt": "Um reservatório recebe 25 L/min e perde 5 L/min simultaneamente. Quanto tempo para acumular 240 L, partindo vazio?",
+      "options": {
+        "a": "8 min",
+        "b": "10 min",
+        "c": "15 min",
+        "d": "12 min",
+        "e": "48 min"
+      },
+      "correct": "d",
+      "explanation": "Taxa líquida 20 L/min; 240÷20=12.",
+      "distractors": {
+        "a": "Taxa incorreta.",
+        "b": "Ignora a perda.",
+        "c": "Divisor incorreto.",
+        "e": "Usa somente a perda."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d43-q4",
+      "subject": "legislacao",
+      "prompt": "Segundo o art. 16 da Lei SC 14.675/2009, da decisão da JARIA cabe recurso a qual órgão?",
+      "options": {
+        "a": "CONSEMA",
+        "b": "PMA",
+        "c": "FEPEMA",
+        "d": "SAR",
+        "e": "FCAD"
+      },
+      "correct": "a",
+      "explanation": "O parágrafo único do art. 16 indica o CONSEMA.",
+      "distractors": {
+        "b": "Órgão executor.",
+        "c": "Fundo.",
+        "d": "Integração institucional.",
+        "e": "Fundo."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d43-q5",
+      "subject": "legislacao",
+      "prompt": "Qual fundo é disciplinado no art. 24 da Lei SC 14.675/2009 e recebe multas ambientais nos termos legais?",
+      "options": {
+        "a": "FCAD exclusivamente",
+        "b": "Fundo de investimento de empresas",
+        "c": "Fundo de saúde",
+        "d": "Fundo previdenciário",
+        "e": "FEPEMA"
+      },
+      "correct": "e",
+      "explanation": "O art. 24 disciplina FEPEMA.",
+      "distractors": {
+        "a": "FCAD está nos arts. 25–27.",
+        "b": "Não é o fundo indicado.",
+        "c": "Não é fundo de saúde.",
+        "d": "Não é fundo previdenciário."
+      },
+      "kind": "autoral"
+    }
+  ]
+}
