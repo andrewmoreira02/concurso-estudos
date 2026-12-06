@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-18",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 17 — Observabilidade, Prometheus, Grafana, ELK e LGTM",
+  "topic": "Observabilidade, Prometheus, Grafana, ELK e LGTM",
+  "questions": [
+    {
+      "prompt": "Qual sinal permite acompanhar o caminho de uma requisição por vários serviços?",
+      "options": {
+        "a": "Gauge isolado",
+        "b": "Trace distribuído",
+        "c": "Apenas contador",
+        "d": "SLA",
+        "e": "Índice SQL"
+      },
+      "correct": "b",
+      "explanation": "Trace reúne spans de uma requisição e suas relações.",
+      "distractors": {
+        "a": "Valor numérico.",
+        "c": "Quantidade agregada.",
+        "d": "Compromisso formal.",
+        "e": "Estrutura de acesso a dados."
+      },
+      "kind": "autoral",
+      "id": "ima-d17-q1"
+    },
+    {
+      "prompt": "Qual tipo de métrica é mais apropriado para quantidade atual de conexões ativas, que sobe e desce?",
+      "options": {
+        "a": "Gauge",
+        "b": "Counter acumulado",
+        "c": "Span",
+        "d": "Log textual",
+        "e": "Certificado"
+      },
+      "correct": "a",
+      "explanation": "Gauge representa um valor variável em ambas as direções.",
+      "distractors": {
+        "b": "Acumula até reset.",
+        "c": "Etapa de trace.",
+        "d": "Evento discreto.",
+        "e": "Identidade criptográfica."
+      },
+      "kind": "autoral",
+      "id": "ima-d17-q2"
+    },
+    {
+      "prompt": "Qual associação do LGTM está correta?",
+      "options": {
+        "a": "Tempo armazena exclusivamente logs",
+        "b": "Loki é servidor DNS",
+        "c": "Mimir é ferramenta de build Java",
+        "d": "Tempo trata traces e Loki trata logs",
+        "e": "Grafana substitui toda persistência"
+      },
+      "correct": "d",
+      "explanation": "Tempo e Loki são backends para traces e logs, respectivamente.",
+      "distractors": {
+        "a": "Tempo é orientado a traces.",
+        "b": "Loki é backend de logs.",
+        "c": "Mimir trata métricas.",
+        "e": "Grafana consulta fontes de dados."
+      },
+      "kind": "autoral",
+      "id": "ima-d17-q3"
+    },
+    {
+      "prompt": "Para buscar no arquivo portal.log as palavras timeout ou falha, ignorando caixa e utilizando expressão regular estendida, qual comando é apropriado?",
+      "options": {
+        "a": "grep -v 'timeout' portal.log",
+        "b": "cat -n portal.log",
+        "c": "grep -Ei '(timeout|falha)' portal.log",
+        "d": "sort portal.log",
+        "e": "wc -l portal.log"
+      },
+      "correct": "c",
+      "explanation": "-E habilita regex estendida; -i ignora caixa; | expressa alternativas.",
+      "distractors": {
+        "a": "-v exclui correspondências.",
+        "b": "Mostra conteúdo numerado.",
+        "d": "Ordena linhas.",
+        "e": "Conta linhas."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura Municipal de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais — Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 89 (gabarito original D)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d17-q4"
+    },
+    {
+      "prompt": "Qual comando filtra logs de portal.service em intervalo especificado, produzindo JSON?",
+      "options": {
+        "a": "journalctl -u portal.service --since '09:00' --until '09:10' -o json",
+        "b": "systemctl start portal.service",
+        "c": "grep -c portal.service",
+        "d": "journalctl --version",
+        "e": "tail -f portal.service"
+      },
+      "correct": "a",
+      "explanation": "-u filtra unidade, --since e --until delimitam tempo, -o json define saída.",
+      "distractors": {
+        "b": "Inicia serviço, não consulta logs.",
+        "c": "Conta linhas em entrada/arquivo.",
+        "d": "Mostra versão.",
+        "e": "Acompanha arquivo, sem filtros solicitados."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura Municipal de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais — Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 98 (gabarito original E)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d17-q5"
+    }
+  ]
+}
