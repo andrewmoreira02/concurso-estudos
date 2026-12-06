@@ -30,14 +30,14 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Encontrar 24 em um vetor ordenado de oito valores, usando índices iniciados em zero e meio arredondado para baixo.",
               "steps": [
-                "Lista ordenada: [3, 7, 11, 15, 19, 24, 28, 31]. Queremos encontrar 24.",
-                "Verifique o meio aproximado (índice 3, valor 15). Como 24 é maior, descarte a metade esquerda.",
-                "No intervalo [19, 24, 28, 31], examine 24 (conforme escolha do meio).",
-                "Foram necessárias poucas comparações, em vez de percorrer todos os oito elementos."
+                "Vetor: [3, 7, 11, 15, 19, 24, 28, 31]. Limites iniciais: esquerda = 0, direita = 7.",
+                "Meio = piso((0 + 7)/2) = 3. O valor é 15; como 24 > 15, a esquerda passa a 4.",
+                "Meio = piso((4 + 7)/2) = 5. O valor é 24: encontramos o alvo no índice 5.",
+                "Foram duas inspeções de elementos. A busca linear desde o início examinaria seis posições para encontrar 24."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "Neste caso, duas inspeções bastam; no pior caso com oito elementos, a busca binária clássica inspeciona até quatro. O(log n) descreve o crescimento, não o número exato de passos."
             },
             {
               "type": "tip",
@@ -103,14 +103,14 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Escolher estruturas para uma central de atendimento.",
               "steps": [
                 "Chamados recebidos na ordem A, B, C: uma fila FIFO atende A primeiro.",
                 "Histórico de desfazer uma edição: uma pilha LIFO reverte primeiro a alteração C, mais recente.",
                 "Conjunto de IDs visitados evita processar o mesmo chamado duas vezes.",
                 "Mapa {42: \"aberta\", 57: \"fechada\"} localiza o estado pela chave 42 sem percorrer uma lista inteira, em média se a implementação usar hash adequado."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "Fila ordena atendimento; pilha desfaz ações; conjunto controla unicidade; mapa recupera valores por chave. O custo depende da implementação."
             },
             {
               "type": "text",
@@ -202,7 +202,7 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Somar os inteiros de 1 até 3 por chamadas recursivas.",
               "steps": [
                 "somaAte(3) retorna 3 + somaAte(2).",
                 "somaAte(2) retorna 2 + somaAte(1).",
@@ -253,25 +253,27 @@
             {
               "type": "text",
               "paragraphs": [
-                "Encapsulamento protege invariantes por meio de uma interface de operações, em vez de permitir alteração arbitrária de estado. Herança estabelece relação de especialização quando há um 'é um'. Composição reúne objetos que colaboram quando há um 'tem um/usa um'.",
+                "Encapsulamento protege invariantes por meio de uma interface de operações, em vez de permitir alteração arbitrária de estado. Herança estabelece relação de especialização quando há um 'é um'. Associação representa vínculos entre objetos; composição, em UML, é uma forma forte de associação todo-parte com propriedade exclusiva da parte.",
                 "Composição costuma reduzir acoplamento a hierarquias rígidas e favorecer substituição de comportamentos. Herança não é sempre proibida: é apropriada quando o subtipo realmente respeita o contrato esperado do tipo-base."
               ]
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Modelar uma ordem que preserva regras de fechamento e permite trocar a forma de notificação.",
               "steps": [
                 "Uma classe Ordem contém status e só permite mudar para 'fechada' após cumprir critérios.",
                 "Em vez de deixar qualquer código atribuir status, forneça método fechar() que verifica regras.",
-                "Para notificar cliente, Ordem usa um serviço Notificador recebido por composição.",
+                "Para notificar o cliente, Ordem usa um serviço Notificador recebido por associação (injeção de dependência). Isso não estabelece automaticamente composição UML.",
                 "Um NotificadorEmail ou NotificadorSMS pode substituir a implementação sem exigir herança de Ordem."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "Encapsulamento preserva regras; associação permite colaboração; composição UML implica relação todo-parte com propriedade do ciclo de vida."
             },
             {
               "type": "text",
               "paragraphs": [
-                "herançaOrdemItemOrdemcomposiçãoNotificadordependênciaReconheça: triângulo vazio aponta para a superclasse; losango cheio fica no todo (Ordem contém itens); linha tracejada indica uso de serviço. Injetar um Notificador em uma classe não significa automaticamente composição UML com vínculo de ciclo de vida."
+                "Generalização: o triângulo vazio aponta para o tipo geral (Servidor).",
+                "Composição: o losango preenchido fica junto ao todo (Pedido), que é responsável pela parte (ItemPedido).",
+                "Dependência: uma seta tracejada aponta para o elemento usado. Injetar Notificador não significa automaticamente composição UML com vínculo de ciclo de vida."
               ]
             },
             {
@@ -326,13 +328,13 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Considere Animal a = new Cao(); em Java, com Cao sobrescrevendo o método falar() de Animal.",
               "steps": [
-                "O objeto real é Gato.",
-                "A implementação de emitir() sobrescrita é chamada.",
-                "Isso é sobrescrita com polimorfismo, não duas versões com parâmetros diferentes."
+                "A variável a tem tipo estático Animal, que declara falar().",
+                "O objeto real é Cao. A chamada a.falar() executa a implementação sobrescrita em Cao, imprimindo au.",
+                "Isso é sobrescrita com polimorfismo por despacho dinâmico; não é sobrecarga."
               ],
-              "conclusion": "Em Java, por exemplo, sobrecarga seria calcular(int) e calcular(int,int)."
+              "conclusion": "A sobrecarga escolheria entre assinaturas como calcular(int) e calcular(int,int); a sobrescrita seleciona a implementação de instância do objeto real."
             },
             {
               "type": "tip",
@@ -376,15 +378,16 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Reorganizar um controlador responsável por regras de prioridade, notificação e persistência.",
               "steps": [
                 "Um controlador calcula prioridade, envia e-mail e grava logs. Três motivos diferentes podem exigir mudança.",
                 "Separe políticas de prioridade, notificação e persistência conforme fronteiras reais de responsabilidade.",
                 "O controlador depende de uma interface de notificação, não diretamente de uma classe SMTP específica: DIP.",
                 "Nova implementação de notificação pode entrar sem alterar o fluxo central: OCP.",
-                "Se implementar um subtipo, ele deve cumprir pré e pós-condições esperadas: LSP."
+                "Se implementar um subtipo, ele deve cumprir pré e pós-condições esperadas: LSP.",
+                "Uma interface de notificação não deve exigir métodos de persistência que o notificador não usa: ISP."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "Separar políticas e detalhes por responsabilidade, abstrações e contratos torna a extensão mais segura, sem criar interfaces sem necessidade."
             },
             {
               "type": "tip",
