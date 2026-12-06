@@ -281,19 +281,36 @@
             {
               "href": "aulas/banco-dados.html#bd-3-2",
               "label": "Índices"
+            },
+            {
+              "href": "aulas/ima-2026-12-12.html#d12-2-2",
+              "label": "Isolamento e bloqueio de linhas"
             }
           ],
-          "note": "JOIN e ACID desenvolvidos; DCL, triggers/stored procedures e controle de concorrência são lacunas.",
+          "note": "JOIN, ACID e níveis clássicos de isolamento com bloqueio de linhas desenvolvidos; DCL, triggers/stored procedures e aprofundamentos restantes pendentes.",
           "practice": null,
           "effort_minutes": 180
         },
         {
           "id": "TI-16",
           "title": "Bancos NoSQL, Redis e MongoDB",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Aula atual trata principalmente modelo relacional; falta comparação aprofundada Redis × MongoDB.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-12.html#d12-1-1",
+              "label": "Modelos NoSQL"
+            },
+            {
+              "href": "aulas/ima-2026-12-12.html#d12-1-2",
+              "label": "Redis: estruturas, TTL e persistência"
+            },
+            {
+              "href": "aulas/ima-2026-12-12.html#d12-2-1",
+              "label": "MongoDB: documentos e índices"
+            }
+          ],
+          "note": "Aula 12 desenvolve os três assuntos expressos do grupo, com exemplos; não comprova domínio nem auditoria integral do edital.",
+          "practice": "aulas/questoes-ima-2026-12-12.html",
           "effort_minutes": 90
         },
         {
