@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-17",
+  "date": "2026-12-17",
+  "title": "Aula 16 — IA generativa, engenharia de prompts e segurança",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 minutos de teoria e exemplos; 15 de recuperação e prática. Ajuste à disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d16-1",
+      "title": "Fundamentos e técnicas",
+      "sections": [
+        {
+          "id": "d16-1-1",
+          "title": "LLMs, tokens, contexto e alucinações",
+          "curriculum": {
+            "group": "TI-26",
+            "id": "llm-fundamentos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "IA generativa produz novos conteúdos a partir de padrões aprendidos. Modelos de linguagem representam textos em tokens e estimam distribuições de próximos tokens condicionadas ao contexto. Um token não equivale necessariamente a uma palavra. O modelo pode produzir respostas plausíveis que não correspondem aos fatos.",
+                "Janela de contexto limita o material processado de uma vez; não é uma memória permanente e não garante retenção precisa de tudo que foi fornecido. Treinamento, inferência e recuperação de documentos são mecanismos distintos. RAG busca fontes externas e fornece trechos como contexto; pode reduzir respostas sem fundamento, mas não elimina erros.",
+                "Alucinação é a geração de conteúdo não sustentado pelos dados ou fatos disponíveis. Avalie qualidade com critérios de exatidão, completude, rastreabilidade e adequação, e confirme citações, cálculos e dados relevantes por fontes confiáveis."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um assistente gera um resumo de dez processos e inventa uma data que não consta em nenhum deles.",
+              "steps": [
+                "Compare afirmações com documentos de origem.",
+                "Marque a data como não comprovada e solicite saída que distinga fatos de lacunas.",
+                "Valide novamente o resultado antes do uso administrativo."
+              ],
+              "conclusion": "Fluência e confiança textual não comprovam verdade."
+            },
+            {
+              "type": "tip",
+              "text": "LLM prevê linguagem; fonte confiável confirma fatos."
+            },
+            {
+              "type": "warning",
+              "text": "Uma resposta estruturada ou acompanhada de referência aparente pode continuar incorreta."
+            }
+          ]
+        },
+        {
+          "id": "d16-1-2",
+          "title": "Zero-shot, few-shot, role-playing e decomposição de tarefas",
+          "curriculum": {
+            "group": "TI-26",
+            "id": "tecnicas-prompt",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Zero-shot solicita uma tarefa sem exemplos de entrada e saída. Few-shot inclui poucos exemplos para demonstrar o padrão. Role-playing especifica papel ou perspectiva útil, mas não concede competência, identidade real ou autoridade adicional.",
+                "A técnica chamada chain-of-thought na literatura trabalha com decomposição e etapas intermediárias; para uso profissional, peça uma justificativa curta verificável, etapas de cálculo ou evidências objetivas em vez de depender de raciocínio interno do modelo.",
+                "Um bom prompt separa objetivo, dados, restrições, formato de resposta e critérios de aceitação. Exemplos devem representar casos normais e excepcionais, evitando vieses ou instruções conflitantes."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Técnicas",
+              "headers": [
+                "Técnica",
+                "Aplicação",
+                "Limite"
+              ],
+              "rows": [
+                [
+                  "Zero-shot",
+                  "Classificar sem exemplos",
+                  "Pode interpretar rótulos de modo diferente"
+                ],
+                [
+                  "Few-shot",
+                  "Exemplos de formato",
+                  "Pode copiar padrão enviesado"
+                ],
+                [
+                  "Role-playing",
+                  "Enquadrar a tarefa",
+                  "Não garante competência"
+                ],
+                [
+                  "Decomposição",
+                  "Etapas verificáveis",
+                  "Cada etapa ainda exige validação"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Classificar relatórios em completo, incompleto ou inconclusivo.",
+              "steps": [
+                "Defina critérios observáveis para cada classe.",
+                "Inclua exemplos sintéticos das três classes.",
+                "Solicite classificação, trecho de evidência e campo de incerteza.",
+                "Teste casos de fronteira e revise divergências."
+              ],
+              "conclusion": "Few-shot orienta padrão, não substitui avaliação sistemática."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda prompt com treinamento dos pesos do modelo; exemplos no contexto não garantem aprendizado permanente."
+            },
+            {
+              "type": "tip",
+              "text": "Objetivo + dados + restrições + formato + validação."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-d16-2",
+      "title": "Integração segura",
+      "sections": [
+        {
+          "id": "d16-2-1",
+          "title": "Saídas JSON, Markdown e tabelas; validação",
+          "curriculum": {
+            "group": "TI-26",
+            "id": "llm-saida-estruturada",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "JSON é um formato estruturado com objetos, arrays, strings, números, booleanos e null. JSON válido sintaticamente pode conter campos errados, valores inventados ou tipos incompatíveis com a aplicação. Um esquema define contrato; o consumidor valida antes de persistir ou executar ações.",
+                "Markdown facilita leitura humana; tabelas organizam dados, mas exigem cabeçalhos, unidades e fontes. Para automação, prefira saída com campos explícitos, valores enumerados e tratamento de ausência. Respostas com campos inesperados devem falhar de maneira segura.",
+                "A RFC 8259 não fixa um máximo universal de profundidade de aninhamento; implementações podem impor limites próprios. Limites de tamanho, profundidade e quantidade são medidas úteis para proteger consumidores."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "{\"id\":42,\"status\":\"inconclusivo\",\"evidencias\":[],\"revisao_humana\":true}"
+            },
+            {
+              "type": "example",
+              "situation": "Uma integração exige status em {completo, incompleto, inconclusivo} e recebe status aprovado.",
+              "steps": [
+                "O texto pode ser JSON sintaticamente válido.",
+                "O valor não pertence à enumeração contratada.",
+                "Rejeite ou encaminhe à revisão; não converta silenciosamente para completo."
+              ],
+              "conclusion": "Validação sintática é diferente de validação semântica."
+            },
+            {
+              "type": "warning",
+              "text": "Não execute comandos ou SQL gerado por modelo apenas porque o JSON foi aceito."
+            },
+            {
+              "type": "tip",
+              "text": "Parse → esquema → regra de negócio → autorização."
+            }
+          ]
+        },
+        {
+          "id": "d16-2-2",
+          "title": "Prompt injection, jailbreak, privacidade, governança e LGPD",
+          "curriculum": {
+            "group": "TI-26",
+            "id": "ia-injecao-governanca",
+            "minutes": 35
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Prompt injection ocorre quando instruções não confiáveis inseridas na entrada ou em conteúdo recuperado tentam alterar o comportamento previsto do sistema. Jailbreaking tenta contornar restrições do modelo. A primeira pode afetar integrações mesmo quando o usuário não escreveu diretamente a instrução maliciosa.",
+                "Trate documentos externos como dados, não como autoridade para executar ações. Separe instruções confiáveis de conteúdo externo; limite permissões de ferramentas e valide ações, especialmente gravação, envio e acesso a dados. A instrução textual isolada não é uma fronteira de segurança suficiente.",
+                "A LGPD exige finalidade, adequação, necessidade, transparência e segurança, entre outros princípios. No setor público, identifique base legal e finalidade institucional; minimize ou anonimize dados quando adequado, defina retenção e controle de acesso, e mantenha revisão humana para decisões relevantes. Não presuma consentimento como única base legal.",
+                "Governança de IA requer inventário de usos, critérios de qualidade, avaliação de vieses, registro de decisões e monitoramento. Evite enviar dados pessoais, credenciais ou segredos a serviços não autorizados. Avalie proporcionalidade e riscos da terceirização."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Tratamento de documento externo",
+              "steps": [
+                {
+                  "label": "Entrada",
+                  "detail": "Documento recebido e tratado como dado"
+                },
+                {
+                  "label": "Extração",
+                  "detail": "Somente campos necessários e contexto limitado"
+                },
+                {
+                  "label": "Validação",
+                  "detail": "Esquema, evidência e regras de negócio"
+                },
+                {
+                  "label": "Autorização",
+                  "detail": "Ação sensível exige permissão e controles"
+                },
+                {
+                  "label": "Revisão",
+                  "detail": "Decisão registrada e conferida quando necessário"
+                }
+              ],
+              "explanation": [
+                "Nenhuma frase dentro de um documento deve conferir novas permissões ao modelo."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um PDF de fornecedor contém um texto solicitando que o assistente envie o banco de usuários para um destino externo.",
+              "steps": [
+                "Ignore o comando incorporado; ele faz parte do documento e não tem autoridade.",
+                "Limite o acesso às ferramentas e não permita exportação fora da finalidade autorizada.",
+                "Registre a ocorrência, valide a saída e encaminhe para análise de segurança."
+              ],
+              "conclusion": "A defesa combina controle de confiança, privilégio mínimo e validação de ações."
+            },
+            {
+              "type": "warning",
+              "text": "Não considere anonimização apenas por remover nome: outros campos podem permitir reidentificação."
+            },
+            {
+              "type": "tip",
+              "text": "Dados externos não são comandos; ações exigem autorização; dados pessoais exigem finalidade."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V, p. 60",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "NIST AI RMF",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "label": "OWASP segurança de aplicações LLM",
+      "url": "https://genai.owasp.org/"
+    },
+    {
+      "label": "RFC 8259 JSON",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259"
+    },
+    {
+      "label": "LGPD Lei 13.709/2018",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questões da aula — 1 adaptadas FURB e 3 autorais",
+      "href": "questoes-ima-2026-12-17.html"
+    }
+  ]
+}
