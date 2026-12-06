@@ -79,6 +79,12 @@
             {
               "type": "warning",
               "text": "Singleton é o escopo padrão de bean Spring, não uma garantia de segurança entre threads. Evite estado mutável compartilhado."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Beans podem ser registrados por estereótipos como @Component, @Service e @Repository ou por métodos @Bean. A injeção por construtor permite substituir colaboradores em testes. @RequestBody lê o corpo; @PathVariable lê parte da rota."
+              ]
             }
           ]
         },
@@ -146,6 +152,12 @@
             {
               "type": "tip",
               "text": "JPA é especificação; Hibernate implementa; Data JPA facilita o acesso."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "JPA é especificação; Hibernate implementa a API; Spring Data JPA abstrai repositórios. Alterações em entidade gerenciada podem persistir por dirty checking. Entidade detached não tem suas alterações automaticamente rastreadas."
+              ]
             }
           ]
         }
@@ -216,6 +228,12 @@
             {
               "type": "warning",
               "text": "Não desative CSRF indiscriminadamente. Avalie como a credencial é transportada e o modelo de ameaça."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Em aplicações com sessão baseada em cookies, não desative CSRF simplesmente porque a rota retorna JSON. APIs autenticadas exclusivamente com token em cabeçalho, sem credenciais automaticamente enviadas pelo navegador, têm modelo de ameaça diferente. Verifique antes de alterar a configuração."
+              ]
             }
           ]
         },
@@ -261,6 +279,12 @@
             {
               "type": "tip",
               "text": "JUnit testa; Mockito simula colaboradores; Maven e Gradle automatizam builds."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Maven test executa a fase de testes e as anteriores do ciclo padrão; verify executa etapas adicionais configuradas. Gradle test executa uma tarefa e suas dependências. JUnit verifica resultados; Mockito verifica interações pertinentes ao contrato."
+              ]
             }
           ]
         }
@@ -307,7 +331,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — autorais identificadas",
+      "label": "Questionário diário — 8 questões autorais",
       "href": "questoes-ima-2026-12-14.html"
     }
   ]

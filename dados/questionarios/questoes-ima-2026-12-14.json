@@ -85,6 +85,78 @@
       },
       "kind": "autoral",
       "id": "ima-d13-q4"
+    },
+    {
+      "id": "ima-aud-13-1-v1",
+      "prompt": "Um controller recebe um serviço via construtor. Qual benefício direto?",
+      "options": {
+        "a": "Passa a implementar JPA",
+        "b": "Permite substituir o serviço em testes",
+        "c": "Torna todos os beans singleton",
+        "d": "Dispensa servidor HTTP em produção"
+      },
+      "correct": "b",
+      "explanation": "Injeção por construtor explicita dependências e permite composição alternativa.",
+      "distractors": {
+        "a": "JPA trata persistência.",
+        "c": "Escopo é independente.",
+        "d": "Aplicação web ainda precisa de servidor."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-13-2-v1",
+      "prompt": "Qual mecanismo pode sincronizar a mudança de atributo de uma entidade JPA gerenciada em transação ativa?",
+      "options": {
+        "a": "CORS",
+        "b": "Gradle",
+        "c": "Dirty checking",
+        "d": "Mockito.verify"
+      },
+      "correct": "c",
+      "explanation": "O provedor acompanha mudanças em entidades gerenciadas e as sincroniza no flush.",
+      "distractors": {
+        "a": "CORS trata origens.",
+        "b": "Build.",
+        "d": "Verifica interações de mocks."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-13-3-v1",
+      "prompt": "Aplicação usa cookie de sessão. Qual defesa trata requisições forjadas com credenciais automáticas?",
+      "options": {
+        "a": "Token CSRF validado no servidor",
+        "b": "Aumentar apenas o tamanho da senha",
+        "c": "Desabilitar autorização",
+        "d": "Trocar toda saída por JSON"
+      },
+      "correct": "a",
+      "explanation": "Token CSRF imprevisível ajuda a impedir requisições forjadas no contexto de sessão.",
+      "distractors": {
+        "b": "Não impede envio automático de cookie.",
+        "c": "Remove controle.",
+        "d": "JSON por si só não resolve."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-13-4-v1",
+      "prompt": "Qual comando Maven solicita a fase de testes do ciclo padrão sem solicitar package?",
+      "options": {
+        "a": "mvn clean",
+        "b": "mvn package",
+        "c": "mvn dependency:tree",
+        "d": "mvn test"
+      },
+      "correct": "d",
+      "explanation": "mvn test executa a fase test e fases anteriores necessárias.",
+      "distractors": {
+        "a": "Limpeza.",
+        "b": "Solicita empacotamento.",
+        "c": "Exibe dependências."
+      },
+      "kind": "autoral"
     }
   ]
 }
