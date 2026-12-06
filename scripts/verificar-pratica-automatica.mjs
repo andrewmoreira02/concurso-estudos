@@ -164,6 +164,67 @@ try{
  assert(link.includes('aulas/')&&!link.includes('questoes-'),'Link inicial não prioriza teoria');
  assert(model.picks.some(x=>x.type==='quiz'&&x.href.includes('questoes-casan-21-11.html?de=1&ate=10')),
   'Deve manter bloco opcional exato 1–10 para sábado');
+
+ // Regressão da aula diária multidisciplinar: leitura -> 4 blocos -> revisão.
+ // Todos os registros abaixo são sintéticos, em contexto de teste descartável.
+ await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});
+ await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+ const dailyId='ima-2026-11-29', quizId='questoes-'+dailyId;
+ const daily=JSON.parse(await readFile(resolve(root,'dados/aulas-diarias/'+dailyId+'.json'),'utf8'));
+ const quiz=JSON.parse(await readFile(resolve(root,'dados/questionarios/'+quizId+'.json'),'utf8'));
+ const dailySections=daily.modules.flatMap(m=>m.sections);
+ assert(dailySections.length===6,'Aula 06 perdeu uma subseção');
+ assert(quiz.questions.length>=12&&new Set(quiz.questions.map(q=>q.id)).size===quiz.questions.length,'Questionário diário incompleto ou com IDs duplicados');
+ assert(dailySections.every(s=>quiz.questions.some(q=>q.section_ids?.includes(s.id))),'Há subseção sem questão vinculada');
+ await goto('aulas/'+dailyId+'.html');
+ await page.waitForSelector('[data-ce-next="d29-1-1"]',{state:'attached'});
+ assert(await page.locator('[data-ce-read]').count()===6,'Controles Lido incompletos');
+ await page.locator('[data-ce-next="d29-1-1"]').evaluate(el=>el.click());
+ assert(await page.locator('[data-ce-read="d29-1-1"]').isChecked(),'Avanço não marcou a origem');
+ assert(!await page.locator('[data-ce-read="d29-1-2"]').isChecked(),'Avanço marcou indevidamente o destino');
+ await page.locator('[data-ce-read="d29-1-1"]').evaluate(el=>el.click());
+ assert(!await page.locator('[data-ce-read="d29-1-1"]').isChecked(),'Lido não é reversível');
+ await page.locator('[data-ce-next="d29-3-2"]').evaluate(el=>el.click());
+ await page.waitForURL('**/'+quizId+'.html?ceFlow=1');
+ await page.waitForSelector('.ce-quiz-block-status');
+ assert((await inspect()).logs.length===0,'Abrir questionário criou avaliação');
+ const seenDaily=[],expectedDaily=new Map(quiz.questions.map(q=>[q.id,q]));
+ let block=0;
+ while(true){
+   const shown=await page.locator('form[data-ce-quiz] [data-ce-question]').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.ceQuestion,correct:n.dataset.correct,subject:n.dataset.ceSubject,options:n.querySelectorAll('input[type=radio]').length})));
+   assert(shown.length>0&&shown.length<=3,'Bloco diário deve conter de 1 a 3 questões');
+   for(const q of shown){const expected=expectedDaily.get(q.id);assert(expected&&!seenDaily.includes(q.id)&&q.correct===expected.correct&&q.subject===expected.subject&&q.options===Object.keys(expected.options).length,'Questão diária divergente: '+q.id);seenDaily.push(q.id);}
+   if(block===0){
+     await page.locator('form[data-ce-quiz] button[type="submit"]').click();
+     assert((await inspect()).logs.length===0,'Envio incompleto registrou respostas');
+   }
+   await answerQuiz(block===0?1:0);
+   assert(await page.locator('[data-ce-feedback] li').count()===shown.length,'Correção não explicou todas as questões do bloco');
+   block++;
+   const next=page.getByRole('button',{name:'Próximo bloco de questões →'});
+   if(!await next.count())break;
+   assert(block<=quiz.questions.length,'Fila de blocos não termina');
+   await next.click();
+ }
+ assert(seenDaily.length===quiz.questions.length,'Questões omitidas durante a navegação');
+ const dailyState=await inspect(),dailyLogs=dailyState.logs;
+ assert(dailyLogs.every(s=>s.exam==='ima')&&new Set(dailyLogs.map(s=>s.subject)).size===2,'Disciplina ou edital do registro diário incorreto');
+ assert(dailyLogs.reduce((n,s)=>n+s.valid,0)===quiz.questions.length&&dailyLogs.reduce((n,s)=>n+s.correct,0)===quiz.questions.length-1,'Pontuação diária divergente');
+ const wrongDaily=dailyLogs.flatMap(s=>s.wrongQuestionIds);
+ assert(wrongDaily.length===1&&wrongDaily[0]===seenDaily[0],'Questão errada não foi registrada por ID');
+ await goto('revisoes.html');
+ await page.waitForFunction(()=>document.querySelector('#ce-ima-adaptive button')!==null,null,{timeout:20000});
+ assert(await page.locator('[data-review-task]').count()===3,'Erro diário deve gerar três revisões');
+ const missedSession=dailyLogs.find(s=>s.wrongQuestionIds.length);
+ const dailyReviewId=missedSession.id+'-1';
+ await page.locator('[data-review-task="'+dailyReviewId+'"]').click();
+ await page.waitForSelector('#reviewAutoPractice [data-ce-question]');
+ assert(await page.locator('#reviewAutoPractice [data-ce-question="'+wrongDaily[0]+'"]').count()===1,'Revisão não recuperou a questão diária errada');
+ assert(!(await inspect()).done[dailyReviewId],'Abrir revisão não pode concluí-la');
+ await answerQuiz(0);
+ const reviewedDaily=await inspect();
+ assert(reviewedDaily.done[dailyReviewId]===true&&reviewedDaily.logs.some(s=>s.reviewOf===dailyReviewId&&s.exam==='ima'),'Revisão diária não registrada após envio');
+ console.log('OK: aula 06, seis subseções, leitura reversível, '+seenDaily.length+' questões em '+block+' blocos, disciplinas separadas e revisão do erro por ID.');
  assert(errors.length===0,'Erros JS: '+errors.join('; '));
  console.log('SUCESSO: foco na teoria com prazo curto, faixas de questões e registros separados.');
 }catch(e){failed=true;console.error(e);}
