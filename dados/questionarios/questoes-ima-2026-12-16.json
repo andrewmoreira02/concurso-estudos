@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-16",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 15 — Protocolos e segurança de redes",
+  "topic": "Protocolos e segurança de redes",
+  "questions": [
+    {
+      "prompt": "Qual associação está correta para HTTP/3?",
+      "options": {
+        "a": "TCP sem TLS",
+        "b": "FTP criptografado",
+        "c": "QUIC sobre UDP com TLS integrado",
+        "d": "ICMP com compressão",
+        "e": "SSH sobre NTP"
+      },
+      "correct": "c",
+      "explanation": "HTTP/3 utiliza QUIC, cujo transporte usa UDP e integra TLS.",
+      "distractors": {
+        "a": "HTTP/3 não usa TCP como transporte QUIC.",
+        "b": "Outro protocolo.",
+        "d": "ICMP não transporta HTTP/3.",
+        "e": "Protocolos distintos."
+      },
+      "kind": "autoral",
+      "id": "ima-d15-q1"
+    },
+    {
+      "prompt": "Qual serviço permite transferência de arquivos sobre SSH?",
+      "options": {
+        "a": "SFTP",
+        "b": "FTPS",
+        "c": "NTP",
+        "d": "ICMP",
+        "e": "DNS"
+      },
+      "correct": "a",
+      "explanation": "SFTP é protocolo de transferência via SSH.",
+      "distractors": {
+        "b": "FTP protegido por TLS.",
+        "c": "Sincronização de relógio.",
+        "d": "Controle IP.",
+        "e": "Resolução de nomes."
+      },
+      "kind": "autoral",
+      "id": "ima-d15-q2"
+    },
+    {
+      "prompt": "Com política de entrada restritiva e sem regras conflitantes, qual exceção de firewall permite SSH somente de uma estação administrativa autorizada?",
+      "options": {
+        "a": "Permitir qualquer origem na porta 22",
+        "b": "Permitir apenas UDP 22 da estação",
+        "c": "Permitir todo tráfego de todas as estações",
+        "d": "Permitir TCP 22 da estação autorizada ao servidor",
+        "e": "Permitir apenas ICMP"
+      },
+      "correct": "d",
+      "explanation": "A exceção restringe origem, destino, porta e protocolo; a política padrão impede outras origens.",
+      "distractors": {
+        "a": "Origem irrestrita.",
+        "b": "SSH convencional usa TCP.",
+        "c": "Permissão excessiva.",
+        "e": "Não permite conexão SSH."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura Municipal de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais — Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 93 (gabarito original E)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d15-q3"
+    },
+    {
+      "prompt": "Um servidor não responde ao ping, mas uma requisição HTTPS retorna 200. Qual conclusão é adequada?",
+      "options": {
+        "a": "O servidor está desligado",
+        "b": "ICMP pode estar filtrado enquanto HTTPS funciona",
+        "c": "TLS está necessariamente quebrado",
+        "d": "DNS foi necessariamente adulterado",
+        "e": "HTTP/3 é impossível"
+      },
+      "correct": "b",
+      "explanation": "Echo ICMP e HTTPS são serviços distintos e podem receber políticas diferentes.",
+      "distractors": {
+        "a": "Há resposta HTTP.",
+        "c": "A resposta não indica falha TLS.",
+        "d": "Não há essa evidência.",
+        "e": "Não decorre do ping."
+      },
+      "kind": "autoral",
+      "id": "ima-d15-q4"
+    }
+  ]
+}
