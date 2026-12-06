@@ -85,6 +85,12 @@
             {
               "type": "warning",
               "text": "TCP confiável não significa que a aplicação foi executada com sucesso. ACK de transporte não é confirmação de uma transação comercial."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "TCP entrega fluxo de bytes, não fronteiras de mensagens. A aplicação pode delimitar mensagens por comprimento ou separador. UDP preserva datagramas, mas não garante entrega ou ordem."
+              ]
             }
           ]
         },
@@ -209,6 +215,12 @@
                 "Cada prefixo /64 dispõe de 64 bits de interface."
               ],
               "conclusion": "Dimensionamento IPv6 usa prefixos, sem subtrair endereços de rede e broadcast como em IPv4."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Em enlaces ponto a ponto IPv4 /31, ambos os endereços podem ser usados (RFC 3021). /32 identifica um endereço individual. IPv6 permite :: uma única vez e fe80::/10 identifica link-local."
+              ]
             }
           ]
         },
@@ -273,6 +285,12 @@
             {
               "type": "tip",
               "text": "VLSM: maior demanda primeiro, potência de dois, conferir o alinhamento e a sobra."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "60 hosts exigem /26 (62 utilizáveis); 28 hosts exigem /27 (30 utilizáveis). Em 192.0.2.0/24, reserve .0/26 e .64/27; próximo endereço livre .96."
+              ]
             }
           ]
         }
@@ -357,6 +375,12 @@
                 "Destino 10.20.40.17 usa B; 192.0.2.1 usa D."
               ],
               "conclusion": "A rota default só vence se não existir prefixo mais específico."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "A métrica não supera um prefixo mais específico no encaminhamento; compare candidatos de igual prefixo segundo critérios do protocolo."
+              ]
             }
           ]
         },
@@ -412,6 +436,12 @@
             {
               "type": "warning",
               "text": "NAT não criptografa tráfego e não garante segurança. Nem todo 172.x.x.x é privado: apenas 172.16 a 172.31."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Encaminhamento estático de porta para serviço interno requer política de filtragem adequada. NAT não oferece confidencialidade; TLS protege conteúdo."
+              ]
             }
           ]
         },
@@ -479,6 +509,12 @@
                 "Se o IP funciona e a consulta DNS falha, concentre a investigação na resolução de nomes."
               ],
               "conclusion": "Conectividade por IP não garante resolução DNS."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "DNS tradicional pode usar TCP quando a resposta UDP é truncada. DHCP pode renovar com Request e ACK sem reiniciar toda a negociação."
+              ]
             }
           ]
         }
@@ -517,7 +553,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 4 questões autorais",
+      "label": "Questionário diário — 12 questões autorais",
       "href": "questoes-ima-2026-12-07.html"
     }
   ]

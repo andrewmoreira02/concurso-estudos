@@ -22,7 +22,11 @@
         "a": "/28.",
         "c": "Total, não hosts.",
         "d": "/26."
-      }
+      },
+      "section_ids": [
+        "d07-1-2"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-redes-1-q2",
@@ -40,7 +44,11 @@
         "a": "Menos específica.",
         "b": "Só na ausência de rota mais específica.",
         "d": "Idade não substitui prefixo mais longo."
-      }
+      },
+      "section_ids": [
+        "d07-2-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-redes-2-q1",
@@ -58,7 +66,11 @@
         "b": "Resolve nomes.",
         "c": "Resolve IPv4 para MAC local.",
         "d": "Mensagens de controle."
-      }
+      },
+      "section_ids": [
+        "d07-2-3"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-redes-2-q2",
@@ -76,6 +88,186 @@
         "a": "Não criptografa.",
         "b": "Não resolve nomes.",
         "c": "Não é política de segurança."
+      },
+      "section_ids": [
+        "d07-2-2"
+      ],
+      "difficulty": "básica"
+    },
+    {
+      "id": "ima-audit-07-1-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Ao receber bytes de duas mensagens em uma única leitura TCP, qual explicação é correta?",
+      "options": {
+        "a": "TCP entrega fluxo de bytes; a aplicação delimita mensagens",
+        "b": "TCP perdeu necessariamente um segmento",
+        "c": "UDP reorganizou os dados",
+        "d": "O roteador alterou o protocolo"
+      },
+      "correct": "a",
+      "explanation": "TCP não preserva fronteiras de mensagens.",
+      "distractors": {
+        "b": "Uma leitura não indica perda.",
+        "c": "UDP não participa dessa conexão.",
+        "d": "Não houve mudança de protocolo."
+      }
+    },
+    {
+      "id": "ima-audit-07-2-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual informação é normalmente reconstruída a cada salto entre roteadores Ethernet?",
+      "options": {
+        "a": "Conteúdo HTTP",
+        "b": "Quadro de enlace com endereços MAC",
+        "c": "Porta TCP de destino",
+        "d": "Nome DNS"
+      },
+      "correct": "b",
+      "explanation": "O pacote recebe encapsulamento adequado ao próximo enlace.",
+      "distractors": {
+        "a": "Roteadores não precisam modificar HTTP.",
+        "c": "Porta não muda no encaminhamento normal.",
+        "d": "DNS não define quadro de enlace."
+      }
+    },
+    {
+      "id": "ima-audit-07-3-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual rede contém 192.0.2.141/27?",
+      "options": {
+        "a": "192.0.2.96",
+        "b": "192.0.2.128",
+        "c": "192.0.2.141",
+        "d": "192.0.2.160"
+      },
+      "correct": "b",
+      "explanation": "/27 tem blocos de 32; 141 está em 128–159.",
+      "distractors": {
+        "a": "96 é o bloco anterior.",
+        "c": "141 não é fronteira.",
+        "d": "160 inicia o bloco seguinte."
+      }
+    },
+    {
+      "id": "ima-audit-07-4-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-1-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Para 60 e 28 hosts, quais são os menores blocos IPv4 convencionais?",
+      "options": {
+        "a": "/27 e /28",
+        "b": "/26 e /26",
+        "c": "/26 e /27",
+        "d": "/25 e /28"
+      },
+      "correct": "c",
+      "explanation": "2⁶−2=62; 2⁵−2=30.",
+      "distractors": {
+        "a": "Ambos insuficientes.",
+        "b": "Segundo bloco é maior que o necessário.",
+        "d": "/28 comporta apenas 14 hosts."
+      }
+    },
+    {
+      "id": "ima-audit-07-5-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-1-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Quais prefixos agregam exatamente 198.51.100.0/25?",
+      "options": {
+        "a": ".0/26 e .64/26",
+        "b": ".64/26 e .128/26",
+        "c": ".0/27 e .32/27",
+        "d": ".0/25 e .128/25"
+      },
+      "correct": "a",
+      "explanation": "Cobrem exatamente .0–.127.",
+      "distractors": {
+        "b": "Cruzam fronteira /25.",
+        "c": "Cobrem só .0–.63.",
+        "d": "Cobrem todo /24."
+      }
+    },
+    {
+      "id": "ima-audit-07-6-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Para destino em outra rede, qual MAC é usado no quadro inicial?",
+      "options": {
+        "a": "MAC remoto sempre",
+        "b": "MAC do próximo salto local",
+        "c": "MAC do DNS",
+        "d": "Broadcast permanente"
+      },
+      "correct": "b",
+      "explanation": "O próximo salto é resolvido no enlace local.",
+      "distractors": {
+        "a": "MAC remoto não é resolvido via ARP local.",
+        "c": "DNS não decide o próximo salto.",
+        "d": "Quadro de dados usa MAC resolvido."
+      }
+    },
+    {
+      "id": "ima-audit-07-7-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual IP pertence à faixa privada RFC 1918?",
+      "options": {
+        "a": "172.15.0.1",
+        "b": "172.32.0.1",
+        "c": "172.20.0.1",
+        "d": "192.169.1.1"
+      },
+      "correct": "c",
+      "explanation": "172.16/12 inclui 172.16 a 172.31.",
+      "distractors": {
+        "a": "Abaixo da faixa.",
+        "b": "Acima da faixa.",
+        "d": "Faixa privada é 192.168/16."
+      }
+    },
+    {
+      "id": "ima-audit-07-8-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Serviço responde por IP mas não por nome. Qual teste investiga diretamente resolução?",
+      "options": {
+        "a": "Trocar máscara",
+        "b": "Consultar DNS com dig ou nslookup",
+        "c": "Desabilitar TCP",
+        "d": "Alterar porta DHCP"
+      },
+      "correct": "b",
+      "explanation": "Teste o resolvedor e compare acesso por IP.",
+      "distractors": {
+        "a": "Conectividade por IP já existe.",
+        "c": "Não é teste de resolução.",
+        "d": "Concessão não é resolução."
       }
     }
   ]
