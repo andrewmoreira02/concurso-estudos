@@ -430,10 +430,27 @@
         {
           "id": "TI-22",
           "title": "HTML5, CSS3, JavaScript, TypeScript e SPA",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Não existe aula HTML completa e catalogada especificamente sobre front-end/SPA e TypeScript.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-19.html#d18-1-1",
+              "label": "HTML5 semântico e formulários acessíveis"
+            },
+            {
+              "href": "aulas/ima-2026-12-19.html#d18-1-2",
+              "label": "CSS: cascata, especificidade, Flexbox e Grid"
+            },
+            {
+              "href": "aulas/ima-2026-12-19.html#d18-2-1",
+              "label": "JavaScript, DOM, assincronia e JSON"
+            },
+            {
+              "href": "aulas/ima-2026-12-19.html#d18-2-2",
+              "label": "TypeScript, componentes, estado e roteamento SPA"
+            }
+          ],
+          "note": "Teoria dedicada nas aulas 18–22, com vínculos por subseção e exercícios separados. Desenvolvimento editorial do grupo, sem afirmar auditoria atômica ou domínio pessoal.",
+          "practice": "aulas/questoes-ima-2026-12-19.html",
           "effort_minutes": 140
         },
         {
@@ -623,19 +640,65 @@
         {
           "id": "TI-29",
           "title": "Engenharia de dados: BI, DW Star/Snowflake, Lakehouse/Parquet, ETL/ELT, Airflow, Spark, Kafka, Qlik Sense",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Tópico extenso específico do IMA; sem aula estruturada, merece sequência própria.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-21.html#d19-1-1",
+              "label": "BI, Analytics, OLTP e OLAP"
+            },
+            {
+              "href": "aulas/ima-2026-12-21.html#d19-1-2",
+              "label": "Fatos, dimensões e granularidade"
+            },
+            {
+              "href": "aulas/ima-2026-12-21.html#d19-2-1",
+              "label": "Star schema, snowflake e histórico dimensional"
+            },
+            {
+              "href": "aulas/ima-2026-12-21.html#d19-2-2",
+              "label": "Visualização, Qlik Sense e qualidade de indicadores"
+            },
+            {
+              "href": "aulas/ima-2026-12-22.html#d20-1-1",
+              "label": "Data Lake, Lakehouse, Parquet e Delta Lake"
+            },
+            {
+              "href": "aulas/ima-2026-12-22.html#d20-1-2",
+              "label": "ETL, ELT, qualidade e linhagem"
+            },
+            {
+              "href": "aulas/ima-2026-12-22.html#d20-2-1",
+              "label": "Apache Airflow: DAG, dependências e recuperação"
+            },
+            {
+              "href": "aulas/ima-2026-12-22.html#d20-2-2",
+              "label": "Spark, Kafka, batch e streaming"
+            }
+          ],
+          "note": "Teoria dedicada nas aulas 18–22, com vínculos por subseção e exercícios separados. Desenvolvimento editorial do grupo, sem afirmar auditoria atômica ou domínio pessoal.",
+          "practice": "aulas/questoes-ima-2026-12-22.html",
           "effort_minutes": 200
         },
         {
           "id": "TI-30",
           "title": "Gestão do conhecimento: tácito/explicito, SECI, taxonomias, ontologias, metadados e portais",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Nenhum módulo específico publicado; exige exemplos de captura, compartilhamento e classificação.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-23.html#d21-1-1",
+              "label": "Dados, informação, conhecimento e inteligência"
+            },
+            {
+              "href": "aulas/ima-2026-12-23.html#d21-1-2",
+              "label": "SECI e espiral do conhecimento"
+            },
+            {
+              "href": "aulas/ima-2026-12-23.html#d21-2-1",
+              "label": "Taxonomias, ontologias, metadados e portais colaborativos"
+            }
+          ],
+          "note": "Teoria dedicada nas aulas 18–22, com vínculos por subseção e exercícios separados. Desenvolvimento editorial do grupo, sem afirmar auditoria atômica ou domínio pessoal.",
+          "practice": "aulas/questoes-ima-2026-12-23.html",
           "effort_minutes": 80
         },
         {
@@ -655,10 +718,15 @@
         {
           "id": "TI-32",
           "title": "Relações humanas e ética profissional na atuação do IMA",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Tema transversal do edital sem módulo específico de ética profissional de TI.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-23.html#d21-2-2",
+              "label": "Relações humanas, ética e responsabilidade profissional"
+            }
+          ],
+          "note": "Teoria dedicada nas aulas 18–22, com vínculos por subseção e exercícios separados. Desenvolvimento editorial do grupo, sem afirmar auditoria atômica ou domínio pessoal.",
+          "practice": "aulas/questoes-ima-2026-12-23.html",
           "effort_minutes": 45
         }
       ]
@@ -685,10 +753,19 @@
         {
           "id": "PT-02",
           "title": "Funções da linguagem e figuras de linguagem",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Aula CASAN não desenvolve sistematicamente funções e figuras.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-24.html#d22-1-1",
+              "label": "Funções da linguagem e elementos da comunicação"
+            },
+            {
+              "href": "aulas/ima-2026-12-24.html#d22-1-2",
+              "label": "Figuras de sentido, pensamento e construção"
+            }
+          ],
+          "note": "Teoria dedicada nas aulas 18–22, com vínculos por subseção e exercícios separados. Desenvolvimento editorial do grupo, sem afirmar auditoria atômica ou domínio pessoal.",
+          "practice": "aulas/questoes-ima-2026-12-24.html",
           "effort_minutes": 60
         },
         {
@@ -786,10 +863,19 @@
         {
           "id": "PT-09",
           "title": "Variação linguística, norma-padrão e adequação",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Sem módulo exclusivo e aprofundado sobre adequação e variantes.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-24.html#d22-2-1",
+              "label": "Variação regional, social, histórica e situacional"
+            },
+            {
+              "href": "aulas/ima-2026-12-24.html#d22-2-2",
+              "label": "Adequação de registro e reescrita"
+            }
+          ],
+          "note": "Teoria dedicada nas aulas 18–22, com vínculos por subseção e exercícios separados. Desenvolvimento editorial do grupo, sem afirmar auditoria atômica ou domínio pessoal.",
+          "practice": "aulas/questoes-ima-2026-12-24.html",
           "effort_minutes": 50
         }
       ]

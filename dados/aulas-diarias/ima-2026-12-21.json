@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-21",
+  "date": "2026-12-21",
+  "title": "Aula 19 — Engenharia de dados I: BI, Data Warehouse e modelagem dimensional",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 95 de teoria e exemplos; 25 de recuperação ativa e prática. Ajustar conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-19-1",
+      "title": "Arquitetura analítica",
+      "sections": [
+        {
+          "id": "d19-1-1",
+          "title": "BI, Analytics, OLTP e OLAP",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "bi-oltp-olap",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "OLTP atende transações operacionais frequentes e curtas, como cadastrar uma vistoria. OLAP atende análise de grande volume com agregações, dimensões e histórico. Separar cargas reduz competição por recursos e permite modelos voltados à consulta.",
+                "BI transforma dados em indicadores para decisão. Analytics explora padrões, compara cenários e apoia hipóteses. Um indicador precisa de definição, unidade, período, granularidade e fonte; o gráfico não corrige dados de má qualidade.",
+                "Modern Data Stack combina ingestão, armazenamento analítico, transformação, orquestração, qualidade, catálogo e consumo. Não é um produto único."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Comparativo",
+              "headers": [
+                "Característica",
+                "OLTP",
+                "OLAP"
+              ],
+              "rows": [
+                [
+                  "Operação",
+                  "Inserção/atualização",
+                  "Leitura/agregação"
+                ],
+                [
+                  "Foco",
+                  "Transação individual",
+                  "Histórico e análise"
+                ],
+                [
+                  "Modelo comum",
+                  "Normalizado",
+                  "Dimensional"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Comparar desempenho mensal de fiscalização sem degradar o sistema operacional.",
+              "steps": [
+                "Extraia registros com data, município e situação.",
+                "Carregue camada analítica preservando histórico.",
+                "Calcule quantidade mensal e taxa de conclusão, mantendo denominador explícito."
+              ],
+              "conclusion": "Carga analítica separada facilita histórico e consulta sem afirmar que todo OLTP exige um DW."
+            },
+            {
+              "type": "warning",
+              "text": "BI não significa apenas produzir gráficos."
+            }
+          ]
+        },
+        {
+          "id": "d19-1-2",
+          "title": "Fatos, dimensões e granularidade",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "dimensional-fatos-dimensoes",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Uma tabela fato contém eventos ou estados medidos, chaves de dimensões e métricas. Dimensões fornecem contexto como tempo, município e tipo de fiscalização. A granularidade define o que representa uma linha do fato antes de escolher métricas.",
+                "Medidas aditivas somam-se em todas as dimensões; semi-aditivas não devem ser somadas em certos eixos (saldo ao longo do tempo); não aditivas incluem taxas e médias. Calcule proporção a partir dos totais, evitando média simples de percentuais com volumes distintos.",
+                "Chaves substitutas facilitam identificação e histórico de dimensões; a chave natural vem do negócio. Uma dimensão de data permite agrupamento por dia, mês e ano."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Fato e dimensões",
+              "headers": [
+                "Tabela",
+                "Exemplo de campos"
+              ],
+              "rows": [
+                [
+                  "Fato_Vistoria",
+                  "id_data, id_municipio, quantidade, concluida"
+                ],
+                [
+                  "Dim_Data",
+                  "id_data, mês, ano"
+                ],
+                [
+                  "Dim_Municipio",
+                  "id_municipio, nome, região"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Município A concluiu 9 de 10 vistorias e B concluiu 30 de 50.",
+              "steps": [
+                "Total concluído = 39.",
+                "Total de vistorias = 60.",
+                "Taxa geral = 39/60 = 65%, não a média de 90% e 60% (75%)."
+              ],
+              "conclusion": "A métrica depende da granularidade e do denominador."
+            },
+            {
+              "type": "warning",
+              "text": "Nunca misture uma linha por vistoria com uma linha por mês na mesma tabela fato sem tratamento."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-19-2",
+      "title": "Modelagem e indicadores",
+      "sections": [
+        {
+          "id": "d19-2-1",
+          "title": "Star schema, snowflake e histórico dimensional",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "star-snowflake",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "No esquema estrela, a tabela fato liga-se diretamente às dimensões geralmente desnormalizadas. Snowflake normaliza parte da hierarquia dimensional em tabelas adicionais. Estrela costuma simplificar joins; snowflake pode reduzir redundância, mas aumenta caminhos de consulta.",
+                "Slowly changing dimension tipo 1 sobrescreve atributos sem manter o valor antigo. Tipo 2 cria nova versão da dimensão, com chave substituta e intervalo de validade; fatos apontam à versão correspondente ao evento. Tipo 3 guarda histórico limitado em colunas adicionais.",
+                "Índices, particionamento e agregações podem acelerar consultas; não são consequência automática do modelo."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Consulta dimensional",
+              "steps": [
+                {
+                  "label": "Fato",
+                  "detail": "Filtra eventos do período"
+                },
+                {
+                  "label": "Dimensão",
+                  "detail": "Associa chaves a atributos"
+                },
+                {
+                  "label": "Agrupamento",
+                  "detail": "Agrega por região ou ano"
+                }
+              ],
+              "explanation": [
+                "A dimensão oferece contexto; o fato oferece medidas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma unidade fiscal muda de região em julho; relatórios antigos devem preservar a região do evento.",
+              "steps": [
+                "No tipo 1, alterar a região faria os fatos antigos aparecerem na nova região.",
+                "No tipo 2, encerre a versão anterior e crie uma nova chave com validade a partir de julho.",
+                "Fatos de junho mantêm a chave antiga, e os de agosto usam a nova."
+              ],
+              "conclusion": "Tipo 2 preserva histórico conforme a versão do contexto."
+            },
+            {
+              "type": "warning",
+              "text": "Snowflake não significa banco Snowflake; é uma forma de modelar dimensões."
+            }
+          ]
+        },
+        {
+          "id": "d19-2-2",
+          "title": "Visualização, Qlik Sense e qualidade de indicadores",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "bi-qlik-governanca",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Qlik Sense é plataforma analítica que permite exploração associativa e visualizações. Modelos devem ligar campos intencionalmente; chaves ambíguas e relações muitos-para-muitos podem causar duplicações ou associações inesperadas.",
+                "Escolha gráfico conforme pergunta: linha para evolução temporal, barras para comparação, dispersão para associação entre medidas. Explicite escala, unidade, filtros e fonte. Não use eixo truncado quando ele distorcer comparações relevantes.",
+                "Governança define proprietários, regras de acesso, qualidade e linhagem; o indicador deve ser reprodutível. Dados pessoais exigem minimização e controles de acesso."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um painel apresenta 120 autos em abril e 150 em maio.",
+              "steps": [
+                "Aumento absoluto = 30.",
+                "Aumento relativo = 30/120 = 25%.",
+                "Use gráfico temporal ou barras e registre se o período e população comparados são equivalentes."
+              ],
+              "conclusion": "Visualização deve apresentar a medida e contexto corretos."
+            },
+            {
+              "type": "warning",
+              "text": "Um filtro de interface não é controle de acesso suficiente."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Kimball Group — dimensional modeling",
+      "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/"
+    },
+    {
+      "label": "Qlik Sense — documentação",
+      "url": "https://help.qlik.com/en-US/sense/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2026-12-21.html"
+    }
+  ]
+}

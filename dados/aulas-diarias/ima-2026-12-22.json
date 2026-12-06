@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-22",
+  "date": "2026-12-22",
+  "title": "Aula 20 — Engenharia de dados II: Lakehouse, ETL/ELT, Airflow, Spark e Kafka",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 95 de teoria e exemplos; 25 de recuperação ativa e prática. Ajustar conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-20-1",
+      "title": "Armazenamento e transformação",
+      "sections": [
+        {
+          "id": "d20-1-1",
+          "title": "Data Lake, Lakehouse, Parquet e Delta Lake",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "lake-lakehouse-parquet-delta",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Data Lake armazena dados variados, frequentemente em armazenamento de objetos. Data Warehouse é voltado a análise estruturada. Lakehouse combina armazenamento aberto típico de lake com recursos de gerenciamento e consulta analítica; não é sinônimo de uma pasta de arquivos.",
+                "Parquet é formato de arquivo colunar, eficiente para projeção de colunas e compressão. Não é banco de dados nem protocolo de mensageria. Delta Lake acrescenta uma camada de metadados e log de transações sobre arquivos de dados, permitindo versões de tabelas e operações consistentes conforme a implementação.",
+                "Particionamento por data pode reduzir leitura quando filtros se alinham; muitos arquivos pequenos prejudicam desempenho. Políticas de retenção, compactação e controle de acesso são indispensáveis."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Conceitos",
+              "headers": [
+                "Tecnologia",
+                "Papel"
+              ],
+              "rows": [
+                [
+                  "Parquet",
+                  "Formato colunar"
+                ],
+                [
+                  "Delta Lake",
+                  "Gerência de tabela e transações"
+                ],
+                [
+                  "Lakehouse",
+                  "Arquitetura analítica"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Relatórios leem só mês e quantidade de uma tabela de 30 colunas.",
+              "steps": [
+                "Um formato colunar pode ler predominantemente as colunas necessárias.",
+                "Particionar por ano e mês ajuda a eliminar arquivos de períodos irrelevantes.",
+                "Um log de tabela ajuda a publicar atualizações coerentes sem expor estado intermediário."
+              ],
+              "conclusion": "Formato físico, partição e camada transacional resolvem problemas distintos."
+            },
+            {
+              "type": "warning",
+              "text": "Parquet sozinho não oferece histórico transacional de tabelas."
+            }
+          ]
+        },
+        {
+          "id": "d20-1-2",
+          "title": "ETL, ELT, qualidade e linhagem",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "etl-elt-qualidade-linhagem",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "ETL extrai, transforma antes de carregar o destino; ELT extrai, carrega e transforma no destino analítico. A escolha depende de capacidade computacional, sensibilidade e governança; dados brutos não devem ser expostos sem necessidade.",
+                "Pipelines devem ser idempotentes: repetir o processamento do mesmo lote sem duplicar efeitos indevidos. Chaves de negócio e upsert, checkpoints ou substituição atômica de partições ajudam. Controle qualidade por completude, unicidade, validade, consistência e atualidade.",
+                "Linhagem registra origens, transformações e destinos; catálogo descreve o significado e proprietário. Monitoramento detecta atrasos e falhas. Dados sensíveis devem ser protegidos em todas as camadas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Lote de 1.000 registros contém 40 duplicatas e 10 registros inválidos distintos.",
+              "steps": [
+                "Deduplicar deixa 960.",
+                "Quarentenar 10 inválidos deixa 950 válidos.",
+                "Persistir chave de negócio e identificar lote permite reexecução sem criar mais 950 linhas."
+              ],
+              "conclusion": "Qualidade e idempotência precisam estar explícitas."
+            },
+            {
+              "type": "warning",
+              "text": "ELT não significa abandonar transformação ou segurança."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-20-2",
+      "title": "Orquestração e processamento",
+      "sections": [
+        {
+          "id": "d20-2-1",
+          "title": "Apache Airflow: DAG, dependências e recuperação",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "airflow-dag-orquestracao",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Airflow é orquestrador de fluxos de trabalho, não engine analítico principal. Uma DAG representa tarefas e dependências dirigidas sem ciclos. Scheduler planeja execuções; workers/executor executam tarefas conforme configuração.",
+                "Tarefas podem ter retries e backfill de intervalos históricos. Defina intervalos de dados e parâmetros reproduzíveis; evite depender da hora atual de forma imprevisível. Uma tarefa deve ser idempotente porque reexecuções ocorrem.",
+                "Uma DAG pode acionar jobs SQL ou Spark e validações, mantendo responsabilidades separadas. Evite transportar grandes conjuntos de dados em mensagens pequenas de controle."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "DAG simplificada",
+              "steps": [
+                {
+                  "label": "Extrair",
+                  "detail": "Obter dados do período"
+                },
+                {
+                  "label": "Validar",
+                  "detail": "Checar chaves e esquema"
+                },
+                {
+                  "label": "Transformar",
+                  "detail": "Gerar fatos e dimensões"
+                },
+                {
+                  "label": "Publicar",
+                  "detail": "Liberar conjunto validado"
+                }
+              ],
+              "explanation": [
+                "Cada etapa pode registrar estado e ser repetida de forma controlada."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Pipeline diário falha na validação de um lote.",
+              "steps": [
+                "Extract e load de staging terminam.",
+                "Validação identifica dados inválidos e falha; publicação não executa.",
+                "Após corrigir fonte, reexecute a tarefa e publique somente se validar."
+              ],
+              "conclusion": "Dependência condiciona execução e reduz publicação de dados inválidos."
+            },
+            {
+              "type": "warning",
+              "text": "DAG não é um loop sem fim nem substitui Kafka."
+            }
+          ]
+        },
+        {
+          "id": "d20-2-2",
+          "title": "Spark, Kafka, batch e streaming",
+          "curriculum": {
+            "group": "TI-29",
+            "id": "spark-kafka-batch-streaming",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Batch processa conjuntos em intervalos definidos; streaming processa eventos continuamente ou em microbatches. Spark é motor distribuído de processamento; DataFrames oferecem transformações e execução otimizada. Kafka é plataforma distribuída de eventos com tópicos, partições e offsets.",
+                "Kafka garante ordenação dentro de uma partição, não ordem global automática entre todas. Consumidores de um grupo dividem partições; offsets registram posição de consumo. Retenção permite reler eventos dentro do prazo configurado.",
+                "Processamento de eventos pode enfrentar atraso, duplicação e eventos fora de ordem. Checkpoints, chaves de deduplicação e semântica de entrega precisam ser escolhidos; exactly-once não é garantia universal de todo sistema externo."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Tópico de vistorias tem 4 partições e grupo com 6 consumidores.",
+              "steps": [
+                "Cada partição é atribuída a no máximo um consumidor ativo do mesmo grupo no processamento típico.",
+                "No máximo quatro consumidores processam as quatro partições simultaneamente; os demais podem ficar ociosos.",
+                "Outro grupo independente pode ler o mesmo tópico, sem competir pela posição do primeiro grupo."
+              ],
+              "conclusion": "Partições definem paralelismo do grupo e fronteira de ordenação."
+            },
+            {
+              "type": "warning",
+              "text": "Spark processa dados; Kafka transporta e mantém eventos, não são concorrentes diretos."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Apache Airflow",
+      "url": "https://airflow.apache.org/docs/"
+    },
+    {
+      "label": "Apache Spark",
+      "url": "https://spark.apache.org/docs/latest/"
+    },
+    {
+      "label": "Apache Kafka",
+      "url": "https://kafka.apache.org/documentation/"
+    },
+    {
+      "label": "Delta Lake",
+      "url": "https://docs.delta.io/"
+    },
+    {
+      "label": "Apache Parquet",
+      "url": "https://parquet.apache.org/docs/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2026-12-22.html"
+    }
+  ]
+}

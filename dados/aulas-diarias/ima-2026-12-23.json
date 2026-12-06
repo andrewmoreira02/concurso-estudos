@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-23",
+  "date": "2026-12-23",
+  "title": "Aula 21 — Gestão do conhecimento, colaboração e ética profissional",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 de teoria e exemplos; 20 de recuperação ativa e prática. Ajustar conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-21-1",
+      "title": "Conhecimento e organização",
+      "sections": [
+        {
+          "id": "d21-1-1",
+          "title": "Dados, informação, conhecimento e inteligência",
+          "curriculum": {
+            "group": "TI-30",
+            "id": "dados-informacao-conhecimento",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Dado é registro bruto; informação é dado contextualizado; conhecimento articula informação, experiência e compreensão para agir; inteligência implica análise orientada à decisão. Não são apenas níveis de tamanho de arquivo.",
+                "Conhecimento tácito está ligado à experiência e habilidade prática e pode ser difícil de formalizar. Explícito pode ser registrado e compartilhado em documentos, regras e procedimentos. A organização aprende quando transforma experiência em práticas reutilizáveis e avalia resultados."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Equipe registra 90 ocorrências de erro em um sistema.",
+              "steps": [
+                "Registros isolados são dados.",
+                "Agrupar por versão e período gera informação.",
+                "Identificar a causa por diagnóstico e documentar procedimento gera conhecimento; decidir a prioridade de correção usa análise orientada a ação."
+              ],
+              "conclusion": "Valor surge do contexto e da aplicação."
+            },
+            {
+              "type": "warning",
+              "text": "Uma planilha cheia de registros não equivale automaticamente a conhecimento."
+            }
+          ]
+        },
+        {
+          "id": "d21-1-2",
+          "title": "SECI e espiral do conhecimento",
+          "curriculum": {
+            "group": "TI-30",
+            "id": "seci-espiral",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Modelo SECI descreve conversões entre conhecimento tácito e explícito. Socialização: tácito para tácito, por prática compartilhada. Externalização: tácito para explícito, por explicitação de procedimentos. Combinação: explícito para explícito, organizando documentos. Internalização: explícito para tácito, por prática.",
+                "A espiral enfatiza que conversões ocorrem entre pessoas, grupos e organização; não é sequência rígida que termina para sempre. Revisão e feedback sustentam aprendizado. Cultura de confiança e registro acessível favorecem compartilhamento."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "SECI",
+              "headers": [
+                "Conversão",
+                "Origem → destino"
+              ],
+              "rows": [
+                [
+                  "Socialização",
+                  "Tácito → tácito"
+                ],
+                [
+                  "Externalização",
+                  "Tácito → explícito"
+                ],
+                [
+                  "Combinação",
+                  "Explícito → explícito"
+                ],
+                [
+                  "Internalização",
+                  "Explícito → tácito"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um analista ensina outro a resolver uma falha recorrente.",
+              "steps": [
+                "Observação conjunta da resolução: socialização.",
+                "Redação de passo a passo: externalização.",
+                "Integração ao manual e ao catálogo: combinação; uso prático pelo novato: internalização."
+              ],
+              "conclusion": "As quatro conversões têm direções distintas."
+            },
+            {
+              "type": "warning",
+              "text": "Externalização não significa terceirizar atividade."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-21-2",
+      "title": "Governança e conduta",
+      "sections": [
+        {
+          "id": "d21-2-1",
+          "title": "Taxonomias, ontologias, metadados e portais colaborativos",
+          "curriculum": {
+            "group": "TI-30",
+            "id": "taxonomia-ontologia-metadados",
+            "minutes": 35
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Taxonomia classifica termos em hierarquias ou categorias. Ontologia representa conceitos e relações semânticas explícitas, podendo permitir inferências. Metadados descrevem recurso, proprietário, data, versão e classificação; indexação melhora recuperação. Vocabulário controlado evita variações desnecessárias.",
+                "Portais e intranets organizam acesso; wikis permitem edição colaborativa; repositórios preservam documentos e versões; comunidades de prática compartilham experiência. Gestão do conhecimento inclui criar, organizar, compartilhar, aplicar e revisar, não só armazenar.",
+                "Documentação precisa de proprietário, data de revisão, trilha de alterações, permissões e descarte. Conteúdo sensível deve ser acessível apenas quando autorizado."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Organizar procedimentos de atendimento e fiscalização.",
+              "steps": [
+                "Taxonomia classifica por assunto e processo.",
+                "Ontologia representa que vistoria está associada a uma licença e pode gerar um relatório.",
+                "Metadados indicam autor institucional, revisão e validade; índice de busca recupera a versão atual."
+              ],
+              "conclusion": "Cada técnica resolve aspecto diferente de descoberta e significado."
+            },
+            {
+              "type": "warning",
+              "text": "Taxonomia não é necessariamente uma ontologia completa; wiki não garante informação correta."
+            }
+          ]
+        },
+        {
+          "id": "d21-2-2",
+          "title": "Relações humanas, ética e responsabilidade profissional",
+          "curriculum": {
+            "group": "TI-32",
+            "id": "etica-relacoes-trabalho",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Ética profissional exige honestidade, competência, respeito, responsabilidade, confidencialidade e atenção ao interesse público. No serviço público, decisões devem seguir finalidade institucional e critérios impessoais; interesse particular não deve orientar tratamento privilegiado.",
+                "Conflito de interesses exige identificar, comunicar e tratar situações conforme regras aplicáveis. Não divulgar dados por conveniência; use canais oficiais e registre justificativas. Relações de trabalho exigem escuta, comunicação clara, cooperação e respeito à diversidade.",
+                "Incidentes e erros devem ser comunicados pelos canais definidos, evitando ocultação e atribuição precipitada de culpa. Responsabilidade técnica inclui documentação e reconhecimento de limites."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Colega solicita acesso a dados pessoais sem necessidade funcional.",
+              "steps": [
+                "Verifique atribuição e autorização, não apenas cargo ou amizade.",
+                "Não compartilhe credenciais nem exporte a base.",
+                "Indique o fluxo formal de solicitação e registre a ocorrência se exigido pela política."
+              ],
+              "conclusion": "Cooperação não justifica violar controles ou deveres."
+            },
+            {
+              "type": "warning",
+              "text": "Transparência não significa publicar indiscriminadamente dados pessoais."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Edital IMA — conteúdo específico",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "Referência oficial de transparência e integridade pública",
+      "url": "https://www.gov.br/cgu/pt-br"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2026-12-23.html"
+    }
+  ]
+}

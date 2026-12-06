@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-22",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 20 — Engenharia de dados II: Lakehouse, ETL/ELT, Airflow, Spark e Kafka",
+  "topic": "Engenharia de dados II: Lakehouse, ETL/ELT, Airflow, Spark e Kafka",
+  "questions": [
+    {
+      "prompt": "Qual componente é formato de arquivo colunar?",
+      "options": {
+        "a": "Kafka",
+        "b": "Airflow",
+        "c": "Delta Lake como log",
+        "d": "Parquet",
+        "e": "DAG"
+      },
+      "correct": "d",
+      "explanation": "Parquet organiza dados em colunas.",
+      "distractors": {
+        "a": "Plataforma de eventos.",
+        "b": "Orquestrador.",
+        "c": "Camada de gestão de tabela.",
+        "e": "Grafo de tarefas."
+      },
+      "kind": "autoral",
+      "id": "ima-d20-q1"
+    },
+    {
+      "prompt": "Em ELT, quando ocorre a transformação principal?",
+      "options": {
+        "a": "Antes de extrair",
+        "b": "Depois de carregar o destino",
+        "c": "Nunca",
+        "d": "Somente no navegador",
+        "e": "Antes de carregar, por definição"
+      },
+      "correct": "b",
+      "explanation": "ELT significa extract, load, transform.",
+      "distractors": {
+        "a": "Extração precede carga.",
+        "c": "Transformação continua necessária.",
+        "d": "Não é definição.",
+        "e": "Descreve ETL."
+      },
+      "kind": "autoral",
+      "id": "ima-d20-q2"
+    },
+    {
+      "prompt": "Qual responsabilidade é mais típica de Airflow?",
+      "options": {
+        "a": "Armazenar eventos em partições",
+        "b": "Substituir todos os bancos",
+        "c": "Orquestrar tarefas e suas dependências",
+        "d": "Compilar TypeScript",
+        "e": "Gerar certificados TLS"
+      },
+      "correct": "c",
+      "explanation": "Airflow agenda e coordena workflows.",
+      "distractors": {
+        "a": "Kafka.",
+        "b": "Não é banco geral.",
+        "d": "Não é compilador.",
+        "e": "Não é autoridade certificadora."
+      },
+      "kind": "autoral",
+      "id": "ima-d20-q3"
+    },
+    {
+      "prompt": "Um tópico Kafka tem 3 partições e 5 consumidores no mesmo grupo. Quantos podem consumir partições distintas simultaneamente?",
+      "options": {
+        "a": "5",
+        "b": "8",
+        "c": "2",
+        "d": "1",
+        "e": "3"
+      },
+      "correct": "e",
+      "explanation": "Até três consumidores podem receber uma partição cada.",
+      "distractors": {
+        "a": "Partições limitam paralelismo.",
+        "b": "Soma não representa limite.",
+        "c": "Poderiam ser três.",
+        "d": "Não é obrigatoriamente um."
+      },
+      "kind": "autoral",
+      "id": "ima-d20-q4"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-21",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 19 — Engenharia de dados I: BI, Data Warehouse e modelagem dimensional",
+  "topic": "Engenharia de dados I: BI, Data Warehouse e modelagem dimensional",
+  "questions": [
+    {
+      "prompt": "Qual característica diferencia OLAP de OLTP?",
+      "options": {
+        "a": "OLAP elimina histórico",
+        "b": "OLAP é focado exclusivamente em atualizações individuais",
+        "c": "OLAP privilegia consultas analíticas e agregações",
+        "d": "OLTP não usa transações",
+        "e": "OLAP proíbe SQL"
+      },
+      "correct": "c",
+      "explanation": "OLAP favorece análise multidimensional e agregações.",
+      "distractors": {
+        "a": "Histórico é útil.",
+        "b": "Atualizações curtas são típicas de OLTP.",
+        "d": "OLTP é transacional.",
+        "e": "SQL pode ser usado."
+      },
+      "kind": "autoral",
+      "id": "ima-d19-q1"
+    },
+    {
+      "prompt": "Em uma tabela fato de vistoria, o que é granularidade?",
+      "options": {
+        "a": "O formato do gráfico",
+        "b": "O significado de uma linha",
+        "c": "O tipo de senha",
+        "d": "A cor da dimensão",
+        "e": "A quantidade de índices"
+      },
+      "correct": "b",
+      "explanation": "Grão é o nível de detalhe representado por cada linha.",
+      "distractors": {
+        "a": "Gráfico é apresentação.",
+        "c": "Não define grão.",
+        "d": "Cor é apresentação.",
+        "e": "Índice é acesso."
+      },
+      "kind": "autoral",
+      "id": "ima-d19-q2"
+    },
+    {
+      "prompt": "Qual técnica preserva versões de uma dimensão quando muda a região da unidade?",
+      "options": {
+        "a": "SCD tipo 2",
+        "b": "DROP TABLE",
+        "c": "SCD tipo 1 sempre",
+        "d": "Normalização 1FN isoladamente",
+        "e": "Somente cache"
+      },
+      "correct": "a",
+      "explanation": "SCD2 cria uma nova versão com chave e validade.",
+      "distractors": {
+        "b": "Apaga tabela.",
+        "c": "Sobrescreve valor.",
+        "d": "Não preserva histórico automaticamente.",
+        "e": "Cache não cria versões."
+      },
+      "kind": "autoral",
+      "id": "ima-d19-q3"
+    },
+    {
+      "prompt": "A concluiu 8/10, B 12/30. Qual taxa agregada?",
+      "options": {
+        "a": "60%",
+        "b": "40%",
+        "c": "80%",
+        "d": "50%",
+        "e": "55%"
+      },
+      "correct": "d",
+      "explanation": "20 concluídas em 40: 50%.",
+      "distractors": {
+        "a": "Média simples das taxas.",
+        "b": "Taxa B.",
+        "c": "Taxa A.",
+        "e": "Não resulta dos totais."
+      },
+      "kind": "autoral",
+      "id": "ima-d19-q4"
+    }
+  ]
+}

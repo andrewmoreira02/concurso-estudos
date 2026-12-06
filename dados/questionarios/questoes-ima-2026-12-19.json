@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-19",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 18 — Front-end: HTML5, CSS3, JavaScript, TypeScript e SPA",
+  "topic": "Front-end: HTML5, CSS3, JavaScript, TypeScript e SPA",
+  "questions": [
+    {
+      "prompt": "Em um formulário, qual recurso associa de maneira semântica o texto de um rótulo ao campo?",
+      "options": {
+        "a": "Usar somente placeholder",
+        "b": "label for com id correspondente",
+        "c": "Definir apenas class",
+        "d": "Adicionar margem via CSS",
+        "e": "Usar div sem atributo"
+      },
+      "correct": "b",
+      "explanation": "A associação label/controle fornece nome acessível e facilita interação.",
+      "distractors": {
+        "a": "Placeholder não substitui rótulo.",
+        "c": "Classe controla seleção/estilo.",
+        "d": "Margem não cria semântica.",
+        "e": "Div não associa o controle."
+      },
+      "kind": "autoral",
+      "id": "ima-d18-q1"
+    },
+    {
+      "prompt": "Um cartão width:200px, padding:10px e border:2px em cada lado usa border-box. Qual largura externa sem margin?",
+      "options": {
+        "a": "224px",
+        "b": "220px",
+        "c": "176px",
+        "d": "200px",
+        "e": "204px"
+      },
+      "correct": "d",
+      "explanation": "Com border-box, width inclui padding e border.",
+      "distractors": {
+        "a": "Soma como content-box.",
+        "b": "Soma padding.",
+        "c": "É largura interna do conteúdo.",
+        "e": "Soma bordas novamente."
+      },
+      "kind": "autoral",
+      "id": "ima-d18-q2"
+    },
+    {
+      "prompt": "Qual JSON resulta de JSON.stringify({ok: 7, a: NaN, b: Infinity})?",
+      "options": {
+        "a": "{\"ok\":7,\"a\":null,\"b\":null}",
+        "b": "{\"ok\":7,\"a\":\"NaN\",\"b\":\"Infinity\"}",
+        "c": "{\"ok\":7}",
+        "d": "null",
+        "e": "Erro obrigatório"
+      },
+      "correct": "a",
+      "explanation": "NaN e Infinity são serializados como null; a propriedade ok é preservada.",
+      "distractors": {
+        "b": "Não se tornam strings.",
+        "c": "Propriedades numéricas especiais não são omitidas.",
+        "d": "O objeto não vira null.",
+        "e": "Essa operação não lança erro."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 72 (gabarito oficial D)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d18-q3"
+    },
+    {
+      "prompt": "Qual saída de JSON.stringify({id: 3, ausente: undefined, n: null})?",
+      "options": {
+        "a": "{\"id\":3,\"ausente\":null,\"n\":null}",
+        "b": "{\"id\":3}",
+        "c": "{\"id\":3,\"n\":null}",
+        "d": "{\"ausente\":undefined}",
+        "e": "{}"
+      },
+      "correct": "c",
+      "explanation": "undefined em propriedade de objeto é omitido; null continua explícito.",
+      "distractors": {
+        "a": "undefined não vira null em propriedade de objeto.",
+        "b": "null não é omitido.",
+        "d": "undefined não é valor JSON válido.",
+        "e": "id e n permanecem."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 86 (gabarito oficial C)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d18-q4"
+    },
+    {
+      "prompt": "Qual afirmação sobre TypeScript e SPA está correta?",
+      "options": {
+        "a": "A tipagem garante autorização no backend",
+        "b": "Tipos sempre permanecem no JS executado",
+        "c": "SPA é sinônimo de aplicação offline",
+        "d": "Toda SPA dispensa roteamento",
+        "e": "Tipos estáticos ajudam na compilação, mas dados externos ainda exigem validação"
+      },
+      "correct": "e",
+      "explanation": "TypeScript não faz por si só validação runtime de payloads.",
+      "distractors": {
+        "a": "Autorização é responsabilidade do servidor.",
+        "b": "Tipos costumam ser apagados.",
+        "c": "Offline depende de outros mecanismos.",
+        "d": "Roteamento pode ser necessário."
+      },
+      "kind": "autoral",
+      "id": "ima-d18-q5"
+    }
+  ]
+}
