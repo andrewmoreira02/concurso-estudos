@@ -60,6 +60,37 @@
             {
               "type": "warning",
               "text": "Não use is para comparar valores de strings ou números em geral."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Classe e instância",
+                  "text": "Classe define comportamento; objeto é instância. Atributos de instância são individuais, atributos de classe são compartilhados enquanto não sombreados. self representa a instância e __init__ inicializa seu estado."
+                },
+                {
+                  "term": "Herança e polimorfismo",
+                  "text": "Uma subclasse pode sobrescrever métodos; super() segue a ordem de resolução de métodos. Duck typing depende do comportamento oferecido, não necessariamente da classe concreta. Composição injeta ou agrega objetos colaboradores."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "class Registro:\n    def __init__(self, codigo):\n        self.codigo = codigo\n        self.itens = []\n\nclass Vistoria(Registro):\n    def resumo(self):\n        return f'Vistoria {self.codigo}'\n\na = Vistoria(1)\nb = Vistoria(2)\na.itens.append('água')\nprint(b.itens)  # []"
+            },
+            {
+              "type": "example",
+              "situation": "Duas vistorias devem ter listas independentes.",
+              "steps": [
+                "Inicialize a lista em __init__, não como atributo mutável de classe.",
+                "Adicione um item à primeira instância.",
+                "A segunda permanece com lista vazia."
+              ],
+              "conclusion": "Estado por instância evita compartilhamento acidental."
+            },
+            {
+              "type": "warning",
+              "text": "Prefixo _ é convenção; __nome aciona name mangling, não privacidade absoluta."
             }
           ],
           "id": "d10-1-1"
@@ -223,6 +254,10 @@
     {
       "label": "Pytest — documentação",
       "url": "https://docs.pytest.org/en/stable/"
+    },
+    {
+      "label": "Python — Classes",
+      "url": "https://docs.python.org/3/tutorial/classes.html"
     }
   ],
   "questions": [

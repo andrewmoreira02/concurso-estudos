@@ -212,6 +212,59 @@
             {
               "type": "tip",
               "text": "VLAN segmenta; firewall filtra; WAF inspeciona web; VPN protege o túnel."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "VLAN access e trunk",
+                  "text": "Porta access normalmente pertence a uma VLAN; trunk transporta múltiplas VLANs com marcação 802.1Q, ressalvadas configurações de VLAN nativa. Separação de broadcast não dispensa controle inter-VLAN."
+                },
+                {
+                  "term": "IPsec",
+                  "text": "ESP protege conteúdo e pode autenticar integridade; AH autentica sem cifrar. Modo transporte protege principalmente a carga IP; modo túnel encapsula o pacote original. IKE negocia associações de segurança."
+                },
+                {
+                  "term": "OpenVPN",
+                  "text": "VPN que pode usar UDP ou TCP e TLS para estabelecer o canal de controle; é distinta de IPsec. Configuração de rotas e políticas define que tráfego segue pelo túnel."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Controles de rede",
+              "headers": [
+                "Controle",
+                "Atuação típica"
+              ],
+              "rows": [
+                [
+                  "Firewall stateful",
+                  "Conexões e estado"
+                ],
+                [
+                  "WAF",
+                  "Requisições HTTP de aplicação"
+                ],
+                [
+                  "Proxy reverso",
+                  "Intermedia acesso aos servidores"
+                ],
+                [
+                  "VPN",
+                  "Canal protegido entre pontos"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Separar estações e servidores em VLANs 10 e 20.",
+              "steps": [
+                "Configure portas de acesso e trunk entre switches conforme necessidade.",
+                "A comunicação entre redes passa por camada 3.",
+                "Aplique política explícita de acesso e teste tráfego permitido e negado."
+              ],
+              "conclusion": "A VLAN isola broadcast; o firewall controla comunicação autorizada."
             }
           ]
         },
@@ -253,6 +306,20 @@
             {
               "type": "tip",
               "text": "DNS → rota → transporte → TLS → aplicação."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Filtros de captura limitam os pacotes gravados; filtros de exibição selecionam os pacotes já registrados. Um SYN sem SYN-ACK sugere problema no caminho, filtro ou destino, mas não identifica sozinho a causa. RST sinaliza rejeição ou encerramento conforme o contexto. ICMP pode ser filtrado sem significar que o serviço TCP está indisponível."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "tcpdump -ni eth0 'host 192.0.2.10 and tcp port 443'\n# filtro de exibição Wireshark:\nip.addr == 192.0.2.10 && tcp.port == 443"
+            },
+            {
+              "type": "warning",
+              "text": "Capture somente tráfego autorizado; dados pessoais e credenciais podem aparecer em arquivos de captura."
             }
           ]
         }
@@ -291,6 +358,10 @@
     {
       "label": "Wireshark",
       "url": "https://www.wireshark.org/docs/"
+    },
+    {
+      "label": "IETF — IPsec",
+      "url": "https://www.rfc-editor.org/rfc/rfc4301"
     }
   ],
   "questions": [

@@ -190,6 +190,25 @@
             {
               "type": "warning",
               "text": "Não confundir 64 endereços totais de /26 com 62 hosts utilizáveis. Não aplicar a regra de menos dois automaticamente a /31 e /32."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "IPv6",
+                  "text": "Endereços de 128 bits são expressos em hexadecimal. Zeros consecutivos podem ser comprimidos uma vez com ::. IPv6 usa descoberta de vizinhos por ICMPv6, não ARP, e não usa broadcast. Não aplique automaticamente o cálculo de hosts IPv4 a IPv6."
+                }
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Dividir 2001:db8:1234::/48 em redes /64.",
+              "steps": [
+                "Há 16 bits disponíveis entre /48 e /64.",
+                "2 elevado a 16 = 65.536 sub-redes /64.",
+                "Cada prefixo /64 dispõe de 64 bits de interface."
+              ],
+              "conclusion": "Dimensionamento IPv6 usa prefixos, sem subtrair endereços de rede e broadcast como em IPv4."
             }
           ]
         },
@@ -319,6 +338,25 @@
             {
               "type": "warning",
               "text": "Para um destino remoto, o MAC do quadro é o do gateway local, não necessariamente o MAC do servidor remoto."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Roteamento estático e dinâmico",
+                  "text": "Uma rota estática é configurada administrativamente; protocolos dinâmicos aprendem caminhos e reagem a mudanças. OSPF é protocolo de estado de enlace; RIP usa vetor de distância. A escolha de encaminhamento usa o prefixo mais específico e depois critérios do equipamento para rotas concorrentes."
+                }
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Rotas 10.0.0.0/8 via A, 10.20.0.0/16 via B, 10.20.30.0/24 via C e default via D.",
+              "steps": [
+                "Destino 10.20.30.17 corresponde aos três prefixos internos.",
+                "O /24 é o mais longo: selecione C.",
+                "Destino 10.20.40.17 usa B; 192.0.2.1 usa D."
+              ],
+              "conclusion": "A rota default só vence se não existir prefixo mais específico."
             }
           ]
         },
@@ -418,6 +456,29 @@
             {
               "type": "warning",
               "text": "Atribuir IP fixo não corrige automaticamente gateway ou DNS incorretos. Uma resposta DNS válida também não garante que o serviço de destino esteja disponível."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "DNS recursivo e autoritativo",
+                  "text": "O resolvedor recursivo busca e armazena respostas; servidor autoritativo fornece dados de sua zona. A/AAAA mapeiam endereços IPv4/IPv6; CNAME aponta para nome canônico; MX identifica servidor de correio; TTL limita tempo de cache."
+                },
+                {
+                  "term": "DHCP e relay",
+                  "text": "O fluxo inicial DHCPv4 costuma seguir Discover, Offer, Request, Acknowledge. Um relay permite comunicação com servidor situado em outra sub-rede. Renovação de concessão não exige necessariamente reiniciar os quatro passos."
+                }
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "O host acessa 192.0.2.10 por IP, mas não pelo nome do serviço.",
+              "steps": [
+                "Confirme endereço, máscara e gateway.",
+                "Consulte o resolvedor configurado e compare o registro esperado.",
+                "Se o IP funciona e a consulta DNS falha, concentre a investigação na resolução de nomes."
+              ],
+              "conclusion": "Conectividade por IP não garante resolução DNS."
             }
           ]
         }
@@ -448,6 +509,10 @@
     {
       "label": "RFC 3022 — NAT tradicional",
       "url": "https://www.rfc-editor.org/rfc/rfc3022"
+    },
+    {
+      "label": "IETF — IPv6",
+      "url": "https://www.rfc-editor.org/rfc/rfc8200"
     }
   ],
   "questions": [

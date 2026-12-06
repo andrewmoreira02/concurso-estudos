@@ -55,6 +55,29 @@
                 "Valide e converta explicitamente quando permitido."
               ],
               "conclusion": "Comparação estrita evita coerções inesperadas."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "OO em PHP",
+                  "text": "Classes declaram propriedades e métodos; public, protected e private controlam visibilidade. extends permite uma classe-base; implements adota interfaces; traits permitem reutilizar implementação. Um método pode receber interface para reduzir acoplamento."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "interface Exportador {\n    public function gerar(array $dados): string;\n}\nclass JsonExportador implements Exportador {\n    public function gerar(array $dados): string {\n        return json_encode($dados, JSON_THROW_ON_ERROR);\n    }\n}"
+            },
+            {
+              "type": "example",
+              "situation": "Um relatório pode ser exportado em JSON ou CSV.",
+              "steps": [
+                "Defina uma interface Exportador.",
+                "Implemente cada formato em uma classe.",
+                "Faça o consumidor receber Exportador, sem depender da implementação concreta."
+              ],
+              "conclusion": "Polimorfismo permite trocar formato sem alterar o consumidor."
             }
           ],
           "id": "d11-1-1"
@@ -120,6 +143,23 @@
             {
               "type": "warning",
               "text": "Autenticação não substitui autorização por recurso."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Validação e autorização",
+                  "text": "Valide formato, tipo e domínio antes de persistir. Políticas e gates verificam se o usuário pode executar a ação; validação não equivale a autorização. Blade escapa saída com {{ }} por padrão; saída não escapada exige dados confiáveis e tratamento adequado ao contexto."
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "$dados = $request->validate([\n    'nome' => ['required', 'string', 'max:100'],\n    'quantidade' => ['required', 'integer', 'min:1'],\n]);\n$this->authorize('create', Registro::class);\nRegistro::create($dados);"
+            },
+            {
+              "type": "warning",
+              "text": "Configure campos atribuíveis do modelo; não entregue todos os dados da requisição diretamente à persistência."
             }
           ],
           "id": "d11-1-2"
@@ -223,6 +263,22 @@
             {
               "type": "warning",
               "text": "Redirecionamento pressupõe rota web de login configurada; API pode responder 401."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "composer install usa versões do lockfile quando disponível; composer update recalcula dependências e pode alterar o lockfile. Artisan executa comandos da aplicação; migrations versionam esquema. Teste unitário isola lógica, teste de feature exercita rotas, validação e integração com banco de teste."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma rota exige autenticação e quantidade positiva.",
+              "steps": [
+                "Teste visitante: resposta prevista pela autenticação.",
+                "Teste usuário autorizado com quantidade zero: erro de validação.",
+                "Teste entrada válida: persistência esperada e resposta de sucesso."
+              ],
+              "conclusion": "Teste caminhos negativos e positivos sem banco de produção."
             }
           ],
           "id": "d11-2-2"
@@ -246,6 +302,14 @@
     {
       "label": "Composer — documentação",
       "url": "https://getcomposer.org/doc/"
+    },
+    {
+      "label": "PHP — Classes e objetos",
+      "url": "https://www.php.net/manual/pt_BR/language.oop5.php"
+    },
+    {
+      "label": "Laravel — Validação",
+      "url": "https://laravel.com/docs/12.x/validation"
     }
   ],
   "questions": [
