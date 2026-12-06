@@ -22,7 +22,11 @@
         "a": "Pedido possui exatamente um cliente.",
         "b": "Cliente pode ter vários pedidos.",
         "c": "A orientação Cliente → Pedido é 1:N."
-      }
+      },
+      "section_ids": [
+        "d25-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-bd-1-1-q2",
@@ -40,7 +44,11 @@
         "a": "Lista em uma célula prejudica integridade.",
         "c": "Duplicar gera redundância.",
         "d": "Colunas repetidas impõem limite artificial."
-      }
+      },
+      "section_ids": [
+        "d25-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-bd-2-1-q1",
@@ -58,7 +66,11 @@
         "b": "JOIN relaciona tabelas.",
         "c": "WHERE filtra antes da agregação.",
         "d": "ORDER BY ordena."
-      }
+      },
+      "section_ids": [
+        "d25-2-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-bd-3-1-q1",
@@ -76,7 +88,11 @@
         "b": "Durabilidade é persistência após confirmação.",
         "c": "Isolamento limita interferência.",
         "d": "Consistência eventual não significa tudo ou nada."
-      }
+      },
+      "section_ids": [
+        "d25-2-3"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-bd-3-1-q2",
@@ -94,6 +110,100 @@
         "a": "Não cria bloqueio permanente.",
         "b": "COMMIT confirma.",
         "d": "Criação de tabela é DDL."
+      },
+      "section_ids": [
+        "d25-2-3"
+      ],
+      "difficulty": "básica"
+    },
+    {
+      "id": "ima-bd-d25-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d25-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "A tabela Pedido possui cliente_id NOT NULL com FK para Cliente(id). Não há ação ON DELETE CASCADE. Qual operação viola diretamente a integridade referencial?",
+      "options": {
+        "a": "Inserir pedido para cliente existente.",
+        "b": "Inserir pedido com cliente_id inexistente.",
+        "c": "Inserir dois pedidos para o mesmo cliente.",
+        "d": "Atualizar um atributo não-chave do cliente.",
+        "e": "Consultar pedidos sem alterar dados."
+      },
+      "correct": "b",
+      "explanation": "Uma FK exige que o valor não nulo corresponda a uma chave referenciada existente.",
+      "distractors": {
+        "a": "O cliente existe.",
+        "c": "FK não exige unicidade no lado que referencia.",
+        "d": "Alterar atributo não-chave não rompe a FK.",
+        "e": "SELECT não modifica registros."
+      }
+    },
+    {
+      "id": "ima-bd-furb25-q51-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d25-1-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em ItemPedido(pedido_id, produto_id, nome_produto, quantidade), a única chave candidata é (pedido_id, produto_id); nome_produto depende somente de produto_id. Qual é a primeira forma normal violada pela dependência parcial, supondo valores atômicos?",
+      "options": {
+        "a": "1FN.",
+        "b": "2FN.",
+        "c": "3FN.",
+        "d": "4FN.",
+        "e": "Nenhuma, porque há uma chave composta."
+      },
+      "correct": "b",
+      "explanation": "A 2FN exige dependência funcional completa dos atributos não primos em relação a toda chave candidata. Nome_produto depende de parte da chave.",
+      "distractors": {
+        "a": "Valores atômicos atendem à condição apresentada de 1FN.",
+        "c": "O problema já ocorre na 2FN.",
+        "d": "A primeira violação é na 2FN.",
+        "e": "Chave composta não autoriza dependência parcial."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais — TI",
+        "year": 2025,
+        "question": "Bloco 2, questão 51",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      }
+    },
+    {
+      "id": "ima-bd-furb25-q68-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d25-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em A(id) há 1 e 2; em B(id) há 2 e 3, sem duplicatas. Para obter (1,NULL), (2,2) e (NULL,3) ao unir A e B por id, qual operação é adequada em SQL padrão?",
+      "options": {
+        "a": "INNER JOIN.",
+        "b": "LEFT JOIN.",
+        "c": "RIGHT JOIN.",
+        "d": "FULL OUTER JOIN.",
+        "e": "CROSS JOIN."
+      },
+      "correct": "d",
+      "explanation": "FULL OUTER JOIN mantém correspondências e linhas sem par de ambos os lados, preenchendo colunas ausentes com NULL.",
+      "distractors": {
+        "a": "INNER mantém apenas (2,2).",
+        "b": "LEFT perde (NULL,3).",
+        "c": "RIGHT perde (1,NULL).",
+        "e": "CROSS gera o produto cartesiano, não linhas externas."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais — TI",
+        "year": 2025,
+        "question": "Bloco 2, questão 68",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       }
     }
   ]

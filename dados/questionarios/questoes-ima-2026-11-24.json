@@ -22,7 +22,11 @@
         "a": "A ordem logarítmica exige redução sistemática dos candidatos.",
         "b": "Uma comparação é melhor caso.",
         "d": "Uma varredura não compara todos os pares."
-      }
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-alg-1-1-q2",
@@ -40,7 +44,11 @@
         "a": "Não há comparação de todos os pares.",
         "b": "O custo aumenta com n.",
         "d": "O intervalo é dividido, não reduzido de um em um."
-      }
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-alg-2-1-q1",
@@ -58,7 +66,11 @@
         "a": "Sobrescrita é redefinição de método.",
         "b": "Generalização é relação é-um.",
         "c": "Pedido não é tipo de Pagamento."
-      }
+      },
+      "section_ids": [
+        "d24-2-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-alg-2-1-q2",
@@ -76,6 +88,115 @@
         "a": "O banco não substitui invariantes do objeto.",
         "c": "Herança não protege estado por si.",
         "d": "Expor campos permite alteração indevida."
+      },
+      "section_ids": [
+        "d24-2-1"
+      ],
+      "difficulty": "básica"
+    },
+    {
+      "id": "ima-alg-d24-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma pilha inicialmente vazia recebe push(4), push(7), pop(), push(9). Qual elemento sai no próximo pop(), e qual fica na pilha?",
+      "options": {
+        "a": "Sai 4; fica 9.",
+        "b": "Sai 9; fica 4.",
+        "c": "Sai 7; fica 9.",
+        "d": "Sai 9; fica 7.",
+        "e": "Sai 4; fica 7."
+      },
+      "correct": "b",
+      "explanation": "Após retirar 7, a pilha contém 4. Ao inserir 9, ele fica no topo. O próximo pop retira 9 e resta 4.",
+      "distractors": {
+        "a": "Retirar 4 primeiro seria FIFO, não LIFO.",
+        "c": "O 7 já foi retirado.",
+        "d": "O 7 não permanece.",
+        "e": "O 7 já saiu e 9 está no topo."
+      }
+    },
+    {
+      "id": "ima-alg-d24-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d24-1-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Considere f(0)=0 e f(n)=n+f(n−1), para n inteiro positivo. Qual é f(4) e o número de chamadas, incluindo a inicial e o caso-base?",
+      "options": {
+        "a": "10 e 4.",
+        "b": "4 e 5.",
+        "c": "10 e 5.",
+        "d": "24 e 5.",
+        "e": "10 e 6."
+      },
+      "correct": "c",
+      "explanation": "4+3+2+1+0=10. São cinco chamadas: f(4), f(3), f(2), f(1), f(0).",
+      "distractors": {
+        "a": "Esquece a chamada do caso-base.",
+        "b": "A soma não é 4.",
+        "d": "24 corresponderia ao produto 4×3×2×1.",
+        "e": "Não há chamada após f(0)."
+      }
+    },
+    {
+      "id": "ima-alg-furb23-q26-v2",
+      "kind": "adaptada",
+      "section_ids": [
+        "d24-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma interface Relatorio define gerar(). Relatorio r referencia uma instância de RelatorioPDF, que implementa a interface. Qual método é executado em r.gerar()?",
+      "options": {
+        "a": "A implementação de RelatorioPDF.",
+        "b": "Uma implementação escolhida pelo nome da variável.",
+        "c": "O método de outra classe que implemente Relatorio.",
+        "d": "Um método determinado exclusivamente pelo tipo estático da referência.",
+        "e": "Nenhum, pois a referência é uma interface."
+      },
+      "correct": "a",
+      "explanation": "O despacho dinâmico seleciona a implementação da instância concreta. O tipo estático limita quais métodos podem ser chamados.",
+      "distractors": {
+        "b": "O nome da variável não controla despacho.",
+        "c": "Outra implementação não é selecionada sem outra instância.",
+        "d": "O tipo estático não determina sozinho o corpo de um método virtual.",
+        "e": "Uma referência de interface pode invocar métodos declarados nela."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Universidade Regional de Blumenau",
+        "role": "Analista de Sistemas",
+        "year": 2023,
+        "question": "Questão 26",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/282/anexos/EJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf"
+      }
+    },
+    {
+      "id": "ima-alg-d24-23-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d24-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um serviço de pedidos depende diretamente de uma classe concreta de envio de e-mail. Passa a receber uma interface Notificador por injeção de dependência. Qual princípio SOLID é aplicado mais diretamente?",
+      "options": {
+        "a": "Responsabilidade única.",
+        "b": "Segregação de interfaces.",
+        "c": "Substituição de Liskov.",
+        "d": "Inversão de dependência.",
+        "e": "Aberto/fechado exclusivamente."
+      },
+      "correct": "d",
+      "explanation": "A regra de alto nível passa a depender de uma abstração, e não de um detalhe concreto. Isso caracteriza DIP.",
+      "distractors": {
+        "a": "SRP trata de razões para mudança.",
+        "b": "ISP trata de contratos pequenos e pertinentes.",
+        "c": "LSP trata de substituibilidade comportamental.",
+        "e": "OCP pode ser favorecido, mas a alteração descrita caracteriza diretamente DIP."
       }
     }
   ]
