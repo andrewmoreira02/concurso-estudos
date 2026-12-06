@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d19-q4"
+    },
+    {
+      "id": "ima-d19-audit-1-v1",
+      "prompt": "Qual arquitetura exemplifica melhor uma Modern Data Stack?",
+      "options": {
+        "a": "Qlik Sense como única ferramenta obrigatória",
+        "b": "OLTP recebendo todas as consultas analíticas sem controle",
+        "c": "Ingestão, armazenamento analítico, transformação governada e BI desacoplados",
+        "d": "Somente cache de imagens",
+        "e": "Substituição de governança por gráficos"
+      },
+      "correct": "c",
+      "explanation": "A pilha combina componentes especializados e integrados, com governança transversal.",
+      "distractors": {
+        "a": "Não há produto único obrigatório.",
+        "b": "OLTP e análise têm requisitos diferentes.",
+        "d": "Cache não constitui a pilha.",
+        "e": "Visualização não substitui governança."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d19-audit-2-v1",
+      "prompt": "Uma tabela tem uma linha por vistoria, outra uma linha por município/mês. Qual estratégia evita multiplicar valores?",
+      "options": {
+        "a": "Juntar apenas por município sem agregação",
+        "b": "Agregar vistorias ao grão município/mês e combinar chaves compatíveis",
+        "c": "Multiplicar totais pelo número de vistorias",
+        "d": "Eliminar dimensões",
+        "e": "Usar média simples dos totais"
+      },
+      "correct": "b",
+      "explanation": "Grãos compatíveis evitam replicar totais mensais por linhas de detalhe.",
+      "distractors": {
+        "a": "Join insuficiente pode replicar registros.",
+        "c": "Multiplicação agrava o problema.",
+        "d": "Dimensões fornecem contexto.",
+        "e": "Média não resolve incompatibilidade de grão."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d19-audit-3-v1",
+      "prompt": "Uma vistoria de junho chega ao DW em agosto, depois de mudança de região em julho. Qual chave usar para preservar o contexto do evento?",
+      "options": {
+        "a": "Chave substituta vigente em junho",
+        "b": "Sempre chave atual em agosto",
+        "c": "Chave aleatória",
+        "d": "Chave de data no lugar da unidade",
+        "e": "Versão recente sem conferir validade"
+      },
+      "correct": "a",
+      "explanation": "O contexto dimensional deve refletir a data do evento, mesmo se a carga atrasar.",
+      "distractors": {
+        "b": "Data da carga não é data do evento.",
+        "c": "Chave aleatória perde integridade.",
+        "d": "Data não substitui unidade.",
+        "e": "Versão recente pode distorcer histórico."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d19-audit-4-v1",
+      "prompt": "Tabelas de autos e municípios têm id_municipio e nome em comum, mas nome significa coisas diferentes. Qual ação é adequada?",
+      "options": {
+        "a": "Manter os dois campos associados sempre",
+        "b": "Apagar todos os identificadores",
+        "c": "Mudar a cor do gráfico",
+        "d": "Inspecionar chave sintética, renomear nome não correspondente e preservar ligação por município",
+        "e": "Trocar medidas por média simples"
+      },
+      "correct": "d",
+      "explanation": "Homônimos podem gerar associação indevida; o modelo deve representar relações semânticas.",
+      "distractors": {
+        "a": "Homônimos podem não representar a mesma entidade.",
+        "b": "Identificadores são necessários.",
+        "c": "Apresentação não corrige modelo.",
+        "e": "Média não resolve chaves."
+      },
+      "kind": "autoral"
     }
   ]
 }

@@ -123,6 +123,86 @@
       },
       "kind": "autoral",
       "id": "ima-d18-q5"
+    },
+    {
+      "id": "ima-d18-audit-1-v1",
+      "prompt": "Um formulário aceita uma string e a exibe na página. Qual combinação é adequada?",
+      "options": {
+        "a": "Validar só required no navegador",
+        "b": "Inserir a string diretamente com innerHTML",
+        "c": "Confiar em TypeScript para validar entrada externa",
+        "d": "Validar e autorizar no servidor; exibir texto não confiável com textContent",
+        "e": "Ocultar dados inválidos com CSS"
+      },
+      "correct": "d",
+      "explanation": "Controles de servidor e saída segura cumprem funções distintas; textContent interpreta a string como texto.",
+      "distractors": {
+        "a": "Validação cliente pode ser contornada.",
+        "b": "innerHTML pode interpretar marcação não confiável.",
+        "c": "Tipos estáticos não validam entradas externas.",
+        "e": "Ocultar não elimina riscos."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d18-audit-2-v1",
+      "prompt": "Na mesma origem e camada, #painel p define color:red e .card p define color:blue depois. Ambas se aplicam. Qual cor vence?",
+      "options": {
+        "a": "Azul por ordem",
+        "b": "Vermelha por maior especificidade do ID",
+        "c": "Azul porque classe vence ID",
+        "d": "A cor herdada sempre prevalece",
+        "e": "Nenhuma, seletores compostos são inválidos"
+      },
+      "correct": "b",
+      "explanation": "A especificidade (1,0,1) supera (0,1,1) nessas condições.",
+      "distractors": {
+        "a": "Ordem decide depois das etapas anteriores.",
+        "c": "ID tem precedência nessa comparação.",
+        "d": "Herança não supera valor cascado aplicável.",
+        "e": "Seletores compostos são válidos."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d18-audit-3-v1",
+      "prompt": "fetch recebe HTTP 404 sem falha de rede. Qual comportamento é esperado?",
+      "options": {
+        "a": "Promise necessariamente rejeita pelo status",
+        "b": "response.ok é true",
+        "c": "Promise normalmente resolve com Response e response.ok é false",
+        "d": "TypeScript converte o status em exceção",
+        "e": "JSON.parse corrige o status"
+      },
+      "correct": "c",
+      "explanation": "404 não é status 2xx; fetch não rejeita apenas pelo status HTTP.",
+      "distractors": {
+        "a": "Rejeição pode ocorrer por falha de rede.",
+        "b": "404 não está entre 200 e 299.",
+        "d": "Tipagem não transforma status em exceção.",
+        "e": "Parser não altera status HTTP."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d18-audit-4-v1",
+      "prompt": "Uma SPA usa payload as Licenca após response.json(). Qual afirmação é correta?",
+      "options": {
+        "a": "A asserção não valida o conteúdo; a aplicação precisa checar campos e tipos",
+        "b": "O cast garante todos os campos em runtime",
+        "c": "O compilador corrige a resposta do servidor",
+        "d": "SPA dispensa autorização de API",
+        "e": "A asserção converte strings em números"
+      },
+      "correct": "a",
+      "explanation": "A asserção é removida na compilação e não modifica o objeto.",
+      "distractors": {
+        "b": "Campos ausentes continuam ausentes.",
+        "c": "O compilador não controla a rede.",
+        "d": "Autorização pertence ao servidor.",
+        "e": "Conversão exige código explícito."
+      },
+      "kind": "autoral"
     }
   ]
 }

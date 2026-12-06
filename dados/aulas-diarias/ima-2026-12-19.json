@@ -26,7 +26,11 @@
               "paragraphs": [
                 "HTML descreve estrutura e significado; CSS controla apresentação e JavaScript adiciona comportamento. Elementos main, nav, article, section e header ajudam a representar as regiões de uma página. Um botão representa uma ação; um link representa navegação.",
                 "Formulários usam label associado ao id do controle, name para envio, type para semântica e required para restrição. Validação do cliente melhora a experiência, mas o servidor deve validar novamente. Acessibilidade inclui navegação por teclado, foco visível, alternativa textual e nomes acessíveis.",
-                "Um atributo alt descreve a função ou conteúdo da imagem informativa. Imagem puramente decorativa pode ter alt vazio; não usar placeholder como substituto único de label."
+                "Um atributo alt descreve a função ou conteúdo da imagem informativa. Imagem puramente decorativa pode ter alt vazio; não usar placeholder como substituto único de label.",
+                {
+                  "term": "Validação e segurança",
+                  "text": "Validação verifica regras de entrada; sanitização transforma ou remove conteúdo conforme a finalidade; codificação de saída depende do contexto. Exiba texto não confiável usando textContent em vez de inserir HTML arbitrário. Valide e autorize também no servidor."
+                }
               ]
             },
             {
@@ -62,7 +66,11 @@
               "type": "text",
               "paragraphs": [
                 "A cascata escolhe a declaração aplicável considerando origem, importância, camadas, especificidade e ordem. Entre regras normais na mesma origem e camada, um seletor com ID supera uma classe, que supera um seletor de tipo. Herança aplica certos valores de pais aos filhos quando não há valor definido.",
-                "Box model: largura, padding, border e margin. Com box-sizing: border-box, width inclui padding e border. Flexbox organiza principalmente um eixo; Grid trabalha linhas e colunas. Responsividade depende de dimensões flexíveis e media queries, não de reduzir texto até ficar ilegível."
+                "Box model: largura, padding, border e margin. Com box-sizing: border-box, width inclui padding e border. Flexbox organiza principalmente um eixo; Grid trabalha linhas e colunas. Responsividade depende de dimensões flexíveis e media queries, não de reduzir texto até ficar ilegível.",
+                {
+                  "term": "Cascata e layout",
+                  "text": "Entre declarações normais na mesma origem e camada, compare ID, classe/atributo/pseudoclasse e tipo/pseudoelemento; em empate, a ordem pode decidir. No Grid, minmax(0, 1fr) ajuda a evitar expansão por tamanho mínimo intrínseco; no Flexbox, min-width:0 permite encolher o item."
+                }
               ]
             },
             {
@@ -105,7 +113,11 @@
               "paragraphs": [
                 "const impede reatribuir a referência, não torna automaticamente um objeto imutável. let tem escopo de bloco; var tem escopo de função. === compara sem coerção de tipos. Eventos DOM propagam-se em fases; addEventListener associa manipuladores sem misturar comportamento à marcação.",
                 "Promises representam resolução ou rejeição. async retorna uma Promise e await aguarda seu resultado sem bloquear globalmente o event loop. fetch resolve também em respostas HTTP 4xx/5xx: é preciso verificar response.ok.",
-                "JSON é formato de dados textual. JSON.stringify converte NaN e infinitos para null; em objetos, propriedades undefined ou função são omitidas; em arrays, posições não serializáveis tornam-se null. JSON.parse não executa código e pode falhar para texto inválido."
+                "JSON é formato de dados textual. JSON.stringify converte NaN e infinitos para null; em objetos, propriedades undefined ou função são omitidas; em arrays, posições não serializáveis tornam-se null. JSON.parse não executa código e pode falhar para texto inválido.",
+                {
+                  "term": "Event loop",
+                  "text": "Reações de Promises entram na fila de microtarefas, normalmente após o código síncrono atual e antes da próxima tarefa. fetch pode rejeitar por falha de rede, mas normalmente resolve com Response quando recebe HTTP 404 ou 500. Verifique response.ok e trate falhas de parse."
+                }
               ]
             },
             {
@@ -142,7 +154,11 @@
               "paragraphs": [
                 "TypeScript adiciona verificação estática e tipos estruturais a JavaScript. Interfaces e type descrevem contratos; union representa alternativas; narrowing refina tipos por condições. Os tipos são apagados na compilação e não validam dados externos em tempo de execução.",
                 "SPA atualiza a interface e navega entre visões sem recarregar todo o documento a cada mudança de rota. Estado local controla componentes; estado compartilhado coordena telas. O backend continua responsável por autorização e persistência.",
-                "Roteamento no cliente deve tratar URL direta, histórico, foco e título. Use carregamento sob demanda e estados de carregamento/erro. Uma SPA não é necessariamente PWA e não funciona offline por definição."
+                "Roteamento no cliente deve tratar URL direta, histórico, foco e título. Use carregamento sob demanda e estados de carregamento/erro. Uma SPA não é necessariamente PWA e não funciona offline por definição.",
+                {
+                  "term": "TypeScript e SPA",
+                  "text": "A asserção payload as Licenca não converte nem valida o objeto em runtime. Use guardas de tipo e validação de esquema na fronteira. O roteamento SPA deve suportar URLs diretas, histórico, foco e título; o servidor pode precisar entregar a aplicação para rotas internas válidas."
+                }
               ]
             },
             {
@@ -180,11 +196,19 @@
     {
       "label": "TypeScript — handbook",
       "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+    },
+    {
+      "label": "MDN — Fetch API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+    },
+    {
+      "label": "TypeScript — Everyday Types",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questões da aula — 9 itens (2 adaptadas FURB; 7 autorais)",
       "href": "questoes-ima-2026-12-19.html"
     }
   ]

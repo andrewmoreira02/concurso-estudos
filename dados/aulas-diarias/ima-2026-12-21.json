@@ -26,7 +26,15 @@
               "paragraphs": [
                 "OLTP atende transações operacionais frequentes e curtas, como cadastrar uma vistoria. OLAP atende análise de grande volume com agregações, dimensões e histórico. Separar cargas reduz competição por recursos e permite modelos voltados à consulta.",
                 "BI transforma dados em indicadores para decisão. Analytics explora padrões, compara cenários e apoia hipóteses. Um indicador precisa de definição, unidade, período, granularidade e fonte; o gráfico não corrige dados de má qualidade.",
-                "Modern Data Stack combina ingestão, armazenamento analítico, transformação, orquestração, qualidade, catálogo e consumo. Não é um produto único."
+                "Modern Data Stack combina ingestão, armazenamento analítico, transformação, orquestração, qualidade, catálogo e consumo. Não é um produto único.",
+                {
+                  "term": "Modern Data Stack",
+                  "text": "Arquitetura modular com ingestão, armazenamento analítico, transformação, qualidade/orquestração e consumo por BI. Frequentemente separa ingestão e transformação com ELT; não existe lista universal de produtos. OLAP pode operar em mecanismos relacionais, multidimensionais ou colunares."
+                },
+                {
+                  "term": "Exemplo de arquitetura",
+                  "text": "Uma fonte de vistorias envia registros ao armazenamento analítico; tarefas transformam e validam registros, e uma camada de BI consulta fatos e dimensões. A governança acompanha origem, acesso e qualidade desde a ingestão até o indicador."
+                }
               ]
             },
             {
@@ -85,7 +93,11 @@
               "paragraphs": [
                 "Uma tabela fato contém eventos ou estados medidos, chaves de dimensões e métricas. Dimensões fornecem contexto como tempo, município e tipo de fiscalização. A granularidade define o que representa uma linha do fato antes de escolher métricas.",
                 "Medidas aditivas somam-se em todas as dimensões; semi-aditivas não devem ser somadas em certos eixos (saldo ao longo do tempo); não aditivas incluem taxas e médias. Calcule proporção a partir dos totais, evitando média simples de percentuais com volumes distintos.",
-                "Chaves substitutas facilitam identificação e histórico de dimensões; a chave natural vem do negócio. Uma dimensão de data permite agrupamento por dia, mês e ano."
+                "Chaves substitutas facilitam identificação e histórico de dimensões; a chave natural vem do negócio. Uma dimensão de data permite agrupamento por dia, mês e ano.",
+                {
+                  "term": "Grão e fatos",
+                  "text": "Uma dimensão conformada mantém significado compatível entre fatos. Uma tabela fato sem medidas numéricas explícitas pode registrar eventos; contagens derivam das linhas. Antes de cruzar fatos com grãos distintos, agregue a um grão compatível para evitar multiplicação."
+                }
               ]
             },
             {
@@ -146,7 +158,11 @@
               "paragraphs": [
                 "No esquema estrela, a tabela fato liga-se diretamente às dimensões geralmente desnormalizadas. Snowflake normaliza parte da hierarquia dimensional em tabelas adicionais. Estrela costuma simplificar joins; snowflake pode reduzir redundância, mas aumenta caminhos de consulta.",
                 "Slowly changing dimension tipo 1 sobrescreve atributos sem manter o valor antigo. Tipo 2 cria nova versão da dimensão, com chave substituta e intervalo de validade; fatos apontam à versão correspondente ao evento. Tipo 3 guarda histórico limitado em colunas adicionais.",
-                "Índices, particionamento e agregações podem acelerar consultas; não são consequência automática do modelo."
+                "Índices, particionamento e agregações podem acelerar consultas; não são consequência automática do modelo.",
+                {
+                  "term": "SCD2 e carga tardia",
+                  "text": "Cada versão SCD2 possui chave substituta e período de validade. Fatos devem apontar para a versão correspondente à data do evento; cargas tardias exigem resolver essa data, não somente a versão atual. Intervalos de validade de uma mesma chave de negócio não devem se sobrepor."
+                }
               ]
             },
             {
@@ -200,7 +216,11 @@
               "paragraphs": [
                 "Qlik Sense é plataforma analítica que permite exploração associativa e visualizações. Modelos devem ligar campos intencionalmente; chaves ambíguas e relações muitos-para-muitos podem causar duplicações ou associações inesperadas.",
                 "Escolha gráfico conforme pergunta: linha para evolução temporal, barras para comparação, dispersão para associação entre medidas. Explicite escala, unidade, filtros e fonte. Não use eixo truncado quando ele distorcer comparações relevantes.",
-                "Governança define proprietários, regras de acesso, qualidade e linhagem; o indicador deve ser reprodutível. Dados pessoais exigem minimização e controles de acesso."
+                "Governança define proprietários, regras de acesso, qualidade e linhagem; o indicador deve ser reprodutível. Dados pessoais exigem minimização e controles de acesso.",
+                {
+                  "term": "Qlik Sense",
+                  "text": "Qlik associa campos com mesmo nome; dois ou mais campos comuns podem produzir chave sintética. Não é sempre um erro, mas exige verificar se a associação é intencional. Renomeie campos homônimos de significado diferente ou defina chave deliberada. Taxa global é razão dos totais."
+                }
               ]
             },
             {
@@ -234,11 +254,15 @@
     {
       "label": "Qlik Sense — documentação",
       "url": "https://help.qlik.com/en-US/sense/"
+    },
+    {
+      "label": "Qlik Sense — associações de dados",
+      "url": "https://help.qlik.com/en-US/sense/May2026/Subsystems/Hub/Content/Sense_Hub/LoadData/associating-data.htm"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questões da aula — 8 itens (0 adaptadas FURB; 8 autorais)",
       "href": "questoes-ima-2026-12-21.html"
     }
   ]

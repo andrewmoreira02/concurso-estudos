@@ -1376,6 +1376,77 @@
           "Auditoria semântica atômica global não concluída"
         ],
         "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+      },
+      "ima-2026-12-19": {
+        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
+        "at": "2026-12-06T16:33:54.944Z",
+        "status": "aguardando_validacao",
+        "base_commit": "f3375a8ea27bf42fda3bde6bf5a184ce43ac92d6",
+        "section_map": {
+          "d18-1-1": [
+            "ima-d18-q1",
+            "ima-d18-audit-1-v1"
+          ],
+          "d18-1-2": [
+            "ima-d18-q2",
+            "ima-d18-audit-2-v1"
+          ],
+          "d18-2-1": [
+            "ima-d18-q3",
+            "ima-d18-q4",
+            "ima-d18-audit-3-v1"
+          ],
+          "d18-2-2": [
+            "ima-d18-q5",
+            "ima-d18-audit-4-v1"
+          ]
+        },
+        "questions_before": 5,
+        "questions_after": 9,
+        "adapted": 2,
+        "autoral": 7,
+        "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
+        "pending": [
+          "CI e orçamento curricular",
+          "Mobile, navegação/quiz e deploy",
+          "Cobertura semântica global"
+        ],
+        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
+      },
+      "ima-2026-12-21": {
+        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
+        "at": "2026-12-06T16:33:54.944Z",
+        "status": "aguardando_validacao",
+        "base_commit": "f3375a8ea27bf42fda3bde6bf5a184ce43ac92d6",
+        "section_map": {
+          "d19-1-1": [
+            "ima-d19-q1",
+            "ima-d19-audit-1-v1"
+          ],
+          "d19-1-2": [
+            "ima-d19-q2",
+            "ima-d19-q4",
+            "ima-d19-audit-2-v1"
+          ],
+          "d19-2-1": [
+            "ima-d19-q3",
+            "ima-d19-audit-3-v1"
+          ],
+          "d19-2-2": [
+            "ima-d19-audit-4-v1"
+          ]
+        },
+        "questions_before": 4,
+        "questions_after": 8,
+        "adapted": 0,
+        "autoral": 8,
+        "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
+        "pending": [
+          "CI e orçamento curricular",
+          "Mobile, navegação/quiz e deploy",
+          "Cobertura semântica global"
+        ],
+        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
       }
     },
     "completed": {
