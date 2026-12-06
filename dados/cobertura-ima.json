@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "exam": "IMA-SC 2027 — Analista de Informática",
   "date": "2027-02-14",
   "title": "Matriz por tópicos do Anexo V IMA/SC 001/2026 — Analista de Informática (ANA)",
   "source": {
     "official": "https://concursos.furb.br/informacoes/584",
-    "pdf": "https://www.ima.sc.gov.br/wp-content/uploads/2026/11/c09b6e63-9d97-4f7a-a1c4-292a9c962bad.pdf",
-    "reference": "Anexo V nível superior: Língua Portuguesa/RLM/Administração páginas 56–57; Legislação Ambiental (ANA) página 58; Analista de Informática páginas 58–59.",
+    "pdf": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf",
+    "reference": "Anexo V: páginas impressas 58–60 do edital oficial FURB; conhecimentos gerais 58–59, legislação ambiental ANA 59–60, Analista de Informática 60.",
     "rights": "Matriz própria que resume tópicos oficiais. Não reproduce integralmente prova anterior."
   },
   "grading_note": "Desenvolvido indica material existente, não comprova domínio. Parcial indica cobertura de alguns subitens; lacuna exige nova aula. As questões são avaliadas separadamente por edital. Matriz não comprova retenção.",
@@ -307,7 +307,7 @@
         },
         {
           "id": "TI-13",
-          "title": "Governança e ITIL 4: SVS, quatro dimensões, incidentes, problemas, mudanças, SLA/OLA e Service Desk",
+          "title": "Governança e ITIL 4: SVS, quatro dimensões, incidentes, problemas, mudanças, SLA/OLA e Service Desk; alinhamento estratégico de TI",
           "depth": "desenvolvido",
           "lessons": [
             {
@@ -316,7 +316,7 @@
             },
             {
               "href": "aulas/ima-2026-12-08.html#d08-1-2",
-              "label": "SVS, cadeia de valor e quatro dimensões"
+              "label": "SVS, cadeia de valor e quatro dimensões; alinhamento estratégico"
             },
             {
               "href": "aulas/ima-2026-12-08.html#d08-2-1",
@@ -331,7 +331,7 @@
               "label": "ITIL: ativos, configuração, catálogo, continuidade e disponibilidade"
             }
           ],
-          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes. Complemento direcionado em 06/12/2026; revisão literal integral pendente.",
           "practice": "aulas/questoes-ima-2027-01-11.html",
           "effort_minutes": 120
         },
@@ -958,7 +958,7 @@
         },
         {
           "id": "PT-05",
-          "title": "Morfologia, classes de palavras e tempos/modos verbais",
+          "title": "Morfologia, classes de palavras e tempos/modos verbais; formação de palavras (derivação e composição)",
           "depth": "desenvolvido",
           "lessons": [
             {
@@ -967,14 +967,14 @@
             },
             {
               "href": "aulas/ima-2027-01-12.html#d36-2-1",
-              "label": "Classes de palavras e função no contexto"
+              "label": "Classes de palavras e função no contexto; derivação e composição"
             },
             {
               "href": "aulas/ima-2027-01-12.html#d36-2-2",
               "label": "Tempos, modos, locuções e valores de sentido"
             }
           ],
-          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes. Complemento direcionado em 06/12/2026; revisão literal integral pendente.",
           "practice": "aulas/questoes-ima-2027-01-12.html",
           "effort_minutes": 100
         },
@@ -1314,15 +1314,19 @@
         },
         {
           "id": "ADM-04",
-          "title": "Atos administrativos: elementos, atributos, validade, extinção, anulação e revogação",
+          "title": "Atos administrativos: elementos, atributos, validade, extinção, anulação e revogação; eficácia e classificação",
           "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/administracao-publica-ima.html#adm-2-2",
               "label": "Atos e autotutela"
+            },
+            {
+              "href": "aulas/ima-2026-11-27.html#d27-2-1",
+              "label": "Elementos, atributos, eficácia e classificação dos atos"
             }
           ],
-          "note": "Questões FURB adaptadas publicadas.",
+          "note": "Questões FURB adaptadas publicadas. Complemento direcionado em 06/12/2026; revisão literal integral pendente.",
           "practice": null,
           "effort_minutes": 100
         },
@@ -1599,5 +1603,18 @@
         "effort_minutes": 55
       }
     ]
+  },
+  "coverage_audit": {
+    "date": "2026-12-06",
+    "status": "parcial",
+    "groups_with_material": 66,
+    "groups_total": 66,
+    "semantic_complete": false,
+    "complements": [
+      "PT-05",
+      "TI-13",
+      "ADM-04"
+    ],
+    "note": "Todos os grupos mapeados têm material declarado; isso não certifica todos os subitens. Conferência literal, de âncoras e testes ainda pendentes."
   }
 }
