@@ -225,7 +225,9 @@ function model(){
  // Recomendar uma faixa exata após leitura integral do módulo correspondente.
  // O link inclui os limites; o quiz não carrega outros itens do banco.
  const attempted=new Set(getSessionLogs().filter(l=>l.exam===exam).flatMap(l=>Array.isArray(l.questionIds)?l.questionIds:[]));
- const availableQuestionSets=exam==='casan'?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:0;
+ const usableDailyQuiz=l=>l.daily&&l.subjects?.ima&&typeof l.question_href==='string'&&/^aulas\/questoes-[a-z0-9-]+\.html(?:\?de=\d+&ate=\d+)?$/.test(l.question_href)&&Array.isArray(l.question_ids)&&l.question_ids.length>0;
+ const dailyQuestionSets=exam==='ima'?lessons.filter(usableDailyQuiz):[];
+ const availableQuestionSets=exam==='casan'?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:exam==='ima'?new Set(dailyQuestionSets.filter(l=>l.question_ids.some(id=>!attempted.has(id))).map(l=>l.question_href)).size:0;
  const topicMap={'engenharia':'engenharia','banco-dados':'banco-dados','seguranca':'seguranca',
   'algoritmos-oo':'algoritmos','portugues':'portugues','rlm':'rlm',
   'legislacao-casan':'legislacao-atualidades'};
@@ -281,7 +283,7 @@ function model(){
  let imaSuggestedQuestion=null,imaSuggestedLesson=null;
  if(exam==='ima'&&lessons.some(l=>l.daily)){
    const daily=lessons.filter(l=>l.daily).sort((a,b)=>a.date.localeCompare(b.date));
-   const pending=daily.find(l=>l.read===l.total&&l.question_ids?.some(id=>!attempted.has(id)));
+   const pending=daily.find(l=>usableDailyQuiz(l)&&l.read===l.total&&l.question_ids.some(id=>!attempted.has(id)));
    const next=daily.find(l=>l.read<l.total);
    picks.length=0;
    if(pending){imaSuggestedQuestion={type:'quiz',title:'Questão sugerida · '+pending.title,href:pending.question_href,description:'Questões da aula diária marcada como Lido. Apenas respostas enviadas registram avaliação.'};if(imaPhase!=='coverage'||!next)picks.push(imaSuggestedQuestion);}
@@ -309,8 +311,10 @@ function model(){
  });
  const unreadEquivalents=relevant.reduce((sum,l)=>sum+Math.max(0,Math.min(1,(l.total-l.read)/l.total)),0);
  const minEquivalents=Math.max(1,Math.min(10,config.adaptive_study?.minimum_unread_equivalents||5));
+ const dailyPending=exam==='ima'?relevant.filter(l=>l.read<l.total).length:0;
+ const dailyUntouched=exam==='ima'?relevant.filter(l=>l.read===0).length:0;
  return {today,exam,daysRemaining,imaPhase,availableQuestionSets,allCourseModules,extraReady,imaSuggestedQuestion,imaSuggestedLesson,windowRule,lessons,subjects,picks,due,agenda:agenda(today),active,
-  unreadEquivalents,minEquivalents};
+  unreadEquivalents,minEquivalents,dailyPending,dailyUntouched};
 }
 
 function el(tag,className,text){
@@ -427,7 +431,11 @@ function render(data){
    }
  }
  const practiceSection=$('ceQuestionInventory'),practiceHint=$('ceQuizRecommended');
- if(practiceSection)practiceSection.hidden=data.exam!=='casan';
+ if(practiceSection)practiceSection.hidden=!['casan','ima'].includes(data.exam);
+ if(practiceHint&&data.exam==='ima'){
+  practiceHint.replaceChildren();
+  practiceHint.append(el('p','note-small','Conjuntos diários cadastrados com pelo menos uma questão ainda não respondida: '+data.availableQuestionSets+' (meta mínima: 5). '+(data.availableQuestionSets<5?'Reserva abaixo da meta.':'Reserva cadastrada suficiente.')+' A disponibilidade efetiva das páginas é conferida na manutenção editorial.'));
+ }
  if(practiceHint&&data.exam==='casan'){
   practiceHint.replaceChildren();
   const available=data.availableQuestionSets;
@@ -456,7 +464,7 @@ function render(data){
      const quantity=data.unreadEquivalents.toFixed(2).replace('.',',');
      const deficit=Math.max(0,Math.ceil((data.minEquivalents-data.unreadEquivalents)-1e-9));
      const message=data.exam==='ima'
-       ?'Aulas diárias: '+quantity+' equivalentes ainda não lidas (meta: '+data.minEquivalents+'). Acervo não conta no estoque diário. Leitura e avaliação são indicadores separados.'
+       ?'Aulas diárias: '+data.dailyPending+' com leitura pendente, sendo '+data.dailyUntouched+' ainda não iniciadas. Meta: pelo menos cinco aulas úteis; questões pendentes em '+data.availableQuestionSets+' conjuntos cadastrados. O acervo não conta na reserva diária.'
        :'Fila de leitura: '+quantity+' aulas completas equivalentes ainda não lidas (meta: '+data.minEquivalents+'). '+(deficit>0?'Faltam '+deficit+' aula(s) integralmente não lida(s) para a reserva mínima; a tarefa editorial do GPT deverá produzi-las.':'Reserva mínima atendida com material já publicado.');
      details.append(el('p','ce-adaptive-queue',message));
    }
