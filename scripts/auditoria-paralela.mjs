@@ -13,7 +13,8 @@ export function reserve(s,{run,orderedIds,mode='manual',now=Date.now()}) {
   const existing=Object.entries(p.leases).filter(([id,l])=>rank.has(id)&&live(l,now)&&l.execution_id===run).map(([id])=>id);
   if(existing.length) return {state:out,ids:existing};
   if(Object.keys(p.completed).some(k=>k.startsWith(run+':'))) throw Error('Execution already completed part of its lot; resume checkpoints, not a new lot');
-  const ids=[...rank.keys()].filter(id=>out.lessons[id]&&!live(p.leases[id],now)).sort((a,b)=>Number(pending.has(b))-Number(pending.has(a))||(out.lessons[a].count??0)-(out.lessons[b].count??0)||rank.get(a)-rank.get(b)||a.localeCompare(b)).slice(0,n);
+  for(const id of rank.keys()) if(!out.lessons[id]) out.lessons[id]={count:0,initial_order:rank.get(id)+1,last_audit:null,history:[]};
+  const ids=[...rank.keys()].filter(id=>!live(p.leases[id],now)).sort((a,b)=>Number(pending.has(b))-Number(pending.has(a))||(out.lessons[a].count??0)-(out.lessons[b].count??0)||rank.get(a)-rank.get(b)||a.localeCompare(b)).slice(0,n);
   for(const id of ids) p.leases[id]=lease(run,now,p.lease_minutes);
   return {state:out,ids};
 }
