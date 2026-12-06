@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-15",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 14 — FastAPI, Django, SQLAlchemy e Pytest",
+  "topic": "FastAPI, Django, SQLAlchemy e Pytest",
+  "questions": [
+    {
+      "prompt": "Qual recurso do FastAPI facilita validação e documentação do corpo JSON?",
+      "options": {
+        "a": "Modelos Pydantic e tipos",
+        "b": "Migrations Django",
+        "c": "JDBC",
+        "d": "Mockito",
+        "e": "Templates Jinja obrigatórios"
+      },
+      "correct": "a",
+      "explanation": "Modelos tipados são usados na validação e geração de esquema.",
+      "distractors": {
+        "b": "Outro framework.",
+        "c": "API Java.",
+        "d": "Mocks Java.",
+        "e": "Não são obrigatórios."
+      },
+      "kind": "autoral",
+      "id": "ima-d14-q1"
+    },
+    {
+      "prompt": "No Django, qual comando aplica migrations existentes ao banco?",
+      "options": {
+        "a": "runserver",
+        "b": "startapp",
+        "c": "migrate",
+        "d": "makemigrations",
+        "e": "collectstatic"
+      },
+      "correct": "c",
+      "explanation": "migrate aplica as mudanças; makemigrations gera arquivos.",
+      "distractors": {
+        "a": "Servidor de desenvolvimento.",
+        "b": "Cria app.",
+        "d": "Gera o plano.",
+        "e": "Coleta estáticos."
+      },
+      "kind": "autoral",
+      "id": "ima-d14-q2"
+    },
+    {
+      "prompt": "Qual afirmação sobre flush e commit em SQLAlchemy é correta?",
+      "options": {
+        "a": "São sempre equivalentes",
+        "b": "flush sincroniza alterações; commit confirma a transação",
+        "c": "flush sempre encerra conexão",
+        "d": "commit nunca grava",
+        "e": "Session dispensa transações"
+      },
+      "correct": "b",
+      "explanation": "Flush envia alterações sem confirmar necessariamente a transação.",
+      "distractors": {
+        "a": "Garantias distintas.",
+        "c": "Não implica encerramento.",
+        "d": "Confirma a transação.",
+        "e": "Session usa transações."
+      },
+      "kind": "autoral",
+      "id": "ima-d14-q3"
+    },
+    {
+      "prompt": "Qual recurso do Pytest executa um teste com múltiplas entradas?",
+      "options": {
+        "a": "ORM",
+        "b": "URLconf",
+        "c": "ASGI",
+        "d": "pytest.mark.parametrize",
+        "e": "migrate"
+      },
+      "correct": "d",
+      "explanation": "Parametrize associa entradas e resultados esperados a execuções distintas.",
+      "distractors": {
+        "a": "Persistência.",
+        "b": "Rotas Django.",
+        "c": "Interface web.",
+        "e": "Esquema do banco."
+      },
+      "kind": "autoral",
+      "id": "ima-d14-q4"
+    }
+  ]
+}
