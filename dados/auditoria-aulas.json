@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-06T19:11:37.656Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -1761,30 +1761,6 @@
         "expires_at": "2026-12-06T21:02:38.802Z",
         "status": "reserved"
       },
-      "ima-2026-12-31": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "reserved_at": "2026-12-06T19:01:00.000Z",
-        "expires_at": "2026-12-06T21:01:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-02": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "reserved_at": "2026-12-06T19:01:00.000Z",
-        "expires_at": "2026-12-06T21:01:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-04": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "reserved_at": "2026-12-06T19:01:00.000Z",
-        "expires_at": "2026-12-06T21:01:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-05": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "reserved_at": "2026-12-06T19:01:00.000Z",
-        "expires_at": "2026-12-06T21:01:00.000Z",
-        "status": "reserved"
-      },
       "ima-2026-12-23": {
         "execution_id": "audit-20261206-1601-f24c9e71",
         "reserved_at": "2026-12-06T19:04:00.000Z",
@@ -1813,12 +1789,6 @@
         "execution_id": "audit-20261206-1902-9f4c28a1",
         "reserved_at": "2026-12-06T19:02:38.802Z",
         "expires_at": "2026-12-06T21:02:38.802Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-06": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "reserved_at": "2026-12-06T19:01:00.000Z",
-        "expires_at": "2026-12-06T21:01:00.000Z",
         "status": "reserved"
       },
       "global:integration": {
@@ -2401,6 +2371,379 @@
           "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
         ],
         "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+      },
+      "ima-2026-12-31": {
+        "execution_id": "audit-20261206-1601-f4a9b72c",
+        "at": "2026-12-06T19:11:37.656Z",
+        "status": "aguardando_integracao_e_validacao",
+        "count_before": 0,
+        "count_after": 0,
+        "commits": [
+          "df86fbde8a124d8e852b0f4763050310d332deaa"
+        ],
+        "runs": [
+          47689604882,
+          47689605080,
+          47689604887
+        ],
+        "sections_improved": 4,
+        "questions_before": 8,
+        "questions_after": 8,
+        "explanations_improved": 4,
+        "added_questions": 0,
+        "section_map": {
+          "d27-1-1": [
+            "ima-d27-q1",
+            "ima-d27-integrada-1-v1"
+          ],
+          "d27-1-2": [
+            "ima-d27-q2",
+            "ima-d27-integrada-2-v1"
+          ],
+          "d27-2-1": [
+            "ima-d27-q3",
+            "ima-d27-integrada-3-v1"
+          ],
+          "d27-2-2": [
+            "ima-d27-q4",
+            "ima-d27-integrada-4-v1"
+          ]
+        },
+        "answers": "A B C D E C B D",
+        "findings": [
+          "CAMS, CI/CD, caminho crítico, drift, rollout e métricas."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "verified": [
+          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+          "Commit main confirmado; CI geradores aprovado"
+        ],
+        "pending": [
+          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+        ],
+        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+      },
+      "ima-2027-01-02": {
+        "execution_id": "audit-20261206-1601-f4a9b72c",
+        "at": "2026-12-06T19:11:37.656Z",
+        "status": "aguardando_integracao_e_validacao",
+        "count_before": 0,
+        "count_after": 0,
+        "commits": [
+          "df86fbde8a124d8e852b0f4763050310d332deaa"
+        ],
+        "runs": [
+          47689604882,
+          47689605080,
+          47689604887
+        ],
+        "sections_improved": 4,
+        "questions_before": 8,
+        "questions_after": 8,
+        "explanations_improved": 4,
+        "added_questions": 0,
+        "section_map": {
+          "d28-1-1": [
+            "ima-d28-q2",
+            "ima-d28-integrada-1-v1"
+          ],
+          "d28-1-2": [
+            "ima-d28-q3",
+            "ima-d28-integrada-2-v1"
+          ],
+          "d28-2-1": [
+            "ima-d28-q1",
+            "ima-d28-integrada-3-v1"
+          ],
+          "d28-2-2": [
+            "ima-d28-q4",
+            "ima-d28-integrada-4-v1"
+          ]
+        },
+        "answers": "A C B D A B E C",
+        "findings": [
+          "TLB, permissões de diretório, sticky bit, idempotência e SOA."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "verified": [
+          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+          "Commit main confirmado; CI geradores aprovado"
+        ],
+        "pending": [
+          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+        ],
+        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+      },
+      "ima-2027-01-04": {
+        "execution_id": "audit-20261206-1601-f4a9b72c",
+        "at": "2026-12-06T19:11:37.656Z",
+        "status": "aguardando_integracao_e_validacao",
+        "count_before": 0,
+        "count_after": 0,
+        "commits": [
+          "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
+        ],
+        "runs": [
+          47689665143,
+          47689665062,
+          47689665146
+        ],
+        "sections_improved": 4,
+        "questions_before": 8,
+        "questions_after": 8,
+        "explanations_improved": 4,
+        "added_questions": 0,
+        "section_map": {
+          "d29-1-1": [
+            "ima-d29-q1",
+            "ima-d29-integrada-1-v1"
+          ],
+          "d29-1-2": [
+            "ima-d29-q2",
+            "ima-d29-integrada-2-v1"
+          ],
+          "d29-2-1": [
+            "ima-d29-q3",
+            "ima-d29-integrada-3-v1"
+          ],
+          "d29-2-2": [
+            "ima-d29-q4",
+            "ima-d29-integrada-4-v1"
+          ]
+        },
+        "answers": "B B C D B D A E",
+        "findings": [
+          "Responsabilidade compartilhada, zonas, virtualização KVM/QEMU e volumes."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "verified": [
+          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+          "Commit main confirmado; CI geradores aprovado"
+        ],
+        "pending": [
+          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+        ],
+        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+      },
+      "ima-2027-01-05": {
+        "execution_id": "audit-20261206-1601-f4a9b72c",
+        "at": "2026-12-06T19:11:37.656Z",
+        "status": "aguardando_integracao_e_validacao",
+        "count_before": 0,
+        "count_after": 0,
+        "commits": [
+          "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
+        ],
+        "runs": [
+          47689665143,
+          47689665062,
+          47689665146
+        ],
+        "sections_improved": 4,
+        "questions_before": 8,
+        "questions_after": 8,
+        "explanations_improved": 4,
+        "added_questions": 0,
+        "section_map": {
+          "d30-1-1": [
+            "ima-d30-q1",
+            "ima-d30-integrada-1-v1"
+          ],
+          "d30-1-2": [
+            "ima-d30-q2",
+            "ima-d30-integrada-2-v1"
+          ],
+          "d30-2-1": [
+            "ima-d30-integrada-3-v1"
+          ],
+          "d30-2-2": [
+            "ima-d30-q3",
+            "ima-d30-integrada-4-v1",
+            "ima-d30-q4"
+          ]
+        },
+        "answers": "C B D A C A D B",
+        "findings": [
+          "AES-GCM, nonce, HMAC, certificados, IAM e tokens."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "verified": [
+          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+          "Commit main confirmado; CI geradores aprovado"
+        ],
+        "pending": [
+          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+        ],
+        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+      },
+      "ima-2027-01-06": {
+        "execution_id": "audit-20261206-1601-f4a9b72c",
+        "at": "2026-12-06T19:11:37.656Z",
+        "status": "aguardando_integracao_e_validacao",
+        "count_before": 0,
+        "count_after": 0,
+        "commits": [
+          "f0d20ba8fcdcb2e174a2aaedf2825fdf15139508"
+        ],
+        "runs": [
+          47689551743,
+          47689551769,
+          47689551757
+        ],
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 4,
+        "explanations_improved": 4,
+        "added_questions": 0,
+        "section_map": {
+          "d31-1-1": [],
+          "d31-1-2": [
+            "ima-d31-q1"
+          ],
+          "d31-2-1": [
+            "ima-d31-q2",
+            "ima-d31-q4"
+          ],
+          "d31-2-2": [
+            "ima-d31-q3"
+          ]
+        },
+        "answers": "A C B D",
+        "findings": [
+          "Ameaças, SOC, EDR/IPS, NIST SP 800-61 Rev. 3, recuperação e DevSecOps. Falta avaliação direta de ameaças e controles."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "verified": [
+          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+          "Commit main confirmado; CI geradores aprovado"
+        ],
+        "pending": [
+          "Adicionar quatro questões autorais propostas abaixo e regenerar HTML/JSON; integrar mapa seção→questão",
+          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+        ],
+        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral.",
+        "proposed_questions": [
+          {
+            "id": "ima-d31-audit-1-v1",
+            "kind": "autoral",
+            "prompt": "Uma mensagem fraudulenta tenta induzir servidores a informar credenciais em uma página falsa. Qual combinação identifica o vetor e um controle pertinente?",
+            "options": {
+              "a": "DDoS e RAID",
+              "b": "Phishing e autenticação resistente a phishing",
+              "c": "Thrashing e swap",
+              "d": "SCA e versionamento",
+              "e": "Ransomware e aumento de CPU"
+            },
+            "correct": "b",
+            "explanation": "A mensagem caracteriza phishing; autenticação resistente a phishing reduz o risco de reutilização de credenciais capturadas.",
+            "distractors": {
+              "a": "DDoS busca indisponibilidade; RAID é armazenamento.",
+              "c": "Thrashing decorre de pressão de memória.",
+              "d": "SCA examina componentes de software.",
+              "e": "Ransomware envolve extorsão; CPU não trata phishing."
+            }
+          },
+          {
+            "id": "ima-d31-audit-2-v1",
+            "kind": "autoral",
+            "prompt": "O SOC precisa bloquear tráfego suspeito em linha e isolar uma estação comprometida. Qual associação é mais adequada?",
+            "options": {
+              "a": "SIEM para ambas as ações sem integração",
+              "b": "IDS passivo e backup",
+              "c": "IPS para tráfego; EDR para estação",
+              "d": "SAST e DAST",
+              "e": "Firewall de rede para isolar qualquer processo local"
+            },
+            "correct": "c",
+            "explanation": "IPS pode bloquear tráfego em linha; EDR permite resposta em endpoints conforme política.",
+            "distractors": {
+              "a": "SIEM correlaciona eventos; ações dependem de integrações.",
+              "b": "IDS passivo alerta; backup recupera dados.",
+              "d": "São técnicas de análise de aplicações.",
+              "e": "Firewall de rede não substitui resposta no endpoint."
+            }
+          },
+          {
+            "id": "ima-d31-audit-3-v1",
+            "kind": "autoral",
+            "prompt": "Qual arranjo satisfaz a regra de backup 3-2-1?",
+            "options": {
+              "a": "Original e uma cópia no mesmo disco",
+              "b": "Três arquivos na mesma partição",
+              "c": "Dois originais sem cópia externa",
+              "d": "Original, cópia em mídia distinta e outra cópia fora do local, com ao menos dois tipos de mídia",
+              "e": "Somente logs do SIEM"
+            },
+            "correct": "d",
+            "explanation": "Três cópias ao todo, incluindo o original, em pelo menos dois tipos de mídia, com uma fora do local. Testar restauração continua necessário.",
+            "distractors": {
+              "a": "Só duas cópias e uma mídia.",
+              "b": "Mesmo meio e local.",
+              "c": "Não atende total nem cópia externa.",
+              "e": "Logs não são backup dos dados de negócio."
+            }
+          },
+          {
+            "id": "ima-d31-audit-4-v1",
+            "kind": "autoral",
+            "prompt": "Um pipeline analisa o código sem iniciar a aplicação e depois testa a aplicação implantada por requisições. Quais técnicas foram usadas, respectivamente?",
+            "options": {
+              "a": "SAST e DAST",
+              "b": "DAST e SCA",
+              "c": "SCA e SAST",
+              "d": "SIEM e EDR",
+              "e": "Backup e RPO"
+            },
+            "correct": "a",
+            "explanation": "SAST analisa código ou artefato estaticamente; DAST observa aplicação em execução.",
+            "distractors": {
+              "b": "DAST exige execução; SCA trata componentes.",
+              "c": "SCA identifica bibliotecas e versões.",
+              "d": "São controles de operação e endpoints.",
+              "e": "Tratam recuperação."
+            }
+          }
+        ]
       }
     },
     "completed": {
