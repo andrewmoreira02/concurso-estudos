@@ -51,6 +51,15 @@
                   "text": "Cada thread tem pilha, registradores e contador de programa próprios. A troca de contexto permite ao escalonador alternar tarefas; processos e threads podem disputar recursos, inclusive em um núcleo."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Concorrência e paralelismo",
+                  "text": "Concorrência é progresso intercalado de tarefas; paralelismo é execução simultânea. Threads do mesmo processo compartilham heap e têm contextos próprios."
+                }
+              ]
             }
           ]
         },
@@ -91,6 +100,15 @@
                 {
                   "term": "Memória virtual",
                   "text": "Page fault pode decorrer de primeira alocação, copy-on-write ou página ausente da RAM. Nem todas as faltas requerem disco. A TLB guarda traduções recentes; muitas faltas com E/S e baixa produtividade podem indicar thrashing."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "TLB",
+                  "text": "Falta na TLB não implica falta de página: a tradução pode existir na tabela de páginas. Uma falta de página também pode ser resolvida sem disco."
                 }
               ]
             }
@@ -145,6 +163,15 @@
                   "text": "Em arquivo, x permite execução conforme condições; em diretório, x permite travessia. Modo 750: rwx para proprietário, r-x para grupo e nenhuma permissão para outros. systemctl administra unidades do systemd; journalctl consulta registros."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Permissões de diretório",
+                  "text": "Excluir arquivo depende das permissões do diretório pai e regras adicionais, não apenas do modo do arquivo. O sticky bit pode restringir remoção por terceiros."
+                }
+              ]
             }
           ]
         },
@@ -185,6 +212,15 @@
                 {
                   "term": "Semântica",
                   "text": "Sistemas podem trocar JSON válido e discordar sobre o sentido de campo, por exemplo valor em reais ou centavos. Contratos, dicionários e vocabulários comuns reduzem risco; validação sintática não garante significado."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Idempotência",
+                  "text": "Timeout não prova falha da operação. Chave de idempotência tratada pelo servidor pode evitar duplicação de cadastros após nova tentativa."
                 }
               ]
             }

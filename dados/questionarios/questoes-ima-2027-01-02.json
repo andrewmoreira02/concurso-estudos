@@ -16,7 +16,7 @@
         "e": "chmod 640 /srv/documentos"
       },
       "correct": "a",
-      "explanation": "-type f filtra arquivos regulares e -perm sem prefixo corresponde ao modo exato.",
+      "explanation": "-type f seleciona arquivos regulares; -perm 640 exige modo exato, ao contrário de -perm -640, que aceita modos contendo os bits exigidos.",
       "distractors": {
         "b": "Seleciona diretórios.",
         "c": "Prefixo - verifica bits incluídos, não modo exato.",
@@ -45,7 +45,7 @@
         "e": "Concorrência exige núcleos distintos"
       },
       "correct": "c",
-      "explanation": "Threads compartilham recursos do processo e têm contexto próprio.",
+      "explanation": "Threads compartilham espaço de endereçamento e outros recursos do processo, mas têm contexto próprio.",
       "distractors": {
         "a": "Não necessariamente.",
         "b": "Possui recursos.",
@@ -65,7 +65,7 @@
         "e": "TLS"
       },
       "correct": "b",
-      "explanation": "Thrashing é pressão de memória com substituições excessivas.",
+      "explanation": "Thrashing ocorre quando substituições de páginas e E/S excessivas prejudicam o trabalho útil.",
       "distractors": {
         "a": "Armazenamento redundante.",
         "c": "Acordo de serviço.",
@@ -85,7 +85,7 @@
         "e": "Somente layout"
       },
       "correct": "d",
-      "explanation": "Semântica permite interpretar dados trocados de modo consistente.",
+      "explanation": "Interoperabilidade semântica exige interpretação comum de campos, unidades e vocabulário.",
       "distractors": {
         "a": "Recurso físico.",
         "b": "Recurso físico.",

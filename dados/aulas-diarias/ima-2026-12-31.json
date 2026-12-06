@@ -51,6 +51,15 @@
                   "text": "Cultura envolve cooperação; automação reduz tarefas repetitivas; medição acompanha fluxo e estabilidade; compartilhamento dissemina aprendizados. Ferramentas por si sós não garantem cultura DevOps."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Entrega versus implantação",
+                  "text": "Entrega contínua mantém artefato pronto para produção, inclusive com aprovação humana. Implantação contínua promove automaticamente mudanças que atendem aos critérios."
+                }
+              ]
             }
           ]
         },
@@ -116,6 +125,15 @@
                 {
                   "term": "Dependências",
                   "text": "GitHub Actions permite dependências de jobs com needs; GitLab utiliza stages e needs. Em testes independentes iniciados simultaneamente, a duração é o máximo dos tempos, não sua soma. O artefato aprovado deve ser promovido de forma rastreável."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Caminho crítico",
+                  "text": "Jobs independentes podem executar em paralelo; filas, aprovações e disponibilidade de runners aumentam o tempo real."
                 }
               ]
             }
@@ -187,6 +205,15 @@
                   "text": "Terraform init prepara backend e dependências; plan mostra mudanças propostas; apply realiza alterações. Ansible usa inventário e playbooks. Módulos declarativos favorecem idempotência; alterações manuais podem produzir drift."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Drift",
+                  "text": "Mudanças manuais podem causar divergência entre configuração declarada e estado real. Revise o plano; idempotência não significa ausência de qualquer efeito colateral."
+                }
+              ]
             }
           ]
         },
@@ -227,6 +254,15 @@
                 {
                   "term": "Métricas de rollout",
                   "text": "Compare erros divididos pelo total de requisições de cada versão. Estabeleça limiar de promoção antes do rollout. Reverter aplicação não necessariamente reverte migrações ou efeitos externos."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Rollout seguro",
+                  "text": "Compare taxas e latência entre versões. Blue-Green alterna ambientes; Canary limita exposição inicial. Retornar tráfego não desfaz migrações ou escritas no banco."
                 }
               ]
             }

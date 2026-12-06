@@ -16,7 +16,7 @@
         "e": "Produção não versionada"
       },
       "correct": "a",
-      "explanation": "Continuous delivery mantém versão implantável; aprovação pode existir.",
+      "explanation": "Continuous delivery mantém o artefato implantável e permite aprovação antes de produção.",
       "distractors": {
         "b": "Descreve ideia de deployment sem ressalvas.",
         "c": "Testes são essenciais.",
@@ -36,7 +36,7 @@
         "e": "Artefato não pode ser versionado"
       },
       "correct": "b",
-      "explanation": "Cache otimiza tempo; artefato representa produto de execução.",
+      "explanation": "Cache acelera reutilização; artefato é saída identificável produzida pela execução, como pacote.",
       "distractors": {
         "a": "Finalidades distintas.",
         "c": "Credencial não é artefato comum.",
@@ -56,7 +56,7 @@
         "e": "Tabela fato"
       },
       "correct": "c",
-      "explanation": "State registra associação e informações de recursos.",
+      "explanation": "State vincula recursos declarados às instâncias reais e guarda metadados; proteja-o contra acesso indevido.",
       "distractors": {
         "a": "Estilo web.",
         "b": "Orquestração de dados.",
@@ -76,7 +76,7 @@
         "e": "RDB"
       },
       "correct": "d",
-      "explanation": "Canary expõe nova versão a parcela de tráfego progressivamente.",
+      "explanation": "Canary expõe versão a parcela de tráfego; ampliar depende de métricas e critérios predefinidos.",
       "distractors": {
         "a": "Backup é recuperação.",
         "b": "Blue-Green tem ambientes e troca.",
