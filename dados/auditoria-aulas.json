@@ -163,10 +163,61 @@
       ]
     },
     "ima-2026-11-29": {
-      "count": 0,
+      "count": 1,
       "initial_order": 6,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "4207240a013d1610b38c758e00984c3813c847f8"
+          ],
+          "runs": [
+            47652927393,
+            47652927314,
+            47652927388,
+            47652926649
+          ],
+          "section_map": {
+            "d29-1-1": [
+              "ima-d29-pa1-v1",
+              "ima-d29-pa2-v1"
+            ],
+            "d29-1-2": [
+              "ima-d29-pg1-v1",
+              "ima-d29-pg2-v1"
+            ],
+            "d29-2-1": [
+              "ima-d29-graf1-v1",
+              "ima-d29-furb23-q8-v1"
+            ],
+            "d29-2-2": [
+              "ima-d29-media1-v1",
+              "ima-d29-media2-v1"
+            ],
+            "d29-3-1": [
+              "ima-d29-furb23-q5-v1",
+              "ima-d29-press1-v1"
+            ],
+            "d29-3-2": [
+              "ima-d29-furb23-q3-v1",
+              "ima-d29-conect1-v1"
+            ]
+          },
+          "questions": 12,
+          "adapted": 3,
+          "autoral": 9,
+          "original": 0,
+          "note": "Retomada do checkpoint anterior; conteúdo HTML/JSON de aula e quiz idêntico ao commit validado. CI geradores, mobile, navegação e implantação Pages confirmados. A cobertura semântica global do edital permanece auditoria distinta.",
+          "execution_id": "audit-20261206-1325-8f3c9b7e",
+          "date": "2026-12-06T16:31:53.267Z",
+          "count_before": 0,
+          "count_after": 1
+        }
+      ]
     },
     "ima-2026-12-07": {
       "count": 0,
@@ -753,53 +804,7 @@
       }
     ],
     "resume_regular_after_queue": true,
-    "next_regular": "ima-2026-11-29",
-    "checkpoint": {
-      "id": "ima-2026-11-29",
-      "status": "aguardando_validacao",
-      "base_commit": "0ce5b8b5e8663a181e507437d39df228834cac0f",
-      "date": "2026-12-06",
-      "section_map": {
-        "d29-1-1": [
-          "ima-d29-pa1-v1",
-          "ima-d29-pa2-v1"
-        ],
-        "d29-1-2": [
-          "ima-d29-pg1-v1",
-          "ima-d29-pg2-v1"
-        ],
-        "d29-2-1": [
-          "ima-d29-graf1-v1",
-          "ima-d29-furb23-q8-v1"
-        ],
-        "d29-2-2": [
-          "ima-d29-media1-v1",
-          "ima-d29-media2-v1"
-        ],
-        "d29-3-1": [
-          "ima-d29-furb23-q5-v1",
-          "ima-d29-press1-v1"
-        ],
-        "d29-3-2": [
-          "ima-d29-furb23-q3-v1",
-          "ima-d29-conect1-v1"
-        ]
-      },
-      "new_questions": 12,
-      "adapted": 3,
-      "autoral": 9,
-      "original": 0,
-      "counter_before": 0,
-      "counter_after": 0,
-      "source_search": "FURB 2023 Analista de Sistemas Q3, Q5 e Q8 com caderno e gabarito final conferidos; pesquisa adicional FURB 2025 encontrou questões de matemática para professor, sem validação integral do gabarito específico. Autorais complementam objetivos sem fonte equivalente confirmada.",
-      "pending": [
-        "CI geradores",
-        "testes mobile e navegação/quiz",
-        "deploy Pages",
-        "validação semântica atômica global e reservas privadas"
-      ],
-      "next_action": "Conferir testes e deploy do commit que introduz o questionário; corrigir regressões e retomar antes de incrementar ou iniciar aula 07."
-    }
+    "next_regular": "ima-2026-11-29"
   },
   "parallel_audit": {
     "version": 1,
@@ -807,12 +812,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "ima-2026-11-29": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "reserved_at": "2026-12-06T16:25:59.655Z",
-        "expires_at": "2026-12-06T18:25:59.655Z",
-        "status": "reserved"
-      },
       "ima-2026-12-07": {
         "execution_id": "audit-20261206-1325-8f3c9b7e",
         "reserved_at": "2026-12-06T16:25:59.655Z",
@@ -1016,7 +1015,58 @@
         "counter_after": 0
       }
     },
-    "completed": {},
+    "completed": {
+      "audit-20261206-1325-8f3c9b7e:ima-2026-11-29": {
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "4207240a013d1610b38c758e00984c3813c847f8"
+        ],
+        "runs": [
+          47652927393,
+          47652927314,
+          47652927388,
+          47652926649
+        ],
+        "section_map": {
+          "d29-1-1": [
+            "ima-d29-pa1-v1",
+            "ima-d29-pa2-v1"
+          ],
+          "d29-1-2": [
+            "ima-d29-pg1-v1",
+            "ima-d29-pg2-v1"
+          ],
+          "d29-2-1": [
+            "ima-d29-graf1-v1",
+            "ima-d29-furb23-q8-v1"
+          ],
+          "d29-2-2": [
+            "ima-d29-media1-v1",
+            "ima-d29-media2-v1"
+          ],
+          "d29-3-1": [
+            "ima-d29-furb23-q5-v1",
+            "ima-d29-press1-v1"
+          ],
+          "d29-3-2": [
+            "ima-d29-furb23-q3-v1",
+            "ima-d29-conect1-v1"
+          ]
+        },
+        "questions": 12,
+        "adapted": 3,
+        "autoral": 9,
+        "original": 0,
+        "note": "Retomada do checkpoint anterior; conteúdo HTML/JSON de aula e quiz idêntico ao commit validado. CI geradores, mobile, navegação e implantação Pages confirmados. A cobertura semântica global do edital permanece auditoria distinta.",
+        "execution_id": "audit-20261206-1325-8f3c9b7e",
+        "date": "2026-12-06T16:31:53.267Z",
+        "count_before": 0,
+        "count_after": 1
+      }
+    },
     "protocol": "docs/REGRA_AUDITORIA_PARALELA.md"
   }
 }
