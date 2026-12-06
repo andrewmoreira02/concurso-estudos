@@ -30,7 +30,7 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Proteger ordens de serviço de acesso entre contas.",
               "steps": [
                 "Ativo: endereço do cliente e status da ordem.",
                 "Ator legítimo: técnico designado; outros usuários não devem modificar a ordem.",
@@ -38,7 +38,7 @@
                 "Defesa: a API obtém a identidade autenticada, verifica o vínculo com a ordem 42, registra tentativa negada e responde 403 quando o usuário não possui autorização.",
                 "Teste: requisitar ID próprio e de outro usuário; ambos devem ter resultados diferentes conforme autorização."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "O controle de acesso deve ser verificado no servidor para cada operação e recurso, inclusive em testes negativos."
             },
             {
               "type": "tip",
@@ -97,13 +97,13 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Exibir e pesquisar um nome informado pelo usuário com segurança.",
               "steps": [
                 "Se nome contiver tags HTML, textContent as mostra como texto.",
                 "Na consulta SQL, $1 impede que conteúdo do nome seja executado como cláusula SQL.",
                 "O fluxo de defesa é distinto: navegador (XSS) versus servidor/banco (SQLi)."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "Parâmetros protegem a consulta; codificação contextual protege a apresentação. Uma defesa não substitui a outra."
             },
             {
               "type": "tip",
@@ -163,7 +163,7 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Impedir alteração de e-mail não autorizada pela intenção do usuário.",
               "steps": [
                 "Uma aplicação usa cookie de sessão e possui POST /alterar-email.",
                 "Uma página de outro domínio tenta provocar o envio da requisição.",
@@ -216,7 +216,7 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Verificar permissão sobre uma ordem específica.",
               "steps": [
                 "O login identifica o usuário.",
                 "A API carrega a ordem 42 e verifica sua vinculação e seu papel.",
@@ -266,7 +266,7 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Trocar um código de autorização usando PKCE com S256.",
               "steps": [
                 "Aplicação web inicia login com code_challenge e redireciona ao servidor de autorização.",
                 "Após autenticação, recebe authorization_code pela URL de retorno.",
@@ -274,12 +274,12 @@
                 "O servidor calcula o desafio a partir do verificador e compara com o enviado inicialmente.",
                 "Se conferir, entrega os tokens conforme política de segurança."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "O código de autorização é temporário e não é o token de acesso; PKCE vincula sua troca ao verificador original."
             },
             {
               "type": "text",
               "paragraphs": [
-                "1. code_challenge2. authorization code3. code + code_verifier4. tokens, após validaçãoO código temporário NÃO é o access tokenComo ler: o cliente inicia a autorização com o desafio derivado do verificador; após o redirecionamento recebe código; troca código + verificador por tokens. O servidor compara o desafio antes da emissão. OIDC acrescenta autenticação/identidade; Client Credentials não envolve login de usuário final. Esquema simplificado que omite navegador, consentimento, estado e detalhes HTTP."
+                "Como ler: o cliente gera um verificador aleatório e deriva o desafio S256 (Base64URL de SHA-256). Recebe um código temporário e troca código e verificador por tokens. PKCE não substitui autenticação do cliente confidencial; o fluxo ainda exige URI de retorno validada e proteção contra CSRF e troca de resposta conforme o protocolo. A RFC 9700 recomenda PKCE e desaconselha fluxos que exponham tokens na resposta de autorização."
               ]
             },
             {
@@ -333,20 +333,20 @@
             {
               "type": "text",
               "paragraphs": [
-                "Um JWT típico tem três partes Base64URL: header, payload e assinatura. A assinatura permite detectar alteração e verificar o emissor quando a chave correta é usada; isso não significa criptografia do conteúdo. Um token legível não deve carregar segredos de negócio.",
-                "Uma API deve validar a assinatura, algoritmo permitido, emissor (iss), público-alvo (aud) e tempo (exp, quando presente), além de aplicar autorização no endpoint. A rotação de chaves e a revogação de sessões exigem desenho específico."
+                "Um JWT assinado na serialização compacta JWS tem três partes separadas por pontos: cabeçalho, payload e assinatura ou MAC, codificados em Base64URL. Um JWT criptografado em JWE compacto tem cinco partes. Base64URL não é criptografia. Com chave e algoritmo apropriados, a assinatura ou MAC protege integridade e autenticidade; não garante sigilo.",
+                "Uma API deve validar assinatura ou MAC, algoritmos permitidos pelo servidor, emissor (iss), audiência (aud), expiração (exp) e demais condições exigidas pelo perfil do token, como nbf e tipo de token. Se o perfil exige exp, rejeite sua ausência. A RFC 8725 recomenda regras distintas para diferentes tipos de JWT, evitando aceitar um ID Token como access token. Revogação e rotação de chaves exigem desenho específico."
               ]
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Validar um token de acesso destinado à API correta.",
               "steps": [
-                "API A aceita tokens emitidos por https://id.exemplo e destinados a api-casan.",
+                "API A aceita tokens emitidos por https://id.exemplo e destinados a api-ima.",
                 "Recebe um JWT válido em assinatura, mas com aud = outro-servico.",
                 "Mesmo que a assinatura seja válida, o token deve ser rejeitado por público incorreto.",
                 "Depois de validar o token, a API ainda verifica se o usuário pode consultar o cliente solicitado."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "Uma assinatura válida não basta: o emissor, a audiência, o tipo de token e a validade também precisam atender à política da API."
             },
             {
               "type": "tip",
@@ -402,6 +402,14 @@
     {
       "label": "RFC 7519 — JWT",
       "url": "https://www.rfc-editor.org/rfc/rfc7519"
+    },
+    {
+      "label": "RFC 9700 — boas práticas de segurança OAuth 2.0",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700"
+    },
+    {
+      "label": "RFC 8725 — boas práticas JWT",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725"
     }
   ],
   "questions": [
