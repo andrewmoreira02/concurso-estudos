@@ -551,3 +551,8 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 ## 05/12/2026 — Rodada manual 1 de 5: aulas 18–22
 - Cinco novas aulas: front-end, engenharia de dados I/II, gestão do conhecimento/ética e Português. 21 questões separadas, duas adaptações FURB 2025 bloco 02 questões 72 e 86, demais autorais identificadas. Curadoria de provas para tópicos de engenharia de dados e Português permanece pendente.
 - Geradores compartilhados executados em JS; controles e IDs conferidos. Matriz preliminar 26 desenvolvidos, 36 parciais, 4 lacunas. Orçamento total preservado, sem inferência de leitura. Validação CI e Pages pendente.
+
+
+## 05/12/2026 — Rodada manual 2 de 5: aulas 23–27
+- Cinco aulas, 20 subseções, 20 questões autorais complementares, sem atribuição falsa à FURB. Fonte de legislação consolidada e guias oficiais consultados; busca dirigida na prova FURB 2025 não retornou itens equivalentes para DevOps/improbidade, caderno SED 2026 em ZIP não acessível na sessão. Curadoria permanece pendente.
+- Sistema métrico e geometria, ética/IA pública, improbidade, LAI/LGPD e DevOps. Grupos sem conteúdo passam a ter teoria dedicada; matriz preliminar 33 desenvolvidos, 33 parciais, 0 lacunas, sem auditoria atômica integral. Orçamento e progresso preservados. Geradores executados e estrutura conferida; CI/deploy pendentes.

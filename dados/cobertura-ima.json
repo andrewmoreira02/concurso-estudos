@@ -600,15 +600,31 @@
         {
           "id": "TI-27",
           "title": "DevOps CAMS, GitLab CI, GitHub Actions, Terraform, Ansible, Blue-Green e Canary",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-7-1",
               "label": "Pipelines CI/CD"
+            },
+            {
+              "href": "aulas/ima-2026-12-31.html#d27-1-1",
+              "label": "CAMS, integração e entrega contínuas"
+            },
+            {
+              "href": "aulas/ima-2026-12-31.html#d27-1-2",
+              "label": "Pipelines GitLab CI/CD e GitHub Actions"
+            },
+            {
+              "href": "aulas/ima-2026-12-31.html#d27-2-1",
+              "label": "Infraestrutura como código: Terraform e Ansible"
+            },
+            {
+              "href": "aulas/ima-2026-12-31.html#d27-2-2",
+              "label": "Blue-Green, Canary, rollback e ambientes"
             }
           ],
-          "note": "CI/CD iniciado; IaC, strategies Blue-Green/Canary e GitLab precisam aula prática.",
-          "practice": null,
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes.",
+          "practice": "aulas/questoes-ima-2026-12-31.html",
           "effort_minutes": 160
         },
         {
@@ -957,19 +973,36 @@
             {
               "href": "aulas/rlm.html#m11-s2",
               "label": "Resolução"
+            },
+            {
+              "href": "aulas/ima-2026-12-26.html#d23-2-2",
+              "label": "Perímetro, área, volume e composição de figuras"
             }
           ],
-          "note": "Geometria e raciocínio espacial exigem complemento.",
-          "practice": null,
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; restam aprofundamentos dos outros itens do grupo.",
+          "practice": "aulas/questoes-ima-2026-12-26.html",
           "effort_minutes": 100
         },
         {
           "id": "RLM-06",
           "title": "Sistema métrico: tempo, comprimento, área e volume",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Conversões e geometria métrica sem aula específica.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-26.html#d23-1-1",
+              "label": "Comprimento, massa, capacidade e tempo"
+            },
+            {
+              "href": "aulas/ima-2026-12-26.html#d23-1-2",
+              "label": "Área, volume e fatores de escala"
+            },
+            {
+              "href": "aulas/ima-2026-12-26.html#d23-2-1",
+              "label": "Escalas, vazão e leitura de unidades compostas"
+            }
+          ],
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes.",
+          "practice": "aulas/questoes-ima-2026-12-26.html",
           "effort_minutes": 70
         },
         {
@@ -1112,48 +1145,91 @@
         {
           "id": "ADM-07",
           "title": "Transparência, accountability e Lei 12.527/2011 (LAI)",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/administracao-publica-ima.html#adm-3-3",
               "label": "Controle"
+            },
+            {
+              "href": "aulas/ima-2026-12-30.html#d26-1-1",
+              "label": "Transparência ativa, passiva e accountability"
+            },
+            {
+              "href": "aulas/ima-2026-12-30.html#d26-1-2",
+              "label": "Prazos, restrições e acesso parcial"
             }
           ],
-          "note": "Material introdutório; exceções e prazos da LAI pendentes.",
-          "practice": null,
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes.",
+          "practice": "aulas/questoes-ima-2026-12-30.html",
           "effort_minutes": 70
         },
         {
           "id": "ADM-08",
           "title": "Ética, moral, integridade e conflito de interesses",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Sem estudo específico com casos do serviço público.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-28.html#d24-1-1",
+              "label": "Ética, moral, deveres e integridade pública"
+            },
+            {
+              "href": "aulas/ima-2026-12-28.html#d24-1-2",
+              "label": "Conflito de interesses, prevenção e tratamento"
+            }
+          ],
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes.",
+          "practice": "aulas/questoes-ima-2026-12-28.html",
           "effort_minutes": 60
         },
         {
           "id": "ADM-09",
           "title": "Improbidade administrativa, Lei 8.429/1992 atualizada",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Requer tipicidade, dolo e sanções conforme legislação vigente.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-29.html#d25-1-1",
+              "label": "Finalidade, sujeitos e dolo"
+            },
+            {
+              "href": "aulas/ima-2026-12-29.html#d25-1-2",
+              "label": "Enriquecimento ilícito, dano ao erário e princípios"
+            },
+            {
+              "href": "aulas/ima-2026-12-29.html#d25-2-1",
+              "label": "Sanções, proporcionalidade e reparação"
+            },
+            {
+              "href": "aulas/ima-2026-12-29.html#d25-2-2",
+              "label": "Apuração, garantias, prescrição e prevenção"
+            }
+          ],
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes.",
+          "practice": "aulas/questoes-ima-2026-12-29.html",
           "effort_minutes": 90
         },
         {
           "id": "ADM-10",
           "title": "IA/automação no setor público: vieses, explicabilidade, supervisão",
-          "depth": "lacuna",
-          "lessons": [],
-          "note": "Tema específico de 2026 ainda sem aula.",
-          "practice": null,
+          "depth": "desenvolvido",
+          "lessons": [
+            {
+              "href": "aulas/ima-2026-12-28.html#d24-2-1",
+              "label": "Vieses algorítmicos, explicabilidade e avaliação"
+            },
+            {
+              "href": "aulas/ima-2026-12-28.html#d24-2-2",
+              "label": "Supervisão humana, responsabilidade e governança"
+            }
+          ],
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes.",
+          "practice": "aulas/questoes-ima-2026-12-28.html",
           "effort_minutes": 60
         },
         {
           "id": "ADM-11",
           "title": "LGPD no setor público, compartilhamento, bases legais e direitos",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/administracao-publica-ima.html#adm-3-3",
@@ -1162,10 +1238,18 @@
             {
               "href": "aulas/seguranca.html#seg-3-1",
               "label": "Proteção de dados"
+            },
+            {
+              "href": "aulas/ima-2026-12-30.html#d26-2-1",
+              "label": "Finalidade pública, bases legais e princípios LGPD"
+            },
+            {
+              "href": "aulas/ima-2026-12-30.html#d26-2-2",
+              "label": "Compartilhamento, direitos, segurança e LAI × LGPD"
             }
           ],
-          "note": "Aspectos LGPD são reutilizáveis, mas poder público deve ser aprofundado.",
-          "practice": null,
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes.",
+          "practice": "aulas/questoes-ima-2026-12-30.html",
           "effort_minutes": 90
         }
       ]

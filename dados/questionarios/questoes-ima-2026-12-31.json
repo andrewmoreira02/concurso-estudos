@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-31",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 27 — DevOps: CAMS, CI/CD, Terraform, Ansible e implantação",
+  "topic": "DevOps: CAMS, CI/CD, Terraform, Ansible e implantação",
+  "questions": [
+    {
+      "prompt": "Qual alternativa descreve entrega contínua?",
+      "options": {
+        "a": "Versão pronta para implantação, com eventual aprovação",
+        "b": "Sempre deploy automático sem controle",
+        "c": "Ausência de testes",
+        "d": "Integração mensal obrigatória",
+        "e": "Produção não versionada"
+      },
+      "correct": "a",
+      "explanation": "Continuous delivery mantém versão implantável; aprovação pode existir.",
+      "distractors": {
+        "b": "Descreve ideia de deployment sem ressalvas.",
+        "c": "Testes são essenciais.",
+        "d": "CI pressupõe frequência.",
+        "e": "Versão é importante."
+      },
+      "kind": "autoral",
+      "id": "ima-d27-q1"
+    },
+    {
+      "prompt": "Em pipeline, qual diferença entre cache e artefato?",
+      "options": {
+        "a": "São sempre iguais",
+        "b": "Cache acelera reuso; artefato é saída produzida e persistida",
+        "c": "Artefato é senha",
+        "d": "Cache garante aprovação",
+        "e": "Artefato não pode ser versionado"
+      },
+      "correct": "b",
+      "explanation": "Cache otimiza tempo; artefato representa produto de execução.",
+      "distractors": {
+        "a": "Finalidades distintas.",
+        "c": "Credencial não é artefato comum.",
+        "d": "Não valida.",
+        "e": "Pode ser versionado."
+      },
+      "kind": "autoral",
+      "id": "ima-d27-q2"
+    },
+    {
+      "prompt": "Qual recurso do Terraform associa configuração a recursos reais?",
+      "options": {
+        "a": "CSS",
+        "b": "DAG Airflow",
+        "c": "State",
+        "d": "JWT",
+        "e": "Tabela fato"
+      },
+      "correct": "c",
+      "explanation": "State registra associação e informações de recursos.",
+      "distractors": {
+        "a": "Estilo web.",
+        "b": "Orquestração de dados.",
+        "d": "Token.",
+        "e": "Modelagem dimensional."
+      },
+      "kind": "autoral",
+      "id": "ima-d27-q3"
+    },
+    {
+      "prompt": "Implantar versão nova para 5% do tráfego e ampliar após monitorar caracteriza principalmente:",
+      "options": {
+        "a": "Backup completo",
+        "b": "Blue-Green com troca integral obrigatória",
+        "c": "Waterfall",
+        "d": "Canary",
+        "e": "RDB"
+      },
+      "correct": "d",
+      "explanation": "Canary expõe nova versão a parcela de tráfego progressivamente.",
+      "distractors": {
+        "a": "Backup é recuperação.",
+        "b": "Blue-Green tem ambientes e troca.",
+        "c": "Modelo de processo.",
+        "e": "Persistência Redis."
+      },
+      "kind": "autoral",
+      "id": "ima-d27-q4"
+    }
+  ]
+}

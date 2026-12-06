@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-30",
+  "date": "2026-12-30",
+  "title": "Aula 26 — Transparência pública, LAI e LGPD no Poder Público",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Administração Pública",
+  "description": "Núcleo sugerido de 120 minutos: 100 de teoria e exemplos e 20 de retomada/prática; ajuste conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-26-1",
+      "title": "Transparência e acesso",
+      "sections": [
+        {
+          "id": "d26-1-1",
+          "title": "Transparência ativa, passiva e accountability",
+          "curriculum": {
+            "group": "ADM-07",
+            "id": "lai-transparencia-ativa-passiva",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Transparência ativa é divulgação de informações de interesse coletivo sem pedido individual; passiva responde a pedidos. Accountability envolve prestação de contas, explicação e mecanismos de controle e responsabilização. Transparência é meio, não sinônimo de punição.",
+                "LAI estabelece publicidade como regra e sigilo como exceção, acesso em linguagem clara e uso de recursos de tecnologia. Órgãos devem disponibilizar informações nos termos legais, incluindo estrutura, despesas e procedimentos aplicáveis.",
+                "Pedido não exige motivação sobre as razões de interesse na informação. Pode exigir identificação e especificação nos limites legais, sem exigência que inviabilize acesso."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Cidadão pede informação existente sobre gastos de um projeto.",
+              "steps": [
+                "Verifique se já está divulgada em fonte acessível.",
+                "Se necessário, encaminhe ao serviço de informação e responda pelo procedimento.",
+                "Não exija justificativa pessoal da solicitação."
+              ],
+              "conclusion": "Publicidade é regra; proteger partes restritas quando necessário."
+            },
+            {
+              "type": "warning",
+              "text": "Transparência ativa não elimina atendimento de pedidos."
+            }
+          ]
+        },
+        {
+          "id": "d26-1-2",
+          "title": "Prazos, restrições e acesso parcial",
+          "curriculum": {
+            "group": "ADM-07",
+            "id": "lai-prazos-classificacao",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Se informação estiver disponível, acesso deve ser concedido imediatamente. Se não for possível, prazo geral de até 20 dias, prorrogável por mais 10 mediante justificativa expressa e ciência do requerente. Indeferimento deve ter fundamento e indicar possibilidade de recurso conforme procedimento legal.",
+                "Classificação de informação cuja divulgação comprometa segurança da sociedade/Estado: ultrassecreta até 25 anos, secreta até 15, reservada até 5. Não confundir classificação formal com proteção de informação pessoal; o art. 31 tem disciplina própria.",
+                "Quando apenas parte do documento é restrita, disponibilize parte não sigilosa por certidão, extrato ou cópia com ocultação, respeitando condições legais. Sigilo exige fundamento, não preferência do gestor."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Classificação LAI",
+              "headers": [
+                "Grau",
+                "Prazo máximo inicial"
+              ],
+              "rows": [
+                [
+                  "Ultrassecreto",
+                  "25 anos"
+                ],
+                [
+                  "Secreto",
+                  "15 anos"
+                ],
+                [
+                  "Reservado",
+                  "5 anos"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Pedido contém relatório público com trecho contendo informação pessoal restrita.",
+              "steps": [
+                "Identifique se restrição tem base legal.",
+                "Separe trecho restrito e entregue a parte acessível, quando cabível.",
+                "Informe fundamento da restrição e procedimento de recurso."
+              ],
+              "conclusion": "Acesso parcial concilia transparência e proteção."
+            },
+            {
+              "type": "warning",
+              "text": "20 dias é prazo máximo inicial quando não houver acesso imediato, não prazo obrigatório de espera."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-26-2",
+      "title": "Proteção de dados e compartilhamento",
+      "sections": [
+        {
+          "id": "d26-2-1",
+          "title": "Finalidade pública, bases legais e princípios LGPD",
+          "curriculum": {
+            "group": "ADM-11",
+            "id": "lgpd-poder-publico-finalidade",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Tratamento é operação sobre dado pessoal; dado pessoal identifica ou pode identificar pessoa natural. Dado sensível tem categorias legais específicas. LGPD exige finalidade, adequação, necessidade, segurança, prevenção, transparência e responsabilização, entre outros princípios.",
+                "Art. 23 disciplina tratamento pelo Poder Público para finalidade pública, interesse público e execução de competências/atribuições legais. Consentimento não é base universal nem sempre adequado à relação com o Estado; identificar hipótese legal aplicável e documentar finalidade.",
+                "Minimização significa coletar e usar apenas o necessário à finalidade. Anonimização efetiva deve considerar meios razoáveis de reidentificação; mera remoção do nome não garante anonimato."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Órgão quer medir tempo de análise de requerimentos.",
+              "steps": [
+                "Defina métrica e finalidade administrativa.",
+                "Use datas e identificador técnico quando bastarem, evitando CPF e endereço.",
+                "Controle acesso, retenção e documentação."
+              ],
+              "conclusion": "Menos dados reduzem exposição e mantêm utilidade."
+            },
+            {
+              "type": "warning",
+              "text": "Não se presume consentimento pelo uso de um serviço público."
+            }
+          ]
+        },
+        {
+          "id": "d26-2-2",
+          "title": "Compartilhamento, direitos, segurança e LAI × LGPD",
+          "curriculum": {
+            "group": "ADM-11",
+            "id": "lgpd-compartilhamento-direitos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Compartilhamento entre órgãos exige finalidade específica compatível com atribuições legais e observância dos princípios. Transferência a entidades privadas tem restrições e hipóteses legais próprias (arts. 26 e 27); não liberar base inteira por mera conveniência.",
+                "Titular tem direitos previstos na LGPD, observadas condições e procedimentos aplicáveis ao Poder Público. Acesso e correção não significam eliminação irrestrita de registro cuja guarda seja legalmente exigida.",
+                "LAI e LGPD devem ser aplicadas em conjunto: transparência institucional não é publicação indiscriminada de dado pessoal; proteção não justifica ocultar toda informação pública. Adote acesso parcial, controles e avaliação caso a caso."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Pedido solicita planilha com gastos públicos e dados pessoais não necessários.",
+              "steps": [
+                "Identifique informações de interesse coletivo e restrições legais.",
+                "Produza versão que preserve transparência e oculte dados restritos quando cabível.",
+                "Registre fundamento e fluxo de atendimento."
+              ],
+              "conclusion": "Conciliação depende de finalidade e base legal, não proibição genérica."
+            },
+            {
+              "type": "warning",
+              "text": "Pseudonimização não equivale automaticamente a anonimização."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "Lei 12.527/2011",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm"
+    },
+    {
+      "label": "Lei 13.709/2018 consolidada",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — questões autorais complementares",
+      "href": "questoes-ima-2026-12-30.html"
+    }
+  ]
+}

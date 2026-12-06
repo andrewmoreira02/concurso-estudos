@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-28",
+  "date": "2026-12-28",
+  "title": "Aula 24 — Administração Pública: ética, integridade e IA responsável",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Administração Pública",
+  "description": "Núcleo sugerido de 120 minutos: 105 de teoria e exemplos e 15 de retomada/prática; ajuste conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-24-1",
+      "title": "Ética e integridade",
+      "sections": [
+        {
+          "id": "d24-1-1",
+          "title": "Ética, moral, deveres e integridade pública",
+          "curriculum": {
+            "group": "ADM-08",
+            "id": "etica-moral-integridade",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Moral é conjunto de valores e práticas de um grupo; ética examina princípios e critérios de conduta. No setor público, legalidade é requisito, mas a avaliação ética inclui finalidade pública, imparcialidade, responsabilidade e integridade.",
+                "Integridade institucional integra prevenção, detecção e tratamento de desvios. Controles internos, transparência, gestão de riscos, canal de denúncia e responsabilização são complementares. Moralidade administrativa não se reduz a opinião pessoal do agente.",
+                "Interesse público não permite desrespeitar direitos fundamentais ou agir fora de competência. Decisões devem ser fundamentadas e coerentes com critérios aplicáveis."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Servidor pode escolher a ordem de processamento de demandas conforme critérios objetivos.",
+              "steps": [
+                "Identifique prazo e prioridade normativa.",
+                "Aplique critérios uniformes; registre exceções justificadas.",
+                "Não antecipe requerimento por amizade."
+              ],
+              "conclusion": "Integridade protege confiança e impessoalidade."
+            },
+            {
+              "type": "warning",
+              "text": "Eficiência não autoriza furar fila sem fundamento legal."
+            }
+          ]
+        },
+        {
+          "id": "d24-1-2",
+          "title": "Conflito de interesses, prevenção e tratamento",
+          "curriculum": {
+            "group": "ADM-08",
+            "id": "conflito-interesses-prevencao",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Conflito de interesses ocorre quando interesse privado pode interferir indevidamente na finalidade pública. Pode existir antes de benefício concreto; sua identificação não equivale automaticamente à prova de ilícito.",
+                "Declare situações relevantes pelos canais competentes e siga regras de impedimento e suspeição aplicáveis. Segregação de funções e revisão independente reduzem risco de favorecimento. Registros ajudam accountability.",
+                "A Lei 12.813/2013 disciplina o Executivo federal; não presumir aplicação direta de todos os seus dispositivos a servidores estaduais. No IMA, conferir regime estadual e normas institucionais específicas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Analista participa de avaliação envolvendo empresa de familiar.",
+              "steps": [
+                "Identifique potencial conflito.",
+                "Informe a autoridade competente e siga a regra de afastamento/impedimento aplicável.",
+                "Preserve o processo e permita decisão imparcial por agente competente."
+              ],
+              "conclusion": "Prevenir conflito é melhor do que tentar justificar vantagem depois."
+            },
+            {
+              "type": "warning",
+              "text": "Conflito potencial não exige que dano já tenha ocorrido."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-24-2",
+      "title": "Automação responsável no setor público",
+      "sections": [
+        {
+          "id": "d24-2-1",
+          "title": "Vieses algorítmicos, explicabilidade e avaliação",
+          "curriculum": {
+            "group": "ADM-10",
+            "id": "ia-vieses-explicabilidade",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "IA pode auxiliar classificação, triagem e redação, mas resultados dependem de dados, objetivo, contexto e validação. Viés pode decorrer de seleção de dados, rótulos históricos, variáveis proxy e metas inadequadas. Boa acurácia média pode esconder desempenho desigual.",
+                "Explicabilidade busca tornar compreensíveis fatores relevantes de uma saída; transparência inclui finalidade, responsável, dados e limitações. Explicação plausível não garante que resultado está correto.",
+                "Compare taxas de erro entre grupos pertinentes quando permitido e necessário. Documente limitações, riscos e mecanismo de contestação; não usar dados pessoais excessivos para avaliar modelo."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Modelo identifica solicitações prioritárias: acerta 90 de 100 no grupo A e 60 de 100 no B.",
+              "steps": [
+                "Acurácia A = 90%. B = 60%.",
+                "Média global = 150/200 = 75%, mas oculta diferença de 30 pontos percentuais.",
+                "Investigue representatividade, rótulos e regras; revise e teste antes de uso decisório."
+              ],
+              "conclusion": "Desempenho agregado não substitui avaliação de impacto."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda explicabilidade com garantia de ausência de viés."
+            }
+          ]
+        },
+        {
+          "id": "d24-2-2",
+          "title": "Supervisão humana, responsabilidade e governança",
+          "curriculum": {
+            "group": "ADM-10",
+            "id": "ia-supervisao-governanca",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Automação responsável exige finalidade legítima, avaliação de risco, documentação, proteção de dados e acompanhamento durante todo o ciclo. Supervisão humana efetiva não é apenas clicar para confirmar; o agente precisa entender limitações e ter autoridade para corrigir ou rejeitar.",
+                "Sistemas de IA generativa podem produzir fatos, referências ou justificativas incorretos. Conferir fontes, preservar sigilo, usar ambiente autorizado e não delegar decisão pública sensível sem base e controles adequados.",
+                "Planeje métricas, versão, incidentes, auditoria, possibilidade de reversão e contestação. O responsável público mantém deveres de motivação, legalidade e prestação de contas."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Ciclo de controle",
+              "steps": [
+                {
+                  "label": "Finalidade",
+                  "detail": "Definir uso e risco"
+                },
+                {
+                  "label": "Validação",
+                  "detail": "Testar dados e resultados"
+                },
+                {
+                  "label": "Supervisão",
+                  "detail": "Revisar casos e permitir contestação"
+                },
+                {
+                  "label": "Monitoramento",
+                  "detail": "Corrigir desvios e registrar decisões"
+                }
+              ],
+              "explanation": [
+                "O acompanhamento continua após implantação."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Assistente sugere minuta de indeferimento de licença.",
+              "steps": [
+                "Confirme fatos e normas em fontes oficiais.",
+                "Revise se a fundamentação corresponde ao caso e proteja os dados.",
+                "Agente competente decide e registra motivação; erro identificado deve ser corrigido."
+              ],
+              "conclusion": "A ferramenta apoia o processo, não substitui responsabilidade institucional."
+            },
+            {
+              "type": "warning",
+              "text": "Não copie saída de IA como fundamento jurídico sem verificação."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "CGU — integridade",
+      "url": "https://www.gov.br/cgu/pt-br"
+    },
+    {
+      "label": "GuIA — MGI",
+      "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/Julho/guia-unificado-de-inteligencia-artificial-guia-orienta-o-desenvolvimento-de-solucoes-de-ia-no-servico-publico"
+    },
+    {
+      "label": "Governo Digital — boas práticas IA",
+      "url": "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-ia-generativa"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — questões autorais complementares",
+      "href": "questoes-ima-2026-12-28.html"
+    }
+  ]
+}

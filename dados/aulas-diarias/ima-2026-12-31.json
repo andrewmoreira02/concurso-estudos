@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-31",
+  "date": "2026-12-31",
+  "title": "Aula 27 — DevOps: CAMS, CI/CD, Terraform, Ansible e implantação",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 de teoria e exemplos e 15 de retomada/prática; ajuste conforme disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-27-1",
+      "title": "Cultura e pipelines",
+      "sections": [
+        {
+          "id": "d27-1-1",
+          "title": "CAMS, integração e entrega contínuas",
+          "curriculum": {
+            "group": "TI-27",
+            "id": "devops-cams-cicd",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "DevOps integra desenvolvimento e operações com cultura, automação, medição e compartilhamento (CAMS). Objetivo é reduzir tempo e risco de entrega, com feedback e responsabilidade compartilhada; não é simplesmente ferramenta de automação.",
+                "Integração contínua combina alterações frequentes com builds e testes automatizados. Entrega contínua mantém versão em condição de ser implantada, podendo exigir aprovação. Implantação contínua automatiza chegada à produção de alterações aprovadas pelos controles.",
+                "Artefatos imutáveis e versionados, testes, observabilidade e rollback favorecem reprodutibilidade. Métricas de fluxo e estabilidade devem servir à melhoria, não punir indivíduos."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Equipe integra 5 mudanças por dia e uma introduz falha de teste.",
+              "steps": [
+                "Pipeline identifica mudança e falha no teste.",
+                "Bloqueie promoção do artefato inválido.",
+                "Corrija, reexecute e promova somente artefato verificado."
+              ],
+              "conclusion": "Feedback rápido evita acumular integrações quebradas."
+            },
+            {
+              "type": "warning",
+              "text": "CD pode significar delivery ou deployment; leia o contexto."
+            }
+          ]
+        },
+        {
+          "id": "d27-1-2",
+          "title": "Pipelines GitLab CI/CD e GitHub Actions",
+          "curriculum": {
+            "group": "TI-27",
+            "id": "gitlab-actions-pipelines",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "GitHub Actions usa workflows YAML com gatilhos, jobs, runners e steps. GitLab CI/CD usa configuração YAML, jobs, stages e runners. Ambos podem automatizar build, testes, empacotamento e publicação. Dependências explícitas determinam ordem; tarefas independentes podem rodar em paralelo.",
+                "Artefato é saída persistida de execução, por exemplo pacote. Cache acelera reuso de dependências e não é fonte de verdade para entrega. Variáveis e segredos devem ser protegidos; não imprimir credenciais em logs nem expor em repositórios públicos.",
+                "Ambientes de desenvolvimento, homologação e produção possuem controles distintos. Use aprovação e permissões mínimas conforme risco. Teste o artefato que será implantado, em vez de recompilar silenciosamente outra versão."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Pipeline mínimo",
+              "steps": [
+                {
+                  "label": "Build",
+                  "detail": "Gerar artefato versionado"
+                },
+                {
+                  "label": "Testes",
+                  "detail": "Validar comportamento e segurança"
+                },
+                {
+                  "label": "Homologação",
+                  "detail": "Validar ambiente semelhante"
+                },
+                {
+                  "label": "Produção",
+                  "detail": "Implantar com critérios de promoção"
+                }
+              ],
+              "explanation": [
+                "Falha de teste bloqueia promoção."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Pipeline possui build de 3 min, dois testes paralelos de 4 e 6 min e deploy de 2 min.",
+              "steps": [
+                "Build termina aos 3 min.",
+                "Testes paralelos terminam após o mais longo: 3+6 = 9.",
+                "Deploy após aprovação leva 2 min: total técnico mínimo 11 min, sem filas."
+              ],
+              "conclusion": "Paralelismo segue caminho crítico, não soma de todas as tarefas."
+            },
+            {
+              "type": "warning",
+              "text": "Cache não comprova que artefato foi aprovado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-27-2",
+      "title": "Infraestrutura e entrega segura",
+      "sections": [
+        {
+          "id": "d27-2-1",
+          "title": "Infraestrutura como código: Terraform e Ansible",
+          "curriculum": {
+            "group": "TI-27",
+            "id": "terraform-ansible-iac",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "IaC representa configuração e infraestrutura em arquivos versionados. Terraform descreve recursos declarativamente, compara configuração com estado e provedores, gera plano e aplica alterações. State associa configuração a recursos reais e pode conter dados sensíveis; proteja armazenamento e concorrência.",
+                "Ansible automatiza configuração, instalação e tarefas via playbooks, tipicamente com conexão SSH ou WinRM e sem agente permanente nos hosts. Módulos idempotentes ajudam a convergir para estado esperado; comando arbitrário não é necessariamente idempotente.",
+                "Terraform é frequentemente usado para provisionar recursos; Ansible para configurar sistemas, embora haja sobreposição. Revise plano, use ambiente de teste e mantenha controle de versões. Não aplique automaticamente plano destrutivo sem avaliação."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Comparação",
+              "headers": [
+                "Ferramenta",
+                "Ênfase",
+                "Artefato"
+              ],
+              "rows": [
+                [
+                  "Terraform",
+                  "Provisionamento declarativo",
+                  "Configuração, plano, state"
+                ],
+                [
+                  "Ansible",
+                  "Automação/configuração",
+                  "Inventário e playbook"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Criar três servidores e instalar serviço web padronizado.",
+              "steps": [
+                "Terraform declara instâncias, rede e políticas; revise plan antes de apply.",
+                "Ansible recebe inventário e configura pacote, arquivo e serviço.",
+                "Reexecutar deve convergir sem duplicar recursos nem reinstalar desnecessariamente."
+              ],
+              "conclusion": "Provisionamento e configuração são responsabilidades complementares."
+            },
+            {
+              "type": "warning",
+              "text": "Não versionar state com segredos em repositório público."
+            }
+          ]
+        },
+        {
+          "id": "d27-2-2",
+          "title": "Blue-Green, Canary, rollback e ambientes",
+          "curriculum": {
+            "group": "TI-27",
+            "id": "bluegreen-canary-entrega",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Blue-Green mantém dois ambientes semelhantes, um ativo e outro preparado para nova versão; troca de tráfego permite retorno rápido se compatibilidade e dados permitirem. Canary libera nova versão a parcela limitada de tráfego, observa métricas e amplia progressivamente.",
+                "Rollback de aplicação nem sempre reverte migração de banco ou efeitos externos; projetar compatibilidade de esquema, mudanças graduais e procedimentos de recuperação. Critérios de abortar ou promover devem ser definidos previamente.",
+                "Separe configuração por ambiente e segredos por escopo. Implantação gradual não garante sucesso: métricas de erro, latência, saturação e impacto de negócio precisam ser comparadas com baseline."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Canary recebe 5% de 10.000 requisições e apresenta 15 erros; versão estável tem 95 erros em 9.500.",
+              "steps": [
+                "Canary: 500 requisições, taxa de erro 3%.",
+                "Estável: 95/9500 = 1%.",
+                "Diferença de 2 pontos percentuais; avalie limiar, amostra e impacto, interrompendo promoção se critério violado."
+              ],
+              "conclusion": "Canary permite medir impacto antes de ampliar."
+            },
+            {
+              "type": "warning",
+              "text": "Blue-Green não significa necessariamente repartir tráfego gradualmente."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "GitHub Actions — documentação",
+      "url": "https://docs.github.com/en/actions"
+    },
+    {
+      "label": "GitLab CI/CD",
+      "url": "https://docs.gitlab.com/ci/"
+    },
+    {
+      "label": "Terraform",
+      "url": "https://developer.hashicorp.com/terraform/docs"
+    },
+    {
+      "label": "Ansible",
+      "url": "https://docs.ansible.com/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — questões autorais complementares",
+      "href": "questoes-ima-2026-12-31.html"
+    }
+  ]
+}
