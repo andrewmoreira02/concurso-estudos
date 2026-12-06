@@ -616,3 +616,9 @@ As aulas 01–05 conservam suas auditorias anteriores (contador 1), mas entram e
 - Aula 02: teoria de RIGHT, FULL OUTER e CROSS JOIN acrescentada para alinhar questão adaptada ao conteúdo.
 - Fontes: acervo verificado FURB Analista de Sistemas 2023 Q26; Florianópolis Auditor TI 2025 bloco 2 Q51, Q52, Q59, Q68. Busca adicional: Timbó 541, FAMGOV 509, Camboriú 444; confirmação integral dos cadernos/gabaritos ainda não obtida, portanto não atribuir autorais a essas provas.
 - Publicação confirmada e geradores aprovados em f3948384c36fac26e505f128bea786e37d6367c7 (runs 47608589395 e 47608590146). Bateria global mobile/navegação 47608590133 e 47608590153 ainda em execução. Retomar verificação e corrigir qualquer falha antes de encerrar fila e iniciar aula 06. Manter os cinco contadores em 1.
+
+
+## 06/12/2026 — Aula 06: complementação integrada
+- Seis subseções auditadas: aprofundadas PA/PG, base percentual, média ponderada, pressupostos, referenciação e relações de sentido. Mantidos IDs, esforço e histórico.
+- Questionário dedicado: 12 questões (3 adaptações FURB 2023 Q3/Q5/Q8 com caderno e gabarito final conferidos, 9 autorais para objetivos sem fonte equivalente validada), duas por subseção, gabaritos próprios resolvidos e distratores explicados. Banco compartilhado anterior preservado; catálogo, agenda, recomendação e matriz vinculados ao questionário próprio. Verificação estrutural: IDs de leitura preservados, 12 IDs únicos e 6/6 subseções vinculadas; renderização reproduzida pelo contrato dos geradores e comparada com quiz de referência. Portal oficial consultado: errata 01 de 12/11 permanece última localizada. Sem dados pessoais no commit.
+- Checkpoint: contador 0 até CI, mobile, correção/navegação e Pages confirmados. Retomar este commit e fechar a auditoria antes da aula 07. Cobertura semântica atômica do edital não certificada.

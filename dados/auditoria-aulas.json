@@ -753,6 +753,52 @@
       }
     ],
     "resume_regular_after_queue": true,
-    "next_regular": "ima-2026-11-29"
+    "next_regular": "ima-2026-11-29",
+    "checkpoint": {
+      "id": "ima-2026-11-29",
+      "status": "aguardando_validacao",
+      "base_commit": "0ce5b8b5e8663a181e507437d39df228834cac0f",
+      "date": "2026-12-06",
+      "section_map": {
+        "d29-1-1": [
+          "ima-d29-pa1-v1",
+          "ima-d29-pa2-v1"
+        ],
+        "d29-1-2": [
+          "ima-d29-pg1-v1",
+          "ima-d29-pg2-v1"
+        ],
+        "d29-2-1": [
+          "ima-d29-graf1-v1",
+          "ima-d29-furb23-q8-v1"
+        ],
+        "d29-2-2": [
+          "ima-d29-media1-v1",
+          "ima-d29-media2-v1"
+        ],
+        "d29-3-1": [
+          "ima-d29-furb23-q5-v1",
+          "ima-d29-press1-v1"
+        ],
+        "d29-3-2": [
+          "ima-d29-furb23-q3-v1",
+          "ima-d29-conect1-v1"
+        ]
+      },
+      "new_questions": 12,
+      "adapted": 3,
+      "autoral": 9,
+      "original": 0,
+      "counter_before": 0,
+      "counter_after": 0,
+      "source_search": "FURB 2023 Analista de Sistemas Q3, Q5 e Q8 com caderno e gabarito final conferidos; pesquisa adicional FURB 2025 encontrou questões de matemática para professor, sem validação integral do gabarito específico. Autorais complementam objetivos sem fonte equivalente confirmada.",
+      "pending": [
+        "CI geradores",
+        "testes mobile e navegação/quiz",
+        "deploy Pages",
+        "validação semântica atômica global e reservas privadas"
+      ],
+      "next_action": "Conferir testes e deploy do commit que introduz o questionário; corrigir regressões e retomar antes de incrementar ou iniciar aula 07."
+    }
   }
 }

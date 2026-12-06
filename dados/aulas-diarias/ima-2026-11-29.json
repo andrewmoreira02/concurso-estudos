@@ -25,7 +25,8 @@
               "type": "text",
               "paragraphs": [
                 "Uma progressão aritmética (PA) apresenta diferença constante r entre termos consecutivos: 7, 10, 13, 16 tem razão 3. É a diferença, e não o quociente, que deve permanecer igual. Uma sequência como 1, 4, 9, 16 não é PA: suas diferenças são 3, 5 e 7.",
-                "Na fórmula do termo geral, existem n − 1 saltos desde a primeira posição. Na soma, emparelhe os extremos: primeiro com último, segundo com penúltimo. Cada par tem a mesma soma, permitindo usar a média entre extremos mesmo quando n é ímpar."
+                "Na fórmula do termo geral, existem n − 1 saltos desde a primeira posição. Na soma, emparelhe os extremos: primeiro com último, segundo com penúltimo. Cada par tem a mesma soma, permitindo usar a média entre extremos mesmo quando n é ímpar.",
+                "Para recuperar uma razão desconhecida, subtraia dois termos conhecidos e divida pela diferença entre as posições: se a₃ = 14 e a₇ = 30, r = (30 − 14) ÷ (7 − 3) = 4. Então a₁ = 14 − 2 × 4 = 6. Uma PA decrescente tem r negativo; uma PA constante tem r = 0."
               ]
             },
             {
@@ -116,8 +117,9 @@
             {
               "type": "text",
               "paragraphs": [
-                "Na progressão geométrica (PG), cada termo é obtido multiplicando o anterior pela razão q: 2, 6, 18, 54 tem q = 3; 80, 40, 20, 10 tem q = 1/2. Se q negativo, os sinais podem alternar. Não confunda q com a diferença fixa de uma PA.",
-                "O termo n depende de q elevado a n − 1. Para a soma finita com q diferente de 1, multiplique a soma por q e subtraia a expressão original: os termos intermediários se cancelam. Quando q = 1, todos os termos são iguais e a soma simplesmente vale n × a₁."
+                "Na progressão geométrica (PG), cada termo é obtido multiplicando o anterior pela razão q: 2, 6, 18, 54 tem q = 3; 80, 40, 20, 10 tem q = 1/2. Com q negativo e primeiro termo não nulo, os sinais alternam. Não confunda q com a diferença fixa de uma PA.",
+                "O termo n depende de q elevado a n − 1. Para a soma finita com q diferente de 1, multiplique a soma por q e subtraia a expressão original: os termos intermediários se cancelam. Quando q = 1, todos os termos são iguais e a soma simplesmente vale n × a₁.",
+                "Para q = 0, a sequência é a₁, 0, 0, ... pela definição recursiva; a₁ é dado diretamente, os demais termos são zero. Não use divisão por termo zero para identificar a razão. Exemplo de redução: a₁ = 160 e q = 1/2 dão 160, 80, 40, 20; soma 300 e quarto termo 20."
               ]
             },
             {
@@ -142,7 +144,7 @@
                   "meaning": "posição inteira n ≥ 1"
                 }
               ],
-              "explanation": "No primeiro termo, o expoente é zero; para q = 0 confira separadamente a convenção do caso inicial."
+              "explanation": "Para q ≠ 0, o primeiro termo corresponde ao expoente zero. Para q = 0, use diretamente a₁ na primeira posição e zero nas seguintes."
             },
             {
               "type": "fraction-formula",
@@ -214,8 +216,9 @@
             {
               "type": "text",
               "paragraphs": [
-                "A leitura de gráfico começa por título, escala, unidade, período e legenda. Crescimento absoluto = valor final − inicial; crescimento percentual divide a diferença pelo valor inicial. Uma base de 80 não equivale a uma base de 100.",
-                "Um eixo vertical que não começa em zero pode exagerar visualmente diferenças; o valor da tabela permanece a referência. Uma taxa negativa indica queda no intervalo observado. Não some taxas de períodos consecutivos para obter a variação acumulada."
+                "A leitura de gráfico começa por título, escala, unidade, período e legenda. Variação absoluta = valor final − inicial; variação percentual divide essa diferença pelo valor inicial. Em contagens e valores positivos, um aumento de 20 sobre 80 é 25%, não 20%.",
+                "Um eixo vertical que não começa em zero pode exagerar visualmente diferenças; o valor da tabela permanece a referência. Uma taxa negativa indica queda no intervalo observado. Não some taxas de períodos consecutivos para obter a variação acumulada.",
+                "Para recuperar uma base após desconto, divida o valor final pelo fator que restou: se houve queda de 20% e o valor final é 240, a base é 240 ÷ 0,8 = 300. De 40% para 50% há aumento de 10 pontos percentuais, equivalente a 25% de aumento relativo. Quando a base é zero, a taxa percentual usual não é definida."
               ]
             },
             {
@@ -299,7 +302,8 @@
               "type": "text",
               "paragraphs": [
                 "A média simples soma todas as observações e divide pelo número de observações; todas têm o mesmo peso. A média ponderada exige multiplicar cada valor pelo peso ou frequência correspondente antes de dividir pela soma dos pesos.",
-                "Se grupos têm tamanhos diferentes, a média simples das médias dos grupos costuma estar incorreta. Uma média ponderada com pesos não negativos e soma positiva deve ficar entre o menor e o maior valor observado."
+                "Se grupos têm tamanhos diferentes, a média simples das médias dos grupos costuma estar incorreta. Uma média ponderada com pesos não negativos e soma positiva deve ficar entre o menor e o maior valor observado.",
+                "Se a média de cinco valores é 12, sua soma é 60. Acrescentando um valor 18, a nova média é (60 + 18) ÷ 6 = 13. Para descobrir uma média de grupo desconhecida, transforme a média global em soma total e subtraia as contribuições conhecidas."
               ]
             },
             {
@@ -390,7 +394,8 @@
               "type": "text",
               "paragraphs": [
                 "Informação explícita é declarada literalmente. Inferência é conclusão sustentada por pistas textuais. Pressuposto é informação tomada como anterior ou aceita pelo uso de palavras como 'voltou', 'deixou de' ou 'ainda'. Não confunda plausibilidade pessoal com evidência do texto.",
-                "Exemplo autoral: 'Embora o relatório tenha sido entregue no prazo, a equipe solicitou correções antes da publicação.' São explícitos a entrega pontual e o pedido de correções. Uma inferência justificada é que o prazo foi atendido, mas isso não bastou para a publicação imediata; não há dados sobre atraso de dias."
+                "Exemplo autoral: 'Embora o relatório tenha sido entregue no prazo, a equipe solicitou correções antes da publicação.' São explícitos a entrega pontual e o pedido de correções. A concessão sugere que cumprir o prazo não bastou para dispensar a revisão. Não se pode concluir quantos dias a publicação levou, nem se a versão final já foi publicada.",
+                "Teste de pressuposição: 'A equipe não voltou a examinar os dados' nega a repetição, mas conserva a ideia de que houve exame anterior. Já 'A sala está fria' pode sugerir um pedido para fechar a janela conforme o contexto, sem afirmá-lo nem pressupô-lo necessariamente. Separe pressuposto acionado pela linguagem de subentendido dependente da situação."
               ]
             },
             {
@@ -427,7 +432,8 @@
               "type": "text",
               "paragraphs": [
                 "Conectivos estabelecem nexos entre ideias: 'porque' pode introduzir causa; 'portanto', consequência ou conclusão; 'se', condição; 'embora', concessão. Concessão admite um obstáculo que não impediu o resultado principal.",
-                "Coesão é conexão linguística por pronomes, elipses e conjunções. Coerência é o encadeamento lógico dos fatos. Trocar conectivos pode preservar a correção gramatical e alterar a relação semântica, o que invalida reescritas."
+                "Coesão é conexão linguística por pronomes, elipses e conjunções. Coerência é o encadeamento lógico dos fatos. Trocar conectivos pode preservar a correção gramatical e alterar a relação semântica, o que invalida reescritas.",
+                "Na referenciação, um pronome ou expressão equivalente pode recuperar elemento anterior (anáfora): 'O relatório chegou. Esse documento será analisado.' Omissão recuperável pelo contexto é elipse: 'A equipe técnica avaliou os dados; a jurídica, os contratos' (avaliou está subentendido). Nem todo conector possui um único sentido; examine a relação construída no período. 'Se P, então Q' não afirma que P ocorreu, nem autoriza concluir P apenas porque Q ocorreu."
               ]
             },
             {
@@ -501,8 +507,8 @@
   ],
   "questions": [
     {
-      "label": "Questões separadas 9–12: Português e RLM (adaptações FURB)",
-      "href": "questoes-ima.html?de=9&ate=12"
+      "label": "Questões da aula 06 — PA, PG, gráficos, médias e Português (12 itens)",
+      "href": "questoes-ima-2026-11-29.html"
     }
   ]
 }
