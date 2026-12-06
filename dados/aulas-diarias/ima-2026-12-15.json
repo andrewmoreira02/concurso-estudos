@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-15",
+  "date": "2026-12-15",
+  "title": "Aula 14 — FastAPI, Django, SQLAlchemy e Pytest",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 minutos de teoria e exemplos; 20 de recuperação e prática. Ajuste à disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d14-1",
+      "title": "APIs e aplicações web",
+      "sections": [
+        {
+          "id": "d14-1-1",
+          "title": "FastAPI, ASGI, Pydantic e contratos HTTP",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "fastapi-asgi",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "FastAPI é um framework Python para APIs baseado em ASGI. Anotações de tipo e modelos Pydantic permitem validação, conversão e documentação OpenAPI. O servidor ASGI executa a aplicação; o framework não é o servidor nem um ORM.",
+                "Métodos HTTP possuem semânticas distintas: GET é seguro e idempotente; PUT pretende substituir estado de um recurso e é idempotente; POST não é necessariamente idempotente; PATCH descreve alteração parcial, com idempotência dependente da operação.",
+                "async def permite aguardar I/O não bloqueante com await. Uma operação CPU-bound ou biblioteca bloqueante dentro da coroutine pode prejudicar o event loop. Validar estrutura de entrada não substitui autorização nem validação de regras de negócio."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\napp = FastAPI()\nclass Registro(BaseModel):\n    municipio: str\n    quantidade: int\n@app.post('/registros', status_code=201)\ndef criar(r: Registro):\n    return r"
+            },
+            {
+              "type": "example",
+              "situation": "Cliente envia quantidade com valor textual incompatível com inteiro.",
+              "steps": [
+                "FastAPI interpreta o corpo conforme modelo.",
+                "Pydantic tenta validar a entrada segundo suas regras.",
+                "Em caso de erro de validação, a resposta padrão da API normalmente é 422; a função não deve registrar dados inválidos."
+              ],
+              "conclusion": "Validação de contrato ocorre antes da regra de negócio, mas não substitui restrições do domínio."
+            },
+            {
+              "type": "tip",
+              "text": "FastAPI + tipos → validação e OpenAPI; ASGI → interface do servidor."
+            },
+            {
+              "type": "warning",
+              "text": "async não torna código bloqueante automaticamente não bloqueante. Não armazene dados sensíveis em logs de requisição."
+            }
+          ]
+        },
+        {
+          "id": "d14-1-2",
+          "title": "Django: MVT, URLconf, ORM e migrations",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "django-mvt-orm",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Django é um framework web com funcionalidades integradas, incluindo roteamento, ORM, migrations, templates, autenticação e painel administrativo. No padrão MVT, Model representa dados, View recebe requisição e coordena a resposta, Template cuida de apresentação. A View Django desempenha parte do papel de Controller em MVC.",
+                "URLconf associa padrões de URL a funções ou classes de view. QuerySets descrevem consultas e frequentemente são avaliados de forma preguiçosa. select_related pode buscar relações de valor único com JOIN; prefetch_related pode buscar coleções relacionadas separadamente e associá-las em Python.",
+                "makemigrations gera arquivos de mudanças no esquema; migrate aplica as migrations ao banco. Migrations devem ser versionadas e revisadas. O ORM parametriza operações usuais, mas SQL bruto concatenado pode reintroduzir injeção."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "from django.db import models\nclass Vistoria(models.Model):\n    municipio = models.CharField(max_length=100)\n    ativa = models.BooleanField(default=True)\n# Consulta em uma view ou serviço:\n# Vistoria.objects.filter(ativa=True)"
+            },
+            {
+              "type": "flow",
+              "title": "Fluxo Django",
+              "steps": [
+                {
+                  "label": "URLconf",
+                  "detail": "Resolve a rota"
+                },
+                {
+                  "label": "View",
+                  "detail": "Executa a lógica HTTP"
+                },
+                {
+                  "label": "Model/ORM",
+                  "detail": "Acessa dados"
+                },
+                {
+                  "label": "Template ou resposta",
+                  "detail": "Monta HTML ou dados"
+                }
+              ],
+              "explanation": [
+                "MVT é nomenclatura do Django, não uma arquitetura de banco."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma nova coluna ativa foi adicionada ao model.",
+              "steps": [
+                "Execute makemigrations para criar a descrição da mudança.",
+                "Revise o arquivo gerado e o comportamento em dados existentes.",
+                "Execute migrate no ambiente apropriado; teste leitura e escrita."
+              ],
+              "conclusion": "Modificar o model sozinho não altera automaticamente o esquema existente."
+            },
+            {
+              "type": "warning",
+              "text": "Painel admin não dispensa controle de acesso; não exponha administração indiscriminadamente."
+            },
+            {
+              "type": "tip",
+              "text": "makemigrations escreve o plano; migrate aplica."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-d14-2",
+      "title": "Persistência e qualidade",
+      "sections": [
+        {
+          "id": "d14-2-1",
+          "title": "SQLAlchemy: Core, ORM, Session e transações",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "sqlalchemy-session",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "SQLAlchemy oferece Core, com expressão SQL e abstrações de conexão, e ORM, que mapeia classes a tabelas. Engine coordena conexões e dialeto; Session gerencia unidade de trabalho e identidade de entidades. Session não deve ser compartilhada indiscriminadamente entre requisições concorrentes.",
+                "add registra objeto para persistência; flush sincroniza alterações pendentes; commit confirma a transação e rollback desfaz mudanças não confirmadas. Consultas com expressões parametrizadas evitam interpretar valores como SQL; texto SQL bruto exige parâmetros.",
+                "Relacionamentos podem ser carregados sob demanda ou antecipadamente. Estratégias como selectinload e joinedload ajudam em N+1; escolha depende de cardinalidade e quantidade de dados."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "from sqlalchemy import select\nfrom sqlalchemy.orm import Session\n# engine e Vistoria previamente configurados\nwith Session(engine) as session:\n    stmt = select(Vistoria).where(Vistoria.ativa == True)\n    registros = session.scalars(stmt).all()"
+            },
+            {
+              "type": "table",
+              "title": "Componentes SQLAlchemy",
+              "headers": [
+                "Componente",
+                "Papel"
+              ],
+              "rows": [
+                [
+                  "Engine",
+                  "Conexões e dialeto"
+                ],
+                [
+                  "Core",
+                  "Expressões e execução SQL"
+                ],
+                [
+                  "ORM",
+                  "Mapeamento classes-tabelas"
+                ],
+                [
+                  "Session",
+                  "Unidade de trabalho e transação"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma operação insere vistoria e depois insere itens; o segundo passo falha antes do commit.",
+              "steps": [
+                "Faça os passos na mesma transação.",
+                "Se houver falha, execute rollback.",
+                "Verifique que o registro inicial não ficou confirmado isoladamente."
+              ],
+              "conclusion": "A transação deve refletir a unidade de negócio; Session não é substituta de constraints no banco."
+            },
+            {
+              "type": "tip",
+              "text": "Engine conecta; Session acompanha objetos e transações."
+            },
+            {
+              "type": "warning",
+              "text": "flush não equivale a commit. Uma Session que falhou pode precisar de rollback antes de continuar."
+            }
+          ]
+        },
+        {
+          "id": "d14-2-2",
+          "title": "Pytest: fixtures, parametrização e integração",
+          "curriculum": {
+            "group": "TI-24",
+            "id": "pytest-fixtures",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Pytest encontra funções de teste seguindo convenções, usa assert com introspecção de falhas e permite fixtures para preparar e liberar recursos. Fixtures podem ter escopos distintos; escopo maior compartilha recursos e exige cuidado com isolamento.",
+                "parametrize executa o mesmo teste com conjuntos de entradas e resultados. monkeypatch permite trocar atributos e variáveis de ambiente temporariamente. Teste unitário isola uma regra; integração verifica interação efetiva com framework, banco e contratos.",
+                "Para uma API, teste casos válidos e inválidos: tipos incorretos, limites, ausência de credencial, falta de permissão e falhas de persistência. Testes devem utilizar ambiente separado da produção."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "import pytest\n@pytest.mark.parametrize('entrada,esperado', [(2,4), (0,0), (-3,-6)])\ndef test_dobro(entrada, esperado):\n    assert entrada * 2 == esperado"
+            },
+            {
+              "type": "example",
+              "situation": "Um endpoint aceita quantidade maior que zero.",
+              "steps": [
+                "Teste quantidade 5 e espere sucesso.",
+                "Teste 0 e -1 e espere rejeição prevista pela regra.",
+                "Teste texto incompatível e verifique validação de tipo.",
+                "Teste com usuário sem autorização para confirmar recusa."
+              ],
+              "conclusion": "Cobertura de casos positivos, negativos e limites é mais útil que uma única execução feliz."
+            },
+            {
+              "type": "warning",
+              "text": "Fixtures com banco real de produção podem alterar dados; use ambiente de teste e limpeza determinística."
+            },
+            {
+              "type": "tip",
+              "text": "Fixture prepara; parametrize multiplica casos; assert verifica."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V, p. 60",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "FastAPI",
+      "url": "https://fastapi.tiangolo.com/"
+    },
+    {
+      "label": "Django",
+      "url": "https://docs.djangoproject.com/"
+    },
+    {
+      "label": "SQLAlchemy",
+      "url": "https://docs.sqlalchemy.org/"
+    },
+    {
+      "label": "Pytest",
+      "url": "https://docs.pytest.org/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questões da aula — autorais identificadas",
+      "href": "questoes-ima-2026-12-15.html"
+    }
+  ]
+}
