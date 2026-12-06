@@ -812,30 +812,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "ima-2026-12-07": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "reserved_at": "2026-12-06T16:25:59.655Z",
-        "expires_at": "2026-12-06T18:25:59.655Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-08": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "reserved_at": "2026-12-06T16:25:59.655Z",
-        "expires_at": "2026-12-06T18:25:59.655Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-09": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "reserved_at": "2026-12-06T16:25:59.655Z",
-        "expires_at": "2026-12-06T18:25:59.655Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-10": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "reserved_at": "2026-12-06T16:25:59.655Z",
-        "expires_at": "2026-12-06T18:25:59.655Z",
-        "status": "reserved"
-      },
       "ima-2026-12-30": {
         "execution_id": "audit-20261206-1625-c7f291b83d",
         "reserved_at": "2026-12-06T16:26:00.000Z",
@@ -1545,6 +1521,270 @@
         ],
         "count_before": 0,
         "count_after": 0
+      },
+      "ima-2026-12-07": {
+        "execution_id": "audit-20261206-1325-8f3c9b7e",
+        "at": "2026-12-06T17:01:33.094Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "3a6ff71c60e526299631a9b30c1518fbca30fbfc",
+          "e955cddadacecb405e5636d6ccdad09fc4dd8685"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 6,
+        "questions_before": 4,
+        "questions_after": 12,
+        "added_questions": 8,
+        "adapted": 0,
+        "autoral": 12,
+        "section_map": {
+          "d07-1-1": [
+            "ima-audit-07-1-v1",
+            "ima-audit-07-2-v1"
+          ],
+          "d07-1-2": [
+            "ima-redes-1-q1",
+            "ima-audit-07-3-v1"
+          ],
+          "d07-1-3": [
+            "ima-audit-07-4-v1",
+            "ima-audit-07-5-v1"
+          ],
+          "d07-2-1": [
+            "ima-redes-1-q2",
+            "ima-audit-07-6-v1"
+          ],
+          "d07-2-2": [
+            "ima-redes-2-q2",
+            "ima-audit-07-7-v1"
+          ],
+          "d07-2-3": [
+            "ima-redes-2-q1",
+            "ima-audit-07-8-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca FURB Analista de Sistemas e Informática 2023–2026: itens correlatos localizados, sem validação de caderno/gabarito final equivalente para novos itens. Autorais rotuladas.",
+        "runs": [
+          47676179119,
+          47676179181,
+          47676179113,
+          47676435683,
+          47676435701,
+          47676435779,
+          47676453819
+        ],
+        "verified": [
+          "Fontes HTML e JSON lidas, geradores reproduziram originais e novos HTMLs",
+          "IDs antigos preservados; 2 questões por subseção",
+          "Branch principal, catálogo e agenda confirmados",
+          "CI geradores aprovado"
+        ],
+        "pending": [
+          "Confirmar conclusão dos workflows mobile e navegação",
+          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
+          "Deploy Pages ainda em andamento; HTTP direto indisponível",
+          "Auditoria semântica atômica global do edital não concluída"
+        ],
+        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
+      },
+      "ima-2026-12-08": {
+        "execution_id": "audit-20261206-1325-8f3c9b7e",
+        "at": "2026-12-06T17:01:33.094Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "d2eef63cf2561e3fd039bdeaa1471a36c4923e3b",
+          "e955cddadacecb405e5636d6ccdad09fc4dd8685"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "adapted": 0,
+        "autoral": 8,
+        "section_map": {
+          "d08-1-1": [
+            "ima-itil-1-q1",
+            "ima-audit-08-1-v1"
+          ],
+          "d08-1-2": [
+            "ima-itil-1-q2",
+            "ima-audit-08-2-v1"
+          ],
+          "d08-2-1": [
+            "ima-itil-2-q1",
+            "ima-audit-08-3-v1"
+          ],
+          "d08-2-2": [
+            "ima-itil-2-q2",
+            "ima-audit-08-4-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca FURB Analista de Sistemas e Informática 2023–2026: itens correlatos localizados, sem validação de caderno/gabarito final equivalente para novos itens. Autorais rotuladas.",
+        "runs": [
+          47676231984,
+          47676231995,
+          47676231914,
+          47676435683,
+          47676435701,
+          47676435779,
+          47676453819
+        ],
+        "verified": [
+          "Fontes HTML e JSON lidas, geradores reproduziram originais e novos HTMLs",
+          "IDs antigos preservados; 2 questões por subseção",
+          "Branch principal, catálogo e agenda confirmados",
+          "CI geradores aprovado"
+        ],
+        "pending": [
+          "Confirmar conclusão dos workflows mobile e navegação",
+          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
+          "Deploy Pages ainda em andamento; HTTP direto indisponível",
+          "Auditoria semântica atômica global do edital não concluída"
+        ],
+        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
+      },
+      "ima-2026-12-09": {
+        "execution_id": "audit-20261206-1325-8f3c9b7e",
+        "at": "2026-12-06T17:01:33.094Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "f6600376d1c88828d351de87f67ddb31bc5ed8f6",
+          "e955cddadacecb405e5636d6ccdad09fc4dd8685"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "adapted": 0,
+        "autoral": 8,
+        "section_map": {
+          "d09-1-1": [
+            "ima-java-1-q1",
+            "ima-audit-09-1-v1"
+          ],
+          "d09-1-2": [
+            "ima-java-1-q2",
+            "ima-audit-09-2-v1"
+          ],
+          "d09-2-1": [
+            "ima-java-2-q1",
+            "ima-audit-09-3-v1"
+          ],
+          "d09-2-2": [
+            "ima-java-2-q2",
+            "ima-audit-09-4-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca FURB Analista de Sistemas e Informática 2023–2026: itens correlatos localizados, sem validação de caderno/gabarito final equivalente para novos itens. Autorais rotuladas.",
+        "runs": [
+          47676280764,
+          47676280655,
+          47676280802,
+          47676435683,
+          47676435701,
+          47676435779,
+          47676453819
+        ],
+        "verified": [
+          "Fontes HTML e JSON lidas, geradores reproduziram originais e novos HTMLs",
+          "IDs antigos preservados; 2 questões por subseção",
+          "Branch principal, catálogo e agenda confirmados",
+          "CI geradores aprovado"
+        ],
+        "pending": [
+          "Confirmar conclusão dos workflows mobile e navegação",
+          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
+          "Deploy Pages ainda em andamento; HTTP direto indisponível",
+          "Auditoria semântica atômica global do edital não concluída"
+        ],
+        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
+      },
+      "ima-2026-12-10": {
+        "execution_id": "audit-20261206-1325-8f3c9b7e",
+        "at": "2026-12-06T17:01:33.094Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "711e113218d10756623595d8a8995d88958a5788",
+          "e955cddadacecb405e5636d6ccdad09fc4dd8685"
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "adapted": 0,
+        "autoral": 8,
+        "section_map": {
+          "d10-1-1": [
+            "ima-python-1-q1",
+            "ima-audit-10-1-v1"
+          ],
+          "d10-1-2": [
+            "ima-python-1-q2",
+            "ima-audit-10-2-v1"
+          ],
+          "d10-2-1": [
+            "ima-python-2-q1",
+            "ima-audit-10-3-v1"
+          ],
+          "d10-2-2": [
+            "ima-python-2-q2",
+            "ima-audit-10-4-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Busca FURB Analista de Sistemas e Informática 2023–2026: itens correlatos localizados, sem validação de caderno/gabarito final equivalente para novos itens. Autorais rotuladas.",
+        "runs": [
+          47676333496,
+          47676333950,
+          47676333474,
+          47676435683,
+          47676435701,
+          47676435779,
+          47676453819
+        ],
+        "verified": [
+          "Fontes HTML e JSON lidas, geradores reproduziram originais e novos HTMLs",
+          "IDs antigos preservados; 2 questões por subseção",
+          "Branch principal, catálogo e agenda confirmados",
+          "CI geradores aprovado"
+        ],
+        "pending": [
+          "Confirmar conclusão dos workflows mobile e navegação",
+          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
+          "Deploy Pages ainda em andamento; HTTP direto indisponível",
+          "Auditoria semântica atômica global do edital não concluída"
+        ],
+        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
       }
     },
     "completed": {
