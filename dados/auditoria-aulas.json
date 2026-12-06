@@ -17,7 +17,11 @@
             "Exemplos com situação/conclusão genéricas",
             "Exemplo de sobrescrita sem declaração inicial"
           ],
-          "note": "HTML e JSON inspecionados; correções e testes ainda necessários; não incrementado."
+          "note": "HTML e JSON revisados, seis subseções preservadas, quatro questões conferidas e oito blocos corrigidos. Validação completa do gerador, mobile e deploy pendente; contador não incrementado.",
+          "commits": [
+            "eb77f08415d8942375f41e248606f1bcab5c8418",
+            "df001c0202748c037c2d8e3fe67e30d499ecad46"
+          ]
         }
       ]
     },
@@ -341,7 +345,7 @@
     "new_errata_found": false
   },
   "coverage": {
-    "status": "preliminar",
+    "status": "parcial",
     "groups": [
       {
         "area": "Tecnologia da Informação",
@@ -384,6 +388,14 @@
         "withoutLinks": []
       }
     ],
-    "note": "Rótulos da matriz não comprovam cobertura semântica de todos os subitens."
+    "note": "Complementos pontuais realizados sem incrementar contadores de outras aulas. Auditoria literal de todos os subitens pendente.",
+    "groups_with_material": 66,
+    "groups_total": 66,
+    "semantic_complete": false,
+    "complements": [
+      "PT-05: formação de palavras",
+      "TI-13: alinhamento estratégico",
+      "ADM-04: eficácia e classificação"
+    ]
   }
 }
