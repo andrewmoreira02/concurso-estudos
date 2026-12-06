@@ -16,7 +16,7 @@
         "e": "DDL"
       },
       "correct": "a",
-      "explanation": "SIEM consolida eventos e correlação.",
+      "explanation": "SIEM coleta e correlaciona eventos de diversas fontes; EDR observa e responde em endpoints.",
       "distractors": {
         "b": "Processos.",
         "c": "Senha.",
@@ -36,7 +36,7 @@
         "e": "Não é possível existir RPO"
       },
       "correct": "c",
-      "explanation": "Perda potencial de 6h supera tolerância de 4h.",
+      "explanation": "RPO de 4h tolera perda temporal de até quatro horas. Cópia de seis horas antes excede a meta em duas horas; RTO depende do tempo real de recuperação.",
       "distractors": {
         "a": "Meta é perda máxima.",
         "b": "RTO é tempo de recuperação.",
@@ -56,7 +56,7 @@
         "e": "OLAP"
       },
       "correct": "b",
-      "explanation": "SCA analisa componentes de software.",
+      "explanation": "SCA identifica dependências e versões; SAST analisa código sem executar, DAST testa aplicação em execução.",
       "distractors": {
         "a": "Testa aplicação executada.",
         "c": "Acordo.",
@@ -76,7 +76,7 @@
         "e": "Substituir backups por logs"
       },
       "correct": "d",
-      "explanation": "A confiança é avaliada conforme identidade, contexto e políticas.",
+      "explanation": "Zero Trust avalia identidade, dispositivo, recurso, contexto e política; não concede confiança implícita por localização nem elimina backups.",
       "distractors": {
         "a": "Contraria princípio.",
         "b": "Autenticação importa.",

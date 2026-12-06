@@ -42,6 +42,15 @@
             {
               "type": "warning",
               "text": "Antivírus isolado não resolve todas as ameaças."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Ameaças e controles",
+                  "text": "Phishing induz ação por comunicação fraudulenta; ransomware extorque por bloqueio ou vazamento; DDoS compromete disponibilidade. MFA resistente a phishing, backup isolado e proteção de tráfego são controles distintos."
+                }
+              ]
             }
           ]
         },
@@ -101,6 +110,15 @@
             {
               "type": "warning",
               "text": "IDS não é automaticamente IPS."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Triagem do SOC",
+                  "text": "SIEM correlaciona registros; EDR observa e responde em endpoints; IPS pode bloquear tráfego. SOC usa procedimentos e evidências para confirmar incidentes."
+                }
+              ]
             }
           ]
         }
@@ -140,6 +158,15 @@
             {
               "type": "warning",
               "text": "Backup feito não equivale a recuperação testada."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "NIST SP 800-61 Rev. 3",
+                  "text": "A revisão de abril de 2025 integra resposta a incidentes às seis funções do CSF 2.0: Governar, Identificar, Proteger, Detectar, Responder e Recuperar. Preparação e melhoria são contínuas."
+                }
+              ]
             }
           ]
         },
@@ -195,6 +222,15 @@
             {
               "type": "warning",
               "text": "SAST não substitui DAST nem revisão de dependências."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Análises complementares",
+                  "text": "SAST examina código ou artefato sem executar a aplicação; DAST observa aplicação em execução; SCA identifica componentes e dependências. Nenhuma substitui autorização, parametrização de consultas ou os demais testes."
+                }
+              ]
             }
           ]
         }
@@ -217,6 +253,10 @@
     {
       "label": "OWASP — DevSecOps",
       "url": "https://owasp.org/www-project-devsecops-guideline/"
+    },
+    {
+      "label": "NIST SP 800-61 Rev. 3 — resposta a incidentes (2025)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
     }
   ],
   "questions": [
