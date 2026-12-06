@@ -102,3 +102,6 @@ main.shell.page-shell{padding-block:0 42px;min-width:0}
  .page-shell :is(.account-panel input,.select-field,.text-field,.number-field,.date-field){font-size:16px}
 }
 @media(max-width:480px){.page-shell :is(#ce-cobertura-casan,#ce-cobertura-ima,#ce-ima-study-cycle){padding:18px}}
+
+/* Cabeçalhos de cartões e botões podem quebrar linha sem cortar informação. */
+@media(max-width:700px){.course .course-head{min-width:0;max-width:100%;flex-wrap:wrap}.course .course-head>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.course .tag{white-space:normal;max-width:100%;overflow-wrap:anywhere}.course .btnline{flex-wrap:wrap;min-width:0}.course .btnline a,.course>.btn{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:center}.section-head{min-width:0;flex-wrap:wrap}.section-head>*{min-width:0;max-width:100%;overflow-wrap:anywhere}}
