@@ -304,8 +304,8 @@ function model(){
  // em que uma prova antiga ainda coincide com a data atual. Não misturar CASAN/IMA.
  // Apenas aulas com estrutura de subseções conhecida e disciplina do edital ativo.
  const relevant=lessons.filter(l=>{
-  if(exam==='ima'&&!l.daily)return false;
   if(!exam||!Array.isArray(l.sections_per_module)||!l.sections_per_module.length||l.total<=0)return false;
+  if(exam==='ima')return l.daily===true&&!!l.subjects?.ima;
   const subject=l.subjects?.[exam],matrix=config.exams[exam]?.subjects||[];
   return !!subject&&matrix.some(pair=>pair[0]===subject&&pair[1]>0);
  });
