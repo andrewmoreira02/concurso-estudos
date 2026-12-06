@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "id": "ima-2026-12-14",
+  "date": "2026-12-14",
+  "title": "Aula 13 — Spring Boot, Hibernate, segurança e testes Java",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 105 minutos de teoria e exemplos; 15 de recuperação e prática. Ajuste à disponibilidade.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-d13-1",
+      "title": "Web e persistência",
+      "sections": [
+        {
+          "id": "d13-1-1",
+          "title": "IoC, injeção de dependência e Spring MVC",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "spring-boot-mvc-di",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O Spring Framework administra objetos chamados beans por meio do contêiner IoC. Inversão de controle significa que a composição das dependências é coordenada pelo contêiner, não criada manualmente em cada classe. Injeção pelo construtor explicita dependências e facilita testes.",
+                "Spring Boot reúne configuração automática condicional, starters, servidor embarcado quando aplicável e convenções. Boot não é uma especificação ORM nem substitui Spring MVC. A versão 3 exige Java 17 ou superior; aplicações Java 11 podem usar versões compatíveis anteriores. Não confunda requisito do edital Java 11+ com requisito mínimo de todo framework.",
+                "No MVC web, o controlador recebe a requisição, valida o DTO e delega ao serviço. O serviço coordena regras de negócio; repositórios acessam dados. @RestController combina @Controller e @ResponseBody, retornando dados serializados por conversores, não necessariamente uma página HTML."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "@RestController\nclass VistoriaController {\n  private final VistoriaService service;\n  VistoriaController(VistoriaService service) {\n    this.service = service;\n  }\n  @GetMapping(\"/vistorias/{id}\")\n  VistoriaDto buscar(@PathVariable Long id) {\n    return service.buscar(id);\n  }\n}"
+            },
+            {
+              "type": "flow",
+              "title": "Fluxo de uma consulta",
+              "steps": [
+                {
+                  "label": "Cliente",
+                  "detail": "GET /vistorias/42"
+                },
+                {
+                  "label": "Controller",
+                  "detail": "Recebe e converte o identificador"
+                },
+                {
+                  "label": "Service",
+                  "detail": "Aplica autorização e regra de negócio"
+                },
+                {
+                  "label": "Repository",
+                  "detail": "Consulta a persistência"
+                },
+                {
+                  "label": "Resposta",
+                  "detail": "DTO serializado em JSON"
+                }
+              ],
+              "explanation": [
+                "A divisão de responsabilidades evita acoplar lógica HTTP ao banco."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um teste precisa substituir o serviço real por uma implementação controlada.",
+              "steps": [
+                "Defina o serviço como dependência do construtor.",
+                "Instancie o controlador com uma dependência de teste.",
+                "Verifique a resposta sem iniciar o servidor real, ou use teste de integração web quando necessário."
+              ],
+              "conclusion": "DI permite isolar colaboradores; não obriga usar mock em todo teste."
+            },
+            {
+              "type": "tip",
+              "text": "Boot configura; MVC roteia; service coordena; repository persiste."
+            },
+            {
+              "type": "warning",
+              "text": "Singleton é o escopo padrão de bean Spring, não uma garantia de segurança entre threads. Evite estado mutável compartilhado."
+            }
+          ]
+        },
+        {
+          "id": "d13-1-2",
+          "title": "JPA, Hibernate, Data JPA e transações",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "spring-jpa-hibernate",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Jakarta Persistence (JPA; antes javax.persistence) especifica mapeamento objeto-relacional, contexto de persistência e operações sobre entidades. Hibernate é uma implementação concreta. Spring Data JPA cria abstrações de repositório sobre JPA, inclusive consultas derivadas de nomes e consultas explícitas.",
+                "O EntityManager gerencia entidades em estados como transient, managed, detached e removed. Alterações de entidade gerenciada podem ser sincronizadas por dirty checking. Flush envia alterações ao banco; commit confirma a transação. Um flush ainda pode ser revertido.",
+                "Carregamento lazy adia busca de uma associação, sujeito ao contexto e às configurações. Buscar uma lista e navegar em associações pode gerar N+1 consultas. Fetch join, entity graphs ou projeções adequadas ajudam; carregamento eager indiscriminado não é solução universal."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "@Entity\nclass Vistoria {\n @Id @GeneratedValue Long id;\n String municipio;\n}\ninterface VistoriaRepository\n extends JpaRepository<Vistoria, Long> {\n List<Vistoria> findByMunicipio(String municipio);\n}"
+            },
+            {
+              "type": "table",
+              "title": "Papéis",
+              "headers": [
+                "Camada",
+                "Responsabilidade"
+              ],
+              "rows": [
+                [
+                  "JPA",
+                  "Contrato de persistência"
+                ],
+                [
+                  "Hibernate",
+                  "Implementação ORM"
+                ],
+                [
+                  "Data JPA",
+                  "Abstração de repositório"
+                ],
+                [
+                  "JDBC",
+                  "Comunicação relacional em nível inferior"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma tela lista 20 vistorias e depois consulta separadamente o fiscal de cada uma.",
+              "steps": [
+                "Uma consulta inicial retorna a lista.",
+                "Se cada acesso carregar uma associação separadamente, podem ocorrer até 20 consultas adicionais: 1 + 20 = 21.",
+                "Escolha uma projeção que contenha os campos necessários ou um fetch join apropriado; confira SQL e cardinalidade."
+              ],
+              "conclusion": "O problema N+1 deve ser medido; a quantidade efetiva depende do cache e do mapeamento."
+            },
+            {
+              "type": "warning",
+              "text": "A anotação @Transactional depende da infraestrutura Spring; autoinvocação pode não passar pelo proxy. Não suponha rollback automático para toda exceção verificada."
+            },
+            {
+              "type": "tip",
+              "text": "JPA é especificação; Hibernate implementa; Data JPA facilita o acesso."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-d13-2",
+      "title": "Proteção e entrega",
+      "sections": [
+        {
+          "id": "d13-2-1",
+          "title": "Spring Security: autenticação, autorização e filtros",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "spring-security",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Spring Security utiliza uma cadeia de filtros para tratar autenticação, contexto de segurança e autorização em aplicações servlet. Autenticação identifica o principal; autorização verifica permissões. Segurança precisa considerar operações e objetos, não somente URLs.",
+                "CSRF explora credenciais enviadas automaticamente pelo navegador, como cookies de sessão. Token CSRF é uma defesa nesse contexto. CORS controla o acesso de scripts de outras origens à resposta; não substitui autorização. JWT precisa ter assinatura, validade, emissor, audiência e regras apropriadas verificados.",
+                "Senhas devem ser armazenadas com funções de derivação de senha apropriadas, como BCrypt. O hash não é reversível. Autorização por método e verificações de propriedade impedem que um usuário autenticado acesse registros de outro sem permissão."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Respostas HTTP usuais",
+              "headers": [
+                "Status",
+                "Significado"
+              ],
+              "rows": [
+                [
+                  "401",
+                  "Autenticação necessária ou inválida"
+                ],
+                [
+                  "403",
+                  "Identidade sem autorização ou acesso recusado"
+                ],
+                [
+                  "200",
+                  "Operação bem-sucedida"
+                ],
+                [
+                  "404",
+                  "Recurso não encontrado; política pode ocultar existência"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Usuário autenticado A tenta consultar vistoria privada de B pelo identificador 42.",
+              "steps": [
+                "A cadeia valida a credencial.",
+                "A aplicação identifica o principal A.",
+                "O serviço verifica se A tem permissão para o registro 42.",
+                "Se não houver permissão, recusa conforme política."
+              ],
+              "conclusion": "Autenticação válida não autoriza qualquer objeto."
+            },
+            {
+              "type": "tip",
+              "text": "401: quem é você? 403: você pode fazer isso?"
+            },
+            {
+              "type": "warning",
+              "text": "Não desative CSRF indiscriminadamente. Avalie como a credencial é transportada e o modelo de ameaça."
+            }
+          ]
+        },
+        {
+          "id": "d13-2-2",
+          "title": "Maven, Gradle, JUnit e Mockito",
+          "curriculum": {
+            "group": "TI-23",
+            "id": "java-build-testes",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Maven define o projeto em pom.xml e utiliza um ciclo de vida com fases como compile, test, package e verify. Gradle modela tarefas e dependências entre tarefas, com configuração em Groovy ou Kotlin DSL. Ambos podem resolver dependências, compilar, testar e empacotar; nenhum é um ORM.",
+                "JUnit oferece anotações, asserções e execução de testes. Mockito cria mocks e stubs para colaboradores: when(...).thenReturn(...) define comportamento e verify(...) verifica interação. Teste unitário não prova integração real com banco ou autenticação.",
+                "Um pipeline deve executar testes, produzir artefato e só avançar se critérios de qualidade forem atendidos. Fixar versões e usar wrappers ajuda a reprodutibilidade."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "mvn test\nmvn verify\n./gradlew test\n./gradlew build"
+            },
+            {
+              "type": "code",
+              "code": "@Test\nvoid calculaTotal() {\n  assertEquals(30, 10 + 20);\n}\n// Exemplo de stub: when(repo.findById(42L))\n//     .thenReturn(Optional.of(vistoria));"
+            },
+            {
+              "type": "example",
+              "situation": "Um serviço de cálculo depende de repositório e soma 10 e 20.",
+              "steps": [
+                "Teste a regra de soma com JUnit: resultado 30.",
+                "Substitua o repositório por stub quando a lógica não depende de banco real.",
+                "Faça outro teste de integração para validar mapeamento, transação e consulta."
+              ],
+              "conclusion": "Testes unitários e de integração cobrem riscos diferentes."
+            },
+            {
+              "type": "warning",
+              "text": "Mockar uma dependência não confirma que sua implementação real funciona; verify não substitui verificar resultado."
+            },
+            {
+              "type": "tip",
+              "text": "JUnit testa; Mockito simula colaboradores; Maven e Gradle automatizam builds."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V, p. 60",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Spring Boot",
+      "url": "https://docs.spring.io/spring-boot/"
+    },
+    {
+      "label": "Spring Data JPA",
+      "url": "https://docs.spring.io/spring-data/jpa/reference/"
+    },
+    {
+      "label": "Spring Security",
+      "url": "https://docs.spring.io/spring-security/reference/"
+    },
+    {
+      "label": "Hibernate ORM",
+      "url": "https://hibernate.org/orm/"
+    },
+    {
+      "label": "Maven",
+      "url": "https://maven.apache.org/guides/"
+    },
+    {
+      "label": "Gradle",
+      "url": "https://docs.gradle.org/current/userguide/userguide.html"
+    },
+    {
+      "label": "JUnit",
+      "url": "https://junit.org/"
+    },
+    {
+      "label": "Mockito",
+      "url": "https://site.mockito.org/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questões da aula — autorais identificadas",
+      "href": "questoes-ima-2026-12-14.html"
+    }
+  ]
+}
