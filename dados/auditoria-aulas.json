@@ -250,34 +250,760 @@
       "history": []
     },
     "ima-2026-12-12": {
-      "count": 0,
+      "count": 1,
       "initial_order": 12,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "5235bf56725dd010b1ffa28753df3579fa587f4a"
+          ],
+          "runs": [
+            47673509737,
+            47673509771,
+            47673509732,
+            47676435683,
+            47676435701,
+            47676435779,
+            47688962384
+          ],
+          "section_map": {
+            "d12-1-1": [
+              "ima-furb25-b2-q85-ad-v1",
+              "ima-aud-12-1-v1"
+            ],
+            "d12-1-2": [
+              "ima-nosql-redis-q1",
+              "ima-aud-12-2-v1",
+              "ima-nosql-redis-q2"
+            ],
+            "d12-2-1": [
+              "ima-furb25-b2-q85-ad-v1",
+              "ima-aud-12-3-v1"
+            ],
+            "d12-2-2": [
+              "ima-furb25-b2-q83-ad-v1",
+              "ima-aud-12-4-v1",
+              "ima-furb25-b2-q81-ad-v1"
+            ]
+          },
+          "questions": 9,
+          "questions_before": 5,
+          "adapted": 3,
+          "autoral": 6,
+          "original": 0,
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1325-7c9e41b6",
+            "status": "aguardando_validacao",
+            "at": "2026-12-06",
+            "commits": [
+              "5235bf56725dd010b1ffa28753df3579fa587f4a"
+            ],
+            "count_before": 0,
+            "count_after": 0,
+            "sections_improved": 4,
+            "questions_before": 5,
+            "questions_after": 9,
+            "added_questions": 4,
+            "adapted": 3,
+            "autoral": 6,
+            "section_map": {
+              "d12-1-1": [
+                "ima-furb25-b2-q85-ad-v1",
+                "ima-aud-12-1-v1"
+              ],
+              "d12-1-2": [
+                "ima-nosql-redis-q1",
+                "ima-aud-12-2-v1",
+                "ima-nosql-redis-q2"
+              ],
+              "d12-2-1": [
+                "ima-furb25-b2-q85-ad-v1",
+                "ima-aud-12-3-v1"
+              ],
+              "d12-2-2": [
+                "ima-furb25-b2-q83-ad-v1",
+                "ima-aud-12-4-v1",
+                "ima-furb25-b2-q81-ad-v1"
+              ]
+            },
+            "findings": [
+              "cache-aside, TTL e atomicidade INCR, índices e rollback"
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false,
+              "edital_page": 60
+            },
+            "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+            "runs": [
+              47673509737,
+              47673509771,
+              47673509732
+            ],
+            "verified": [
+              "HTML e JSON exatos abertos",
+              "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+              "IDs anteriores preservados",
+              "Commit na branch padrão confirmado",
+              "CI geradores aprovado"
+            ],
+            "pending": [
+              "Auditoria mobile e navegação/leitura ainda em execução",
+              "Inspeção visual e testes de registro/revisões sintéticos",
+              "Confirmação do deploy Pages; acesso direto indisponível",
+              "Auditoria semântica atômica global não concluída"
+            ],
+            "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+          },
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+          "html_shas": {
+            "lesson": "c13993b3c75ca2cd8467c6616dfdb4a5af2587dc",
+            "quiz": "937a14e24edc34150b712e9cd860794955e53fde"
+          },
+          "mobile": {
+            "artifact_id": 15998878959,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "pages_tested": 2,
+            "checks": 10,
+            "overflow": 0,
+            "visual_inspection": true
+          },
+          "synthetic_quiz": {
+            "questions": 9,
+            "blocks": 3,
+            "wrong": 3,
+            "correct": 6,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "isolated_mock_dom": true
+          },
+          "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+          "execution_id": "audit-20261206-1902-e8b49d2a",
+          "date": "2026-12-06T19:06:00.000Z",
+          "count_before": 0,
+          "count_after": 1
+        }
+      ]
     },
     "ima-2026-12-14": {
-      "count": 0,
+      "count": 1,
       "initial_order": 13,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "956a00f1b0baabafdd7930057df3a3c5ed80ad2b"
+          ],
+          "runs": [
+            47673564405,
+            47673564395,
+            47673564398,
+            47676435683,
+            47676435701,
+            47676435779,
+            47688962384
+          ],
+          "section_map": {
+            "d13-1-1": [
+              "ima-aud-13-1-v1"
+            ],
+            "d13-1-2": [
+              "ima-d13-q1",
+              "ima-aud-13-2-v1",
+              "ima-d13-q2"
+            ],
+            "d13-2-1": [
+              "ima-d13-q3",
+              "ima-aud-13-3-v1"
+            ],
+            "d13-2-2": [
+              "ima-d13-q4",
+              "ima-aud-13-4-v1"
+            ]
+          },
+          "questions": 8,
+          "questions_before": 4,
+          "adapted": 0,
+          "autoral": 8,
+          "original": 0,
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1325-7c9e41b6",
+            "status": "aguardando_validacao",
+            "at": "2026-12-06",
+            "commits": [
+              "956a00f1b0baabafdd7930057df3a3c5ed80ad2b"
+            ],
+            "count_before": 0,
+            "count_after": 0,
+            "sections_improved": 4,
+            "questions_before": 4,
+            "questions_after": 8,
+            "added_questions": 4,
+            "adapted": 0,
+            "autoral": 8,
+            "section_map": {
+              "d13-1-1": [
+                "ima-aud-13-1-v1"
+              ],
+              "d13-1-2": [
+                "ima-d13-q1",
+                "ima-aud-13-2-v1",
+                "ima-d13-q2"
+              ],
+              "d13-2-1": [
+                "ima-d13-q3",
+                "ima-aud-13-3-v1"
+              ],
+              "d13-2-2": [
+                "ima-d13-q4",
+                "ima-aud-13-4-v1"
+              ]
+            },
+            "findings": [
+              "IoC, dirty checking, CSRF, Maven/Gradle"
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false,
+              "edital_page": 60
+            },
+            "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+            "runs": [
+              47673564405,
+              47673564395,
+              47673564398
+            ],
+            "verified": [
+              "HTML e JSON exatos abertos",
+              "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+              "IDs anteriores preservados",
+              "Commit na branch padrão confirmado",
+              "CI geradores aprovado"
+            ],
+            "pending": [
+              "Auditoria mobile e navegação/leitura ainda em execução",
+              "Inspeção visual e testes de registro/revisões sintéticos",
+              "Confirmação do deploy Pages; acesso direto indisponível",
+              "Auditoria semântica atômica global não concluída"
+            ],
+            "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+          },
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+          "html_shas": {
+            "lesson": "61d52afac68d3ee5e20c3aa433678f85d6e78fba",
+            "quiz": "265f666e4668300d59c40b4d0a73c9604c408aa9"
+          },
+          "mobile": {
+            "artifact_id": 15998878959,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "pages_tested": 2,
+            "checks": 10,
+            "overflow": 0,
+            "visual_inspection": true
+          },
+          "synthetic_quiz": {
+            "questions": 8,
+            "blocks": 3,
+            "wrong": 3,
+            "correct": 5,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "isolated_mock_dom": true
+          },
+          "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+          "execution_id": "audit-20261206-1902-e8b49d2a",
+          "date": "2026-12-06T19:06:00.000Z",
+          "count_before": 0,
+          "count_after": 1
+        }
+      ]
     },
     "ima-2026-12-15": {
-      "count": 0,
+      "count": 1,
       "initial_order": 14,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "e66e0c5fdbd3d2678ff5e0d64defa21bd3f8288b"
+          ],
+          "runs": [
+            47673625061,
+            47673625063,
+            47673625080,
+            47676435683,
+            47676435701,
+            47676435779,
+            47688962384
+          ],
+          "section_map": {
+            "d14-1-1": [
+              "ima-d14-q1",
+              "ima-aud-14-1-v1"
+            ],
+            "d14-1-2": [
+              "ima-d14-q2",
+              "ima-aud-14-2-v1"
+            ],
+            "d14-2-1": [
+              "ima-d14-q3",
+              "ima-aud-14-3-v1"
+            ],
+            "d14-2-2": [
+              "ima-d14-q4",
+              "ima-aud-14-4-v1"
+            ]
+          },
+          "questions": 8,
+          "questions_before": 4,
+          "adapted": 0,
+          "autoral": 8,
+          "original": 0,
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1325-7c9e41b6",
+            "status": "aguardando_validacao",
+            "at": "2026-12-06",
+            "commits": [
+              "e66e0c5fdbd3d2678ff5e0d64defa21bd3f8288b"
+            ],
+            "count_before": 0,
+            "count_after": 0,
+            "sections_improved": 4,
+            "questions_before": 4,
+            "questions_after": 8,
+            "added_questions": 4,
+            "adapted": 0,
+            "autoral": 8,
+            "section_map": {
+              "d14-1-1": [
+                "ima-d14-q1",
+                "ima-aud-14-1-v1"
+              ],
+              "d14-1-2": [
+                "ima-d14-q2",
+                "ima-aud-14-2-v1"
+              ],
+              "d14-2-1": [
+                "ima-d14-q3",
+                "ima-aud-14-3-v1"
+              ],
+              "d14-2-2": [
+                "ima-d14-q4",
+                "ima-aud-14-4-v1"
+              ]
+            },
+            "findings": [
+              "validação estrita, QuerySets, transação SQLAlchemy e fixtures"
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false,
+              "edital_page": 60
+            },
+            "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+            "runs": [
+              47673625061,
+              47673625063,
+              47673625080
+            ],
+            "verified": [
+              "HTML e JSON exatos abertos",
+              "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+              "IDs anteriores preservados",
+              "Commit na branch padrão confirmado",
+              "CI geradores aprovado"
+            ],
+            "pending": [
+              "Auditoria mobile e navegação/leitura ainda em execução",
+              "Inspeção visual e testes de registro/revisões sintéticos",
+              "Confirmação do deploy Pages; acesso direto indisponível",
+              "Auditoria semântica atômica global não concluída"
+            ],
+            "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+          },
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+          "html_shas": {
+            "lesson": "1d20627dd464efc862a5f8c62ca726cbc3d3071d",
+            "quiz": "0bde35cd601d546774653e0d1f88bcf5bfa6e967"
+          },
+          "mobile": {
+            "artifact_id": 15998878959,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "pages_tested": 2,
+            "checks": 10,
+            "overflow": 0,
+            "visual_inspection": true
+          },
+          "synthetic_quiz": {
+            "questions": 8,
+            "blocks": 3,
+            "wrong": 3,
+            "correct": 5,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "isolated_mock_dom": true
+          },
+          "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+          "execution_id": "audit-20261206-1902-e8b49d2a",
+          "date": "2026-12-06T19:06:00.000Z",
+          "count_before": 0,
+          "count_after": 1
+        }
+      ]
     },
     "ima-2026-12-16": {
-      "count": 0,
+      "count": 1,
       "initial_order": 15,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "58e5ee1822918df2502cde753704fe755ba1d564"
+          ],
+          "runs": [
+            47673683747,
+            47673683685,
+            47673683643,
+            47676435683,
+            47676435701,
+            47676435779,
+            47688962384
+          ],
+          "section_map": {
+            "d15-1-1": [
+              "ima-d15-q1",
+              "ima-aud-15-1-v1"
+            ],
+            "d15-1-2": [
+              "ima-d15-q2",
+              "ima-aud-15-2-v1"
+            ],
+            "d15-2-1": [
+              "ima-d15-q3",
+              "ima-aud-15-3-v1"
+            ],
+            "d15-2-2": [
+              "ima-d15-q4",
+              "ima-aud-15-4-v1"
+            ]
+          },
+          "questions": 8,
+          "questions_before": 4,
+          "adapted": 1,
+          "autoral": 7,
+          "original": 0,
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1325-7c9e41b6",
+            "status": "aguardando_validacao",
+            "at": "2026-12-06",
+            "commits": [
+              "58e5ee1822918df2502cde753704fe755ba1d564"
+            ],
+            "count_before": 0,
+            "count_after": 0,
+            "sections_improved": 4,
+            "questions_before": 4,
+            "questions_after": 8,
+            "added_questions": 4,
+            "adapted": 1,
+            "autoral": 7,
+            "section_map": {
+              "d15-1-1": [
+                "ima-d15-q1",
+                "ima-aud-15-1-v1"
+              ],
+              "d15-1-2": [
+                "ima-d15-q2",
+                "ima-aud-15-2-v1"
+              ],
+              "d15-2-1": [
+                "ima-d15-q3",
+                "ima-aud-15-3-v1"
+              ],
+              "d15-2-2": [
+                "ima-d15-q4",
+                "ima-aud-15-4-v1"
+              ]
+            },
+            "findings": [
+              "HPACK/QPACK, FTP/SFTP, VLANs e interpretação do handshake"
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false,
+              "edital_page": 60
+            },
+            "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+            "runs": [
+              47673683747,
+              47673683685,
+              47673683643
+            ],
+            "verified": [
+              "HTML e JSON exatos abertos",
+              "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+              "IDs anteriores preservados",
+              "Commit na branch padrão confirmado",
+              "CI geradores aprovado"
+            ],
+            "pending": [
+              "Auditoria mobile e navegação/leitura ainda em execução",
+              "Inspeção visual e testes de registro/revisões sintéticos",
+              "Confirmação do deploy Pages; acesso direto indisponível",
+              "Auditoria semântica atômica global não concluída"
+            ],
+            "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+          },
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+          "html_shas": {
+            "lesson": "5b7ee1ef0b00992e3de856be9350df45371fd90c",
+            "quiz": "96e735fd5d277b1f022efa6a79599efa4b20d8f3"
+          },
+          "mobile": {
+            "artifact_id": 15998878959,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "pages_tested": 2,
+            "checks": 10,
+            "overflow": 0,
+            "visual_inspection": true
+          },
+          "synthetic_quiz": {
+            "questions": 8,
+            "blocks": 3,
+            "wrong": 3,
+            "correct": 5,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "isolated_mock_dom": true
+          },
+          "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+          "execution_id": "audit-20261206-1902-e8b49d2a",
+          "date": "2026-12-06T19:06:00.000Z",
+          "count_before": 0,
+          "count_after": 1
+        }
+      ]
     },
     "ima-2026-12-17": {
-      "count": 0,
+      "count": 1,
       "initial_order": 16,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "9936091e8231f82f1b40ac13ed49172989597f94",
+            "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+          ],
+          "runs": [
+            47673710795,
+            47673710741,
+            47673710884,
+            47676435683,
+            47676435701,
+            47676435779,
+            47688962384
+          ],
+          "section_map": {
+            "d16-1-1": [
+              "ima-d16-q1",
+              "ima-d16-audit-1-v1"
+            ],
+            "d16-1-2": [
+              "ima-d16-q2",
+              "ima-d16-audit-2-v1"
+            ],
+            "d16-2-1": [
+              "ima-d16-q3",
+              "ima-d16-audit-3-v1"
+            ],
+            "d16-2-2": [
+              "ima-d16-q4",
+              "ima-d16-audit-4-v1"
+            ]
+          },
+          "questions": 8,
+          "questions_before": 4,
+          "adapted": 1,
+          "autoral": 7,
+          "original": 0,
+          "prior_checkpoint": {
+            "execution_id": "manual-mxc1zmfr-wmsiiuo9",
+            "at": "2026-12-06T16:32:50.233Z",
+            "status": "aguardando_validacao",
+            "base_commit": "58e5ee1822918df2502cde753704fe755ba1d564",
+            "section_map": {
+              "d16-1-1": [
+                "ima-d16-q1",
+                "ima-d16-audit-1-v1"
+              ],
+              "d16-1-2": [
+                "ima-d16-q2",
+                "ima-d16-audit-2-v1"
+              ],
+              "d16-2-1": [
+                "ima-d16-q3",
+                "ima-d16-audit-3-v1"
+              ],
+              "d16-2-2": [
+                "ima-d16-q4",
+                "ima-d16-audit-4-v1"
+              ]
+            },
+            "questions_before": 4,
+            "questions_after": 8,
+            "adapted": 1,
+            "autoral": 7,
+            "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
+            "pending": [
+              "Confirmar CI geradores final",
+              "Confirmar auditoria mobile e navegação/quiz",
+              "Confirmar deploy do commit final ou descendente sem regressão",
+              "Auditoria semântica global permanece pendente"
+            ],
+            "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
+            "commits": [
+              "9936091e8231f82f1b40ac13ed49172989597f94",
+              "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+            ],
+            "runs": [
+              47673710795,
+              47673710741,
+              47673710884
+            ],
+            "deploy_run": 47673905866,
+            "local_checks": [
+              "renderização usando funções dos geradores originais",
+              "identidade byte a byte dos HTMLs anteriores",
+              "IDs de leitura e questões preservados",
+              "mapa seção→questão, catálogo e agenda consistentes",
+              "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
+            ],
+            "count_before": 0,
+            "count_after": 0
+          },
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+          "html_shas": {
+            "lesson": "6765b7e6257acc73014595db77709d4734c9f1d6",
+            "quiz": "205c9a886813e76299eee9ebd51a24aad40a21ef"
+          },
+          "mobile": {
+            "artifact_id": 15998878959,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "pages_tested": 2,
+            "checks": 10,
+            "overflow": 0,
+            "visual_inspection": true
+          },
+          "synthetic_quiz": {
+            "questions": 8,
+            "blocks": 3,
+            "wrong": 3,
+            "correct": 5,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "isolated_mock_dom": true
+          },
+          "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+          "execution_id": "audit-20261206-1902-e8b49d2a",
+          "date": "2026-12-06T19:06:00.000Z",
+          "count_before": 0,
+          "count_after": 1
+        }
+      ]
     },
     "ima-2026-12-18": {
       "count": 1,
@@ -1059,36 +1785,6 @@
         "expires_at": "2026-12-06T21:01:00.000Z",
         "status": "reserved"
       },
-      "ima-2026-12-12": {
-        "execution_id": "audit-20261206-1902-e8b49d2a",
-        "reserved_at": "2026-12-06T19:02:00.000Z",
-        "expires_at": "2026-12-06T21:02:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-14": {
-        "execution_id": "audit-20261206-1902-e8b49d2a",
-        "reserved_at": "2026-12-06T19:02:00.000Z",
-        "expires_at": "2026-12-06T21:02:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-15": {
-        "execution_id": "audit-20261206-1902-e8b49d2a",
-        "reserved_at": "2026-12-06T19:02:00.000Z",
-        "expires_at": "2026-12-06T21:02:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-16": {
-        "execution_id": "audit-20261206-1902-e8b49d2a",
-        "reserved_at": "2026-12-06T19:02:00.000Z",
-        "expires_at": "2026-12-06T21:02:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-17": {
-        "execution_id": "audit-20261206-1902-e8b49d2a",
-        "reserved_at": "2026-12-06T19:02:00.000Z",
-        "expires_at": "2026-12-06T21:02:00.000Z",
-        "status": "reserved"
-      },
       "ima-2026-12-23": {
         "execution_id": "audit-20261206-1601-f24c9e71",
         "reserved_at": "2026-12-06T19:04:00.000Z",
@@ -1243,61 +1939,6 @@
         "counter_before": 0,
         "counter_after": 0
       },
-      "ima-2026-12-17": {
-        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
-        "at": "2026-12-06T16:32:50.233Z",
-        "status": "aguardando_validacao",
-        "base_commit": "58e5ee1822918df2502cde753704fe755ba1d564",
-        "section_map": {
-          "d16-1-1": [
-            "ima-d16-q1",
-            "ima-d16-audit-1-v1"
-          ],
-          "d16-1-2": [
-            "ima-d16-q2",
-            "ima-d16-audit-2-v1"
-          ],
-          "d16-2-1": [
-            "ima-d16-q3",
-            "ima-d16-audit-3-v1"
-          ],
-          "d16-2-2": [
-            "ima-d16-q4",
-            "ima-d16-audit-4-v1"
-          ]
-        },
-        "questions_before": 4,
-        "questions_after": 8,
-        "adapted": 1,
-        "autoral": 7,
-        "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
-        "pending": [
-          "Confirmar CI geradores final",
-          "Confirmar auditoria mobile e navegação/quiz",
-          "Confirmar deploy do commit final ou descendente sem regressão",
-          "Auditoria semântica global permanece pendente"
-        ],
-        "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
-        "commits": [
-          "9936091e8231f82f1b40ac13ed49172989597f94",
-          "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
-        ],
-        "runs": [
-          47673710795,
-          47673710741,
-          47673710884
-        ],
-        "deploy_run": 47673905866,
-        "local_checks": [
-          "renderização usando funções dos geradores originais",
-          "identidade byte a byte dos HTMLs anteriores",
-          "IDs de leitura e questões preservados",
-          "mapa seção→questão, catálogo e agenda consistentes",
-          "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
-        ],
-        "count_before": 0,
-        "count_after": 0
-      },
       "ima-2026-12-11": {
         "execution_id": "audit-20261206-1601-7d8a62ef4c",
         "status": "aguardando_validacao",
@@ -1368,264 +2009,6 @@
         ],
         "deploy_run": 47676453819,
         "artifact_id": 15998842146
-      },
-      "ima-2026-12-12": {
-        "execution_id": "audit-20261206-1325-7c9e41b6",
-        "status": "aguardando_validacao",
-        "at": "2026-12-06",
-        "commits": [
-          "5235bf56725dd010b1ffa28753df3579fa587f4a"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 4,
-        "questions_before": 5,
-        "questions_after": 9,
-        "added_questions": 4,
-        "adapted": 3,
-        "autoral": 6,
-        "section_map": {
-          "d12-1-1": [
-            "ima-furb25-b2-q85-ad-v1",
-            "ima-aud-12-1-v1"
-          ],
-          "d12-1-2": [
-            "ima-nosql-redis-q1",
-            "ima-aud-12-2-v1",
-            "ima-nosql-redis-q2"
-          ],
-          "d12-2-1": [
-            "ima-furb25-b2-q85-ad-v1",
-            "ima-aud-12-3-v1"
-          ],
-          "d12-2-2": [
-            "ima-furb25-b2-q83-ad-v1",
-            "ima-aud-12-4-v1",
-            "ima-furb25-b2-q81-ad-v1"
-          ]
-        },
-        "findings": [
-          "cache-aside, TTL e atomicidade INCR, índices e rollback"
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false,
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
-        "runs": [
-          47673509737,
-          47673509771,
-          47673509732
-        ],
-        "verified": [
-          "HTML e JSON exatos abertos",
-          "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
-          "IDs anteriores preservados",
-          "Commit na branch padrão confirmado",
-          "CI geradores aprovado"
-        ],
-        "pending": [
-          "Auditoria mobile e navegação/leitura ainda em execução",
-          "Inspeção visual e testes de registro/revisões sintéticos",
-          "Confirmação do deploy Pages; acesso direto indisponível",
-          "Auditoria semântica atômica global não concluída"
-        ],
-        "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
-      },
-      "ima-2026-12-14": {
-        "execution_id": "audit-20261206-1325-7c9e41b6",
-        "status": "aguardando_validacao",
-        "at": "2026-12-06",
-        "commits": [
-          "956a00f1b0baabafdd7930057df3a3c5ed80ad2b"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 4,
-        "questions_before": 4,
-        "questions_after": 8,
-        "added_questions": 4,
-        "adapted": 0,
-        "autoral": 8,
-        "section_map": {
-          "d13-1-1": [
-            "ima-aud-13-1-v1"
-          ],
-          "d13-1-2": [
-            "ima-d13-q1",
-            "ima-aud-13-2-v1",
-            "ima-d13-q2"
-          ],
-          "d13-2-1": [
-            "ima-d13-q3",
-            "ima-aud-13-3-v1"
-          ],
-          "d13-2-2": [
-            "ima-d13-q4",
-            "ima-aud-13-4-v1"
-          ]
-        },
-        "findings": [
-          "IoC, dirty checking, CSRF, Maven/Gradle"
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false,
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
-        "runs": [
-          47673564405,
-          47673564395,
-          47673564398
-        ],
-        "verified": [
-          "HTML e JSON exatos abertos",
-          "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
-          "IDs anteriores preservados",
-          "Commit na branch padrão confirmado",
-          "CI geradores aprovado"
-        ],
-        "pending": [
-          "Auditoria mobile e navegação/leitura ainda em execução",
-          "Inspeção visual e testes de registro/revisões sintéticos",
-          "Confirmação do deploy Pages; acesso direto indisponível",
-          "Auditoria semântica atômica global não concluída"
-        ],
-        "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
-      },
-      "ima-2026-12-15": {
-        "execution_id": "audit-20261206-1325-7c9e41b6",
-        "status": "aguardando_validacao",
-        "at": "2026-12-06",
-        "commits": [
-          "e66e0c5fdbd3d2678ff5e0d64defa21bd3f8288b"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 4,
-        "questions_before": 4,
-        "questions_after": 8,
-        "added_questions": 4,
-        "adapted": 0,
-        "autoral": 8,
-        "section_map": {
-          "d14-1-1": [
-            "ima-d14-q1",
-            "ima-aud-14-1-v1"
-          ],
-          "d14-1-2": [
-            "ima-d14-q2",
-            "ima-aud-14-2-v1"
-          ],
-          "d14-2-1": [
-            "ima-d14-q3",
-            "ima-aud-14-3-v1"
-          ],
-          "d14-2-2": [
-            "ima-d14-q4",
-            "ima-aud-14-4-v1"
-          ]
-        },
-        "findings": [
-          "validação estrita, QuerySets, transação SQLAlchemy e fixtures"
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false,
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
-        "runs": [
-          47673625061,
-          47673625063,
-          47673625080
-        ],
-        "verified": [
-          "HTML e JSON exatos abertos",
-          "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
-          "IDs anteriores preservados",
-          "Commit na branch padrão confirmado",
-          "CI geradores aprovado"
-        ],
-        "pending": [
-          "Auditoria mobile e navegação/leitura ainda em execução",
-          "Inspeção visual e testes de registro/revisões sintéticos",
-          "Confirmação do deploy Pages; acesso direto indisponível",
-          "Auditoria semântica atômica global não concluída"
-        ],
-        "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
-      },
-      "ima-2026-12-16": {
-        "execution_id": "audit-20261206-1325-7c9e41b6",
-        "status": "aguardando_validacao",
-        "at": "2026-12-06",
-        "commits": [
-          "58e5ee1822918df2502cde753704fe755ba1d564"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 4,
-        "questions_before": 4,
-        "questions_after": 8,
-        "added_questions": 4,
-        "adapted": 1,
-        "autoral": 7,
-        "section_map": {
-          "d15-1-1": [
-            "ima-d15-q1",
-            "ima-aud-15-1-v1"
-          ],
-          "d15-1-2": [
-            "ima-d15-q2",
-            "ima-aud-15-2-v1"
-          ],
-          "d15-2-1": [
-            "ima-d15-q3",
-            "ima-aud-15-3-v1"
-          ],
-          "d15-2-2": [
-            "ima-d15-q4",
-            "ima-aud-15-4-v1"
-          ]
-        },
-        "findings": [
-          "HPACK/QPACK, FTP/SFTP, VLANs e interpretação do handshake"
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false,
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
-        "runs": [
-          47673683747,
-          47673683685,
-          47673683643
-        ],
-        "verified": [
-          "HTML e JSON exatos abertos",
-          "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
-          "IDs anteriores preservados",
-          "Commit na branch padrão confirmado",
-          "CI geradores aprovado"
-        ],
-        "pending": [
-          "Auditoria mobile e navegação/leitura ainda em execução",
-          "Inspeção visual e testes de registro/revisões sintéticos",
-          "Confirmação do deploy Pages; acesso direto indisponível",
-          "Auditoria semântica atômica global não concluída"
-        ],
-        "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
       },
       "ima-2026-12-07": {
         "execution_id": "audit-20261206-1601-7d8a62ef4c",
@@ -2181,6 +2564,727 @@
         "note": "Retomada: fontes HTML/JSON e gabaritos conferidos; conteúdo preservado entre commit de auditoria e deploy posterior confirmado por compare. CI geradores, mobile e navegação/revisões aprovado. Inspeção das capturas oficiais de aula e quiz em 320/360/390/430/768px. Chromium isolado com HTML e motor quiz do artefato publicado: todos os blocos enviados com erros sintéticos, correção, sessões e IDs errados verificados; armazenamento simulado e sem rede. Acesso HTTP direto indisponível, deploy confirmado por workflow oficial. Nenhum progresso pessoal; cobertura semântica integral global é auditoria separada.",
         "execution_id": "audit-20261206-1601-f24c9e71",
         "date": "2026-12-06T19:05:00.000Z",
+        "count_before": 0,
+        "count_after": 1
+      },
+      "audit-20261206-1902-e8b49d2a:ima-2026-12-12": {
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "5235bf56725dd010b1ffa28753df3579fa587f4a"
+        ],
+        "runs": [
+          47673509737,
+          47673509771,
+          47673509732,
+          47676435683,
+          47676435701,
+          47676435779,
+          47688962384
+        ],
+        "section_map": {
+          "d12-1-1": [
+            "ima-furb25-b2-q85-ad-v1",
+            "ima-aud-12-1-v1"
+          ],
+          "d12-1-2": [
+            "ima-nosql-redis-q1",
+            "ima-aud-12-2-v1",
+            "ima-nosql-redis-q2"
+          ],
+          "d12-2-1": [
+            "ima-furb25-b2-q85-ad-v1",
+            "ima-aud-12-3-v1"
+          ],
+          "d12-2-2": [
+            "ima-furb25-b2-q83-ad-v1",
+            "ima-aud-12-4-v1",
+            "ima-furb25-b2-q81-ad-v1"
+          ]
+        },
+        "questions": 9,
+        "questions_before": 5,
+        "adapted": 3,
+        "autoral": 6,
+        "original": 0,
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-7c9e41b6",
+          "status": "aguardando_validacao",
+          "at": "2026-12-06",
+          "commits": [
+            "5235bf56725dd010b1ffa28753df3579fa587f4a"
+          ],
+          "count_before": 0,
+          "count_after": 0,
+          "sections_improved": 4,
+          "questions_before": 5,
+          "questions_after": 9,
+          "added_questions": 4,
+          "adapted": 3,
+          "autoral": 6,
+          "section_map": {
+            "d12-1-1": [
+              "ima-furb25-b2-q85-ad-v1",
+              "ima-aud-12-1-v1"
+            ],
+            "d12-1-2": [
+              "ima-nosql-redis-q1",
+              "ima-aud-12-2-v1",
+              "ima-nosql-redis-q2"
+            ],
+            "d12-2-1": [
+              "ima-furb25-b2-q85-ad-v1",
+              "ima-aud-12-3-v1"
+            ],
+            "d12-2-2": [
+              "ima-furb25-b2-q83-ad-v1",
+              "ima-aud-12-4-v1",
+              "ima-furb25-b2-q81-ad-v1"
+            ]
+          },
+          "findings": [
+            "cache-aside, TTL e atomicidade INCR, índices e rollback"
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false,
+            "edital_page": 60
+          },
+          "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+          "runs": [
+            47673509737,
+            47673509771,
+            47673509732
+          ],
+          "verified": [
+            "HTML e JSON exatos abertos",
+            "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+            "IDs anteriores preservados",
+            "Commit na branch padrão confirmado",
+            "CI geradores aprovado"
+          ],
+          "pending": [
+            "Auditoria mobile e navegação/leitura ainda em execução",
+            "Inspeção visual e testes de registro/revisões sintéticos",
+            "Confirmação do deploy Pages; acesso direto indisponível",
+            "Auditoria semântica atômica global não concluída"
+          ],
+          "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+        "html_shas": {
+          "lesson": "c13993b3c75ca2cd8467c6616dfdb4a5af2587dc",
+          "quiz": "937a14e24edc34150b712e9cd860794955e53fde"
+        },
+        "mobile": {
+          "artifact_id": 15998878959,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "pages_tested": 2,
+          "checks": 10,
+          "overflow": 0,
+          "visual_inspection": true
+        },
+        "synthetic_quiz": {
+          "questions": 9,
+          "blocks": 3,
+          "wrong": 3,
+          "correct": 6,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "wrong_ids_verified": true,
+          "isolated_mock_dom": true
+        },
+        "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+        "execution_id": "audit-20261206-1902-e8b49d2a",
+        "date": "2026-12-06T19:06:00.000Z",
+        "count_before": 0,
+        "count_after": 1
+      },
+      "audit-20261206-1902-e8b49d2a:ima-2026-12-14": {
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "956a00f1b0baabafdd7930057df3a3c5ed80ad2b"
+        ],
+        "runs": [
+          47673564405,
+          47673564395,
+          47673564398,
+          47676435683,
+          47676435701,
+          47676435779,
+          47688962384
+        ],
+        "section_map": {
+          "d13-1-1": [
+            "ima-aud-13-1-v1"
+          ],
+          "d13-1-2": [
+            "ima-d13-q1",
+            "ima-aud-13-2-v1",
+            "ima-d13-q2"
+          ],
+          "d13-2-1": [
+            "ima-d13-q3",
+            "ima-aud-13-3-v1"
+          ],
+          "d13-2-2": [
+            "ima-d13-q4",
+            "ima-aud-13-4-v1"
+          ]
+        },
+        "questions": 8,
+        "questions_before": 4,
+        "adapted": 0,
+        "autoral": 8,
+        "original": 0,
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-7c9e41b6",
+          "status": "aguardando_validacao",
+          "at": "2026-12-06",
+          "commits": [
+            "956a00f1b0baabafdd7930057df3a3c5ed80ad2b"
+          ],
+          "count_before": 0,
+          "count_after": 0,
+          "sections_improved": 4,
+          "questions_before": 4,
+          "questions_after": 8,
+          "added_questions": 4,
+          "adapted": 0,
+          "autoral": 8,
+          "section_map": {
+            "d13-1-1": [
+              "ima-aud-13-1-v1"
+            ],
+            "d13-1-2": [
+              "ima-d13-q1",
+              "ima-aud-13-2-v1",
+              "ima-d13-q2"
+            ],
+            "d13-2-1": [
+              "ima-d13-q3",
+              "ima-aud-13-3-v1"
+            ],
+            "d13-2-2": [
+              "ima-d13-q4",
+              "ima-aud-13-4-v1"
+            ]
+          },
+          "findings": [
+            "IoC, dirty checking, CSRF, Maven/Gradle"
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false,
+            "edital_page": 60
+          },
+          "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+          "runs": [
+            47673564405,
+            47673564395,
+            47673564398
+          ],
+          "verified": [
+            "HTML e JSON exatos abertos",
+            "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+            "IDs anteriores preservados",
+            "Commit na branch padrão confirmado",
+            "CI geradores aprovado"
+          ],
+          "pending": [
+            "Auditoria mobile e navegação/leitura ainda em execução",
+            "Inspeção visual e testes de registro/revisões sintéticos",
+            "Confirmação do deploy Pages; acesso direto indisponível",
+            "Auditoria semântica atômica global não concluída"
+          ],
+          "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+        "html_shas": {
+          "lesson": "61d52afac68d3ee5e20c3aa433678f85d6e78fba",
+          "quiz": "265f666e4668300d59c40b4d0a73c9604c408aa9"
+        },
+        "mobile": {
+          "artifact_id": 15998878959,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "pages_tested": 2,
+          "checks": 10,
+          "overflow": 0,
+          "visual_inspection": true
+        },
+        "synthetic_quiz": {
+          "questions": 8,
+          "blocks": 3,
+          "wrong": 3,
+          "correct": 5,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "wrong_ids_verified": true,
+          "isolated_mock_dom": true
+        },
+        "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+        "execution_id": "audit-20261206-1902-e8b49d2a",
+        "date": "2026-12-06T19:06:00.000Z",
+        "count_before": 0,
+        "count_after": 1
+      },
+      "audit-20261206-1902-e8b49d2a:ima-2026-12-15": {
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "e66e0c5fdbd3d2678ff5e0d64defa21bd3f8288b"
+        ],
+        "runs": [
+          47673625061,
+          47673625063,
+          47673625080,
+          47676435683,
+          47676435701,
+          47676435779,
+          47688962384
+        ],
+        "section_map": {
+          "d14-1-1": [
+            "ima-d14-q1",
+            "ima-aud-14-1-v1"
+          ],
+          "d14-1-2": [
+            "ima-d14-q2",
+            "ima-aud-14-2-v1"
+          ],
+          "d14-2-1": [
+            "ima-d14-q3",
+            "ima-aud-14-3-v1"
+          ],
+          "d14-2-2": [
+            "ima-d14-q4",
+            "ima-aud-14-4-v1"
+          ]
+        },
+        "questions": 8,
+        "questions_before": 4,
+        "adapted": 0,
+        "autoral": 8,
+        "original": 0,
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-7c9e41b6",
+          "status": "aguardando_validacao",
+          "at": "2026-12-06",
+          "commits": [
+            "e66e0c5fdbd3d2678ff5e0d64defa21bd3f8288b"
+          ],
+          "count_before": 0,
+          "count_after": 0,
+          "sections_improved": 4,
+          "questions_before": 4,
+          "questions_after": 8,
+          "added_questions": 4,
+          "adapted": 0,
+          "autoral": 8,
+          "section_map": {
+            "d14-1-1": [
+              "ima-d14-q1",
+              "ima-aud-14-1-v1"
+            ],
+            "d14-1-2": [
+              "ima-d14-q2",
+              "ima-aud-14-2-v1"
+            ],
+            "d14-2-1": [
+              "ima-d14-q3",
+              "ima-aud-14-3-v1"
+            ],
+            "d14-2-2": [
+              "ima-d14-q4",
+              "ima-aud-14-4-v1"
+            ]
+          },
+          "findings": [
+            "validação estrita, QuerySets, transação SQLAlchemy e fixtures"
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false,
+            "edital_page": 60
+          },
+          "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+          "runs": [
+            47673625061,
+            47673625063,
+            47673625080
+          ],
+          "verified": [
+            "HTML e JSON exatos abertos",
+            "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+            "IDs anteriores preservados",
+            "Commit na branch padrão confirmado",
+            "CI geradores aprovado"
+          ],
+          "pending": [
+            "Auditoria mobile e navegação/leitura ainda em execução",
+            "Inspeção visual e testes de registro/revisões sintéticos",
+            "Confirmação do deploy Pages; acesso direto indisponível",
+            "Auditoria semântica atômica global não concluída"
+          ],
+          "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+        "html_shas": {
+          "lesson": "1d20627dd464efc862a5f8c62ca726cbc3d3071d",
+          "quiz": "0bde35cd601d546774653e0d1f88bcf5bfa6e967"
+        },
+        "mobile": {
+          "artifact_id": 15998878959,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "pages_tested": 2,
+          "checks": 10,
+          "overflow": 0,
+          "visual_inspection": true
+        },
+        "synthetic_quiz": {
+          "questions": 8,
+          "blocks": 3,
+          "wrong": 3,
+          "correct": 5,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "wrong_ids_verified": true,
+          "isolated_mock_dom": true
+        },
+        "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+        "execution_id": "audit-20261206-1902-e8b49d2a",
+        "date": "2026-12-06T19:06:00.000Z",
+        "count_before": 0,
+        "count_after": 1
+      },
+      "audit-20261206-1902-e8b49d2a:ima-2026-12-16": {
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "58e5ee1822918df2502cde753704fe755ba1d564"
+        ],
+        "runs": [
+          47673683747,
+          47673683685,
+          47673683643,
+          47676435683,
+          47676435701,
+          47676435779,
+          47688962384
+        ],
+        "section_map": {
+          "d15-1-1": [
+            "ima-d15-q1",
+            "ima-aud-15-1-v1"
+          ],
+          "d15-1-2": [
+            "ima-d15-q2",
+            "ima-aud-15-2-v1"
+          ],
+          "d15-2-1": [
+            "ima-d15-q3",
+            "ima-aud-15-3-v1"
+          ],
+          "d15-2-2": [
+            "ima-d15-q4",
+            "ima-aud-15-4-v1"
+          ]
+        },
+        "questions": 8,
+        "questions_before": 4,
+        "adapted": 1,
+        "autoral": 7,
+        "original": 0,
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1325-7c9e41b6",
+          "status": "aguardando_validacao",
+          "at": "2026-12-06",
+          "commits": [
+            "58e5ee1822918df2502cde753704fe755ba1d564"
+          ],
+          "count_before": 0,
+          "count_after": 0,
+          "sections_improved": 4,
+          "questions_before": 4,
+          "questions_after": 8,
+          "added_questions": 4,
+          "adapted": 1,
+          "autoral": 7,
+          "section_map": {
+            "d15-1-1": [
+              "ima-d15-q1",
+              "ima-aud-15-1-v1"
+            ],
+            "d15-1-2": [
+              "ima-d15-q2",
+              "ima-aud-15-2-v1"
+            ],
+            "d15-2-1": [
+              "ima-d15-q3",
+              "ima-aud-15-3-v1"
+            ],
+            "d15-2-2": [
+              "ima-d15-q4",
+              "ima-aud-15-4-v1"
+            ]
+          },
+          "findings": [
+            "HPACK/QPACK, FTP/SFTP, VLANs e interpretação do handshake"
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false,
+            "edital_page": 60
+          },
+          "source_search": "Pesquisa FURB Analista de Sistemas/Informática 2025–2026: resultados correlatos, sem novos itens com caderno e gabarito final verificados para estes tópicos. Questões novas autorais identificadas. Caderno FURB Florianópolis 2025 e gabarito final bloco 02 verificados para adaptações preexistentes Q81, Q83, Q85, Q93.",
+          "runs": [
+            47673683747,
+            47673683685,
+            47673683643
+          ],
+          "verified": [
+            "HTML e JSON exatos abertos",
+            "Renderização original reproduzida pelo código dos geradores e novos HTMLs gerados",
+            "IDs anteriores preservados",
+            "Commit na branch padrão confirmado",
+            "CI geradores aprovado"
+          ],
+          "pending": [
+            "Auditoria mobile e navegação/leitura ainda em execução",
+            "Inspeção visual e testes de registro/revisões sintéticos",
+            "Confirmação do deploy Pages; acesso direto indisponível",
+            "Auditoria semântica atômica global não concluída"
+          ],
+          "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+        "html_shas": {
+          "lesson": "5b7ee1ef0b00992e3de856be9350df45371fd90c",
+          "quiz": "96e735fd5d277b1f022efa6a79599efa4b20d8f3"
+        },
+        "mobile": {
+          "artifact_id": 15998878959,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "pages_tested": 2,
+          "checks": 10,
+          "overflow": 0,
+          "visual_inspection": true
+        },
+        "synthetic_quiz": {
+          "questions": 8,
+          "blocks": 3,
+          "wrong": 3,
+          "correct": 5,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "wrong_ids_verified": true,
+          "isolated_mock_dom": true
+        },
+        "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+        "execution_id": "audit-20261206-1902-e8b49d2a",
+        "date": "2026-12-06T19:06:00.000Z",
+        "count_before": 0,
+        "count_after": 1
+      },
+      "audit-20261206-1902-e8b49d2a:ima-2026-12-17": {
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "9936091e8231f82f1b40ac13ed49172989597f94",
+          "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+        ],
+        "runs": [
+          47673710795,
+          47673710741,
+          47673710884,
+          47676435683,
+          47676435701,
+          47676435779,
+          47688962384
+        ],
+        "section_map": {
+          "d16-1-1": [
+            "ima-d16-q1",
+            "ima-d16-audit-1-v1"
+          ],
+          "d16-1-2": [
+            "ima-d16-q2",
+            "ima-d16-audit-2-v1"
+          ],
+          "d16-2-1": [
+            "ima-d16-q3",
+            "ima-d16-audit-3-v1"
+          ],
+          "d16-2-2": [
+            "ima-d16-q4",
+            "ima-d16-audit-4-v1"
+          ]
+        },
+        "questions": 8,
+        "questions_before": 4,
+        "adapted": 1,
+        "autoral": 7,
+        "original": 0,
+        "prior_checkpoint": {
+          "execution_id": "manual-mxc1zmfr-wmsiiuo9",
+          "at": "2026-12-06T16:32:50.233Z",
+          "status": "aguardando_validacao",
+          "base_commit": "58e5ee1822918df2502cde753704fe755ba1d564",
+          "section_map": {
+            "d16-1-1": [
+              "ima-d16-q1",
+              "ima-d16-audit-1-v1"
+            ],
+            "d16-1-2": [
+              "ima-d16-q2",
+              "ima-d16-audit-2-v1"
+            ],
+            "d16-2-1": [
+              "ima-d16-q3",
+              "ima-d16-audit-3-v1"
+            ],
+            "d16-2-2": [
+              "ima-d16-q4",
+              "ima-d16-audit-4-v1"
+            ]
+          },
+          "questions_before": 4,
+          "questions_after": 8,
+          "adapted": 1,
+          "autoral": 7,
+          "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
+          "pending": [
+            "Confirmar CI geradores final",
+            "Confirmar auditoria mobile e navegação/quiz",
+            "Confirmar deploy do commit final ou descendente sem regressão",
+            "Auditoria semântica global permanece pendente"
+          ],
+          "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
+          "commits": [
+            "9936091e8231f82f1b40ac13ed49172989597f94",
+            "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+          ],
+          "runs": [
+            47673710795,
+            47673710741,
+            47673710884
+          ],
+          "deploy_run": 47673905866,
+          "local_checks": [
+            "renderização usando funções dos geradores originais",
+            "identidade byte a byte dos HTMLs anteriores",
+            "IDs de leitura e questões preservados",
+            "mapa seção→questão, catálogo e agenda consistentes",
+            "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
+          ],
+          "count_before": 0,
+          "count_after": 0
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "published_commit": "759fe30676af605e4b2c8e22ca01a74ad4a49e65",
+        "html_shas": {
+          "lesson": "6765b7e6257acc73014595db77709d4734c9f1d6",
+          "quiz": "205c9a886813e76299eee9ebd51a24aad40a21ef"
+        },
+        "mobile": {
+          "artifact_id": 15998878959,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "pages_tested": 2,
+          "checks": 10,
+          "overflow": 0,
+          "visual_inspection": true
+        },
+        "synthetic_quiz": {
+          "questions": 8,
+          "blocks": 3,
+          "wrong": 3,
+          "correct": 5,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "wrong_ids_verified": true,
+          "isolated_mock_dom": true
+        },
+        "note": "Retomada sem duplicar conteúdo: CI geradores e mobile e navegação aprovados; 50 registros de 10 páginas no artefato mobile com SHA idêntico ao deploy; capturas inspecionadas. Código real do quiz executado com DOM e armazenamento sintéticos, gabaritos HTML e JSON conferidos e IDs de erros preservados. Deploy Pages concluído pelo run 47688962384; HTTP direto indisponível nesta sessão. Comparação ao HEAD sem alteração dos arquivos auditados ou ativos compartilhados. Cobertura semântica integral do edital ainda não certificada.",
+        "execution_id": "audit-20261206-1902-e8b49d2a",
+        "date": "2026-12-06T19:06:00.000Z",
         "count_before": 0,
         "count_after": 1
       }
