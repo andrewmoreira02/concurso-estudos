@@ -800,5 +800,15 @@
       ],
       "next_action": "Conferir testes e deploy do commit que introduz o questionário; corrigir regressões e retomar antes de incrementar ou iniciar aula 07."
     }
+  },
+  "parallel_audit": {
+    "version": 1,
+    "manual_batch_size": 5,
+    "hourly_batch_size": 1,
+    "lease_minutes": 120,
+    "leases": {},
+    "checkpoints": {},
+    "completed": {},
+    "protocol": "docs/REGRA_AUDITORIA_PARALELA.md"
   }
 }
