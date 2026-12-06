@@ -165,6 +165,46 @@
         "d": "Pedido individual não revoga lei.",
         "e": "Auditoria lícita pode continuar."
       }
+    },
+    {
+      "id": "ima-audit-d26-2-v1",
+      "kind": "autoral",
+      "prompt": "Negado acesso a informação pela LAI, qual prazo o art. 15 prevê para o requerente interpor recurso contado da ciência da decisão?",
+      "options": {
+        "a": "5 dias",
+        "b": "10 dias",
+        "c": "20 dias",
+        "d": "25 dias",
+        "e": "100 dias"
+      },
+      "correct": "b",
+      "explanation": "O requerente tem 10 dias para recorrer; a autoridade superior manifesta-se em 5 dias.",
+      "distractors": {
+        "a": "É o prazo de manifestação da autoridade superior.",
+        "c": "É o prazo inicial de atendimento quando acesso imediato não é possível.",
+        "d": "Não é prazo recursal legal.",
+        "e": "Não corresponde ao procedimento."
+      }
+    },
+    {
+      "id": "ima-audit-d26-4-v1",
+      "kind": "autoral",
+      "prompt": "Uma empresa solicita a base integral de usuários de autarquia para testar produto comercial. Qual conduta é compatível com a LGPD?",
+      "options": {
+        "a": "Entregar a base porque tem origem pública.",
+        "b": "Exigir consentimento genérico e entregar tudo.",
+        "c": "Verificar finalidade pública, hipótese legal de transferência e necessidade; não liberar a base por mera conveniência.",
+        "d": "Retirar apenas nomes e considerar a base automaticamente anônima.",
+        "e": "Entregar dados sensíveis antes dos demais."
+      },
+      "correct": "c",
+      "explanation": "O compartilhamento deve atender às hipóteses legais e aos princípios, incluindo necessidade e segurança.",
+      "distractors": {
+        "a": "Origem pública não implica divulgação irrestrita.",
+        "b": "Consentimento genérico não satisfaz requisitos.",
+        "d": "Outros atributos podem permitir reidentificação.",
+        "e": "Dados sensíveis exigem proteção específica."
+      }
     }
   ]
 }
