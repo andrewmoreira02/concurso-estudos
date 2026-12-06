@@ -122,15 +122,13 @@
             "Autotutela, decadência e convalidação",
             "Direitos e deveres no processo administrativo"
           ],
-          "note": "Seis subseções e seis questões revisadas. Constituição, Lei 9.784/1999 e DL 200/1967 conferidos. Gerador CI e Pages aprovados; Chromium sobre artefato oficial 15968728618 aprovado em 320, 360, 390, 430 e 768 px, com Próxima/Lido e quiz em fixture isolada. Gerador --check e orçamento curricular aprovados. Bateria global em andamento; acompanhar e corrigir eventual regressão.",
+          "note": "Seis subseções e seis questões revisadas. Constituição, Lei 9.784/1999 e DL 200/1967 conferidos. Gerador CI e Pages aprovados; Chromium sobre artefato oficial 15968728618 aprovado em 320, 360, 390, 430 e 768 px, com Próxima/Lido e quiz em fixture isolada. Gerador --check e orçamento curricular aprovados. Bateria global em andamento; acompanhar e corrigir eventual regressão. Bateria global posteriormente confirmada com sucesso.",
           "commits": [
             "b159e444b40080afbfc23b5f9c96d8abc6bf97f5"
           ],
           "runs": [
             47605761733,
-            47605760800
-          ],
-          "pending_global_runs": [
+            47605760800,
             47605761655,
             47605761716
           ]
@@ -151,15 +149,13 @@
             "Princípio acrescentado pela Lei 15.512/2026",
             "Responsabilidade civil ambiental, SISNAMA e instrumentos da PNMA"
           ],
-          "note": "Seis subseções e seis questões conferidas. Fontes oficiais atualizadas. Gerador CI e Pages aprovados; Chromium em cinco larguras sobre artefato oficial 15969112162, leitura e quiz em fixture isolada aprovados. Gerador --check e orçamento curricular aprovados. Bateria global em andamento; acompanhar eventual regressão.",
+          "note": "Seis subseções e seis questões conferidas. Fontes oficiais atualizadas. Gerador CI e Pages aprovados; Chromium em cinco larguras sobre artefato oficial 15969112162, leitura e quiz em fixture isolada aprovados. Gerador --check e orçamento curricular aprovados. Bateria global em andamento; acompanhar eventual regressão. Bateria global posteriormente confirmada com sucesso.",
           "commits": [
             "d64336ab355c5c68cbd0d81ef09a01aa768eeaec"
           ],
           "runs": [
             47605915491,
-            47605914909
-          ],
-          "pending_global_runs": [
+            47605914909,
             47605915490,
             47605915502
           ]
@@ -514,5 +510,53 @@
       "TI-13: alinhamento estratégico",
       "ADM-04: eficácia e classificação"
     ]
+  },
+  "integrated_audit": {
+    "effective": "2026-12-06",
+    "scope": "lesson_and_associated_questions",
+    "rule": "Incremento apenas após revisão, correção, cobertura e validação conjunta da teoria e questões. Consultar docs/PADRAO_AULA_DIARIA.md.",
+    "corrective_queue": [
+      {
+        "id": "ima-2026-11-24",
+        "order": 1,
+        "status": "pendente",
+        "existing_questions": 4,
+        "reason": "Completar cobertura das subseções avaliáveis, calibrar dificuldade e pesquisar questões verificadas da FURB.",
+        "increment_for_same_cycle": false
+      },
+      {
+        "id": "ima-2026-11-25",
+        "order": 2,
+        "status": "pendente",
+        "existing_questions": 5,
+        "reason": "Completar cobertura das subseções avaliáveis, calibrar dificuldade e pesquisar questões verificadas da FURB.",
+        "increment_for_same_cycle": false
+      },
+      {
+        "id": "ima-2026-11-26",
+        "order": 3,
+        "status": "pendente",
+        "existing_questions": 4,
+        "reason": "Completar cobertura das subseções avaliáveis, calibrar dificuldade e pesquisar questões verificadas da FURB.",
+        "increment_for_same_cycle": false
+      },
+      {
+        "id": "ima-2026-11-27",
+        "order": 4,
+        "status": "pendente",
+        "existing_questions": 6,
+        "reason": "Completar cobertura das subseções avaliáveis, calibrar dificuldade e pesquisar questões verificadas da FURB.",
+        "increment_for_same_cycle": false
+      },
+      {
+        "id": "ima-2026-11-28",
+        "order": 5,
+        "status": "pendente",
+        "existing_questions": 6,
+        "reason": "Completar cobertura das subseções avaliáveis, calibrar dificuldade e pesquisar questões verificadas da FURB.",
+        "increment_for_same_cycle": false
+      }
+    ],
+    "resume_regular_after_queue": true
   }
 }
