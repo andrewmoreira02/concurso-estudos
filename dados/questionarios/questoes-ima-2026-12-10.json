@@ -22,7 +22,11 @@
         "a": "Objeto compartilhado.",
         "c": "append não substitui conteúdo.",
         "d": "a continua apontando para lista."
-      }
+      },
+      "section_ids": [
+        "d10-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-python-1-q2",
@@ -40,7 +44,11 @@
         "a": "Listas permitidas.",
         "b": "Parâmetros locais.",
         "d": "Listas mutáveis."
-      }
+      },
+      "section_ids": [
+        "d10-1-2"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-python-2-q1",
@@ -58,7 +66,11 @@
         "b": "Exceção.",
         "c": "Operação vazia.",
         "d": "Remove vínculo ou elemento."
-      }
+      },
+      "section_ids": [
+        "d10-2-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-python-2-q2",
@@ -76,6 +88,98 @@
         "a": "Chama f.",
         "b": "Não passa f.",
         "c": "Chama f, não d."
+      },
+      "section_ids": [
+        "d10-2-2"
+      ],
+      "difficulty": "básica"
+    },
+    {
+      "id": "ima-audit-10-1-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Após a=[[1]]; b=a.copy(); b[0].append(2), qual valor de a?",
+      "options": {
+        "a": "[[1]]",
+        "b": "[[1, 2]]",
+        "c": "[1, 2]",
+        "d": "None"
+      },
+      "correct": "b",
+      "explanation": "Cópia superficial compartilha lista interna; append modifica objeto compartilhado.",
+      "distractors": {
+        "a": "A lista interna foi alterada.",
+        "c": "O nível externo continua uma lista de listas.",
+        "d": "Nenhuma atribuição trocou a."
+      }
+    },
+    {
+      "id": "ima-audit-10-2-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em função interna, deseja-se reatribuir variável x de função envolvente não global. Qual declaração?",
+      "options": {
+        "a": "global x",
+        "b": "nonlocal x",
+        "c": "import x",
+        "d": "del x"
+      },
+      "correct": "b",
+      "explanation": "nonlocal aponta para vínculo de escopo envolvente não global.",
+      "distractors": {
+        "a": "global aponta para módulo.",
+        "c": "import vincula módulo ou nome importado.",
+        "d": "del remove vínculo, não declara escopo de reatribuição."
+      }
+    },
+    {
+      "id": "ima-audit-10-3-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "g = (n*n for n in range(3)); next(g); list(g). Qual valor de list(g)?",
+      "options": {
+        "a": "[0, 1, 4]",
+        "b": "[1, 4]",
+        "c": "[0]",
+        "d": "[]"
+      },
+      "correct": "b",
+      "explanation": "next consome 0; restam 1 e 4.",
+      "distractors": {
+        "a": "0 já foi consumido.",
+        "c": "0 não é devolvido novamente.",
+        "d": "Ainda restam dois valores."
+      }
+    },
+    {
+      "id": "ima-audit-10-4-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um context manager tem __exit__ que retorna True ao receber uma exceção do corpo de with. Qual efeito?",
+      "options": {
+        "a": "Exceção do corpo é suprimida",
+        "b": "Exceção obrigatoriamente se propaga",
+        "c": "__enter__ executa novamente",
+        "d": "Interpretador encerra processo"
+      },
+      "correct": "a",
+      "explanation": "Retorno verdadeiro de __exit__ sinaliza supressão.",
+      "distractors": {
+        "b": "Propagação ocorre normalmente com retorno falso ou None.",
+        "c": "Não há nova entrada automática.",
+        "d": "Não implica encerramento do processo."
       }
     }
   ]

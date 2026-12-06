@@ -91,6 +91,12 @@
             {
               "type": "warning",
               "text": "Prefixo _ é convenção; __nome aciona name mangling, não privacidade absoluta."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Cópia superficial cria um novo contêiner, mas mantém referências aos elementos. Exemplo: a=[[1]]; b=a.copy(); b[0].append(2) também modifica a[0]. copy.deepcopy copia recursivamente conforme protocolo dos objetos. Uma tupla só é hashable quando todos seus elementos são hashable."
+              ]
             }
           ],
           "id": "d10-1-1"
@@ -135,6 +141,12 @@
                 "Crie lista dentro da função quando receber None."
               ],
               "conclusion": "Chamadas não acumulam resultados involuntariamente."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Em função aninhada, ler variável externa não exige nonlocal; reatribuir vínculo envolvente exige nonlocal, ou global para o escopo do módulo. Em try/except/else/finally, else roda quando try termina normalmente, sem exceção; finally é usado para limpeza inclusive quando há propagação de exceção."
+              ]
             }
           ],
           "id": "d10-1-2"
@@ -188,6 +200,12 @@
             {
               "type": "tip",
               "text": "yield suspende; return encerra."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Um iterável pode produzir novo iterador a cada iter(). Um iterador retorna a si mesmo em iter() e pode ser consumido até a exaustão. Geradores são preguiçosos; converter para list ou guardar todos os resultados pode eliminar vantagem de memória."
+              ]
             }
           ],
           "id": "d10-2-1"
@@ -235,6 +253,12 @@
             {
               "type": "warning",
               "text": "Decorador é aplicado na definição; wrapper normalmente executa a cada chamada."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Closure captura vínculos, não necessariamente um valor congelado: funções criadas em um laço podem ler o último valor da variável quando chamadas. Para capturar o valor naquele instante, use parâmetro padrão adequado. Context manager pode suprimir exceção se __exit__ retornar valor verdadeiro; with não garante supressão."
+              ]
             }
           ],
           "id": "d10-2-2"
@@ -262,7 +286,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 4 questões autorais",
+      "label": "Questionário diário — 8 questões autorais",
       "href": "questoes-ima-2026-12-10.html"
     }
   ]
