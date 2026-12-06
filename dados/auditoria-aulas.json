@@ -842,36 +842,6 @@
         "expires_at": "2026-12-06T21:01:00.000Z",
         "status": "reserved"
       },
-      "ima-2026-12-07": {
-        "execution_id": "audit-20261206-1601-7d8a62ef4c",
-        "reserved_at": "2026-12-06T19:02:26.174Z",
-        "expires_at": "2026-12-06T21:02:26.174Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-08": {
-        "execution_id": "audit-20261206-1601-7d8a62ef4c",
-        "reserved_at": "2026-12-06T19:02:26.174Z",
-        "expires_at": "2026-12-06T21:02:26.174Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-09": {
-        "execution_id": "audit-20261206-1601-7d8a62ef4c",
-        "reserved_at": "2026-12-06T19:02:26.174Z",
-        "expires_at": "2026-12-06T21:02:26.174Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-10": {
-        "execution_id": "audit-20261206-1601-7d8a62ef4c",
-        "reserved_at": "2026-12-06T19:02:26.174Z",
-        "expires_at": "2026-12-06T21:02:26.174Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-11": {
-        "execution_id": "audit-20261206-1601-7d8a62ef4c",
-        "reserved_at": "2026-12-06T19:02:26.174Z",
-        "expires_at": "2026-12-06T21:02:26.174Z",
-        "status": "reserved"
-      },
       "ima-2026-12-12": {
         "execution_id": "audit-20261206-1902-e8b49d2a",
         "reserved_at": "2026-12-06T19:02:00.000Z",
@@ -1192,9 +1162,9 @@
         "count_after": 0
       },
       "ima-2026-12-11": {
-        "execution_id": "audit-20261206-1325-7c9e41b6",
+        "execution_id": "audit-20261206-1601-7d8a62ef4c",
         "status": "aguardando_validacao",
-        "at": "2026-12-06",
+        "at": "2026-12-06T19:05:22.381Z",
         "commits": [
           "1a8dcb02fd9ac16561cf0d626594863407363d2b"
         ],
@@ -1248,12 +1218,19 @@
           "CI geradores aprovado"
         ],
         "pending": [
-          "Auditoria mobile e navegação/leitura ainda em execução",
-          "Inspeção visual e testes de registro/revisões sintéticos",
-          "Confirmação do deploy Pages; acesso direto indisponível",
-          "Auditoria semântica atômica global não concluída"
+          "Executar testes direcionados de quiz, registro e revisão sintéticos e inspeção visual: Chromium bloqueou navegação (ERR_BLOCKED_BY_ADMINISTRATOR) nesta sessão, embora CI global aprovado",
+          "Auditoria semântica atômica global do edital permanece pendente"
         ],
-        "next_action": "Conferir os runs registrados, a implantação da versão com os cinco commits e a validação do quiz, corrigir eventuais regressões e só então concluir de modo idempotente e incrementar o contador; não repetir a ampliação já gravada."
+        "next_action": "Retomar apenas os testes direcionados e inspeção visual em ambiente autorizado, confirmar integridade das versões e concluir idempotentemente; não duplicar questões ou reescrever aulas já corrigidas.",
+        "prior_execution_id": "audit-20261206-1325-7c9e41b6",
+        "confirmed_in_this_execution": [
+          "Geradores, mobile global e navegação aprovados nos workflows registrados",
+          "Deploy Pages aprovado no run 47676453819, artefato 15998842146",
+          "HTML da aula e do quiz no artefato publicado idênticos aos blobs da branch principal; fontes JSON e HTML abertos",
+          "Gabaritos dos 44 itens do lote conferidos; 22 subseções mapeadas no checkpoint anterior"
+        ],
+        "deploy_run": 47676453819,
+        "artifact_id": 15998842146
       },
       "ima-2026-12-12": {
         "execution_id": "audit-20261206-1325-7c9e41b6",
@@ -1679,8 +1656,8 @@
         "count_after": 0
       },
       "ima-2026-12-07": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "at": "2026-12-06T17:01:33.094Z",
+        "execution_id": "audit-20261206-1601-7d8a62ef4c",
+        "at": "2026-12-06T19:05:22.381Z",
         "status": "aguardando_validacao",
         "commits": [
           "3a6ff71c60e526299631a9b30c1518fbca30fbfc",
@@ -1743,16 +1720,23 @@
           "CI geradores aprovado"
         ],
         "pending": [
-          "Confirmar conclusão dos workflows mobile e navegação",
-          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
-          "Deploy Pages ainda em andamento; HTTP direto indisponível",
-          "Auditoria semântica atômica global do edital não concluída"
+          "Executar testes direcionados de quiz, registro e revisão sintéticos e inspeção visual: Chromium bloqueou navegação (ERR_BLOCKED_BY_ADMINISTRATOR) nesta sessão, embora CI global aprovado",
+          "Auditoria semântica atômica global do edital permanece pendente"
         ],
-        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
+        "next_action": "Retomar apenas os testes direcionados e inspeção visual em ambiente autorizado, confirmar integridade das versões e concluir idempotentemente; não duplicar questões ou reescrever aulas já corrigidas.",
+        "prior_execution_id": "audit-20261206-1325-8f3c9b7e",
+        "confirmed_in_this_execution": [
+          "Geradores, mobile global e navegação aprovados nos workflows registrados",
+          "Deploy Pages aprovado no run 47676453819, artefato 15998842146",
+          "HTML da aula e do quiz no artefato publicado idênticos aos blobs da branch principal; fontes JSON e HTML abertos",
+          "Gabaritos dos 44 itens do lote conferidos; 22 subseções mapeadas no checkpoint anterior"
+        ],
+        "deploy_run": 47676453819,
+        "artifact_id": 15998842146
       },
       "ima-2026-12-08": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "at": "2026-12-06T17:01:33.094Z",
+        "execution_id": "audit-20261206-1601-7d8a62ef4c",
+        "at": "2026-12-06T19:05:22.381Z",
         "status": "aguardando_validacao",
         "commits": [
           "d2eef63cf2561e3fd039bdeaa1471a36c4923e3b",
@@ -1807,16 +1791,23 @@
           "CI geradores aprovado"
         ],
         "pending": [
-          "Confirmar conclusão dos workflows mobile e navegação",
-          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
-          "Deploy Pages ainda em andamento; HTTP direto indisponível",
-          "Auditoria semântica atômica global do edital não concluída"
+          "Executar testes direcionados de quiz, registro e revisão sintéticos e inspeção visual: Chromium bloqueou navegação (ERR_BLOCKED_BY_ADMINISTRATOR) nesta sessão, embora CI global aprovado",
+          "Auditoria semântica atômica global do edital permanece pendente"
         ],
-        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
+        "next_action": "Retomar apenas os testes direcionados e inspeção visual em ambiente autorizado, confirmar integridade das versões e concluir idempotentemente; não duplicar questões ou reescrever aulas já corrigidas.",
+        "prior_execution_id": "audit-20261206-1325-8f3c9b7e",
+        "confirmed_in_this_execution": [
+          "Geradores, mobile global e navegação aprovados nos workflows registrados",
+          "Deploy Pages aprovado no run 47676453819, artefato 15998842146",
+          "HTML da aula e do quiz no artefato publicado idênticos aos blobs da branch principal; fontes JSON e HTML abertos",
+          "Gabaritos dos 44 itens do lote conferidos; 22 subseções mapeadas no checkpoint anterior"
+        ],
+        "deploy_run": 47676453819,
+        "artifact_id": 15998842146
       },
       "ima-2026-12-09": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "at": "2026-12-06T17:01:33.094Z",
+        "execution_id": "audit-20261206-1601-7d8a62ef4c",
+        "at": "2026-12-06T19:05:22.381Z",
         "status": "aguardando_validacao",
         "commits": [
           "f6600376d1c88828d351de87f67ddb31bc5ed8f6",
@@ -1871,16 +1862,23 @@
           "CI geradores aprovado"
         ],
         "pending": [
-          "Confirmar conclusão dos workflows mobile e navegação",
-          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
-          "Deploy Pages ainda em andamento; HTTP direto indisponível",
-          "Auditoria semântica atômica global do edital não concluída"
+          "Executar testes direcionados de quiz, registro e revisão sintéticos e inspeção visual: Chromium bloqueou navegação (ERR_BLOCKED_BY_ADMINISTRATOR) nesta sessão, embora CI global aprovado",
+          "Auditoria semântica atômica global do edital permanece pendente"
         ],
-        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
+        "next_action": "Retomar apenas os testes direcionados e inspeção visual em ambiente autorizado, confirmar integridade das versões e concluir idempotentemente; não duplicar questões ou reescrever aulas já corrigidas.",
+        "prior_execution_id": "audit-20261206-1325-8f3c9b7e",
+        "confirmed_in_this_execution": [
+          "Geradores, mobile global e navegação aprovados nos workflows registrados",
+          "Deploy Pages aprovado no run 47676453819, artefato 15998842146",
+          "HTML da aula e do quiz no artefato publicado idênticos aos blobs da branch principal; fontes JSON e HTML abertos",
+          "Gabaritos dos 44 itens do lote conferidos; 22 subseções mapeadas no checkpoint anterior"
+        ],
+        "deploy_run": 47676453819,
+        "artifact_id": 15998842146
       },
       "ima-2026-12-10": {
-        "execution_id": "audit-20261206-1325-8f3c9b7e",
-        "at": "2026-12-06T17:01:33.094Z",
+        "execution_id": "audit-20261206-1601-7d8a62ef4c",
+        "at": "2026-12-06T19:05:22.381Z",
         "status": "aguardando_validacao",
         "commits": [
           "711e113218d10756623595d8a8995d88958a5788",
@@ -1935,12 +1933,19 @@
           "CI geradores aprovado"
         ],
         "pending": [
-          "Confirmar conclusão dos workflows mobile e navegação",
-          "Confirmar quiz, registro e revisões com dados sintéticos e inspeção visual",
-          "Deploy Pages ainda em andamento; HTTP direto indisponível",
-          "Auditoria semântica atômica global do edital não concluída"
+          "Executar testes direcionados de quiz, registro e revisão sintéticos e inspeção visual: Chromium bloqueou navegação (ERR_BLOCKED_BY_ADMINISTRATOR) nesta sessão, embora CI global aprovado",
+          "Auditoria semântica atômica global do edital permanece pendente"
         ],
-        "next_action": "Conferir workflows da integração e deploy do commit que contém todas as alterações; verificar SHAs e testes direcionados, corrigir regressões e incrementar uma única vez após aceite. Não repetir conteúdo já integrado."
+        "next_action": "Retomar apenas os testes direcionados e inspeção visual em ambiente autorizado, confirmar integridade das versões e concluir idempotentemente; não duplicar questões ou reescrever aulas já corrigidas.",
+        "prior_execution_id": "audit-20261206-1325-8f3c9b7e",
+        "confirmed_in_this_execution": [
+          "Geradores, mobile global e navegação aprovados nos workflows registrados",
+          "Deploy Pages aprovado no run 47676453819, artefato 15998842146",
+          "HTML da aula e do quiz no artefato publicado idênticos aos blobs da branch principal; fontes JSON e HTML abertos",
+          "Gabaritos dos 44 itens do lote conferidos; 22 subseções mapeadas no checkpoint anterior"
+        ],
+        "deploy_run": 47676453819,
+        "artifact_id": 15998842146
       }
     },
     "completed": {
