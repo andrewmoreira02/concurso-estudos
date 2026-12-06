@@ -30,7 +30,7 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Um cliente de ID 7 abriu três ordens de serviço.",
               "steps": [
                 "Identifique os objetos: Cliente e OrdemServico.",
                 "Defina um identificador estável por entidade: cliente_id e os_id.",
@@ -42,7 +42,7 @@
             {
               "type": "text",
               "paragraphs": [
-                "abre10..NRelacionamento conceitual: Cliente abre OrdemServicoComo ler: retângulos = entidades; losango central = relacionamento; 1 junto a Cliente indica que cada ordem pertence a um cliente; 0..N junto a OrdemServico indica que um cliente pode ter nenhuma ou várias ordens. Não confunda a notação do DER com a posição da chave estrangeira: a FK fica em OrdemServico."
+                "Como ler o DER: cada ordem pertence a exatamente um cliente; um cliente pode ter zero ou muitas ordens. A FK fica na tabela OrdemServico, no lado N."
               ]
             },
             {
@@ -80,20 +80,20 @@
             {
               "type": "text",
               "paragraphs": [
-                "A chave primária identifica unicamente cada linha e não admite NULL. A chave estrangeira liga a outra tabela e impõe integridade referencial. UNIQUE impede duplicações, CHECK restringe valores e NOT NULL torna o preenchimento obrigatório.",
+                "A chave primária identifica unicamente cada linha e não admite NULL. A chave estrangeira liga a outra tabela e impõe integridade referencial. UNIQUE impede duplicações, CHECK restringe valores e NOT NULL torna o preenchimento obrigatório. Uma FK pode referenciar uma chave candidata UNIQUE, inclusive na própria tabela; o tratamento de NULL em UNIQUE depende do SGBD. CHECK rejeita condições falsas, mas pode aceitar UNKNOWN: combine com NOT NULL se o campo for obrigatório.",
                 "NULL significa dado ausente ou desconhecido. Comparar coluna = NULL não identifica nulos em SQL: use IS NULL. A lógica SQL trabalha com verdadeiro, falso e desconhecido; por isso condições com NULL exigem atenção."
               ]
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Validar uma ordem antes de gravá-la no banco.",
               "steps": [
                 "Insira o cliente 3.",
                 "Uma ordem com cliente_id = 3 atende à regra de referência.",
                 "Uma ordem com cliente_id = 99, sem cliente 99, é rejeitada pela FK.",
                 "Para selecionar ordens ainda sem data de término, use WHERE encerrada_em IS NULL, se essa coluna existir."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "A FK rejeita referências inexistentes; a busca de valores ausentes usa IS NULL."
             },
             {
               "type": "tip",
@@ -137,14 +137,14 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Normalizar uma tabela de itens de pedidos com chave composta.",
               "steps": [
                 "Considere PedidoItem(pedido_id, produto_id, nome_produto, quantidade, nome_cliente), com chave (pedido_id, produto_id).",
                 "nome_produto depende apenas de produto_id, logo causa dependência parcial: crie tabela Produto.",
                 "nome_cliente depende de cliente_id associado ao pedido, não de cada item: crie Cliente e guarde a referência em Pedido.",
                 "O modelo resultante Cliente, Pedido, Produto e ItemPedido reduz atualização duplicada. Alterar o nome de um produto requer mudar uma linha em Produto."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "A decomposição remove dependências parciais e transitivas, mantendo as referências."
             },
             {
               "type": "tip",
@@ -216,14 +216,14 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "O cliente 7 tem três ordens abertas e uma encerrada.",
               "steps": [
                 "O WHERE considera só as ordens do cliente 7.",
                 "O GROUP BY separa as ordens por situação.",
                 "O HAVING deixa somente situações com pelo menos duas ordens.",
                 "O SELECT mostra situação e total; o ORDER BY organiza pelo total decrescente."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "O resultado é uma linha: aberta, total 3. O grupo encerrada tem total 1 e é excluído."
             },
             {
               "type": "tip",
@@ -290,19 +290,19 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Comparar junções usando os mesmos dados das tabelas abaixo.",
               "steps": [
-                "Ana possui duas ordens; Beto não possui nenhuma; Carla possui uma.",
-                "INNER JOIN traria apenas Ana (duas linhas) e Carla (uma linha).",
-                "LEFT JOIN preserva também Beto com o.id = NULL.",
-                "O resultado agrupado é Ana 2, Beto 0, Carla 1: usamos COUNT(o.id)."
+                "Ana possui duas ordens; Beto possui uma; Caio não possui nenhuma.",
+                "INNER JOIN retorna duas linhas de Ana e uma de Beto.",
+                "LEFT JOIN preserva também Caio, com o.id = NULL.",
+                "O resultado agrupado é Ana 2, Beto 1, Caio 0: usamos COUNT(o.id)."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "INNER JOIN retorna três linhas; LEFT JOIN retorna quatro. COUNT(o.id) retorna zero para Caio."
             },
             {
               "type": "text",
               "paragraphs": [
-                "Beto: sem OS → aparece no LEFT com campos da OS = NULLComo ler: duas OS de Ana e uma de Carla geram três linhas no INNER JOIN. Beto não encontra OS e só aparece no LEFT JOIN, com valores NULL nas colunas da tabela da direita. COUNT(o.id) retorna zero para Beto."
+                "Nas tabelas abaixo, Ana e Beto aparecem nas duas junções. Caio só aparece no LEFT JOIN, com colunas da direita NULL; COUNT(o.id) retorna zero para Caio."
               ]
             },
             {
@@ -413,14 +413,14 @@
             },
             {
               "type": "example",
-              "situation": "Aplicação prática do conceito acima.",
+              "situation": "Transferir 30 unidades monetárias da conta 1 para a conta 2.",
               "steps": [
                 "Conta 1 começa com 100; conta 2 com 50.",
                 "Após as duas operações, os saldos tornam-se 70 e 80.",
                 "A soma 150 foi preservada. Se houver falha antes do COMMIT e o sistema executar ROLLBACK, os dois saldos voltam ao estado anterior.",
                 "Na aplicação real, valide saldo disponível e trate concorrência antes de confirmar."
               ],
-              "conclusion": "A sequência aplica o conceito às condições do exemplo."
+              "conclusion": "Com COMMIT os saldos são 70 e 80; com ROLLBACK antes da confirmação, voltam a 100 e 50."
             },
             {
               "type": "tip",
