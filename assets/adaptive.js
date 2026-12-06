@@ -431,11 +431,9 @@ function render(data){
    }
  }
  const practiceSection=$('ceQuestionInventory'),practiceHint=$('ceQuizRecommended');
- if(practiceSection)practiceSection.hidden=!['casan','ima'].includes(data.exam);
- if(practiceHint&&data.exam==='ima'){
-  practiceHint.replaceChildren();
-  practiceHint.append(el('p','note-small','Conjuntos diários cadastrados com pelo menos uma questão ainda não respondida: '+data.availableQuestionSets+' (meta mínima: 5). '+(data.availableQuestionSets<5?'Reserva abaixo da meta.':'Reserva cadastrada suficiente.')+' A disponibilidade efetiva das páginas é conferida na manutenção editorial.'));
- }
+ if(practiceSection)practiceSection.hidden=data.exam!=='casan';
+ const imaInventory=$('imaDailyInventory');
+ if(imaInventory&&data.exam==='ima')imaInventory.textContent='Aulas pendentes de leitura: '+data.dailyPending+' (ainda não iniciadas: '+data.dailyUntouched+'). Conjuntos de questões com itens ainda não respondidos: '+data.availableQuestionSets+' (meta mínima independente: 5).';
  if(practiceHint&&data.exam==='casan'){
   practiceHint.replaceChildren();
   const available=data.availableQuestionSets;
