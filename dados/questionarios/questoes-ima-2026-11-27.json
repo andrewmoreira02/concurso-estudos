@@ -22,7 +22,11 @@
         "b": "Hierarquia militar não explica transparência.",
         "c": "Não há informalidade plena.",
         "d": "Efetividade privada não é o princípio do caso."
-      }
+      },
+      "section_ids": [
+        "d27-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-adm-1-1-q2",
@@ -40,7 +44,11 @@
         "a": "Autotutela é controle dos próprios atos.",
         "c": "Continuidade diz respeito à prestação do serviço.",
         "d": "Presunção de inocência não é o núcleo do favoritismo."
-      }
+      },
+      "section_ids": [
+        "d27-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-adm-1-2-q1",
@@ -58,7 +66,11 @@
         "a": "Não foi criada outra pessoa jurídica.",
         "b": "Não houve transferência a particular.",
         "c": "Coordenações são órgãos."
-      }
+      },
+      "section_ids": [
+        "d27-1-2"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-adm-1-2-q2",
@@ -76,7 +88,11 @@
         "b": "Departamento é órgão.",
         "c": "Coordenadoria é órgão interno.",
         "d": "Gabinete não é pessoa jurídica distinta."
-      }
+      },
+      "section_ids": [
+        "d27-1-2"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-adm-1-3-q1",
@@ -94,7 +110,11 @@
         "b": "Poder regular exige finalidade pública.",
         "c": "Delegação não legitima perseguição.",
         "d": "O vício é de finalidade."
-      }
+      },
+      "section_ids": [
+        "d27-1-3"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-adm-1-3-q2",
@@ -112,6 +132,82 @@
         "a": "Revogação retira ato válido por mérito.",
         "c": "Não houve repartição entre entidades.",
         "d": "Não se trata de edição de regulamento."
+      },
+      "section_ids": [
+        "d27-1-3"
+      ],
+      "difficulty": "básica"
+    },
+    {
+      "id": "ima-adm-d27-21-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma licença administrativa foi regularmente emitida, mas lei exige publicação para produzir efeitos. Antes da publicação, qual afirmação é adequada?",
+      "options": {
+        "a": "O ato é necessariamente inexistente.",
+        "b": "O ato é necessariamente inválido.",
+        "c": "O ato pode ser existente e válido, mas ainda ineficaz.",
+        "d": "O ato deve ser revogado por ilegalidade.",
+        "e": "A publicação convalida automaticamente todo vício."
+      },
+      "correct": "c",
+      "explanation": "Existência, validade e eficácia são planos diferentes. A publicação pode ser condição de eficácia de ato já formado e válido.",
+      "distractors": {
+        "a": "O ato foi formado.",
+        "b": "A ausência de eficácia não implica invalidade.",
+        "d": "Revogação não é medida de ilegalidade.",
+        "e": "Publicação não sana automaticamente vícios."
+      }
+    },
+    {
+      "id": "ima-adm-d27-22-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Na Administração federal, um ato possui vício sanável de competência não exclusiva. A correção não prejudica terceiros nem o interesse público. Qual providência é juridicamente possível segundo a Lei 9.784/1999?",
+      "options": {
+        "a": "Convalidação pela Administração.",
+        "b": "Revogação obrigatória por ilegalidade.",
+        "c": "Convalidação judicial por conveniência.",
+        "d": "Anulação obrigatória sem examinar sanabilidade.",
+        "e": "Manutenção automática do ato sem correção."
+      },
+      "correct": "a",
+      "explanation": "O art. 55 admite convalidar defeitos sanáveis sem lesão ao interesse público nem prejuízo a terceiros.",
+      "distractors": {
+        "b": "Revogação é mérito de ato válido.",
+        "c": "Judiciário não convalida por conveniência administrativa.",
+        "d": "A lei admite convalidação nas condições descritas.",
+        "e": "O vício precisa ser tratado, não ignorado."
+      }
+    },
+    {
+      "id": "ima-adm-d27-23-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em processo administrativo federal sancionador, a decisão usa fato novo decisivo sem dar ao interessado oportunidade de manifestação, embora o rito exija essa oportunidade. Qual garantia é diretamente comprometida?",
+      "options": {
+        "a": "Autotutela.",
+        "b": "Presunção de legitimidade.",
+        "c": "Contraditório e ampla defesa.",
+        "d": "Descentralização administrativa.",
+        "e": "Autoexecutoriedade."
+      },
+      "correct": "c",
+      "explanation": "A possibilidade efetiva de conhecer e contestar os elementos relevantes é componente do contraditório e da ampla defesa.",
+      "distractors": {
+        "a": "Autotutela trata do controle dos próprios atos.",
+        "b": "Presunção relativa não elimina defesa.",
+        "d": "Descentralização trata da distribuição entre pessoas.",
+        "e": "Autoexecutoriedade não substitui devido processo."
       }
     }
   ]
