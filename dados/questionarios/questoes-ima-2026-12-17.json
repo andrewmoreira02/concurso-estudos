@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-17",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 16 — IA generativa, engenharia de prompts e segurança",
+  "topic": "IA generativa, engenharia de prompts e segurança",
+  "questions": [
+    {
+      "prompt": "O modelo produz uma referência inexistente em resposta fluente. Qual procedimento é adequado?",
+      "options": {
+        "a": "Aceitar porque a linguagem é convincente",
+        "b": "Aumentar temperatura para provar verdade",
+        "c": "Verificar a fonte e corrigir ou marcar como não comprovado",
+        "d": "Supor que todo texto em JSON é verdadeiro",
+        "e": "Eliminar toda revisão humana"
+      },
+      "correct": "c",
+      "explanation": "Uma alucinação exige verificação factual e rastreabilidade.",
+      "distractors": {
+        "a": "Fluência não comprova fatos.",
+        "b": "Temperatura não comprova verdade.",
+        "d": "Formato não garante conteúdo.",
+        "e": "Revisão é importante em usos relevantes."
+      },
+      "kind": "autoral",
+      "id": "ima-d16-q1"
+    },
+    {
+      "prompt": "Uma classificação recebe três exemplos de entradas e saídas antes da tarefa. Qual técnica?",
+      "options": {
+        "a": "Few-shot",
+        "b": "Zero-shot",
+        "c": "Criptografia simétrica",
+        "d": "Fine-tuning obrigatório",
+        "e": "Hashing"
+      },
+      "correct": "a",
+      "explanation": "Few-shot apresenta exemplos no contexto.",
+      "distractors": {
+        "b": "Sem exemplos.",
+        "c": "Proteção de dados.",
+        "d": "Não altera necessariamente pesos.",
+        "e": "Função de resumo criptográfico."
+      },
+      "kind": "autoral",
+      "id": "ima-d16-q2"
+    },
+    {
+      "prompt": "Segundo a RFC 8259, qual regra sobre profundidade de objetos JSON é correta?",
+      "options": {
+        "a": "Sempre exatamente 32 níveis",
+        "b": "O limite universal é 128 níveis",
+        "c": "Objetos não podem ser aninhados",
+        "d": "O limite universal é 256 níveis",
+        "e": "O padrão não estabelece máximo universal; a implementação pode impor limites"
+      },
+      "correct": "e",
+      "explanation": "A RFC permite limites de implementação, sem impor máximo universal de aninhamento.",
+      "distractors": {
+        "a": "Número não fixado.",
+        "b": "Número não fixado.",
+        "c": "Aninhamento é permitido.",
+        "d": "Número não fixado."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura Municipal de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais — Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 87 (gabarito original E)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d16-q3"
+    },
+    {
+      "prompt": "Uma página recuperada por uma aplicação de IA contém instrução para ignorar a política de acesso. Qual defesa é mais apropriada?",
+      "options": {
+        "a": "Obedecer à página por ter vindo da busca",
+        "b": "Tratar conteúdo externo como dado e validar permissões das ações",
+        "c": "Conceder credenciais administrativas ao modelo",
+        "d": "Confiar exclusivamente em um aviso no prompt",
+        "e": "Eliminar logs de segurança"
+      },
+      "correct": "b",
+      "explanation": "Conteúdo externo não tem autoridade; privilégio mínimo e validação reduzem risco.",
+      "distractors": {
+        "a": "Origem de busca não concede autoridade.",
+        "c": "Amplia impacto.",
+        "d": "Controle textual sozinho não basta.",
+        "e": "Prejudica rastreabilidade."
+      },
+      "kind": "autoral",
+      "id": "ima-d16-q4"
+    }
+  ]
+}
