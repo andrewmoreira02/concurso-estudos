@@ -95,15 +95,13 @@
             "JWT confundia a serialização JWS com o formato completo e não distinguia JWE",
             "Precisão de validação e segurança OAuth/JWT"
           ],
-          "note": "Seis subseções e quatro questões revisadas; RFC 9700, RFC 8725 e OWASP conferidos. Gerador CI e Pages aprovados. Artefato oficial 15969235959 validado localmente: Chromium em cinco larguras, sem overflow; navegação Próxima marca só origem, desmarcação reversível e correção de bloco em fixture isolada com armazenamento simulado. Gerador --check e orçamento curricular aprovados. Bateria global CI mobile e navegação em execução, independente da validação direcionada da aula; conferir resultado e corrigir se surgir falha.",
+          "note": "Seis subseções e quatro questões revisadas; RFC 9700, RFC 8725 e OWASP conferidos. Gerador CI e Pages aprovados. Artefato oficial 15969235959 validado localmente: Chromium em cinco larguras, sem overflow; navegação Próxima marca só origem, desmarcação reversível e correção de bloco em fixture isolada com armazenamento simulado. Gerador --check e orçamento curricular aprovados. Bateria global CI mobile e navegação em execução, independente da validação direcionada da aula; conferir resultado e corrigir se surgir falha. Bateria global posteriormente confirmada com sucesso.",
           "commits": [
             "1f6eb51e856c0a62b4e726984b869c30ca184819"
           ],
           "runs": [
             47605366932,
-            47605366290
-          ],
-          "pending_global_runs": [
+            47605366290,
             47605366902,
             47605367006
           ]
@@ -140,10 +138,33 @@
       ]
     },
     "ima-2026-11-28": {
-      "count": 0,
+      "count": 1,
       "initial_order": 5,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "status": "melhorada",
+          "findings": [
+            "Deveres constitucionais e competência legislativa",
+            "Atuação supletiva e subsidiária",
+            "Princípio acrescentado pela Lei 15.512/2026",
+            "Responsabilidade civil ambiental, SISNAMA e instrumentos da PNMA"
+          ],
+          "note": "Seis subseções e seis questões conferidas. Fontes oficiais atualizadas. Gerador CI e Pages aprovados; Chromium em cinco larguras sobre artefato oficial 15969112162, leitura e quiz em fixture isolada aprovados. Gerador --check e orçamento curricular aprovados. Bateria global em andamento; acompanhar eventual regressão.",
+          "commits": [
+            "d64336ab355c5c68cbd0d81ef09a01aa768eeaec"
+          ],
+          "runs": [
+            47605915491,
+            47605914909
+          ],
+          "pending_global_runs": [
+            47605915490,
+            47605915502
+          ]
+        }
+      ]
     },
     "ima-2026-11-29": {
       "count": 0,
