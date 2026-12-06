@@ -1820,42 +1820,6 @@
         "reserved_at": "2026-12-06T19:01:00.000Z",
         "expires_at": "2026-12-06T21:01:00.000Z",
         "status": "reserved"
-      },
-      "ima-2027-01-07": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "reserved_at": "2026-12-06T19:02:45.215Z",
-        "expires_at": "2026-12-06T21:02:45.215Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-08": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "reserved_at": "2026-12-06T19:02:45.215Z",
-        "expires_at": "2026-12-06T21:02:45.215Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-09": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "reserved_at": "2026-12-06T19:02:45.215Z",
-        "expires_at": "2026-12-06T21:02:45.215Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-11": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "reserved_at": "2026-12-06T19:02:45.215Z",
-        "expires_at": "2026-12-06T21:02:45.215Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-12": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "reserved_at": "2026-12-06T19:02:45.215Z",
-        "expires_at": "2026-12-06T21:02:45.215Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "reserved_at": "2026-12-06T19:04:03.352Z",
-        "expires_at": "2026-12-06T21:04:03.352Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -2301,6 +2265,136 @@
         ],
         "deploy_run": 47676453819,
         "artifact_id": 15998842146
+      },
+      "ima-2027-01-07": {
+        "execution_id": "audit-20261206-1601-e4b91ac72f",
+        "at": "2026-12-06T19:08:27.836Z",
+        "status": "revisao_preliminar_sem_publicacao",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 4,
+        "findings": [
+          "BPMN: OR ativa ramos condicionais, XOR escolhe um, AND ativa todos; mensagem versus temporizador e sinal; contexto delimitado DDD; retry com idempotência após timeout.",
+          "Gabaritos existentes C B D A; novos casos propostos: OR (C), mensagem/temporizador (B), bounded context (D), chave de idempotência (A)."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "pending": [
+          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
+          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
+          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+        ],
+        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+      },
+      "ima-2027-01-08": {
+        "execution_id": "audit-20261206-1601-e4b91ac72f",
+        "at": "2026-12-06T19:08:27.836Z",
+        "status": "revisao_preliminar_sem_publicacao",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 4,
+        "findings": [
+          "FK obrigatória NOT NULL no lado N; COUNT(v.id) em LEFT JOIN para 2 e 0; trigger transacional e rollback; índice B-tree composto (unidade_id,data).",
+          "Gabaritos existentes C B D A; novas questões C B D A; duas adaptações FURB Q55 e Q80 conferidas no caderno e gabarito oficial TI bloco 02, ambas originais A."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "pending": [
+          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
+          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
+          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+        ],
+        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+      },
+      "ima-2027-01-09": {
+        "execution_id": "audit-20261206-1601-e4b91ac72f",
+        "at": "2026-12-06T19:08:27.836Z",
+        "status": "revisao_preliminar_sem_publicacao",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 4,
+        "findings": [
+          "PATCH incremental não idempotente; streaming gRPC servidor (1 requisição, várias respostas); deduplicar ID na transação do efeito antes do ack; compensação saga.",
+          "Gabaritos existentes B C A D; novos casos C B D A."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "pending": [
+          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
+          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
+          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+        ],
+        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+      },
+      "ima-2027-01-11": {
+        "execution_id": "audit-20261206-1601-e4b91ac72f",
+        "at": "2026-12-06T19:08:27.836Z",
+        "status": "revisao_preliminar_sem_publicacao",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 4,
+        "findings": [
+          "Disponibilidade 980/1000=98%; caminho crítico max(3,5)+2=7 dias; renegociar Sprint Backlog preservando Sprint Goal e qualidade; Lei de Little 12/3=4 semanas.",
+          "Gabaritos existentes A D B C; novos casos C B D A; falta questão sobre escopo/prazo/custo."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "pending": [
+          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
+          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
+          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+        ],
+        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+      },
+      "ima-2027-01-12": {
+        "execution_id": "audit-20261206-1601-e4b91ac72f",
+        "at": "2026-12-06T19:08:27.836Z",
+        "status": "revisao_preliminar_sem_publicacao",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 4,
+        "findings": [
+          "Hiato: saída, rainha, feiura; hífen antissocial, micro-ondas, autoescola; composição por aglutinação planalto; anterioridade havia concluído.",
+          "Gabaritos existentes D C A E; novos casos C B D A; formação de palavras não tinha questão específica."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "pending": [
+          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
+          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
+          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+        ],
+        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
       }
     },
     "completed": {
