@@ -26,7 +26,11 @@
               "paragraphs": [
                 "Data Lake armazena dados variados, frequentemente em armazenamento de objetos. Data Warehouse é voltado a análise estruturada. Lakehouse combina armazenamento aberto típico de lake com recursos de gerenciamento e consulta analítica; não é sinônimo de uma pasta de arquivos.",
                 "Parquet é formato de arquivo colunar, eficiente para projeção de colunas e compressão. Não é banco de dados nem protocolo de mensageria. Delta Lake acrescenta uma camada de metadados e log de transações sobre arquivos de dados, permitindo versões de tabelas e operações consistentes conforme a implementação.",
-                "Particionamento por data pode reduzir leitura quando filtros se alinham; muitos arquivos pequenos prejudicam desempenho. Políticas de retenção, compactação e controle de acesso são indispensáveis."
+                "Particionamento por data pode reduzir leitura quando filtros se alinham; muitos arquivos pequenos prejudicam desempenho. Políticas de retenção, compactação e controle de acesso são indispensáveis.",
+                {
+                  "term": "Formatos e tabelas",
+                  "text": "Parquet organiza dados em colunas dentro de grupos de linhas; metadados podem permitir evitar leitura irrelevante. Delta Lake utiliza log transacional e snapshots; time travel depende da retenção dos arquivos e metadados. Parquet isolado não implementa transações de tabela."
+                }
               ]
             },
             {
@@ -81,7 +85,11 @@
               "paragraphs": [
                 "ETL extrai, transforma antes de carregar o destino; ELT extrai, carrega e transforma no destino analítico. A escolha depende de capacidade computacional, sensibilidade e governança; dados brutos não devem ser expostos sem necessidade.",
                 "Pipelines devem ser idempotentes: repetir o processamento do mesmo lote sem duplicar efeitos indevidos. Chaves de negócio e upsert, checkpoints ou substituição atômica de partições ajudam. Controle qualidade por completude, unicidade, validade, consistência e atualidade.",
-                "Linhagem registra origens, transformações e destinos; catálogo descreve o significado e proprietário. Monitoramento detecta atrasos e falhas. Dados sensíveis devem ser protegidos em todas as camadas."
+                "Linhagem registra origens, transformações e destinos; catálogo descreve o significado e proprietário. Monitoramento detecta atrasos e falhas. Dados sensíveis devem ser protegidos em todas as camadas.",
+                {
+                  "term": "Idempotência",
+                  "text": "Deduplicar um lote não torna sua carga idempotente: se uma gravação append for repetida depois de falha, pode inserir novamente as mesmas linhas. Merge/upsert com chaves estáveis ou substituição atômica da partição do lote são estratégias para obter o mesmo efeito lógico na reexecução."
+                }
               ]
             },
             {
@@ -118,9 +126,13 @@
             {
               "type": "text",
               "paragraphs": [
-                "Airflow é orquestrador de fluxos de trabalho, não engine analítico principal. Uma DAG representa tarefas e dependências dirigidas sem ciclos. Scheduler planeja execuções; workers/executor executam tarefas conforme configuração.",
+                "Airflow é orquestrador de fluxos de trabalho, não engine analítico principal. Uma DAG representa tarefas e dependências dirigidas sem ciclos. Scheduler planeja execuções; o executor coordena onde as instâncias de tarefa são executadas; workers ou processos executam as tarefas conforme configuração.",
                 "Tarefas podem ter retries e backfill de intervalos históricos. Defina intervalos de dados e parâmetros reproduzíveis; evite depender da hora atual de forma imprevisível. Uma tarefa deve ser idempotente porque reexecuções ocorrem.",
-                "Uma DAG pode acionar jobs SQL ou Spark e validações, mantendo responsabilidades separadas. Evite transportar grandes conjuntos de dados em mensagens pequenas de controle."
+                "Uma DAG pode acionar jobs SQL ou Spark e validações, mantendo responsabilidades separadas. Evite transportar grandes conjuntos de dados em mensagens pequenas de controle.",
+                {
+                  "term": "Orquestração",
+                  "text": "No Airflow, XCom transmite pequenas informações serializáveis, como URI ou identificador do lote. Não é a forma recomendada de transportar DataFrames grandes. Use intervalo lógico da execução para tornar cargas reproduzíveis e backfill para processar períodos históricos."
+                }
               ]
             },
             {
@@ -152,8 +164,8 @@
               "type": "example",
               "situation": "Pipeline diário falha na validação de um lote.",
               "steps": [
-                "Extract e load de staging terminam.",
-                "Validação identifica dados inválidos e falha; publicação não executa.",
+                "A extração e o registro do lote na área de staging terminam.",
+                "A validação identifica dados inválidos e falha; transformação e publicação dependentes não executam.",
                 "Após corrigir fonte, reexecute a tarefa e publique somente se validar."
               ],
               "conclusion": "Dependência condiciona execução e reduz publicação de dados inválidos."
@@ -178,7 +190,11 @@
               "paragraphs": [
                 "Batch processa conjuntos em intervalos definidos; streaming processa eventos continuamente ou em microbatches. Spark é motor distribuído de processamento; DataFrames oferecem transformações e execução otimizada. Kafka é plataforma distribuída de eventos com tópicos, partições e offsets.",
                 "Kafka garante ordenação dentro de uma partição, não ordem global automática entre todas. Consumidores de um grupo dividem partições; offsets registram posição de consumo. Retenção permite reler eventos dentro do prazo configurado.",
-                "Processamento de eventos pode enfrentar atraso, duplicação e eventos fora de ordem. Checkpoints, chaves de deduplicação e semântica de entrega precisam ser escolhidos; exactly-once não é garantia universal de todo sistema externo."
+                "Processamento de eventos pode enfrentar atraso, duplicação e eventos fora de ordem. Checkpoints, chaves de deduplicação e semântica de entrega precisam ser escolhidos; exactly-once não é garantia universal de todo sistema externo.",
+                {
+                  "term": "Processamento distribuído",
+                  "text": "Mensagens Kafka de mesma chave podem ser direcionadas à mesma partição, conforme particionador; não há ordem global automática. No Spark Structured Streaming, checkpoints e microbatches permitem recuperação, mas efeito exatamente uma vez depende da fonte, do destino, da configuração e de idempotência/transações. Watermark ajuda a limitar estado e tratar eventos tardios; não promete aceitar todo evento tardio."
+                }
               ]
             },
             {
@@ -224,11 +240,15 @@
     {
       "label": "Apache Parquet",
       "url": "https://parquet.apache.org/docs/"
+    },
+    {
+      "label": "Apache Airflow — XComs",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/concepts/xcoms.html"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questões da aula — 8 itens (8 autorais)",
       "href": "questoes-ima-2026-12-22.html"
     }
   ]

@@ -895,12 +895,6 @@
         "reserved_at": "2026-12-06T16:26:00.000Z",
         "expires_at": "2026-12-06T18:26:00.000Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
-        "reserved_at": "2026-12-06T16:28:08.841Z",
-        "expires_at": "2026-12-06T18:28:08.841Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -1441,6 +1435,41 @@
         "adapted": 0,
         "autoral": 8,
         "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
+        "pending": [
+          "CI e orçamento curricular",
+          "Mobile, navegação/quiz e deploy",
+          "Cobertura semântica global"
+        ],
+        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
+      },
+      "ima-2026-12-22": {
+        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
+        "at": "2026-12-06T16:34:46.219Z",
+        "status": "aguardando_validacao",
+        "base_commit": "779930bb835e9f9640ab1f590aae4c4f20934eaa",
+        "section_map": {
+          "d20-1-1": [
+            "ima-d20-q1",
+            "ima-d20-audit-1-v1"
+          ],
+          "d20-1-2": [
+            "ima-d20-q2",
+            "ima-d20-audit-2-v1"
+          ],
+          "d20-2-1": [
+            "ima-d20-q3",
+            "ima-d20-audit-3-v1"
+          ],
+          "d20-2-2": [
+            "ima-d20-q4",
+            "ima-d20-audit-4-v1"
+          ]
+        },
+        "questions_before": 4,
+        "questions_after": 8,
+        "adapted": 0,
+        "autoral": 8,
+        "source_search": "Pesquisa de provas FURB e caderno/gabarito Florianópolis 2025 sem equivalentes validados para os novos objetivos; itens novos autorais.",
         "pending": [
           "CI e orçamento curricular",
           "Mobile, navegação/quiz e deploy",

@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d20-q4"
+    },
+    {
+      "id": "ima-d20-audit-1-v1",
+      "prompt": "Uma equipe quer publicar atualizações sobre arquivos colunares sem leitores enxergarem estado intermediário e consultar versões anteriores dentro da retenção. Qual solução é apropriada?",
+      "options": {
+        "a": "Compactação Parquet isolada",
+        "b": "Delta Lake com log transacional e retenção adequada",
+        "c": "Kafka sem tabela",
+        "d": "Airflow sem camada de dados",
+        "e": "Um CSV por execução"
+      },
+      "correct": "b",
+      "explanation": "Delta Lake oferece snapshots de tabela consistentes e histórico sujeito à retenção.",
+      "distractors": {
+        "a": "Formato físico não fornece transação de tabela.",
+        "c": "Kafka é log de eventos.",
+        "d": "Orquestração não fornece atomicidade de tabela.",
+        "e": "CSV não fornece snapshots transacionais."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d20-audit-2-v1",
+      "prompt": "Um lote de 950 registros válidos é gravado por append; o job falha após a escrita e antes de marcar sucesso. Qual alteração permite retry sem duplicar linhas?",
+      "options": {
+        "a": "Aumentar retries sem alterar escrita",
+        "b": "Apagar log de execução",
+        "c": "Deduplicar apenas o arquivo de entrada",
+        "d": "Usar upsert por chave estável ou substituir atomicamente a partição do lote",
+        "e": "Alterar fuso horário"
+      },
+      "correct": "d",
+      "explanation": "A escrita deve reconhecer efeitos já aplicados ou substituir o mesmo conjunto.",
+      "distractors": {
+        "a": "Append pode repetir efeitos.",
+        "b": "Apagar logs não evita duplicação.",
+        "c": "A segunda tentativa ainda pode inserir 950 linhas.",
+        "e": "Fuso não torna a operação idempotente."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d20-audit-3-v1",
+      "prompt": "Duas tarefas Airflow precisam compartilhar DataFrame de 5 GB. Qual desenho é recomendado?",
+      "options": {
+        "a": "Persistir em armazenamento adequado e passar URI via XCom",
+        "b": "Enviar 5 GB por XCom padrão",
+        "c": "Guardar DataFrame em variável de ambiente",
+        "d": "Transformar DAG em ciclo",
+        "e": "Enviar o conjunto como log"
+      },
+      "correct": "a",
+      "explanation": "XCom atende pequenos dados de controle; armazenamento externo atende o volume e facilita recuperação.",
+      "distractors": {
+        "b": "Volume elevado sobrecarrega metadados.",
+        "c": "Variáveis de ambiente não servem para esse volume.",
+        "d": "DAG deve ser acíclica.",
+        "e": "Logs não são canal de transporte adequado."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-d20-audit-4-v1",
+      "prompt": "Kafka/Spark grava em serviço externo com inserção não idempotente. Após retry, qual afirmação é correta?",
+      "options": {
+        "a": "Checkpoint sozinho garante efeito exatamente uma vez em qualquer serviço",
+        "b": "Kafka garante ordem global do tópico",
+        "c": "Podem ocorrer efeitos duplicados; é necessário controle idempotente ou transacional no destino",
+        "d": "Mais consumidores eliminam duplicações",
+        "e": "É necessário abandonar offsets"
+      },
+      "correct": "c",
+      "explanation": "A semântica ponta a ponta depende do destino. Retry de escrita não idempotente pode repetir efeitos.",
+      "distractors": {
+        "a": "Checkpoint não controla atomicidade de todo destino.",
+        "b": "Ordenação é por partição.",
+        "d": "Paralelismo não resolve repetição.",
+        "e": "Offsets ajudam na recuperação."
+      },
+      "kind": "autoral"
     }
   ]
 }
