@@ -595,3 +595,8 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 - Aula 01 concluída: gerador, mobile e navegação aprovados (runs 47603439108, 47603439077, 47603439099), implantação Pages confirmada (47604300237), contador 0→1. Registro no commit 97976720d86c826c0f68dd26a8bdfe73f61d28c4.
 - Aula 02: corrigidas inconsistências de JOIN e DER, exemplos e restrições relacionais no JSON e HTML, seis IDs mantidos; cinco questões conferidas. Commit 671a5f0bb16cd10d8ffec8d91a05db14b5c7e76e. Gerador e Pages aprovados (47604567009, 47604566335); mobile e navegação em execução (47604567000, 47604567016). Retomar a aula 02 e incrementar só após confirmação; não iniciar a 03 enquanto pendente.
 - Matriz: 220 vínculos em 46 arquivos/âncoras existentes no commit de referência; 66 grupos declarados desenvolvidos. Sem certificação semântica atômica. Portal FURB e Anexo V revisitados em 06/12, sem nova errata localizada. Nenhum progresso pessoal foi alterado ou publicado.
+
+
+## 06/12/2026 — Conclusão das auditorias 02 e 03
+- Aula 02: os quatro workflows do commit 671a5f0bb16cd10d8ffec8d91a05db14b5c7e76e terminaram com sucesso; contador 0→1 (bd1629c614560a6cfe7d61b0cbfd9154598ae286).
+- Aula 03: seis subseções e quatro questões revisadas; exemplos e PKCE/JWT atualizados, RFCs 9700/8725 acrescentadas. Gerador e Pages aprovados; Chromium sobre artefato oficial em 320, 360, 390, 430 e 768px sem overflow, Próxima/Lido e correção de bloco testados com armazenamento de teste. Contador 0→1 por aceite direcionado comprovado. Bateria global 47605366902/47605367006 ainda em execução; verificar e corrigir eventual regressão. Sem dados pessoais alterados.

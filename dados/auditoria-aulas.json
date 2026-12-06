@@ -82,10 +82,33 @@
       ]
     },
     "ima-2026-11-26": {
-      "count": 0,
+      "count": 1,
       "initial_order": 3,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "status": "melhorada",
+          "findings": [
+            "Exemplos genéricos",
+            "Texto PKCE concatenado",
+            "JWT confundia a serialização JWS com o formato completo e não distinguia JWE",
+            "Precisão de validação e segurança OAuth/JWT"
+          ],
+          "note": "Seis subseções e quatro questões revisadas; RFC 9700, RFC 8725 e OWASP conferidos. Gerador CI e Pages aprovados. Artefato oficial 15969235959 validado localmente: Chromium em cinco larguras, sem overflow; navegação Próxima marca só origem, desmarcação reversível e correção de bloco em fixture isolada com armazenamento simulado. Gerador --check e orçamento curricular aprovados. Bateria global CI mobile e navegação em execução, independente da validação direcionada da aula; conferir resultado e corrigir se surgir falha.",
+          "commits": [
+            "1f6eb51e856c0a62b4e726984b869c30ca184819"
+          ],
+          "runs": [
+            47605366932,
+            47605366290
+          ],
+          "pending_global_runs": [
+            47605366902,
+            47605367006
+          ]
+        }
+      ]
     },
     "ima-2026-11-27": {
       "count": 0,
