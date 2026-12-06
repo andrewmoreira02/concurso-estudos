@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-14",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 13 — Spring Boot, Hibernate, segurança e testes Java",
+  "topic": "Spring Boot, Hibernate, segurança e testes Java",
+  "questions": [
+    {
+      "prompt": "Qual componente fornece implementação concreta de ORM para a especificação JPA?",
+      "options": {
+        "a": "Maven",
+        "b": "JUnit",
+        "c": "Hibernate",
+        "d": "Mockito",
+        "e": "Spring MVC"
+      },
+      "correct": "c",
+      "explanation": "Hibernate implementa JPA e realiza mapeamento ORM.",
+      "distractors": {
+        "a": "Automação de build.",
+        "b": "Framework de testes.",
+        "d": "Mocks de colaboradores.",
+        "e": "Camada web."
+      },
+      "kind": "autoral",
+      "id": "ima-d13-q1"
+    },
+    {
+      "prompt": "Uma consulta retorna 12 entidades e cada uma provoca uma nova consulta de associação, sem cache. Quantas consultas?",
+      "options": {
+        "a": "12",
+        "b": "13",
+        "c": "1",
+        "d": "24",
+        "e": "0"
+      },
+      "correct": "b",
+      "explanation": "Uma inicial mais 12 adicionais = 13.",
+      "distractors": {
+        "a": "Ignora a consulta inicial.",
+        "c": "Ignora associações.",
+        "d": "Não há duas adicionais por entidade.",
+        "e": "Houve acesso ao banco."
+      },
+      "kind": "autoral",
+      "id": "ima-d13-q2"
+    },
+    {
+      "prompt": "Uma credencial válida não dá acesso ao recurso solicitado. Qual código usual representa recusa por autorização?",
+      "options": {
+        "a": "201",
+        "b": "302",
+        "c": "500",
+        "d": "403",
+        "e": "204"
+      },
+      "correct": "d",
+      "explanation": "403 expressa recusa de acesso; 401 normalmente indica falta ou invalidade de credencial.",
+      "distractors": {
+        "a": "Criação.",
+        "b": "Redirecionamento.",
+        "c": "Erro interno.",
+        "e": "Sucesso sem corpo."
+      },
+      "kind": "autoral",
+      "id": "ima-d13-q3"
+    },
+    {
+      "prompt": "Qual uso distingue Mockito de JUnit?",
+      "options": {
+        "a": "Configurar respostas de um repositório simulado",
+        "b": "Gerar SQL no Hibernate",
+        "c": "Empacotar JAR",
+        "d": "Configurar TLS",
+        "e": "Criar índice relacional"
+      },
+      "correct": "a",
+      "explanation": "Mockito permite definir comportamento e verificar interações de mocks.",
+      "distractors": {
+        "b": "ORM.",
+        "c": "Build.",
+        "d": "Segurança de transporte.",
+        "e": "Banco de dados."
+      },
+      "kind": "autoral",
+      "id": "ima-d13-q4"
+    }
+  ]
+}
