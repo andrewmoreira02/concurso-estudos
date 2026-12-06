@@ -22,7 +22,11 @@
         "a": "Inverte identidade e igualdade.",
         "c": "equals é verdadeiro.",
         "d": "new cria objetos distintos."
-      }
+      },
+      "section_ids": [
+        "d09-1-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-java-1-q2",
@@ -40,7 +44,11 @@
         "a": "Sequência.",
         "b": "Processamento.",
         "d": "Execução."
-      }
+      },
+      "section_ids": [
+        "d09-1-2"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-java-2-q1",
@@ -58,7 +66,11 @@
         "b": "Terminal.",
         "c": "Terminal em streams numéricas.",
         "d": "Terminal."
-      }
+      },
+      "section_ids": [
+        "d09-2-1"
+      ],
+      "difficulty": "básica"
     },
     {
       "id": "ima-java-2-q2",
@@ -76,6 +88,98 @@
         "a": "Incremento composto não atômico.",
         "b": "Conversão.",
         "c": "Atraso não sincroniza."
+      },
+      "section_ids": [
+        "d09-2-2"
+      ],
+      "difficulty": "básica"
+    },
+    {
+      "id": "ima-audit-09-1-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em Java 11, Optional<String> v = Optional.ofNullable(null). Qual é o valor de v.orElse(\"ausente\")?",
+      "options": {
+        "a": "null",
+        "b": "NullPointerException",
+        "c": "\"ausente\"",
+        "d": "Optional.empty como String"
+      },
+      "correct": "c",
+      "explanation": "ofNullable aceita null; orElse retorna o valor alternativo quando vazio.",
+      "distractors": {
+        "a": "A alternativa é usada.",
+        "b": "ofNullable não lança essa exceção por null.",
+        "d": "Optional.empty é o contêiner, não a String retornada."
+      }
+    },
+    {
+      "id": "ima-audit-09-2-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual operação é válida em List<? super Integer> destino?",
+      "options": {
+        "a": "destino.add(7)",
+        "b": "destino.add(3.5)",
+        "c": "String s = destino.get(0)",
+        "d": "Integer i = destino.get(0) sem cast"
+      },
+      "correct": "a",
+      "explanation": "O limite inferior permite inserir Integer, e a leitura garante Object.",
+      "distractors": {
+        "b": "Double não é Integer.",
+        "c": "String não é garantida.",
+        "d": "A lista pode ser List<Object>."
+      }
+    },
+    {
+      "id": "ima-audit-09-3-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual resultado de List.of(2, 4, 6).stream().reduce(0, Integer::sum)?",
+      "options": {
+        "a": "0",
+        "b": "6",
+        "c": "12",
+        "d": "Erro: referência a método não pode ser usada em reduce"
+      },
+      "correct": "c",
+      "explanation": "A redução soma 0+2+4+6 = 12.",
+      "distractors": {
+        "a": "0 é identidade inicial.",
+        "b": "6 é apenas último termo.",
+        "d": "Integer::sum é compatível com operação binária."
+      }
+    },
+    {
+      "id": "ima-audit-09-4-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Duas threads executam contador++ uma vez cada em volatile int inicialmente zero. Qual afirmação é correta?",
+      "options": {
+        "a": "O resultado necessariamente é 2",
+        "b": "Pode ocorrer perda de atualização e resultado 1",
+        "c": "volatile impede outra thread de ler",
+        "d": "Thread.sleep torna o incremento atômico"
+      },
+      "correct": "b",
+      "explanation": "Ler, somar e escrever são operações compostas; ambas podem ler 0.",
+      "distractors": {
+        "a": "Volatile não garante atomicidade composta.",
+        "c": "Volatile facilita visibilidade.",
+        "d": "Atrasar não garante atomicidade."
       }
     }
   ]

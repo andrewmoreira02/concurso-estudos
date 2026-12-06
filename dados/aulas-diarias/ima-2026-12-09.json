@@ -55,6 +55,12 @@
             {
               "type": "warning",
               "text": "Java não passa objetos por referência; copia referências por valor."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Optional<T> representa presença ou ausência de valor. Optional.ofNullable(null) produz Optional.empty; Optional.of(null) lança NullPointerException. orElse devolve alternativa se vazio; não torna o objeto interno imutável."
+              ]
             }
           ],
           "id": "d09-1-1"
@@ -102,6 +108,12 @@
                 "Se isso não for desejado, avalie putIfAbsent e regras de negócio."
               ],
               "conclusion": "Map expressa acesso por chave."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Generics são invariantes: List<Integer> não é List<Number>. List<? extends Number> permite ler Number mas não inserir valores não nulos de modo seguro; List<? super Integer> permite inserir Integer, mas a leitura só garante Object. List.of rejeita null e alterações estruturais."
+              ]
             }
           ],
           "id": "d09-1-2"
@@ -155,6 +167,12 @@
             {
               "type": "warning",
               "text": "Stream consumida não é reutilizável. parallelStream não garante ganho de desempenho."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Predicate<T> testa uma condição, Function<T,R> transforma, Supplier<T> fornece sem argumentos e Consumer<T> recebe sem retorno. Integer::sum pode substituir (a,b) -> a+b em reduce. Operações como findFirst retornam Optional em streams de objetos."
+              ]
             }
           ],
           "id": "d09-2-1"
@@ -210,6 +228,12 @@
             {
               "type": "warning",
               "text": "volatile int não torna contador++ atômico."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "AtomicInteger garante operações atômicas individuais, não torna uma sequência inteira uma transação. Use a mesma trava para proteger invariantes compartilhados. Future.get pode bloquear e lançar ExecutionException; shutdown impede novas submissões, mas permite terminar tarefas anteriormente aceitas."
+              ]
             }
           ],
           "id": "d09-2-2"
@@ -233,7 +257,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 4 questões autorais",
+      "label": "Questionário diário — 8 questões autorais",
       "href": "questoes-ima-2026-12-09.html"
     }
   ]
