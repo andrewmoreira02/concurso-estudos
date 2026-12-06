@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-08",
+  "date": "2027-01-08",
+  "title": "Aula 33 — SQL avançado: PostgreSQL, MySQL, DCL, rotinas e índices",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 de teoria e exemplos e 20 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-33-1",
+      "title": "Modelo físico e consultas",
+      "sections": [
+        {
+          "id": "d33-1-1",
+          "title": "Modelos conceitual, lógico e físico; PostgreSQL × MySQL",
+          "curriculum": {
+            "group": "TI-14",
+            "id": "postgres-mysql-modelo-fisico",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Modelo conceitual expressa entidades e relacionamentos do negócio; lógico transforma entidades em estruturas relacionais, chaves e dependências; físico escolhe tipos, índices, partições e armazenamento específicos. Normalização reduz redundância e anomalias; índice não é normalização.",
+                "PostgreSQL e MySQL são SGBDs relacionais com dialetos próprios. PostgreSQL oferece colunas identity, sequências e tipos como jsonb; MySQL usa AUTO_INCREMENT e tipo JSON. Transações, DDL, funções e comportamento de collations diferem por produto e versão. MySQL com InnoDB suporta ACID e MVCC.",
+                "Use tipos adequados: valor monetário exige precisão decimal, não ponto flutuante indiscriminado. Constraint UNIQUE protege chave candidata; FOREIGN KEY mantém integridade referencial; CHECK restringe valores conforme suporte e versão."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Comparativo de exemplos",
+              "headers": [
+                "Recurso",
+                "PostgreSQL",
+                "MySQL"
+              ],
+              "rows": [
+                [
+                  "ID automático",
+                  "GENERATED ... AS IDENTITY",
+                  "AUTO_INCREMENT"
+                ],
+                [
+                  "JSON",
+                  "JSON/JSONB",
+                  "JSON"
+                ],
+                [
+                  "Plano de consulta",
+                  "EXPLAIN",
+                  "EXPLAIN"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Modelar tabela de vistoria com identificador, data e custo estimado.",
+              "steps": [
+                "Conceitual: vistoria pertence a uma unidade.",
+                "Lógico: VISTORIA(id, unidade_id, data, custo), com FK para UNIDADE.",
+                "Físico: escolha identidade, DATE, DECIMAL e índices coerentes com consultas."
+              ],
+              "conclusion": "Separar níveis de modelagem evita vincular requisito de negócio ao dialeto cedo demais."
+            },
+            {
+              "type": "warning",
+              "text": "Não presuma que sintaxe e DDL transacional de PostgreSQL funcionam igual em MySQL."
+            }
+          ]
+        },
+        {
+          "id": "d33-1-2",
+          "title": "Subconsultas, agregações e DDL/DML/DCL",
+          "curriculum": {
+            "group": "TI-15",
+            "id": "sql-subconsultas-agregacao-dcl",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "DDL define estruturas (CREATE, ALTER, DROP); DML manipula dados (INSERT, UPDATE, DELETE e, em classificações amplas, SELECT); DCL controla privilégios (GRANT, REVOKE). TCL trata transações (COMMIT, ROLLBACK). Classificações didáticas podem separar SELECT em DQL; atenção à convenção da questão.",
+                "Subconsulta pode ser escalar, retornar conjunto ou ser correlacionada. EXISTS testa existência; IN compara pertencimento; NOT IN com NULL pode produzir UNKNOWN, por isso NOT EXISTS costuma ser mais adequado quando se deseja testar ausência de correspondência. GROUP BY agrega, HAVING filtra grupos; WHERE filtra linhas antes da agregação.",
+                "Menor privilégio: conceder SELECT em objeto específico a papel de consulta é melhor que acesso administrativo. Revogar privilégio não necessariamente elimina direitos herdados por outros papéis; confira permissões efetivas."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "SELECT u.id, u.nome\nFROM unidade u\nWHERE EXISTS (\n SELECT 1 FROM vistoria v\n WHERE v.unidade_id=u.id AND v.status='pendente'\n);\nGRANT SELECT ON unidade TO leitor;"
+            },
+            {
+              "type": "example",
+              "situation": "Listar unidades com pelo menos uma vistoria pendente, sem duplicar unidades.",
+              "steps": [
+                "Parta da tabela unidade.",
+                "Use EXISTS correlacionado pela chave da unidade e situação.",
+                "A subconsulta só testa presença; não multiplica linhas como um JOIN sem agregação."
+              ],
+              "conclusion": "EXISTS expressa intenção de existência."
+            },
+            {
+              "type": "warning",
+              "text": "NOT IN e NOT EXISTS não são equivalentes em presença de NULL sem análise."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-33-2",
+      "title": "Objetos, segurança e desempenho",
+      "sections": [
+        {
+          "id": "d33-2-1",
+          "title": "Views, triggers, stored procedures e funções",
+          "curriculum": {
+            "group": "TI-15",
+            "id": "views-triggers-procedures",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "View é consulta armazenada que oferece uma interface lógica; view comum não materializa resultado por definição. Materialized view armazena resultado e precisa de atualização conforme SGBD. Nem toda view é atualizável; acesso por view exige avaliar regras de segurança.",
+                "Trigger é acionado automaticamente por evento definido, como INSERT/UPDATE/DELETE; pode executar antes ou depois e por linha ou instrução conforme produto. Útil para invariantes/auditoria, mas lógica implícita pode dificultar depuração e desempenho.",
+                "Procedure é rotina chamada explicitamente; função retorna valor ou conjunto conforme SGBD. Controle de transação e sintaxe dependem do dialeto. Use constraints quando suficientes; rotina não substitui privilégio nem transação correta."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "CREATE VIEW v_vistorias_resumo AS\nSELECT id, status FROM vistoria;\nGRANT SELECT ON v_vistorias_resumo TO leitor;"
+            },
+            {
+              "type": "example",
+              "situation": "Relatório só deve expor identificador e situação, sem outros campos.",
+              "steps": [
+                "Crie view selecionando somente colunas necessárias.",
+                "Conceda acesso à view de acordo com política e verifique permissões da tabela subjacente.",
+                "Use trigger de auditoria somente se requisito justificar e teste rollback."
+              ],
+              "conclusion": "Objetos encapsulam consulta e comportamento; segurança deve ser testada."
+            },
+            {
+              "type": "warning",
+              "text": "View comum não é cópia física automática."
+            }
+          ]
+        },
+        {
+          "id": "d33-2-2",
+          "title": "Índices B-tree, hash, planos de execução e custo",
+          "curriculum": {
+            "group": "TI-15",
+            "id": "indices-btree-hash-planos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "B-tree mantém estrutura ordenada e costuma suportar igualdade, intervalos e ordenação. Hash favorece igualdade em implementações que o suportam; não mantém ordenação para intervalos. Índice textual especializado pode atender busca por termos, diferente de igualdade e prefixo.",
+                "Índices custam espaço e manutenção em escritas. Se consulta retorna grande parcela da tabela, varredura sequencial pode ser mais barata. Índice composto depende da ordem de colunas e do padrão de filtros. LIKE 'abc%' pode aproveitar B-tree conforme collation/operator class, enquanto '%abc%' geralmente exige outra estratégia.",
+                "EXPLAIN mostra plano estimado; EXPLAIN ANALYZE executa a consulta em produtos que o suportam, portanto cuidado com instruções que modificam dados. Compare estimativas, linhas reais, loops e custos; estatísticas desatualizadas prejudicam escolhas."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "CREATE INDEX idx_vistoria_data ON vistoria(data);\nEXPLAIN SELECT id FROM vistoria\nWHERE data >= '2026-01-01' AND data < '2026-02-01';"
+            },
+            {
+              "type": "example",
+              "situation": "Consulta filtra intervalo de datas de vistorias em tabela grande.",
+              "steps": [
+                "Escolha B-tree como candidato para intervalo de data.",
+                "Compare plano antes/depois e seletividade.",
+                "Considere custo de escrita e espaço; não mantenha índice redundante sem benefício."
+              ],
+              "conclusion": "Estrutura de acesso deve combinar com operador e carga."
+            },
+            {
+              "type": "warning",
+              "text": "Índice não garante ser escolhido pelo otimizador."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "PostgreSQL — SQL",
+      "url": "https://www.postgresql.org/docs/current/sql.html"
+    },
+    {
+      "label": "MySQL — reference manual",
+      "url": "https://dev.mysql.com/doc/refman/en/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-08.html"
+    }
+  ]
+}

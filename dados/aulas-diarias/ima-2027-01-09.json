@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-09",
+  "date": "2027-01-09",
+  "title": "Aula 34 — APIs RESTful, GraphQL, gRPC e arquitetura orientada a eventos",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 de teoria e exemplos e 20 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-34-1",
+      "title": "Contratos e protocolos",
+      "sections": [
+        {
+          "id": "d34-1-1",
+          "title": "RESTful: recursos, representação, métodos e semântica HTTP",
+          "curriculum": {
+            "group": "TI-20",
+            "id": "rest-contratos-semantica",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "REST é estilo arquitetural: recursos identificados, representações, interface uniforme, comunicação sem estado de sessão de aplicação entre requisições conforme restrições. HTTP é meio comum; JSON não define REST por si só.",
+                "GET é método seguro e idempotente na semântica HTTP; PUT e DELETE são idempotentes quanto ao efeito pretendido, embora respostas sucessivas possam diferir. POST não é idempotente por definição; pode implementar chave de idempotência. PATCH depende da operação definida.",
+                "Códigos: 200 sucesso, 201 criação, 204 sem conteúdo, 400 requisição inválida, 401 falta credencial válida, 403 recusa de autorização, 404 ausência/não revelação, 409 conflito. Controle autorização por recurso e valide entradas."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Semântica",
+              "headers": [
+                "Método",
+                "Seguro",
+                "Idempotente por semântica"
+              ],
+              "rows": [
+                [
+                  "GET",
+                  "Sim",
+                  "Sim"
+                ],
+                [
+                  "PUT",
+                  "Não",
+                  "Sim"
+                ],
+                [
+                  "DELETE",
+                  "Não",
+                  "Sim"
+                ],
+                [
+                  "POST",
+                  "Não",
+                  "Não por definição"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Cliente cria vistoria, recebe timeout e repete requisição.",
+              "steps": [
+                "POST pode ter criado a entidade antes do timeout.",
+                "Chave de idempotência e controle no servidor permitem reconhecer repetição.",
+                "Retorne contrato consistente e não duplique vistoria."
+              ],
+              "conclusion": "Idempotência não significa resposta textual sempre idêntica."
+            },
+            {
+              "type": "warning",
+              "text": "Não usar GET para alteração de estado intencional."
+            }
+          ]
+        },
+        {
+          "id": "d34-1-2",
+          "title": "GraphQL e gRPC: diferenças de contrato e transporte",
+          "curriculum": {
+            "group": "TI-20",
+            "id": "graphql-grpc-contratos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "GraphQL permite ao cliente declarar campos e relações necessários a partir de schema tipado. Query lê dados, mutation executa mudanças, subscription permite atualizações conforme implementação. Resolver obtém dados; uma chamada pode disparar múltiplas consultas, problema N+1.",
+                "gRPC usa contratos de serviço e mensagens, frequentemente Protocol Buffers e HTTP/2. Suporta RPC unária e streaming cliente, servidor ou bidirecional conforme implementação. Contrato tipado e geração de stubs favorecem integração; não elimina compatibilidade de versão.",
+                "GraphQL não é banco de dados nem mecanismo automático de autorização. Controle profundidade/custo da consulta, permissões por campo/recurso e observabilidade. gRPC exige considerar clientes, proxies e compatibilidade."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Comparativo",
+              "headers": [
+                "Abordagem",
+                "Contrato",
+                "Uso comum"
+              ],
+              "rows": [
+                [
+                  "REST",
+                  "Recursos e representações",
+                  "APIs HTTP"
+                ],
+                [
+                  "GraphQL",
+                  "Schema e seleção de campos",
+                  "Consultas flexíveis"
+                ],
+                [
+                  "gRPC",
+                  "Serviço e mensagens tipadas",
+                  "RPC e streaming"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Tela precisa apenas nome e situação de 20 licenças; serviço interno transmite fluxo de medições.",
+              "steps": [
+                "GraphQL permite pedir campos necessários ao frontend.",
+                "gRPC streaming pode atender fluxo interno quando cliente e infraestrutura suportarem.",
+                "REST pode ser opção simples para recursos e integrações públicas."
+              ],
+              "conclusion": "Escolha conforme contrato, padrão de acesso e ecossistema."
+            },
+            {
+              "type": "warning",
+              "text": "GraphQL não garante uma única consulta SQL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-34-2",
+      "title": "Eventos e confiabilidade",
+      "sections": [
+        {
+          "id": "d34-2-1",
+          "title": "Mensageria, filas, tópicos, eventos e consumidores",
+          "curriculum": {
+            "group": "TI-20",
+            "id": "mensageria-filas-topicos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Evento representa fato ocorrido; comando solicita ação. Mensageria desacopla produtor e consumidor temporalmente por infraestrutura de transporte. Fila distribui trabalho; publicação/assinatura permite diferentes consumidores receberem eventos conforme modelo.",
+                "Confirmação (ack) informa processamento conforme contrato; ausência de confirmação pode causar reentrega. At-most-once pode perder mensagem; at-least-once pode duplicar; exactly-once depende de escopo e garantias concretas, não rótulo universal.",
+                "Dead-letter queue recebe mensagens que não podem ser processadas após política definida. Retry com atraso e limite evita laço rápido. Monitore idade da fila, taxa de consumo e erros."
+              ]
+            },
+            {
+              "type": "flow",
+              "title": "Evento de domínio",
+              "steps": [
+                {
+                  "label": "Produtor",
+                  "detail": "Registra evento ocorrido"
+                },
+                {
+                  "label": "Broker",
+                  "detail": "Distribui conforme contrato"
+                },
+                {
+                  "label": "Consumidor",
+                  "detail": "Valida e processa"
+                },
+                {
+                  "label": "Ack",
+                  "detail": "Confirma após efeito conforme política"
+                }
+              ],
+              "explanation": [
+                "A reentrega é possível; consumidores devem tratar duplicatas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Serviço de licenças publica evento e dois serviços precisam processá-lo.",
+              "steps": [
+                "Notificação e análise usam assinaturas/grupos independentes.",
+                "Cada consumidor valida evento e aplica efeito idempotente.",
+                "Falha repetida segue retry controlado e tratamento de mensagem problemática."
+              ],
+              "conclusion": "Eventos permitem reações independentes, com tratamento explícito de entrega."
+            },
+            {
+              "type": "warning",
+              "text": "Ack antes de persistir efeito pode perder trabalho após falha."
+            }
+          ]
+        },
+        {
+          "id": "d34-2-2",
+          "title": "Idempotência, outbox, saga e consistência eventual",
+          "curriculum": {
+            "group": "TI-20",
+            "id": "outbox-idempotencia-saga",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Em arquitetura orientada a eventos, serviços podem atualizar estados em momentos distintos. Consistência eventual significa convergência sob condições e ausência de novas alterações, não ausência de regras ou garantia de tempo arbitrário.",
+                "Transactional outbox registra evento na mesma transação local da mudança de negócio; publicador posterior envia ao broker. Pode haver reenvio se falha ocorre entre envio e marcação, portanto consumidor precisa deduplicar ou tornar efeito idempotente.",
+                "Saga coordena processo com transações locais e ações compensatórias quando necessário. Compensação não é rollback universal de efeitos externos; desenhe estados, falhas e intervenção. Controle versão de eventos e compatibilidade de schema."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Cadastro é gravado e precisa publicar evento de criação, mas broker fica indisponível.",
+              "steps": [
+                "Grave cadastro e evento outbox na mesma transação local.",
+                "Worker tenta publicar posteriormente, com retry.",
+                "Consumidor guarda chave do evento e não repete efeito se houver duplicata."
+              ],
+              "conclusion": "Outbox reduz problema de gravação dupla, mas não elimina duplicação de entrega."
+            },
+            {
+              "type": "warning",
+              "text": "Não confundir consistência eventual com perda arbitrária de registros."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "GraphQL — especificação",
+      "url": "https://spec.graphql.org/"
+    },
+    {
+      "label": "gRPC — documentação",
+      "url": "https://grpc.io/docs/"
+    },
+    {
+      "label": "RFC 9110 — HTTP",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110"
+    },
+    {
+      "label": "RabbitMQ — confiabilidade",
+      "url": "https://www.rabbitmq.com/docs/reliability"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-09.html"
+    }
+  ]
+}

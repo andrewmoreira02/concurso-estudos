@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-13",
+  "date": "2027-01-13",
+  "title": "Aula 37 — Português: sintaxe, concordância, regência, crase e semântica",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Português",
+  "description": "Núcleo sugerido de 120 minutos: 110 de teoria e exemplos e 10 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-37-1",
+      "title": "Sintaxe e relações gramaticais",
+      "sections": [
+        {
+          "id": "d37-1-1",
+          "title": "Termos da oração, período composto e relações",
+          "curriculum": {
+            "group": "PT-06",
+            "id": "sintaxe-termos-periodo",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Sujeito relaciona-se à predicação, e predicado contém informação sobre ele ou ocorrência sem sujeito. Verbo transitivo direto pede complemento sem preposição exigida; indireto exige preposição; ligação conecta sujeito a predicativo. Objeto, complemento nominal e adjunto adnominal distinguem-se pela relação com verbo ou nome.",
+                "Período composto por coordenação combina orações sintaticamente independentes; subordinação integra oração à estrutura de outra. Substantivas exercem funções nominais; adjetivas caracterizam antecedente (restritivas delimitam, explicativas acrescentam explicação); adverbiais exprimem causa, condição, concessão, tempo, finalidade etc.",
+                "A pontuação pode alterar sentido. Restritiva sem vírgulas seleciona subconjunto; explicativa entre vírgulas atribui informação ao conjunto referido. Conectivos devem preservar relações lógicas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Compare 'Os técnicos que concluíram o curso receberam certificado' e 'Os técnicos, que concluíram o curso, receberam certificado'.",
+              "steps": [
+                "Sem vírgula, oração adjetiva restritiva: somente subsetor que concluiu.",
+                "Com vírgulas, explicativa: informação adicional sobre o conjunto referido.",
+                "A pontuação muda alcance da afirmação."
+              ],
+              "conclusion": "Reescrita gramaticalmente possível pode não ser semanticamente equivalente."
+            },
+            {
+              "type": "warning",
+              "text": "Não inserir vírgula entre sujeito e verbo sem justificativa de termo intercalado."
+            }
+          ]
+        },
+        {
+          "id": "d37-1-2",
+          "title": "Concordância, regência e crase",
+          "curriculum": {
+            "group": "PT-06",
+            "id": "concordancia-regencia-crase",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Concordância verbal relaciona verbo ao sujeito conforme regras; concordância nominal ajusta gênero/número de determinantes e adjetivos. Haver no sentido de existir é impessoal: houve falhas; fazer indicando tempo decorrido também: faz dois anos. Existir tem sujeito e flexiona: existem falhas.",
+                "Regência define relações e preposições exigidas: assistir a no sentido de presenciar segundo norma tradicional; obedecer a; preferir X a Y. Alguns verbos mudam regência com significado, portanto contexto importa. Regência nominal também pode exigir preposição.",
+                "Crase é fusão de a preposição com a artigo/pronome em condições específicas. Teste masculino: referiu-se ao relatório → à planilha. Não ocorre antes de verbo ou palavra masculina comum sem locução elíptica especial. Diante de determinados possessivos e nomes próprios femininos pode ser facultativa conforme artigo."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Casos típicos",
+              "headers": [
+                "Construção",
+                "Forma"
+              ],
+              "rows": [
+                [
+                  "Referiu-se à planilha",
+                  "Preposição + artigo"
+                ],
+                [
+                  "Começou a revisar",
+                  "Antes de verbo"
+                ],
+                [
+                  "Entregou o relatório a João",
+                  "Sem artigo feminino"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Complete 'O técnico se referiu ___ vistoria e começou ___ revisar documentos'.",
+              "steps": [
+                "Referir-se exige a; vistoria admite artigo a: à vistoria.",
+                "Começar a revisar contém preposição antes de verbo, sem artigo: a revisar.",
+                "Observe o termo regente e o termo regido."
+              ],
+              "conclusion": "Crase depende de dois elementos, não apenas palavra feminina."
+            },
+            {
+              "type": "warning",
+              "text": "Não use 'houveram falhas' no sentido existencial impessoal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-37-2",
+      "title": "Reescrita e efeitos de sentido",
+      "sections": [
+        {
+          "id": "d37-2-1",
+          "title": "Próclise, ênclise, mesóclise e pontuação",
+          "curriculum": {
+            "group": "PT-06",
+            "id": "colocacao-pronominal-pontuacao",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Próclise posiciona pronome antes do verbo, favorecida por elementos atrativos como negação, relativos e certas conjunções subordinativas: não se esqueça; a pessoa que me chamou. Ênclise após verbo ocorre em contextos sem atração na norma formal, como informe-me. Mesóclise em futuro do presente/pretérito sem atração: informar-lhe-ei, forma pouco frequente em uso corrente.",
+                "Com elemento atrativo antes de futuro, emprega-se próclise: não lhe informarei. Locuções verbais têm possibilidades conforme estrutura e norma; não transforme uso corrente em regra absoluta de prova. Evite iniciar oração formal com pronome átono quando a convenção exigida é norma-padrão tradicional.",
+                "Vírgula separa itens, vocativo, aposto explicativo, termos intercalados e orações conforme relação. Não separa sujeito de predicado nem verbo de complemento por simples pausa. Ponto e vírgula separa unidades mais extensas ou itens complexos."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Avaliar 'Não informe-me' e 'Informe-me sobre o prazo'.",
+              "steps": [
+                "Negação atrai pronome: Não me informe.",
+                "Sem elemento atrativo na ordem dada: Informe-me é adequado.",
+                "O sentido e o contexto de interlocução permanecem."
+              ],
+              "conclusion": "Colocação pronominal depende de contexto sintático."
+            },
+            {
+              "type": "warning",
+              "text": "Vírgula não é marca automática de toda pausa da fala."
+            }
+          ]
+        },
+        {
+          "id": "d37-2-2",
+          "title": "Polissemia, ambiguidade, sinonímia, hiponímia e conotação",
+          "curriculum": {
+            "group": "PT-07",
+            "id": "semantica-relacoes-lexicais",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Polissemia é multiplicidade de sentidos relacionados de uma palavra; homonímia envolve formas iguais com sentidos distintos conforme análise lexical. Ambiguidade permite mais de uma interpretação, por escolha lexical ou estrutura sintática. Contexto normalmente resolve; texto oficial deve reduzir ambiguidades relevantes.",
+                "Sinônimos aproximam sentidos, mas não são necessariamente intercambiáveis em todo contexto. Antônimos expressam oposição. Hipônimo é termo específico sob hiperônimo: ipê é hipônimo de árvore; árvore é hiperônimo de ipê. Relação parte-todo é outra relação lexical.",
+                "Denotação privilegia sentido literal/contextualmente direto; conotação produz sentido figurado ou associativo. Inferência depende de informação explícita e pressupostos; não extrapole."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Reescrever 'O servidor informou ao diretor que seu relatório estava atrasado'.",
+              "steps": [
+                "Pronome seu pode referir-se ao servidor ou ao diretor.",
+                "Identifique a intenção pelo contexto.",
+                "Se for relatório do diretor: 'O servidor informou ao diretor que o relatório do diretor estava atrasado' ou formulação equivalente mais clara."
+              ],
+              "conclusion": "Ambiguidade estrutural/referencial pode ser eliminada sem mudar informação."
+            },
+            {
+              "type": "warning",
+              "text": "Sinônimo aproximado não garante equivalência de sentido."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "Academia Brasileira de Letras",
+      "url": "https://www.academia.org.br/"
+    },
+    {
+      "label": "Manual de Redação da Presidência da República",
+      "url": "https://www.gov.br/casacivil/pt-br/centrais-de-conteudo/downloads/manual-de-redacao-da-presidencia-da-republica.pdf"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-13.html"
+    }
+  ]
+}

@@ -560,3 +560,7 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 
 ## 05/12/2026 — Rodada manual 3 de 5: aulas 28–32
 - Cinco aulas e cinco conjuntos, 20 questões (4 adaptações FURB 2025 Bloco 02 questões 82, 97, 76 e 70; 16 autorais). Hardware/Windows/Linux/cliente-servidor, cloud/virtualização, criptografia/IAM, SOC/DevSecOps e BPMN/arquiteturas. SVG BPMN com notação e alternativa textual. Geradores compartilhados executados; matriz preliminar 43 desenvolvidos, 23 parciais. Sem dados privados ou alteração de orçamento. CI e publicação pendentes.
+
+
+## 05/12/2026 — Rodada manual 4 de 5: aulas 33–37
+- Cinco aulas, 20 subseções e 20 questões, duas adaptações FURB 2025 bloco 02 (55, 80) e 18 autorais. SQL avançado, APIs e eventos, gestão de serviços/projetos, Português ortografia e morfologia, sintaxe e semântica. Geradores compartilhados executados; matriz preliminar 52 desenvolvidos, 14 parciais. Orçamento total preservado; CI/deploy pendentes. Progresso pessoal não publicado nem alterado.

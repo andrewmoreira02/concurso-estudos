@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-12",
+  "date": "2027-01-12",
+  "title": "Aula 36 — Português: ortografia, acentuação, porquês, classes e verbos",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Português",
+  "description": "Núcleo sugerido de 120 minutos: 105 de teoria e exemplos e 15 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-36-1",
+      "title": "Ortografia oficial",
+      "sections": [
+        {
+          "id": "d36-1-1",
+          "title": "Acentuação: oxítonas, paroxítonas, proparoxítonas e hiato",
+          "curriculum": {
+            "group": "PT-04",
+            "id": "acentuacao-regras",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Primeiro localize sílaba tônica: oxítona última, paroxítona penúltima, proparoxítona antepenúltima. Todas as proparoxítonas são acentuadas. Oxítonas terminadas em a(s), e(s), o(s), em, ens são acentuadas conforme regras, além de ditongos abertos tônicos finais éi, éu, ói. Monossílabos tônicos têm regras próprias.",
+                "Paroxítonas recebem acento em terminações como l, n, r, x, ps, i(s), us, um/uns, ã(s), ão(s) e ditongo conforme regra. Ditongos abertos ei/oi em paroxítonas perderam acento com o acordo (ideia, heroico). Hiato i/u tônicos tem condições e exceções, como seguidos de nh ou precedidos de ditongo em paroxítonas.",
+                "Acentos diferenciais remanescentes incluem pôde/pode e pôr/por; tem/têm, vem/vêm indicam distinção de número. Consulte VOLP para grafia específica."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Classificar 'lâmpada', 'café', 'fácil' e 'saída'.",
+              "steps": [
+                "Lâmpada é proparoxítona: acento obrigatório.",
+                "Café é oxítona terminada em e; fácil é paroxítona terminada em l.",
+                "Saída apresenta i tônico em hiato nas condições de acentuação."
+              ],
+              "conclusion": "Regras diferentes podem produzir acentos semelhantes."
+            },
+            {
+              "type": "warning",
+              "text": "Não acentuar 'ideia' pela regra antiga do ditongo aberto em paroxítona."
+            }
+          ]
+        },
+        {
+          "id": "d36-1-2",
+          "title": "Ortografia, hífen e os quatro porquês",
+          "curriculum": {
+            "group": "PT-04",
+            "id": "ortografia-porques-hifen",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Por que separado sem acento aparece em perguntas diretas/indiretas e em construções equivalentes a pelo qual/por qual razão. Porque junto sem acento funciona geralmente como conjunção causal ou explicativa. Por quê separado com acento aparece quando a expressão interrogativa está no fim ou antes de pontuação que encerra a unidade. Porquê junto com acento é substantivo: o porquê, os porquês.",
+                "O hífen depende de prefixo e combinação: em geral, vogais iguais favorecem hífen (anti-inflamatório); vogais diferentes unem (autoescola); com r/s após prefixo terminado em vogal, frequentemente duplica-se a consoante (antirracista, ultrassom). Há regras e exceções para h, prefixos específicos e palavras consagradas.",
+                "Grafias de s/z, g/j, x/ch exigem família lexical, uso e consulta ao vocabulário. Correção ortográfica é diferente de pronúncia regional."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Porquês",
+              "headers": [
+                "Forma",
+                "Uso típico"
+              ],
+              "rows": [
+                [
+                  "por que",
+                  "pergunta ou relativo"
+                ],
+                [
+                  "porque",
+                  "causa/explicação"
+                ],
+                [
+                  "por quê",
+                  "pergunta no fim"
+                ],
+                [
+                  "porquê",
+                  "substantivo"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Completar: 'Não sei ___ o sistema parou. Parou ___ houve falha. Explique o ___.'",
+              "steps": [
+                "Pergunta indireta: por que.",
+                "Causa: porque.",
+                "Substantivo acompanhado de artigo: porquê."
+              ],
+              "conclusion": "Identifique função sintática antes de escolher grafia."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda 'por quê?' final com 'porque' causal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-36-2",
+      "title": "Morfologia e valores verbais",
+      "sections": [
+        {
+          "id": "d36-2-1",
+          "title": "Classes de palavras e função no contexto",
+          "curriculum": {
+            "group": "PT-05",
+            "id": "classes-palavras-contexto",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Substantivo nomeia seres, conceitos ou estados; adjetivo caracteriza substantivo; artigo determina substantivo; numeral quantifica/ordena; pronome substitui ou acompanha nomes conforme tipo. Verbo exprime ação, estado ou fenômeno com flexão; advérbio modifica verbo, adjetivo, advérbio ou enunciado conforme contexto.",
+                "Preposição relaciona termos; conjunção conecta orações/termos com relações como adição, oposição, causa e condição; interjeição exprime reação. Classe depende do uso: 'muito' pode ser pronome indefinido/adjetivo de quantidade em muito trabalho ou advérbio em trabalhou muito.",
+                "Não confunda classe morfológica com função sintática. Substantivo pode exercer sujeito, objeto ou complemento; adjetivo pode atuar como adjunto ou predicativo."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Em 'Os servidores muito atentos revisaram dois relatórios', classifique alguns termos.",
+              "steps": [
+                "Os: artigo; servidores e relatórios: substantivos.",
+                "Muito: advérbio intensificando atentos; atentos: adjetivo.",
+                "Revisaram: verbo; dois: numeral."
+              ],
+              "conclusion": "A posição e relação semântica esclarecem classe."
+            },
+            {
+              "type": "warning",
+              "text": "Advérbio de intensidade não flexiona como adjetivo."
+            }
+          ]
+        },
+        {
+          "id": "d36-2-2",
+          "title": "Tempos, modos, locuções e valores de sentido",
+          "curriculum": {
+            "group": "PT-05",
+            "id": "verbos-tempos-modos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Indicativo apresenta fatos/certezas segundo perspectiva discursiva; subjuntivo expressa hipótese, desejo, possibilidade ou dependência; imperativo exprime ordem, conselho ou pedido. O valor depende de contexto, não apenas rótulo.",
+                "Pretérito perfeito tende a evento concluído; imperfeito a duração/hábito ou pano de fundo; mais-que-perfeito a anterioridade em relação a outro passado. Futuro do pretérito pode expressar hipótese, polidez ou consequência condicional. Locução verbal combina auxiliar e principal; tempos compostos usam auxiliar e particípio em construções específicas.",
+                "Formas nominais: infinitivo, gerúndio e particípio. Concordância e regência dependem de estrutura. Em reescrita, trocar modo ou tempo pode alterar condição e certeza."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Comparar 'Se ele entregar o documento, analisaremos' e 'Se ele entregasse, analisaríamos'.",
+              "steps": [
+                "Entregar é futuro do subjuntivo na condição futura.",
+                "Entregasse é imperfeito do subjuntivo em hipótese.",
+                "Analisaríamos é futuro do pretérito; reescrita altera perspectiva modal."
+              ],
+              "conclusion": "Valores de tempo e hipótese devem ser preservados em equivalência."
+            },
+            {
+              "type": "warning",
+              "text": "Gerúndio não é erro por si só; avalie uso e contexto."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "ABL — VOLP",
+      "url": "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario"
+    },
+    {
+      "label": "Decreto 6.583/2008 — Acordo Ortográfico",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6583.htm"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-12.html"
+    }
+  ]
+}

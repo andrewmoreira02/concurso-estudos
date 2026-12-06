@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-08",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 33 — SQL avançado: PostgreSQL, MySQL, DCL, rotinas e índices",
+  "topic": "SQL avançado: PostgreSQL, MySQL, DCL, rotinas e índices",
+  "questions": [
+    {
+      "prompt": "Qual comando se enquadra tipicamente em DCL?",
+      "options": {
+        "a": "ALTER TABLE",
+        "b": "INSERT",
+        "c": "GRANT",
+        "d": "SELECT",
+        "e": "ROLLBACK"
+      },
+      "correct": "c",
+      "explanation": "GRANT concede privilégios.",
+      "distractors": {
+        "a": "DDL.",
+        "b": "DML.",
+        "d": "Consulta.",
+        "e": "Controle transacional."
+      },
+      "kind": "autoral",
+      "id": "ima-d33-q1"
+    },
+    {
+      "prompt": "Uma consulta por faixa de datas necessita estrutura indexada ordenada. Qual opção é candidata mais usual?",
+      "options": {
+        "a": "Hash sem ordenação",
+        "b": "B-tree",
+        "c": "Índice espacial obrigatório",
+        "d": "Arquivo de log",
+        "e": "Token JWT"
+      },
+      "correct": "b",
+      "explanation": "B-tree suporta buscas por intervalo; o plano depende de seletividade e SGBD.",
+      "distractors": {
+        "a": "Hash não ordena.",
+        "c": "Não é requisito para datas.",
+        "d": "Não é índice.",
+        "e": "Não é índice."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 80 (gabarito oficial A)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d33-q2"
+    },
+    {
+      "prompt": "Sobre uma view comum, qual afirmação é correta?",
+      "options": {
+        "a": "Armazena sempre cópia física completa",
+        "b": "Substitui toda autorização",
+        "c": "Executa obrigatoriamente trigger em toda leitura",
+        "d": "Representa consulta lógica armazenada",
+        "e": "Não pode conter SELECT"
+      },
+      "correct": "d",
+      "explanation": "View comum encapsula consulta; materializada tem persistência de resultado.",
+      "distractors": {
+        "a": "Isso depende de materialização.",
+        "b": "Permissões importam.",
+        "c": "Não é regra.",
+        "e": "É definida por consulta."
+      },
+      "kind": "autoral",
+      "id": "ima-d33-q3"
+    },
+    {
+      "prompt": "Em consulta por prefixo textual, qual índice pode ajudar quando a configuração de collation e operador é compatível?",
+      "options": {
+        "a": "B-tree",
+        "b": "Hash de intervalo",
+        "c": "JWT",
+        "d": "RPO",
+        "e": "Somente bitmap em todos os casos"
+      },
+      "correct": "a",
+      "explanation": "B-tree pode atender prefixo ancorado conforme configuração.",
+      "distractors": {
+        "b": "Hash não mantém ordem.",
+        "c": "Token.",
+        "d": "Meta de recuperação.",
+        "e": "Não é obrigatório."
+      },
+      "kind": "adaptada",
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 55 (gabarito oficial A)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      },
+      "id": "ima-d33-q4"
+    }
+  ]
+}

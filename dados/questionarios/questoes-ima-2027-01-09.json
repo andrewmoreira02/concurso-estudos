@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-09",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 34 — APIs RESTful, GraphQL, gRPC e arquitetura orientada a eventos",
+  "topic": "APIs RESTful, GraphQL, gRPC e arquitetura orientada a eventos",
+  "questions": [
+    {
+      "prompt": "Qual método HTTP é idempotente por semântica e não é seguro?",
+      "options": {
+        "a": "GET",
+        "b": "PUT",
+        "c": "HEAD",
+        "d": "OPTIONS",
+        "e": "POST"
+      },
+      "correct": "b",
+      "explanation": "PUT pretende substituir/criar estado do recurso de forma idempotente; não é seguro.",
+      "distractors": {
+        "a": "Seguro.",
+        "c": "Seguro.",
+        "d": "Seguro.",
+        "e": "Não por definição."
+      },
+      "kind": "autoral",
+      "id": "ima-d34-q1"
+    },
+    {
+      "prompt": "Qual característica é típica de GraphQL?",
+      "options": {
+        "a": "É um SGBD relacional",
+        "b": "Proíbe campos opcionais",
+        "c": "Schema tipado e seleção de campos pelo cliente",
+        "d": "Exige sempre uma consulta SQL",
+        "e": "Dispensa autorização"
+      },
+      "correct": "c",
+      "explanation": "GraphQL define schema e linguagem de consulta.",
+      "distractors": {
+        "a": "Não é banco.",
+        "b": "Não é regra.",
+        "d": "Resolvers podem fazer várias operações.",
+        "e": "Autorização é necessária."
+      },
+      "kind": "autoral",
+      "id": "ima-d34-q2"
+    },
+    {
+      "prompt": "At-least-once implica necessidade de tratar principalmente:",
+      "options": {
+        "a": "Duplicatas possíveis",
+        "b": "Impossibilidade de reentrega",
+        "c": "Criptografia automática de todo dado",
+        "d": "Ausência de falhas",
+        "e": "Ordem global obrigatória"
+      },
+      "correct": "a",
+      "explanation": "Mensagens podem ser entregues mais de uma vez.",
+      "distractors": {
+        "b": "É possível reentregar.",
+        "c": "Não é garantia.",
+        "d": "Falhas existem.",
+        "e": "Não garante ordem global."
+      },
+      "kind": "autoral",
+      "id": "ima-d34-q3"
+    },
+    {
+      "prompt": "Qual técnica grava mudança e registro do evento na mesma transação local?",
+      "options": {
+        "a": "RBAC",
+        "b": "NTP",
+        "c": "Star schema",
+        "d": "Transactional outbox",
+        "e": "SAST"
+      },
+      "correct": "d",
+      "explanation": "Outbox mantém registro de publicação junto à alteração local.",
+      "distractors": {
+        "a": "Autorização.",
+        "b": "Tempo.",
+        "c": "Dados.",
+        "e": "Análise de código."
+      },
+      "kind": "autoral",
+      "id": "ima-d34-q4"
+    }
+  ]
+}

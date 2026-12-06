@@ -304,7 +304,7 @@
         {
           "id": "TI-13",
           "title": "Governança e ITIL 4: SVS, quatro dimensões, incidentes, problemas, mudanças, SLA/OLA e Service Desk",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/ima-2026-12-08.html#d08-1-1",
@@ -321,16 +321,20 @@
             {
               "href": "aulas/ima-2026-12-08.html#d08-2-2",
               "label": "Mudanças, SLA, OLA e melhoria contínua"
+            },
+            {
+              "href": "aulas/ima-2027-01-11.html#d35-1-1",
+              "label": "ITIL: ativos, configuração, catálogo, continuidade e disponibilidade"
             }
           ],
-          "note": "Aula 08 cobre valor, utilidade/garantia, SVS, quatro dimensões, governança, princípios orientadores, incidentes, problemas, requisições, mudanças, SLA/OLA e Service Desk. Aprofundamento e prática FURB pendentes.",
-          "practice": "aulas/questoes-ima-2026-12-08.html",
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-11.html",
           "effort_minutes": 120
         },
         {
           "id": "TI-14",
           "title": "Modelagem ER, cardinalidades, normalização 1FN–3FN, PostgreSQL e MySQL",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/banco-dados.html#bd-1-1",
@@ -339,16 +343,20 @@
             {
               "href": "aulas/banco-dados.html#bd-1-3",
               "label": "Normalização"
+            },
+            {
+              "href": "aulas/ima-2027-01-08.html#d33-1-1",
+              "label": "Modelos conceitual, lógico e físico; PostgreSQL × MySQL"
             }
           ],
-          "note": "Teoria e exemplos disponíveis; particularidades de PostgreSQL/MySQL requerem complemento.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-08.html",
           "effort_minutes": 120
         },
         {
           "id": "TI-15",
           "title": "SQL DDL/DML/DCL, joins, views, triggers, procedures, índices e ACID",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/banco-dados.html#bd-2-2",
@@ -365,10 +373,22 @@
             {
               "href": "aulas/ima-2026-12-12.html#d12-2-2",
               "label": "Isolamento e bloqueio de linhas"
+            },
+            {
+              "href": "aulas/ima-2027-01-08.html#d33-1-2",
+              "label": "Subconsultas, agregações e DDL/DML/DCL"
+            },
+            {
+              "href": "aulas/ima-2027-01-08.html#d33-2-1",
+              "label": "Views, triggers, stored procedures e funções"
+            },
+            {
+              "href": "aulas/ima-2027-01-08.html#d33-2-2",
+              "label": "Índices B-tree, hash, planos de execução e custo"
             }
           ],
-          "note": "JOIN, ACID e níveis clássicos de isolamento com bloqueio de linhas desenvolvidos; DCL, triggers/stored procedures e aprofundamentos restantes pendentes.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-08.html",
           "effort_minutes": 180
         },
         {
@@ -470,7 +490,7 @@
         {
           "id": "TI-20",
           "title": "RESTful, GraphQL, gRPC, eventos e mensageria",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/seguranca.html#seg-3-1",
@@ -479,10 +499,26 @@
             {
               "href": "aulas/engenharia-qualidade.html#etapa-3-2",
               "label": "Integrações"
+            },
+            {
+              "href": "aulas/ima-2027-01-09.html#d34-1-1",
+              "label": "RESTful: recursos, representação, métodos e semântica HTTP"
+            },
+            {
+              "href": "aulas/ima-2027-01-09.html#d34-1-2",
+              "label": "GraphQL e gRPC: diferenças de contrato e transporte"
+            },
+            {
+              "href": "aulas/ima-2027-01-09.html#d34-2-1",
+              "label": "Mensageria, filas, tópicos, eventos e consumidores"
+            },
+            {
+              "href": "aulas/ima-2027-01-09.html#d34-2-2",
+              "label": "Idempotência, outbox, saga e consistência eventual"
             }
           ],
-          "note": "Foco anterior em REST; diferenças GraphQL/gRPC e garantias de mensageria pendentes.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-09.html",
           "effort_minutes": 100
         },
         {
@@ -800,15 +836,27 @@
         {
           "id": "TI-31",
           "title": "Gestão de projetos, stakeholders, Scrum, Kanban, WIP, lead time e cycle time",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/engenharia-qualidade.html#etapa-9-3",
               "label": "Scrum"
+            },
+            {
+              "href": "aulas/ima-2027-01-11.html#d35-1-2",
+              "label": "Ciclo de vida, stakeholders, escopo, prazo e custo"
+            },
+            {
+              "href": "aulas/ima-2027-01-11.html#d35-2-1",
+              "label": "Manifesto Ágil e Scrum: responsabilidades, eventos e artefatos"
+            },
+            {
+              "href": "aulas/ima-2027-01-11.html#d35-2-2",
+              "label": "Kanban, limites de WIP, lead time e cycle time"
             }
           ],
-          "note": "Scrum desenvolvido; Kanban, métricas de fluxo e custos requerem aprofundamento.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-11.html",
           "effort_minutes": 110
         },
         {
@@ -885,35 +933,51 @@
         {
           "id": "PT-04",
           "title": "Ortografia oficial, acentuação e usos dos porquês",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/portugues-casan-19-11.html#pt19-5-1",
               "label": "Gramática"
+            },
+            {
+              "href": "aulas/ima-2027-01-12.html#d36-1-1",
+              "label": "Acentuação: oxítonas, paroxítonas, proparoxítonas e hiato"
+            },
+            {
+              "href": "aulas/ima-2027-01-12.html#d36-1-2",
+              "label": "Ortografia, hífen e os quatro porquês"
             }
           ],
-          "note": "Aula não exaure regras de acentuação e porquês.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-12.html",
           "effort_minutes": 80
         },
         {
           "id": "PT-05",
           "title": "Morfologia, classes de palavras e tempos/modos verbais",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/portugues-casan-19-11.html#pt19-5-2",
               "label": "Morfologia aplicada"
+            },
+            {
+              "href": "aulas/ima-2027-01-12.html#d36-2-1",
+              "label": "Classes de palavras e função no contexto"
+            },
+            {
+              "href": "aulas/ima-2027-01-12.html#d36-2-2",
+              "label": "Tempos, modos, locuções e valores de sentido"
             }
           ],
-          "note": "Morfologia parcial; reforçar conjugação e valores de sentido.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-12.html",
           "effort_minutes": 100
         },
         {
           "id": "PT-06",
           "title": "Sintaxe do período, concordância, regência, crase, colocação e pontuação",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/portugues-casan-19-11.html#pt19-4-3",
@@ -922,24 +986,40 @@
             {
               "href": "aulas/portugues-casan-19-11.html#pt19-5-1",
               "label": "Regência"
+            },
+            {
+              "href": "aulas/ima-2027-01-13.html#d37-1-1",
+              "label": "Termos da oração, período composto e relações"
+            },
+            {
+              "href": "aulas/ima-2027-01-13.html#d37-1-2",
+              "label": "Concordância, regência e crase"
+            },
+            {
+              "href": "aulas/ima-2027-01-13.html#d37-2-1",
+              "label": "Próclise, ênclise, mesóclise e pontuação"
             }
           ],
-          "note": "Cobertura pontual; falta aprofundar colocação pronominal.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-13.html",
           "effort_minutes": 150
         },
         {
           "id": "PT-07",
           "title": "Semântica, polissemia, ambiguidade, conotação, hiponímia",
-          "depth": "parcial",
+          "depth": "desenvolvido",
           "lessons": [
             {
               "href": "aulas/portugues-casan-19-11.html#pt19-2-2",
               "label": "Conectivos"
+            },
+            {
+              "href": "aulas/ima-2027-01-13.html#d37-2-2",
+              "label": "Polissemia, ambiguidade, sinonímia, hiponímia e conotação"
             }
           ],
-          "note": "Há semântica contextual, não todos os processos lexicais.",
-          "practice": null,
+          "note": "Aulas 33–37 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "practice": "aulas/questoes-ima-2027-01-13.html",
           "effort_minutes": 70
         },
         {

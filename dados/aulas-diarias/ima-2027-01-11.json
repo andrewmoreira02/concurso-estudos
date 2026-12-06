@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-11",
+  "date": "2027-01-11",
+  "title": "Aula 35 — Gestão de serviços e projetos: ITIL, Scrum, Kanban e métricas",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Tecnologia da Informação",
+  "description": "Núcleo sugerido de 120 minutos: 100 de teoria e exemplos e 20 de recuperação ativa e prática.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "mod-35-1",
+      "title": "Serviços e projetos",
+      "sections": [
+        {
+          "id": "d35-1-1",
+          "title": "ITIL: ativos, configuração, catálogo, continuidade e disponibilidade",
+          "curriculum": {
+            "group": "TI-13",
+            "id": "itil-ativos-config-catalogo-cont",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Gestão de ativos acompanha ciclo de vida, valor, custos e riscos de ativos de TI. Gestão de configuração mantém informação confiável sobre itens de configuração e relacionamentos relevantes; um ativo pode ser CI, mas critérios não são idênticos.",
+                "Catálogo de serviços organiza informações dos serviços oferecidos e disponíveis conforme público. Gestão de níveis de serviço define metas baseadas em negócio e acompanha experiência. Disponibilidade trata capacidade de serviço cumprir função quando requerido; continuidade prepara recuperação de serviços críticos.",
+                "Governança dirige e monitora, alinhando objetivos e controles. Dados de configuração apoiam análise de impacto de mudança; não presuma que uma CMDB é inventário perfeito sem manutenção."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Trocar servidor de API que atende licenciamento.",
+              "steps": [
+                "Consulte dependências registradas e impacto em serviços.",
+                "Planeje mudança, continuidade e testes.",
+                "Atualize configuração e catálogo conforme alterações aprovadas."
+              ],
+              "conclusion": "Informação confiável liga ativos a serviço e risco."
+            },
+            {
+              "type": "warning",
+              "text": "Catálogo não é simplesmente lista de equipamentos."
+            }
+          ]
+        },
+        {
+          "id": "d35-1-2",
+          "title": "Ciclo de vida, stakeholders, escopo, prazo e custo",
+          "curriculum": {
+            "group": "TI-31",
+            "id": "projetos-escopo-prazo-custo",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Projeto é esforço temporário para entregar resultado específico; operações são contínuas. Ciclo de vida organiza etapas de concepção, planejamento, execução/controle e encerramento conforme método. Stakeholders são partes interessadas ou afetadas; mapear interesse e influência ajuda comunicação.",
+                "Escopo descreve entregas e limites; prazo organiza atividades e dependências; custo planeja recursos. Restrição tripla expressa interdependência: ampliar escopo pode exigir prazo, custo ou ajuste de qualidade/risco. Mudanças devem ser avaliadas, não aceitas informalmente.",
+                "Baseline permite comparar planejado e realizado. Riscos têm probabilidade e impacto; issue é situação já ocorrida. Gestão adaptativa revê plano mantendo transparência."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Projeto de 10 semanas e orçamento fixo recebe requisito adicional que demanda 2 semanas.",
+              "steps": [
+                "Avalie impacto, dependências, valor e risco.",
+                "Negocie retirar escopo equivalente, aumentar prazo/custo ou repriorizar.",
+                "Registre decisão e baseline revisado quando aprovado."
+              ],
+              "conclusion": "Mudança de escopo exige decisão explícita."
+            },
+            {
+              "type": "warning",
+              "text": "Ágil não significa ausência de planejamento ou controle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-35-2",
+      "title": "Fluxo ágil e gestão de desempenho",
+      "sections": [
+        {
+          "id": "d35-2-1",
+          "title": "Manifesto Ágil e Scrum: responsabilidades, eventos e artefatos",
+          "curriculum": {
+            "group": "TI-31",
+            "id": "manifesto-scrum-eventos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Manifesto Ágil valoriza indivíduos e interações, software funcionando, colaboração e resposta a mudanças mais que os itens contrapostos, sem afirmar que processos, documentos, contratos e planos não têm valor.",
+                "Scrum organiza Scrum Team com Product Owner, Scrum Master e Developers. Product Owner responde por maximizar valor e gestão efetiva do Product Backlog; Scrum Master promove Scrum; Developers planejam e produzem Incremento utilizável conforme Definition of Done.",
+                "Sprint é evento contêiner de até um mês; inclui Planning, Daily Scrum, Review e Retrospective. Product Backlog com Product Goal, Sprint Backlog com Sprint Goal e Incremento com Definition of Done são artefatos/compromissos. Review inspeciona resultado com stakeholders; Retrospective melhora qualidade e eficácia."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Artefatos e compromissos",
+              "headers": [
+                "Artefato",
+                "Compromisso"
+              ],
+              "rows": [
+                [
+                  "Product Backlog",
+                  "Product Goal"
+                ],
+                [
+                  "Sprint Backlog",
+                  "Sprint Goal"
+                ],
+                [
+                  "Incremento",
+                  "Definition of Done"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Equipe termina funcionalidade, mas testes obrigatórios não passaram.",
+              "steps": [
+                "Verifique Definition of Done.",
+                "Trabalho não concluído não integra Incremento utilizável como feito.",
+                "Inspecione causas e ajuste plano/qualidade, sem reclassificar artificialmente."
+              ],
+              "conclusion": "Scrum valoriza transparência e incremento real."
+            },
+            {
+              "type": "warning",
+              "text": "Daily Scrum é evento para Developers, não reunião de status obrigatória para gestor."
+            }
+          ]
+        },
+        {
+          "id": "d35-2-2",
+          "title": "Kanban, limites de WIP, lead time e cycle time",
+          "curriculum": {
+            "group": "TI-31",
+            "id": "kanban-wip-lead-cycle",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Kanban visualiza fluxo, explicita políticas, limita trabalho em progresso (WIP), gerencia e melhora fluxo. Limite reduz excesso de multitarefa e evidencia gargalo; não implica ociosidade deliberada sem avaliação.",
+                "Lead time e cycle time dependem de marcos definidos. Em convenção comum, lead time mede da solicitação à conclusão; cycle time mede do início do trabalho à conclusão. Throughput é itens concluídos por período; WIP é itens iniciados e não concluídos.",
+                "Lei de Little relaciona médias estáveis: WIP médio = throughput médio × tempo médio no sistema, quando fronteiras e hipóteses são coerentes. Não usar para prever exatamente duração de item individual."
+              ]
+            },
+            {
+              "type": "formula",
+              "title": "Lei de Little",
+              "expression": "L = λ × W",
+              "legend": [
+                {
+                  "symbol": "L",
+                  "meaning": "WIP médio no sistema"
+                },
+                {
+                  "symbol": "λ",
+                  "meaning": "taxa média de saída (itens/tempo)"
+                },
+                {
+                  "symbol": "W",
+                  "meaning": "tempo médio no sistema"
+                }
+              ],
+              "explanation": "Relação de médias com fronteiras coerentes e regime suficientemente estável."
+            },
+            {
+              "type": "example",
+              "situation": "Solicitação chegou dia 1, começou dia 4, terminou dia 9; use diferenças de dias.",
+              "steps": [
+                "Lead time = 9−1 = 8 dias.",
+                "Cycle time = 9−4 = 5 dias.",
+                "Se média WIP 10 e throughput 2 itens/dia em regime estável, tempo médio no sistema ≈ 5 dias."
+              ],
+              "conclusion": "Defina marcos e unidades antes de comparar métricas."
+            },
+            {
+              "type": "warning",
+              "text": "Não confundir throughput com quantidade de pessoas."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026 — Anexo V",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "ITIL — PeopleCert",
+      "url": "https://www.peoplecert.org/"
+    },
+    {
+      "label": "Scrum Guide",
+      "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+      "label": "Manifesto Ágil",
+      "url": "https://agilemanifesto.org/iso/ptbr/manifesto.html"
+    },
+    {
+      "label": "Kanban Guide",
+      "url": "https://kanbanguides.org/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-11.html"
+    }
+  ]
+}
