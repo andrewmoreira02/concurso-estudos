@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-16",
+  "date": "2027-01-16",
+  "title": "Aula 40 — Constituição Federal: direitos fundamentais, sociais e administração",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Administração Pública",
+  "description": "Núcleo sugerido de 120 minutos: 95 minutos de teoria e exemplos; restante para recuperação e questões.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "d40-mod-1",
+      "title": "Fundamentos e direitos",
+      "sections": [
+        {
+          "title": "Fundamentos e objetivos constitucionais",
+          "curriculum": {
+            "group": "ADM-01",
+            "id": "cf-fundamentos-objetivos",
+            "minutes": 22
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O art. 1º trata dos fundamentos da República: soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e livre iniciativa e pluralismo político. O poder emana do povo e é exercido nos termos constitucionais.",
+                "O art. 3º enumera objetivos fundamentais, como construir sociedade livre, justa e solidária, garantir desenvolvimento nacional, enfrentar pobreza e desigualdades e promover o bem de todos sem discriminação.",
+                "Fundamento descreve bases do Estado; objetivo indica finalidade constitucional a perseguir. Não confundir princípios das relações internacionais do art. 4º com fundamentos do art. 1º."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "A banca afirma que erradicar pobreza é fundamento do art. 1º.",
+              "steps": [
+                "Localize a expressão no art. 3º.",
+                "Classifique como objetivo fundamental.",
+                "Compare com cidadania, que é fundamento."
+              ],
+              "conclusion": "A categoria constitucional está incorreta."
+            },
+            {
+              "type": "warning",
+              "text": "A finalidade pode ser constitucionalmente relevante sem integrar o rol do art. 1º."
+            }
+          ],
+          "id": "d40-1-1"
+        },
+        {
+          "title": "Direitos individuais e coletivos",
+          "curriculum": {
+            "group": "ADM-01",
+            "id": "cf-direitos-individuais",
+            "minutes": 23
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O art. 5º protege igualdade, vida, liberdade, segurança e propriedade, com garantias específicas. Legalidade limita imposições a particulares; no poder público, atuação deve observar competência, finalidade e direito aplicável.",
+                "Liberdade de manifestação não autoriza anonimato; reunião pacífica sem armas em locais abertos ao público não depende de autorização, observados aviso prévio e outras condições constitucionais. Direito de associação possui garantias contra interferência arbitrária.",
+                "Contraditório e ampla defesa alcançam processos judiciais e administrativos nos termos do art. 5º, LV. Direitos convivem com outros direitos e limites constitucionais; não os apresente como absolutos."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma autoridade pretende punir servidor sem permitir manifestação no processo.",
+              "steps": [
+                "Identifique existência de processo sancionador.",
+                "Reconheça contraditório e ampla defesa.",
+                "Verifique procedimento e garantias aplicáveis antes de decisão."
+              ],
+              "conclusion": "A atuação administrativa deve respeitar devido processo."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda aviso prévio de reunião com autorização."
+            }
+          ],
+          "id": "d40-1-2"
+        }
+      ]
+    },
+    {
+      "id": "d40-mod-2",
+      "title": "Garantias e Administração",
+      "sections": [
+        {
+          "title": "Direitos sociais e garantias constitucionais",
+          "curriculum": {
+            "group": "ADM-01",
+            "id": "cf-direitos-sociais-remedios",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O art. 6º prevê direitos sociais, incluindo educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e infância e assistência aos desamparados. A garantia envolve políticas e prestações conforme Constituição e leis.",
+                "Habeas corpus protege liberdade de locomoção contra ilegalidade ou abuso; mandado de segurança protege direito líquido e certo não amparado por habeas corpus ou habeas data; habeas data trata acesso e retificação de informações pessoais em registros de caráter público.",
+                "Mandado de injunção enfrenta ausência de norma regulamentadora que inviabiliza exercício de direitos e prerrogativas constitucionais. Ação popular é instrumento de cidadão contra atos lesivos nos termos constitucionais."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Garantias",
+              "headers": [
+                "Instrumento",
+                "Objeto central"
+              ],
+              "rows": [
+                [
+                  "Habeas corpus",
+                  "Locomoção"
+                ],
+                [
+                  "Habeas data",
+                  "Dados pessoais em registros públicos"
+                ],
+                [
+                  "Mandado de injunção",
+                  "Omissão regulamentar impeditiva"
+                ],
+                [
+                  "Mandado de segurança",
+                  "Direito líquido e certo nos requisitos"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Pessoa precisa retificar informação própria em cadastro de caráter público, presentes os requisitos legais.",
+              "steps": [
+                "O objeto é informação relativa à pessoa.",
+                "Não há ameaça à locomoção.",
+                "O remédio específico é habeas data."
+              ],
+              "conclusion": "Identifique objeto protegido para selecionar a garantia."
+            },
+            {
+              "type": "warning",
+              "text": "Mandado de segurança não substitui remédios específicos."
+            }
+          ],
+          "id": "d40-2-1"
+        },
+        {
+          "title": "Concurso, acumulação e responsabilidade estatal",
+          "curriculum": {
+            "group": "ADM-05",
+            "id": "cf-garantias-decisao-adm",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O art. 37 exige concurso para investidura em cargo ou emprego público, ressalvadas nomeações para cargo em comissão declarado em lei de livre nomeação e exoneração. A regra é impessoalidade no acesso; exceções são interpretadas conforme Constituição.",
+                "A acumulação remunerada é vedada como regra; hipóteses constitucionais de exceção exigem compatibilidade de horários e observância dos limites. Consulte redação vigente, incluindo atualizações constitucionais.",
+                "O art. 37, §6º, estabelece responsabilidade das pessoas jurídicas de direito público e privadas prestadoras de serviços públicos pelos danos causados por agentes nessa qualidade, assegurado regresso quando houver dolo ou culpa. Em processo administrativo, a decisão deve respeitar legalidade e garantias."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um órgão usa seleção informal para preencher cargo efetivo comum.",
+              "steps": [
+                "Identifique cargo efetivo.",
+                "A regra de ingresso exige concurso.",
+                "A exceção de cargo em comissão não se estende automaticamente ao cargo efetivo."
+              ],
+              "conclusion": "A forma de ingresso depende da natureza jurídica do cargo."
+            },
+            {
+              "type": "warning",
+              "text": "Responsabilidade objetiva da entidade não significa responsabilidade regressiva objetiva do agente."
+            }
+          ],
+          "id": "d40-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Constituição Federal consolidada",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-16.html"
+    }
+  ]
+}

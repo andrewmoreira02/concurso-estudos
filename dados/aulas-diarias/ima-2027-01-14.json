@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-14",
+  "date": "2027-01-14",
+  "title": "Aula 38 — Lógica proposicional: conectivos, negações, equivalências e argumentos",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Raciocínio Lógico-Matemático",
+  "description": "Núcleo sugerido de 120 minutos: 100 minutos de teoria e exemplos; restante para recuperação e questões.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "d38-mod-1",
+      "title": "Proposições e valores lógicos",
+      "sections": [
+        {
+          "title": "Proposições e conectivos",
+          "curriculum": {
+            "group": "RLM-09",
+            "id": "rlm-conectivos-valores",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Proposição é sentença declarativa à qual se atribui verdadeiro ou falso na lógica clássica. Perguntas, ordens e expressões abertas sem atribuição de variáveis não são proposições determinadas.",
+                "Conjunção p ∧ q exige ambos verdadeiros; disjunção inclusiva p ∨ q exige pelo menos um. A disjunção exclusiva exige exatamente um verdadeiro. A negação ¬p inverte o valor.",
+                "Com n proposições independentes há 2 elevado a n linhas na tabela-verdade. Tautologia é sempre verdadeira; contradição sempre falsa; contingência admite ambos os valores."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Conectivos",
+              "headers": [
+                "p",
+                "q",
+                "p ∧ q",
+                "p ∨ q"
+              ],
+              "rows": [
+                [
+                  "V",
+                  "V",
+                  "V",
+                  "V"
+                ],
+                [
+                  "V",
+                  "F",
+                  "F",
+                  "V"
+                ],
+                [
+                  "F",
+                  "V",
+                  "F",
+                  "V"
+                ],
+                [
+                  "F",
+                  "F",
+                  "F",
+                  "F"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Avaliar p ∧ ¬q com p verdadeiro e q falso.",
+              "steps": [
+                "Negue q: ¬q é verdadeiro.",
+                "Combine p e ¬q por conjunção.",
+                "Resultado verdadeiro."
+              ],
+              "conclusion": "Calcule operações internas antes de combinar."
+            },
+            {
+              "type": "warning",
+              "text": "Não trate 'ou' como exclusivo sem indicação."
+            }
+          ],
+          "id": "d38-1-1"
+        },
+        {
+          "title": "Condicional, bicondicional e condições",
+          "curriculum": {
+            "group": "RLM-09",
+            "id": "rlm-condicional-bicondicional",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "A condicional p→q é falsa somente quando p é verdadeira e q falsa. p é suficiente para q e q necessária para p. Não significa relação causal nem equivalência automática.",
+                "A bicondicional p↔q é verdadeira quando p e q têm valores iguais, equivalente a (p→q)∧(q→p). A recíproca q→p não equivale em geral à condicional original.",
+                "A contrapositiva ¬q→¬p é equivalente a p→q. Negar o antecedente e afirmar o consequente são erros comuns em argumentos."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Condicional",
+              "headers": [
+                "p",
+                "q",
+                "p→q",
+                "p↔q"
+              ],
+              "rows": [
+                [
+                  "V",
+                  "V",
+                  "V",
+                  "V"
+                ],
+                [
+                  "V",
+                  "F",
+                  "F",
+                  "F"
+                ],
+                [
+                  "F",
+                  "V",
+                  "V",
+                  "F"
+                ],
+                [
+                  "F",
+                  "F",
+                  "V",
+                  "V"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Se uma inscrição é válida, então existe protocolo. Existe protocolo: a inscrição é necessariamente válida?",
+              "steps": [
+                "Defina p = inscrição válida e q = protocolo existente.",
+                "Temos p→q e q.",
+                "p pode ser falso e q verdadeiro; não se conclui p."
+              ],
+              "conclusion": "Protocolo é condição necessária, não necessariamente suficiente."
+            },
+            {
+              "type": "warning",
+              "text": "A condicional material é verdadeira quando o antecedente é falso, sem provar o consequente."
+            }
+          ],
+          "id": "d38-1-2"
+        }
+      ]
+    },
+    {
+      "id": "d38-mod-2",
+      "title": "Equivalências e inferências",
+      "sections": [
+        {
+          "title": "Equivalências e negações",
+          "curriculum": {
+            "group": "RLM-09",
+            "id": "rlm-negacoes-quantificadores",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "De Morgan: ¬(p∧q) equivale a ¬p∨¬q; ¬(p∨q) equivale a ¬p∧¬q. A condicional é equivalente a ¬p∨q, portanto sua negação é p∧¬q.",
+                "Negar todos os A são B resulta em existe A que não é B. Negar existe A que é B resulta em nenhum A é B. Negação de uma afirmação universal exige apenas um contraexemplo.",
+                "Equivalência exige mesmos valores em todas as combinações. Teste tabelas ou transforme usando regras, sem mudar o sentido da proposição."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Negar 'Se o relatório está completo, então foi enviado'.",
+              "steps": [
+                "Identifique p: completo; q: enviado.",
+                "Negue a condicional usando p∧¬q.",
+                "O relatório está completo e não foi enviado."
+              ],
+              "conclusion": "A negação de uma condicional constrói precisamente seu caso falso."
+            },
+            {
+              "type": "warning",
+              "text": "'Se não está completo, então não foi enviado' não é a negação."
+            }
+          ],
+          "id": "d38-2-1"
+        },
+        {
+          "title": "Validade de argumentos e regras de inferência",
+          "curriculum": {
+            "group": "RLM-09",
+            "id": "rlm-regras-inferencia",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Argumento válido impede que premissas sejam verdadeiras e conclusão falsa ao mesmo tempo. Validade formal não implica que as premissas sejam fatos do mundo.",
+                "Modus ponens: p→q e p, conclua q. Modus tollens: p→q e ¬q, conclua ¬p. Silogismo hipotético: p→q e q→r, conclua p→r.",
+                "Para testar argumento inválido, procure contraexemplo com premissas verdadeiras e conclusão falsa. Classifique os termos e relações; não acrescente premissas implícitas indevidas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Todos os servidores autorizados acessam o painel. João não acessa o painel.",
+              "steps": [
+                "p = João autorizado; q = acessa.",
+                "Temos p→q e ¬q.",
+                "Por modus tollens, ¬p."
+              ],
+              "conclusion": "A conclusão decorre das premissas formais."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda validade do argumento com verdade empírica de suas premissas."
+            }
+          ],
+          "id": "d38-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-14.html"
+    }
+  ]
+}

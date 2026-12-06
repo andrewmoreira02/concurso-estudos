@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-15",
+  "date": "2027-01-15",
+  "title": "Aula 39 — Dedução, regularidades e problemas espaciais e temporais",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Raciocínio Lógico-Matemático",
+  "description": "Núcleo sugerido de 120 minutos: 105 minutos de teoria e exemplos; restante para recuperação e questões.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "d39-mod-1",
+      "title": "Restrições e classificação",
+      "sections": [
+        {
+          "title": "Dedução por ordenação e restrições",
+          "curriculum": {
+            "group": "RLM-01",
+            "id": "rlm-ordenacao-restricoes",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Represente posições, pessoas e propriedades em tabela. Condições como exatamente um, ao menos um e no máximo um delimitam possibilidades distintas. Comece pelas condições mais restritivas.",
+                "Elimine atribuições contraditórias. Uma conclusão necessária vale em todas as soluções; uma possível vale em pelo menos uma. Uma condição suficiente permite concluir; uma necessária precisa valer.",
+                "Quando há poucas possibilidades, enumeração sistemática evita erros. Não suponha unicidade sem demonstrar."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Ana, Bruno e Carla ocupam posições 1 a 3. Ana vem antes de Bruno; Carla não está em 3.",
+              "steps": [
+                "Carla em 1 implica Ana em 2 e Bruno em 3.",
+                "Carla em 2 implica Ana em 1 e Bruno em 3.",
+                "Bruno está em 3 em todos os cenários."
+              ],
+              "conclusion": "A posição de Bruno é necessária; as demais variam."
+            },
+            {
+              "type": "warning",
+              "text": "Não escolha uma solução possível como se fosse a única."
+            }
+          ],
+          "id": "d39-1-1"
+        },
+        {
+          "title": "Classificação, relações e dedução hipotética",
+          "curriculum": {
+            "group": "RLM-01",
+            "id": "rlm-classificacao-hipoteses",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Classificação agrupa por propriedade comum, não por mera semelhança. Relações de inclusão, interseção e exclusão precisam ser explicitadas. Se todo A é B e todo B é C, todo A é C.",
+                "A relação 'antes de' é transitiva, mas 'vizinho de' não precisa ser. Uma relação simétrica vale nos dois sentidos; uma relação transitiva permite encadear.",
+                "Organize hipóteses com setas e teste contraexemplos antes de generalizar."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Todo técnico autorizado recebeu credencial. Nenhum estagiário recebeu credencial.",
+              "steps": [
+                "Técnico autorizado implica credencial.",
+                "Estagiário implica ausência de credencial.",
+                "Logo nenhum estagiário pode pertencer ao grupo de técnicos autorizados."
+              ],
+              "conclusion": "A conclusão resulta da incompatibilidade dos atributos."
+            },
+            {
+              "type": "warning",
+              "text": "Todo A é B não implica todo B é A."
+            }
+          ],
+          "id": "d39-1-2"
+        }
+      ]
+    },
+    {
+      "id": "d39-mod-2",
+      "title": "Padrões e resolução",
+      "sections": [
+        {
+          "title": "Regularidades alternadas e ciclos",
+          "curriculum": {
+            "group": "RLM-08",
+            "id": "rlm-regularidades-ciclos",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Sequências podem alternar regras, usar diferenças, razões ou periodicidade. Antes de extrapolar, examine subsequências de índices pares e ímpares e teste a regra em todos os termos.",
+                "Uma lista finita admite várias continuações; a questão normalmente exige a regra simples compatível com alternativas e dados. Para ciclos de k elementos use resto da divisão da posição, com ajuste se a contagem começa em 1.",
+                "Padrões de figuras podem variar quantidade, cor, orientação ou posição. Analise cada atributo separadamente."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Continuar 2, 10, 4, 20, 6, 30, 8.",
+              "steps": [
+                "Ímpares: 2,4,6,8; soma 2.",
+                "Pares: 10,20,30; soma 10.",
+                "Próximo termo: 40."
+              ],
+              "conclusion": "A regra intercalada resolve a sequência."
+            },
+            {
+              "type": "warning",
+              "text": "Não aplique razão única a termos alternados."
+            }
+          ],
+          "id": "d39-2-1"
+        },
+        {
+          "title": "Distâncias, deslocamentos e horários",
+          "curriculum": {
+            "group": "RLM-05",
+            "id": "rlm-espaco-tempo",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Distinguir distância percorrida de deslocamento resultante. Em trajetos ortogonais, represente cada eixo com sinais; se o problema pede distância direta, aplique Pitágoras quando houver ângulo reto.",
+                "Para duração, converta horários para minutos a partir de uma referência, trate passagem da meia-noite e converta de volta. Velocidade média é distância total dividida pelo tempo total; média de velocidades simples só vale em condições específicas.",
+                "Em problemas de trabalho e vazão, identifique taxa e tempo, mantenha unidades consistentes e verifique plausibilidade."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um agente percorre 3 km leste, 4 km norte e depois 1 km oeste.",
+              "steps": [
+                "Distância total: 3+4+1=8 km.",
+                "Deslocamento líquido: 2 km leste e 4 km norte.",
+                "Distância direta: √(2²+4²)=√20≈4,47 km."
+              ],
+              "conclusion": "Percurso de 8 km não equivale ao deslocamento."
+            },
+            {
+              "type": "warning",
+              "text": "Não use média aritmética de velocidades para trechos com tempos diferentes sem ponderar."
+            }
+          ],
+          "id": "d39-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Portal da OBMEP",
+      "url": "https://portaldaobmep.impa.br/"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-15.html"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-14",
+  "exam": "ima",
+  "subject": "rlm",
+  "title": "Questões · Aula 38 — Lógica proposicional: conectivos, negações, equivalências e argumentos",
+  "topic": "Lógica proposicional: conectivos, negações, equivalências e argumentos",
+  "questions": [
+    {
+      "prompt": "A conjunção p∧q é verdadeira quando:",
+      "options": {
+        "a": "Pelo menos uma é verdadeira",
+        "b": "Ambas são verdadeiras",
+        "c": "Exatamente uma é verdadeira",
+        "d": "Ambas são falsas",
+        "e": "p é falsa"
+      },
+      "correct": "b",
+      "explanation": "A conjunção exige dois valores verdadeiros.",
+      "distractors": {
+        "a": "Regra da disjunção.",
+        "c": "Disjunção exclusiva.",
+        "d": "Conjunção falsa.",
+        "e": "Conjunção falsa."
+      },
+      "kind": "autoral",
+      "id": "ima-d38-q1"
+    },
+    {
+      "prompt": "Qual caso torna p→q falsa?",
+      "options": {
+        "a": "V,V",
+        "b": "F,V",
+        "c": "F,F",
+        "d": "V,F",
+        "e": "Todos"
+      },
+      "correct": "d",
+      "explanation": "Antecedente verdadeiro e consequente falso.",
+      "distractors": {
+        "a": "V→V é verdadeira.",
+        "b": "F→V é verdadeira.",
+        "c": "F→F é verdadeira.",
+        "e": "Há uma única linha falsa."
+      },
+      "kind": "autoral",
+      "id": "ima-d38-q2"
+    },
+    {
+      "prompt": "Negação de 'todos os documentos foram revisados':",
+      "options": {
+        "a": "Algum documento não foi revisado",
+        "b": "Nenhum documento foi revisado",
+        "c": "Todos foram revisados",
+        "d": "Algum documento foi revisado",
+        "e": "Todos foram descartados"
+      },
+      "correct": "a",
+      "explanation": "Contraexemplo existencial nega universal.",
+      "distractors": {
+        "b": "Mais forte que a negação.",
+        "c": "Repete.",
+        "d": "Compatível com a original.",
+        "e": "Muda o predicado."
+      },
+      "kind": "autoral",
+      "id": "ima-d38-q3"
+    },
+    {
+      "prompt": "De p→q e ¬q, conclui-se:",
+      "options": {
+        "a": "p",
+        "b": "q",
+        "c": "p↔q",
+        "d": "p∧q",
+        "e": "¬p"
+      },
+      "correct": "e",
+      "explanation": "Modus tollens.",
+      "distractors": {
+        "a": "Contraria as premissas.",
+        "b": "Contraria ¬q.",
+        "c": "Não se infere equivalência.",
+        "d": "Inclui q."
+      },
+      "kind": "autoral",
+      "id": "ima-d38-q4"
+    }
+  ]
+}

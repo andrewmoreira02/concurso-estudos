@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-18",
+  "date": "2027-01-18",
+  "title": "Aula 41 — Processo administrativo federal e orçamento público",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Administração Pública",
+  "description": "Núcleo sugerido de 120 minutos: 105 minutos de teoria e exemplos; restante para recuperação e questões.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "d41-mod-1",
+      "title": "Lei 9.784/1999",
+      "sections": [
+        {
+          "title": "Processo administrativo: competência, impedimento e direitos",
+          "curriculum": {
+            "group": "ADM-05",
+            "id": "processo-competencia-impedimento",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "A Lei 9.784/1999 rege processo administrativo federal direto e indireto; não é automaticamente lei geral de todos os entes. O edital prevê seu estudo. O art. 2º contempla legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência.",
+                "Competência é irrenunciável e exercida pelo órgão atribuído, salvo delegação e avocação legalmente admitidas. Não se delegam atos normativos, decisão de recursos administrativos e matérias de competência exclusiva, conforme art. 13.",
+                "Impedimento envolve situações objetivas previstas no art. 18, como interesse direto ou indireto e atuação anterior indicada na lei. Suspeição pode decorrer de amizade íntima ou inimizade notória. O agente impedido comunica o fato e se abstém de atuar."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Autoridade tem interesse econômico direto no resultado de processo.",
+              "steps": [
+                "Verifique art. 18.",
+                "Caracterize impedimento, não simples conveniência.",
+                "Comunique e abstenha-se de atuar; siga distribuição de competência."
+              ],
+              "conclusion": "A imparcialidade é garantia do administrado."
+            },
+            {
+              "type": "warning",
+              "text": "Não trate delegação como renúncia definitiva de competência."
+            }
+          ],
+          "id": "d41-1-1"
+        },
+        {
+          "title": "Instrução, motivação, recursos e revisão",
+          "curriculum": {
+            "group": "ADM-05",
+            "id": "processo-motivacao-recursos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Instrução reúne elementos necessários à decisão; administrado pode apresentar alegações e documentos nos termos da lei. Motivação indica fatos e fundamentos jurídicos nas hipóteses do art. 50, de modo explícito, claro e congruente.",
+                "Na regra do art. 59, salvo disposição específica, prazo para interposição de recurso administrativo é dez dias a partir da ciência ou divulgação oficial. A autoridade pode reconsiderar em cinco dias ou encaminhar à superior, conforme art. 56. Recurso em regra não tem efeito suspensivo, ressalvadas previsões legais ou concessão nos requisitos.",
+                "Revisão de processo sancionador pode ocorrer a qualquer tempo diante de fatos novos ou circunstâncias relevantes que justifiquem inadequação da sanção; não pode agravar sanção (art. 65). Recurso e revisão não são sinônimos."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Decisão nega pedido e apresenta apenas 'indeferido'.",
+              "steps": [
+                "Verifique hipótese de motivação do art. 50.",
+                "Exija indicação dos fatos e fundamentos jurídicos pertinentes.",
+                "Considere recurso dentro do prazo e procedimento aplicável."
+              ],
+              "conclusion": "Motivação permite compreender, controlar e impugnar a decisão."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda regra geral do prazo com prazos de lei específica."
+            }
+          ],
+          "id": "d41-1-2"
+        }
+      ]
+    },
+    {
+      "id": "d41-mod-2",
+      "title": "PPA, LDO e LOA",
+      "sections": [
+        {
+          "title": "PPA, LDO e LOA: papéis e compatibilidade",
+          "curriculum": {
+            "group": "ADM-06",
+            "id": "orcamento-ppa-ldo-loa",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O art. 165 prevê leis de iniciativa do Executivo: plano plurianual, diretrizes orçamentárias e orçamento anual. PPA estabelece diretrizes, objetivos e metas regionalizadas para despesas de capital, delas decorrentes e programas de duração continuada.",
+                "LDO compreende metas e prioridades, orienta elaboração da LOA e trata outros conteúdos constitucionais e fiscais. LOA estima receita e fixa despesa, reunindo orçamento fiscal, de investimento das empresas abrangidas e da seguridade social, conforme Constituição.",
+                "Planejamento e orçamento precisam de compatibilidade. Não confunda o horizonte plurianual do PPA com a execução anual da LOA."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Instrumentos",
+              "headers": [
+                "Instrumento",
+                "Função"
+              ],
+              "rows": [
+                [
+                  "PPA",
+                  "Estratégia plurianual"
+                ],
+                [
+                  "LDO",
+                  "Prioridades e orientação anual"
+                ],
+                [
+                  "LOA",
+                  "Estimativa de receitas e fixação de despesas"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Governo quer modernizar sistemas ambientais ao longo de quatro anos.",
+              "steps": [
+                "PPA expressa programa, objetivos e metas plurianuais.",
+                "LDO orienta prioridades do exercício.",
+                "LOA prevê dotações e receitas do exercício; execução observa regras."
+              ],
+              "conclusion": "Cada instrumento possui papel distinto e integrado."
+            },
+            {
+              "type": "warning",
+              "text": "LDO não substitui autorização orçamentária da LOA."
+            }
+          ],
+          "id": "d41-2-1"
+        },
+        {
+          "title": "Ciclo, princípios e estágios da despesa",
+          "curriculum": {
+            "group": "ADM-06",
+            "id": "orcamento-ciclo-estagios",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Ciclo envolve elaboração, discussão e aprovação legislativa, execução, controle e avaliação. Controle interno e externo não se confundem com execução. A proposta é elaborada pelo Executivo e apreciada pelo Legislativo.",
+                "Princípios: unidade, universalidade, anualidade, exclusividade e publicidade, com suas hipóteses e exceções legais. A LOA não inclui matéria estranha à previsão de receita e fixação de despesa, ressalvadas autorizações constitucionais.",
+                "Empenho cria obrigação de pagamento pendente ou não de condição; liquidação verifica direito adquirido pelo credor com documentos; pagamento satisfaz obrigação após regular liquidação. Créditos adicionais suplementam ou criam dotações conforme categoria e requisitos."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Compra pública de equipamento com entrega e nota fiscal.",
+              "steps": [
+                "Empenhe a despesa conforme regras antes da execução.",
+                "Liquide após verificar entrega e direito do credor.",
+                "Efetue pagamento após liquidação."
+              ],
+              "conclusion": "Empenho → liquidação → pagamento."
+            },
+            {
+              "type": "warning",
+              "text": "Reserva orçamentária informal não substitui empenho regular."
+            }
+          ],
+          "id": "d41-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Lei 9.784/1999 consolidada",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
+    },
+    {
+      "label": "Constituição Federal",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+    },
+    {
+      "label": "Lei 4.320/1964",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l4320compilado.htm"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-18.html"
+    }
+  ]
+}

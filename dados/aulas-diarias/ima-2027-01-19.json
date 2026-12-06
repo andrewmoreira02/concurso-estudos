@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-19",
+  "date": "2027-01-19",
+  "title": "Aula 42 — Código ambiental catarinense, SISEMA e competências do IMA",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Legislação Ambiental",
+  "description": "Núcleo sugerido de 120 minutos: 110 minutos de teoria e exemplos; restante para recuperação e questões.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "d42-mod-1",
+      "title": "Lei SC 14.675/2009: Títulos I e II",
+      "sections": [
+        {
+          "title": "Disposições gerais, princípios e diretrizes",
+          "curriculum": {
+            "group": "AMB-04",
+            "id": "sc-codigo-disposicoes-principios",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O Título I disciplina normas estaduais de proteção e melhoria ambiental sem afastar competências dos demais entes. O art. 2º atribui ao poder público estadual e municipal e à coletividade deveres de promoção e proteção; pessoa legalmente identificada pode formalizar comunicação de atividade degradadora.",
+                "O Título II reúne política estadual. Arts. 4º a 6º distinguem princípios, objetivos e diretrizes: equilíbrio ecológico, compatibilidade do desenvolvimento com proteção, racionalização e planejamento de recursos, educação ambiental e participação social; integração das políticas e cooperação são diretrizes relevantes.",
+                "A leitura consolidada é essencial porque alterações legislativas modificaram nomes de órgãos e redações. O recorte do edital indicado para ANA é Títulos I e II, não o Código inteiro."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Município recebe comunicação formal de atividade poluidora.",
+              "steps": [
+                "Verifique competência e procedimento aplicável.",
+                "Articule órgãos responsáveis conforme a matéria.",
+                "Não conclua que apenas o Estado tem dever de proteção."
+              ],
+              "conclusion": "A política ambiental envolve atuação cooperativa."
+            },
+            {
+              "type": "warning",
+              "text": "Não use redações revogadas do Código."
+            }
+          ],
+          "id": "d42-1-1"
+        },
+        {
+          "title": "Instrumentos e informação ambiental",
+          "curriculum": {
+            "group": "AMB-04",
+            "id": "sc-codigo-instrumentos-informacao",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Art. 7º enumera instrumentos estaduais, entre eles licenciamento, avaliação de impactos, fiscalização, sanções e medidas compensatórias, zoneamento e auditorias. Instrumento é meio de implementar política, diferente de princípio orientador.",
+                "Art. 8º garante acesso a informações ambientais e participação nos processos decisórios nos termos legais. Bancos de dados públicos devem ser inteligíveis e eficientes. A publicidade convive com hipóteses legais de sigilo e proteção de dados.",
+                "Educação e participação social fortalecem prevenção, controle e transparência. O acesso à informação não substitui análise técnica ou competência legal de decisão."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Sistema estadual disponibiliza informações sobre impactos ambientais de projetos.",
+              "steps": [
+                "Identifique informação pertinente ao art. 8º.",
+                "Organize dados com compreensão e acessibilidade.",
+                "Proteja dados legalmente restritos e preserve possibilidade de participação."
+              ],
+              "conclusion": "Transparência e informação apoiam política ambiental."
+            },
+            {
+              "type": "warning",
+              "text": "Licenciamento não é sinônimo de fiscalização."
+            }
+          ],
+          "id": "d42-1-2"
+        }
+      ]
+    },
+    {
+      "id": "d42-mod-2",
+      "title": "Instituições e Lei SC 17.354/2017",
+      "sections": [
+        {
+          "title": "SISEMA: papéis e repartição institucional",
+          "curriculum": {
+            "group": "AMB-04",
+            "id": "sc-sisema-orgaos",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "O art. 10 do Código, na redação consolidada, estrutura o SISEMA. CONSEMA é órgão consultivo e deliberativo; a Secretaria de Estado responsável pelo meio ambiente atua como órgão central. IMA e PMA são executores segundo atribuições específicas.",
+                "Juntas Administrativas Regionais de Infrações Ambientais são órgãos julgadores intermediários. Órgãos locais municipais, inclusive consórcios, desempenham atribuições de âmbito local segundo lei. A SAR integra o sistema nos termos do inciso VI para matérias de cadastro e regularização rural.",
+                "CONSEMA tem funções colegiadas, consultivas, deliberativas e recursais; pode estabelecer padrões técnicos nos limites legais. Não se confunde com IMA, responsável por execução em suas atribuições."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Estrutura do SISEMA",
+              "headers": [
+                "Papel",
+                "Órgão"
+              ],
+              "rows": [
+                [
+                  "Consultivo/deliberativo",
+                  "CONSEMA"
+                ],
+                [
+                  "Central",
+                  "Secretaria ambiental"
+                ],
+                [
+                  "Executores",
+                  "IMA e PMA"
+                ],
+                [
+                  "Julgador intermediário",
+                  "JARIAs"
+                ],
+                [
+                  "Locais",
+                  "Órgãos municipais, inclusive consórcios"
+                ],
+                [
+                  "Integração nas matérias legais",
+                  "SAR"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma prova pede qual órgão é consultivo e deliberativo e qual é executor.",
+              "steps": [
+                "CONSEMA: consultivo e deliberativo.",
+                "Secretaria ambiental: central.",
+                "IMA e PMA: executores em seus campos."
+              ],
+              "conclusion": "Separar os papéis evita trocar órgãos por siglas semelhantes."
+            },
+            {
+              "type": "warning",
+              "text": "FATMA é denominação histórica; consulte a redação atual."
+            }
+          ],
+          "id": "d42-2-1"
+        },
+        {
+          "title": "Natureza, finalidade e organização do IMA",
+          "curriculum": {
+            "group": "AMB-05",
+            "id": "sc-ima-natureza-competencias",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "A Lei 17.354/2017 criou o IMA como autarquia e extinguiu a FATMA. Autarquia é pessoa jurídica de direito público integrante da administração indireta, com atribuições legais próprias; vinculação à Secretaria não equivale a ausência de autonomia.",
+                "As competências legais incluem atuação na política ambiental estadual, licenciamento e fiscalização no âmbito de atribuições, monitoramento, gestão e ações de proteção ambiental. Devem ser interpretadas junto às normas posteriores e regras de cooperação federativa; não pressupõem competência exclusiva para todo empreendimento.",
+                "Decreto 1.721/2026 explicita vinculação à Secretaria de Estado do Meio Ambiente e da Economia Verde (SEMAE), autonomia administrativa, financeira e patrimonial e atuação estadual. Anexos de estruturas antigas podem estar revogados; confira o regimento e redação consolidada antes de memorizar organogramas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "A banca chama IMA de empresa pública subordinada hierarquicamente à prefeitura.",
+              "steps": [
+                "Verifique natureza autárquica na lei de criação.",
+                "Identifique administração indireta estadual, não municipal.",
+                "Distinga vinculação administrativa de hierarquia direta."
+              ],
+              "conclusion": "A afirmação está incorreta quanto à natureza, esfera e relação institucional."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda autarquia estadual com órgão sem personalidade jurídica."
+            }
+          ],
+          "id": "d42-2-2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edital IMA 001/2026, Anexo V",
+      "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf"
+    },
+    {
+      "label": "Código Estadual consolidado",
+      "url": "https://leis.alesc.sc.gov.br/ato-normativo/16618"
+    },
+    {
+      "label": "Lei de criação do IMA",
+      "url": "https://leis.alesc.sc.gov.br/ato-normativo/19985"
+    },
+    {
+      "label": "Regimento interno vigente — Decreto 1.721/2026",
+      "url": "https://leis.alesc.sc.gov.br/ato-normativo/54541"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário",
+      "href": "questoes-ima-2027-01-19.html"
+    }
+  ]
+}

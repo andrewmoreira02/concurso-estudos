@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2027-01-15",
+  "exam": "ima",
+  "subject": "rlm",
+  "title": "Questões · Aula 39 — Dedução, regularidades e problemas espaciais e temporais",
+  "topic": "Dedução, regularidades e problemas espaciais e temporais",
+  "questions": [
+    {
+      "prompt": "Ana antes de Bruno; Carla não é a última, três posições. Quem é necessariamente o último?",
+      "options": {
+        "a": "Ana",
+        "b": "Bruno",
+        "c": "Carla",
+        "d": "Ana ou Carla",
+        "e": "Indeterminável"
+      },
+      "correct": "b",
+      "explanation": "Enumeração dos dois cenários deixa Bruno em 3.",
+      "distractors": {
+        "a": "Ana vem antes.",
+        "c": "Restrição impede.",
+        "d": "Ambos não são últimos.",
+        "e": "Bruno é determinado."
+      },
+      "kind": "autoral",
+      "id": "ima-d39-q1"
+    },
+    {
+      "prompt": "Todo A é B; nenhum B é C. Logo:",
+      "options": {
+        "a": "Todo C é A",
+        "b": "Todo B é A",
+        "c": "Nenhum A é C",
+        "d": "Algum A é C necessariamente",
+        "e": "A e C são iguais"
+      },
+      "correct": "c",
+      "explanation": "Inclusão em B e exclusão de C.",
+      "distractors": {
+        "a": "Não decorre.",
+        "b": "Recíproca indevida.",
+        "d": "Contraria a exclusão.",
+        "e": "Não há equivalência."
+      },
+      "kind": "autoral",
+      "id": "ima-d39-q2"
+    },
+    {
+      "prompt": "Na sequência 3, 8, 6, 16, 9, 24, 12, o próximo termo é:",
+      "options": {
+        "a": "32",
+        "b": "15",
+        "c": "30",
+        "d": "28",
+        "e": "36"
+      },
+      "correct": "a",
+      "explanation": "Termos pares crescem de oito em oito.",
+      "distractors": {
+        "b": "Próximo termo ímpar.",
+        "c": "Não segue a regra.",
+        "d": "Não segue a regra.",
+        "e": "Não segue a regra."
+      },
+      "kind": "autoral",
+      "id": "ima-d39-q3"
+    },
+    {
+      "prompt": "Entre 23h40 e 00h15 do dia seguinte decorrem:",
+      "options": {
+        "a": "25 min",
+        "b": "45 min",
+        "c": "75 min",
+        "d": "15 min",
+        "e": "35 min"
+      },
+      "correct": "e",
+      "explanation": "20 minutos até meia-noite mais 15.",
+      "distractors": {
+        "a": "Soma incorreta.",
+        "b": "Soma incorreta.",
+        "c": "Excede o intervalo.",
+        "d": "Ignora a primeira parcela."
+      },
+      "kind": "autoral",
+      "id": "ima-d39-q4"
+    }
+  ]
+}
