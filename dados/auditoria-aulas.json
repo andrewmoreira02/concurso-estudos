@@ -836,36 +836,6 @@
         "expires_at": "2026-12-06T18:25:59.655Z",
         "status": "reserved"
       },
-      "ima-2026-12-17": {
-        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
-        "reserved_at": "2026-12-06T16:26:05.477Z",
-        "expires_at": "2026-12-06T18:28:08.841Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-18": {
-        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
-        "reserved_at": "2026-12-06T16:26:05.477Z",
-        "expires_at": "2026-12-06T18:28:08.841Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-19": {
-        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
-        "reserved_at": "2026-12-06T16:26:05.477Z",
-        "expires_at": "2026-12-06T18:28:08.841Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-21": {
-        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
-        "reserved_at": "2026-12-06T16:26:05.477Z",
-        "expires_at": "2026-12-06T18:28:08.841Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-22": {
-        "execution_id": "manual-mxc1zmfr-wmsiiuo9",
-        "reserved_at": "2026-12-06T16:26:05.477Z",
-        "expires_at": "2026-12-06T18:28:08.841Z",
-        "status": "reserved"
-      },
       "ima-2026-12-30": {
         "execution_id": "audit-20261206-1625-c7f291b83d",
         "reserved_at": "2026-12-06T16:26:00.000Z",
@@ -1007,11 +977,31 @@
         "autoral": 7,
         "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
         "pending": [
-          "CI e orçamento curricular",
-          "Mobile, navegação/quiz e deploy",
-          "Cobertura semântica global"
+          "Confirmar CI geradores final",
+          "Confirmar auditoria mobile e navegação/quiz",
+          "Confirmar deploy do commit final ou descendente sem regressão",
+          "Auditoria semântica global permanece pendente"
         ],
-        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
+        "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
+        "commits": [
+          "9936091e8231f82f1b40ac13ed49172989597f94",
+          "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+        ],
+        "runs": [
+          47673710795,
+          47673710741,
+          47673710884
+        ],
+        "deploy_run": 47673905866,
+        "local_checks": [
+          "renderização usando funções dos geradores originais",
+          "identidade byte a byte dos HTMLs anteriores",
+          "IDs de leitura e questões preservados",
+          "mapa seção→questão, catálogo e agenda consistentes",
+          "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
+        ],
+        "count_before": 0,
+        "count_after": 0
       },
       "ima-2026-12-18": {
         "execution_id": "manual-mxc1zmfr-wmsiiuo9",
@@ -1043,11 +1033,31 @@
         "autoral": 7,
         "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
         "pending": [
-          "CI e orçamento curricular",
-          "Mobile, navegação/quiz e deploy",
-          "Cobertura semântica global"
+          "Confirmar CI geradores final",
+          "Confirmar auditoria mobile e navegação/quiz",
+          "Confirmar deploy do commit final ou descendente sem regressão",
+          "Auditoria semântica global permanece pendente"
         ],
-        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
+        "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
+        "commits": [
+          "9936091e8231f82f1b40ac13ed49172989597f94",
+          "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+        ],
+        "runs": [
+          47673710795,
+          47673710741,
+          47673710884
+        ],
+        "deploy_run": 47673905866,
+        "local_checks": [
+          "renderização usando funções dos geradores originais",
+          "identidade byte a byte dos HTMLs anteriores",
+          "IDs de leitura e questões preservados",
+          "mapa seção→questão, catálogo e agenda consistentes",
+          "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
+        ],
+        "count_before": 0,
+        "count_after": 0
       },
       "ima-2026-12-11": {
         "execution_id": "audit-20261206-1325-7c9e41b6",
@@ -1401,11 +1411,31 @@
         "autoral": 7,
         "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
         "pending": [
-          "CI e orçamento curricular",
-          "Mobile, navegação/quiz e deploy",
-          "Cobertura semântica global"
+          "Confirmar CI geradores final",
+          "Confirmar auditoria mobile e navegação/quiz",
+          "Confirmar deploy do commit final ou descendente sem regressão",
+          "Auditoria semântica global permanece pendente"
         ],
-        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
+        "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
+        "commits": [
+          "779930bb835e9f9640ab1f590aae4c4f20934eaa",
+          "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+        ],
+        "runs": [
+          47673822324,
+          47673822264,
+          47673822288
+        ],
+        "deploy_run": 47673905866,
+        "local_checks": [
+          "renderização usando funções dos geradores originais",
+          "identidade byte a byte dos HTMLs anteriores",
+          "IDs de leitura e questões preservados",
+          "mapa seção→questão, catálogo e agenda consistentes",
+          "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
+        ],
+        "count_before": 0,
+        "count_after": 0
       },
       "ima-2026-12-21": {
         "execution_id": "manual-mxc1zmfr-wmsiiuo9",
@@ -1436,11 +1466,31 @@
         "autoral": 8,
         "source_search": "Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02, Q72, 86, 87, 89, 98 conferidos. Pesquisa adicional sem equivalentes validados para novos objetivos; itens novos autorais.",
         "pending": [
-          "CI e orçamento curricular",
-          "Mobile, navegação/quiz e deploy",
-          "Cobertura semântica global"
+          "Confirmar CI geradores final",
+          "Confirmar auditoria mobile e navegação/quiz",
+          "Confirmar deploy do commit final ou descendente sem regressão",
+          "Auditoria semântica global permanece pendente"
         ],
-        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
+        "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
+        "commits": [
+          "779930bb835e9f9640ab1f590aae4c4f20934eaa",
+          "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+        ],
+        "runs": [
+          47673822324,
+          47673822264,
+          47673822288
+        ],
+        "deploy_run": 47673905866,
+        "local_checks": [
+          "renderização usando funções dos geradores originais",
+          "identidade byte a byte dos HTMLs anteriores",
+          "IDs de leitura e questões preservados",
+          "mapa seção→questão, catálogo e agenda consistentes",
+          "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
+        ],
+        "count_before": 0,
+        "count_after": 0
       },
       "ima-2026-12-22": {
         "execution_id": "manual-mxc1zmfr-wmsiiuo9",
@@ -1471,11 +1521,30 @@
         "autoral": 8,
         "source_search": "Pesquisa de provas FURB e caderno/gabarito Florianópolis 2025 sem equivalentes validados para os novos objetivos; itens novos autorais.",
         "pending": [
-          "CI e orçamento curricular",
-          "Mobile, navegação/quiz e deploy",
-          "Cobertura semântica global"
+          "Confirmar CI geradores final",
+          "Confirmar auditoria mobile e navegação/quiz",
+          "Confirmar deploy do commit final ou descendente sem regressão",
+          "Auditoria semântica global permanece pendente"
         ],
-        "next_action": "Confirmar workflows e versão publicada, corrigir falhas antes de incrementar."
+        "next_action": "Consultar runs registrados e commit publicado; se CI e Pages aprovados e conteúdo preservado, concluir idempotentemente; corrigir regressões se houver. Não reexecutar adições já publicadas.",
+        "commits": [
+          "712bc5e5e7ef4a98e8947260fb63364ae5bbc259"
+        ],
+        "runs": [
+          47673906430,
+          47673906304,
+          47673906595
+        ],
+        "deploy_run": 47673905866,
+        "local_checks": [
+          "renderização usando funções dos geradores originais",
+          "identidade byte a byte dos HTMLs anteriores",
+          "IDs de leitura e questões preservados",
+          "mapa seção→questão, catálogo e agenda consistentes",
+          "Anexo V p.60 e errata 01 conferidos; 20 novas questões autorais"
+        ],
+        "count_before": 0,
+        "count_after": 0
       }
     },
     "completed": {
