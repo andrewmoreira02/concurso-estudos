@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {reserve,renew,complete,checkpoint,reserveGlobal,releaseGlobal} from './auditoria-paralela.mjs';
+const now=Date.parse('2026-12-06T16:00:00Z'), ids=Array.from({length:16},(_,i)=>'a'+(i+1)), runA='execution-alpha-01',runB='execution-bravo-02',runC='execution-charlie-03';
+const s={lessons:Object.fromEntries(ids.map(id=>[id,{count:0,history:[]}])),parallel_audit:{version:1,lease_minutes:120,leases:{},checkpoints:{},completed:{}}};
+const a=reserve(s,{run:runA,orderedIds:ids,now});assert.deepEqual(a.ids,ids.slice(0,5));
+const b=reserve(a.state,{run:runB,orderedIds:ids,now});assert.deepEqual(b.ids,ids.slice(5,10));
+const c=reserve(b.state,{run:runC,orderedIds:ids,mode:'hourly',now});assert.deepEqual(c.ids,[ids[10]]);
+assert.deepEqual(reserve(c.state,{run:runA,orderedIds:ids,now}).ids,a.ids);
+const e={theory_verified:true,questions_verified:true,tests_verified:true,deploy_verified:true,commits:['test-only']};
+assert.throws(()=>complete(c.state,{run:runB,id:ids[0],evidence:e,now}));
+const d=complete(c.state,{run:runA,id:ids[0],evidence:e,now});assert.equal(d.lessons[ids[0]].count,1);assert.deepEqual(complete(d,{run:runA,id:ids[0],evidence:e,now}),d);
+assert.throws(()=>renew(d,{run:runA,ids:[ids[1]],now:now+7200000}));
+const p=checkpoint(d,{run:runA,id:ids[1],evidence:{pending:['CI'],next_action:'check CI'},now});
+const next=reserve(p,{run:'execution-delta-04',orderedIds:ids,now});assert.equal(next.ids[0],ids[1]);
+const g=reserveGlobal(next.state,{run:runA,now});assert.throws(()=>reserveGlobal(g,{run:runB,now}));assert(!releaseGlobal(g,{run:runA,now}).parallel_audit.leases['global:integration']);
+console.log('OK: lotes sem sobreposição, retomada, expiracao, fencing local, lock global e incremento idempotente');
