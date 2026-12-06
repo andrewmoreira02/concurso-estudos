@@ -78,6 +78,12 @@
                 "Faça o consumidor receber Exportador, sem depender da implementação concreta."
               ],
               "conclusion": "Polimorfismo permite trocar formato sem alterar o consumidor."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Em PHP, strict_types é uma diretiva por arquivo: para argumentos escalares de funções definidas pelo usuário, vale o arquivo chamador. Para retornos escalares, vale o arquivo da definição. Mesmo em modo estrito, int pode ser aceito como float. Variáveis continuam dinamicamente tipadas."
+              ]
             }
           ],
           "id": "d11-1-1"
@@ -160,6 +166,12 @@
             {
               "type": "warning",
               "text": "Configure campos atribuíveis do modelo; não entregue todos os dados da requisição diretamente à persistência."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Validação verifica formato e domínio; sanitização transforma dados quando necessário. Escape de saída depende do contexto. Blade com chaves duplas escapa HTML; SQL exige parâmetros vinculados. Proteção CSRF é pertinente a formulários com cookies de sessão."
+              ]
             }
           ],
           "id": "d11-1-2"
@@ -213,6 +225,12 @@
             {
               "type": "warning",
               "text": "ORM não dispensa validação; raw SQL concatenado pode introduzir injeção."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Mass assignment exige configuração de fillable ou guarded e passagem apenas de dados validados e autorizados. hasMany representa uma coleção; belongsTo aponta ao proprietário. Eager loading não altera a cardinalidade."
+              ]
             }
           ],
           "id": "d11-2-1"
@@ -279,6 +297,12 @@
                 "Teste entrada válida: persistência esperada e resposta de sucesso."
               ],
               "conclusion": "Teste caminhos negativos e positivos sem banco de produção."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "PHPUnit assertSame compara valor e tipo; assertEquals verifica equivalência. Pest fornece sintaxe sobre PHPUnit. Testes de feature exercitam rotas e integração com dados isolados."
+              ]
             }
           ],
           "id": "d11-2-2"
@@ -314,7 +338,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 4 questões autorais",
+      "label": "Questionário diário — 8 questões autorais",
       "href": "questoes-ima-2026-12-11.html"
     }
   ]

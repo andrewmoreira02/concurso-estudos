@@ -77,6 +77,78 @@
         "b": "Migração.",
         "c": "Altera dependências."
       }
+    },
+    {
+      "id": "ima-aud-11-1-v1",
+      "prompt": "Uma função PHP definida pelo usuário recebe int; o arquivo chamador usa strict_types=1 e fornece a string '7'. Qual efeito?",
+      "options": {
+        "a": "Conversão automática",
+        "b": "TypeError",
+        "c": "Retorno null",
+        "d": "Alteração do tipo declarado"
+      },
+      "correct": "b",
+      "explanation": "O modo estrito do chamador impede a coerção de string para int.",
+      "distractors": {
+        "a": "Seria possível em modo coercivo.",
+        "c": "Não há substituição automática.",
+        "d": "A declaração permanece."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-11-2-v1",
+      "prompt": "Uma entrada está válida, mas o usuário tenta alterar registro de outro cidadão sem permissão. Qual controle deve impedir a operação?",
+      "options": {
+        "a": "Migration",
+        "b": "Validação de tamanho",
+        "c": "Autorização por recurso",
+        "d": "Composer"
+      },
+      "correct": "c",
+      "explanation": "Uma política ou gate deve verificar a permissão sobre o recurso.",
+      "distractors": {
+        "a": "Altera esquema.",
+        "b": "Não verifica permissão.",
+        "d": "Gerencia dependências."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-11-3-v1",
+      "prompt": "Uma consulta retorna 40 entidades e cada uma dispara uma consulta adicional sem cache. Quantas consultas?",
+      "options": {
+        "a": "40",
+        "b": "2",
+        "c": "41",
+        "d": "80"
+      },
+      "correct": "c",
+      "explanation": "Uma consulta inicial mais 40 adicionais = 41.",
+      "distractors": {
+        "a": "Ignora a inicial.",
+        "b": "Pode corresponder a eager loading adequado.",
+        "d": "Não há duas adicionais por entidade."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-11-4-v1",
+      "prompt": "Qual teste é apropriado para verificar autenticação, validação e persistência de uma rota Laravel?",
+      "options": {
+        "a": "Teste de feature com banco isolado",
+        "b": "Teste unitário de uma soma",
+        "c": "composer update",
+        "d": "Inspeção estática da migration"
+      },
+      "correct": "a",
+      "explanation": "Teste de feature exercita a rota e os componentes integrados.",
+      "distractors": {
+        "b": "Não exercita a rota.",
+        "c": "Atualiza dependências.",
+        "d": "Não verifica execução integrada."
+      },
+      "kind": "autoral"
     }
   ]
 }
