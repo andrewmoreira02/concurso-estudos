@@ -73,6 +73,15 @@
                   "text": "A definição NIST inclui autosserviço sob demanda, acesso amplo via rede, agrupamento de recursos, elasticidade rápida e serviço medido. Elasticidade ajusta capacidade à demanda crescente ou decrescente; escalabilidade é acomodar crescimento."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Responsabilidade compartilhada",
+                  "text": "No IaaS o cliente geralmente administra o sistema convidado. No PaaS o provedor gerencia a plataforma. No SaaS o consumidor ainda administra acessos e configurações sob sua responsabilidade, conforme contrato."
+                }
+              ]
             }
           ]
         },
@@ -145,6 +154,15 @@
                   "text": "Híbrida combina infraestruturas de nuvem distintas ligadas por tecnologia de integração. Usar AWS e GCP pode ser multicloud sem nuvem privada. NIST também descreve nuvem comunitária, destinada a comunidade com requisitos comuns."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Zonas",
+                  "text": "Uma região pode conter múltiplas zonas de disponibilidade. Distribuir instâncias reduz dependência de uma zona, mas não elimina dependências compartilhadas nem substitui backup."
+                }
+              ]
             }
           ]
         }
@@ -191,6 +209,15 @@
                 {
                   "term": "Hipervisores",
                   "text": "Hipervisor tipo 1 executa diretamente sobre hardware ou integra a camada de virtualização do host; tipo 2 executa sobre SO hospedeiro convencional. Hyper-V é arquitetura tipo 1; KVM integra virtualização ao kernel Linux, tipicamente com QEMU."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "KVM e QEMU",
+                  "text": "KVM fornece virtualização no kernel Linux; QEMU costuma fornecer o modelo de dispositivos. O hipervisor controla o acesso ao hardware."
                 }
               ]
             }
@@ -259,6 +286,15 @@
                 {
                   "term": "Persistência",
                   "text": "Pods são substituíveis. Deployment administra ReplicaSets e atualizações; Service fornece acesso estável a endpoints selecionados. PersistentVolume e PersistentVolumeClaim desacoplam dados da vida do Pod conforme configuração."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Persistência",
+                  "text": "Um Pod pode conter um ou mais contêineres. Volume persistente pode sobreviver à substituição de Pods conforme provisionamento e política de retenção."
                 }
               ]
             }

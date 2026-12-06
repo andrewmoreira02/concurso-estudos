@@ -16,7 +16,7 @@
         "e": "NTP"
       },
       "correct": "b",
-      "explanation": "PaaS abstrai parte da plataforma para desenvolvimento.",
+      "explanation": "PaaS fornece runtime gerenciado para código próprio; em IaaS o cliente costuma administrar o SO convidado.",
       "distractors": {
         "a": "SaaS é aplicação pronta.",
         "c": "Serviço de nomes.",
@@ -36,7 +36,7 @@
         "e": "Kafka, DNS, NTP"
       },
       "correct": "b",
-      "explanation": "Os três serviços são de armazenamento de objetos.",
+      "explanation": "S3, Azure Blob Storage e Cloud Storage são serviços de objetos; EC2, Azure VM e Compute Engine são de computação.",
       "distractors": {
         "a": "Computação.",
         "c": "Bancos e acesso remoto.",
@@ -56,7 +56,7 @@
         "e": "VM não utiliza memória"
       },
       "correct": "c",
-      "explanation": "VM virtualiza hardware; contêiner isola processos.",
+      "explanation": "VM executa SO convidado sobre hardware virtual; contêiner isola processos e costuma compartilhar o kernel.",
       "distractors": {
         "a": "Em geral compartilha.",
         "b": "VM tem kernel convidado.",
@@ -76,7 +76,7 @@
         "e": "Certificado"
       },
       "correct": "d",
-      "explanation": "Deployment administra ReplicaSets e réplicas de Pods.",
+      "explanation": "Deployment administra ReplicaSets, que buscam manter quantidade desejada de Pods e permitem atualizações.",
       "distractors": {
         "a": "Formato.",
         "b": "Função.",

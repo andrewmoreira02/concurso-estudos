@@ -16,7 +16,7 @@
         "e": "Apenas SHA-256"
       },
       "correct": "c",
-      "explanation": "GCM é modo autenticado, com requisitos como nonce correto.",
+      "explanation": "GCM oferece confidencialidade e autenticação, desde que parâmetros e nonce sejam usados corretamente.",
       "distractors": {
         "a": "Não autentica.",
         "b": "Não autentica sozinho.",
@@ -45,7 +45,7 @@
         "e": "SHA-256 não é hash"
       },
       "correct": "b",
-      "explanation": "Custo e salt individual dificultam tentativas em massa.",
+      "explanation": "BCrypt incorpora salt e custo ajustável; torna tentativas de senha mais caras. SHA-256 direto é rápido demais para senhas.",
       "distractors": {
         "a": "Não é reversível.",
         "c": "Não há garantia absoluta.",
@@ -65,7 +65,7 @@
         "e": "Somente ocultar botão"
       },
       "correct": "d",
-      "explanation": "Validação de token precede uso para autorização.",
+      "explanation": "Decodificar JWT não verifica autenticidade. Valide assinatura, algoritmo permitido, emissor, audiência, expiração e regras do contexto.",
       "distractors": {
         "a": "Algoritmo precisa ser permitido.",
         "b": "Decodificar não verifica.",
@@ -94,7 +94,7 @@
         "e": "RAID"
       },
       "correct": "a",
-      "explanation": "ABAC avalia atributos e contexto.",
+      "explanation": "ABAC combina atributos de sujeito, recurso, ação e ambiente; RBAC atribui permissões por papéis.",
       "distractors": {
         "b": "Modelo cloud.",
         "c": "Modelagem.",

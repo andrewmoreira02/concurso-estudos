@@ -51,6 +51,15 @@
                   "text": "RSA pode ser empregado em assinatura (RSA-PSS) ou cifragem (RSA-OAEP). Em ECC, ECDSA é assinatura e ECDH é acordo de chaves. Assinatura não deve ser descrita simplesmente como cifragem do documento com chave privada."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "AEAD",
+                  "text": "AES-GCM cifra e autentica; dados associados podem ser autenticados sem cifragem. Não reutilize nonce com a mesma chave nesse modo."
+                }
+              ]
             }
           ]
         },
@@ -91,6 +100,15 @@
                 {
                   "term": "Senhas",
                   "text": "Salt individual acompanha o hash e não é segredo. O custo do BCrypt é configurável conforme capacidade e risco. Verificação de senha recalcula resultado conforme parâmetros da biblioteca; não recupera o texto original."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Hash e HMAC",
+                  "text": "Hash simples detecta alteração com referência confiável. HMAC autentica com chave compartilhada; não oferece verificação pública como assinatura assimétrica."
                 }
               ]
             }
@@ -139,6 +157,15 @@
                 {
                   "term": "Cadeia de confiança",
                   "text": "Assinatura digital auxilia integridade, autenticidade e não repúdio quando associada a controle da chave, identificação e regras jurídicas. Autoridade certificadora assina o certificado; signatário assina documento. Validação considera cadeia, validade, finalidade e status aplicável."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Não repúdio",
+                  "text": "Depende do controle da chave, contexto probatório e política aplicável. Certificado válido não demonstra que afirmações assinadas são verdadeiras."
                 }
               ]
             }
@@ -207,6 +234,15 @@
                 {
                   "term": "Delegação",
                   "text": "OAuth 2.0 delega acesso limitado a recursos; OIDC acrescenta autenticação e ID Token. Access token é apresentado ao servidor de recursos conforme contrato; ID Token destina-se ao cliente. MFA usa categorias distintas de fatores."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Tokens",
+                  "text": "Senha e PIN pertencem à mesma categoria de fatores. Access token autoriza acesso conforme escopo e audiência; ID token comunica autenticação ao cliente OIDC."
                 }
               ]
             }
