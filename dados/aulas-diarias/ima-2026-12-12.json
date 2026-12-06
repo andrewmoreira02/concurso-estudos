@@ -87,6 +87,12 @@
             {
               "type": "warning",
               "text": "Esquema flexível não dispensa validação; a aplicação e o banco podem impor regras."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Cache-aside mantém o banco de origem como fonte de verdade. Expiração limita o período de obsolescência, mas não garante consistência forte. Uma escolha entre modelos deve considerar operações que precisam ocorrer atomicamente."
+              ]
             }
           ]
         },
@@ -163,6 +169,12 @@
             {
               "type": "warning",
               "text": "Redis não torna automaticamente toda operação distribuída atômica. Operações simples e transações Redis têm garantias próprias; MULTI/EXEC não equivale a rollback relacional."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "TTL retorna -1 para chave existente sem expiração e -2 para chave inexistente. INCR altera um contador atomicamente no servidor; a sequência GET, cálculo no cliente e SET não oferece a mesma atomicidade."
+              ]
             }
           ]
         }
@@ -243,6 +255,12 @@
             {
               "type": "warning",
               "text": "MongoDB não exige que todos os documentos tenham exatamente os mesmos campos; validação de esquema pode ser configurada. Índice não torna todas as consultas rápidas."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Um índice composto {municipio: 1, data: -1} pode apoiar consultas por municipio e ordenação compatível. Um filtro somente por data não tem as mesmas garantias de eficiência. Use explain para conferir o plano."
+              ]
             }
           ]
         },
@@ -337,6 +355,12 @@
             {
               "type": "warning",
               "text": "FOR UPDATE não bloqueia toda tabela por definição nem garante ausência de fantasmas. Consulte as garantias do SGBD e o nível de isolamento."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "No exemplo de estoque, UPDATE condicional e verificação de linhas afetadas evitam registrar retirada não atendida. Em Serializable, conflitos podem exigir repetir toda a transação, não somente a última instrução."
+              ]
             }
           ]
         }
@@ -363,7 +387,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 3 adaptações FURB e 2 questões complementares",
+      "label": "Questionário diário — 9 questões: 3 adaptações FURB e 6 autorais",
       "href": "questoes-ima-2026-12-12.html"
     }
   ]

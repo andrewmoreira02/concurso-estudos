@@ -132,6 +132,78 @@
         "c": "TTL controla expiração.",
         "d": "A durabilidade depende da configuração e de falhas."
       }
+    },
+    {
+      "id": "ima-aud-12-1-v1",
+      "prompt": "Um sistema usa Redis como cache de registros oficiais. Se uma chave expirar, qual ação mantém a fonte de verdade?",
+      "options": {
+        "a": "Excluir o registro oficial",
+        "b": "Consultar o banco de origem e repopular o cache",
+        "c": "Considerar o registro inexistente em definitivo",
+        "d": "Impedir todas as consultas futuras"
+      },
+      "correct": "b",
+      "explanation": "Cache miss deve permitir consulta à origem; TTL não exclui o dado original.",
+      "distractors": {
+        "a": "Expiração do cache não altera a origem.",
+        "c": "Ausência no cache não prova ausência no banco.",
+        "d": "Cache-aside prevê recuperação."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-12-2-v1",
+      "prompt": "Dois clientes executam INCR uma vez cada, com sucesso, sobre contador Redis inicialmente 10. Qual valor final?",
+      "options": {
+        "a": "10",
+        "b": "11",
+        "c": "12",
+        "d": "20"
+      },
+      "correct": "c",
+      "explanation": "Cada INCR incrementa uma unidade atomicamente.",
+      "distractors": {
+        "a": "Ignora incrementos.",
+        "b": "Ignora um incremento.",
+        "d": "INCR não duplica valor."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-12-3-v1",
+      "prompt": "Qual vantagem de referenciar um cadastro compartilhado em vez de duplicá-lo em milhares de documentos?",
+      "options": {
+        "a": "Centralizar a manutenção, com possível custo de consultas adicionais",
+        "b": "Eliminar a necessidade de índices",
+        "c": "Garantir que qualquer leitura seja mais rápida",
+        "d": "Transformar o banco em relacional"
+      },
+      "correct": "a",
+      "explanation": "Referências reduzem duplicação; a leitura pode exigir busca adicional.",
+      "distractors": {
+        "b": "Índices continuam úteis.",
+        "c": "Depende do acesso.",
+        "d": "O modelo permanece documental."
+      },
+      "kind": "autoral"
+    },
+    {
+      "id": "ima-aud-12-4-v1",
+      "prompt": "Estoque igual a uma unidade; UPDATE condicional para retirar duas unidades afeta zero linhas. O que fazer?",
+      "options": {
+        "a": "Confirmar retirada",
+        "b": "Ignorar porque há transação",
+        "c": "Somar duas unidades",
+        "d": "Tratar retirada não atendida e não confirmar efeitos dependentes"
+      },
+      "correct": "d",
+      "explanation": "Zero linhas indica condição não satisfeita; verificar o resultado evita efeitos incoerentes.",
+      "distractors": {
+        "a": "Não houve retirada.",
+        "b": "Atomicidade não verifica regra de negócio.",
+        "c": "Alteração sem fundamento."
+      },
+      "kind": "autoral"
     }
   ]
 }
