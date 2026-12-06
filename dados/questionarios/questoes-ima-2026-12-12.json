@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "questoes-ima-2026-12-12",
+  "exam": "ima",
+  "subject": "ti",
+  "title": "Questões · Aula 12 — NoSQL, Redis, MongoDB e concorrência SQL",
+  "topic": "NoSQL, Redis, MongoDB e isolamento SQL",
+  "questions": [
+    {
+      "id": "ima-furb25-b2-q85-ad-v1",
+      "prompt": "Uma aplicação consulta pedidos junto com seus itens em quase todas as requisições. Em um banco documental, qual solução pode reduzir consultas adicionais quando o número de itens por pedido é limitado?",
+      "options": {
+        "a": "Exigir campos idênticos em todos os documentos",
+        "b": "Embutir os itens no documento do pedido",
+        "c": "Separar obrigatoriamente cada campo em coleção própria",
+        "d": "Eliminar índices em todas as coleções",
+        "e": "Converter todos os documentos em tabelas normalizadas"
+      },
+      "correct": "b",
+      "kind": "adaptada",
+      "explanation": "Embutir dados acessados juntos é uma forma de desnormalização que pode reduzir consultas, com custo de manutenção e duplicação.",
+      "distractors": {
+        "a": "Esquema flexível não implica uniformidade obrigatória.",
+        "c": "Separação excessiva pode aumentar consultas.",
+        "d": "Índices são decisão independente.",
+        "e": "Não é obrigatório aplicar normalização relacional."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura Municipal de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 85 (gabarito oficial D)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      }
+    },
+    {
+      "id": "ima-furb25-b2-q81-ad-v1",
+      "prompt": "Pelas garantias mínimas clássicas do padrão SQL, qual é o menor dos níveis listados que impede leitura suja e não repetível, mas ainda pode permitir fantasmas?",
+      "options": {
+        "a": "Read Uncommitted",
+        "b": "Read Committed",
+        "c": "Repeatable Read",
+        "d": "Serializable",
+        "e": "Todos os níveis impedem fantasmas"
+      },
+      "correct": "c",
+      "kind": "adaptada",
+      "explanation": "Repeatable Read impede as duas primeiras anomalias segundo as garantias mínimas clássicas. Implementações como PostgreSQL podem oferecer proteção maior.",
+      "distractors": {
+        "a": "Pode permitir leitura suja.",
+        "b": "Pode permitir leitura não repetível.",
+        "d": "Também impede fantasmas.",
+        "e": "Garantias diferem entre níveis."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura Municipal de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 81 (gabarito oficial A)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      }
+    },
+    {
+      "id": "ima-furb25-b2-q83-ad-v1",
+      "prompt": "Duas transações tentam alterar o mesmo registro de estoque. Em um SGBD relacional que implementa SELECT FOR UPDATE, qual afirmação é correta?",
+      "options": {
+        "a": "A cláusula substitui COMMIT e ROLLBACK",
+        "b": "A cláusula garante Serializable em toda a base",
+        "c": "A cláusula impede qualquer leitura comum do banco",
+        "d": "A cláusula pode bloquear alterações concorrentes conflitantes na linha selecionada",
+        "e": "A cláusula elimina a necessidade de verificar regras de negócio"
+      },
+      "correct": "d",
+      "kind": "adaptada",
+      "explanation": "SELECT FOR UPDATE bloqueia linhas selecionadas contra certas operações conflitantes, conforme o SGBD, mas não substitui o nível de isolamento nem validação de negócio.",
+      "distractors": {
+        "a": "A transação precisa terminar normalmente.",
+        "b": "Não eleva automaticamente o isolamento.",
+        "c": "Leituras comuns podem prosseguir via MVCC.",
+        "e": "Regras de negócio continuam necessárias."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura Municipal de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 83 (gabarito oficial C)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      }
+    },
+    {
+      "id": "ima-nosql-redis-q1",
+      "prompt": "Uma chave de sessão Redis é criada às 10h00 com EX 180, sem renovação. Qual afirmação é correta?",
+      "options": {
+        "a": "Expira logicamente após três minutos",
+        "b": "Expira após 180 minutos",
+        "c": "Fica permanente porque EX é uma opção de persistência",
+        "d": "É obrigatoriamente gravada em disco a cada leitura",
+        "e": "Expira apenas quando a memória acaba"
+      },
+      "correct": "a",
+      "kind": "autoral",
+      "explanation": "EX especifica TTL em segundos: 180 segundos = três minutos.",
+      "distractors": {
+        "b": "EX utiliza segundos.",
+        "c": "TTL é expiração.",
+        "d": "Leitura não implica persistência em disco.",
+        "e": "Eviction por memória é mecanismo distinto."
+      }
+    },
+    {
+      "id": "ima-nosql-redis-q2",
+      "prompt": "Qual associação entre mecanismos Redis está correta?",
+      "options": {
+        "a": "RDB registra somente consultas de leitura",
+        "b": "AOF equivale a índice secundário",
+        "c": "TTL replica dados automaticamente",
+        "d": "RDB e AOF eliminam toda possibilidade de perda",
+        "e": "RDB cria snapshots; AOF registra operações de escrita"
+      },
+      "correct": "e",
+      "kind": "autoral",
+      "explanation": "RDB e AOF são estratégias diferentes de persistência; durabilidade efetiva depende de configuração.",
+      "distractors": {
+        "a": "RDB representa estado em snapshots.",
+        "b": "AOF é mecanismo de persistência.",
+        "c": "TTL controla expiração.",
+        "d": "A durabilidade depende da configuração e de falhas."
+      }
+    }
+  ]
+}
