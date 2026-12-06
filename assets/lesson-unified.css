@@ -495,3 +495,8 @@
 .ce-lesson-page .ce-quiz-block-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
 .ce-lesson-page .ce-quiz-block-actions a,.ce-lesson-page .ce-quiz-block-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid #79c9cb;border-radius:9px;background:#21545d;color:#f3ffff;text-decoration:none;font-weight:750;white-space:normal;text-align:center;cursor:pointer}
 .ce-lesson-page .nl-quiz fieldset{min-width:0;overflow-wrap:anywhere}
+
+/* Ornamentos dos cabeçalhos não podem criar área rolável nem encobrir conteúdo. */
+.ce-lesson-page .hero::after{right:0!important;max-width:100%;box-sizing:border-box}
+.ce-lesson-page .hero .orbit{right:0!important;max-width:100%;box-sizing:border-box}
+@media(max-width:768px){.ce-lesson-page .hero::after{content:none!important}.ce-lesson-page .hero .orbit{display:none!important}}
