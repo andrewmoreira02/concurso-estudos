@@ -411,7 +411,7 @@
  * A representação mobile das tabelas é produzida por lesson-unified.js. */
 .ce-lesson-page .ce-mobile-table-cards,
 .ce-lesson-page .ce-mobile-diagram-legend{display:none}
-@media screen and (max-width:700px){
+@media screen and (max-width:900px){
  .ce-lesson-page :is(main,.nl-main,.nl-section,.nl-chapter,.chapter,.section,
  .diagram,.nl-layout,.nl-compare,.nl-example,.ce-visual-example,.ce-visual-vertical){
    min-width:0!important;max-width:100%!important;
@@ -500,3 +500,11 @@
 .ce-lesson-page .hero::after{right:0!important;max-width:100%;box-sizing:border-box}
 .ce-lesson-page .hero .orbit{right:0!important;max-width:100%;box-sizing:border-box}
 @media(max-width:768px){.ce-lesson-page .hero::after{content:none!important}.ce-lesson-page .hero .orbit{display:none!important}}
+
+/* Em tablets, mantenha o conteúdo dos blocos legados completo sem rolagem lateral. */
+@media screen and (min-width:701px) and (max-width:900px){
+ .ce-lesson-page .flowline{flex-direction:column;align-items:stretch;gap:8px}
+ .ce-lesson-page .flowline .phase{flex:0 1 auto;min-width:0!important;max-width:100%;overflow-wrap:anywhere}
+ .ce-lesson-page .flowline .arr{align-self:center;white-space:normal;overflow-wrap:anywhere}
+ .ce-lesson-page pre code{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word}
+}

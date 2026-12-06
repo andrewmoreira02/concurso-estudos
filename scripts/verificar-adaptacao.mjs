@@ -14,7 +14,17 @@ const server=createServer(async(req,res)=>{
    const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
    const file=resolve(root,'.'+path);
    if(!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}
-   const data=await readFile(file);
+   let data=await readFile(file);
+   // O cenário sintético usa 20/11/2026. A configuração de produção já arquivou
+   // CASAN; injete somente a janela histórica no servidor deste teste, sem tocar
+   // no JSON público nem desativar as asserções de prioridade/isolamento.
+   if(path==='/dados/concursos.json'){
+     const cfg=JSON.parse(data.toString('utf8'));
+     if(!cfg.priority_windows.some(w=>w.exam==='casan'&&w.from<='2026-11-20'&&w.through>='2026-11-20')){
+       cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'casan',contest:'CASAN 2026 · AOCP',title:'CASAN — cenário histórico de teste',desc:'Fixture sintética para validar recomendações antes da prova.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local do teste'});
+     }
+     data=Buffer.from(JSON.stringify(cfg),'utf8');
+   }
    res.writeHead(200,{'Content-Type':extname(file)==='.js'?'text/javascript':extname(file)==='.css'?'text/css':extname(file)==='.json'?'application/json':'text/html'});
    res.end(data);
  }catch{res.writeHead(404);res.end();}
