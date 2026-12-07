@@ -236,7 +236,8 @@
         "b": "Erro na soma.",
         "c": "Omitiu uma hora.",
         "d": "Erro de 10 min."
-      }
+      },
+      "annulled": true
     },
     {
       "id": "ima-gerais-d23-11-v1",
@@ -332,6 +333,30 @@
         "b": "Usa cálculo de área lateral.",
         "c": "Ignora altura.",
         "e": "Duplica altura ou área."
+      }
+    },
+    {
+      "id": "ima-gerais-d23-10-v2",
+      "kind": "autoral",
+      "section_ids": [
+        "d23-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma tarefa dura 1h35min e outra 2h50min. Duração total?",
+      "options": {
+        "a": "3h45min",
+        "b": "4h15min",
+        "c": "3h25min",
+        "d": "4h35min",
+        "e": "4h25min"
+      },
+      "correct": "e",
+      "explanation": "95+170=265 min=4h25min.",
+      "distractors": {
+        "a": "A soma de 35 e 50 minutos é 85, e não 45.",
+        "b": "Erro na soma.",
+        "c": "Omitiu uma hora.",
+        "d": "Erro de 10 min."
       }
     }
   ]
