@@ -518,7 +518,18 @@
         "b": "A diferença é 10.",
         "d": "A escala pode distorcer percepção sem falsificar valores indicados.",
         "e": "A base 100 é suficiente."
-      }
+      },
+      "blocks": [
+        {
+          "type": "diagram",
+          "file": "assets/diagramas/ima-rlm-eixo-truncado.svg",
+          "title": "Gráfico de barras — dados autorais",
+          "alt": "Eixo vertical de 90 a 120; A termina em 100 e B em 110.",
+          "explanation": [
+            "O eixo vertical está marcado em 90, 100, 110 e 120; as categorias A e B terminam em 100 e 110, respectivamente."
+          ]
+        }
+      ]
     },
     {
       "id": "ima-gerais-d6-20-v1",
@@ -546,7 +557,30 @@
         "c": "90% é a taxa de B, não global.",
         "d": "40% é a taxa de A.",
         "e": "Global é 65%."
-      }
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Chamados por unidade e situação",
+          "headers": [
+            "Unidade",
+            "Deferidos",
+            "Pendentes"
+          ],
+          "rows": [
+            [
+              "A",
+              "20",
+              "30"
+            ],
+            [
+              "B",
+              "45",
+              "5"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
