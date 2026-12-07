@@ -85,6 +85,106 @@
       },
       "kind": "autoral",
       "id": "ima-d35-q4"
+    },
+    {
+      "prompt": "Um órgão vai trocar o servidor de um serviço. Qual prática ITIL 4 fornece informações sobre componentes e dependências para avaliar impacto em outros serviços?",
+      "options": {
+        "a": "Gestão de ativos exclusivamente pelo valor de aquisição",
+        "b": "Gestão da configuração de serviço",
+        "c": "Gestão de disponibilidade, sem registro de configuração",
+        "d": "Gestão de catálogo, apenas com nomes comerciais",
+        "e": "Gestão de relacionamento, sem dependências técnicas"
+      },
+      "correct": "b",
+      "explanation": "A gestão da configuração de serviço mantém informações confiáveis sobre CIs e suas relações, apoiando análise de impacto.",
+      "distractors": {
+        "a": "Valor e ciclo de vida de ativos não substituem dependências de CIs.",
+        "c": "Disponibilidade é a capacidade de cumprir função quando necessária.",
+        "d": "Catálogo informa ofertas; não substitui relações técnicas.",
+        "e": "Relacionamento trata partes interessadas e não é a prática específica de configuração."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d35-1-v1"
+    },
+    {
+      "prompt": "Em um projeto com prazo e orçamento aprovados, surge novo requisito que exige trabalho adicional no caminho crítico, sem folga. Qual conduta é mais adequada?",
+      "options": {
+        "a": "Alterar informalmente o escopo e manter todas as metas",
+        "b": "Eliminar testes obrigatórios sem análise",
+        "c": "Atualizar a baseline unilateralmente para esconder atraso",
+        "d": "Avaliar impacto, negociar compensações de escopo, prazo e custo com as partes competentes e registrar a decisão",
+        "e": "Classificar toda mudança de escopo como proibida em projetos ágeis"
+      },
+      "correct": "d",
+      "explanation": "A restrição tripla explicita a interdependência. A mudança deve ser analisada e decidida de forma transparente, sem pressupor sacrifício automático da qualidade.",
+      "distractors": {
+        "a": "Ignora capacidade e dependências.",
+        "b": "Compromete qualidade e risco sem decisão justificada.",
+        "c": "Baseline é referência aprovada, não ferramenta para ocultar desempenho.",
+        "e": "Métodos ágeis admitem adaptação com transparência."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d35-2-v1"
+    },
+    {
+      "prompt": "Ao final de uma Sprint, a equipe e os stakeholders avaliam o resultado, novas necessidades e possíveis alterações no Product Backlog. Qual evento corresponde a essa finalidade?",
+      "options": {
+        "a": "Sprint Review",
+        "b": "Sprint Retrospective",
+        "c": "Daily Scrum",
+        "d": "Sprint Planning",
+        "e": "Definition of Done"
+      },
+      "correct": "a",
+      "explanation": "A Sprint Review inspeciona o resultado da Sprint e permite adaptar os próximos passos com stakeholders.",
+      "distractors": {
+        "b": "Retrospective planeja melhorias no modo de trabalhar.",
+        "c": "Daily Scrum inspeciona progresso rumo ao Sprint Goal e adapta o plano dos Developers.",
+        "d": "Planning inicia a Sprint e planeja o trabalho.",
+        "e": "Definition of Done é compromisso do Incremento, não evento."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d35-3-v1"
+    },
+    {
+      "prompt": "Em um fluxo estável, entre os mesmos marcos de início e conclusão, o WIP médio é de 12 itens e o throughput médio de 3 itens/dia. Pela Lei de Little, qual é o tempo médio nesse fluxo?",
+      "options": {
+        "a": "36 dias",
+        "b": "9 dias",
+        "c": "4 dias",
+        "d": "0,25 dia",
+        "e": "12 dias para cada item"
+      },
+      "correct": "c",
+      "explanation": "Tempo médio = WIP médio / throughput médio = 12/3 = 4 dias. A relação pressupõe médias e fronteiras compatíveis, não duração exata de cada item.",
+      "distractors": {
+        "a": "Multiplica em vez de dividir.",
+        "b": "Subtrai grandezas de unidades diferentes.",
+        "d": "Inverte o quociente.",
+        "e": "Confunde quantidade de itens com tempo e transforma média em garantia."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d35-4-v1"
+    },
+    {
+      "prompt": "Um item começou há seis dias e ainda está em andamento. Segundo o Kanban Guide, qual métrica mede esses seis dias?",
+      "options": {
+        "a": "Throughput",
+        "b": "WIP",
+        "c": "Cycle time de item concluído",
+        "d": "Quantidade de pessoas",
+        "e": "Work Item Age"
+      },
+      "correct": "e",
+      "explanation": "Work Item Age é o tempo transcorrido desde o início até agora, para item não finalizado.",
+      "distractors": {
+        "a": "Throughput conta itens concluídos por unidade de tempo.",
+        "b": "WIP é contagem de itens em andamento.",
+        "c": "Cycle time usa o marco final de um item concluído.",
+        "d": "Tamanho da equipe não mede tempo do item."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d35-5-v1"
     }
   ]
 }

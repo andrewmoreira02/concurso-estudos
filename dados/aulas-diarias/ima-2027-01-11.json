@@ -26,7 +26,23 @@
               "paragraphs": [
                 "Gestão de ativos acompanha ciclo de vida, valor, custos e riscos de ativos de TI. Gestão de configuração mantém informação confiável sobre itens de configuração e relacionamentos relevantes; um ativo pode ser CI, mas critérios não são idênticos.",
                 "Catálogo de serviços organiza informações dos serviços oferecidos e disponíveis conforme público. Gestão de níveis de serviço define metas baseadas em negócio e acompanha experiência. Disponibilidade trata capacidade de serviço cumprir função quando requerido; continuidade prepara recuperação de serviços críticos.",
-                "Governança dirige e monitora, alinhando objetivos e controles. Dados de configuração apoiam análise de impacto de mudança; não presuma que uma CMDB é inventário perfeito sem manutenção."
+                "Governança dirige e monitora, alinhando objetivos e controles. Dados de configuração apoiam análise de impacto de mudança; não presuma que uma CMDB é inventário perfeito sem manutenção.",
+                {
+                  "term": "Ativo de TI",
+                  "text": "Recurso com valor para a organização, gerenciado durante aquisição, uso, manutenção e descarte. Uma licença de software pode ser ativo mesmo sem figurar como CI individual."
+                },
+                {
+                  "term": "Item de configuração (CI)",
+                  "text": "Componente que precisa ser gerenciado para entregar um serviço. Identificadores, versões, estados e relações entre CIs permitem avaliar impactos. A configuração de um componente pode importar mesmo quando seu valor contábil não é individualizado."
+                },
+                {
+                  "term": "Catálogo e níveis de serviço",
+                  "text": "O catálogo explica ofertas e condições de acesso; metas de nível de serviço são acordadas e monitoradas com referência a resultados para usuários."
+                },
+                {
+                  "term": "Disponibilidade e continuidade",
+                  "text": "Disponibilidade acompanha a capacidade de cumprir a função no momento exigido; continuidade prepara respostas a interrupções graves, com recuperação e exercícios. Uma meta de disponibilidade não substitui um plano de continuidade."
+                }
               ]
             },
             {
@@ -59,7 +75,19 @@
               "paragraphs": [
                 "Projeto é esforço temporário para entregar resultado específico; operações são contínuas. Ciclo de vida organiza etapas de concepção, planejamento, execução/controle e encerramento conforme método. Stakeholders são partes interessadas ou afetadas; mapear interesse e influência ajuda comunicação.",
                 "Escopo descreve entregas e limites; prazo organiza atividades e dependências; custo planeja recursos. Restrição tripla expressa interdependência: ampliar escopo pode exigir prazo, custo ou ajuste de qualidade/risco. Mudanças devem ser avaliadas, não aceitas informalmente.",
-                "Baseline permite comparar planejado e realizado. Riscos têm probabilidade e impacto; issue é situação já ocorrida. Gestão adaptativa revê plano mantendo transparência."
+                "Baseline permite comparar planejado e realizado. Riscos têm probabilidade e impacto; issue é situação já ocorrida. Gestão adaptativa revê plano mantendo transparência.",
+                {
+                  "term": "Escopo",
+                  "text": "Define o que será entregue, com critérios de aceitação e exclusões. Acrescentar requisito exige avaliar impactos em dependências, prazo, recursos, riscos e qualidade."
+                },
+                {
+                  "term": "Prazo e custo",
+                  "text": "O cronograma reflete duração e dependências, enquanto o orçamento estima recursos. A restrição tripla não determina uma fórmula fixa: o impacto de uma mudança depende, por exemplo, do caminho crítico e de capacidade disponível."
+                },
+                {
+                  "term": "Stakeholders e baseline",
+                  "text": "Identifique pessoas ou grupos afetados, necessidades e autoridade decisória. Compare desempenho à referência aprovada, analise mudanças e ajuste a referência somente pelo processo definido. Não confunda risco futuro incerto com problema já ocorrido."
+                }
               ]
             },
             {
@@ -98,7 +126,19 @@
               "paragraphs": [
                 "Manifesto Ágil valoriza indivíduos e interações, software funcionando, colaboração e resposta a mudanças mais que os itens contrapostos, sem afirmar que processos, documentos, contratos e planos não têm valor.",
                 "Scrum organiza Scrum Team com Product Owner, Scrum Master e Developers. Product Owner responde por maximizar valor e gestão efetiva do Product Backlog; Scrum Master promove Scrum; Developers planejam e produzem Incremento utilizável conforme Definition of Done.",
-                "Sprint é evento contêiner de até um mês; inclui Planning, Daily Scrum, Review e Retrospective. Product Backlog com Product Goal, Sprint Backlog com Sprint Goal e Incremento com Definition of Done são artefatos/compromissos. Review inspeciona resultado com stakeholders; Retrospective melhora qualidade e eficácia."
+                "Sprint é evento contêiner de até um mês; inclui Planning, Daily Scrum, Review e Retrospective. Product Backlog com Product Goal, Sprint Backlog com Sprint Goal e Incremento com Definition of Done são artefatos/compromissos. Review inspeciona resultado com stakeholders; Retrospective melhora qualidade e eficácia.",
+                {
+                  "term": "Sprint Review",
+                  "text": "Scrum Team e stakeholders inspecionam o resultado da Sprint e as mudanças no ambiente para decidir adaptações futuras. É uma sessão de trabalho, não apenas apresentação ou aprovação formal."
+                },
+                {
+                  "term": "Sprint Retrospective",
+                  "text": "Examina como o trabalho ocorreu e planeja melhorias de qualidade e eficácia. Não substitui a Review, que trata do produto e do valor."
+                },
+                {
+                  "term": "Incremento e Definition of Done",
+                  "text": "Trabalho que não atende à definição de pronto não integra o Incremento. Um Incremento utilizável pode ser entregue antes da Review; o evento não é uma autorização obrigatória para release."
+                }
               ]
             },
             {
@@ -153,7 +193,23 @@
               "paragraphs": [
                 "Kanban visualiza fluxo, explicita políticas, limita trabalho em progresso (WIP), gerencia e melhora fluxo. Limite reduz excesso de multitarefa e evidencia gargalo; não implica ociosidade deliberada sem avaliação.",
                 "Lead time e cycle time dependem de marcos definidos. Em convenção comum, lead time mede da solicitação à conclusão; cycle time mede do início do trabalho à conclusão. Throughput é itens concluídos por período; WIP é itens iniciados e não concluídos.",
-                "Lei de Little relaciona médias estáveis: WIP médio = throughput médio × tempo médio no sistema, quando fronteiras e hipóteses são coerentes. Não usar para prever exatamente duração de item individual."
+                "Lei de Little relaciona médias estáveis: WIP médio = throughput médio × tempo médio no sistema, quando fronteiras e hipóteses são coerentes. Não usar para prever exatamente duração de item individual.",
+                {
+                  "term": "Fronteira de medição",
+                  "text": "No Kanban Guide de maio de 2025, WIP conta itens iniciados e não terminados; cycle time mede o intervalo entre início e conclusão. Lead time pode usar a chegada da solicitação como marco, incluindo espera anterior ao início. Declare a convenção."
+                },
+                {
+                  "term": "Work Item Age",
+                  "text": "Tempo decorrido desde o início de um item ainda não concluído. Ao contrário do cycle time, é medido durante o trabalho."
+                },
+                {
+                  "term": "Lei de Little",
+                  "text": "Se WIP médio = 12 itens e throughput médio = 3 itens por dia, o tempo médio entre as mesmas fronteiras é 4 dias em regime estável. Não use WIP de itens iniciados para estimar lead time que inclua uma fila externa; não é garantia para cada item."
+                },
+                {
+                  "term": "SLE",
+                  "text": "Expectativa probabilística de tempo de fluxo, por exemplo, 85% dos itens em até oito dias, baseada em histórico de cycle time quando disponível. Não é promessa de conclusão de todo item nem substituto automático de SLA."
+                }
               ]
             },
             {
