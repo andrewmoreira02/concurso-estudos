@@ -136,3 +136,6 @@ Esta regra prevalece sobre qualquer instrução anterior que exija checkbox Estu
 
 ### Identidade visual comum com contraste auditável (07/12/2026)
 O hero de aula usa o fundo sólido #12344a, texto branco, borda #527b88 e raio de 20 px pelo componente compartilhado. A substituição do gradiente preserva a hierarquia visual e permite aferição determinística de contraste. O teste verificar-padrao-aulas.mjs deve validar as propriedades computadas, não exigir gradiente por si só. O contraste do texto branco sobre #12344a é superior a 4,5:1. Preservar títulos, contexto e organização editorial.
+
+### Regressão visual complementar (07/12/2026)
+Verificar limites reais de cada texto SVG, inclusive em imagens externas, e estados extremos de simuladores; avaliar contraste inconclusivo com evidência individual, sem desativar o axe. Capturas de página preservam toda a interface; somente recortes de componentes podem isolar overlays externos temporariamente, restaurando-os ao final. Não confundir recorte isolado com a interface publicada, nem resultado automatizado com certificação WCAG.

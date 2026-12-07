@@ -1415,3 +1415,277 @@ Grupos G1–G18 definidos no inventário anterior; o manifesto JSON preserva dep
 | `assets/site.js` | `9dd95284981c05083f7507ac2632657d34966bb3` |
 | `assets/sync-config.js` | `50d2802a7cbc7f0de652aef6745a5e93966f655f` |
 | `assets/sync.js` | `6732d85b0ea9c149eca7649e8a445da1e2d3148f` |
+
+
+## 07/12/2026 — Aceite técnico complementar: contraste individual, SVGs e captura isolada
+
+A issue #2 já estava fechada. Esta rodada adicional resolve os achados concretos dos 549 nós inconclusivos do axe no artefato 16102823511 (matriz 47914993258), sem confundir inconclusão automática com violação. Nenhum ID, conteúdo avaliativo, chave de leitura ou progresso pessoal foi alterado. As reservas curriculares preexistentes foram preservadas.
+
+### Evidências e método
+
+- Reprodução offline em Chromium do pacote estático Pages 16102224916, verificando SHA dos HTMLs, CSS e JS locais, com armazenamento vazio e fetch local. A navegação pública direta deste ambiente é bloqueada pelo administrador: não se alega que essa reprodução seja acesso HTTP ao site publicado. O CI executou a navegação real do seu próprio ambiente.
+- 549 nós individualmente localizados, com cálculo de luminância relativa da cor computada do texto e do fundo amostrado por captura diferencial. O texto foi temporariamente ocultado APENAS na segunda imagem diagnóstica, restaurado depois; o site não recebeu essa ocultação. 545 nós satisfizeram o limiar indicado pelo axe (3:1 ou 4,5:1); três apresentaram contraste/posicionamento e um corte horizontal de rótulo. A tabela discrimina o universo inicial, não uma amostra.
+- Corrigidos os rótulos Java/Python do Venn móvel (6,167:1 / 5,834:1 após ajuste), a legenda finalizar da máquina de estados (15,126:1), o ponto do índice ativo de Engenharia (8,677:1) e o gráfico percentual RLM (rótulos antes/depois acima das barras: 10,085:1). Alteração em fa83fbf3be7d1b38c419dcea4014e32c9f4ace73, cache atualizado.
+- Revisão adicional dos 6 SVGs externos em 200/260/320/650 px: 156 instâncias de texto. Duas legendas do BPMN da revisão CASAN reposicionadas para não tocar as setas (13,735:1 no reteste). 156/156 aprovadas. 1.006 instâncias de texto SVG inline em 35 URLs nas seis larguras sem corte. Simuladores: 444 combinações (108 de percentual e 336 de juros, progressões e produção) aprovadas na reprodução local. A regressão permanente passou a conferir limites de texto SVG inline, SVGs externos e os 108 estados de percentual.
+- A primeira matriz posterior (47920141816, artefato 16103784936) aprovou 6.161 verificações. Das 2.274 imagens, 2.201 são byte a byte iguais à base e 73 diferentes foram inspecionadas em folhas de revisão. Detectada obstrução de alguns recortes de Engenharia por barra sticky/fixa: não era corte horizontal da página, mas evidência de componente incompleta. A captura isolada agora remove temporariamente apenas overlays externos ao componente, restaura em finally, não altera interface publicada nem as capturas iniciais, geometria ou axe. Commit b7e8e7927784c43f97d1f5ef5e1b6e17c598740d é exclusivamente infraestrutura de teste.
+- Matriz FINAL [47922751639](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47922751639): 6 larguras (320, 360, 390, 430, 768, 1280), 180 páginas/variantes, 1.080 análises, **6.203 verificações**, zero erro/overflow interno/externo. Seis jobs e consolidação concluíram com sucesso. Artefato consolidado 16107350538, SHA256 fe636484a41239f66fbed568725e05e43abacb89b408f5d060dbb794a7a25f56. 2.274 PNGs íntegros, dimensões verificadas, 1.192 recortes de componentes com overlaysIsolated=true. Reabertos os recortes corrigidos de Engenharia em 320 e 390 px, sem barra obstruindo o conteúdo.
+- 360 análises axe finais sem violação confirmada; 547 nós continuam marcados como inconclusivos pelo algoritmo, sem ocultá-los nem desativar a regra. Comparação por URL/largura/seletor: 9 seletores anteriores removidos e 7 novos/alterados. Os 7 foram novamente medidos individualmente e aprovados (5,834; 15,126; 10,085; 10,085; 9,222; 11,120; 11,120:1). Os seletores remanescentes têm evidência de revisão anterior, incluindo o reteste do marcador ativo. Não equivale a certificação WCAG.
+- Publicação confirmada pelo deploy 47921259849 (commit a22c7ae4fba5d5d86d5bd5c10ca98b949c933e9b). Artefato Pages 16103673579, SHA256 3557b27b2654ca974b44178016e033565693a8522f0821b874d431d6de2f351b. Os 128 HTMLs, 31 dependências diretas e 6 SVGs externos (165 arquivos) coincidem byte a byte com o pacote corrigido testado. O commit de captura não altera conteúdo de produção. Geradores, quizzes, regressão dirigida, código público e navegação da revisão de conteúdo aprovados. A repetição smoke-mobile da revisão somente de testes é acompanhada no run 47922751752.
+- Limites: não se alega inspeção humana exaustiva em escala nativa de todas as 2.274 imagens, certificação integral WCAG, testes com leitores de tela ou dispositivos físicos. As medições de contraste e os resultados automatizados são evidências específicas, não prova de conformidade universal.
+
+| Página/variante (em aulas/) | px | Nós | Aprovados antes do ajuste | Menor razão entre aprovados |
+|---|---:|---:|---:|---:|
+| `administracao-publica-ima.html` | 320 | 1 | 1 | 9.056:1 |
+| `administracao-publica-ima.html` | 1280 | 15 | 15 | 10.053:1 |
+| `algoritmos-oo.html` | 1280 | 28 | 28 | 10.053:1 |
+| `banco-dados.html` | 320 | 1 | 1 | 9.056:1 |
+| `banco-dados.html` | 1280 | 15 | 15 | 10.053:1 |
+| `engenharia-qualidade.html` | 320 | 85 | 85 | 5.469:1 |
+| `engenharia-qualidade.html` | 1280 | 135 | 133 | 5.469:1 |
+| `legislacao-ambiental-ima.html` | 1280 | 14 | 14 | 10.053:1 |
+| `microaula-ima.html?u=ima-adm-1-2` | 1280 | 8 | 8 | 10.053:1 |
+| `microaula-ima.html?u=ima-adm-2-2` | 320 | 1 | 1 | 9.056:1 |
+| `microaula-ima.html?u=ima-adm-2-2` | 1280 | 7 | 7 | 10.053:1 |
+| `microaula-ima.html?u=ima-alg-2-1` | 1280 | 8 | 8 | 10.053:1 |
+| `microaula-ima.html?u=ima-bd-1-1` | 320 | 1 | 1 | 9.056:1 |
+| `microaula-ima.html?u=ima-bd-1-1` | 1280 | 6 | 6 | 10.053:1 |
+| `microaula-ima.html?u=ima-la-1-2` | 1280 | 7 | 7 | 10.053:1 |
+| `microaula-ima.html?u=ima-la-2-2` | 1280 | 7 | 7 | 10.053:1 |
+| `portugues-casan-19-11.html` | 1280 | 17 | 17 | 6.743:1 |
+| `rlm.html` | 320 | 46 | 45 | 4.649:1 |
+| `rlm.html` | 1280 | 133 | 132 | 3.519:1 |
+| `seguranca.html` | 1280 | 14 | 14 | 10.053:1 |
+
+### Inventário final por URL, SHA e resultado (matriz 47922751639)
+
+| URL | SHA HTML testado | Larguras aprovadas | Overflow interno / externo |
+|---|---|---:|---:|
+| `aulas.html` | `f009ad28fbf96c924873292897432c41c9d6da48` | 6/6 | 0 / 0 |
+| `aulas/administracao-publica-ima.html` | `db44e79129348fbd3973c24155b0730269cfdcb2` | 6/6 | 0 / 0 |
+| `aulas/algoritmos-oo.html` | `8c44833745603c6c70f63feb5f29e992f43bd415` | 6/6 | 0 / 0 |
+| `aulas/banco-dados.html` | `edb3b09f946f46ed7a64b545286a095b46b64759` | 6/6 | 0 / 0 |
+| `aulas/engenharia-qualidade.html` | `0950a827c51332be7d2faa28fd482263916486ce` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-11-24.html` | `5becfc82912470d3028d051530fa0d9bdc5d1b6c` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-11-25.html` | `4407b0b922969cef51bb70be15b1b9dd40f44d40` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-11-26.html` | `0139e8c892820107382b6cfc0cbcebc834e34c2d` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-11-27.html` | `8e2443bd5b4b5374b3ae6a05bc5b4714bc866baf` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-11-28.html` | `3a586e189aed96d281e99c160c0edb6e488dc378` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-11-29.html` | `c035debdfa24a6f1d6ad23f67c7d10ca32f0171e` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-07.html` | `054a194145dbaceb7315cad7bb8ec640d810138c` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-08.html` | `a69849a686742b40dad9a1278a85596c1407db77` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-09.html` | `b84c17f07db3b7f0c708e0fcf5b2a9256a64ad0d` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-10.html` | `55a6ece386494297ef5b221733c321402d294aaa` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-11.html` | `5082cb8c72df7a08cadc28b793b9b9d73b8fc23f` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-12.html` | `ce19c064c937c20f1016b1737326caf700b0cea7` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-14.html` | `d24be0f9669aa4f288137c3c5a27c1402474dd05` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-15.html` | `7390489ce63cb99fc0c75f97c7c9ea11fe0c78a7` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-16.html` | `c58e0e9d120b5732561bdd6fc5aa1762ec3393ce` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-17.html` | `0c2324c816028cd39c1343d1f49cc6129a469268` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-18.html` | `6755d49124cc25934c97279da40276a5be54d00f` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-19.html` | `20ebeda78d0122d7bcb4d48400e1facea36f8fdc` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-21.html` | `50ba46393c62cd60ac9f0a16065e29bcca4a2e7c` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-22.html` | `81d0dad254365cdaf38519474f936792b4350a0d` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-23.html` | `31d881720facb4d2a0dc651653217bb2e96cd326` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-24.html` | `ddebd508f9b5bba1bdc360a1c22b02ecda7d3b49` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-26.html` | `5ef7901c662dbbdefe90b8a0beeeb8917f8814c7` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-28.html` | `ea58a1906f76fb2074e39712aa9d3b2d8c7499a0` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-29.html` | `edf063d5329231516f37404315a278ea796da3f2` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-30.html` | `e5a44329b6de1029443367592b14c2f073ca9034` | 6/6 | 0 / 0 |
+| `aulas/ima-2026-12-31.html` | `509152f2d9501c944b5ce5eb22ba2c99d53e3b58` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-02.html` | `de2feb702f6db6a021b6fa6d5048b1859a33169b` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-04.html` | `8a4b577d8533668e8d0e0e19ef98d98e18ace714` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-05.html` | `41e47dc74ccbafea2a6ca060cab3a24c4ba8c677` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-06.html` | `6c9fa8ec47753926c2f435bdd27c566edd4dd902` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-07.html` | `76763ae4cc5b7dd55e0b150acdbc01b9c49618c0` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-08.html` | `f8bd989342d864d114ee25470faea382232bac1a` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-09.html` | `4beeacaed2a1a615115cda3038603410805e3271` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-11.html` | `68208dbf18599171184f86e798676a0e1c0f9edc` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-12.html` | `27d91b0a64caad6328329f402bf61e802eba08b4` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-13.html` | `c7485504d7e8de32f75fa464fba9b988425e178c` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-14.html` | `7258d693fb08920b7dd7c100167e32ae500c7a6a` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-15.html` | `1cc9564affb8d7e35b3abed65a230489808459be` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-16.html` | `b6573c849e9d3b546eab967cd0f03375e791fc8a` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-18.html` | `d8211fded01a73d1851a9cedabf112ca9f99abf8` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-19.html` | `eb93f3de3f29db9cba0a4e2c902efd66f502062f` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-20.html` | `39e1d7873b637a24eb96193fb72e8c0e8334263c` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-21.html` | `348983064f409ebbc07428a01f97987cac30e9ec` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-22.html` | `7cde0e8e7a8c3ced9f16bed250faa1ac3e4741f6` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-23.html` | `70ca8e603f366551b8fbe3f33afbeb087cb82a00` | 6/6 | 0 / 0 |
+| `aulas/ima-2027-01-25.html` | `c800a7badf2f7e459e4908623e49a1ce8de08ab7` | 6/6 | 0 / 0 |
+| `aulas/legislacao-ambiental-ima.html` | `3cd57d1db0aec78d211ed194830280ced05e6b97` | 6/6 | 0 / 0 |
+| `aulas/legislacao-casan-20-11.html` | `f28ffb189a76f6f3b85ada45b5a5c347a9c682b0` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=__invalida__` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-1-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-1-2` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-1-3` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-2-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-2-2` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-2-3` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-3-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-3-2` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-adm-3-3` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-alg-1-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-alg-2-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-bd-1-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-bd-2-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-bd-3-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-1-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-1-2` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-1-3` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-2-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-2-2` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-2-3` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-3-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-3-2` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-la-3-3` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-seg-1-2` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/microaula-ima.html?u=ima-seg-2-1` | `31cabbf5cb9617b7a27950f7e74181a0f7123ba5` | 6/6 | 0 / 0 |
+| `aulas/portugues-casan-19-11.html` | `10e5eda6bf07e063ea8e26826b153b36d9b8d849` | 6/6 | 0 / 0 |
+| `aulas/questoes-algoritmos-casan.html` | `2b62dec0b7106b72e77d20c152dd85803230c0dd` | 6/6 | 0 / 0 |
+| `aulas/questoes-banco-dados-casan.html` | `3e57c038324165421d7ae3423316da355e92d626` | 6/6 | 0 / 0 |
+| `aulas/questoes-casan-21-11.html` | `0aeebf868f219632375a35960bbd63dd05b4b873` | 6/6 | 0 / 0 |
+| `aulas/questoes-engenharia-casan.html` | `bea6ba0eddc385cc9e870a6a120eeeb46d023491` | 6/6 | 0 / 0 |
+| `aulas/questoes-extra-fundamentos-casan.html` | `3a7ee8def26f4f094ac8eacf278451a012743730` | 6/6 | 0 / 0 |
+| `aulas/questoes-extra-lacunas-casan.html` | `ff30552b385e5691c29ded13a7afaa3035fdc81d` | 6/6 | 0 / 0 |
+| `aulas/questoes-extra-processos-casan.html` | `5ad9da6f5357ff54949074f0c5b7af422f422aca` | 6/6 | 0 / 0 |
+| `aulas/questoes-extra-revisao-casan.html` | `5bacab78bd8a85de8f57c40d1c3a5d8378d3bf13` | 6/6 | 0 / 0 |
+| `aulas/questoes-extra-web-legado-casan.html` | `f67aca07fbfb7be1610ba864bf5beabd9c178326` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-11-24.html` | `3ecba438c9e5ebe9138d0e5a45e7c03dcb2e48b6` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-11-25.html` | `b8a5eb3dd998a37805cf6a1295732e7fe3be8ede` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-11-26.html` | `e33a031dafddf93c92bc972ff6139382a84e965a` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-11-27.html` | `18b4cc744c72bb10f65c98013ee42d64abb0ba76` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-11-28.html` | `7d52ed8525ec7de6299d1218af2403b6c15a4fdd` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-11-29.html` | `6a4a636b45a8e02b94d3b3c9704e67571f095cd9` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-07.html` | `a7d36c0dec18c174d2c292d8b7f52afc726ecb10` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-08.html` | `b74f4f04d227c566659a927315b715d0115bcffb` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-09.html` | `1a86ff1d8178b265fd650a7008747b894e5179f8` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-10.html` | `273da484ee0d8c89bffb5216677651ca7336f930` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-11.html` | `be7289500bc12010a7c586c892c79a62dcd3896e` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-12.html` | `bc61e5c289a027b95e4b9a4189ae70e276479021` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-14.html` | `51f03b429a7705467ea08cb1ca976c62f8f88f82` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-15.html` | `e9657c111fa87855319a06cc67f6b747c824209c` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-16.html` | `db6b1f9ffccb8e666ded43247986dfd795876904` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-17.html` | `5efce95a1b9748458be00a5ea32f87c0164ae771` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-18.html` | `262ecee2e0970b9f9b377541d7f5881e7a33ba82` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-19.html` | `62b854fdefa300953ce035b4bb7941bc687dcb64` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-21.html` | `e0a26adefc8405feac6dcaa4149c5d08ffca3626` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-22.html` | `d10761087ac17313d79169febe035314b9753fc3` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-23.html` | `60cc8a8bcfacb261e822c70fb7604d4f64910c45` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-24.html` | `962d5743e7b76bcba46594f5195886c2addf27fb` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-26.html` | `5ac24a39b05e606fcf57a2daf726efbe710545b6` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-28.html` | `6ca80e272f6716cf66ea0bddc0ae278302c3575e` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-29.html` | `0a61b765b537ae9fa9ac6aee4a1480056ab65876` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-30.html` | `348f709c9c02bda11125975ebf920df6a2365506` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2026-12-31.html` | `05e70530d436434b3c17f4f19f394083938d0d4b` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-02.html` | `20d09833914c8fb28ab8c5df4e0752a0442a5fa6` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-04.html` | `6c1f38967a49c0f3144dadf225212062f8b0de0e` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-05.html` | `cc51d5ceb4f48f7cf2019b55897b639377a1be10` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-06.html` | `2e2de4d5296d785e470d031134cb3706aed1bbf8` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-07.html` | `b978fb94f8d3d54f71d2b43478902534046e6c7f` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-08.html` | `37518ce7832ccee02b394370687f84e28cf25ef7` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-09.html` | `19c13b08bca9af4cb81dc0337f1f436eca4aa3d5` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-11.html` | `3c26ba212707fe6bc10d21189cdd98735a833f9f` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-12.html` | `61bc5d4283e515f9146d041c3ea8edc8f046bf2c` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-13.html` | `f73194c7c8f708e2d04072dc163cde248d59ba55` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-14.html` | `0d632a93085d4b50efcbc79ff6cf83a6a3c1b0fa` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-15.html` | `8b85bd3c21eec9c9630468e1d7a463328f402d42` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-16.html` | `f800d76ff6bb9f7a62591a450da1ce098cd021d1` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-18.html` | `4edaf7bef2c9d5ac1027e5cb391d3b9ed6611915` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-19.html` | `047247dd8ebccf3dffe753a392ac5f372673d8b3` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-20.html` | `b1ae4ccbbb2412981a2026041ffc7aedf246f4ac` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-21.html` | `3f435d39e84373d02c38982c98f6dc38cfc61ba6` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-22.html` | `2d3cc9827442af8886ebd0a9e335b3689e60751f` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-23.html` | `f54214c388e10da9b195638d7e1faaf2233d8f6f` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-2027-01-25.html` | `064b15e69ca2a98e2b4c554a48854429206cbaed` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima-especificas.html` | `e15630c69d0017c0bfac1177c67a59aa3674d82a` | 6/6 | 0 / 0 |
+| `aulas/questoes-ima.html` | `7542f1ea8d0e72a734bd02c8282ddea92509b56c` | 6/6 | 0 / 0 |
+| `aulas/questoes-legislacao-atualidades-casan.html` | `f20ee16eeae30b46f5a0ad42fe4555e1547893ab` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=__invalida__` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-alg-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-alg-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-bd-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-bd-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-bd-3-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-seg-1-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-micro-ima.html?u=ima-seg-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 6/6 | 0 / 0 |
+| `aulas/questoes-portugues-casan.html` | `e09d0d3559f700e469cd939cb99bf9fdeb67c16f` | 6/6 | 0 / 0 |
+| `aulas/questoes-rlm-casan.html` | `d18366046f5d4269c60205cec3df15e6ab53f06c` | 6/6 | 0 / 0 |
+| `aulas/questoes-seguranca-casan.html` | `c520a4ffa233b5aef6f4d8d39194d7a391b386ee` | 6/6 | 0 / 0 |
+| `aulas/revisao-casan-ima.html` | `36839bf09bde69cb60592680c0861ff59d850f11` | 6/6 | 0 / 0 |
+| `aulas/rlm.html` | `0ca3f2769004a644f8de9d136e92722de9175ea1` | 6/6 | 0 / 0 |
+| `aulas/seguranca.html` | `748123ad3eced853da6c29083a067c10093f249e` | 6/6 | 0 / 0 |
+| `conta.html` | `a6c72be88416067c3a9da90e1f8e74b3d543dc6b` | 6/6 | 0 / 0 |
+| `index.html` | `05fafae19042b1f902e5cd1c9ad77e34b844579c` | 6/6 | 0 / 0 |
+| `planejamento.html` | `56cd4a1a9c4840e836be83f61e1d30233f327f55` | 6/6 | 0 / 0 |
+| `progresso.html` | `ec7aa2337549b9e85ae1fc2a45355658b2a53dee` | 6/6 | 0 / 0 |
+| `revisao-casan-ima.html` | `c4b63d968cd3e21e5b48d1a0442eebf717b16595` | 6/6 | 0 / 0 |
+| `revisoes.html` | `64501ba58a43800bb801e21ffbe565469004a5bb` | 6/6 | 0 / 0 |
+
+### Manifesto de assets de estilo, scripts e diagramas na revisão testada
+
+As dependências específicas por página permanecem no JSON do artefato 16107350538; a tabela abaixo identifica os assets da árvore testada.
+
+| Arquivo | SHA |
+|---|---|
+| `assets/adaptive.css` | `1bbe43f074c8eb2c58cff2721f48498041e2554b` |
+| `assets/adaptive.js` | `5748e8b193b956c15fec39524aedd8a89de922c1` |
+| `assets/auditoria-aulas.js` | `51c07a710b8cc9edd0995c56bf98e21798e835b8` |
+| `assets/cobertura-casan.js` | `5b3c28d1f7b4168460b48580d55bfcef5bcdbec9` |
+| `assets/cobertura-ima.js` | `a885fa29cb8c04295498f6da13b97ee338ebafb4` |
+| `assets/cobranca-dados.js` | `9a44a648c77707bc5a9e99a5b24d3638b5aed70b` |
+| `assets/cobranca-na-pratica.js` | `b0b7209c7a2396e9bec11b051e19c2720fc3b8d6` |
+| `assets/componentes-didaticos.css` | `07ee79ac4e4b8d0b4d5e7c7523a093f65fd64443` |
+| `assets/curriculum-study.js` | `ff31c16d62c574bbf99bca1185429a9feeb6583d` |
+| `assets/diagramas-mobile.css` | `c79c59218f500c507964b7a3cfbc11dee0eed2f9` |
+| `assets/diagramas-mobile.js` | `f97c364949eca2b1cca09178bf4955fefab525a3` |
+| `assets/diagramas/bpmn-ima-gateway.svg` | `4395c1167b5f2451a0577c83c45dd18d85bb49f2` |
+| `assets/diagramas/casan-revisao-bpmn.svg` | `2997e6262f5b8f3a043d1d01f0af5b4d646bb7e3` |
+| `assets/diagramas/casan-revisao-sequencia.svg` | `1010401b217e2d2daaf6553c88c37f1fd8e782a1` |
+| `assets/diagramas/ima-der-cliente-pedido.svg` | `6fc5cda907779de7bee03edcdc993c1a44f79e9c` |
+| `assets/diagramas/ima-rlm-eixo-truncado.svg` | `360374229b8738b978a6066dd36e53d4dacee1de` |
+| `assets/diagramas/ima-rlm-venn-dois-conjuntos.svg` | `2da2f23b0d1fd843f539a52a7b6ddf77eb7a977d` |
+| `assets/edital-pace.css` | `7ee762a94b5bd58f5becef17e4ee9e465ce9fe6e` |
+| `assets/edital-pace.js` | `84d13a308c7e24257085a1296327a7c31a20fd71` |
+| `assets/ima-micro-next.js` | `d59a81ef1a3c531644a5d6ed94253cd13fd40f9e` |
+| `assets/ima-micro.js` | `e42f93fe9d3aee34b535b02489dfcaec7ea7d432` |
+| `assets/ima-study-cycle.js` | `7961f41d191b61f18e0e38e283361448efd0c36b` |
+| `assets/lesson-end-reading.js` | `515ee9aacde0faff7e18c92de3695f846771f9ef` |
+| `assets/lesson-enhancements.css` | `9cf1cc316a5e00818edb5f09a9a61c9bcac50f6f` |
+| `assets/lesson-unified.css` | `eab71719dabb3330362d78def8940483cc2b9f3c` |
+| `assets/lesson-unified.js` | `686f2546a557a0fa04eba3eb5fd32264ae87ad86` |
+| `assets/new-lesson.css` | `753d9fc97a7d488c47e814194ecc2a3f1300922c` |
+| `assets/new-lesson.js` | `ddc386bbabac98a89b3ebe18690012ee05237d7e` |
+| `assets/planner.css` | `6c923eb4276e3e2dd6fb1315ab86230e98b9950a` |
+| `assets/planner.js` | `08e4d0d9a1bdd17fd8179e476f1151bd199e514a` |
+| `assets/practice-auto.css` | `2aed520bac0604a1d0144c8ba0708306d1062dac` |
+| `assets/practice-auto.js` | `3407363b93df34568e680c64df78c2d1a7956ee8` |
+| `assets/quiz.js` | `994bffaf6f70bb0bdb0cc418ee7483c327532dff` |
+| `assets/reader-focus.js` | `14dadf68a1e9fb1c57ff64fa3682388f0c73f7a4` |
+| `assets/reading.css` | `54f849d9e5f090d9f53694c858b7603567cd705b` |
+| `assets/reading.js` | `79952bc541a77ef8de3a93e6280ec9f40742738b` |
+| `assets/registration.css` | `33e5c8aef8b19b49f3d99c2dca65e921b647e0b4` |
+| `assets/registration.js` | `e4cba0ff150587065cb83de224e2338ece113946` |
+| `assets/site.css` | `340de94845d3a6ba94adc5dbe804832137ef65c1` |
+| `assets/site.js` | `9dd95284981c05083f7507ac2632657d34966bb3` |
+| `assets/sync-config.js` | `50d2802a7cbc7f0de652aef6745a5e93966f655f` |
+| `assets/sync.js` | `6732d85b0ea9c149eca7649e8a445da1e2d3148f` |
