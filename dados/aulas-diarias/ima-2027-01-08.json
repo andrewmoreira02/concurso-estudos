@@ -77,6 +77,13 @@
                   "text": "Modelo lógico especifica relações e chaves independentemente de dialeto; físico escolhe tipos, índices e partições. No MySQL, muitos comandos DDL causam commit implícito."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Portabilidade e níveis de modelagem",
+              "paragraphs": [
+                "Modelo conceitual registra entidades e relações; lógico define atributos, relações e restrições sem exigir um SGBD; físico escolhe tipos, índices e implementação concreta. PostgreSQL utiliza GENERATED AS IDENTITY e oferece jsonb; MySQL utiliza AUTO_INCREMENT e JSON. InnoDB suporta transações, mas muitos DDL causam commit implícito. NOT NULL complementa CHECK e FK quando valor ausente não é permitido."
+              ]
             }
           ]
         },
@@ -122,6 +129,13 @@
                   "term": "Aplicação em prova",
                   "text": "WHERE filtra linhas antes de agrupar; HAVING filtra grupos. COUNT(*) conta linhas; COUNT(coluna) ignora NULL nessa coluna."
                 }
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Subconsultas e privilégios",
+              "paragraphs": [
+                "EXISTS testa se há ao menos uma linha que satisfaz a subconsulta; se a subconsulta for correlacionada, usa valores da linha externa. NOT EXISTS é apropriado para ausência de correspondência. GRANT e REVOKE atuam sobre privilégios, mas revogar uma concessão direta não necessariamente elimina permissões oriundas de outras funções ou papéis."
               ]
             }
           ]
@@ -175,6 +189,13 @@
                   "text": "Trigger reage automaticamente ao evento configurado; procedure é chamada explicitamente. Em PostgreSQL, trigger executa função de trigger; MySQL tem sintaxe distinta."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Persistência de resultados",
+              "paragraphs": [
+                "View comum armazena uma definição lógica de consulta, não uma cópia permanente de suas linhas. No PostgreSQL, materialized view persiste resultados, que podem ficar defasados até REFRESH MATERIALIZED VIEW. Triggers são vinculados a eventos; funções e procedures dependem da sintaxe e regras transacionais do produto."
+              ]
             }
           ]
         },
@@ -221,6 +242,13 @@
                   "text": "B-tree composto (unidade_id, data) favorece igualdade na primeira coluna e intervalo na segunda. Verifique plano, seletividade e custo de escrita; filtros apenas na segunda coluna podem ter aproveitamento diferente."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Seletividade e custos",
+              "paragraphs": [
+                "Quando quase todas as linhas precisam ser lidas, uma varredura sequencial pode custar menos que acessar índice e tabela. Índices consomem armazenamento e encarecem inserções e atualizações; não são escolhidos obrigatoriamente pelo planejador. No PostgreSQL, EXPLAIN mostra estimativas; EXPLAIN ANALYZE executa a instrução e informa medições, portanto comandos modificadores devem ser testados em ambiente controlado."
+              ]
             }
           ]
         }
@@ -243,7 +271,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questionário diário — 19 questões",
       "href": "questoes-ima-2027-01-08.html"
     }
   ]

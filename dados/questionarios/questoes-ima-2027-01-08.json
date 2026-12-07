@@ -24,7 +24,10 @@
         "e": "Controle transacional."
       },
       "kind": "autoral",
-      "id": "ima-d33-q1"
+      "id": "ima-d33-q1",
+      "section_ids": [
+        "d33-1-2"
+      ]
     },
     {
       "prompt": "Uma consulta por faixa de datas necessita estrutura indexada ordenada. Qual opção é candidata mais usual?",
@@ -53,7 +56,10 @@
         "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       },
-      "id": "ima-d33-q2"
+      "id": "ima-d33-q2",
+      "section_ids": [
+        "d33-2-2"
+      ]
     },
     {
       "prompt": "Sobre uma view comum, qual afirmação é correta?",
@@ -73,7 +79,10 @@
         "e": "É definida por consulta."
       },
       "kind": "autoral",
-      "id": "ima-d33-q3"
+      "id": "ima-d33-q3",
+      "section_ids": [
+        "d33-2-1"
+      ]
     },
     {
       "prompt": "Em consulta por prefixo textual, qual índice pode ajudar quando a configuração de collation e operador é compatível?",
@@ -102,7 +111,10 @@
         "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       },
-      "id": "ima-d33-q4"
+      "id": "ima-d33-q4",
+      "section_ids": [
+        "d33-2-2"
+      ]
     },
     {
       "id": "ima-d33-audit-1-v1",
@@ -122,7 +134,10 @@
         "b": "Casos de uso tratam interação.",
         "c": "Índices e partições são decisões físicas.",
         "e": "Sequência não descreve armazenamento."
-      }
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
     },
     {
       "id": "ima-d33-audit-2-v1",
@@ -142,7 +157,10 @@
         "c": "DISTINCT não testa quantidade.",
         "d": "Filtra identificador, não quantidade.",
         "e": "Ordena sem filtrar contagem."
-      }
+      },
+      "section_ids": [
+        "d33-1-2"
+      ]
     },
     {
       "id": "ima-d33-audit-3-v1",
@@ -162,7 +180,10 @@
         "b": "Índice acelera acesso.",
         "d": "GRANT concede privilégio.",
         "e": "Subconsulta não é acionador automático."
-      }
+      },
+      "section_ids": [
+        "d33-2-1"
+      ]
     },
     {
       "id": "ima-d33-audit-4-v1",
@@ -182,7 +203,10 @@
         "c": "Coluna irrelevante não atende predicados.",
         "d": "Texto pleno não é estrutura apropriada.",
         "e": "Índices compostos são possíveis."
-      }
+      },
+      "section_ids": [
+        "d33-2-2"
+      ]
     },
     {
       "id": "ima-d33-objetivo-1-v1",
@@ -202,7 +226,10 @@
         "b": "UNIQUE não garante referência a outra tabela.",
         "d": "DEFAULT atribui valor padrão, não garante custo não negativo.",
         "e": "NOT NULL e DEFAULT não substituem as demais restrições."
-      }
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
     },
     {
       "id": "ima-d33-objetivo-2-v1",
@@ -222,7 +249,10 @@
         "c": "7 não é igual a 2.",
         "d": "A expressão é sintaticamente possível.",
         "e": "NULL não representa zero."
-      }
+      },
+      "section_ids": [
+        "d33-1-2"
+      ]
     },
     {
       "id": "ima-d33-objetivo-3-v1",
@@ -242,7 +272,10 @@
         "b": "A primeira contagem deve incluir as quatro linhas.",
         "c": "COUNT(status) ignora NULL.",
         "e": "Existem quatro linhas."
-      }
+      },
+      "section_ids": [
+        "d33-1-2"
+      ]
     },
     {
       "id": "ima-d33-objetivo-4-v1",
@@ -262,7 +295,10 @@
         "c": "Índice é estrutura de acesso.",
         "d": "View materializada armazena resultado de consulta.",
         "e": "UNIQUE impõe restrição de unicidade."
-      }
+      },
+      "section_ids": [
+        "d33-2-1"
+      ]
     },
     {
       "id": "ima-d33-objetivo-5-v1",
@@ -282,7 +318,148 @@
         "b": "O plano pode incluir diversas estratégias de execução.",
         "d": "O comando não cria automaticamente índices.",
         "e": "Estimativa e medições reais são grandezas distintas."
-      }
+      },
+      "section_ids": [
+        "d33-2-2"
+      ]
+    },
+    {
+      "id": "ima-d33-complemento-14-v1",
+      "kind": "autoral",
+      "prompt": "Um projeto define Cliente e Pedido, com relacionamento 1:N. Depois representa tabelas e chaves estrangeiras e, por fim, escolhe tipos e índices de um SGBD. Qual sequência de modelos?",
+      "options": {
+        "a": "Físico, lógico, conceitual.",
+        "b": "Conceitual, lógico, físico.",
+        "c": "Lógico, físico, conceitual.",
+        "d": "Conceitual, físico, lógico.",
+        "e": "Físico, conceitual, lógico."
+      },
+      "correct": "b",
+      "explanation": "Entidades e relações pertencem à visão conceitual; tabelas e chaves à lógica; implementação concreta à física.",
+      "distractors": {
+        "a": "A primeira etapa não é física.",
+        "c": "Tabelas e índices não representam a ordem descrita.",
+        "d": "A escolha do SGBD vem depois do modelo lógico.",
+        "e": "Índices não antecedem a modelagem de negócio."
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
+    },
+    {
+      "id": "ima-d33-complemento-15-v1",
+      "kind": "autoral",
+      "prompt": "Qual comparação de recursos nativos é adequada para PostgreSQL e MySQL?",
+      "options": {
+        "a": "PostgreSQL só usa AUTO_INCREMENT; MySQL só usa IDENTITY.",
+        "b": "Ambos obrigam armazenar valores monetários em FLOAT.",
+        "c": "InnoDB não possui transações.",
+        "d": "PostgreSQL oferece IDENTITY e jsonb; MySQL usa AUTO_INCREMENT e oferece JSON.",
+        "e": "Todo DDL de MySQL é reversível da mesma forma que PostgreSQL."
+      },
+      "correct": "d",
+      "explanation": "As sintaxes e tipos diferem. InnoDB suporta transações, mas vários DDL no MySQL causam commit implícito.",
+      "distractors": {
+        "a": "Inverte as sintaxes típicas.",
+        "b": "DECIMAL/NUMERIC permite representar valores monetários com precisão decimal.",
+        "c": "InnoDB suporta ACID e controle de concorrência.",
+        "e": "DDL transacional tem diferenças entre produtos."
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
+    },
+    {
+      "id": "ima-d33-complemento-16-v1",
+      "kind": "autoral",
+      "prompt": "É necessário listar unidades que não possuem nenhuma vistoria associada, inclusive quando vistoria.unidade_id contém NULL. Qual estratégia representa ausência de correspondência?",
+      "options": {
+        "a": "NOT EXISTS com subconsulta correlacionada pela chave.",
+        "b": "NOT IN sem tratar NULL, obrigatoriamente.",
+        "c": "CROSS JOIN sem filtro.",
+        "d": "HAVING COUNT(*) >= 1.",
+        "e": "GRANT SELECT em todas as tabelas."
+      },
+      "correct": "a",
+      "explanation": "NOT EXISTS testa se não há linha que satisfaça a condição correlacionada, evitando a armadilha de NULL de NOT IN.",
+      "distractors": {
+        "b": "NULL pode produzir UNKNOWN em NOT IN.",
+        "c": "Produto cartesiano não testa ausência.",
+        "d": "COUNT >= 1 não representa ausência.",
+        "e": "GRANT altera privilégio, não filtra resultados."
+      },
+      "section_ids": [
+        "d33-1-2"
+      ]
+    },
+    {
+      "id": "ima-d33-complemento-17-v1",
+      "kind": "autoral",
+      "prompt": "Usuário recebe SELECT diretamente e também por um papel herdado. O administrador revoga apenas a concessão direta. Qual efeito é possível?",
+      "options": {
+        "a": "Todo acesso desaparece necessariamente.",
+        "b": "A tabela é excluída.",
+        "c": "O usuário pode continuar consultando pelo papel herdado.",
+        "d": "As linhas da tabela são revertidas.",
+        "e": "O índice é removido."
+      },
+      "correct": "c",
+      "explanation": "Permissões efetivas podem decorrer de múltiplas concessões. É preciso verificar os privilégios do papel e do usuário.",
+      "distractors": {
+        "a": "Outra concessão pode continuar válida.",
+        "b": "REVOKE não exclui tabela.",
+        "d": "Revogar privilégio não desfaz alterações de dados.",
+        "e": "Índices são objetos independentes."
+      },
+      "section_ids": [
+        "d33-1-2"
+      ]
+    },
+    {
+      "id": "ima-d33-complemento-18-v1",
+      "kind": "autoral",
+      "prompt": "No PostgreSQL, uma materialized view é atualizada diariamente. Uma tabela de origem muda após a atualização. Qual afirmação é correta?",
+      "options": {
+        "a": "O resultado materializado sempre muda no mesmo instante.",
+        "b": "Materialized view não armazena resultados.",
+        "c": "View comum e materializada são obrigatoriamente iguais.",
+        "d": "O banco deve excluir a tabela original.",
+        "e": "O resultado pode permanecer defasado até a próxima atualização."
+      },
+      "correct": "e",
+      "explanation": "A materialized view persiste resultados da consulta e pode ficar desatualizada; REFRESH renova seus dados.",
+      "distractors": {
+        "a": "Não há atualização automática universal.",
+        "b": "Persistência de resultados é característica do recurso.",
+        "c": "View comum normalmente consulta as origens; materializada guarda resultado.",
+        "d": "Não exige exclusão de tabela."
+      },
+      "section_ids": [
+        "d33-2-1"
+      ]
+    },
+    {
+      "id": "ima-d33-complemento-19-v1",
+      "kind": "autoral",
+      "prompt": "Uma consulta precisa recuperar 95% das linhas de uma tabela grande. Existe índice na coluna de filtro. Qual conclusão é correta?",
+      "options": {
+        "a": "O índice precisa ser escolhido pelo planejador.",
+        "b": "Uma varredura sequencial pode ser mais econômica, dependendo de custo, distribuição e estatísticas.",
+        "c": "O índice elimina toda leitura da tabela.",
+        "d": "Criar mais índices sempre melhora INSERT.",
+        "e": "O planejador considera apenas quantidade de colunas."
+      },
+      "correct": "b",
+      "explanation": "O otimizador estima custos; recuperar grande parcela de tabela pode favorecer leitura sequencial. Índices também têm custo de manutenção.",
+      "distractors": {
+        "a": "Índices são candidatos, não obrigatórios.",
+        "c": "A necessidade de acessar tabela depende do plano e cobertura.",
+        "d": "Índices podem encarecer escrita.",
+        "e": "Estatísticas, seletividade, custos de I/O e outros fatores influenciam o plano."
+      },
+      "section_ids": [
+        "d33-2-2"
+      ]
     }
   ]
 }
