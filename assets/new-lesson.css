@@ -17,3 +17,18 @@ a{color:#9fe7f1}button,input,select{font:inherit}button,select,input{accent-colo
 .nl-quiz{padding:21px;margin:26px 0;border:1px solid #6f7da0;border-radius:14px;background:#1a2941}.nl-quiz fieldset{margin:16px 0;padding:15px;border:1px solid #425c7b;border-radius:11px}.nl-quiz legend{font-weight:700;color:#deedff}.nl-quiz label{display:flex;gap:9px;align-items:start;margin:9px 0;cursor:pointer}.nl-quiz button,.nl-tools button{background:#276c72;color:#f8ffff;border:1px solid #7fced3;border-radius:9px;padding:11px 15px;min-height:45px;font-weight:800;cursor:pointer}.nl-quiz button:hover,.nl-tools button:hover{background:#307e84}.nl-quiz [data-ce-explanation]{font-size:.9rem;color:#c1d0de}.nl-quiz [data-ce-feedback]{white-space:pre-wrap;line-height:1.55;color:#d8ffe6}.nl-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.nl-tools button{background:#243a52}.nl-footer{padding-top:22px;border-top:1px solid var(--nl-stroke);color:var(--nl-muted);font-size:.88rem}
 @media(max-width:850px){.nl-layout{display:block;padding:15px 13px}.nl-sidebar{margin-bottom:14px}.nl-sticky{position:static;max-height:none;padding:10px}.nl-sticky nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.nl-chapter{padding:14px}.nl-section{padding:14px}.nl-header{position:relative}}
 @media(max-width:440px){.nl-header{padding:10px}.nl-header nav{gap:6px}.nl-hero{padding:19px}.nl-chapter{padding:12px}.nl-section{padding:12px}.nl-sticky nav{display:block}.nl-sticky nav a{display:block}.nl-equation{font-size:1.22rem}}
+
+/* Ferramentas de leitura/backup: dimensionar pelo espaço real, inclusive em
+   painéis abertos e fechados; nomes de arquivos não podem alargar a grade. */
+.ce-lesson-page .ce-lesson-tools{box-sizing:border-box;min-width:0;max-width:100%}
+.ce-lesson-page .ce-lesson-tools-content{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;box-sizing:border-box}
+.ce-lesson-page .ce-lesson-tools-content > *{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.ce-lesson-page .ce-lesson-tools-content :is(.nl-tools,.study-tools,.data-panel,.toolbelt,label,p,button,input){min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}
+.ce-lesson-page .ce-lesson-tools-content input[type=file]{display:block;width:100%;min-width:0;max-width:100%;font:inherit}
+.ce-lesson-page .ce-lesson-tools-content #ce-next-reading-preference{display:block!important;line-height:1.5}
+.ce-lesson-page .ce-lesson-tools-content #ce-next-reading-preference input{vertical-align:middle;margin-inline-end:.45rem}
+.ce-lesson-page main :is(pre,.code){white-space:pre-wrap!important;overflow-wrap:anywhere!important;min-width:0;max-width:100%;box-sizing:border-box}
+.ce-lesson-page main pre code{white-space:inherit;overflow-wrap:inherit}
+.ce-lesson-page .flowline{flex-wrap:wrap!important;min-width:0;max-width:100%}
+.ce-lesson-page .flowline .phase{min-width:0!important;max-width:100%;overflow-wrap:anywhere}
+.ce-lesson-page .diagram svg.uml-state-diagram{min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important}

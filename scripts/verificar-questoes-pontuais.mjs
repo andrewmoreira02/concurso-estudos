@@ -13,7 +13,13 @@ for(const name of [...casanLessons,...imaLessons]){
  assert(!/href=["'][^"']*(?:cadernos\/|arquivo_prova\/)[^"']*\.pdf/i.test(html),
   'Prova histórica completa na aula: '+name);
  if(casanLessons.includes(name)){
-  assert(!/\b(?:FURB|IMA(?:-SC)?)\b/i.test(html),'Material IMA/FURB aparece na aula CASAN: '+name);
+  // O acervo teórico compartilhado pode apontar para aulas IMA separadas.
+  // O que não pode ocorrer é incorporar prova FURB ou registrar avaliação IMA
+  // em uma página CASAN. A origem dos itens e exam são testados abaixo.
+  assert(!/\bFURB\b/i.test(html),'Questão/fonte FURB inserida na aula histórica CASAN: '+name);
+  assert(!/data-exam\s*=\s*["']ima["']/i.test(html),'Metadado avaliativo IMA na aula CASAN: '+name);
+  for(const link of html.matchAll(/href=["']((?:questoes-)?ima-\d{4}-\d{2}-\d{2}\.html|(?:legislacao-ambiental|administracao-publica)-ima\.html)(?:#[^"']*)?["']/gi))
+   assert(existsSync('aulas/'+link[1]),'Referência de continuidade IMA inexistente: '+link[1]+' em '+name);
   assert(!/value=["']ima["']/.test(html),'Alternância de concurso indevida: '+name);
  }
 }

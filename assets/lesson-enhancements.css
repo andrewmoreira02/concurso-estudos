@@ -30,3 +30,18 @@
 .ce-explanation ol{padding-left:23px;margin:10px 0!important}
 .ce-explanation li{margin:7px 0;color:#e4f2fa}
 .ce-explanation .ce-warning{color:#ffd6ab}
+
+/* Ferramentas de leitura/backup: dimensionar pelo espaço real, inclusive em
+   painéis abertos e fechados; nomes de arquivos não podem alargar a grade. */
+.ce-lesson-page .ce-lesson-tools{box-sizing:border-box;min-width:0;max-width:100%}
+.ce-lesson-page .ce-lesson-tools-content{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;box-sizing:border-box}
+.ce-lesson-page .ce-lesson-tools-content > *{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.ce-lesson-page .ce-lesson-tools-content :is(.nl-tools,.study-tools,.data-panel,.toolbelt,label,p,button,input){min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}
+.ce-lesson-page .ce-lesson-tools-content input[type=file]{display:block;width:100%;min-width:0;max-width:100%;font:inherit}
+.ce-lesson-page .ce-lesson-tools-content #ce-next-reading-preference{display:block!important;line-height:1.5}
+.ce-lesson-page .ce-lesson-tools-content #ce-next-reading-preference input{vertical-align:middle;margin-inline-end:.45rem}
+.ce-lesson-page main :is(pre,.code){white-space:pre-wrap!important;overflow-wrap:anywhere!important;min-width:0;max-width:100%;box-sizing:border-box}
+.ce-lesson-page main pre code{white-space:inherit;overflow-wrap:inherit}
+.ce-lesson-page .flowline{flex-wrap:wrap!important;min-width:0;max-width:100%}
+.ce-lesson-page .flowline .phase{min-width:0!important;max-width:100%;overflow-wrap:anywhere}
+.ce-lesson-page .diagram svg.uml-state-diagram{min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important}
