@@ -7425,9 +7425,9 @@
     },
     "checkpoints": {
       "ima-2027-01-16": {
-        "execution_id": "audit-20261207-1009-f47c9b62",
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "at": "2026-12-07T13:19:30Z",
-        "status": "complemento_em_branch_integracao_e_aceite_pendentes",
+        "status": "partial",
         "prior_execution_id": "audit-20261207-0905-b8e1a9d2",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-0905-b8e1a9d2",
@@ -7883,12 +7883,9 @@
             "status": "in_progress"
           }
         },
-        "pending": [
-          "Distinguir os cinco princípios LIMPE, presunção de inocência e hipóteses de perda da estabilidade.",
-          "Adquirir reserva global e integrar sobre HEAD vigente sem sobrescrever outras alterações; sincronizar dados/concursos.json e aulas.html.",
-          "Reexecutar CI, regressão dirigida de quiz/persistência/revisões, inspeção visual em cinco larguras e confirmação Pages; completar cobertura semântica antes de incrementar."
-        ],
-        "next_action": "Retomar commit de branch bddb4e8e33b29d885a44fcadaefcc97d5f5540f0 sem duplicar questões; concluir objetivos remanescentes, integrar sob reserva global, testar e confirmar implantação antes do aceite."
+        "pending": "Validar CI e aceite semântico integral sem incremento nesta etapa.",
+        "next_action": "Retomar commit de branch bddb4e8e33b29d885a44fcadaefcc97d5f5540f0 sem duplicar questões; concluir objetivos remanescentes, integrar sob reserva global, testar e confirmar implantação antes do aceite.",
+        "updated_at": "2026-12-07T15:07:00Z"
       },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-1127-c47d3e9b",
@@ -10570,6 +10567,12 @@
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "status": "partial",
         "pending": "Complementos de objetivos e atualização legal publicados; validar CI e aceite semântico integral sem incremento nesta etapa.",
+        "updated_at": "2026-12-07T15:07:00Z"
+      },
+      "ima-2026-11-29": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "status": "partial",
+        "pending": "Validar CI e aceite semântico integral sem incremento nesta etapa.",
         "updated_at": "2026-12-07T15:07:00Z"
       }
     },
