@@ -5369,12 +5369,6 @@
         "expires_at": "2026-12-07T13:24:36.583Z",
         "status": "reserved"
       },
-      "ima-2026-11-24": {
-        "execution_id": "audit-20261207-0845-6af3e8b1",
-        "reserved_at": "2026-12-07T11:45:00Z",
-        "expires_at": "2026-12-07T13:45:00Z",
-        "status": "reserved"
-      },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0843-9e5c21f4",
         "reserved_at": "2026-12-07T11:47:00.000Z",
@@ -5876,6 +5870,36 @@
             ],
             "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
           }
+        },
+        "review_20261207_0845": {
+          "execution_id": "audit-20261207-0845-6af3e8b1",
+          "status": "revisao_estatica_com_lacunas",
+          "theory_sections": 6,
+          "quiz_questions": 16,
+          "complementary_questions": 4,
+          "complementary_note": "Quatro itens repetem IDs do quiz diário; feedback legado genérico, sem distratores individuais.",
+          "findings": [
+            "Distinguir limite assintótico de caso analisado; fórmula piso(log2 n)+1 somente n>=1 e contagem de sondagens, não comparações primitivas.",
+            "Desenhar agregação, associação e dependência UML já descritas; exemplo de função recursiva executável; distinguir explicitamente trechos Java de programas completos.",
+            "Lacunas de avaliação: melhor caso/Ω, conjunto, custos de vetor/lista/hash/árvore, fila de prioridade, abstração, agregação, SRP e OCP; verificar também questões de código e regras static/private/final.",
+            "Q14 pressupõe recursão linear de acumulador sem explicitar trabalho por chamada; precisar enunciado mediante versão, mantendo histórico.",
+            "Feedback complementar genérico e IDs duplicados intencionalmente reaproveitados; não contar como questões únicas adicionais.",
+            "Subseções agrupam múltiplos termos em parágrafo, contrariando padrão por termo."
+          ],
+          "verified": [
+            "Resolução independente dos 16 itens: gabaritos cadastrados defensáveis, Q14 requer hipótese explícita.",
+            "HTML/JSON da aula e quiz, 6 controles Lido, IDs HTML únicos, catálogo e agenda com 16 IDs.",
+            "Caderno FURB 2023 Q26 inspecionado na página 8, adaptação coerente; índice do gabarito oficial informa B original, PDF direto inacessível.",
+            "Edital consolidado p.60 e errata 01 consultados; SOLID, OO, UML e estruturas Python explícitos; busca e recursão são fundamentos complementares.",
+            "CI do commit f4496f8440183347fbba004a1e764bfa1be3e4e5: geradores, mobile e navegação concluídos com sucesso."
+          ],
+          "pending": [
+            "Corrigir lacunas e gerar derivados sob reserva de integração global; recurso global reservado por outro agente no momento da consulta.",
+            "Inspeção visual, teste de quiz/persistência direcionado e deploy da versão vigente não confirmados; acesso HTTP direto indisponível.",
+            "Revalidar fontes e cobertura após alterações."
+          ],
+          "count_before": 1,
+          "count_after": 1
         }
       },
       "ima-2026-11-25": {
