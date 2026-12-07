@@ -312,5 +312,5 @@ function initBlocks(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initBlocks,{once:true});else initBlocks();
 
-window.ConcursoQuiz={submit:recordQuiz};
+window.ConcursoQuiz={submit:recordQuiz,classifyError};
 })();

@@ -160,7 +160,8 @@
       Number.isInteger(x.correct) && x.correct>=0 && x.correct<=x.valid &&
       Number.isInteger(x.annulled) && x.annulled>=0 && x.annulled<=500 &&
       typeof x.kind==='string' && x.kind.length<=40 &&
-      typeof x.source==='string' && x.source.length<=240;
+      typeof x.source==='string' && x.source.length<=240 &&
+      (x.errorKinds===undefined||(x.errorKinds&&typeof x.errorKinds==='object'&&!Array.isArray(x.errorKinds)&&Array.isArray(x.wrongQuestionIds)&&Object.entries(x.errorKinds).every(([id,kind])=>x.wrongQuestionIds.includes(id)&&['conceitual','atencao','interpretacao','digitacao','outro'].includes(kind))));
   }
   function validateNewData(value) {
     if(!value||typeof value!=='object')throw Error('Dados do painel não encontrados');
@@ -398,37 +399,45 @@
   function initCatalog(){
     const input=$('lessonSearch'),cards=[...document.querySelectorAll('.catalog-card')];
     if(!input)return;
+    const mount=document.querySelector('.catalog-filters');
     const filters=[...document.querySelectorAll('[data-filter]')];
     const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
     const date=type=>parts.find(p=>p.type===type)?.value||'';
     const localDay=date('year')+'-'+date('month')+'-'+date('day');
-    // A partir de 22/11/2026 o catálogo prioriza IMA, mantendo CASAN acessível pelo filtro.
-    const priority=localDay<='2026-11-21'?'casan':'ima';
-    let active=priority;
-    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));
+    let priority=localDay<='2026-11-21'?'casan':'ima',active=priority,chosen=false;
+    let examIds=new Set(['casan','ima']),lessonMap=new Map();
+    function belongs(card,exam){
+      const editorial=card.dataset.exam||(card.dataset.lessonId?.endsWith('-ima')?'ima':'casan');
+      if(exam==='casan'||exam==='ima')return editorial===exam;
+      return editorial===exam||Boolean(lessonMap.get(card.dataset.lessonId)?.subjects?.[exam]);
+    }
     function apply(){
-      const q=input.value.trim().toLocaleLowerCase('pt-BR');
-      let visible=0;
-      cards.forEach(card=>{
-        const text=(card.dataset.search||'')+' '+card.textContent.toLocaleLowerCase('pt-BR');
-        const isIma=card.dataset.exam==='ima'||card.dataset.lessonId?.endsWith('-ima')===true;
-        const matchExam=active==='casan'?!isIma:active==='ima'?isIma:active==='todas'?true:(priority==='casan'?!isIma:isIma);
-        const matchSubject=['todas','casan','ima'].includes(active)||card.dataset.category===active;
-        const show=matchExam&&matchSubject&&text.includes(q);
-        card.hidden=!show;
-        if(show)visible++;
-      });
+      const q=input.value.trim().toLocaleLowerCase('pt-BR');let visible=0;
+      for(const card of cards){
+        const text=((card.dataset.search||'')+' '+card.textContent).toLocaleLowerCase('pt-BR');
+        const matchExam=active==='todas'||belongs(card,examIds.has(active)?active:priority);
+        const matchSubject=active==='todas'||examIds.has(active)||card.dataset.category===active;
+        const show=matchExam&&matchSubject&&text.includes(q);card.hidden=!show;if(show)visible++;
+      }
       const micro=$('ima-microtrilha');if(micro)micro.hidden=!(active==='ima'||active==='todas');
       const empty=$('emptyCatalog');if(empty)empty.hidden=visible!==0;
       const count=$('catalogCount');if(count)count.textContent=visible+' aula(s) encontrada(s)';
+      filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));
     }
-    input.addEventListener('input',apply);
-    filters.forEach(button=>button.addEventListener('click',()=>{
-      active=button.dataset.filter;
-      filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    function bind(button){button.addEventListener('click',()=>{chosen=true;active=button.dataset.filter;apply();});}
+    filters.forEach(bind);input.addEventListener('input',apply);apply();
+    fetch('dados/concursos.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('catálogo');return r.json();}).then(cfg=>{
+      if(!cfg.exams||!Array.isArray(cfg.priority_windows))return;
+      examIds=new Set(Object.keys(cfg.exams));lessonMap=new Map((cfg.adaptive_study?.lessons||[]).map(l=>[l.id,l]));
+      const current=cfg.priority_windows.find(w=>w.from<=localDay&&localDay<=w.through)?.exam||cfg.after_last_window?.exam;
+      if(examIds.has(current)){priority=current;if(!chosen)active=current;}
+      for(const [id,exam] of Object.entries(cfg.exams)){
+        let button=filters.find(b=>b.dataset.filter===id);
+        if(!button&&mount){button=document.createElement('button');button.type='button';button.className='filter-chip';button.dataset.filter=id;mount.append(button);filters.push(button);bind(button);}
+        if(button&&id!=='casan'&&id!=='ima')button.textContent=(exam.name||id)+(id===priority?' · foco atual':exam.status==='arquivado'?' · histórico':'');
+      }
       apply();
-    }));
-    apply();
+    }).catch(()=>{});
   }
   document.addEventListener('DOMContentLoaded', () => {
     setupLesson();

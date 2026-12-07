@@ -263,7 +263,7 @@ async function renderPractice(){
    const to=toRaw===null?items.length:Number(toRaw);
    if(!Number.isSafeInteger(from)||!Number.isSafeInteger(to)||from<1||to<from||to>items.length)
     throw Error('Faixa de questões inválida. Este conjunto contém '+items.length+' itens.');
-   startIndex=from-1;items=items.slice(startIndex,to);
+   startIndex=from-1;items=items.slice(from-1,to);
   }
  }
  if(items.length<1)throw Error('Questões insuficientes para montar o treino.');
@@ -291,6 +291,7 @@ function getTasks(){
    if(s.valid<=s.correct)continue;
    for(const days of new Set(intervals)){
      if(!Number.isInteger(days)||days<1||days>90)continue;
+     const baseDate=new Date(s.date+'T12:00:00Z');if(!Number.isFinite(baseDate.valueOf())||baseDate.toISOString().slice(0,10)!==s.date)continue;
      const iso=addDays(s.date,days),id=s.id+'-'+days;
      tasks.push({id,date:iso,offset:days,session:s,finished:done[id]===true});
    }
@@ -329,7 +330,33 @@ function pickFor(task){
  for(const q of candidates){if(!used.has(q.id)){unique.push(q);used.add(q.id);}}
  return unique.slice(0,Math.min(4,unique.length));
 }
+function renderErrorHistory(){
+ const host=document.getElementById('ce-error-history');if(!host)return;
+ const open=new Set([...host.querySelectorAll('details[open]')].map(d=>d.dataset.session));
+ host.replaceChildren(el('h2','Classificar erros registrados'));
+ host.append(el('p','A classificação é opcional, individual e reversível. O sistema não deduz a causa da resposta errada.'));
+ const choices=[['nao-classificado','Não classificado'],['conceitual','Conceitual'],['atencao','Atenção'],['interpretacao','Interpretação'],['digitacao','Digitação'],['outro','Outro']];
+ const sessions=logs().filter(s=>Array.isArray(s.wrongQuestionIds)&&s.wrongQuestionIds.length).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!sessions.length){host.append(el('p','Nenhum erro identificado por questão.'));return;}
+ const list=el('div');
+ for(const session of sessions){
+  const details=el('details');details.dataset.session=session.id;details.open=open.has(session.id);
+  details.append(el('summary',(config.exams?.[session.exam]?.name||session.exam)+' · '+session.topic+' · '+session.date.split('-').reverse().join('/')));
+  for(const id of session.wrongQuestionIds){
+   const question=dailyPool.find(q=>q.id===id)||bank?.questions.find(q=>q.id===id);
+   const row=el('div');row.append(el('p',question?.prompt||('Questão '+id)));
+   const label=el('label','Tipo de erro: '),select=el('select');select.style.maxWidth='100%';
+   for(const [value,text] of choices){const option=el('option',text);option.value=value;select.append(option);}
+   select.value=session.errorKinds?.[id]||'nao-classificado';
+   const status=el('span');status.setAttribute('role','status');select.addEventListener('change',()=>{if(!window.ConcursoQuiz?.classifyError(session.id,id,select.value)){select.value=session.errorKinds?.[id]||'nao-classificado';status.textContent=' Não foi possível salvar.';}});
+   label.append(select,status);row.append(label);details.append(row);
+  }
+  list.append(details);
+ }
+ host.append(list);
+}
 function renderTasks(){
+ renderErrorHistory();
  const mount=document.getElementById('reviewAutoList');
  if(!mount||!config)return;
  const tasks=getTasks();
