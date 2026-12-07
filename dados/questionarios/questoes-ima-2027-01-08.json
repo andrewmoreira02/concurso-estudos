@@ -460,6 +460,162 @@
       "section_ids": [
         "d33-2-2"
       ]
+    },
+    {
+      "id": "ima-d33-fechamento-20-v1",
+      "kind": "autoral",
+      "prompt": "Qual tipo SQL é apropriado para valores monetários com duas casas decimais?",
+      "options": {
+        "a": "NUMERIC(12,2) ou DECIMAL(12,2)",
+        "b": "FLOAT por definição exato",
+        "c": "BOOLEAN",
+        "d": "VARCHAR sem validação"
+      },
+      "correct": "a",
+      "explanation": "NUMERIC e DECIMAL oferecem precisão decimal especificada.",
+      "distractors": {
+        "b": "FLOAT pode produzir aproximações.",
+        "c": "BOOLEAN representa condição lógica.",
+        "d": "Texto não fornece semântica numérica apropriada."
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
+    },
+    {
+      "id": "ima-d33-fechamento-21-v1",
+      "kind": "autoral",
+      "prompt": "Classifique CREATE TABLE, UPDATE, GRANT e ROLLBACK, nessa ordem.",
+      "options": {
+        "a": "DML, DDL, TCL, DCL",
+        "b": "DDL, DML, DCL, TCL",
+        "c": "DDL, DCL, DML, TCL",
+        "d": "TCL, DML, DDL, DCL"
+      },
+      "correct": "b",
+      "explanation": "CREATE define estrutura; UPDATE altera dados; GRANT concede privilégios; ROLLBACK desfaz transação conforme suporte.",
+      "distractors": {
+        "a": "Inverte as classes.",
+        "c": "UPDATE não controla privilégios; GRANT não manipula linhas.",
+        "d": "CREATE não controla transação; GRANT não define estrutura."
+      },
+      "section_ids": [
+        "d33-1-2"
+      ]
+    },
+    {
+      "id": "ima-d33-fechamento-22-v1",
+      "kind": "autoral",
+      "prompt": "Uma subconsulta referencia coluna da consulta externa. Como se chama e o que EXISTS testa?",
+      "options": {
+        "a": "Escalar; valor máximo",
+        "b": "Agregada; contagem igual a um",
+        "c": "Correlacionada; existência de pelo menos uma linha",
+        "d": "Materializada; ausência de NULL"
+      },
+      "correct": "c",
+      "explanation": "Correlação usa valores externos; EXISTS é verdadeiro se houver ao menos uma linha.",
+      "distractors": {
+        "a": "Escalar trata cardinalidade do resultado.",
+        "b": "EXISTS não exige exatamente uma linha.",
+        "d": "Materialização é outra propriedade; EXISTS não testa nulidade."
+      },
+      "section_ids": [
+        "d33-1-2"
+      ]
+    },
+    {
+      "id": "ima-d33-fechamento-23-v1",
+      "kind": "adaptada",
+      "prompt": "Qual situação caracteriza disparo em cascata de triggers em SGBD que permite esse comportamento?",
+      "options": {
+        "a": "SELECT comum cria índice automaticamente",
+        "b": "Agregação concede privilégio GRANT",
+        "c": "COMMIT transforma triggers em views",
+        "d": "A ação de um trigger modifica outra tabela e provoca outro trigger associado ao evento"
+      },
+      "correct": "d",
+      "explanation": "Um trigger pode produzir evento que dispara outro; ciclos e limites dependem do SGBD.",
+      "distractors": {
+        "a": "SELECT não cria índices automaticamente.",
+        "b": "Agregação não concede privilégios.",
+        "c": "COMMIT não transforma objetos."
+      },
+      "section_ids": [
+        "d33-2-1"
+      ],
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais – Tecnologia da Informação",
+        "year": 2025,
+        "question": "Bloco 02, questão 74 (adaptação temática; gabarito oficial C)",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      }
+    },
+    {
+      "id": "ima-d33-fechamento-24-v1",
+      "kind": "autoral",
+      "prompt": "No PostgreSQL, qual distinção entre procedure e função é correta?",
+      "options": {
+        "a": "Procedure é invocada com CALL; função pode retornar valor ou conjunto e integrar consultas compatíveis",
+        "b": "Toda função executa COMMIT incondicionalmente",
+        "c": "Procedure só pode ser acionada por trigger",
+        "d": "Função e view são o mesmo objeto"
+      },
+      "correct": "a",
+      "explanation": "CALL invoca procedure; funções podem participar de consultas conforme tipo e contexto.",
+      "distractors": {
+        "b": "Funções não podem executar COMMIT dessa forma.",
+        "c": "Procedure pode ser chamada explicitamente.",
+        "d": "View representa consulta; função é rotina."
+      },
+      "section_ids": [
+        "d33-2-1"
+      ]
+    },
+    {
+      "id": "ima-d33-fechamento-25-v1",
+      "kind": "autoral",
+      "prompt": "No PostgreSQL, qual trigger permite validar cada nova linha antes da inserção?",
+      "options": {
+        "a": "AFTER UPDATE FOR EACH STATEMENT",
+        "b": "BEFORE INSERT FOR EACH ROW",
+        "c": "SELECT FOR EACH ROW",
+        "d": "AFTER INSERT antes da gravação"
+      },
+      "correct": "b",
+      "explanation": "BEFORE INSERT por linha permite examinar NEW e impedir ou modificar a inserção.",
+      "distractors": {
+        "a": "AFTER ocorre depois; STATEMENT não executa por linha.",
+        "c": "SELECT não é esse evento de trigger.",
+        "d": "AFTER não ocorre antes."
+      },
+      "section_ids": [
+        "d33-2-1"
+      ]
+    },
+    {
+      "id": "ima-d33-fechamento-26-v1",
+      "kind": "autoral",
+      "prompt": "Qual índice PostgreSQL é candidato para igualdade simples e qual é usual para intervalo ordenado?",
+      "options": {
+        "a": "Hash para intervalo; B-tree só para igualdade",
+        "b": "GIN sempre para ambos",
+        "c": "Hash para igualdade; B-tree para intervalo",
+        "d": "Nenhum índice atende igualdade"
+      },
+      "correct": "c",
+      "explanation": "Hash atende igualdade; B-tree suporta igualdade, intervalos e ordenação compatível.",
+      "distractors": {
+        "a": "Hash não atende intervalo ordenado.",
+        "b": "GIN não é escolha universal.",
+        "d": "Índices podem atender igualdade."
+      },
+      "section_ids": [
+        "d33-2-2"
+      ]
     }
   ]
 }

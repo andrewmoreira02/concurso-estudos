@@ -196,6 +196,15 @@
               "paragraphs": [
                 "View comum armazena uma definição lógica de consulta, não uma cópia permanente de suas linhas. No PostgreSQL, materialized view persiste resultados, que podem ficar defasados até REFRESH MATERIALIZED VIEW. Triggers são vinculados a eventos; funções e procedures dependem da sintaxe e regras transacionais do produto."
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Triggers e rotinas",
+                  "text": "No PostgreSQL, BEFORE INSERT FOR EACH ROW permite examinar NEW antes da inserção; AFTER ocorre após o evento. FOR EACH STATEMENT executa por instrução, não por linha. A ação de um trigger pode disparar outro ao modificar tabela. Evite ciclos. CALL invoca procedures; funções podem retornar valores ou conjuntos e participar de consultas conforme contrato."
+                }
+              ]
             }
           ]
         },
@@ -271,7 +280,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 19 questões",
+      "label": "Questionário diário — 26 questões",
       "href": "questoes-ima-2027-01-08.html"
     }
   ]
