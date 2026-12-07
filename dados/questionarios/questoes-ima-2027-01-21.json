@@ -293,6 +293,43 @@
         "d": "Produto incorreto.",
         "e": "Iguala termos indevidamente."
       }
+    },
+    {
+      "id": "ima-gerais-d44-13-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d44-1-2"
+      ],
+      "curriculum_objective_ids": [
+        "G-049"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Se x = 3/4 e y = -2/3, qual é o valor de (x - y) ÷ (x + y)?",
+      "options": {
+        "a": "1",
+        "b": "-17",
+        "c": "1/17",
+        "d": "17",
+        "e": "-1"
+      },
+      "correct": "d",
+      "explanation": "x-y=3/4+2/3=17/12; x+y=3/4-2/3=1/12. Dividir as frações dá (17/12)×12=17.",
+      "distractors": {
+        "a": "Confunde os valores do numerador e denominador.",
+        "b": "Inverte o sinal da diferença.",
+        "c": "Inverte a ordem da divisão.",
+        "e": "Confunde adição com subtração."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Universidade Regional de Blumenau",
+        "role": "Analista de Sistemas",
+        "year": 2023,
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/282/anexos/EJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf",
+        "question": "Q10",
+        "original_answer": "D"
+      }
     }
   ]
 }
