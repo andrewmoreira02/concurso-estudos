@@ -155,7 +155,7 @@
       typeof x.exam==='string' && /^[a-z][a-z0-9_-]{1,39}$/.test(x.exam) &&
       ['ti','portugues','rlm','legislacao','adm','atualidades'].includes(x.subject) &&
       typeof x.topic==='string' && x.topic.length>=2 && x.topic.length<=100 &&
-      typeof x.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
+      typeof x.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && Number.isFinite(Date.parse(x.date+'T12:00:00Z')) && new Date(x.date+'T12:00:00Z').toISOString().slice(0,10)===x.date &&
       Number.isInteger(x.valid) && x.valid>=0 && x.valid<=500 && (x.valid>0||x.annulled>0) &&
       Number.isInteger(x.correct) && x.correct>=0 && x.correct<=x.valid &&
       Number.isInteger(x.annulled) && x.annulled>=0 && x.annulled<=500 &&
@@ -263,7 +263,7 @@
     };
   }
   function downloadBackup() {
-    const data = JSON.stringify(backup(),null,2);
+    let data;try{data=JSON.stringify(backup(),null,2);}catch{setStatus('⚠ Não foi possível exportar todos os registros locais. Verifique o armazenamento.',true);return;}
     const url = URL.createObjectURL(new Blob([data], {type:'application/json'}));
     const a = document.createElement('a'); a.href = url; a.download = 'concurso-estudos-backup.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);

@@ -94,7 +94,31 @@ function priorityFor(iso){
  const candidate=CONFIG.priority_windows.find(x=>iso>=x.from && iso<=x.through);
  return candidate||CONFIG.after_last_window;
 }
-function initPlanning(){
+// Proposta privada de agenda: preserva roteiro e checklists originais.
+ // Os tempos de revisão são estimativas explícitas; a teoria usa esforço curricular.
+ function allocateWeek({start,today,days,minutes,units,reviews}){
+  if(!Number.isInteger(minutes)||minutes<15||minutes>720||!days.length)return [];
+  const theory=units.map(u=>({...u,left:u.minutes})),pending=reviews.map(r=>({...r,minutes:Math.max(10,Math.min(30,r.errors*5))}));
+  let cursor=0;const scheduled=new Set(),out=[];
+  for(let i=0;i<7;i++){
+   const date=isoAdd(start,i);if(date<today||!days.includes(dayIndex(date)))continue;
+   let left=minutes;const tasks=[];
+   for(const r of pending){
+    if(r.date>date||scheduled.has(r.id))continue;
+    if(r.minutes>left)break;
+    tasks.push({type:'review',id:r.id,title:r.session.topic,href:'revisoes.html',minutes:r.minutes});left-=r.minutes;scheduled.add(r.id);
+   }
+   // Se revisão prioritária não cabe nem no dia completo, indicar e reservar teoria sem falsa conclusão.
+   while(left>0&&cursor<theory.length){
+    const u=theory[cursor],duration=Math.min(u.left,left),partial=u.left!==u.minutes||duration<u.left;
+    tasks.push({type:'theory',id:u.id,title:u.lesson+' · '+u.title,href:u.href,minutes:duration,partial});
+    left-=duration;u.left-=duration;if(!u.left)cursor++;
+   }
+   out.push({date,minutes:minutes-left,tasks});
+  }
+  return out;
+ }
+ function initPlanning(){
  const weekLabel=$('weekLabel');if(!weekLabel)return;
  const pr=priorityFor(TODAY);
  $('priorityContest').textContent=pr.contest;$('priorityTitle').textContent=pr.title;
@@ -133,6 +157,7 @@ function initPlanning(){
  const capacity=elem('p',{class:'note-small','role':'status'});choices.parentElement.append(capacity);
  const reviewPanel=elem('section',{class:'panel','aria-label':'Revisões prioritárias na semana'});
  reviewPanel.append(elem('h2',{},'Revisões prioritárias'));$('weekDays').parentElement.append(reviewPanel);
+ const adaptivePanel=elem('section',{class:'panel','aria-label':'Proposta adaptativa por capacidade'});$('weekDays').parentElement.append(adaptivePanel);
  budget.addEventListener('change',()=>{const v=Number(budget.value);if(budget.value===''||!Number.isInteger(v)||v<15||v>720){if(budget.value!==''){capacity.textContent='Informe de 15 a 720 minutos.';return;}write('ce_available_minutes_v1',null);}else if(!write('ce_available_minutes_v1',v)){capacity.textContent='Falha ao salvar disponibilidade.';return;}render();});
  let week=weekStart(TODAY);
  const calendarDates=[...Object.keys(CONFIG.calendar.special),...CONFIG.calendar.cycles.flatMap(c=>[c.from,c.through])].sort();
@@ -180,6 +205,18 @@ function initPlanning(){
    const pending=reviewTasks().filter(t=>!t.done&&(!exam||t.session.exam===exam)&&t.date<=isoAdd(week,6)).sort((a,b)=>a.date.localeCompare(b.date)||b.errors-a.errors);
    if(!pending.length)reviewPanel.append(elem('p',{class:'note-small'},'Nenhuma revisão pendente para este período.'));
    else{const list=elem('ul',{});for(const t of pending){const row=elem('li',{},(t.date<TODAY?'Vencida · ':t.date===TODAY?'Hoje · ':'Prevista · ')+localDateLabel(t.date)+' · '+t.session.topic+' · '+t.errors+' erro(s)');list.append(row);}reviewPanel.append(list,link('Responder e concluir revisões','revisoes.html'));}
+   adaptivePanel.replaceChildren(elem('h2',{},'Proposta adaptativa desta semana'));
+   const model=window.ConcursoAdaptive?.model?.();
+   if(!Number.isInteger(minutes)||!available.size)adaptivePanel.append(elem('p',{class:'note-small'},'Configure dias e minutos para distribuir atividades sem presumir sua disponibilidade.'));
+   else if(!model||model.exam!==exam||!Array.isArray(model.planningUnits))adaptivePanel.append(elem('p',{class:'note-small'},'Aguardando dados curriculares para distribuir a teoria.'));
+   else{
+    const proposal=allocateWeek({start:week,today:TODAY,days:[...available],minutes,units:model.planningUnits,reviews:pending});
+    adaptivePanel.append(elem('p',{class:'note-small'},'Revisões devidas primeiro (estimativa de 5 min por erro, entre 10 e 30 min); teoria em ordem editorial com esforço cadastrado. Esta proposta não altera o roteiro original, marcações ou metas. Uma subseção dividida deve ser marcada Lido somente após sua leitura completa.'));
+    if(!model.planningUnits.length&&model.exam!=='ima')adaptivePanel.append(elem('p',{class:'note-small'},'Este edital ainda não tem estimativas granulares de teoria; não serão inventadas durações.'));
+    if(!proposal.length)adaptivePanel.append(elem('p',{},'Nenhum dia futuro disponível nesta semana.'));
+    for(const day of proposal){const block=elem('article',{class:'day-card'});block.append(elem('h3',{},localDateLabel(day.date)+' · '+day.minutes+'/'+minutes+' min'));if(!day.tasks.length)block.append(elem('p',{},'Sem atividade mapeada para esta capacidade.'));for(const task of day.tasks){const row=elem('p',{},task.minutes+' min · '+(task.type==='review'?'Revisão — ':'')+(task.partial?'Parte da subseção — ':''));row.append(link(task.title,task.href));block.append(row);}adaptivePanel.append(block);}
+    if(pending.some(t=>Math.max(10,Math.min(30,t.errors*5))>minutes))adaptivePanel.append(elem('p',{},'Há revisão cuja estimativa excede a capacidade diária; ajuste a disponibilidade ou organize sua execução manualmente.'));
+   }
 
  }
  $('weekPrev').addEventListener('click',()=>{week=isoAdd(week,-7);render();});
@@ -189,6 +226,7 @@ function initPlanning(){
  render();
  addEventListener('storage',e=>{if(Object.values(KEY).includes(e.key)||e.key==='ce_available_minutes_v1')render();});
  addEventListener('concurso:progress-change',render);
+ addEventListener('concurso:adaptive-update',render);
 }
 function stepsCount(key,max){
  if(key==='concurso_rlm_steps_v1'){

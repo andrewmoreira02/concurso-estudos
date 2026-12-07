@@ -313,7 +313,16 @@ function model(){
  const minEquivalents=Math.max(1,Math.min(10,config.adaptive_study?.minimum_unread_equivalents||5));
  const dailyPending=exam==='ima'?relevant.filter(l=>l.read<l.total).length:0;
  const dailyUntouched=exam==='ima'?relevant.filter(l=>l.read===0).length:0;
- return {today,exam,daysRemaining,imaPhase,availableQuestionSets,allCourseModules,extraReady,imaSuggestedQuestion,imaSuggestedLesson,windowRule,lessons,subjects,picks,due,agenda:agenda(today),active,
+ const planningUnits=[];
+ if(exam==='ima'&&curriculum&&window.CECurriculum){
+  const values=window.CECurriculum.readings(curriculum),seen=new Set();
+  const daily=lessons.filter(l=>l.daily&&l.subjects?.ima).sort((x,y)=>x.date.localeCompare(y.date));
+  for(const lesson of daily)for(const u of curriculum.byLesson.get(lesson.id)||[]){
+   if(seen.has(u.id)||window.CECurriculum.isRead(u,values,curriculum))continue;
+   seen.add(u.id);planningUnits.push({id:u.id,minutes:u.minutes,title:u.title,lesson:lesson.title,href:lesson.url+'#'+u.section});
+  }
+ }
+ return {planningUnits,today,exam,daysRemaining,imaPhase,availableQuestionSets,allCourseModules,extraReady,imaSuggestedQuestion,imaSuggestedLesson,windowRule,lessons,subjects,picks,due,agenda:agenda(today),active,
   unreadEquivalents,minEquivalents,dailyPending,dailyUntouched};
 }
 
