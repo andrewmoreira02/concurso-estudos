@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d34-q4"
+    },
+    {
+      "id": "ima-d34-audit-1-v1",
+      "kind": "autoral",
+      "prompt": "DELETE retorna 204 na primeira chamada e 404 na segunda. Isso viola idempotência?",
+      "options": {
+        "a": "Sim, códigos devem ser iguais",
+        "b": "Sim, DELETE é seguro",
+        "c": "Sim, só GET é idempotente",
+        "d": "Não, efeito pretendido continua sendo recurso ausente",
+        "e": "Não, DELETE não possui semântica"
+      },
+      "correct": "d",
+      "explanation": "Repetir exclusão não deve produzir efeito pretendido adicional.",
+      "distractors": {
+        "a": "Idempotência trata efeito, não resposta idêntica.",
+        "b": "DELETE não é seguro.",
+        "c": "PUT e DELETE também são idempotentes.",
+        "e": "DELETE tem semântica definida."
+      }
+    },
+    {
+      "id": "ima-d34-audit-2-v1",
+      "kind": "autoral",
+      "prompt": "Resolver consulta responsável separadamente para cada uma de 100 licenças. Qual medida reduz N+1?",
+      "options": {
+        "a": "Agrupar carregamentos por identificador",
+        "b": "Aumentar profundidade máxima",
+        "c": "Retornar todos campos",
+        "d": "Desabilitar autorização",
+        "e": "Eliminar tipos do schema"
+      },
+      "correct": "a",
+      "explanation": "Batching reduz consultas repetidas.",
+      "distractors": {
+        "b": "Profundidade pode aumentar custo.",
+        "c": "Mais campos podem agravar carga.",
+        "d": "Cria falha de segurança.",
+        "e": "Tipos não causam N+1."
+      }
+    },
+    {
+      "id": "ima-d34-audit-3-v1",
+      "kind": "autoral",
+      "prompt": "Consumidor grava mudança e cai antes de ack. Mensagem é reentregue. Como evitar efeito duplicado?",
+      "options": {
+        "a": "Ack antes de processar",
+        "b": "TTL ilimitado",
+        "c": "Registrar ID processado atomicamente com a mudança",
+        "d": "Fila única garante exatamente uma entrega",
+        "e": "Desabilitar todo retry"
+      },
+      "correct": "c",
+      "explanation": "Registro e efeito na mesma transação permitem deduplicação consistente.",
+      "distractors": {
+        "a": "Ack antecipado pode perder trabalho.",
+        "b": "TTL não deduplica efeitos.",
+        "d": "Fila não elimina reentrega.",
+        "e": "Eliminar retry não resolve duplicação."
+      }
+    },
+    {
+      "id": "ima-d34-audit-4-v1",
+      "kind": "autoral",
+      "prompt": "Reserva foi confirmada num serviço, mas etapa posterior de pagamento falhou. Qual compensação de saga?",
+      "options": {
+        "a": "Rollback global obrigatório",
+        "b": "Liberar a reserva por nova operação de negócio",
+        "c": "Excluir logs",
+        "d": "Reenviar pagamento infinitamente",
+        "e": "Apagar estado indiscriminadamente"
+      },
+      "correct": "b",
+      "explanation": "Liberação compensa a reserva anterior.",
+      "distractors": {
+        "a": "Saga não exige transação global.",
+        "c": "Logs preservam evidências.",
+        "d": "Retry ilimitado pode causar problemas.",
+        "e": "Compensação deve ser definida no domínio."
+      }
     }
   ]
 }

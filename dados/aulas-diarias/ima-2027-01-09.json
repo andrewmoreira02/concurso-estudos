@@ -73,6 +73,15 @@
             {
               "type": "warning",
               "text": "Não usar GET para alteração de estado intencional."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Stateless em REST exige informação necessária em cada requisição; não proíbe estado persistido de recursos. Cacheabilidade e sistema em camadas também são restrições REST."
+                }
+              ]
             }
           ]
         },
@@ -132,6 +141,15 @@
             {
               "type": "warning",
               "text": "GraphQL não garante uma única consulta SQL."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "GraphQL pode ter N+1 em resolvers. Batching e cache por requisição podem reduzir consultas repetidas, respeitando autorização. gRPC permite streaming bidirecional conforme contrato."
+                }
+              ]
             }
           ]
         }
@@ -196,6 +214,15 @@
             {
               "type": "warning",
               "text": "Ack antes de persistir efeito pode perder trabalho após falha."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Assinaturas pub/sub independentes recebem entregas conforme configuração; consumidores de uma mesma fila competem por trabalho. Ack após efeito persistido pode ainda ocasionar reentrega."
+                }
+              ]
             }
           ]
         },
@@ -229,6 +256,15 @@
             {
               "type": "warning",
               "text": "Não confundir consistência eventual com perda arbitrária de registros."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Outbox torna atômicos alteração local e registro de evento, não envio ao broker. Saga combina transações locais e compensações explícitas, que podem falhar e demandar tratamento."
+                }
+              ]
             }
           ]
         }

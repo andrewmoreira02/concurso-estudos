@@ -68,6 +68,15 @@
             {
               "type": "warning",
               "text": "Não presuma que sintaxe e DDL transacional de PostgreSQL funcionam igual em MySQL."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Modelo lógico especifica relações e chaves independentemente de dialeto; físico escolhe tipos, índices e partições. No MySQL, muitos comandos DDL causam commit implícito."
+                }
+              ]
             }
           ]
         },
@@ -105,6 +114,15 @@
             {
               "type": "warning",
               "text": "NOT IN e NOT EXISTS não são equivalentes em presença de NULL sem análise."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "WHERE filtra linhas antes de agrupar; HAVING filtra grupos. COUNT(*) conta linhas; COUNT(coluna) ignora NULL nessa coluna."
+                }
+              ]
             }
           ]
         }
@@ -148,6 +166,15 @@
             {
               "type": "warning",
               "text": "View comum não é cópia física automática."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Trigger reage automaticamente ao evento configurado; procedure é chamada explicitamente. Em PostgreSQL, trigger executa função de trigger; MySQL tem sintaxe distinta."
+                }
+              ]
             }
           ]
         },
@@ -185,6 +212,15 @@
             {
               "type": "warning",
               "text": "Índice não garante ser escolhido pelo otimizador."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "B-tree composto (unidade_id, data) favorece igualdade na primeira coluna e intervalo na segunda. Verifique plano, seletividade e custo de escrita; filtros apenas na segunda coluna podem ter aproveitamento diferente."
+                }
+              ]
             }
           ]
         }

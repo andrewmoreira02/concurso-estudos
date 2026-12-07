@@ -103,6 +103,86 @@
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       },
       "id": "ima-d33-q4"
+    },
+    {
+      "id": "ima-d33-audit-1-v1",
+      "kind": "autoral",
+      "prompt": "Escolher NUMERIC(12,2), índice composto e partições é decisão de qual nível?",
+      "options": {
+        "a": "Conceitual",
+        "b": "Casos de uso",
+        "c": "Lógico independente de implementação",
+        "d": "Físico",
+        "e": "Sequência UML"
+      },
+      "correct": "d",
+      "explanation": "O nível físico trata implementação e armazenamento.",
+      "distractors": {
+        "a": "Conceitual trata entidades e relações.",
+        "b": "Casos de uso tratam interação.",
+        "c": "Índices e partições são decisões físicas.",
+        "e": "Sequência não descreve armazenamento."
+      }
+    },
+    {
+      "id": "ima-d33-audit-2-v1",
+      "kind": "autoral",
+      "prompt": "Qual consulta retorna unidades com pelo menos três vistorias?",
+      "options": {
+        "a": "SELECT unidade_id FROM vistoria WHERE COUNT(*) >= 3",
+        "b": "SELECT unidade_id FROM vistoria GROUP BY unidade_id HAVING COUNT(*) >= 3",
+        "c": "SELECT DISTINCT unidade_id FROM vistoria",
+        "d": "SELECT unidade_id FROM vistoria WHERE unidade_id >= 3",
+        "e": "SELECT unidade_id FROM vistoria ORDER BY unidade_id"
+      },
+      "correct": "b",
+      "explanation": "Agrupa por unidade e filtra a quantidade de linhas.",
+      "distractors": {
+        "a": "Agregado não pertence ao WHERE desse bloco.",
+        "c": "DISTINCT não testa quantidade.",
+        "d": "Filtra identificador, não quantidade.",
+        "e": "Ordena sem filtrar contagem."
+      }
+    },
+    {
+      "id": "ima-d33-audit-3-v1",
+      "kind": "autoral",
+      "prompt": "Registrar automaticamente alteração de status após UPDATE, sem chamada explícita. Qual mecanismo?",
+      "options": {
+        "a": "View comum",
+        "b": "B-tree",
+        "c": "Trigger de UPDATE",
+        "d": "GRANT SELECT",
+        "e": "Subconsulta sem evento"
+      },
+      "correct": "c",
+      "explanation": "Trigger reage ao evento configurado.",
+      "distractors": {
+        "a": "View encapsula consulta.",
+        "b": "Índice acelera acesso.",
+        "d": "GRANT concede privilégio.",
+        "e": "Subconsulta não é acionador automático."
+      }
+    },
+    {
+      "id": "ima-d33-audit-4-v1",
+      "kind": "autoral",
+      "prompt": "Consulta filtra unidade_id por igualdade e data por intervalo. Qual índice testar primeiro?",
+      "options": {
+        "a": "B-tree (unidade_id, data)",
+        "b": "Hash exclusivo em data para faixa",
+        "c": "Índice em coluna irrelevante",
+        "d": "Texto pleno em unidade_id",
+        "e": "Nenhum índice combina colunas"
+      },
+      "correct": "a",
+      "explanation": "Ordem coerente com igualdade seguida de faixa.",
+      "distractors": {
+        "b": "Hash não mantém ordenação para faixa.",
+        "c": "Coluna irrelevante não atende predicados.",
+        "d": "Texto pleno não é estrutura apropriada.",
+        "e": "Índices compostos são possíveis."
+      }
     }
   ]
 }
