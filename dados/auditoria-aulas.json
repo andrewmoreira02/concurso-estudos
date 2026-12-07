@@ -7226,14 +7226,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "audit-mobile-20261207-final-9b3d7e12",
-        "reserved_at": "2026-12-07T14:37:00Z",
-        "expires_at": "2026-12-07T16:37:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-1009-f47c9b62",
@@ -10027,21 +10020,21 @@
         }
       },
       "global:mobile-audit": {
-        "execution_id": "audit-mobile-20261207-a93f62c1",
-        "at": "2026-12-07T13:15:00Z",
-        "status": "publicado_no_repositorio_aguardando_validacao",
+        "execution_id": "audit-mobile-20261207-final-9b3d7e12",
+        "at": "2026-12-07T14:43:00Z",
+        "status": "correcoes_publicadas_ci_pendente",
         "commits": [
-          "1ac6ffde0a03872d6417112f4e566e4d188304d0"
+          "27ff25290d448999539c2bfbb6669cfd088e84f3"
         ],
         "verified": [
-          "Logs do CI 47825740231: 170 URLs, 850 análises em cinco larguras, 2789 verificações aprovadas na revisão a46f12419c50795f533feeca7ffb15d68fa46593.",
-          "Inventário individual por URL e revisão registrado no documento; nenhuma aula/quiz alterada."
+          "CI 47840610809: 170 URLs × 6, 3302 verificações; extração do ZIP e 470 ocorrências de axe em 12 URLs.",
+          "Inspeção de 170 miniaturas iniciais 320 px e CASAN 1.1 a 320/390 px; corrigidos contraste, rótulos, ARIA, índice e gráfico RLM."
         ],
         "pending": [
-          "Concluir CI 47828728710 e 47828728707 em seis larguras, analisar diagnóstico axe, capturas e estados interativos; corrigir falhas confirmadas.",
-          "Validar deploy final e acesso às páginas; não há inspeção visual efetiva nesta sessão."
+          "Validar novos CI, relatório axe e capturas da versão atual, incluindo estados interativos e pendências manuais.",
+          "Confirmar deploy e aceite completo antes de encerrar issue #2."
         ],
-        "next_action": "Consultar nova execução, revisar evidências por URL, corrigir componentes compartilhados com reserva e fechar issue #2 somente após aceite."
+        "next_action": "Consultar execução do commit 27ff25290d448999539c2bfbb6669cfd088e84f3 e corrigir falhas; manter issue aberta até aceite."
       },
       "legislacao-casan": {
         "execution_id": "audit-20261207-1010-8e6d2a4b",
