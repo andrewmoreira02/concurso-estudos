@@ -165,6 +165,86 @@
         "d": "Retry ilimitado pode causar problemas.",
         "e": "Compensação deve ser definida no domínio."
       }
+    },
+    {
+      "id": "ima-d34-objetivo-1-v1",
+      "kind": "autoral",
+      "prompt": "Uma API REST persiste licenças em banco, mas cada requisição contém as informações necessárias para ser interpretada, sem depender de contexto de sessão de aplicação armazenado no servidor entre chamadas. Qual avaliação é correta?",
+      "options": {
+        "a": "Persistir recursos viola necessariamente REST",
+        "b": "Stateless proíbe autenticação",
+        "c": "Stateless é compatível com persistência de estado dos recursos",
+        "d": "REST exige que todo recurso seja armazenado apenas no cliente",
+        "e": "Stateless exige resposta idêntica a cada chamada"
+      },
+      "correct": "c",
+      "explanation": "A restrição trata contexto de interação entre requisições, não ausência de estado dos recursos.",
+      "distractors": {
+        "a": "REST não proíbe estado persistido dos recursos.",
+        "b": "Credenciais podem acompanhar requisições.",
+        "d": "Armazenamento no servidor é compatível.",
+        "e": "Respostas podem variar conforme estado do recurso."
+      }
+    },
+    {
+      "id": "ima-d34-objetivo-2-v1",
+      "kind": "autoral",
+      "prompt": "Dois serviços trocam medições e confirmações continuamente; cada lado precisa enviar várias mensagens sem esperar o outro encerrar o seu fluxo. Qual modalidade gRPC é adequada ao padrão descrito?",
+      "options": {
+        "a": "RPC unária",
+        "b": "Streaming apenas do servidor",
+        "c": "Streaming apenas do cliente",
+        "d": "Streaming bidirecional",
+        "e": "Consulta GraphQL sem subscription, obrigatoriamente"
+      },
+      "correct": "d",
+      "explanation": "No streaming bidirecional, cliente e servidor podem enviar múltiplas mensagens.",
+      "distractors": {
+        "a": "RPC unária tem uma requisição e uma resposta.",
+        "b": "Streaming do servidor recebe uma requisição e envia fluxo de respostas.",
+        "c": "Streaming do cliente envia fluxo e recebe resposta única.",
+        "e": "GraphQL sem subscription não representa o contrato gRPC solicitado."
+      }
+    },
+    {
+      "id": "ima-d34-objetivo-3-v1",
+      "kind": "autoral",
+      "prompt": "Um cliente precisa solicitar alteração de status e depois acompanhar atualizações publicadas, conforme suporte do servidor. Quais operações GraphQL correspondem a essas necessidades?",
+      "options": {
+        "a": "Mutation e subscription",
+        "b": "Query e mutation",
+        "c": "Subscription e query",
+        "d": "Query e query obrigatoriamente",
+        "e": "Mutation e DDL"
+      },
+      "correct": "a",
+      "explanation": "Mutation expressa alteração; subscription representa fluxo de atualizações.",
+      "distractors": {
+        "b": "Query é destinada a leitura; mutation não representa assinatura.",
+        "c": "A ordem não corresponde às necessidades.",
+        "d": "Query não é a operação apropriada para alterações intencionais.",
+        "e": "DDL é categoria de comandos SQL."
+      }
+    },
+    {
+      "id": "ima-d34-objetivo-4-v1",
+      "kind": "autoral",
+      "prompt": "Em um sistema de licenciamento, uma mensagem informa 'LicençaEmitida' após a emissão; outra solicita 'EmitirLicença' a um serviço. Como classificá-las?",
+      "options": {
+        "a": "Ambas são comandos porque usam broker",
+        "b": "Ambas são eventos porque são assíncronas",
+        "c": "A primeira é consulta e a segunda é confirmação",
+        "d": "Evento e comando, respectivamente",
+        "e": "Comando e evento, respectivamente"
+      },
+      "correct": "d",
+      "explanation": "Evento descreve fato ocorrido; comando solicita ação.",
+      "distractors": {
+        "a": "O transporte não define semântica de mensagem.",
+        "b": "Assincronicidade não transforma pedido de ação em fato ocorrido.",
+        "c": "A primeira relata fato; a segunda solicita ação.",
+        "e": "A ordem está invertida."
+      }
     }
   ]
 }

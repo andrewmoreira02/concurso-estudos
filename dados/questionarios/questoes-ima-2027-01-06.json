@@ -165,6 +165,86 @@
         "c": "Usuários autenticados também podem enviar entradas perigosas.",
         "e": "SCA identifica componentes, não corrige concatenação."
       }
+    },
+    {
+      "id": "ima-d31-objetivo-1-v1",
+      "kind": "autoral",
+      "prompt": "Um portal sofre indisponibilidade devido a requisições simultâneas de milhares de dispositivos distribuídos. Em outro incidente, mensagens fraudulentas tentam induzir usuários a revelar credenciais. Respectivamente, quais são os vetores predominantes?",
+      "options": {
+        "a": "Spoofing e força bruta",
+        "b": "DDoS e phishing",
+        "c": "Ransomware e DDoS",
+        "d": "Phishing e malware obrigatoriamente instalado",
+        "e": "Força bruta e ransomware"
+      },
+      "correct": "b",
+      "explanation": "DDoS explora carga distribuída para comprometer disponibilidade; phishing usa comunicação enganosa.",
+      "distractors": {
+        "a": "Spoofing falsifica identidade ou origem; força bruta testa combinações.",
+        "c": "Ransomware extorque por bloqueio ou vazamento; a segunda situação é engenharia social.",
+        "d": "Phishing não exige instalação de malware e não descreve a primeira situação.",
+        "e": "As situações não indicam tentativa repetida de combinações nem extorsão."
+      }
+    },
+    {
+      "id": "ima-d31-objetivo-2-v1",
+      "kind": "autoral",
+      "prompt": "Uma estação apresenta execução suspeita e precisa ser isolada conforme política. Qual controle atua mais diretamente no endpoint, enquanto uma ferramenta distinta correlaciona eventos de várias fontes?",
+      "options": {
+        "a": "SIEM isola necessariamente o endpoint; IDS substitui correlação",
+        "b": "WAF e DNS",
+        "c": "EDR atua no endpoint; SIEM correlaciona eventos",
+        "d": "SCA e IPS passivo",
+        "e": "Backup e NGFW sem telemetria"
+      },
+      "correct": "c",
+      "explanation": "EDR possui telemetria e capacidades de resposta em endpoints; SIEM agrega e correlaciona registros.",
+      "distractors": {
+        "a": "SIEM não implica capacidade própria de isolamento; IDS tem função de detecção.",
+        "b": "WAF protege aplicações web; DNS resolve nomes.",
+        "d": "SCA identifica componentes; IPS pode atuar no tráfego, não equivale a EDR.",
+        "e": "Backup recupera dados; NGFW atua principalmente no tráfego."
+      }
+    },
+    {
+      "id": "ima-d31-objetivo-3-v1",
+      "kind": "autoral",
+      "prompt": "Um órgão tem o dado original, uma cópia em armazenamento de tecnologia distinta e outra cópia fora do local, mantendo testes de restauração. Qual princípio a estratégia exemplifica?",
+      "options": {
+        "a": "RTO de três horas, automaticamente",
+        "b": "Zero Trust substituindo backups",
+        "c": "Somente replicação síncrona",
+        "d": "Regra de backup 3-2-1",
+        "e": "Garantia de ausência de perda de dados"
+      },
+      "correct": "d",
+      "explanation": "Três cópias incluindo o original, dois tipos de mídia e uma fora do local atendem à regra descrita.",
+      "distractors": {
+        "a": "RTO depende do tempo necessário para restabelecer serviço.",
+        "b": "Zero Trust não substitui recuperação.",
+        "c": "Replicação síncrona não é requisito da regra.",
+        "e": "A regra reduz risco; não garante perda zero."
+      }
+    },
+    {
+      "id": "ima-d31-objetivo-4-v1",
+      "kind": "autoral",
+      "prompt": "Uma equipe analisa o código sem executar a aplicação e depois testa requisições contra a aplicação em execução. Quais técnicas são usadas, respectivamente?",
+      "options": {
+        "a": "SAST e DAST",
+        "b": "DAST e SCA",
+        "c": "SCA e SAST",
+        "d": "EDR e SIEM",
+        "e": "DAST e SAST"
+      },
+      "correct": "a",
+      "explanation": "SAST analisa código/artefatos sem execução; DAST observa a aplicação em execução.",
+      "distractors": {
+        "b": "A primeira etapa não executa a aplicação e a segunda não se limita a dependências.",
+        "c": "SCA examina componentes; a segunda etapa é dinâmica.",
+        "d": "EDR e SIEM são controles operacionais distintos.",
+        "e": "A ordem das técnicas está invertida."
+      }
     }
   ]
 }

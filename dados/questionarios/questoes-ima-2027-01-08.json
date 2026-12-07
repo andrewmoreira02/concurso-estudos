@@ -183,6 +183,106 @@
         "d": "Texto pleno não é estrutura apropriada.",
         "e": "Índices compostos são possíveis."
       }
+    },
+    {
+      "id": "ima-d33-objetivo-1-v1",
+      "kind": "autoral",
+      "prompt": "Uma tabela exige que o identificador do cliente corresponda a uma linha existente em Cliente, que o custo seja não negativo e que um código de negócio não se repita. Quais restrições representam essas três exigências, respectivamente?",
+      "options": {
+        "a": "CHECK, UNIQUE, FOREIGN KEY",
+        "b": "UNIQUE, CHECK, FOREIGN KEY",
+        "c": "FOREIGN KEY, CHECK, UNIQUE",
+        "d": "PRIMARY KEY, DEFAULT, CHECK",
+        "e": "NOT NULL, FOREIGN KEY, DEFAULT"
+      },
+      "correct": "c",
+      "explanation": "FK garante referência, CHECK testa condição e UNIQUE limita duplicatas; NOT NULL pode ser necessário separadamente.",
+      "distractors": {
+        "a": "A ordem não corresponde às exigências.",
+        "b": "UNIQUE não garante referência a outra tabela.",
+        "d": "DEFAULT atribui valor padrão, não garante custo não negativo.",
+        "e": "NOT NULL e DEFAULT não substituem as demais restrições."
+      }
+    },
+    {
+      "id": "ima-d33-objetivo-2-v1",
+      "kind": "autoral",
+      "prompt": "Uma tabela tem uma linha com id=7. A subconsulta retorna apenas 2 e NULL. Qual resultado a condição id NOT IN (subconsulta) produz em lógica SQL, para essa linha?",
+      "options": {
+        "a": "TRUE, obrigatoriamente",
+        "b": "UNKNOWN; a linha não passa pelo WHERE",
+        "c": "FALSE porque 7=2",
+        "d": "Erro sintático em todo SGBD",
+        "e": "TRUE porque NULL é igual a zero"
+      },
+      "correct": "b",
+      "explanation": "7<>2 é verdadeiro, mas 7<>NULL é desconhecido; a conjunção resulta UNKNOWN.",
+      "distractors": {
+        "a": "A comparação com NULL impede concluir verdadeiro.",
+        "c": "7 não é igual a 2.",
+        "d": "A expressão é sintaticamente possível.",
+        "e": "NULL não representa zero."
+      }
+    },
+    {
+      "id": "ima-d33-objetivo-3-v1",
+      "kind": "autoral",
+      "prompt": "Uma coluna status contém quatro linhas: 'A', NULL, 'B', NULL. Qual par retorna SELECT COUNT(*), COUNT(status) sobre essa tabela?",
+      "options": {
+        "a": "2 e 4",
+        "b": "2 e 2",
+        "c": "4 e 4",
+        "d": "4 e 2",
+        "e": "0 e 2"
+      },
+      "correct": "d",
+      "explanation": "COUNT(*)=4; COUNT(status)=2.",
+      "distractors": {
+        "a": "COUNT(*) conta todas as linhas.",
+        "b": "A primeira contagem deve incluir as quatro linhas.",
+        "c": "COUNT(status) ignora NULL.",
+        "e": "Existem quatro linhas."
+      }
+    },
+    {
+      "id": "ima-d33-objetivo-4-v1",
+      "kind": "autoral",
+      "prompt": "Uma rotina de fechamento deve ser chamada explicitamente pelo sistema quando o operador confirma a operação. Qual recurso é candidato natural para encapsular essa rotina no banco, sem acionamento automático por evento?",
+      "options": {
+        "a": "Stored procedure",
+        "b": "Trigger de UPDATE obrigatório",
+        "c": "Índice hash",
+        "d": "View materializada obrigatória",
+        "e": "Constraint UNIQUE"
+      },
+      "correct": "a",
+      "explanation": "Procedure encapsula rotina chamada explicitamente; sintaxe depende do dialeto.",
+      "distractors": {
+        "b": "Trigger responde automaticamente a evento configurado.",
+        "c": "Índice é estrutura de acesso.",
+        "d": "View materializada armazena resultado de consulta.",
+        "e": "UNIQUE impõe restrição de unicidade."
+      }
+    },
+    {
+      "id": "ima-d33-objetivo-5-v1",
+      "kind": "autoral",
+      "prompt": "Um analista pretende usar EXPLAIN ANALYZE em um UPDATE no PostgreSQL apenas para medir o plano. Qual cuidado é necessário?",
+      "options": {
+        "a": "A instrução nunca executa o UPDATE",
+        "b": "O comando só mostra índices B-tree",
+        "c": "O plano executa a instrução; se não quiser persistir a alteração transacional, deve planejar execução em ambiente seguro e rollback apropriado",
+        "d": "O comando cria automaticamente todos os índices necessários",
+        "e": "O comando garante que o custo estimado seja igual ao tempo real"
+      },
+      "correct": "c",
+      "explanation": "Há execução real; use ambiente controlado e considere efeitos não transacionais antes de testar.",
+      "distractors": {
+        "a": "EXPLAIN ANALYZE executa a instrução analisada.",
+        "b": "O plano pode incluir diversas estratégias de execução.",
+        "d": "O comando não cria automaticamente índices.",
+        "e": "Estimativa e medições reais são grandezas distintas."
+      }
     }
   ]
 }

@@ -165,6 +165,86 @@
         "d": "Transação distribuída trata consistência.",
         "e": "Balanceamento não garante sucesso."
       }
+    },
+    {
+      "id": "ima-d32-objetivo-1-v1",
+      "kind": "autoral",
+      "prompt": "Um requerimento pode precisar de vistoria, análise documental ou ambas, conforme condições independentes. Qual gateway BPMN permite ativar uma ou mais saídas condicionais?",
+      "options": {
+        "a": "Gateway paralelo, que sempre avalia saídas condicionais como XOR",
+        "b": "Gateway exclusivo, que necessariamente ativa todas",
+        "c": "Gateway inclusivo OR",
+        "d": "Evento final",
+        "e": "Pool"
+      },
+      "correct": "c",
+      "explanation": "OR permite um ou mais caminhos de acordo com as condições.",
+      "distractors": {
+        "a": "Gateway paralelo dispara os fluxos de saída, sem seleção condicional típica de OR.",
+        "b": "XOR escolhe apenas uma saída.",
+        "d": "Evento final encerra um fluxo.",
+        "e": "Pool representa participante."
+      }
+    },
+    {
+      "id": "ima-d32-objetivo-2-v1",
+      "kind": "autoral",
+      "prompt": "Uma interface web recebe uma ação do usuário, encaminha-a ao componente que coordena a interação e apresenta o resultado. Qual associação MVC é correta?",
+      "options": {
+        "a": "Visão persiste obrigatoriamente os dados e controlador é o banco",
+        "b": "Controlador coordena a interação; visão apresenta; modelo representa dados e comportamento",
+        "c": "Modelo é necessariamente uma tabela e visão é sempre um endpoint",
+        "d": "MVC define obrigatoriamente três servidores independentes",
+        "e": "Controlador e visão são sinônimos"
+      },
+      "correct": "b",
+      "explanation": "A divisão MVC separa modelo, visão e controlador, sem impor a mesma divisão de uma arquitetura em camadas.",
+      "distractors": {
+        "a": "A visão não tem a obrigação de persistir; controlador não é banco.",
+        "c": "Modelo e visão não se restringem a essas implementações.",
+        "d": "MVC não prescreve implantação física.",
+        "e": "As responsabilidades são distintas."
+      }
+    },
+    {
+      "id": "ima-d32-objetivo-3-v1",
+      "kind": "autoral",
+      "prompt": "O termo licença tem regras e significados distintos para dois domínios. Qual recurso do DDD torna explícito o limite em que cada modelo e vocabulário é válido?",
+      "options": {
+        "a": "Gateway paralelo",
+        "b": "Índice composto",
+        "c": "Retry com jitter",
+        "d": "Bounded context",
+        "e": "Herança obrigatória entre todas as entidades"
+      },
+      "correct": "d",
+      "explanation": "O contexto delimitado define a fronteira semântica de um modelo.",
+      "distractors": {
+        "a": "Gateway é notação de fluxo.",
+        "b": "Índice é estrutura de acesso a dados.",
+        "c": "Retry é estratégia de resiliência.",
+        "e": "Herança não resolve limites semânticos."
+      }
+    },
+    {
+      "id": "ima-d32-objetivo-4-v1",
+      "kind": "autoral",
+      "prompt": "Uma equipe pequena considera dividir um sistema coeso em muitos serviços apenas para seguir uma tendência, sem necessidade demonstrada de implantação independente. Qual avaliação é tecnicamente adequada?",
+      "options": {
+        "a": "Um monólito modular pode ser preferível, pois distribuição introduz falhas parciais, latência e coordenação",
+        "b": "Microsserviços eliminam qualquer acoplamento",
+        "c": "SOA exige necessariamente um banco físico por entidade",
+        "d": "Implantar mais serviços garante consistência forte automática",
+        "e": "Um serviço jamais pode ter contrato versionado"
+      },
+      "correct": "a",
+      "explanation": "A decisão depende de domínio, autonomia e custo operacional; distribuição traz novos desafios.",
+      "distractors": {
+        "b": "Contratos, comunicação e dados ainda criam acoplamento.",
+        "c": "SOA não estabelece essa regra.",
+        "d": "Distribuição não garante consistência forte.",
+        "e": "Contratos podem e devem ser gerenciados e versionados."
+      }
     }
   ]
 }
