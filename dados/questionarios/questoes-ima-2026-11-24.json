@@ -320,7 +320,7 @@
     {
       "id": "ima-d24-aprofundamento-20261207-2",
       "kind": "autoral",
-      "prompt": "Uma função recursiva chama f(n−1) uma vez até f(0). Sem otimização de cauda, qual alteração mantém o tempo assintótico e reduz o espaço auxiliar?",
+      "prompt": "Item anulado — sem efeito na nota; a versão corrigida aparece adiante. Enunciado original: Uma função recursiva chama f(n−1) uma vez até f(0). Sem otimização de cauda, qual alteração mantém o tempo assintótico e reduz o espaço auxiliar?",
       "options": {
         "a": "Acrescentar outra chamada f(n−1).",
         "b": "Armazenar todas as chamadas em um vetor.",
@@ -672,6 +672,108 @@
         "b": "O aspecto descrito é extensão.",
         "d": "Não basta para demonstrar substituibilidade comportamental.",
         "e": "O aspecto descrito é abertura a extensão."
+      },
+      "section_ids": [
+        "d24-2-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-circular",
+      "kind": "autoral",
+      "prompt": "Uma fila circular de capacidade 5 está vazia e usa índices de início e fim, com contador para distinguir vazia de cheia. Insere A, B e C; remove dois; insere D, E e F. Qual item sai na próxima remoção?",
+      "options": {
+        "a": "A",
+        "b": "B",
+        "c": "C",
+        "d": "D",
+        "e": "F"
+      },
+      "correct": "c",
+      "explanation": "A e B já foram retirados. A fila lógica é C, D, E, F; o retorno circular dos índices não altera FIFO.",
+      "distractors": {
+        "a": "A já saiu.",
+        "b": "B já saiu.",
+        "d": "D foi inserido depois de C.",
+        "e": "F foi inserido por último."
+      },
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-uml-uso",
+      "kind": "autoral",
+      "prompt": "Em UML, um método de Pedido recebe temporariamente um Gateway como parâmetro; NotificadorEmail implementa uma interface Notificador. Qual combinação de notações representa, respectivamente, dependência e realização?",
+      "options": {
+        "a": "Linha contínua com losango cheio; linha contínua simples.",
+        "b": "Seta tracejada para Gateway; linha tracejada com triângulo vazio para Notificador.",
+        "c": "Linha contínua com losango vazio; seta tracejada para NotificadorEmail.",
+        "d": "Triângulo contínuo para Gateway; losango cheio para Notificador.",
+        "e": "Ambas são composições."
+      },
+      "correct": "b",
+      "explanation": "Dependência indica uso; realização relaciona implementação à interface, com triângulo vazio e linha tracejada.",
+      "distractors": {
+        "a": "Losango preenchido indica composição.",
+        "c": "Losango vazio indica agregação; o sentido da realização está invertido.",
+        "d": "Generalização usa triângulo com linha contínua; composição não representa implementação de interface.",
+        "e": "Nenhuma das relações implica propriedade todo-parte."
+      },
+      "section_ids": [
+        "d24-2-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-rastreio",
+      "kind": "autoral",
+      "prompt": "Considere a função abaixo e a chamada busca([2,4,6,8,10], 7). Quais índices são sondados, em ordem, e qual valor é retornado?",
+      "options": {
+        "a": "2, 3; −1",
+        "b": "2, 4, 3; −1",
+        "c": "2, 3, 4; 4",
+        "d": "0, 1, 2, 3, 4; −1",
+        "e": "2; 7"
+      },
+      "correct": "a",
+      "explanation": "O primeiro meio é índice 2 (valor 6); o intervalo passa a [3,4]. O meio é índice 3 (8), então direita passa a 2. Intervalo vazio; retorna −1.",
+      "distractors": {
+        "b": "O segundo meio é 3, não 4.",
+        "c": "O alvo não existe e a busca termina após sondar 3.",
+        "d": "Isso seria uma varredura linear.",
+        "e": "O primeiro meio não contém o alvo."
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "intermediária",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "def busca(v, x):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = (e + d) // 2\n        if v[m] == x:\n            return m\n        if v[m] < x:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1"
+        }
+      ]
+    },
+    {
+      "id": "ima-d24-audit3-di-dip",
+      "kind": "autoral",
+      "prompt": "Um controlador recebe por construtor uma instância da classe concreta SmtpSender, e seu código depende diretamente desse tipo concreto. O que se pode afirmar?",
+      "options": {
+        "a": "A injeção por construtor garante DIP.",
+        "b": "O controlador necessariamente respeita LSP.",
+        "c": "A injeção por construtor garante OCP em qualquer projeto.",
+        "d": "Há injeção de dependência, mas isso não garante DIP.",
+        "e": "O uso de construtor caracteriza ISP."
+      },
+      "correct": "d",
+      "explanation": "Receber um colaborador externamente é injeção de dependência; DIP requer a direção das dependências orientada para abstrações.",
+      "distractors": {
+        "a": "O tipo concreto continua sendo a dependência.",
+        "b": "Não se descreve contrato entre subtipos.",
+        "c": "A técnica não garante extensão sem modificação.",
+        "e": "ISP trata de operações exigidas dos clientes."
       },
       "section_ids": [
         "d24-2-3"
