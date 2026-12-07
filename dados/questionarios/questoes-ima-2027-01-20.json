@@ -341,6 +341,222 @@
       "section_ids": [
         "d43-2-2"
       ]
+    },
+    {
+      "id": "ima-d43-complemento-15-v1",
+      "kind": "autoral",
+      "subject": "ti",
+      "prompt": "Um sistema confirma identidade do usuário por autenticação forte, mas permite que qualquer usuário autenticado leia relatórios restritos. Qual distinção identifica o problema?",
+      "options": {
+        "a": "Autenticidade foi necessariamente perdida.",
+        "b": "Autenticação comprova identidade; autorização insuficiente permite acesso indevido e compromete confidencialidade.",
+        "c": "O problema se limita à velocidade de resposta.",
+        "d": "Hash de senha garante autorização de todos os recursos.",
+        "e": "Não repúdio elimina necessidade de controle de acesso."
+      },
+      "correct": "b",
+      "explanation": "Identificar o usuário não decide seus privilégios. Falhas de autorização podem permitir divulgação indevida mesmo com autenticação correta.",
+      "distractors": {
+        "a": "A identidade pode estar corretamente verificada.",
+        "c": "O problema não é desempenho, mas acesso indevido.",
+        "d": "Hash de senha não define permissões.",
+        "e": "Não repúdio não substitui autorização."
+      },
+      "section_ids": [
+        "d43-1-1"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-16-v1",
+      "kind": "autoral",
+      "subject": "rlm",
+      "prompt": "Um procedimento inicia às 22h50 e termina às 01h15 do dia seguinte. Qual duração?",
+      "options": {
+        "a": "1h25.",
+        "b": "2h15.",
+        "c": "3h25.",
+        "d": "2h25.",
+        "e": "4h05."
+      },
+      "correct": "d",
+      "explanation": "De 22h50 a 00h são 1h10; de 00h a 01h15 são 1h15. Soma = 2h25.",
+      "distractors": {
+        "a": "Desconsidera parte do período antes da meia-noite.",
+        "b": "Soma os intervalos incorretamente.",
+        "c": "Acrescenta uma hora indevida.",
+        "e": "Não corresponde aos intervalos de 70 e 75 minutos."
+      },
+      "section_ids": [
+        "d43-1-2"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-17-v1",
+      "kind": "autoral",
+      "subject": "rlm",
+      "prompt": "Reservatório retangular mede 2 m por 1,5 m por 0,8 m. Qual capacidade total em litros?",
+      "options": {
+        "a": "240 L.",
+        "b": "2.400 L.",
+        "c": "24.000 L.",
+        "d": "4.300 L.",
+        "e": "0,24 L."
+      },
+      "correct": "b",
+      "explanation": "Volume = 2 × 1,5 × 0,8 = 2,4 m³. Cada m³ equivale a 1.000 L; capacidade = 2.400 L.",
+      "distractors": {
+        "a": "Conversão usa fator 100 em vez de 1.000.",
+        "c": "Acrescenta fator 10 indevido.",
+        "d": "Soma dimensões em vez de multiplicar.",
+        "e": "Inverte ou aplica incorretamente a conversão."
+      },
+      "section_ids": [
+        "d43-1-2"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-18-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "No Código Estadual, qual combinação diferencia atribuições do IMA e da PMA?",
+      "options": {
+        "a": "IMA conduz licenciamento e processos ambientais de sua competência; PMA exerce policiamento ambiental, apoio e articulação de fiscalização, segundo a lei.",
+        "b": "PMA julga todos os recursos da JARIA e IMA é órgão central.",
+        "c": "IMA exerce somente função consultiva e PMA elabora toda a política estadual.",
+        "d": "IMA e PMA são o mesmo órgão.",
+        "e": "PMA substitui sempre o órgão licenciador em qualquer empreendimento."
+      },
+      "correct": "a",
+      "explanation": "Arts. 14 e 15 atribuem atividades executivas distintas ao IMA e à PMA. A repartição legal de atribuições e articulação institucional deve ser preservada.",
+      "distractors": {
+        "b": "Recurso da JARIA cabe ao CONSEMA; a Secretaria é órgão central.",
+        "c": "IMA possui funções executoras e a PMA atua dentro de suas atribuições.",
+        "d": "São instituições distintas.",
+        "e": "A competência do órgão licenciador não é substituída indiscriminadamente."
+      },
+      "section_ids": [
+        "d43-2-1"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-19-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "Segundo o art. 18 do Código Estadual na redação vigente, qual composição corresponde aos titulares de uma JARIA?",
+      "options": {
+        "a": "Três representantes do IMA, três da PMA e nenhum do setor produtivo.",
+        "b": "Dois representantes da União e quatro do CONSEMA.",
+        "c": "Um representante do IMA, um da PMA, um da SAR e três do setor produtivo, com respectivos suplentes.",
+        "d": "Um representante do IMA e cinco do Judiciário.",
+        "e": "Somente servidores municipais."
+      },
+      "correct": "c",
+      "explanation": "O art. 18 prevê IMA regional, PMA regional, SAR e três representantes do setor produtivo, com suplentes.",
+      "distractors": {
+        "a": "Não é a composição prevista e omite setor produtivo.",
+        "b": "A lei não estabelece essa composição federal.",
+        "d": "A JARIA não é órgão judicial.",
+        "e": "Não se restringe a servidores municipais."
+      },
+      "section_ids": [
+        "d43-2-1"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-20-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "Conforme o art. 17 da Lei 14.675/2009, como é definida a distribuição territorial das JARIAs?",
+      "options": {
+        "a": "Uma única junta nacional.",
+        "b": "Uma por qualquer município, necessariamente.",
+        "c": "Uma para cada diretoria do CONSEMA.",
+        "d": "Uma para cada unidade operacional descentralizada do IMA, com área correspondente.",
+        "e": "Uma para cada processo de infração."
+      },
+      "correct": "d",
+      "explanation": "O art. 17 vincula a criação e a área de atuação das juntas às unidades operacionais descentralizadas do IMA.",
+      "distractors": {
+        "a": "O sistema é estadual.",
+        "b": "A lei não vincula automaticamente uma junta a cada município.",
+        "c": "A vinculação é à unidade do IMA.",
+        "e": "Não se cria junta por processo."
+      },
+      "section_ids": [
+        "d43-2-1"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-21-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "No caso de atuação de consórcio municipal que aplica multa ambiental, qual destinação é prevista pelo art. 24, §4º, da Lei 14.675/2009?",
+      "options": {
+        "a": "Sempre ao FCAD.",
+        "b": "Ao fundo municipal respectivo.",
+        "c": "Ao patrimônio pessoal do agente autuante.",
+        "d": "À JARIA como receita própria obrigatória.",
+        "e": "A um fundo federal, em qualquer caso."
+      },
+      "correct": "b",
+      "explanation": "O §4º determina reversão da multa ao respectivo fundo municipal no caso de atuação de consórcio municipal.",
+      "distractors": {
+        "a": "O dispositivo especifica fundo municipal.",
+        "c": "Multa é receita pública sujeita à destinação legal.",
+        "d": "JARIA exerce função julgadora.",
+        "e": "A regra não destina automaticamente a fundo federal."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-22-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "Qual utilização corresponde às destinações do FCAD previstas no art. 26?",
+      "options": {
+        "a": "Pagamento de despesas pessoais desvinculadas do fundo.",
+        "b": "Financiamento exclusivo de qualquer empreendimento poluidor sem condições.",
+        "c": "Regularização fundiária em unidades de conservação e projetos de redução de impacto ambiental, conforme a lei.",
+        "d": "Substituição do julgamento de infrações administrativas.",
+        "e": "Distribuição automática de todas as multas estaduais a empresas."
+      },
+      "correct": "c",
+      "explanation": "O art. 26 prevê investimento em unidades de conservação, regularização fundiária e projetos de redução de impacto, entre outras finalidades.",
+      "distractors": {
+        "a": "Custeio deve ser conexo aos objetivos do fundo.",
+        "b": "Não se trata de financiamento irrestrito.",
+        "d": "Julgamento cabe aos órgãos competentes, não ao fundo.",
+        "e": "Não existe distribuição automática com essa finalidade."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ]
+    },
+    {
+      "id": "ima-d43-complemento-23-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "Qual obrigação de acompanhamento financeiro aproxima FEPEMA e FCAD sem confundir suas fontes de receita?",
+      "options": {
+        "a": "Ambos são obrigatoriamente extintos a cada exercício.",
+        "b": "Ambos prestam contas apenas ao Poder Judiciário, uma vez a cada dez anos.",
+        "c": "Os recursos de ambos não podem ser destinados a manutenção conexa a seus objetivos.",
+        "d": "A Secretaria ambiental apresenta informações financeiras semestrais ao CONSEMA, na forma dos arts. 24 e 27.",
+        "e": "O CONSEMA é proibido de receber informações sobre esses fundos."
+      },
+      "correct": "d",
+      "explanation": "O art. 24, §1º, prevê prestação de contas semestral do FEPEMA; o art. 27 prevê relatório financeiro semestral do FCAD ao CONSEMA.",
+      "distractors": {
+        "a": "Não há essa extinção automática.",
+        "b": "Periodicidade e destinatário estão incorretos.",
+        "c": "A legislação admite custeio e manutenção conexos.",
+        "e": "CONSEMA recebe a prestação de contas ou relatório."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ]
     }
   ]
 }
