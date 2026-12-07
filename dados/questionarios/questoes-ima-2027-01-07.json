@@ -16,15 +16,18 @@
         "e": "Pool"
       },
       "correct": "c",
-      "explanation": "Gateway XOR é losango, frequentemente com marcador X.",
+      "explanation": "Um gateway exclusivo é representado por losango; o marcador interno X é permitido, mas não obrigatório. O losango com X é a única alternativa compatível.",
       "distractors": {
-        "a": "Evento final.",
-        "b": "Atividade.",
-        "d": "Associação.",
-        "e": "Participante."
+        "a": "Círculo de contorno grosso indica evento final.",
+        "b": "Retângulo de cantos arredondados representa atividade.",
+        "d": "Associação relaciona artefatos, não representa gateway.",
+        "e": "Pool delimita um participante."
       },
       "kind": "autoral",
-      "id": "ima-d32-q1"
+      "id": "ima-d32-q1",
+      "section_ids": [
+        "d32-1-1"
+      ]
     },
     {
       "prompt": "Qual fluxo deve representar comunicação entre pools distintos?",
@@ -44,7 +47,10 @@
         "e": "Outra notação."
       },
       "kind": "autoral",
-      "id": "ima-d32-q2"
+      "id": "ima-d32-q2",
+      "section_ids": [
+        "d32-1-2"
+      ]
     },
     {
       "prompt": "Na arquitetura hexagonal, qual é a função de adaptador?",
@@ -64,7 +70,10 @@
         "e": "Distribuição precisa de controles."
       },
       "kind": "autoral",
-      "id": "ima-d32-q3"
+      "id": "ima-d32-q3",
+      "section_ids": [
+        "d32-2-1"
+      ]
     },
     {
       "prompt": "Qual é uma consequência possível de microsserviços?",
@@ -84,7 +93,10 @@
         "e": "Contratos são essenciais."
       },
       "kind": "autoral",
-      "id": "ima-d32-q4"
+      "id": "ima-d32-q4",
+      "section_ids": [
+        "d32-2-2"
+      ]
     },
     {
       "id": "ima-d32-audit-1-v1",
@@ -104,7 +116,10 @@
         "b": "Mensagem não sincroniza dois ramos.",
         "d": "XOR não ativa duas saídas obrigatórias.",
         "e": "Sequência representa fluxo interno."
-      }
+      },
+      "section_ids": [
+        "d32-1-1"
+      ]
     },
     {
       "id": "ima-d32-audit-2-v1",
@@ -124,7 +139,10 @@
         "c": "Associação não conduz tokens.",
         "d": "Generalização é relação UML.",
         "e": "Mudança de setor não implica paralelismo."
-      }
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
     },
     {
       "id": "ima-d32-audit-3-v1",
@@ -144,7 +162,10 @@
         "b": "É conceito de domínio.",
         "c": "Gateway modela fluxo.",
         "e": "Não exige um contexto separado."
-      }
+      },
+      "section_ids": [
+        "d32-2-1"
+      ]
     },
     {
       "id": "ima-d32-audit-4-v1",
@@ -164,7 +185,10 @@
         "c": "Cache não modela essa proteção.",
         "d": "Transação distribuída trata consistência.",
         "e": "Balanceamento não garante sucesso."
-      }
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
     },
     {
       "id": "ima-d32-objetivo-1-v1",
@@ -184,7 +208,10 @@
         "b": "XOR escolhe apenas uma saída.",
         "d": "Evento final encerra um fluxo.",
         "e": "Pool representa participante."
-      }
+      },
+      "section_ids": [
+        "d32-1-1"
+      ]
     },
     {
       "id": "ima-d32-objetivo-2-v1",
@@ -204,7 +231,10 @@
         "c": "Modelo e visão não se restringem a essas implementações.",
         "d": "MVC não prescreve implantação física.",
         "e": "As responsabilidades são distintas."
-      }
+      },
+      "section_ids": [
+        "d32-2-1"
+      ]
     },
     {
       "id": "ima-d32-objetivo-3-v1",
@@ -224,7 +254,10 @@
         "b": "Índice é estrutura de acesso a dados.",
         "c": "Retry é estratégia de resiliência.",
         "e": "Herança não resolve limites semânticos."
-      }
+      },
+      "section_ids": [
+        "d32-2-1"
+      ]
     },
     {
       "id": "ima-d32-objetivo-4-v1",
@@ -244,7 +277,194 @@
         "c": "SOA não estabelece essa regra.",
         "d": "Distribuição não garante consistência forte.",
         "e": "Contratos podem e devem ser gerenciados e versionados."
-      }
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-13-v1",
+      "kind": "autoral",
+      "prompt": "Uma tarefa já foi executada e o processo deve aguardar 48 horas antes da próxima atividade. Qual elemento BPMN representa a espera como ocorrência durante o fluxo?",
+      "options": {
+        "a": "Evento intermediário de temporizador.",
+        "b": "Evento final simples.",
+        "c": "Gateway exclusivo sem condição.",
+        "d": "Pool adicional.",
+        "e": "Associação de dados."
+      },
+      "correct": "a",
+      "explanation": "O evento intermediário de temporizador representa espera por uma condição temporal durante o processo.",
+      "distractors": {
+        "b": "Evento final encerra o caminho.",
+        "c": "Gateway decide ou combina fluxo, não é temporizador.",
+        "d": "Pool identifica participante.",
+        "e": "Associação vincula artefatos, não controla espera."
+      },
+      "section_ids": [
+        "d32-1-1"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-14-v1",
+      "kind": "autoral",
+      "prompt": "Uma equipe une dois ramos condicionais de um gateway inclusivo. A análise documental sempre foi ativada; a vistoria só em certos casos. Qual semântica corresponde à convergência inclusiva?",
+      "options": {
+        "a": "Espera sempre qualquer ramo desenhado, mesmo não ativado.",
+        "b": "Prossegue sem considerar ramos ativos.",
+        "c": "Sincroniza os ramos efetivamente ativados, considerando os tokens que ainda podem chegar.",
+        "d": "Converte o processo em mensagem entre pools.",
+        "e": "Executa uma tarefa humana obrigatoriamente."
+      },
+      "correct": "c",
+      "explanation": "A junção inclusiva considera os ramos ativados e possíveis chegadas, não exige ramo impossível de ativar.",
+      "distractors": {
+        "a": "Pode haver ramo não escolhido.",
+        "b": "Não se limita a prosseguir no primeiro token.",
+        "d": "Fluxo de mensagem é outro conceito.",
+        "e": "Gateway não é atividade."
+      },
+      "section_ids": [
+        "d32-1-1"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-15-v1",
+      "kind": "autoral",
+      "prompt": "Para modelar o ciclo de vida de uma licença, com estados Pendente, Deferida e Cancelada e eventos que provocam transições, qual diagrama UML é mais apropriado?",
+      "options": {
+        "a": "Classes.",
+        "b": "Máquina de estados.",
+        "c": "Implantação.",
+        "d": "Componentes.",
+        "e": "Casos de uso."
+      },
+      "correct": "b",
+      "explanation": "Máquina de estados representa estados, eventos e transições de uma entidade.",
+      "distractors": {
+        "a": "Classes descreve estrutura estática.",
+        "c": "Implantação descreve nós de execução.",
+        "d": "Componentes descrevem unidades e dependências.",
+        "e": "Casos de uso descrevem objetivos/interações externas, não a máquina de estados."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-16-v1",
+      "kind": "autoral",
+      "prompt": "Um requerente envia documentos ao órgão e o órgão envia uma decisão; internamente a análise passa de um setor a outro. Qual modelagem diferencia adequadamente os limites?",
+      "options": {
+        "a": "Uma lane por organização e fluxo de sequência atravessando pools.",
+        "b": "Associação em todos os fluxos.",
+        "c": "Uma classe UML por tarefa, obrigatoriamente.",
+        "d": "Pools por participante, mensagem entre pools e sequência entre lanes internas.",
+        "e": "Gateway paralelo para toda troca de mensagem."
+      },
+      "correct": "d",
+      "explanation": "Pools representam participantes; mensagem cruza pools e sequência pode cruzar lanes do mesmo processo.",
+      "distractors": {
+        "a": "Organizações distintas devem ser participantes; sequência não atravessa pools.",
+        "b": "Associação não representa execução ou comunicação como os fluxos apropriados.",
+        "c": "BPMN não exige classes UML por tarefa.",
+        "e": "Gateway paralelo não é requisito para comunicação."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-17-v1",
+      "kind": "autoral",
+      "prompt": "Em DDD, itens de um pedido só podem ser alterados por meio de uma entidade que garante a consistência do conjunto. Qual conceito expressa esse limite?",
+      "options": {
+        "a": "Adaptador de saída.",
+        "b": "Raiz de agregado.",
+        "c": "Visão MVC.",
+        "d": "Pool.",
+        "e": "Índice composto."
+      },
+      "correct": "b",
+      "explanation": "A raiz de agregado controla mudanças e invariantes dentro da fronteira do agregado.",
+      "distractors": {
+        "a": "Adaptador liga infraestrutura a portas.",
+        "c": "Visão apresenta informações.",
+        "d": "Pool representa participante em BPMN.",
+        "e": "Índice organiza acesso a dados."
+      },
+      "section_ids": [
+        "d32-2-1"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-18-v1",
+      "kind": "autoral",
+      "prompt": "Uma aplicação separa a camada de apresentação da de persistência, mas a regra de negócio continua diretamente acoplada a uma API externa. Qual ajuste caracteriza portas e adaptadores?",
+      "options": {
+        "a": "Mover toda a regra para o controlador.",
+        "b": "Transformar cada entidade em microsserviço.",
+        "c": "Definir contratos de acesso no núcleo e adaptar a API externa a esses contratos.",
+        "d": "Substituir banco por HTML.",
+        "e": "Eliminar interfaces e testes de domínio."
+      },
+      "correct": "c",
+      "explanation": "Portas expressam contratos do núcleo e adaptadores implementam integração, permitindo trocar infraestrutura sem reescrever a regra.",
+      "distractors": {
+        "a": "Aumenta acoplamento à entrada.",
+        "b": "DDD não exige um serviço por entidade.",
+        "d": "HTML é apresentação, não solução de arquitetura.",
+        "e": "Contratos e testes favorecem isolamento."
+      },
+      "section_ids": [
+        "d32-2-1"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-19-v1",
+      "kind": "autoral",
+      "prompt": "Um serviço remoto sofre falhas transitórias e muitas instâncias repetem a chamada simultaneamente. Qual combinação reduz o risco de sobrecarga sem presumir sucesso garantido?",
+      "options": {
+        "a": "Retry imediato e ilimitado.",
+        "b": "Timeout infinito e sem monitoramento.",
+        "c": "Apenas remover logs.",
+        "d": "Timeout, retry limitado com backoff e jitter, respeitando idempotência.",
+        "e": "Transação global obrigatória para toda leitura."
+      },
+      "correct": "d",
+      "explanation": "Limites de espera e repetição, atraso crescente e aleatório e atenção a efeitos duplicados reduzem falhas em cascata.",
+      "distractors": {
+        "a": "Repetição ilimitada amplifica carga.",
+        "b": "Espera infinita prende recursos.",
+        "c": "Logs ajudam a observar falhas.",
+        "e": "Transação global não é mecanismo geral de resiliência."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
+    },
+    {
+      "id": "ima-d32-complemento-20-v1",
+      "kind": "autoral",
+      "prompt": "Qual distinção entre SOA e microsserviços é tecnicamente mais adequada?",
+      "options": {
+        "a": "SOA organiza funcionalidades por serviços; microsserviços enfatizam limites coesos e implantação independente, sem prescrever um único produto de integração.",
+        "b": "SOA proíbe interoperabilidade.",
+        "c": "Microsserviços exigem um banco físico por entidade.",
+        "d": "SOA e microsserviços eliminam falhas parciais.",
+        "e": "Microsserviços não precisam de contratos."
+      },
+      "correct": "a",
+      "explanation": "SOA é um estilo mais amplo de organização por serviços; microsserviços dão ênfase à autonomia e ao custo operacional da distribuição.",
+      "distractors": {
+        "b": "Interoperabilidade é relevante em SOA.",
+        "c": "Banco por serviço é prática possível, não banco por entidade obrigatório.",
+        "d": "Falhas parciais decorrem da distribuição.",
+        "e": "Contratos são fundamentais."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
     }
   ]
 }

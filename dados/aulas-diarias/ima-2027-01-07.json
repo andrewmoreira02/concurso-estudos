@@ -60,6 +60,13 @@
                   "text": "Gateway XOR de dados escolhe uma saída; marcador X é opcional. AND ativa ramos e sincroniza tokens esperados."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Leitura dos eventos e gateways",
+              "paragraphs": [
+                "Evento intermediário marca ocorrência durante o fluxo; pode aguardar mensagem ou prazo conforme tipo. Evento final indica término de um caminho. O gateway inclusivo permite múltiplas saídas condicionais e, na convergência, sincroniza ramos efetivamente ativados conforme semântica BPMN. Um gateway paralelo não avalia condições para escolher saídas."
+              ]
             }
           ]
         },
@@ -124,6 +131,13 @@
                   "text": "Sequência pode cruzar lanes do mesmo pool. Fluxo de mensagem conecta participantes distintos; pool pode ser caixa-preta."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Escolha da notação",
+              "paragraphs": [
+                "Diagrama UML de classes representa tipos e relações; sequência mostra mensagens ordenadas entre participantes da interação; estados descrevem transições de uma entidade. BPMN enfatiza processo de negócio, incluindo tarefas humanas, eventos e comunicação entre participantes."
+              ]
             }
           ]
         }
@@ -172,6 +186,13 @@
                   "text": "Entidade tem identidade persistente; objeto de valor é definido pelos atributos. Agregado delimita consistência e possui raiz."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Domínio e fronteiras",
+              "paragraphs": [
+                "Agregado é fronteira de consistência do domínio: a raiz controla acesso e invariantes internas. Um objeto de valor como dinheiro pode ser imutável e comparado por valor. Entidades mantêm identidade mesmo quando atributos mudam. Linguagem ubíqua expressa o vocabulário compartilhado pelos especialistas e pela equipe."
+              ]
             }
           ]
         },
@@ -214,6 +235,13 @@
                   "text": "Circuit breaker suspende chamadas após falhas segundo política; timeout limita espera; retry com backoff e jitter reduz rajadas."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Falhas transitórias e autonomia",
+              "paragraphs": [
+                "Timeout limita espera; retry com backoff e jitter evita rajadas sincronizadas e deve considerar idempotência. Circuit breaker interrompe chamadas durante falhas recorrentes e permite tentativas controladas de recuperação. Microsserviços procuram autonomia de implantação e evolução; SOA abrange serviços interoperáveis sem impor tamanho, implantação ou banco físico específicos."
+              ]
             }
           ]
         }
@@ -240,7 +268,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questionário diário — 20 questões autorais",
       "href": "questoes-ima-2027-01-07.html"
     }
   ]
