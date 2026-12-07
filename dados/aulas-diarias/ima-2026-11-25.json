@@ -145,7 +145,7 @@
             {
               "type": "text",
               "paragraphs": [
-                "1ª Forma Normal: cada campo deve conter valor atômico segundo o modelo; evite listas de telefones em uma única célula. 2ª Forma Normal: estando na 1FN, atributos não-chave devem depender da chave inteira, especialmente quando a chave é composta. 3ª Forma Normal: estando na 2FN, atributos não-chave não devem depender transitivamente de outro atributo não-chave.",
+                "1ª Forma Normal: cada campo deve conter valor atômico segundo o modelo; evite listas de telefones em uma única célula. 2ª Forma Normal: estando na 1FN, cada atributo não primo deve depender funcionalmente da totalidade de cada chave candidata, sem dependência parcial. Atributo primo é aquele que pertence a alguma chave candidata. 3ª Forma Normal: no caso didático usual, elimina dependências transitivas entre atributos não primos; a definição formal considera todas as dependências funcionais não triviais, conforme explicado adiante.",
                 "Normalizar diminui redundâncias e anomalias de inserção, alteração e exclusão. Não é obrigatório separar tudo em tabelas excessivas: a modelagem deve considerar as regras do negócio e consultas reais."
               ]
             },
@@ -539,7 +539,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 8 questões (autorais e adaptadas)",
+      "label": "Questionário diário — 10 questões (autorais e adaptadas)",
       "href": "questoes-ima-2026-11-25.html"
     },
     {
