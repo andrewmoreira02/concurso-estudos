@@ -5,6 +5,8 @@ import {existsSync,readFileSync,mkdirSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
+import {createRequire} from 'node:module';
+const axePath=createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 import {resolve,sep,extname} from 'node:path';
 const root=resolve('.');
 const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
@@ -47,7 +49,7 @@ async function readLogs(page){return page.evaluate(k=>JSON.parse(localStorage.ge
 let total=0;
 try{
  for(const width of widths){
-  const ctx=await browser.newContext({viewport:{width,height:width>=1280?900:760},isMobile:width<1280,hasTouch:width<1280,deviceScaleFactor:1});
+  const ctx=await browser.newContext({viewport:{width,height:width>=1280?900:760},isMobile:width<1280,hasTouch:width<1280,deviceScaleFactor:1,reducedMotion:'reduce'});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   const page=await ctx.newPage();page.on('dialog',d=>d.accept());const errs=[];page.on('pageerror',e=>errs.push(e.message));
   for(const [n,id] of ids.entries()){
@@ -69,6 +71,14 @@ try{
    await page.locator('#ce-next-reading-preference input').uncheck();
    await page.locator('a.ce-step-next').first().click();assert.equal(await input.isChecked(),false);
    for(const s of sections){await page.locator('#'+s+' h3').scrollIntoViewIfNeeded();await capture(page,tag+'-'+s);}
+   if(width<=430){
+    await page.evaluate(id=>{location.hash=id;document.getElementById(id).scrollIntoView({block:'start',behavior:'instant'});},sections.at(-1));
+    const bar=page.locator('.ce-reader-bottom');await bar.waitFor({state:'visible'});
+    await page.waitForFunction(()=>document.querySelector('.ce-reader-bottom a:last-child')?.textContent.includes('questões'));
+    const clipping=await bar.locator('a').evaluateAll(links=>links.filter(a=>a.scrollWidth>a.clientWidth+2||a.scrollHeight>a.clientHeight+2).map(a=>a.textContent));
+    assert.deepEqual(clipping,[],tag+' barra fixa com texto cortado');await capture(page,tag+'-barra-final',width===320);
+   }
+   if(width===320||width===1280){await page.addScriptTag({path:axePath});const axe=await page.evaluate(async()=>{const r=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))};});assert.deepEqual(axe.violations,[],tag+' axe');console.log('AXE '+tag+' '+JSON.stringify(axe));}
    await page.goto(base+'/aulas/questoes-'+id+'.html');await page.locator('.ce-quiz-block-status').waitFor();await layout(page,tag+' quiz');
    await capture(page,tag+'-quiz',width===320);
    const found=[],wrong=[],old=(await readLogs(page)).length;

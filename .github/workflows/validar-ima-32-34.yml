@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --ignore-scripts playwright-core@1.55.1
+      - run: npm install --no-save --ignore-scripts playwright-core@1.55.1 axe-core
       - run: node scripts/verificar-questoes-pontuais.mjs
       - run: node scripts/verificar-catalogo-questoes.mjs
       - run: node scripts/verificar-quiz-anulacao.mjs

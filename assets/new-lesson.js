@@ -70,7 +70,7 @@ function installModuleControls(){
   const header=section.querySelector(':scope > header');if(!sectionIds.length||!header||section.querySelector('[data-ce-module-count]'))continue;
   const box=document.createElement('div');box.className='ce-module-reading';
   const progress=document.createElement('strong');progress.dataset.ceModuleCount='';progress.setAttribute('role','status');box.append(progress);
-  const button=document.createElement('button');button.type='button';button.dataset.ceModuleToggle='';button.setAttribute('aria-label','Marcar ou desmarcar todas as subseções do módulo');box.append(button);
+  const button=document.createElement('button');button.type='button';button.dataset.ceModuleToggle='';box.append(button);
   button.addEventListener('click',()=>{
    const value=current(),allRead=sectionIds.every(id=>value.has(id));
    for(const id of sectionIds){if(allRead)value.delete(id);else value.add(id);}
