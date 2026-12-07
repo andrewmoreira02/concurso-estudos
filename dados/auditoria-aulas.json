@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T01:23:30Z",
+  "updated_at": "2026-12-07T01:26:00.000Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -4141,38 +4141,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2027-01-12": {
-        "execution_id": "audit-20261207-0114-5ed92b74",
-        "reserved_at": "2026-12-07T01:14:30.000Z",
-        "expires_at": "2026-12-07T03:14:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-13": {
-        "execution_id": "audit-20261207-0114-5ed92b74",
-        "reserved_at": "2026-12-07T01:14:30.000Z",
-        "expires_at": "2026-12-07T03:14:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-14": {
-        "execution_id": "audit-20261207-0114-5ed92b74",
-        "reserved_at": "2026-12-07T01:14:30.000Z",
-        "expires_at": "2026-12-07T03:14:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-15": {
-        "execution_id": "audit-20261207-0114-5ed92b74",
-        "reserved_at": "2026-12-07T01:14:30.000Z",
-        "expires_at": "2026-12-07T03:14:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-16": {
-        "execution_id": "audit-20261207-0114-5ed92b74",
-        "reserved_at": "2026-12-07T01:14:30.000Z",
-        "expires_at": "2026-12-07T03:14:30.000Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2026-12-23": {
         "execution_id": "audit-20261207-0114-c8f2a7d1",
@@ -4324,30 +4293,86 @@
         "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
       },
       "ima-2027-01-12": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "at": "2026-12-06T19:08:27.836Z",
-        "status": "revisao_preliminar_sem_publicacao",
+        "execution_id": "audit-20261207-0114-5ed92b74",
+        "at": "2026-12-07T01:26:00.000Z",
+        "status": "publicado_aguardando_validacao_mobile",
         "count_before": 0,
         "count_after": 0,
         "questions_before": 4,
-        "questions_published": 4,
+        "questions_published": 8,
+        "new_authoral": 4,
+        "subsections_reviewed": 4,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
         "findings": [
-          "Hiato: saída, rainha, feiura; hífen antissocial, micro-ondas, autoescola; composição por aglutinação planalto; anterioridade havia concluído.",
-          "Gabaritos existentes D C A E; novos casos C B D A; formação de palavras não tinha questão específica."
+          "Hiatos, hífen, aglutinação e anterioridade verbal; exemplos e questões ampliados."
         ],
+        "gabarito": "D C A E A B C D",
+        "source_search": "Edital e errata oficiais FURB; pesquisa de provas anteriores FURB sem nova questão equivalente com fonte e gabarito comprovados; quatro novos itens autorais identificados.",
         "official_check": {
           "date": "2026-12-06",
           "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
+          "latest_errata": "01 — 12/11/2026"
         },
-        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
-        "pending": [
-          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
-          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
-          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+        "commits": [
+          "284006c7f25db245fe688db2a5487c6034f683f7",
+          "6c7accb05e553edefd64b79473c1fe0a00b2fed1",
+          "f1a81f789efe7cae9ab2b1ef2e8d9a1bea270f1a"
         ],
-        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+        "deployment": {
+          "run_id": 47728685352,
+          "commit": "e506e2704a06d90a3aa8a97e2004d0bd65a6490e",
+          "artifact_id": 16020309555,
+          "html_sha": "11a8bb356c7baa14808299e87cec0036b2b98ca8",
+          "quiz_sha": "a52373221b0da05bc96b88569efc591f968ce7e9",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47728634067,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": "8 respostas; 5 acertos, 3 erros, rejeição de incompleto e duplicata, IDs de erro e revisão persistidos em armazenamento isolado",
+          "mobile_ci": 47728583729,
+          "navigation_ci": 47728634099,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR"
+        },
+        "pending": [
+          "Concluir e inspecionar resultados de auditoria mobile e navegação CI; verificar versão e capturas das duas páginas da aula.",
+          "Confirmar correspondência com HEAD/Pages e incrementar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Consultar runs mobile 47728583729 e navegação 47728634099. Se aprovados e evidência da versão publicada compatível, retomar checkpoint sem refazer as questões, conferir versão vigente, efetivar aceite com CAS e liberar reserva. Se falharem, corrigir e revalidar. Não incrementar antes do aceite.",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1601-e4b91ac72f",
+          "at": "2026-12-06T19:08:27.836Z",
+          "status": "revisao_preliminar_sem_publicacao",
+          "count_before": 0,
+          "count_after": 0,
+          "questions_before": 4,
+          "questions_published": 4,
+          "findings": [
+            "Hiato: saída, rainha, feiura; hífen antissocial, micro-ondas, autoescola; composição por aglutinação planalto; anterioridade havia concluído.",
+            "Gabaritos existentes D C A E; novos casos C B D A; formação de palavras não tinha questão específica."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+          "pending": [
+            "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
+            "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
+            "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+          ],
+          "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+        }
       },
       "ima-2027-01-06": {
         "execution_id": "audit-20261206-2215-b3e72c9f",
@@ -4370,6 +4395,230 @@
           "Testes integrados, visual mobile e deploy"
         ],
         "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
+      },
+      "ima-2027-01-13": {
+        "execution_id": "audit-20261207-0114-5ed92b74",
+        "at": "2026-12-07T01:26:00.000Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 8,
+        "new_authoral": 4,
+        "subsections_reviewed": 4,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Sintaxe, concordância, regência, crase e semântica; ambiguidade corrigida."
+        ],
+        "gabarito": "C A B D A C D B",
+        "source_search": "Edital e errata oficiais FURB; pesquisa de provas anteriores FURB sem nova questão equivalente com fonte e gabarito comprovados; quatro novos itens autorais identificados.",
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026"
+        },
+        "commits": [
+          "284006c7f25db245fe688db2a5487c6034f683f7",
+          "6c7accb05e553edefd64b79473c1fe0a00b2fed1",
+          "f1a81f789efe7cae9ab2b1ef2e8d9a1bea270f1a"
+        ],
+        "deployment": {
+          "run_id": 47728685352,
+          "commit": "e506e2704a06d90a3aa8a97e2004d0bd65a6490e",
+          "artifact_id": 16020309555,
+          "html_sha": "037f2d957a1c5640b280bf3bd0d4a0a2d8f9dda2",
+          "quiz_sha": "0281cc11fe05aff6d1b0fcdc21695ad64ba418d6",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47728634067,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": "8 respostas; 5 acertos, 3 erros, rejeição de incompleto e duplicata, IDs de erro e revisão persistidos em armazenamento isolado",
+          "mobile_ci": 47728583729,
+          "navigation_ci": 47728634099,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR"
+        },
+        "pending": [
+          "Concluir e inspecionar resultados de auditoria mobile e navegação CI; verificar versão e capturas das duas páginas da aula.",
+          "Confirmar correspondência com HEAD/Pages e incrementar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Consultar runs mobile 47728583729 e navegação 47728634099. Se aprovados e evidência da versão publicada compatível, retomar checkpoint sem refazer as questões, conferir versão vigente, efetivar aceite com CAS e liberar reserva. Se falharem, corrigir e revalidar. Não incrementar antes do aceite."
+      },
+      "ima-2027-01-14": {
+        "execution_id": "audit-20261207-0114-5ed92b74",
+        "at": "2026-12-07T01:26:00.000Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 8,
+        "new_authoral": 4,
+        "subsections_reviewed": 4,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Condições necessárias e suficientes, negação e validade de argumentos."
+        ],
+        "gabarito": "B D A E A C D B",
+        "source_search": "Edital e errata oficiais FURB; pesquisa de provas anteriores FURB sem nova questão equivalente com fonte e gabarito comprovados; quatro novos itens autorais identificados.",
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026"
+        },
+        "commits": [
+          "87825a27708f347b6a65e1596cedae85b180f857",
+          "6c7accb05e553edefd64b79473c1fe0a00b2fed1",
+          "f1a81f789efe7cae9ab2b1ef2e8d9a1bea270f1a"
+        ],
+        "deployment": {
+          "run_id": 47728685352,
+          "commit": "e506e2704a06d90a3aa8a97e2004d0bd65a6490e",
+          "artifact_id": 16020309555,
+          "html_sha": "c2fa3697c3e4c36435524cd35271dfe775a555de",
+          "quiz_sha": "684cd2622ac880f6de7f59209ededc2059f0ba16",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47728634067,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": "8 respostas; 5 acertos, 3 erros, rejeição de incompleto e duplicata, IDs de erro e revisão persistidos em armazenamento isolado",
+          "mobile_ci": 47728583729,
+          "navigation_ci": 47728634099,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR"
+        },
+        "pending": [
+          "Concluir e inspecionar resultados de auditoria mobile e navegação CI; verificar versão e capturas das duas páginas da aula.",
+          "Confirmar correspondência com HEAD/Pages e incrementar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Consultar runs mobile 47728583729 e navegação 47728634099. Se aprovados e evidência da versão publicada compatível, retomar checkpoint sem refazer as questões, conferir versão vigente, efetivar aceite com CAS e liberar reserva. Se falharem, corrigir e revalidar. Não incrementar antes do aceite."
+      },
+      "ima-2027-01-15": {
+        "execution_id": "audit-20261207-0114-5ed92b74",
+        "at": "2026-12-07T01:26:00.000Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 8,
+        "new_authoral": 4,
+        "subsections_reviewed": 4,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Dedução, ciclos, regularidades, ordenação e velocidade média; regra da sequência explicitada."
+        ],
+        "gabarito": "B C A E A C D B",
+        "source_search": "Edital e errata oficiais FURB; pesquisa de provas anteriores FURB sem nova questão equivalente com fonte e gabarito comprovados; quatro novos itens autorais identificados.",
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026"
+        },
+        "commits": [
+          "87825a27708f347b6a65e1596cedae85b180f857",
+          "6c7accb05e553edefd64b79473c1fe0a00b2fed1",
+          "f1a81f789efe7cae9ab2b1ef2e8d9a1bea270f1a"
+        ],
+        "deployment": {
+          "run_id": 47728685352,
+          "commit": "e506e2704a06d90a3aa8a97e2004d0bd65a6490e",
+          "artifact_id": 16020309555,
+          "html_sha": "8d201ad01dd52f308b7a3116ecfdbaee5c86e92c",
+          "quiz_sha": "33ed4c2ddcbf3f78b406fad7e9ccd38eb9b679b8",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47728634067,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": "8 respostas; 5 acertos, 3 erros, rejeição de incompleto e duplicata, IDs de erro e revisão persistidos em armazenamento isolado",
+          "mobile_ci": 47728583729,
+          "navigation_ci": 47728634099,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR"
+        },
+        "pending": [
+          "Concluir e inspecionar resultados de auditoria mobile e navegação CI; verificar versão e capturas das duas páginas da aula.",
+          "Confirmar correspondência com HEAD/Pages e incrementar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Consultar runs mobile 47728583729 e navegação 47728634099. Se aprovados e evidência da versão publicada compatível, retomar checkpoint sem refazer as questões, conferir versão vigente, efetivar aceite com CAS e liberar reserva. Se falharem, corrigir e revalidar. Não incrementar antes do aceite."
+      },
+      "ima-2027-01-16": {
+        "execution_id": "audit-20261207-0114-5ed92b74",
+        "at": "2026-12-07T01:26:00.000Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 4,
+        "questions_published": 8,
+        "new_authoral": 4,
+        "subsections_reviewed": 4,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Direitos fundamentais e acumulação de cargos atualizada pela EC 138/2025."
+        ],
+        "gabarito": "D B A C A C D B",
+        "source_search": "Edital e errata oficiais FURB; pesquisa de provas anteriores FURB sem nova questão equivalente com fonte e gabarito comprovados; quatro novos itens autorais identificados.",
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026"
+        },
+        "commits": [
+          "fc13c18421294d82fcc8d2178021b99bb7c28343",
+          "6c7accb05e553edefd64b79473c1fe0a00b2fed1",
+          "f1a81f789efe7cae9ab2b1ef2e8d9a1bea270f1a"
+        ],
+        "deployment": {
+          "run_id": 47728685352,
+          "commit": "e506e2704a06d90a3aa8a97e2004d0bd65a6490e",
+          "artifact_id": 16020309555,
+          "html_sha": "d82d7855d52a0dafb984b8e4a99d6c0a5eb5040e",
+          "quiz_sha": "66418a962e0179b29f4c9903fe1771bb13d667f6",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47728634067,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": "8 respostas; 5 acertos, 3 erros, rejeição de incompleto e duplicata, IDs de erro e revisão persistidos em armazenamento isolado",
+          "mobile_ci": 47728583729,
+          "navigation_ci": 47728634099,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR"
+        },
+        "pending": [
+          "Concluir e inspecionar resultados de auditoria mobile e navegação CI; verificar versão e capturas das duas páginas da aula.",
+          "Confirmar correspondência com HEAD/Pages e incrementar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Consultar runs mobile 47728583729 e navegação 47728634099. Se aprovados e evidência da versão publicada compatível, retomar checkpoint sem refazer as questões, conferir versão vigente, efetivar aceite com CAS e liberar reserva. Se falharem, corrigir e revalidar. Não incrementar antes do aceite."
       }
     },
     "completed": {
