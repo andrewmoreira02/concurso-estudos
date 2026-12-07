@@ -7226,14 +7226,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "audit-functional-20261207-final-2d8a14",
-        "reserved_at": "2026-12-07T14:29:03.284Z",
-        "expires_at": "2026-12-07T16:29:03.284Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-1009-f47c9b62",
@@ -10286,33 +10279,6 @@
           "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
         ],
         "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
-      },
-      "global:functional-audit": {
-        "execution_id": "audit-functional-20261207-c8e1b590",
-        "at": "2026-12-07T14:24:43.542Z",
-        "status": "correcoes_publicadas_testes_dirigidos_aprovados_ci_global_pendente",
-        "commits": [
-          "b0b2462931f39892a64c8615a7c8a6cbd1bd1596",
-          "d59bf875288bb79d32b8d67e643dce859215d802",
-          "1ba6dcedfa294dc1bf44545616406bdccf723bb7",
-          "c754c68200f9030d70edaf2220418fc93fba5e1c",
-          "dba2dc7dc52bc083eff5495cead5507bc039f588",
-          "53264c0bfc7d78fc82459b6312950549f95a9b53"
-        ],
-        "verified": [
-          "Issue #3 fechada após aceite integral do motor de quiz (84 URLs, 740 ocorrências, 243 blocos, seis larguras).",
-          "Backup v1–v8, agenda, classificação e filtro de concurso aprovados no Chromium: 47840611656.",
-          "Geradores e testes sintéticos de anulação, reservas, backup, planejamento e fontes: 47840611215.",
-          "Pages: 47840608505 concluído com sucesso.",
-          "Monitor: 47840611280 aprovado; FURB consultada, AOCP HTTP 403."
-        ],
-        "pending": [
-          "Conferir conclusões dos runs globais 47840611373, 47840610826 e 47840610809 e corrigir qualquer regressão confirmada.",
-          "Histórico detalhado da automação nativa horária indisponível; rotina configurada para monitoramento, não manutenção editorial geral.",
-          "AOCP respondeu HTTP 403; não inferir atualização oficial.",
-          "Sincronização remota e conversão de Markdown privado não autorizadas/implementadas; desenho de importação local documentado."
-        ],
-        "next_action": "Confirmar testes globais da versão indicada; reservar global antes de eventuais correções. Manter issue #1 como backlog dos limites externos e novos editais. Nenhum contador de aula alterado."
       }
     },
     "completed": {
@@ -16792,6 +16758,101 @@
         "visual": "84 capturas de feedback em 320px comparadas; recortes inspecionados; seis larguras verificadas automaticamente em todos os blocos",
         "lesson_counters_changed": false,
         "pending": []
+      },
+      "global:functional-audit": {
+        "execution_id": "audit-functional-20261207-final-2d8a14",
+        "at": "2026-12-07T14:31:45.901Z",
+        "status": "aceite_funcional_local_concluido_com_limites_externos",
+        "prior_checkpoint": {
+          "execution_id": "audit-functional-20261207-c8e1b590",
+          "at": "2026-12-07T14:24:43.542Z",
+          "status": "correcoes_publicadas_testes_dirigidos_aprovados_ci_global_pendente",
+          "commits": [
+            "b0b2462931f39892a64c8615a7c8a6cbd1bd1596",
+            "d59bf875288bb79d32b8d67e643dce859215d802",
+            "1ba6dcedfa294dc1bf44545616406bdccf723bb7",
+            "c754c68200f9030d70edaf2220418fc93fba5e1c",
+            "dba2dc7dc52bc083eff5495cead5507bc039f588",
+            "53264c0bfc7d78fc82459b6312950549f95a9b53"
+          ],
+          "verified": [
+            "Issue #3 fechada após aceite integral do motor de quiz (84 URLs, 740 ocorrências, 243 blocos, seis larguras).",
+            "Backup v1–v8, agenda, classificação e filtro de concurso aprovados no Chromium: 47840611656.",
+            "Geradores e testes sintéticos de anulação, reservas, backup, planejamento e fontes: 47840611215.",
+            "Pages: 47840608505 concluído com sucesso.",
+            "Monitor: 47840611280 aprovado; FURB consultada, AOCP HTTP 403."
+          ],
+          "pending": [
+            "Conferir conclusões dos runs globais 47840611373, 47840610826 e 47840610809 e corrigir qualquer regressão confirmada.",
+            "Histórico detalhado da automação nativa horária indisponível; rotina configurada para monitoramento, não manutenção editorial geral.",
+            "AOCP respondeu HTTP 403; não inferir atualização oficial.",
+            "Sincronização remota e conversão de Markdown privado não autorizadas/implementadas; desenho de importação local documentado."
+          ],
+          "next_action": "Confirmar testes globais da versão indicada; reservar global antes de eventuais correções. Manter issue #1 como backlog dos limites externos e novos editais. Nenhum contador de aula alterado."
+        },
+        "validated_commit": "53264c0bfc7d78fc82459b6312950549f95a9b53",
+        "tests": [
+          {
+            "id": 47840003496,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47840611656,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47840611215,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47840611280,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47840611373,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47840610826,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47840610809,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "deploy": [
+          47840608505,
+          47841584225
+        ],
+        "artifact_verified_files": 7,
+        "global_mobile": {
+          "pages": 170,
+          "assertions": 3302,
+          "internal_analyses": 1020
+        },
+        "automation": {
+          "title": "Monitoramento horário Concursos",
+          "verified_run_at": "2026-12-07T14:22:46.356722Z",
+          "recent_runs_completed": 25,
+          "mode": "monitoramento",
+          "editorial_maintenance_not_claimed": true
+        },
+        "lesson_counters_changed": false,
+        "remaining_scope": [
+          "AOCP HTTP 403: confirmação de publicações inconclusiva.",
+          "Sem autorização para configuração remota; importação de Markdown privado não implementada, desenho documentado.",
+          "Issue #2 de aceite visual global permanece separada; não confundir diagnóstico automático com inspeção visual integral por arquivo.",
+          "Auditorias pedagógicas individuais e cobertura semântica permanecem em seus checkpoints próprios."
+        ],
+        "pending_functional_regressions": []
       }
     }
   }
