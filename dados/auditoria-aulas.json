@@ -5501,14 +5501,14 @@
         "count_before": 1,
         "count_after": 1,
         "questions_before": 8,
-        "questions_published": 10,
+        "questions_published": 12,
         "new_authoral": 2,
         "new_adapted": 0,
         "subsections_reviewed": 6,
         "theory_verified": true,
         "questions_verified": true,
         "tests_verified": false,
-        "deploy_verified": true,
+        "deploy_verified": false,
         "findings": [
           "Busca binária: 11 sondagens máximas no exemplo; complexidade de acesso e inserção; espaço recursivo; composição, despacho e LSP."
         ],
@@ -5551,7 +5551,11 @@
         "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
         "commits": [
           "84def211b90b49c99e8cd62568f9f1ae5a345161",
-          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+          "db5869bb0468651c42f976e35b5c03218dd19e1f",
+          "be3d5b43987ae2fa8a9786b8eb43d1800c792149",
+          "0077d35c56ce1180b4ffae92a15d9ebcfefeb80f",
+          "ddaa8117fa215d566d3ba7627b276be73ec28a20",
+          "6b4a639920111b58a5c323b7356b97e017e0bb43"
         ],
         "deployment": {
           "run_id": 47735736808,
@@ -5583,10 +5587,31 @@
           "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
         },
         "pending": [
-          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
-          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+          "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+          "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
         ],
-        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+        "next_action": "Validar o commit final 6b4a639920111b58a5c323b7356b97e017e0bb43 e o campo followup_20261207; não incrementar antes do aceite completo; não duplicar as questões.",
+        "followup_20261207": {
+          "commit": "6b4a639920111b58a5c323b7356b97e017e0bb43",
+          "questions_before": 10,
+          "questions_after": 12,
+          "added_authoral": 2,
+          "new_ids": [
+            "ima-d24-revisao-20261207-1",
+            "ima-d24-revisao-20261207-2"
+          ],
+          "findings": "Contagem interna atualizada; macete UML distingue associação de composição; questões de FIFO/mapa e sobrecarga.",
+          "verified": [
+            "HTML e JSON de questões anteriores reproduzidos byte a byte pelo gerador antes de acrescentar os novos itens",
+            "IDs de leitura e questões preservados; 6 subseções, contagem, gabarito JSON/HTML, explicações, todos os distratores, catálogo e manifesto conferidos no commit final",
+            "CI geradores 47745388287 aprovado; versões anteriores mobile 47735720635, navegação 47735720678 e Pages 47735736808 aprovadas"
+          ],
+          "pending": [
+            "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+            "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
+          ],
+          "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
+        }
       },
       "ima-2026-11-25": {
         "execution_id": "audit-20261207-0220-e62c49af",
@@ -5595,14 +5620,14 @@
         "count_before": 1,
         "count_after": 1,
         "questions_before": 8,
-        "questions_published": 10,
+        "questions_published": 12,
         "new_authoral": 1,
         "new_adapted": 1,
         "subsections_reviewed": 6,
         "theory_verified": true,
         "questions_verified": true,
         "tests_verified": false,
-        "deploy_verified": true,
+        "deploy_verified": false,
         "findings": [
           "Cardinalidade, NULL e 3FN formal, agregação, filtro ON em LEFT JOIN e recuperação WAL. Nova adaptação FURB 2025 Q67, gabarito original D."
         ],
@@ -5645,7 +5670,11 @@
         "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
         "commits": [
           "84def211b90b49c99e8cd62568f9f1ae5a345161",
-          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+          "db5869bb0468651c42f976e35b5c03218dd19e1f",
+          "be3d5b43987ae2fa8a9786b8eb43d1800c792149",
+          "0077d35c56ce1180b4ffae92a15d9ebcfefeb80f",
+          "ddaa8117fa215d566d3ba7627b276be73ec28a20",
+          "6b4a639920111b58a5c323b7356b97e017e0bb43"
         ],
         "deployment": {
           "run_id": 47735736808,
@@ -5677,10 +5706,31 @@
           "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
         },
         "pending": [
-          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
-          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+          "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+          "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
         ],
-        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+        "next_action": "Validar o commit final 6b4a639920111b58a5c323b7356b97e017e0bb43 e o campo followup_20261207; não incrementar antes do aceite completo; não duplicar as questões.",
+        "followup_20261207": {
+          "commit": "6b4a639920111b58a5c323b7356b97e017e0bb43",
+          "questions_before": 10,
+          "questions_after": 12,
+          "added_authoral": 2,
+          "new_ids": [
+            "ima-d25-revisao-20261207-1",
+            "ima-d25-revisao-20261207-2"
+          ],
+          "findings": "Contagem interna atualizada; definição de 2FN com todas as chaves candidatas e atributos não primos; questões CHECK/NULL e COUNT.",
+          "verified": [
+            "HTML e JSON de questões anteriores reproduzidos byte a byte pelo gerador antes de acrescentar os novos itens",
+            "IDs de leitura e questões preservados; 6 subseções, contagem, gabarito JSON/HTML, explicações, todos os distratores, catálogo e manifesto conferidos no commit final",
+            "CI geradores 47745388287 aprovado; versões anteriores mobile 47735720635, navegação 47735720678 e Pages 47735736808 aprovadas"
+          ],
+          "pending": [
+            "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+            "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
+          ],
+          "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
+        }
       },
       "ima-2026-11-26": {
         "execution_id": "audit-20261207-0220-e62c49af",
@@ -5689,14 +5739,14 @@
         "count_before": 1,
         "count_after": 1,
         "questions_before": 8,
-        "questions_published": 10,
+        "questions_published": 12,
         "new_authoral": 2,
         "new_adapted": 0,
         "subsections_reviewed": 6,
         "theory_verified": true,
         "questions_verified": true,
         "tests_verified": false,
-        "deploy_verified": true,
+        "deploy_verified": false,
         "findings": [
           "Ameaças e controles, proteção por contexto, RBAC/ABAC, diferenças entre tokens e validação de perfil. Esclarecidas diferenças entre gabaritos originais e adaptações."
         ],
@@ -5740,7 +5790,11 @@
         "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
         "commits": [
           "56d449eaa4964baaaee90b636c1f9258a4377434",
-          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+          "db5869bb0468651c42f976e35b5c03218dd19e1f",
+          "be3d5b43987ae2fa8a9786b8eb43d1800c792149",
+          "0077d35c56ce1180b4ffae92a15d9ebcfefeb80f",
+          "ddaa8117fa215d566d3ba7627b276be73ec28a20",
+          "6b4a639920111b58a5c323b7356b97e017e0bb43"
         ],
         "deployment": {
           "run_id": 47735736808,
@@ -5772,10 +5826,31 @@
           "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
         },
         "pending": [
-          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
-          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+          "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+          "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
         ],
-        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+        "next_action": "Validar o commit final 6b4a639920111b58a5c323b7356b97e017e0bb43 e o campo followup_20261207; não incrementar antes do aceite completo; não duplicar as questões.",
+        "followup_20261207": {
+          "commit": "6b4a639920111b58a5c323b7356b97e017e0bb43",
+          "questions_before": 10,
+          "questions_after": 12,
+          "added_authoral": 2,
+          "new_ids": [
+            "ima-d26-revisao-20261207-1",
+            "ima-d26-revisao-20261207-2"
+          ],
+          "findings": "Contagem interna atualizada; questões HttpOnly/Secure e integridade.",
+          "verified": [
+            "HTML e JSON de questões anteriores reproduzidos byte a byte pelo gerador antes de acrescentar os novos itens",
+            "IDs de leitura e questões preservados; 6 subseções, contagem, gabarito JSON/HTML, explicações, todos os distratores, catálogo e manifesto conferidos no commit final",
+            "CI geradores 47745388287 aprovado; versões anteriores mobile 47735720635, navegação 47735720678 e Pages 47735736808 aprovadas"
+          ],
+          "pending": [
+            "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+            "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
+          ],
+          "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
+        }
       },
       "ima-2026-11-27": {
         "execution_id": "audit-20261207-0220-e62c49af",
@@ -5784,14 +5859,14 @@
         "count_before": 1,
         "count_after": 1,
         "questions_before": 9,
-        "questions_published": 11,
+        "questions_published": 13,
         "new_authoral": 2,
         "new_adapted": 0,
         "subsections_reviewed": 6,
         "theory_verified": true,
         "questions_verified": true,
         "tests_verified": false,
-        "deploy_verified": true,
+        "deploy_verified": false,
         "findings": [
           "Legalidade, criação/autorização de entidades, poder de polícia, motivo/motivação, decadência e delegação/avocação nos termos da Lei 9.784/1999."
         ],
@@ -5835,7 +5910,11 @@
         "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
         "commits": [
           "56d449eaa4964baaaee90b636c1f9258a4377434",
-          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+          "db5869bb0468651c42f976e35b5c03218dd19e1f",
+          "be3d5b43987ae2fa8a9786b8eb43d1800c792149",
+          "0077d35c56ce1180b4ffae92a15d9ebcfefeb80f",
+          "ddaa8117fa215d566d3ba7627b276be73ec28a20",
+          "6b4a639920111b58a5c323b7356b97e017e0bb43"
         ],
         "deployment": {
           "run_id": 47735736808,
@@ -5867,10 +5946,31 @@
           "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
         },
         "pending": [
-          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
-          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+          "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+          "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
         ],
-        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+        "next_action": "Validar o commit final 6b4a639920111b58a5c323b7356b97e017e0bb43 e o campo followup_20261207; não incrementar antes do aceite completo; não duplicar as questões.",
+        "followup_20261207": {
+          "commit": "6b4a639920111b58a5c323b7356b97e017e0bb43",
+          "questions_before": 11,
+          "questions_after": 13,
+          "added_authoral": 2,
+          "new_ids": [
+            "ima-d27-revisao-20261207-1",
+            "ima-d27-revisao-20261207-2"
+          ],
+          "findings": "Contagem interna atualizada; questões revogação e poder disciplinar.",
+          "verified": [
+            "HTML e JSON de questões anteriores reproduzidos byte a byte pelo gerador antes de acrescentar os novos itens",
+            "IDs de leitura e questões preservados; 6 subseções, contagem, gabarito JSON/HTML, explicações, todos os distratores, catálogo e manifesto conferidos no commit final",
+            "CI geradores 47745388287 aprovado; versões anteriores mobile 47735720635, navegação 47735720678 e Pages 47735736808 aprovadas"
+          ],
+          "pending": [
+            "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+            "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
+          ],
+          "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
+        }
       },
       "ima-2026-11-28": {
         "execution_id": "audit-20261207-0220-e62c49af",
@@ -5879,14 +5979,14 @@
         "count_before": 1,
         "count_after": 1,
         "questions_before": 10,
-        "questions_published": 12,
+        "questions_published": 14,
         "new_authoral": 2,
         "new_adapted": 0,
         "subsections_reviewed": 6,
         "theory_verified": true,
         "questions_verified": true,
         "tests_verified": false,
-        "deploy_verified": true,
+        "deploy_verified": false,
         "findings": [
           "Constituição arts. 24 e 225, atuação urgente e fiscalização comum da LC 140/2011, poluidor, SISNAMA, EIA. Escopo ANA confirmado no Anexo V."
         ],
@@ -5931,7 +6031,11 @@
         "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
         "commits": [
           "fa9ac6ab1bb81ee5f169e2fc2a5f10044eea3549",
-          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+          "db5869bb0468651c42f976e35b5c03218dd19e1f",
+          "be3d5b43987ae2fa8a9786b8eb43d1800c792149",
+          "0077d35c56ce1180b4ffae92a15d9ebcfefeb80f",
+          "ddaa8117fa215d566d3ba7627b276be73ec28a20",
+          "6b4a639920111b58a5c323b7356b97e017e0bb43"
         ],
         "deployment": {
           "run_id": 47735736808,
@@ -5963,10 +6067,31 @@
           "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
         },
         "pending": [
-          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
-          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+          "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+          "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
         ],
-        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+        "next_action": "Validar o commit final 6b4a639920111b58a5c323b7356b97e017e0bb43 e o campo followup_20261207; não incrementar antes do aceite completo; não duplicar as questões.",
+        "followup_20261207": {
+          "commit": "6b4a639920111b58a5c323b7356b97e017e0bb43",
+          "questions_before": 12,
+          "questions_after": 14,
+          "added_authoral": 2,
+          "new_ids": [
+            "ima-d28-revisao-20261207-1",
+            "ima-d28-revisao-20261207-2"
+          ],
+          "findings": "Contagem interna atualizada; questões inciso XI da PNMA (Lei 15.512/2026) e estudo prévio de impacto ambiental.",
+          "verified": [
+            "HTML e JSON de questões anteriores reproduzidos byte a byte pelo gerador antes de acrescentar os novos itens",
+            "IDs de leitura e questões preservados; 6 subseções, contagem, gabarito JSON/HTML, explicações, todos os distratores, catálogo e manifesto conferidos no commit final",
+            "CI geradores 47745388287 aprovado; versões anteriores mobile 47735720635, navegação 47735720678 e Pages 47735736808 aprovadas"
+          ],
+          "pending": [
+            "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+            "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
+          ],
+          "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
+        }
       },
       "ima-2027-01-18": {
         "execution_id": "audit-20261207-0221-2c9e6f81",
