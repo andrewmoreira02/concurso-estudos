@@ -238,6 +238,54 @@
         "c": "Não se discutem interfaces excessivas.",
         "e": "Não se discutem dependências de alto nível."
       }
+    },
+    {
+      "id": "ima-d24-revisao-20261207-1",
+      "kind": "autoral",
+      "prompt": "Uma central atende chamados por ordem de chegada e consulta seu estado pelo identificador único. Quais estruturas atendem, respectivamente, a esses requisitos?",
+      "options": {
+        "a": "Pilha e lista ligada.",
+        "b": "Fila e mapa por chave.",
+        "c": "Conjunto e pilha.",
+        "d": "Mapa e fila.",
+        "e": "Pilha e conjunto."
+      },
+      "correct": "b",
+      "explanation": "Fila preserva FIFO; mapa associa identificador a estado. Hash costuma permitir acesso médio O(1), não garantido no pior caso.",
+      "distractors": {
+        "a": "Pilha retira o último inserido.",
+        "c": "Conjunto controla unicidade, não FIFO.",
+        "d": "Mapa não garante ordem de chegada.",
+        "e": "Pilha não é FIFO; conjunto não associa chaves a estados."
+      },
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-revisao-20261207-2",
+      "kind": "autoral",
+      "prompt": "Em Java, uma classe declara f(Object x) e f(String x). Considere Object v = \"texto\"; e a chamada f(v), sem sobrescritas. Qual sobrecarga é selecionada?",
+      "options": {
+        "a": "f(String), pelo valor em execução.",
+        "b": "Ambas.",
+        "c": "f(Object), pelo tipo estático.",
+        "d": "Nenhuma.",
+        "e": "Escolha aleatória."
+      },
+      "correct": "c",
+      "explanation": "A resolução de sobrecarga considera o tipo estático da expressão: Object, apesar de referenciar String.",
+      "distractors": {
+        "a": "Confunde sobrecarga com despacho dinâmico.",
+        "b": "Uma assinatura é selecionada.",
+        "d": "Há uma assinatura aplicável.",
+        "e": "Há regras de resolução."
+      },
+      "section_ids": [
+        "d24-2-2"
+      ],
+      "difficulty": "intermediária"
     }
   ]
 }
