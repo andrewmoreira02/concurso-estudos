@@ -250,6 +250,58 @@ try{
  const reviewedDaily=await inspect();
  assert(reviewedDaily.done[dailyReviewId]===true&&reviewedDaily.logs.some(s=>s.reviewOf===dailyReviewId&&s.exam==='ima'),'Revisão diária não registrada após envio');
  console.log('OK: aula 06, seis subseções, leitura reversível, '+seenDaily.length+' questões em '+block+' blocos, disciplinas separadas e revisão do erro por ID.');
+
+ // Regressão dirigida das sete aulas complementadas em 07/12. Contexto sintético.
+ for(const date of ['07','08','09','16','18','19','20']){
+   const id='ima-2027-01-'+date;
+   const lesson=JSON.parse(await readFile(resolve(root,'dados/aulas-diarias/'+id+'.json'),'utf8'));
+   const quiz=JSON.parse(await readFile(resolve(root,'dados/questionarios/questoes-'+id+'.json'),'utf8'));
+   const sections=lesson.modules.flatMap(m=>m.sections);
+   const expected=new Map(quiz.questions.map(q=>[q.id,q]));
+   assert(sections.length===4&&expected.size===quiz.questions.length,id+': subseções ou IDs inválidos');
+   assert(sections.every(s=>quiz.questions.some(q=>q.section_ids?.includes(s.id))),id+': subseção sem questões');
+   await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});
+   await goto('aulas/'+id+'.html');
+   const first=sections[0].id,second=sections[1].id;
+   await page.waitForSelector('[data-ce-next="'+first+'"]',{state:'attached'});
+   await page.locator('[data-ce-next="'+first+'"]').evaluate(el=>el.click());
+   assert(await page.locator('[data-ce-read="'+first+'"]').isChecked(),id+': avanço não marca origem');
+   assert(!await page.locator('[data-ce-read="'+second+'"]').isChecked(),id+': avanço marca destino');
+   await page.locator('[data-ce-read="'+first+'"]').evaluate(el=>el.click());
+   assert(!await page.locator('[data-ce-read="'+first+'"]').isChecked(),id+': leitura irreversível');
+   await page.locator('[data-ce-next="'+sections.at(-1).id+'"]').evaluate(el=>el.click());
+   await page.waitForURL('**/questoes-'+id+'.html?ceFlow=1');
+   await page.waitForSelector('.ce-quiz-block-status');
+   assert((await inspect()).logs.length===0,id+': leitura criou avaliação');
+   const seen=[];let blocks=0;
+   while(true){
+     const shown=await page.locator('form[data-ce-quiz] [data-ce-question]').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.ceQuestion,correct:n.dataset.correct,options:n.querySelectorAll('input[type=radio]').length})));
+     assert(shown.length>0&&shown.length<=3,id+': bloco inválido');
+     for(const q of shown){assert(expected.has(q.id)&&!seen.includes(q.id)&&expected.get(q.id).correct===q.correct,id+': ID/gabarito divergente');seen.push(q.id);}
+     if(!blocks){await page.locator('form[data-ce-quiz] button[type="submit"]').click();assert((await inspect()).logs.length===0,id+': envio incompleto');}
+     await answerQuiz(blocks===0?1:0);
+     const feedback=await page.locator('[data-ce-feedback] .ce-quiz-feedback-list>li').evaluateAll(items=>items.map(li=>({number:li.value,status:li.querySelector('.ce-quiz-feedback-status')?.textContent,distractors:[...li.querySelectorAll('.ce-quiz-feedback-distractor')].map(p=>p.textContent)})));
+     assert(feedback.length===shown.length&&feedback.every((x,i)=>x.number===seen.indexOf(shown[i].id)+1&&x.status===(blocks===0&&i===0?'INCORRETA':'CORRETA')&&x.distractors.length===shown[i].options-1&&x.distractors.every(d=>/^[A-E]:\s/.test(d))),id+': feedback inválido');
+     if(!blocks){for(const width of [320,360,390,430,768]){await page.setViewportSize({width,height:780});assert(await page.locator('[data-ce-feedback] .ce-quiz-feedback-list>li').evaluateAll(items=>items.every(x=>x.scrollWidth<=x.clientWidth+1)),id+': feedback com overflow '+width);}await page.setViewportSize({width:390,height:780});}
+     blocks++;
+     const next=page.getByRole('button',{name:'Próximo bloco de questões →'});
+     if(!await next.count())break;
+     assert(blocks<=quiz.questions.length,id+': ciclo de navegação');await next.click();
+   }
+   const logs=(await inspect()).logs;
+   assert(seen.length===expected.size&&logs.every(s=>s.exam==='ima')&&logs.reduce((n,s)=>n+s.valid,0)===expected.size&&logs.reduce((n,s)=>n+s.correct,0)===expected.size-1,id+': resultado agregado incorreto');
+   assert(logs.flatMap(s=>s.wrongQuestionIds).join()===seen[0],id+': erro sem ID correto');
+   console.log('OK: '+id+', '+seen.length+' questões, '+blocks+' blocos, leitura reversível, feedback e registro por ID.');
+ }
+ // Verificação de todos os distratores legados nos dados, inclusive os cartões contextuais.
+ for(const name of ['questoes','questoes-adaptadas','questoes-casan-aocp','questoes-casan-extra','questoes-ima-micro']){
+   const b=JSON.parse(await readFile(resolve(root,'dados/'+name+'.json'),'utf8'));
+   for(const q of b.questions){const labels=q.whyWrong.split(' | ').map(p=>p.slice(0,1).toLowerCase()).sort();const expected=Object.keys(q.options).filter(k=>k!==q.correct).sort();assert(labels.join()===expected.join(),name+': distratores divergentes '+q.id);}
+ }
+ const raw=(await readFile(resolve(root,'assets/cobranca-dados.js'),'utf8')).split('window.ConcursoCobrancaData=')[1].trim().replace(/;$/,'');
+ const cards=JSON.parse(raw);
+ for(const rows of Object.values(cards.cases))for(const q of rows){const labels=q.whyWrong.split(' | ').map(p=>p[0]).sort();assert(labels.join()===Array.from('ABCDE').filter((_,i)=>i!==q.answer).join(),'Cartão sem distratores '+q.n);}
+ console.log('OK: cinco bancos legados e cartões contextuais com justificativas por alternativa.');
  assert(errors.length===0,'Erros JS: '+errors.join('; '));
  console.log('SUCESSO: foco na teoria com prazo curto, faixas de questões e registros separados.');
 }catch(e){failed=true;console.error(e);}
