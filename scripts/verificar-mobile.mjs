@@ -156,6 +156,54 @@ async function captureComponent(page,session,el,path){
  writeFileSync(path,png);
  return {file:path.replace(/^artifacts\//,''),width:w,height:h};
 }
+// RLM mobile: capturar somente a viewport real e compor recortes verticais,
+// sem Page.captureScreenshot(captureBeyondViewport) nem resize. A captura
+// inicial e a análise de overflow/axe já ocorreram com os overlays originais.
+// Esconder apenas barras fixas/sticky externas ao alvo durante a foto isolada;
+// nunca ocultar o conteúdo do alvo. Repor estilos mesmo em caso de falha.
+async function captureViewportTiles(page,el,path){
+ const {PNG}=createRequire(import.meta.url)('pngjs');
+ await bounded(el.evaluate(n=>{
+  if(window.__ceCaptureOverlays)throw Error('Captura anterior não restaurou overlays');
+  const overlays=[...document.body.querySelectorAll('*')].filter(v=>!n.contains(v)&&!v.contains(n)&&['fixed','sticky'].includes(getComputedStyle(v).position));
+  window.__ceCaptureOverlays=overlays.map(v=>({node:v,value:v.style.getPropertyValue('visibility'),priority:v.style.getPropertyPriority('visibility')}));
+  for(const v of overlays)v.style.setProperty('visibility','hidden','important');
+ }),'preparação de captura em faixas');
+ try{
+  const rect=await desktopRect(el,true);
+  const x=Math.floor(rect.x),y=Math.floor(rect.y),w=Math.ceil(rect.x+rect.width)-x,h=Math.ceil(rect.y+rect.height)-y;
+  if(x<0||y<0||w<1||h<1||x+w>rect.viewport)throw Error('Geometria inválida para faixas: '+JSON.stringify(rect));
+  const out=new PNG({width:w,height:h});let offset=0,tiles=0;
+  while(offset<h){
+   const scroll=await bounded(page.evaluate(async target=>{
+    scrollTo({top:target,left:0,behavior:'instant'});
+    for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);
+    return {x:scrollX,y:scrollY,width:innerWidth,height:innerHeight};
+   },y+offset),'rolagem da faixa');
+   if(scroll.x!==0||Math.abs(scroll.y-Math.round(scroll.y))>.01||scroll.width!==rect.viewport)throw Error('Viewport alterada durante a faixa');
+   const a=await desktopRect(el);
+   if(Object.keys(rect).some(k=>Math.abs(rect[k]-a[k])>1))throw Error('Componente mudou antes da faixa');
+   const shot=PNG.sync.read(await page.screenshot({animations:'disabled',timeout:12000,scale:'css'}));
+   const b=await desktopRect(el);
+   if(Object.keys(rect).some(k=>Math.abs(rect[k]-b[k])>1))throw Error('Componente mudou depois da faixa');
+   const screenY=y+offset-Math.round(scroll.y);
+   const rows=Math.min(h-offset,shot.height-screenY);
+   if(shot.width!==scroll.width||shot.height!==scroll.height||screenY<0||rows<1||x+w>shot.width)throw Error('Faixa não cobre o alvo: '+JSON.stringify({screenY,rows,shotWidth:shot.width,shotHeight:shot.height,scroll,rect}));
+   PNG.bitblt(shot,out,x,screenY,w,rows,0,offset);
+   offset+=rows;tiles++;
+  }
+  if(offset!==h||tiles<1)throw Error('Faixas incompletas');
+  const png=PNG.sync.write(out);
+  if(png.readUInt32BE(16)!==w||png.readUInt32BE(20)!==h)throw Error('PNG recomposto inválido');
+  writeFileSync(path,png);
+  return {file:path.replace(/^artifacts\//,''),width:w,height:h,method:'viewport-tiles',tiles};
+ }finally{
+  await bounded(page.evaluate(()=>{
+   for(const {node,value,priority} of window.__ceCaptureOverlays||[]){if(value)node.style.setProperty('visibility',value,priority);else node.style.removeProperty('visibility');}
+   delete window.__ceCaptureOverlays;
+  }),'restauração dos overlays');
+ }
+}
 let assertions = 0;
 function check(ok, message) { assertions++; if (!ok) errors.push(message); }
 try {
@@ -284,7 +332,7 @@ try {
             evidence.captureExpected++;
             try{
               const output='artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png';
-              evidence.captures.push(width===1280?await captureDesktop(page,session,el,output):await captureComponent(page,session,el,output));
+              evidence.captures.push(width===1280?await captureDesktop(page,session,el,output):filename==='aulas/rlm.html'?await captureViewportTiles(page,el,output):await captureComponent(page,session,el,output));
             }catch(e){
               errors.push(file+' '+width+'px: falha ao capturar elemento '+(i+1)+': '+String(e));
             }

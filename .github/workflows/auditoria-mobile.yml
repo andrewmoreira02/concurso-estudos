@@ -44,7 +44,7 @@ jobs:
           node-version: "22"
       - name: Instalar ferramentas de navegador
         run: |
-          npm install --no-save playwright-core playwright axe-core
+          npm install --no-save playwright-core playwright axe-core pngjs@7.0.0
           npx playwright install --with-deps chromium
       - name: Localizar navegador do Playwright
         run: |
