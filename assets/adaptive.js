@@ -315,11 +315,12 @@ function model(){
  const dailyUntouched=exam==='ima'?relevant.filter(l=>l.read===0).length:0;
  function plannedPracticeUnits(lesson,attempted){
   const ids=lesson.question_ids||[],href=lesson.question_href;
+  const excluded=new Set([...attempted,...(lesson.annulled_question_ids||[])]);
   if(!/^aulas\/questoes-[a-z0-9-]+\.html$/.test(href||''))return [];
   const result=[];
   for(let i=0;i<ids.length;){
-   if(attempted.has(ids[i])){i++;continue;}
-   let end=i+1;while(end<ids.length&&end-i<3&&!attempted.has(ids[end]))end++;
+   if(excluded.has(ids[i])){i++;continue;}
+   let end=i+1;while(end<ids.length&&end-i<3&&!excluded.has(ids[end]))end++;
    result.push({type:'practice',id:'practice:'+lesson.id+':'+(i+1)+'-'+end,minutes:(end-i)*3,title:'Questões '+(i+1)+'–'+end,lesson:lesson.title,href:href+'?plano=1&de='+(i+1)+'&ate='+end});
    i=end;
   }

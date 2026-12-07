@@ -14,6 +14,7 @@ for(const l of lessons){
  total+=ids.length;
  if(!ids.length||new Set(ids).size!==ids.length)errors.push(l.id+': questões vazias ou IDs duplicados');
  if(JSON.stringify(l.question_ids)!==JSON.stringify(ids))errors.push(l.id+': question_ids não correspondem ao JSON');
+ if(JSON.stringify(l.annulled_question_ids||[])!==JSON.stringify(q.questions.filter(x=>x.annulled===true).map(x=>x.id)))errors.push(l.id+': IDs anulados divergentes');
  if(l.question_href!==href)errors.push(l.id+': link de questões divergente');
  if(!existsSync(resolve(root,href)))errors.push(l.id+': HTML de questões ausente');
  const entries=Object.values(conf.calendar.special).flatMap(rows=>rows.filter(x=>x.href===href));
