@@ -24,7 +24,10 @@
         "e": "Não por definição."
       },
       "kind": "autoral",
-      "id": "ima-d34-q1"
+      "id": "ima-d34-q1",
+      "section_ids": [
+        "d34-1-1"
+      ]
     },
     {
       "prompt": "Qual característica é típica de GraphQL?",
@@ -44,7 +47,10 @@
         "e": "Autorização é necessária."
       },
       "kind": "autoral",
-      "id": "ima-d34-q2"
+      "id": "ima-d34-q2",
+      "section_ids": [
+        "d34-1-2"
+      ]
     },
     {
       "prompt": "At-least-once implica necessidade de tratar principalmente:",
@@ -64,7 +70,10 @@
         "e": "Não garante ordem global."
       },
       "kind": "autoral",
-      "id": "ima-d34-q3"
+      "id": "ima-d34-q3",
+      "section_ids": [
+        "d34-2-1"
+      ]
     },
     {
       "prompt": "Qual técnica grava mudança e registro do evento na mesma transação local?",
@@ -84,7 +93,10 @@
         "e": "Análise de código."
       },
       "kind": "autoral",
-      "id": "ima-d34-q4"
+      "id": "ima-d34-q4",
+      "section_ids": [
+        "d34-2-2"
+      ]
     },
     {
       "id": "ima-d34-audit-1-v1",
@@ -104,7 +116,10 @@
         "b": "DELETE não é seguro.",
         "c": "PUT e DELETE também são idempotentes.",
         "e": "DELETE tem semântica definida."
-      }
+      },
+      "section_ids": [
+        "d34-1-1"
+      ]
     },
     {
       "id": "ima-d34-audit-2-v1",
@@ -124,7 +139,10 @@
         "c": "Mais campos podem agravar carga.",
         "d": "Cria falha de segurança.",
         "e": "Tipos não causam N+1."
-      }
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
     },
     {
       "id": "ima-d34-audit-3-v1",
@@ -144,7 +162,10 @@
         "b": "TTL não deduplica efeitos.",
         "d": "Fila não elimina reentrega.",
         "e": "Eliminar retry não resolve duplicação."
-      }
+      },
+      "section_ids": [
+        "d34-2-1"
+      ]
     },
     {
       "id": "ima-d34-audit-4-v1",
@@ -164,7 +185,10 @@
         "c": "Logs preservam evidências.",
         "d": "Retry ilimitado pode causar problemas.",
         "e": "Compensação deve ser definida no domínio."
-      }
+      },
+      "section_ids": [
+        "d34-2-2"
+      ]
     },
     {
       "id": "ima-d34-objetivo-1-v1",
@@ -184,7 +208,10 @@
         "b": "Credenciais podem acompanhar requisições.",
         "d": "Armazenamento no servidor é compatível.",
         "e": "Respostas podem variar conforme estado do recurso."
-      }
+      },
+      "section_ids": [
+        "d34-1-1"
+      ]
     },
     {
       "id": "ima-d34-objetivo-2-v1",
@@ -204,7 +231,10 @@
         "b": "Streaming do servidor recebe uma requisição e envia fluxo de respostas.",
         "c": "Streaming do cliente envia fluxo e recebe resposta única.",
         "e": "GraphQL sem subscription não representa o contrato gRPC solicitado."
-      }
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
     },
     {
       "id": "ima-d34-objetivo-3-v1",
@@ -224,7 +254,10 @@
         "c": "A ordem não corresponde às necessidades.",
         "d": "Query não é a operação apropriada para alterações intencionais.",
         "e": "DDL é categoria de comandos SQL."
-      }
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
     },
     {
       "id": "ima-d34-objetivo-4-v1",
@@ -244,7 +277,171 @@
         "b": "Assincronicidade não transforma pedido de ação em fato ocorrido.",
         "c": "A primeira relata fato; a segunda solicita ação.",
         "e": "A ordem está invertida."
-      }
+      },
+      "section_ids": [
+        "d34-2-1"
+      ]
+    },
+    {
+      "id": "ima-d34-complemento-13-v1",
+      "kind": "autoral",
+      "prompt": "Uma API recusa requisição sem credenciais válidas; outra requisição tem identidade autenticada, mas o usuário não possui permissão para acessar o recurso. Quais respostas são adequadas, respectivamente?",
+      "options": {
+        "a": "403 e 401.",
+        "b": "200 e 404.",
+        "c": "401 e 403.",
+        "d": "409 e 201.",
+        "e": "204 e 400."
+      },
+      "correct": "c",
+      "explanation": "401 refere-se à ausência de credenciais válidas; 403 indica recusa de atendimento, inclusive por autorização insuficiente.",
+      "distractors": {
+        "a": "Inverte autenticação e autorização.",
+        "b": "200 indica sucesso; 404 não é a distinção pedida.",
+        "d": "409 indica conflito e 201 criação.",
+        "e": "204 indica sucesso sem corpo e 400 requisição inválida."
+      },
+      "section_ids": [
+        "d34-1-1"
+      ]
+    },
+    {
+      "id": "ima-d34-complemento-14-v1",
+      "kind": "autoral",
+      "prompt": "Uma API HTTP retorna JSON, mas usa apenas uma operação genérica para alterar qualquer estado, sem distinguir recursos ou semântica dos métodos. Qual avaliação é mais adequada?",
+      "options": {
+        "a": "JSON é suficiente para caracterizar REST.",
+        "b": "Usar HTTP ou JSON não garante REST; devem ser observadas suas restrições, inclusive interface uniforme.",
+        "c": "REST proíbe cache.",
+        "d": "REST exige banco relacional.",
+        "e": "REST é sinônimo de RPC."
+      },
+      "correct": "b",
+      "explanation": "REST é estilo arquitetural com restrições, não formato de serialização nem mera escolha de transporte.",
+      "distractors": {
+        "a": "Formato não comprova as restrições.",
+        "c": "Cacheabilidade é uma restrição de REST.",
+        "d": "Não determina tecnologia de armazenamento.",
+        "e": "RPC e REST representam estilos distintos."
+      },
+      "section_ids": [
+        "d34-1-1"
+      ]
+    },
+    {
+      "id": "ima-d34-complemento-15-v1",
+      "kind": "autoral",
+      "prompt": "Um cliente GraphQL solicita um campo sensível por relação aninhada, embora o endpoint principal exija login. Qual controle ainda é necessário?",
+      "options": {
+        "a": "Desabilitar o schema tipado.",
+        "b": "Confiar no fato de que o cliente escolheu os campos.",
+        "c": "Limitar a consulta a HTTP/2.",
+        "d": "Autorizar o acesso ao recurso e aos campos sensíveis no servidor e controlar o custo da consulta.",
+        "e": "Retornar todos os campos e deixar a proteção a cargo do frontend."
+      },
+      "correct": "d",
+      "explanation": "Autenticação no endpoint não garante autorização de cada recurso; validação de permissões e custo é necessária no servidor.",
+      "distractors": {
+        "a": "Tipos não impedem acesso indevido.",
+        "b": "Escolha do cliente não confere permissão.",
+        "c": "Versão HTTP não resolve autorização.",
+        "e": "O frontend não é fronteira confiável de segurança."
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
+    },
+    {
+      "id": "ima-d34-complemento-16-v1",
+      "kind": "autoral",
+      "prompt": "Um evento de licença deve acionar auditoria e notificação independentemente. Qual desenho evita que os dois serviços concorram pela mesma unidade de trabalho?",
+      "options": {
+        "a": "Assinaturas independentes do mesmo tópico, conforme garantias de entrega configuradas.",
+        "b": "Uma fila concorrente única para ambos, esperando duplicação obrigatória.",
+        "c": "Ack antes de receber a mensagem.",
+        "d": "Remover o broker e presumir entrega.",
+        "e": "Usar exclusivamente uma DLQ para mensagens normais."
+      },
+      "correct": "a",
+      "explanation": "Pub/sub com assinaturas independentes permite que cada serviço receba o evento; uma fila concorrente distribui trabalho entre consumidores.",
+      "distractors": {
+        "b": "Fila concorrente não garante entrega a cada consumidor.",
+        "c": "Ack não substitui a topologia de entrega.",
+        "d": "Remover transporte não assegura entrega.",
+        "e": "DLQ trata exceções de processamento, não o fluxo normal."
+      },
+      "section_ids": [
+        "d34-2-1"
+      ]
+    },
+    {
+      "id": "ima-d34-complemento-17-v1",
+      "kind": "autoral",
+      "prompt": "Uma mensagem inválida falha repetidamente e impede o processamento útil. Qual estratégia é mais adequada?",
+      "options": {
+        "a": "Repetir indefinidamente sem atraso.",
+        "b": "Confirmar todas as mensagens antes de processar.",
+        "c": "Enviar a mensagem à DLQ após tentativas limitadas, registrar a causa e tratar a recuperação.",
+        "d": "Excluir todo o tópico.",
+        "e": "Aumentar o número de tentativas sem monitoramento."
+      },
+      "correct": "c",
+      "explanation": "DLQ isola mensagens problemáticas para diagnóstico e eventual reprocessamento; tentativas limitadas evitam sobrecarga.",
+      "distractors": {
+        "a": "Retry infinito amplia falhas.",
+        "b": "Ack antecipado pode perder efeitos.",
+        "d": "Excluir tópico elimina outros dados.",
+        "e": "Mais tentativas sem limites e diagnóstico não resolvem a causa."
+      },
+      "section_ids": [
+        "d34-2-1"
+      ]
+    },
+    {
+      "id": "ima-d34-complemento-18-v1",
+      "kind": "autoral",
+      "prompt": "Uma projeção de leitura está temporariamente desatualizada após alteração no serviço de origem. Em que sentido o sistema pode oferecer consistência eventual?",
+      "options": {
+        "a": "Todas as leituras precisam retornar imediatamente a nova versão.",
+        "b": "Não existe necessidade de aplicar eventos pendentes.",
+        "c": "Dados podem divergir arbitrariamente para sempre.",
+        "d": "Se cessarem alterações e as atualizações forem entregues e processadas, as réplicas ou projeções convergem.",
+        "e": "O modelo elimina a necessidade de tratamento de falhas."
+      },
+      "correct": "d",
+      "explanation": "Consistência eventual caracteriza convergência sob hipóteses de entrega e progresso, não sincronização instantânea.",
+      "distractors": {
+        "a": "Descreve uma exigência mais forte.",
+        "b": "Eventos ainda precisam ser processados.",
+        "c": "Divergência permanente contraria convergência.",
+        "e": "Falhas podem atrasar ou impedir convergência."
+      },
+      "section_ids": [
+        "d34-2-2"
+      ]
+    },
+    {
+      "id": "ima-d34-complemento-19-v1",
+      "kind": "autoral",
+      "prompt": "Um publicador envia um evento registrado na outbox e falha antes de marcar o envio. Qual proteção completa o desenho?",
+      "options": {
+        "a": "Considerar que a outbox garante exatamente uma publicação.",
+        "b": "Usar identificação de evento e deduplicação ou efeito idempotente no consumidor.",
+        "c": "Apagar o registro antes do envio.",
+        "d": "Desativar persistência de eventos.",
+        "e": "Converter o fluxo em transação distribuída obrigatória."
+      },
+      "correct": "b",
+      "explanation": "A outbox resolve a atomicidade da alteração local e registro de evento, mas reenvios são possíveis. Consumidor deve tratar duplicatas.",
+      "distractors": {
+        "a": "Envio e marcação podem não ser atômicos.",
+        "c": "Apagar antes de enviar pode perder evento.",
+        "d": "Persistência é parte da solução.",
+        "e": "Outbox não exige transação distribuída global."
+      },
+      "section_ids": [
+        "d34-2-2"
+      ]
     }
   ]
 }

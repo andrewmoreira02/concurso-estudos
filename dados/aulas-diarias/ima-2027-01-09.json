@@ -82,6 +82,14 @@
                   "text": "Stateless em REST exige informação necessária em cada requisição; não proíbe estado persistido de recursos. Cacheabilidade e sistema em camadas também são restrições REST."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Interface uniforme e respostas HTTP",
+              "paragraphs": [
+                "A interface uniforme REST envolve identificação de recursos, manipulação por representações, mensagens autodescritivas e hipermídia orientando transições. Uma representação JSON não é o próprio recurso. Respostas explicitam cacheabilidade; camadas intermediárias podem intermediar comunicação.",
+                "401 indica falta de credenciais de autenticação válidas e exige um desafio WWW-Authenticate; 403 significa que o servidor entendeu a solicitação mas recusa atendê-la. 409 indica conflito com o estado atual do recurso. 201 indica criação; 204 indica sucesso sem conteúdo de resposta."
+              ]
             }
           ]
         },
@@ -149,6 +157,13 @@
                   "term": "Aplicação em prova",
                   "text": "GraphQL pode ter N+1 em resolvers. Batching e cache por requisição podem reduzir consultas repetidas, respeitando autorização. gRPC permite streaming bidirecional conforme contrato."
                 }
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Custo e controle de acesso",
+              "paragraphs": [
+                "GraphQL permite selecionar campos, mas o servidor precisa aplicar autorização a recursos e operações, inclusive em resolvers aninhados. Limites de complexidade e profundidade mitigam consultas excessivas. gRPC usa contrato de serviços e mensagens, com modalidades unária, streaming de cliente, de servidor ou bidirecional; a evolução do contrato deve preservar compatibilidade."
               ]
             }
           ]
@@ -223,6 +238,13 @@
                   "text": "Assinaturas pub/sub independentes recebem entregas conforme configuração; consumidores de uma mesma fila competem por trabalho. Ack após efeito persistido pode ainda ocasionar reentrega."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Entrega, assinaturas e falhas",
+              "paragraphs": [
+                "Em uma fila com consumidores concorrentes, uma unidade de trabalho é distribuída segundo a política do broker, mas pode ser reentregue. Em pub/sub, assinaturas independentes podem receber a mesma publicação. Dead-letter queue permite inspecionar mensagens que não foram processadas após a política de tentativas, sem descartá-las silenciosamente."
+              ]
             }
           ]
         },
@@ -265,6 +287,13 @@
                   "text": "Outbox torna atômicos alteração local e registro de evento, não envio ao broker. Saga combina transações locais e compensações explícitas, que podem falhar e demandar tratamento."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Consistência e recuperação",
+              "paragraphs": [
+                "Consistência eventual permite divergência temporária entre projeções; espera-se convergência quando cessam atualizações e o sistema opera sob as hipóteses de entrega e processamento. Outbox não elimina duplicatas, pois publicação e registro de envio não são necessariamente atômicos entre banco e broker. Compensações de saga são operações de negócio que podem exigir novas tentativas ou intervenção."
+              ]
             }
           ]
         }
@@ -295,7 +324,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questionário diário — 19 questões autorais",
       "href": "questoes-ima-2027-01-09.html"
     }
   ]
