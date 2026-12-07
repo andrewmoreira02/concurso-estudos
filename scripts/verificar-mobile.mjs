@@ -34,7 +34,9 @@ const pages = [...new Set([
   'aulas/questoes-micro-ima.html?u='+encodeURIComponent(unit.id)
  ])
 ])].sort();
-const widths=[320,360,390,430,768,1280];
+const allWidths=[320,360,390,430,768,1280];
+const widths=process.env.CE_AUDIT_WIDTHS?process.env.CE_AUDIT_WIDTHS.split(',').map(Number):allWidths;
+if(!widths.length||new Set(widths).size!==widths.length||widths.some(w=>!allWidths.includes(w)))throw Error('Larguras de auditoria inválidas');
 const capture=process.env.CE_MOBILE_CAPTURE!=='0';
 const errors=[];
 const results=[];
@@ -110,6 +112,7 @@ async function captureComponent(page,session,el,path){
  const after=await el.evaluate(n=>{const b=n.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,width:b.width,height:b.height,viewport:innerWidth}});
  if(Object.keys(rect).some(k=>Math.abs(rect[k]-after[k])>1))throw Error('Geometria alterada durante a captura');
  writeFileSync(path,png);
+ return {file:path.replace(/^artifacts\//,''),width:w,height:h};
 }
 let assertions = 0;
 function check(ok, message) { assertions++; if (!ok) errors.push(message); }
@@ -216,12 +219,17 @@ try {
         for(const v of accessibility.violations)errors.push(file+' '+width+'px: acessibilidade '+v.id+' ('+v.nodes.length+' ocorrências) '+JSON.stringify(v.nodes.slice(0,3)));
         console.log('AXE '+width+'px '+file+' · violações='+accessibility.violations.length+' · análise manual='+accessibility.incomplete.length);
       }
-      results.push({file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims,accessibility});
+      const evidence={file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims,accessibility,captures:[],captureExpected:0};results.push(evidence);
 
       // Capturas de página nas seis larguras; componentes em 320/390/1280.
       // Não equivalem à inspeção manual. A navegação e axe são testados antes destas mudanças temporárias.
       const slug=file.replace(/[^a-z0-9-]+/gi,'_');
-      if(capture)await page.screenshot({path:'artifacts/mobile/'+width+'-'+slug+'.png',animations:'disabled'});
+      if(capture){
+        const file='mobile/'+width+'-'+slug+'.png';
+        evidence.captureExpected++;
+        const png=await page.screenshot({path:'artifacts/'+file,animations:'disabled'});
+        evidence.captures.push({file,width:png.readUInt32BE(16),height:png.readUInt32BE(20)});
+      }
       if(capture&&(width===320 || width===390 || width===1280)){
         const visual=page.locator('.ce-visual-example,.ce-visual,.ce-vd-mobile,.ce-mobile-table-cards,.diagram,.table-scroll,.tablewrap,.table-wrap,.nl-table-wrap,pre,.formula,.ce-formula-card,.ce-fraction-formula,.teaching-figure,.uml-symbol-card,main svg[role="img"],main img,main table');
         const handles=await visual.elementHandles();
@@ -231,8 +239,9 @@ try {
           for(let i=0;i<handles.length;i++){
             const el=handles[i];
             if(!(await el.isVisible()))continue;
+            evidence.captureExpected++;
             try{
-              await captureComponent(page,session,el,'artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png');
+              evidence.captures.push(await captureComponent(page,session,el,'artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png'));
             }catch(e){
               errors.push(file+' '+width+'px: falha ao capturar elemento '+(i+1)+': '+String(e));
             }
@@ -247,10 +256,14 @@ try {
       for(const bad of dims.internals)errors.push(file+' '+width+'px: overflow interno '+JSON.stringify(bad));
       for(const bad of dims.outside)errors.push(file+' '+width+'px: conteúdo fora da viewport '+JSON.stringify(bad));
       if(capture&&filename==='aulas/legislacao-casan-20-11.html' && (width===320||width===390)){
-        await page.locator('#leg-1-1 .ce-visual-example').screenshot({
-          path:'artifacts/mobile/legislacao-1-1-'+width+'.png',animations:'disabled'
+        evidence.captureExpected++;
+        const filename='mobile/legislacao-1-1-'+width+'.png';
+        const png=await page.locator('#leg-1-1 .ce-visual-example').screenshot({
+          path:'artifacts/'+filename,animations:'disabled'
         });
+        evidence.captures.push({file:filename,width:png.readUInt32BE(16),height:png.readUInt32BE(20)});
       }
+      if(capture)check(evidence.captures.length===evidence.captureExpected,file+' '+width+'px: evidência visual incompleta');
       check(dims.viewport === width, file + ' viewport inesperado: ' + JSON.stringify(dims));
       check(dims.htmlWidth <= width + 2, file + ' possui rolagem horizontal geral em ' + width + 'px: ' + JSON.stringify(dims));
       check(dims.bodyWidth <= width + 2, file + ' body ultrapassa ' + width + 'px: ' + JSON.stringify(dims));

@@ -10,6 +10,7 @@ on:
       - "dados/**"
       - "!dados/auditoria-aulas.json"
       - "scripts/verificar-mobile.mjs"
+      - "scripts/consolidar-auditoria-mobile.mjs"
       - ".github/workflows/auditoria-mobile.yml"
   pull_request:
     paths:
@@ -19,6 +20,8 @@ on:
       - "dados/**"
       - "!dados/auditoria-aulas.json"
       - "scripts/verificar-mobile.mjs"
+      - "scripts/consolidar-auditoria-mobile.mjs"
+      - ".github/workflows/auditoria-mobile.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,7 +30,11 @@ permissions:
 jobs:
   auditar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 360, 390, 430, 768, 1280]
     steps:
       - name: Obter arquivos do site
         uses: actions/checkout@v4
@@ -44,15 +51,43 @@ jobs:
           BROWSER="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -print -quit)"
           test -n "$BROWSER" || { echo "Navegador nao encontrado"; exit 1; }
           echo "CHROME_BIN=$BROWSER" >> "$GITHUB_ENV"
-      - name: Auditar todos os HTMLs e variantes IMA em seis larguras
+      - name: Auditar todos os HTMLs e variantes IMA na largura selecionada
         env:
           CE_AUDIT_AXE: '1'
+          CE_AUDIT_WIDTHS: ${{ matrix.width }}
         run: node scripts/verificar-mobile.mjs
       - name: Guardar relatorio e capturas para inspecao visual
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          name: auditoria-mobile-${{ matrix.width }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
+
+  consolidar:
+    if: always()
+    needs: auditar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: auditoria-mobile-*
+          path: shards
+      - name: Consolidar seis larguras e validar evidências
+        env:
+          CE_MATRIX_RESULT: ${{ needs.auditar.result }}
+        run: node scripts/consolidar-auditoria-mobile.mjs
+      - name: Guardar relatório e capturas consolidados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
           name: auditoria-mobile
           path: artifacts/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
