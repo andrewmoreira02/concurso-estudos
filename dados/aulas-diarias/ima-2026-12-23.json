@@ -25,7 +25,23 @@
               "type": "text",
               "paragraphs": [
                 "Dado é registro bruto; informação é dado contextualizado; conhecimento articula informação, experiência e compreensão para agir; inteligência implica análise orientada à decisão. Não são apenas níveis de tamanho de arquivo.",
-                "Conhecimento tácito está ligado à experiência e habilidade prática e pode ser difícil de formalizar. Explícito pode ser registrado e compartilhado em documentos, regras e procedimentos. A organização aprende quando transforma experiência em práticas reutilizáveis e avalia resultados."
+                "Conhecimento tácito está ligado à experiência e habilidade prática e pode ser difícil de formalizar. Explícito pode ser registrado e compartilhado em documentos, regras e procedimentos. A organização aprende quando transforma experiência em práticas reutilizáveis e avalia resultados.",
+                {
+                  "term": "Dado",
+                  "text": "Registro elementar ainda sem interpretação suficiente, por exemplo, 12 minutos."
+                },
+                {
+                  "term": "Informação",
+                  "text": "Dado situado em contexto: 12 minutos foi a demora média do atendimento de ontem."
+                },
+                {
+                  "term": "Conhecimento",
+                  "text": "Compreensão que permite agir: identificar por diagnóstico que a fila se acumula no ponto de validação e conhecer uma solução."
+                },
+                {
+                  "term": "Inteligência",
+                  "text": "Aplicação de análise e conhecimento à decisão: comparar intervenções e riscos e medir resultados. A passagem não é automática; qualidade, contexto e validação são necessários."
+                }
               ]
             },
             {
@@ -57,7 +73,23 @@
               "type": "text",
               "paragraphs": [
                 "Modelo SECI descreve conversões entre conhecimento tácito e explícito. Socialização: tácito para tácito, por prática compartilhada. Externalização: tácito para explícito, por explicitação de procedimentos. Combinação: explícito para explícito, organizando documentos. Internalização: explícito para tácito, por prática.",
-                "A espiral enfatiza que conversões ocorrem entre pessoas, grupos e organização; não é sequência rígida que termina para sempre. Revisão e feedback sustentam aprendizado. Cultura de confiança e registro acessível favorecem compartilhamento."
+                "A espiral enfatiza que conversões ocorrem entre pessoas, grupos e organização; não é sequência rígida que termina para sempre. Revisão e feedback sustentam aprendizado. Cultura de confiança e registro acessível favorecem compartilhamento.",
+                {
+                  "term": "Socialização",
+                  "text": "Aprender uma habilidade observando e praticando com um especialista, mesmo antes de registrar o procedimento."
+                },
+                {
+                  "term": "Externalização",
+                  "text": "Transformar o saber prático em guia, modelo ou explicação explícita."
+                },
+                {
+                  "term": "Combinação",
+                  "text": "Cruzar documentos, classificá-los e integrá-los em um manual consolidado."
+                },
+                {
+                  "term": "Internalização",
+                  "text": "Executar o guia em ambiente de teste até incorporar a habilidade. Apenas baixar ou ler o documento não demonstra internalização."
+                }
               ]
             },
             {
@@ -122,7 +154,23 @@
               "paragraphs": [
                 "Taxonomia classifica termos em hierarquias ou categorias. Ontologia representa conceitos e relações semânticas explícitas, podendo permitir inferências. Metadados descrevem recurso, proprietário, data, versão e classificação; indexação melhora recuperação. Vocabulário controlado evita variações desnecessárias.",
                 "Portais e intranets organizam acesso; wikis permitem edição colaborativa; repositórios preservam documentos e versões; comunidades de prática compartilham experiência. Gestão do conhecimento inclui criar, organizar, compartilhar, aplicar e revisar, não só armazenar.",
-                "Documentação precisa de proprietário, data de revisão, trilha de alterações, permissões e descarte. Conteúdo sensível deve ser acessível apenas quando autorizado."
+                "Documentação precisa de proprietário, data de revisão, trilha de alterações, permissões e descarte. Conteúdo sensível deve ser acessível apenas quando autorizado.",
+                {
+                  "term": "Taxonomia",
+                  "text": "Organiza termos por categorias, como processos > fiscalização > vistoria."
+                },
+                {
+                  "term": "Ontologia",
+                  "text": "Representa relações semânticas, como uma vistoria que verifica uma licença e produz um relatório. Pode permitir inferência quando as regras são formalizadas."
+                },
+                {
+                  "term": "Metadados",
+                  "text": "Descrevem autor, versão, revisão e classificação; ajudam na busca e na governança, mas não substituem autorização."
+                },
+                {
+                  "term": "Versionamento",
+                  "text": "Mantém histórico e permite comparar versões. Indicar qual versão está vigente; edição colaborativa não dispensa revisão e responsabilidade."
+                }
               ]
             },
             {
@@ -155,7 +203,19 @@
               "paragraphs": [
                 "Ética profissional exige honestidade, competência, respeito, responsabilidade, confidencialidade e atenção ao interesse público. No serviço público, decisões devem seguir finalidade institucional e critérios impessoais; interesse particular não deve orientar tratamento privilegiado.",
                 "Conflito de interesses exige identificar, comunicar e tratar situações conforme regras aplicáveis. Não divulgar dados por conveniência; use canais oficiais e registre justificativas. Relações de trabalho exigem escuta, comunicação clara, cooperação e respeito à diversidade.",
-                "Incidentes e erros devem ser comunicados pelos canais definidos, evitando ocultação e atribuição precipitada de culpa. Responsabilidade técnica inclui documentação e reconhecimento de limites."
+                "Incidentes e erros devem ser comunicados pelos canais definidos, evitando ocultação e atribuição precipitada de culpa. Responsabilidade técnica inclui documentação e reconhecimento de limites.",
+                {
+                  "term": "Responsabilidade profissional",
+                  "text": "Relatar um erro com evidências e registrar medidas de contenção, em vez de esconder a falha."
+                },
+                {
+                  "term": "Cooperação com segurança",
+                  "text": "Ajudar um colega a obter autorização formal sem compartilhar credenciais. Acesso tecnicamente possível não equivale a acesso autorizado."
+                },
+                {
+                  "term": "Comunicação respeitosa",
+                  "text": "Descrever o problema, ouvir explicações e acordar responsabilidades e prazos, evitando ataques pessoais e julgamentos sem evidência."
+                }
               ]
             },
             {

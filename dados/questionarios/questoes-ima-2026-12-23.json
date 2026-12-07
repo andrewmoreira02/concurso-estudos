@@ -85,6 +85,106 @@
       },
       "kind": "autoral",
       "id": "ima-d21-q4"
+    },
+    {
+      "prompt": "Uma equipe registra o tempo de cada atendimento. Um relatório mostra média de 12 minutos por turno. O diagnóstico validado identifica a etapa que causa atraso. Qual sequência classifica as três entregas?",
+      "options": {
+        "a": "Conhecimento, dado, informação",
+        "b": "Dado, informação, conhecimento",
+        "c": "Informação, inteligência, dado",
+        "d": "Inteligência, conhecimento, dado",
+        "e": "Dado, conhecimento, informação"
+      },
+      "correct": "b",
+      "explanation": "Registros isolados são dados; média contextualizada é informação; diagnóstico validado e compreendido permite agir, constituindo conhecimento.",
+      "distractors": {
+        "a": "O primeiro registro ainda não foi interpretado.",
+        "c": "A média contextualizada é informação e o diagnóstico não é dado bruto.",
+        "d": "O registro não constitui decisão estratégica.",
+        "e": "A média por si só não fornece compreensão da causa."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d21-1-v1"
+    },
+    {
+      "prompt": "Um gestor usa o diagnóstico de atrasos, simula duas intervenções e escolhe a que reduz o risco e a espera. Qual conceito melhor descreve a etapa?",
+      "options": {
+        "a": "Indexação",
+        "b": "Dado bruto",
+        "c": "Taxonomia",
+        "d": "Inteligência orientada à decisão",
+        "e": "Mera coleta"
+      },
+      "correct": "d",
+      "explanation": "Integra conhecimento, análise de alternativas e decisão orientada a resultado.",
+      "distractors": {
+        "a": "Indexação recupera registros, não escolhe intervenções.",
+        "b": "Os registros já foram analisados.",
+        "c": "Taxonomia classifica conceitos.",
+        "e": "A escolha usa evidências, não apenas coleta."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d21-2-v1"
+    },
+    {
+      "prompt": "Um novato utiliza um guia formal de atendimento em exercícios práticos até dominar o procedimento sem consultá-lo. No SECI, qual conversão predomina?",
+      "options": {
+        "a": "Internalização",
+        "b": "Externalização",
+        "c": "Combinação",
+        "d": "Socialização",
+        "e": "Classificação taxonômica"
+      },
+      "correct": "a",
+      "explanation": "O saber explícito do guia é incorporado como habilidade tácita por meio da prática.",
+      "distractors": {
+        "b": "Externalização transforma tácito em explícito.",
+        "c": "Combinação integra fontes explícitas.",
+        "d": "Socialização compartilha saber tácito por experiência entre pessoas.",
+        "e": "Taxonomia não é uma conversão SECI."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d21-3-v1"
+    },
+    {
+      "prompt": "Uma intranet precisa indicar a versão vigente dos procedimentos, distinguir assuntos e permitir busca por autor. Qual arranjo atende aos três objetivos?",
+      "options": {
+        "a": "Apagar versões e ordenar pelo tamanho",
+        "b": "Usar apenas lista cronológica",
+        "c": "Versionamento com indicação de vigência, taxonomia e metadados de autoria",
+        "d": "Adotar ontologia sem metadados nem controle de versões",
+        "e": "Permitir edição anônima sem trilha"
+      },
+      "correct": "c",
+      "explanation": "Versionamento e vigência controlam o estado; taxonomia organiza assuntos; metadados de autoria permitem busca e responsabilização.",
+      "distractors": {
+        "a": "Eliminar histórico compromete rastreabilidade.",
+        "b": "Cronologia não classifica assunto nem assegura autoria.",
+        "d": "Ontologia sozinha não garante controle de versão ou autoria.",
+        "e": "Ausência de trilha prejudica governança."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d21-4-v1"
+    },
+    {
+      "prompt": "Um analista percebe que seu erro de configuração expôs registros a um grupo indevido. Qual conduta profissional é mais adequada?",
+      "options": {
+        "a": "Apagar logs e corrigir silenciosamente",
+        "b": "Atribuir culpa a outro setor antes da análise",
+        "c": "Compartilhar a base inteira para colegas avaliarem",
+        "d": "Esperar uma reclamação para agir",
+        "e": "Conter a exposição dentro de sua competência, preservar evidências e comunicar pelo fluxo de incidentes"
+      },
+      "correct": "e",
+      "explanation": "A atuação responsável combina contenção, rastreabilidade, comunicação formal e respeito às atribuições. Não se deve ampliar a exposição.",
+      "distractors": {
+        "a": "Apagar logs compromete a apuração.",
+        "b": "Atribuição sem evidência é inadequada.",
+        "c": "Amplia acesso sem necessidade.",
+        "d": "O atraso pode agravar danos."
+      },
+      "kind": "autoral",
+      "id": "ima-audit-d21-5-v1"
     }
   ]
 }
