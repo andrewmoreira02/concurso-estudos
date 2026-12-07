@@ -7,7 +7,8 @@ on:
       - "*.html"
       - "aulas/**"
       - "assets/**"
-      - "dados/microaulas-ima.json"
+      - "dados/**"
+      - "!dados/auditoria-aulas.json"
       - "scripts/verificar-mobile.mjs"
       - ".github/workflows/auditoria-mobile.yml"
   pull_request:
@@ -15,7 +16,8 @@ on:
       - "*.html"
       - "aulas/**"
       - "assets/**"
-      - "dados/microaulas-ima.json"
+      - "dados/**"
+      - "!dados/auditoria-aulas.json"
       - "scripts/verificar-mobile.mjs"
   workflow_dispatch:
 
@@ -25,7 +27,7 @@ permissions:
 jobs:
   auditar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Obter arquivos do site
         uses: actions/checkout@v4
@@ -35,14 +37,16 @@ jobs:
           node-version: "22"
       - name: Instalar ferramentas de navegador
         run: |
-          npm install --no-save playwright-core playwright
+          npm install --no-save playwright-core playwright axe-core
           npx playwright install --with-deps chromium
       - name: Localizar navegador do Playwright
         run: |
           BROWSER="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -print -quit)"
           test -n "$BROWSER" || { echo "Navegador nao encontrado"; exit 1; }
           echo "CHROME_BIN=$BROWSER" >> "$GITHUB_ENV"
-      - name: Auditar todos os HTMLs e variantes IMA em cinco larguras
+      - name: Auditar todos os HTMLs e variantes IMA em seis larguras
+        env:
+          CE_AUDIT_AXE: '1'
         run: node scripts/verificar-mobile.mjs
       - name: Guardar relatorio e capturas para inspecao visual
         if: always()

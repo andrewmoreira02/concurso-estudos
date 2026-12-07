@@ -62,3 +62,230 @@
 2. Inspecionar manualmente as figuras e relações semânticas (RLM: 14 SVGs; Engenharia: 15 SVGs; Português: 12 tabelas), testar 1.1 de Legislação em 320 e 390 px e verificar componentes dinâmicos das microaulas.
 3. Corrigir falhas apontadas, reexecutar após mudanças de SHA e testar controles **Lido**, navegação, backup, questões e acessibilidade.
 4. Verificar implantação GitHub Pages separadamente. Não fechar a issue #2 antes da inspeção visual e da cobertura de todos os HTMLs realmente encontrados pelo script.
+
+
+## 07/12/2026 — Evidência automatizada por URL (revisão histórica)
+
+- Revisão testada: `a46f12419c50795f533feeca7ffb15d68fa46593`. [CI de auditoria](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47825740231), job 146651510335: sucesso, 2.789 verificações, 850 análises, 170 URLs (120 HTMLs e 50 variantes). [Artefato com relatório por página e capturas](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47825740231/artifacts/16061483542) (não inspecionado visualmente nesta sessão). [Deploy anterior bem-sucedido da mesma revisão](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47825738447).
+- Fonte da tabela: linhas AUDITADO dos logs do job, agrupadas por URL, e SHA de cada HTML da árvore exata do commit. Cada linha comprova apenas as cinco larguras no teste anterior; não comprova acessibilidade, legibilidade, interações abertas nem revisão visual. Nenhum arquivo recebe aceite definitivo. Comparação inicial com main mostrou somente mudanças no registro de reservas; revalidar a revisão atual após qualquer integração concorrente.
+- Ampliação: desktop 1280 px (viewport desktop em Chromium), enumeração recursiva em aulas/, geometria de conteúdo além de scrollWidth (inclusive corte), sem limite de 80 achados nem 30 capturas por página, registro de revisão, axe-core em 320/1280 como diagnóstico, captura de componentes ampliada. Resultados da nova execução ainda não comprovados. Acessibilidade e captura não equivalem a inspeção manual; axe não cobre todos os critérios WCAG. Issue #2 permanece aberta.
+- Dependências diretas por URL estão no JSON do artefato anterior; não foram extraídas nesta sessão. Para rastreabilidade conservadora, segue o manifesto completo de assets CSS/JS/SVG da revisão testada; mudança de qualquer dependência relevante exige nova validação. Dados dinâmicos também devem ser comparados com a revisão testada.
+
+| URL | SHA HTML | Larguras comprovadas (px) | Overflow interno pelo teste anterior | Estado |
+|---|---|---|---|---|
+| `aulas.html` | `59f2f20cfe0f08f683ae2926d95d1cb9bca6a839` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/administracao-publica-ima.html` | `785b95faf9ceb3e180718e8f79e3efcb643116f0` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/algoritmos-oo.html` | `214672fec547ede491f83e424ef1b0617741432a` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/banco-dados.html` | `25890147addf373ca2ca3d075ca356d4b58758cc` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/engenharia-qualidade.html` | `cc6169c9a4ccaa9060d9101f688355bac0ce7ead` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-11-24.html` | `329a850b1ee87f602d77d49e83e8006387689950` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-11-25.html` | `c5a310fcbdf3149252c5dbe73dc68ae933984731` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-11-26.html` | `dc3302ef692a3942df55cf8ffc34a70b000dd286` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-11-27.html` | `e4fda284650462659b429be5d1a661916ebb0e14` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-11-28.html` | `f3e587ff463f494408d72129a97c1cb1d951bc78` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-11-29.html` | `60e5774b1c781bfd6058096c70b0492238c6e0ca` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-07.html` | `db078e0319e91465529f4fa1d67d22b65d5ad9da` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-08.html` | `cd8e98e75b91a6c376f440ded4b7f49a677f60d3` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-09.html` | `de36b89d1cd435224b30fb47f19317dabeed04ec` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-10.html` | `6eeff38d46ba2d558507c48ae6298365becbe826` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-11.html` | `7c371eb2a27bb9a7474dba65395989dfb82e0d56` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-12.html` | `18f4c240eca407d13a39dba5f24ce16ce13f9756` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-14.html` | `6bbcc17b02aa4fd5b92f4012009a698273153b12` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-15.html` | `5aced0b3601474d0c12346e53b687cc83d6b96e1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-16.html` | `5ac5b7c459370296c6290b874d505fce2b935b60` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-17.html` | `c732f532ce85b2fc34313b020c473113220d91d1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-18.html` | `4b14c872784d3b3fe251d6032787f0405bc71cfd` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-19.html` | `1f3c96ad716a2d308e8f9bb384e9718e2024370d` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-21.html` | `05cc565deff90c45911d4226b59f099f1beb1e1d` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-22.html` | `1a2037229d8d34824f995020e5660c75c8549bf6` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-23.html` | `7b0b990163ccf772eef7abadbe4e76f98b612f1b` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-24.html` | `4fe7a4ac8ce334ea5eca9d9e9ea8eba5d0d15ed7` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-26.html` | `643347b2565ede67ba70c09bb92110dca77c30a0` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-28.html` | `758cfb719bebeebe12cd16410373a11c937c789a` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-29.html` | `27cd97081e1cf9b892333151969be089cc52a23f` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-30.html` | `fc8babd47b3300f8ae44ab46cd846d9fadc64405` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2026-12-31.html` | `400e424ca0760182b1edc08da1124f314db876ce` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-02.html` | `1e10ed1165b68ebbbe525ddee953151af448a6b7` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-04.html` | `3340e7ba85ec4da5e9e960437812ca73fc2e34e4` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-05.html` | `1ee44dec09ad2203406846d818dbfa52b07a6f45` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-06.html` | `dc515b71a1aa7ae13f0e17327d9a38c73066b357` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-07.html` | `df1560772ba0138f1efb9eb04244fb3386d7a91b` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-08.html` | `55a05b59bda85d4744ba2f794ce976f076448d65` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-09.html` | `df085b6f38450c3f35a21aa311ee3a7c0bfc8477` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-11.html` | `57a0b219d345bc1b2402c591316eaba3036eae28` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-12.html` | `3e445b5104c5ab4e342a656c0dbace01c453050c` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-13.html` | `da0beec9f3713c54ca46d4dc94d86fbffc246777` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-14.html` | `826445255483efd168804cc377751f1caaa12f65` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-15.html` | `103bee004d1e27e2e83f33867f656640696ee76c` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-16.html` | `71578edb60e5cf8fbab945197ad3be673ed9901b` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-18.html` | `5be9fae9ba44e384e0a710f857cd63499ceeefae` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-19.html` | `268885f7cc5e4149a27e48362863777b9198c186` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/ima-2027-01-20.html` | `04cc362afa0a7117421813dc7597940c338320ee` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/legislacao-ambiental-ima.html` | `ecd022e824ead05bb56da1607381737d5e50cbd1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/legislacao-casan-20-11.html` | `7ea16cfeda37ce19b060b98e309dcfb1b5d69d90` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-1-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-1-2` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-1-3` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-2-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-2-2` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-2-3` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-3-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-3-2` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-adm-3-3` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-alg-1-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-alg-2-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-bd-1-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-bd-2-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-bd-3-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-1-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-1-2` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-1-3` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-2-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-2-2` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-2-3` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-3-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-3-2` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-la-3-3` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-seg-1-2` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/microaula-ima.html?u=ima-seg-2-1` | `d4bd1416426f437023e04d3666d19924fef4e578` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/portugues-casan-19-11.html` | `384dbc235af5fcd9e2b605d228b997d72a450747` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-algoritmos-casan.html` | `6a71a3e1b5d7735c7bc3fcd3422c36f2f1ea13cf` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-banco-dados-casan.html` | `24f6b209cee38cd0423e302c8a090bb96feadbaf` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-casan-21-11.html` | `c3f96c1c4fdf0fe18a4cd28d5f756985f2b4c810` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-engenharia-casan.html` | `a87e80d7040e3f14bf88ad342185daa9f4a79e70` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-extra-fundamentos-casan.html` | `d7e281c16b5c4a7740eecdd86afe9951a3323a4d` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-extra-lacunas-casan.html` | `06d7e9f4e34285bf937d289061906707ebeaac5a` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-extra-processos-casan.html` | `604871a9b623ae62449936db25134f228bc57bc0` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-extra-revisao-casan.html` | `091f58f50f1df033b64076eb8ff4c14e00f5dd1b` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-extra-web-legado-casan.html` | `da3cc01d70d06721300c4f7988a174f268704b6f` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-11-24.html` | `cfa5a991e152c4a5f81e3f9b3a95d832ea7f6ccf` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-11-25.html` | `e19e4a0a5ed7607fa4ad4555746276f6ee8180e3` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-11-26.html` | `0de35bf230b31e9f0adb200144e60295cb327280` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-11-27.html` | `a5c7d1f36b3d58cdc5c75efee0836309413ca3c4` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-11-28.html` | `d9a87a850cd9753c9986aef1e8e6d37fc47db4be` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-11-29.html` | `6fdaa1e382bd4e0e03333ca5590a56601b3262c3` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-07.html` | `1b57a439a5dc3fd4534e8dadc3a22f0add4c8554` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-08.html` | `c0d65428668ee206762e924124b86bb76168e5dc` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-09.html` | `d84083236a2666e9b34c03d661e073e375fe0116` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-10.html` | `bbee290eea9dada235db23322af83435fed328f2` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-11.html` | `14fabb945567ff716b268214c05b248ad05d65c1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-12.html` | `dd6e6511612247fdbaa82457c221241e39ea34be` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-14.html` | `9954408bf0d122d2d13afee462f83d9eea2a709b` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-15.html` | `017fe97370d3f5cb241a014f8043096410161546` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-16.html` | `f034a6b412fe663fc1ea4ecb1bd57f0ca955b295` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-17.html` | `b22d9af147dabc0416625877697d13632021eab9` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-18.html` | `def3f1a9cde341913efe465e94aed2536ef857f6` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-19.html` | `72cd0e4cf2cad8396e157ba2306ba50ca8b73f86` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-21.html` | `8ff4995b69675851d85d68a1cb44ee91f3fcf32c` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-22.html` | `eef6c1fb60327facdf79fb502590bc4b6ba23c74` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-23.html` | `9c1ac79387703f158c6652aa938a1d87645c152a` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-24.html` | `0417cd779b3b2c03c06a163e10c33660e3230a71` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-26.html` | `cc8064a0f137e81ffb73cbb6a245425cacd04cfa` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-28.html` | `670cbf695ffe57a521072bd1ecc4743a44b63d87` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-29.html` | `e96e73080544f21577b90235993085e2a0aa670f` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-30.html` | `520c38d667bfe05322f5331579b2a2313f310293` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2026-12-31.html` | `7aa1da5ac8f982a0e05a0f8af4ff63b1b0bee239` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-02.html` | `80a1d9f911d003337ab7b88ea4f410f665a7aa36` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-04.html` | `26b3b108ef10f7a753d6e66224e3c97939200126` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-05.html` | `5bb31603226086d64c0c5c255b8f39c32af5d7a9` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-06.html` | `44f82e007cdabe789b321629fc3acf93351c2ce7` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-07.html` | `9c5639585c556f1b417656adb32216a6ed9cbdcc` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-08.html` | `9cad80293c12d52a51b2d9ef82bdfa2197aa74e6` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-09.html` | `1b05a5177913b72f93c053f41b98549b9cc5735e` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-11.html` | `857d21584818048f9d329b403040e1c617d70683` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-12.html` | `791e404296d6a855db1e7ba2700110f38253d3dd` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-13.html` | `9e6884d811f800ebf73b52ec9cd7ed91cb285e63` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-14.html` | `5e0d47bcd8d547da9da46982bdbd26289d42450e` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-15.html` | `3f3a6f9c9c078d6129603d59528e0db6b1145102` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-16.html` | `9a2245a8984c886a4a10f84f68cdaad85e5f3e6d` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-18.html` | `c68957ffe05d8fdd17f3f45f3d439733813f7c89` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-19.html` | `cb2ef94fa1ebcf069d0bcc995c30e04f15d98f70` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-2027-01-20.html` | `73fdd6d474ddcf95075656c216b7f63389362261` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima-especificas.html` | `3cad4e0378c94024c6b6d450c05b62be7d2fe66e` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-ima.html` | `db3e130ecc18efeb9f4010bae4f0d91160e476fe` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-legislacao-atualidades-casan.html` | `996ca77ed22fb5902e92fe4de65c476bdf346d3f` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-2` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-3` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-2` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-3` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-2` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-3` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-alg-1-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-alg-2-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-bd-1-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-bd-2-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-bd-3-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-2` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-3` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-2` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-3` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-2` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-3` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-seg-1-2` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-micro-ima.html?u=ima-seg-2-1` | `cecb77cc6200fe71bb607c831338e66d90777ba1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-portugues-casan.html` | `97206d0f573a6a6f03b7cb554d24da9cc2657e19` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-rlm-casan.html` | `bcb8d73398fff38836ed5543361ab2aaec0ab8cc` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/questoes-seguranca-casan.html` | `408fde7efbaa2c50b75e6595ddbfcadde16b32b1` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/revisao-casan-ima.html` | `c70e274f54fb9cfe99f04f46f4ebf46bc33a7de0` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/rlm.html` | `a30999f8a7ef5d4561a454cdb2ac359c94a164fb` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `aulas/seguranca.html` | `7c0e7b84e607e81df5e564bfa2235222916a37e4` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `conta.html` | `bf2b822e94a2bb3b5c5e197d7e08f6fd55b7ecd4` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `index.html` | `9d331c0d87c432b5a598e43e177a19390abcc032` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `planejamento.html` | `04429280f9a0d352c2f7cae6faa1f510d7385ecf` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `progresso.html` | `ec7aa2337549b9e85ae1fc2a45355658b2a53dee` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `revisao-casan-ima.html` | `d9714d5d55ea6b08c52441db3d4534b106e76d78` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+| `revisoes.html` | `c1029822a4292d02f1ed0c8c8fa510015df54eb5` | 320, 360, 390, 430, 768 | 0 detectados | pendente (visual/desktop) |
+
+### Manifesto conservador de dependências na revisão testada
+
+- `assets/adaptive.css`: `1bbe43f074c8eb2c58cff2721f48498041e2554b`
+- `assets/adaptive.js`: `b5f87817f790c76e3267e5f472eac3123a39b0a7`
+- `assets/auditoria-aulas.js`: `51c07a710b8cc9edd0995c56bf98e21798e835b8`
+- `assets/cobertura-casan.js`: `5b3c28d1f7b4168460b48580d55bfcef5bcdbec9`
+- `assets/cobertura-ima.js`: `a885fa29cb8c04295498f6da13b97ee338ebafb4`
+- `assets/cobranca-dados.js`: `9a44a648c77707bc5a9e99a5b24d3638b5aed70b`
+- `assets/cobranca-na-pratica.js`: `b0b7209c7a2396e9bec11b051e19c2720fc3b8d6`
+- `assets/componentes-didaticos.css`: `07ee79ac4e4b8d0b4d5e7c7523a093f65fd64443`
+- `assets/curriculum-study.js`: `ff31c16d62c574bbf99bca1185429a9feeb6583d`
+- `assets/diagramas/bpmn-ima-gateway.svg`: `4395c1167b5f2451a0577c83c45dd18d85bb49f2`
+- `assets/diagramas/casan-revisao-bpmn.svg`: `328a266656a9fed7a82ec965590cc5dc4a737216`
+- `assets/diagramas/casan-revisao-sequencia.svg`: `1010401b217e2d2daaf6553c88c37f1fd8e782a1`
+- `assets/diagramas/ima-der-cliente-pedido.svg`: `6fc5cda907779de7bee03edcdc993c1a44f79e9c`
+- `assets/edital-pace.css`: `7ee762a94b5bd58f5becef17e4ee9e465ce9fe6e`
+- `assets/edital-pace.js`: `5d8d18238ef3aba24f9c6abd649f8d79fc9637bd`
+- `assets/ima-micro-next.js`: `d59a81ef1a3c531644a5d6ed94253cd13fd40f9e`
+- `assets/ima-micro.js`: `adaf21c37499a365dc62b03d33b1838acf233e30`
+- `assets/ima-study-cycle.js`: `7961f41d191b61f18e0e38e283361448efd0c36b`
+- `assets/lesson-end-reading.js`: `515ee9aacde0faff7e18c92de3695f846771f9ef`
+- `assets/lesson-enhancements.css`: `dd92ae1f47dc84b15aef70d930bdbc809add6fc1`
+- `assets/lesson-unified.css`: `afcfd27bbb9d70700f8617e8832022c491b8ed27`
+- `assets/lesson-unified.js`: `d1c4148560409f631ff94f483ebc3584fc1b6bcc`
+- `assets/new-lesson.css`: `80718b4594f74844907633c572158cf44b792bc3`
+- `assets/new-lesson.js`: `f11459668303338e447ba65c74b25348ebdb1da2`
+- `assets/planner.css`: `6c923eb4276e3e2dd6fb1315ab86230e98b9950a`
+- `assets/planner.js`: `13c9c049319b98a69b9a1d08087bb393c457caf9`
+- `assets/practice-auto.css`: `2aed520bac0604a1d0144c8ba0708306d1062dac`
+- `assets/practice-auto.js`: `e51df96fc0973c2a569ea1521269b56574d01c96`
+- `assets/quiz.js`: `728a25bd396799be5643fdcffba4dabb35f5408b`
+- `assets/reader-focus.js`: `14dadf68a1e9fb1c57ff64fa3682388f0c73f7a4`
+- `assets/reading.css`: `54f849d9e5f090d9f53694c858b7603567cd705b`
+- `assets/reading.js`: `79952bc541a77ef8de3a93e6280ec9f40742738b`
+- `assets/registration.css`: `33e5c8aef8b19b49f3d99c2dca65e921b647e0b4`
+- `assets/registration.js`: `e4cba0ff150587065cb83de224e2338ece113946`
+- `assets/site.css`: `76de1e34b6277184a592738198fbc940aaf16bf4`
+- `assets/site.js`: `2d17c68bc4ba77a04f6bd4b34f851b0ce4324af2`
+- `assets/sync-config.js`: `50d2802a7cbc7f0de652aef6745a5e93966f655f`
+- `assets/sync.js`: `00fa626444a85d96d9b3d6f021df453712084e1e`
+
+### Pendências de aceite
+
+- Executar novo CI em seis larguras e analisar resultados por URL (inclusive axe, componentes, estados de feedback, simuladores e menus abertos); revisar capturas efetivamente e corrigir problemas confirmados, não mascarar com overflow-x:clip/hidden/auto.
+- Confirmar implantação e conteúdo servido da revisão final; acesso HTTP ao Pages não foi possível nesta sessão. Não houve teste em aparelho físico. Não fechar a issue #2.

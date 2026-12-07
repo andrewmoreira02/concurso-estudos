@@ -5,6 +5,10 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const axePath=process.env.CE_AUDIT_AXE==='1'?createRequire(import.meta.url).resolve('axe-core/axe.min.js'):null;
 
 const chrome = process.env.CHROME_BIN || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
 if (!chrome || !existsSync(chrome)) throw new Error('Chromium/Chrome não encontrado no runner');
@@ -13,8 +17,13 @@ const browser = await chromium.launch({
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--allow-file-access-from-files'],
 });
 // Enumeração automática: não deixar páginas recém-publicadas fora da auditoria.
-const htmls = [...readdirSync('.', {withFileTypes:true}).filter(v=>v.isFile()&&v.name.endsWith('.html')).map(v=>v.name),
- ...readdirSync('aulas', {withFileTypes:true}).filter(v=>v.isFile()&&v.name.endsWith('.html')).map(v=>'aulas/'+v.name)];
+function htmlFiles(dir,recursive=false){
+ return readdirSync(dir,{withFileTypes:true}).flatMap(v=>{
+  const path=dir==='.'?v.name:dir+'/'+v.name;
+  return v.isFile()&&v.name.endsWith('.html')?[path]:recursive&&v.isDirectory()?htmlFiles(path,true):[];
+ });
+}
+const htmls=[...htmlFiles('.'),...htmlFiles('aulas',true)];
 const micros = JSON.parse(readFileSync('dados/microaulas-ima.json','utf8')).units || [];
 const pages = [...new Set([
  ...htmls,
@@ -23,7 +32,8 @@ const pages = [...new Set([
   'aulas/questoes-micro-ima.html?u='+encodeURIComponent(unit.id)
  ])
 ])].sort();
-const widths=[320,360,390,430,768];
+const widths=[320,360,390,430,768,1280];
+const capture=process.env.CE_MOBILE_CAPTURE!=='0';
 const errors=[];
 const results=[];
 mkdirSync('artifacts/mobile',{recursive:true});
@@ -55,7 +65,7 @@ async function inspectOverflow(page){
    const scrollable=/auto|scroll|hidden|clip/.test(st.overflowX);
    if(delta<=3 || (!scrollable && !el.matches(interesting)))continue;
    const clip=el.getAttribute('class')||'';
-   if(el.closest('[hidden],[aria-hidden="true"]'))continue;
+   if(el.closest('[hidden]'))continue;
    // Contêineres sem conteúdo didático e cortes decorativos não são bloqueadores.
    if(!el.matches(interesting) && !el.querySelector('table,svg,pre,code,p,li,button,a,input'))continue;
    const ident=el.id?'#'+el.id:(clip?'.'+String(clip).trim().split(/\s+/).slice(0,2).join('.'):'');
@@ -63,7 +73,14 @@ async function inspectOverflow(page){
     clientWidth:el.clientWidth,overflowX:st.overflowX,
     excerpt:(el.innerText||el.getAttribute('aria-label')||'').trim().slice(0,110)});
   }
-  return {viewport:max,htmlWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,internals:failures.slice(0,80)};
+  const outside=[];
+  for(const el of document.querySelectorAll('main :is(p,li,legend,label,td,th,button,pre,code,table,figure,svg,img),article :is(p,li,legend,label,td,th,button,pre,code,table,figure,svg,img)')){
+   if(el.closest('[hidden]')||el.closest('svg')&&el.tagName.toLowerCase()!=='svg')continue;
+   const st=getComputedStyle(el),rect=el.getBoundingClientRect();
+   if(st.display==='none'||st.visibility==='hidden'||rect.width<4||rect.height<4)continue;
+   if(rect.left<-3||rect.right>max+3)outside.push({element:el.tagName.toLowerCase(),id:el.id,left:Math.round(rect.left),right:Math.round(rect.right),excerpt:(el.textContent||el.getAttribute('aria-label')||'').trim().slice(0,110)});
+  }
+  return {viewport:max,htmlWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,internals:failures,outside};
  });
 }
 let assertions = 0;
@@ -71,7 +88,7 @@ function check(ok, message) { assertions++; if (!ok) errors.push(message); }
 try {
   for (const width of widths) {
     const page = await browser.newPage({
-      viewport: { width, height: 780 }, isMobile: true, hasTouch: true,
+      viewport: { width, height: width>=1280?900:780 }, isMobile: width<1280, hasTouch: width<1280,
       deviceScaleFactor: 1,
     });
     for (const file of pages) {
@@ -80,6 +97,7 @@ try {
       if(query)uri.search='?'+query;
       await page.goto(uri.href, {waitUntil: 'domcontentloaded'});
       await page.waitForTimeout(query?550:220);
+      await page.evaluate(()=>document.fonts.ready.then(()=>true));
       if(filename==='aulas/ima-2026-11-24.html'){
         const syntax=await page.locator('#d24-1-1 pre > code').evaluate(el=>{
           const st=getComputedStyle(el), parent=getComputedStyle(el.parentElement);
@@ -92,15 +110,23 @@ try {
         check(syntax.keyword==='def'&&syntax.fn==='busca_binaria'&&syntax.variable==='v'&&syntax.number==='0'&&syntax.colors.length>=4,'Destaque lexical ausente em '+width+'px');
       }
       const dims = await inspectOverflow(page);
-      results.push({file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims});
+      let accessibility=null;
+      if(axePath&&(width===320||width===1280)){
+        await page.addScriptTag({path:axePath});
+        accessibility=await page.evaluate(async()=>{
+          const report=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+          return {violations:report.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:report.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))};
+        });
+      }
+      results.push({file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims,accessibility});
 
       // Capturas para conferência humana de conteúdo: cabeçalho em cinco larguras,
       // tabelas/diagramas/código em 320 e 390 px. Não equivalem à inspeção feita.
       const slug=file.replace(/[^a-z0-9-]+/gi,'_');
-      await page.screenshot({path:'artifacts/mobile/'+width+'-'+slug+'.png',animations:'disabled'});
-      if(width===320 || width===390){
-        const visual=page.locator('.ce-visual-example,.diagram,.table-scroll,.tablewrap,.table-wrap,pre,.formula');
-        const count=Math.min(await visual.count(),30);
+      if(capture)await page.screenshot({path:'artifacts/mobile/'+width+'-'+slug+'.png',animations:'disabled'});
+      if(capture&&(width===320 || width===390 || width===1280)){
+        const visual=page.locator('.ce-visual-example,.ce-visual,.ce-mobile-table-cards,.diagram,.table-scroll,.tablewrap,.table-wrap,.nl-table-wrap,pre,.formula,.ce-formula-card,.ce-fraction-formula');
+        const count=await visual.count();
         for(let i=0;i<count;i++){
           const el=visual.nth(i);
           if(!(await el.isVisible()))continue;
@@ -113,7 +139,8 @@ try {
       }
 
       for(const bad of dims.internals)errors.push(file+' '+width+'px: overflow interno '+JSON.stringify(bad));
-      if(filename==='aulas/legislacao-casan-20-11.html' && (width===320||width===390)){
+      for(const bad of dims.outside)errors.push(file+' '+width+'px: conteúdo fora da viewport '+JSON.stringify(bad));
+      if(capture&&filename==='aulas/legislacao-casan-20-11.html' && (width===320||width===390)){
         await page.locator('#leg-1-1 .ce-visual-example').screenshot({
           path:'artifacts/mobile/legislacao-1-1-'+width+'.png',animations:'disabled'
         });
@@ -161,11 +188,11 @@ try {
         const height = await first.evaluate(el => el.getBoundingClientRect().height);
         check(height >= 43, 'Navegação principal com alvo de toque insuficiente');
       }
-      console.log((dims.internals.length?'FALHA ':'AUDITADO ')+width+'px '+file+' · internos='+dims.internals.length);
+      console.log((dims.internals.length||dims.outside.length?'FALHA ':'AUDITADO ')+width+'px '+file+' · internos='+dims.internals.length+' · fora='+dims.outside.length);
     }
     await page.close();
   }
-  writeFileSync('artifacts/auditoria-mobile.json',JSON.stringify({generatedAt:new Date().toISOString(),widths,pages:pages.length,assertions,errors,results},null,2));
+  writeFileSync('artifacts/auditoria-mobile.json',JSON.stringify({generatedAt:new Date().toISOString(),revision,widths,pages:pages.length,assertions,errors,accessibilityMode:'diagnóstico, não certificação WCAG',results},null,2));
   if(errors.length)throw new Error(errors.length+' problemas de responsividade/funcionais; veja artifacts/auditoria-mobile.json. Primeiros: '+errors.slice(0,10).join(' | '));
   console.log('SUCESSO: '+assertions+' verificações e '+results.length+' análises internas em '+pages.length+' páginas/variantes.');
 } finally { await browser.close(); }
