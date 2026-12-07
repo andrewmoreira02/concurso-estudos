@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T01:18:00.000Z",
+  "updated_at": "2026-12-07T01:19:30.000Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -2072,34 +2072,954 @@
       "history": []
     },
     "ima-2026-12-30": {
-      "count": 0,
+      "count": 1,
       "initial_order": 26,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-07",
+      "history": [
+        {
+          "execution_id": "audit-20261206-2214-4d9ac063e7",
+          "date": "2026-12-07T01:19:30.000Z",
+          "count_before": 0,
+          "count_after": 1,
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "62ff05072b44654bc1440022a453b38727b1f17f",
+            "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b",
+            "84115a8e8c390e6c75498c92172b585f05246031",
+            "1d7e289539cd17274d20e27383d75e10c1638c44"
+          ],
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1902-9f4c28a1",
+            "at": "2026-12-06T19:14:04.830Z",
+            "status": "aguardando_validacao",
+            "commits": [
+              "62ff05072b44654bc1440022a453b38727b1f17f",
+              "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
+            ],
+            "count_before": 0,
+            "count_after": 0,
+            "sections_improved": 2,
+            "questions_before": 8,
+            "questions_after": 10,
+            "added_questions": 2,
+            "autoral": 10,
+            "adapted": 0,
+            "section_map": {
+              "d26-1-1": [
+                "ima-d26-q1",
+                "ima-d26-integrada-1-v1"
+              ],
+              "d26-1-2": [
+                "ima-d26-q2",
+                "ima-d26-integrada-2-v1",
+                "ima-audit-d26-2-v1"
+              ],
+              "d26-2-1": [
+                "ima-d26-q3",
+                "ima-d26-integrada-3-v1"
+              ],
+              "d26-2-2": [
+                "ima-d26-q4",
+                "ima-d26-integrada-4-v1",
+                "ima-audit-d26-4-v1"
+              ]
+            },
+            "findings": [
+              "Prazo de recurso LAI e compartilhamento de dados LGPD"
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false
+            },
+            "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
+            "verified": [
+              "HTML e JSON originais abertos; geração original reproduzida byte a byte",
+              "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
+              "Commits na branch principal confirmados; catálogo e agenda sincronizados",
+              "CI geradores aprovado no commit final 927e6f3"
+            ],
+            "runs": [
+              47689913165,
+              47689913196,
+              47689913228,
+              47690111370,
+              47690111437,
+              47690111487
+            ],
+            "pending": [
+              "CI mobile e navegação em execução",
+              "Inspeção visual e testes sintéticos de quiz/registro/revisões",
+              "Confirmar Pages por workflow e artefato; acesso direto indisponível",
+              "Auditoria semântica integral do edital não certificada"
+            ],
+            "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo."
+          },
+          "section_map": {
+            "d26-1-1": [
+              "ima-d26-q1",
+              "ima-d26-integrada-1-v1"
+            ],
+            "d26-1-2": [
+              "ima-d26-q2",
+              "ima-d26-integrada-2-v1",
+              "ima-audit-d26-2-v1"
+            ],
+            "d26-2-1": [
+              "ima-d26-q3",
+              "ima-d26-integrada-3-v1"
+            ],
+            "d26-2-2": [
+              "ima-d26-q4",
+              "ima-d26-integrada-4-v1",
+              "ima-audit-d26-4-v1"
+            ]
+          },
+          "questions": 10,
+          "autoral": 10,
+          "adapted": 0,
+          "original": 0,
+          "added_questions_this_execution": 0,
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "findings": [
+            "Prazo de recurso LAI e compartilhamento de dados LGPD"
+          ],
+          "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+          "runs": [
+            47689913165,
+            47689913196,
+            47689913228,
+            47690111370,
+            47690111437,
+            47690111487,
+            47690111437,
+            47727969839,
+            47727966239,
+            47727991237
+          ],
+          "latest_integration_workflows": [
+            {
+              "id": 47727969852,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47727969839,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966239,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966246,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+          "deploy_run": 47727991237,
+          "artifact_id": 16020222506,
+          "mobile": {
+            "run": 47690111437,
+            "artifact_id": 16004796577,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "checks_per_lesson": 10,
+            "overflow": 0,
+            "visual_inspection": true,
+            "html_and_dependencies_match_deployed_artifact": true
+          },
+          "synthetic": {
+            "blocks": 4,
+            "all_correct_counts_verified": true,
+            "wrong_ids_verified": true,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "review_completion_verified": true,
+            "isolated_local_storage": true
+          },
+          "verified": [
+            "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+            "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+            "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+            "Publicação Pages confirmada por workflow e inspeção de artefato"
+          ],
+          "limitations": [
+            "HTTP direto indisponível; confirmação pelo workflow e artefato",
+            "Cobertura semântica integral de todo edital não certificada nesta rodada",
+            "Progresso pessoal não alterado"
+          ]
+        }
+      ]
     },
     "ima-2026-12-31": {
-      "count": 0,
+      "count": 1,
       "initial_order": 27,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-07",
+      "history": [
+        {
+          "execution_id": "audit-20261206-2214-4d9ac063e7",
+          "date": "2026-12-07T01:19:30.000Z",
+          "count_before": 0,
+          "count_after": 1,
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "df86fbde8a124d8e852b0f4763050310d332deaa",
+            "84115a8e8c390e6c75498c92172b585f05246031",
+            "1d7e289539cd17274d20e27383d75e10c1638c44"
+          ],
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1601-f4a9b72c",
+            "at": "2026-12-06T19:11:37.656Z",
+            "status": "aguardando_integracao_e_validacao",
+            "count_before": 0,
+            "count_after": 0,
+            "commits": [
+              "df86fbde8a124d8e852b0f4763050310d332deaa"
+            ],
+            "runs": [
+              47689604882,
+              47689605080,
+              47689604887
+            ],
+            "sections_improved": 4,
+            "questions_before": 8,
+            "questions_after": 8,
+            "explanations_improved": 4,
+            "added_questions": 0,
+            "section_map": {
+              "d27-1-1": [
+                "ima-d27-q1",
+                "ima-d27-integrada-1-v1"
+              ],
+              "d27-1-2": [
+                "ima-d27-q2",
+                "ima-d27-integrada-2-v1"
+              ],
+              "d27-2-1": [
+                "ima-d27-q3",
+                "ima-d27-integrada-3-v1"
+              ],
+              "d27-2-2": [
+                "ima-d27-q4",
+                "ima-d27-integrada-4-v1"
+              ]
+            },
+            "answers": "A B C D E C B D",
+            "findings": [
+              "CAMS, CI/CD, caminho crítico, drift, rollout e métricas."
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "edital_page": 60
+            },
+            "verified": [
+              "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+              "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+              "Commit main confirmado; CI geradores aprovado"
+            ],
+            "pending": [
+              "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+              "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+              "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+            ],
+            "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+          },
+          "section_map": {
+            "d27-1-1": [
+              "ima-d27-q1",
+              "ima-d27-integrada-1-v1"
+            ],
+            "d27-1-2": [
+              "ima-d27-q2",
+              "ima-d27-integrada-2-v1"
+            ],
+            "d27-2-1": [
+              "ima-d27-q3",
+              "ima-d27-integrada-3-v1"
+            ],
+            "d27-2-2": [
+              "ima-d27-q4",
+              "ima-d27-integrada-4-v1"
+            ]
+          },
+          "questions": 8,
+          "autoral": 7,
+          "adapted": 1,
+          "original": 0,
+          "added_questions_this_execution": 0,
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "findings": [
+            "CAMS, CI/CD, caminho crítico, drift, rollout e métricas."
+          ],
+          "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+          "runs": [
+            47689604882,
+            47689605080,
+            47689604887,
+            47690111437,
+            47727969839,
+            47727966239,
+            47727991237
+          ],
+          "latest_integration_workflows": [
+            {
+              "id": 47727969852,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47727969839,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966239,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966246,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+          "deploy_run": 47727991237,
+          "artifact_id": 16020222506,
+          "mobile": {
+            "run": 47690111437,
+            "artifact_id": 16004796577,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "checks_per_lesson": 10,
+            "overflow": 0,
+            "visual_inspection": true,
+            "html_and_dependencies_match_deployed_artifact": true
+          },
+          "synthetic": {
+            "blocks": 3,
+            "all_correct_counts_verified": true,
+            "wrong_ids_verified": true,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "review_completion_verified": true,
+            "isolated_local_storage": true
+          },
+          "verified": [
+            "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+            "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+            "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+            "Publicação Pages confirmada por workflow e inspeção de artefato"
+          ],
+          "limitations": [
+            "HTTP direto indisponível; confirmação pelo workflow e artefato",
+            "Cobertura semântica integral de todo edital não certificada nesta rodada",
+            "Progresso pessoal não alterado"
+          ]
+        }
+      ]
     },
     "ima-2027-01-02": {
-      "count": 0,
+      "count": 1,
       "initial_order": 28,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-07",
+      "history": [
+        {
+          "execution_id": "audit-20261206-2214-4d9ac063e7",
+          "date": "2026-12-07T01:19:30.000Z",
+          "count_before": 0,
+          "count_after": 1,
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "df86fbde8a124d8e852b0f4763050310d332deaa",
+            "84115a8e8c390e6c75498c92172b585f05246031",
+            "1d7e289539cd17274d20e27383d75e10c1638c44"
+          ],
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1601-f4a9b72c",
+            "at": "2026-12-06T19:11:37.656Z",
+            "status": "aguardando_integracao_e_validacao",
+            "count_before": 0,
+            "count_after": 0,
+            "commits": [
+              "df86fbde8a124d8e852b0f4763050310d332deaa"
+            ],
+            "runs": [
+              47689604882,
+              47689605080,
+              47689604887
+            ],
+            "sections_improved": 4,
+            "questions_before": 8,
+            "questions_after": 8,
+            "explanations_improved": 4,
+            "added_questions": 0,
+            "section_map": {
+              "d28-1-1": [
+                "ima-d28-q2",
+                "ima-d28-integrada-1-v1"
+              ],
+              "d28-1-2": [
+                "ima-d28-q3",
+                "ima-d28-integrada-2-v1"
+              ],
+              "d28-2-1": [
+                "ima-d28-q1",
+                "ima-d28-integrada-3-v1"
+              ],
+              "d28-2-2": [
+                "ima-d28-q4",
+                "ima-d28-integrada-4-v1"
+              ]
+            },
+            "answers": "A C B D A B E C",
+            "findings": [
+              "TLB, permissões de diretório, sticky bit, idempotência e SOA."
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "edital_page": 60
+            },
+            "verified": [
+              "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+              "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+              "Commit main confirmado; CI geradores aprovado"
+            ],
+            "pending": [
+              "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+              "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+              "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+            ],
+            "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+          },
+          "section_map": {
+            "d28-1-1": [
+              "ima-d28-q2",
+              "ima-d28-integrada-1-v1"
+            ],
+            "d28-1-2": [
+              "ima-d28-q3",
+              "ima-d28-integrada-2-v1"
+            ],
+            "d28-2-1": [
+              "ima-d28-q1",
+              "ima-d28-integrada-3-v1"
+            ],
+            "d28-2-2": [
+              "ima-d28-q4",
+              "ima-d28-integrada-4-v1"
+            ]
+          },
+          "questions": 8,
+          "autoral": 7,
+          "adapted": 1,
+          "original": 0,
+          "added_questions_this_execution": 0,
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "findings": [
+            "TLB, permissões de diretório, sticky bit, idempotência e SOA."
+          ],
+          "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+          "runs": [
+            47689604882,
+            47689605080,
+            47689604887,
+            47690111437,
+            47727969839,
+            47727966239,
+            47727991237
+          ],
+          "latest_integration_workflows": [
+            {
+              "id": 47727969852,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47727969839,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966239,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966246,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+          "deploy_run": 47727991237,
+          "artifact_id": 16020222506,
+          "mobile": {
+            "run": 47690111437,
+            "artifact_id": 16004796577,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "checks_per_lesson": 10,
+            "overflow": 0,
+            "visual_inspection": true,
+            "html_and_dependencies_match_deployed_artifact": true
+          },
+          "synthetic": {
+            "blocks": 3,
+            "all_correct_counts_verified": true,
+            "wrong_ids_verified": true,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "review_completion_verified": true,
+            "isolated_local_storage": true
+          },
+          "verified": [
+            "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+            "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+            "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+            "Publicação Pages confirmada por workflow e inspeção de artefato"
+          ],
+          "limitations": [
+            "HTTP direto indisponível; confirmação pelo workflow e artefato",
+            "Cobertura semântica integral de todo edital não certificada nesta rodada",
+            "Progresso pessoal não alterado"
+          ]
+        }
+      ]
     },
     "ima-2027-01-04": {
-      "count": 0,
+      "count": 1,
       "initial_order": 29,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-07",
+      "history": [
+        {
+          "execution_id": "audit-20261206-2214-4d9ac063e7",
+          "date": "2026-12-07T01:19:30.000Z",
+          "count_before": 0,
+          "count_after": 1,
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "992af80fbcfb645cb2d11279c28afeb1d9d167fe",
+            "84115a8e8c390e6c75498c92172b585f05246031",
+            "1d7e289539cd17274d20e27383d75e10c1638c44"
+          ],
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1601-f4a9b72c",
+            "at": "2026-12-06T19:11:37.656Z",
+            "status": "aguardando_integracao_e_validacao",
+            "count_before": 0,
+            "count_after": 0,
+            "commits": [
+              "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
+            ],
+            "runs": [
+              47689665143,
+              47689665062,
+              47689665146
+            ],
+            "sections_improved": 4,
+            "questions_before": 8,
+            "questions_after": 8,
+            "explanations_improved": 4,
+            "added_questions": 0,
+            "section_map": {
+              "d29-1-1": [
+                "ima-d29-q1",
+                "ima-d29-integrada-1-v1"
+              ],
+              "d29-1-2": [
+                "ima-d29-q2",
+                "ima-d29-integrada-2-v1"
+              ],
+              "d29-2-1": [
+                "ima-d29-q3",
+                "ima-d29-integrada-3-v1"
+              ],
+              "d29-2-2": [
+                "ima-d29-q4",
+                "ima-d29-integrada-4-v1"
+              ]
+            },
+            "answers": "B B C D B D A E",
+            "findings": [
+              "Responsabilidade compartilhada, zonas, virtualização KVM/QEMU e volumes."
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "edital_page": 60
+            },
+            "verified": [
+              "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+              "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+              "Commit main confirmado; CI geradores aprovado"
+            ],
+            "pending": [
+              "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+              "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+              "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+            ],
+            "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+          },
+          "section_map": {
+            "d29-1-1": [
+              "ima-d29-q1",
+              "ima-d29-integrada-1-v1"
+            ],
+            "d29-1-2": [
+              "ima-d29-q2",
+              "ima-d29-integrada-2-v1"
+            ],
+            "d29-2-1": [
+              "ima-d29-q3",
+              "ima-d29-integrada-3-v1"
+            ],
+            "d29-2-2": [
+              "ima-d29-q4",
+              "ima-d29-integrada-4-v1"
+            ]
+          },
+          "questions": 8,
+          "autoral": 7,
+          "adapted": 1,
+          "original": 0,
+          "added_questions_this_execution": 0,
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "findings": [
+            "Responsabilidade compartilhada, zonas, virtualização KVM/QEMU e volumes."
+          ],
+          "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+          "runs": [
+            47689665143,
+            47689665062,
+            47689665146,
+            47690111437,
+            47727969839,
+            47727966239,
+            47727991237
+          ],
+          "latest_integration_workflows": [
+            {
+              "id": 47727969852,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47727969839,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966239,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966246,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+          "deploy_run": 47727991237,
+          "artifact_id": 16020222506,
+          "mobile": {
+            "run": 47690111437,
+            "artifact_id": 16004796577,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "checks_per_lesson": 10,
+            "overflow": 0,
+            "visual_inspection": true,
+            "html_and_dependencies_match_deployed_artifact": true
+          },
+          "synthetic": {
+            "blocks": 3,
+            "all_correct_counts_verified": true,
+            "wrong_ids_verified": true,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "review_completion_verified": true,
+            "isolated_local_storage": true
+          },
+          "verified": [
+            "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+            "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+            "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+            "Publicação Pages confirmada por workflow e inspeção de artefato"
+          ],
+          "limitations": [
+            "HTTP direto indisponível; confirmação pelo workflow e artefato",
+            "Cobertura semântica integral de todo edital não certificada nesta rodada",
+            "Progresso pessoal não alterado"
+          ]
+        }
+      ]
     },
     "ima-2027-01-05": {
-      "count": 0,
+      "count": 1,
       "initial_order": 30,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-07",
+      "history": [
+        {
+          "execution_id": "audit-20261206-2214-4d9ac063e7",
+          "date": "2026-12-07T01:19:30.000Z",
+          "count_before": 0,
+          "count_after": 1,
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "992af80fbcfb645cb2d11279c28afeb1d9d167fe",
+            "84115a8e8c390e6c75498c92172b585f05246031",
+            "1d7e289539cd17274d20e27383d75e10c1638c44"
+          ],
+          "prior_checkpoint": {
+            "execution_id": "audit-20261206-1601-f4a9b72c",
+            "at": "2026-12-06T19:11:37.656Z",
+            "status": "aguardando_integracao_e_validacao",
+            "count_before": 0,
+            "count_after": 0,
+            "commits": [
+              "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
+            ],
+            "runs": [
+              47689665143,
+              47689665062,
+              47689665146
+            ],
+            "sections_improved": 4,
+            "questions_before": 8,
+            "questions_after": 8,
+            "explanations_improved": 4,
+            "added_questions": 0,
+            "section_map": {
+              "d30-1-1": [
+                "ima-d30-q1",
+                "ima-d30-integrada-1-v1"
+              ],
+              "d30-1-2": [
+                "ima-d30-q2",
+                "ima-d30-integrada-2-v1"
+              ],
+              "d30-2-1": [
+                "ima-d30-integrada-3-v1"
+              ],
+              "d30-2-2": [
+                "ima-d30-q3",
+                "ima-d30-integrada-4-v1",
+                "ima-d30-q4"
+              ]
+            },
+            "answers": "C B D A C A D B",
+            "findings": [
+              "AES-GCM, nonce, HMAC, certificados, IAM e tokens."
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "edital_page": 60
+            },
+            "verified": [
+              "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+              "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+              "Commit main confirmado; CI geradores aprovado"
+            ],
+            "pending": [
+              "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+              "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+              "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+            ],
+            "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+          },
+          "section_map": {
+            "d30-1-1": [
+              "ima-d30-q1",
+              "ima-d30-integrada-1-v1"
+            ],
+            "d30-1-2": [
+              "ima-d30-q2",
+              "ima-d30-integrada-2-v1"
+            ],
+            "d30-2-1": [
+              "ima-d30-integrada-3-v1"
+            ],
+            "d30-2-2": [
+              "ima-d30-q3",
+              "ima-d30-integrada-4-v1",
+              "ima-d30-q4"
+            ]
+          },
+          "questions": 8,
+          "autoral": 7,
+          "adapted": 1,
+          "original": 0,
+          "added_questions_this_execution": 0,
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "findings": [
+            "AES-GCM, nonce, HMAC, certificados, IAM e tokens."
+          ],
+          "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+          "runs": [
+            47689665143,
+            47689665062,
+            47689665146,
+            47690111437,
+            47727969839,
+            47727966239,
+            47727991237
+          ],
+          "latest_integration_workflows": [
+            {
+              "id": 47727969852,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47727969839,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966239,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47727966246,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+          "deploy_run": 47727991237,
+          "artifact_id": 16020222506,
+          "mobile": {
+            "run": 47690111437,
+            "artifact_id": 16004796577,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "checks_per_lesson": 10,
+            "overflow": 0,
+            "visual_inspection": true,
+            "html_and_dependencies_match_deployed_artifact": true
+          },
+          "synthetic": {
+            "blocks": 3,
+            "all_correct_counts_verified": true,
+            "wrong_ids_verified": true,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "review_completion_verified": true,
+            "isolated_local_storage": true
+          },
+          "verified": [
+            "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+            "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+            "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+            "Publicação Pages confirmada por workflow e inspeção de artefato"
+          ],
+          "limitations": [
+            "HTTP direto indisponível; confirmação pelo workflow e artefato",
+            "Cobertura semântica integral de todo edital não certificada nesta rodada",
+            "Progresso pessoal não alterado"
+          ]
+        }
+      ]
     },
     "ima-2027-01-06": {
       "count": 0,
@@ -2576,36 +3496,6 @@
       },
       "ima-2026-12-29": {
         "execution_id": "audit-20261207-0114-c8f2a7d1",
-        "reserved_at": "2026-12-07T01:14:00.000Z",
-        "expires_at": "2026-12-07T03:14:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-30": {
-        "execution_id": "audit-20261206-2214-4d9ac063e7",
-        "reserved_at": "2026-12-07T01:14:00.000Z",
-        "expires_at": "2026-12-07T03:14:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-31": {
-        "execution_id": "audit-20261206-2214-4d9ac063e7",
-        "reserved_at": "2026-12-07T01:14:00.000Z",
-        "expires_at": "2026-12-07T03:14:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-02": {
-        "execution_id": "audit-20261206-2214-4d9ac063e7",
-        "reserved_at": "2026-12-07T01:14:00.000Z",
-        "expires_at": "2026-12-07T03:14:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-04": {
-        "execution_id": "audit-20261206-2214-4d9ac063e7",
-        "reserved_at": "2026-12-07T01:14:00.000Z",
-        "expires_at": "2026-12-07T03:14:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-05": {
-        "execution_id": "audit-20261206-2214-4d9ac063e7",
         "reserved_at": "2026-12-07T01:14:00.000Z",
         "expires_at": "2026-12-07T03:14:00.000Z",
         "status": "reserved"
@@ -3139,242 +4029,6 @@
         ],
         "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
       },
-      "ima-2026-12-31": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "at": "2026-12-06T19:11:37.656Z",
-        "status": "aguardando_integracao_e_validacao",
-        "count_before": 0,
-        "count_after": 0,
-        "commits": [
-          "df86fbde8a124d8e852b0f4763050310d332deaa"
-        ],
-        "runs": [
-          47689604882,
-          47689605080,
-          47689604887
-        ],
-        "sections_improved": 4,
-        "questions_before": 8,
-        "questions_after": 8,
-        "explanations_improved": 4,
-        "added_questions": 0,
-        "section_map": {
-          "d27-1-1": [
-            "ima-d27-q1",
-            "ima-d27-integrada-1-v1"
-          ],
-          "d27-1-2": [
-            "ima-d27-q2",
-            "ima-d27-integrada-2-v1"
-          ],
-          "d27-2-1": [
-            "ima-d27-q3",
-            "ima-d27-integrada-3-v1"
-          ],
-          "d27-2-2": [
-            "ima-d27-q4",
-            "ima-d27-integrada-4-v1"
-          ]
-        },
-        "answers": "A B C D E C B D",
-        "findings": [
-          "CAMS, CI/CD, caminho crítico, drift, rollout e métricas."
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "verified": [
-          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
-          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
-          "Commit main confirmado; CI geradores aprovado"
-        ],
-        "pending": [
-          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
-          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
-          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
-        ],
-        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
-      },
-      "ima-2027-01-02": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "at": "2026-12-06T19:11:37.656Z",
-        "status": "aguardando_integracao_e_validacao",
-        "count_before": 0,
-        "count_after": 0,
-        "commits": [
-          "df86fbde8a124d8e852b0f4763050310d332deaa"
-        ],
-        "runs": [
-          47689604882,
-          47689605080,
-          47689604887
-        ],
-        "sections_improved": 4,
-        "questions_before": 8,
-        "questions_after": 8,
-        "explanations_improved": 4,
-        "added_questions": 0,
-        "section_map": {
-          "d28-1-1": [
-            "ima-d28-q2",
-            "ima-d28-integrada-1-v1"
-          ],
-          "d28-1-2": [
-            "ima-d28-q3",
-            "ima-d28-integrada-2-v1"
-          ],
-          "d28-2-1": [
-            "ima-d28-q1",
-            "ima-d28-integrada-3-v1"
-          ],
-          "d28-2-2": [
-            "ima-d28-q4",
-            "ima-d28-integrada-4-v1"
-          ]
-        },
-        "answers": "A C B D A B E C",
-        "findings": [
-          "TLB, permissões de diretório, sticky bit, idempotência e SOA."
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "verified": [
-          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
-          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
-          "Commit main confirmado; CI geradores aprovado"
-        ],
-        "pending": [
-          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
-          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
-          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
-        ],
-        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
-      },
-      "ima-2027-01-04": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "at": "2026-12-06T19:11:37.656Z",
-        "status": "aguardando_integracao_e_validacao",
-        "count_before": 0,
-        "count_after": 0,
-        "commits": [
-          "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
-        ],
-        "runs": [
-          47689665143,
-          47689665062,
-          47689665146
-        ],
-        "sections_improved": 4,
-        "questions_before": 8,
-        "questions_after": 8,
-        "explanations_improved": 4,
-        "added_questions": 0,
-        "section_map": {
-          "d29-1-1": [
-            "ima-d29-q1",
-            "ima-d29-integrada-1-v1"
-          ],
-          "d29-1-2": [
-            "ima-d29-q2",
-            "ima-d29-integrada-2-v1"
-          ],
-          "d29-2-1": [
-            "ima-d29-q3",
-            "ima-d29-integrada-3-v1"
-          ],
-          "d29-2-2": [
-            "ima-d29-q4",
-            "ima-d29-integrada-4-v1"
-          ]
-        },
-        "answers": "B B C D B D A E",
-        "findings": [
-          "Responsabilidade compartilhada, zonas, virtualização KVM/QEMU e volumes."
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "verified": [
-          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
-          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
-          "Commit main confirmado; CI geradores aprovado"
-        ],
-        "pending": [
-          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
-          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
-          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
-        ],
-        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
-      },
-      "ima-2027-01-05": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "at": "2026-12-06T19:11:37.656Z",
-        "status": "aguardando_integracao_e_validacao",
-        "count_before": 0,
-        "count_after": 0,
-        "commits": [
-          "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
-        ],
-        "runs": [
-          47689665143,
-          47689665062,
-          47689665146
-        ],
-        "sections_improved": 4,
-        "questions_before": 8,
-        "questions_after": 8,
-        "explanations_improved": 4,
-        "added_questions": 0,
-        "section_map": {
-          "d30-1-1": [
-            "ima-d30-q1",
-            "ima-d30-integrada-1-v1"
-          ],
-          "d30-1-2": [
-            "ima-d30-q2",
-            "ima-d30-integrada-2-v1"
-          ],
-          "d30-2-1": [
-            "ima-d30-integrada-3-v1"
-          ],
-          "d30-2-2": [
-            "ima-d30-q3",
-            "ima-d30-integrada-4-v1",
-            "ima-d30-q4"
-          ]
-        },
-        "answers": "C B D A C A D B",
-        "findings": [
-          "AES-GCM, nonce, HMAC, certificados, IAM e tokens."
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "verified": [
-          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
-          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
-          "Commit main confirmado; CI geradores aprovado"
-        ],
-        "pending": [
-          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
-          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
-          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
-        ],
-        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
-      },
       "ima-2027-01-06": {
         "execution_id": "audit-20261206-2215-b3e72c9f",
         "at": "2026-12-07T01:20:00Z",
@@ -3396,74 +4050,6 @@
           "Testes integrados, visual mobile e deploy"
         ],
         "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
-      },
-      "ima-2026-12-30": {
-        "execution_id": "audit-20261206-1902-9f4c28a1",
-        "at": "2026-12-06T19:14:04.830Z",
-        "status": "aguardando_validacao",
-        "commits": [
-          "62ff05072b44654bc1440022a453b38727b1f17f",
-          "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 2,
-        "questions_before": 8,
-        "questions_after": 10,
-        "added_questions": 2,
-        "autoral": 10,
-        "adapted": 0,
-        "section_map": {
-          "d26-1-1": [
-            "ima-d26-q1",
-            "ima-d26-integrada-1-v1"
-          ],
-          "d26-1-2": [
-            "ima-d26-q2",
-            "ima-d26-integrada-2-v1",
-            "ima-audit-d26-2-v1"
-          ],
-          "d26-2-1": [
-            "ima-d26-q3",
-            "ima-d26-integrada-3-v1"
-          ],
-          "d26-2-2": [
-            "ima-d26-q4",
-            "ima-d26-integrada-4-v1",
-            "ima-audit-d26-4-v1"
-          ]
-        },
-        "findings": [
-          "Prazo de recurso LAI e compartilhamento de dados LGPD"
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false
-        },
-        "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
-        "verified": [
-          "HTML e JSON originais abertos; geração original reproduzida byte a byte",
-          "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
-          "Commits na branch principal confirmados; catálogo e agenda sincronizados",
-          "CI geradores aprovado no commit final 927e6f3"
-        ],
-        "runs": [
-          47689913165,
-          47689913196,
-          47689913228,
-          47690111370,
-          47690111437,
-          47690111487
-        ],
-        "pending": [
-          "CI mobile e navegação em execução",
-          "Inspeção visual e testes sintéticos de quiz/registro/revisões",
-          "Confirmar Pages por workflow e artefato; acesso direto indisponível",
-          "Auditoria semântica integral do edital não certificada"
-        ],
-        "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo."
       }
     },
     "completed": {
@@ -5240,6 +5826,921 @@
         "date": "2026-12-07T01:18:00.000Z",
         "count_before": 0,
         "count_after": 1
+      },
+      "audit-20261206-2214-4d9ac063e7:ima-2026-12-30": {
+        "execution_id": "audit-20261206-2214-4d9ac063e7",
+        "date": "2026-12-07T01:19:30.000Z",
+        "count_before": 0,
+        "count_after": 1,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "62ff05072b44654bc1440022a453b38727b1f17f",
+          "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b",
+          "84115a8e8c390e6c75498c92172b585f05246031",
+          "1d7e289539cd17274d20e27383d75e10c1638c44"
+        ],
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1902-9f4c28a1",
+          "at": "2026-12-06T19:14:04.830Z",
+          "status": "aguardando_validacao",
+          "commits": [
+            "62ff05072b44654bc1440022a453b38727b1f17f",
+            "927e6f3b13d2dd4ccdcc100c4a68831827db5c3b"
+          ],
+          "count_before": 0,
+          "count_after": 0,
+          "sections_improved": 2,
+          "questions_before": 8,
+          "questions_after": 10,
+          "added_questions": 2,
+          "autoral": 10,
+          "adapted": 0,
+          "section_map": {
+            "d26-1-1": [
+              "ima-d26-q1",
+              "ima-d26-integrada-1-v1"
+            ],
+            "d26-1-2": [
+              "ima-d26-q2",
+              "ima-d26-integrada-2-v1",
+              "ima-audit-d26-2-v1"
+            ],
+            "d26-2-1": [
+              "ima-d26-q3",
+              "ima-d26-integrada-3-v1"
+            ],
+            "d26-2-2": [
+              "ima-d26-q4",
+              "ima-d26-integrada-4-v1",
+              "ima-audit-d26-4-v1"
+            ]
+          },
+          "findings": [
+            "Prazo de recurso LAI e compartilhamento de dados LGPD"
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "source_search": "Busca de provas e gabaritos oficiais FURB realizada; sem equivalência comprovada para novas questões deste lote; novas questões autorais explicitamente rotuladas.",
+          "verified": [
+            "HTML e JSON originais abertos; geração original reproduzida byte a byte",
+            "HTML e JSON atualizados pelos geradores originais; IDs anteriores preservados",
+            "Commits na branch principal confirmados; catálogo e agenda sincronizados",
+            "CI geradores aprovado no commit final 927e6f3"
+          ],
+          "runs": [
+            47689913165,
+            47689913196,
+            47689913228,
+            47690111370,
+            47690111437,
+            47690111487
+          ],
+          "pending": [
+            "CI mobile e navegação em execução",
+            "Inspeção visual e testes sintéticos de quiz/registro/revisões",
+            "Confirmar Pages por workflow e artefato; acesso direto indisponível",
+            "Auditoria semântica integral do edital não certificada"
+          ],
+          "next_action": "Retomar validação do commit final ou descendente sem regressões. Não duplicar questões. Somente incrementar após aceite completo."
+        },
+        "section_map": {
+          "d26-1-1": [
+            "ima-d26-q1",
+            "ima-d26-integrada-1-v1"
+          ],
+          "d26-1-2": [
+            "ima-d26-q2",
+            "ima-d26-integrada-2-v1",
+            "ima-audit-d26-2-v1"
+          ],
+          "d26-2-1": [
+            "ima-d26-q3",
+            "ima-d26-integrada-3-v1"
+          ],
+          "d26-2-2": [
+            "ima-d26-q4",
+            "ima-d26-integrada-4-v1",
+            "ima-audit-d26-4-v1"
+          ]
+        },
+        "questions": 10,
+        "autoral": 10,
+        "adapted": 0,
+        "original": 0,
+        "added_questions_this_execution": 0,
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "findings": [
+          "Prazo de recurso LAI e compartilhamento de dados LGPD"
+        ],
+        "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+        "runs": [
+          47689913165,
+          47689913196,
+          47689913228,
+          47690111370,
+          47690111437,
+          47690111487,
+          47690111437,
+          47727969839,
+          47727966239,
+          47727991237
+        ],
+        "latest_integration_workflows": [
+          {
+            "id": 47727969852,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47727969839,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966239,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966246,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+        "deploy_run": 47727991237,
+        "artifact_id": 16020222506,
+        "mobile": {
+          "run": 47690111437,
+          "artifact_id": 16004796577,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "checks_per_lesson": 10,
+          "overflow": 0,
+          "visual_inspection": true,
+          "html_and_dependencies_match_deployed_artifact": true
+        },
+        "synthetic": {
+          "blocks": 4,
+          "all_correct_counts_verified": true,
+          "wrong_ids_verified": true,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "review_completion_verified": true,
+          "isolated_local_storage": true
+        },
+        "verified": [
+          "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+          "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+          "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+          "Publicação Pages confirmada por workflow e inspeção de artefato"
+        ],
+        "limitations": [
+          "HTTP direto indisponível; confirmação pelo workflow e artefato",
+          "Cobertura semântica integral de todo edital não certificada nesta rodada",
+          "Progresso pessoal não alterado"
+        ]
+      },
+      "audit-20261206-2214-4d9ac063e7:ima-2026-12-31": {
+        "execution_id": "audit-20261206-2214-4d9ac063e7",
+        "date": "2026-12-07T01:19:30.000Z",
+        "count_before": 0,
+        "count_after": 1,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "df86fbde8a124d8e852b0f4763050310d332deaa",
+          "84115a8e8c390e6c75498c92172b585f05246031",
+          "1d7e289539cd17274d20e27383d75e10c1638c44"
+        ],
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1601-f4a9b72c",
+          "at": "2026-12-06T19:11:37.656Z",
+          "status": "aguardando_integracao_e_validacao",
+          "count_before": 0,
+          "count_after": 0,
+          "commits": [
+            "df86fbde8a124d8e852b0f4763050310d332deaa"
+          ],
+          "runs": [
+            47689604882,
+            47689605080,
+            47689604887
+          ],
+          "sections_improved": 4,
+          "questions_before": 8,
+          "questions_after": 8,
+          "explanations_improved": 4,
+          "added_questions": 0,
+          "section_map": {
+            "d27-1-1": [
+              "ima-d27-q1",
+              "ima-d27-integrada-1-v1"
+            ],
+            "d27-1-2": [
+              "ima-d27-q2",
+              "ima-d27-integrada-2-v1"
+            ],
+            "d27-2-1": [
+              "ima-d27-q3",
+              "ima-d27-integrada-3-v1"
+            ],
+            "d27-2-2": [
+              "ima-d27-q4",
+              "ima-d27-integrada-4-v1"
+            ]
+          },
+          "answers": "A B C D E C B D",
+          "findings": [
+            "CAMS, CI/CD, caminho crítico, drift, rollout e métricas."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "verified": [
+            "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+            "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+            "Commit main confirmado; CI geradores aprovado"
+          ],
+          "pending": [
+            "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+            "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+            "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+          ],
+          "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+        },
+        "section_map": {
+          "d27-1-1": [
+            "ima-d27-q1",
+            "ima-d27-integrada-1-v1"
+          ],
+          "d27-1-2": [
+            "ima-d27-q2",
+            "ima-d27-integrada-2-v1"
+          ],
+          "d27-2-1": [
+            "ima-d27-q3",
+            "ima-d27-integrada-3-v1"
+          ],
+          "d27-2-2": [
+            "ima-d27-q4",
+            "ima-d27-integrada-4-v1"
+          ]
+        },
+        "questions": 8,
+        "autoral": 7,
+        "adapted": 1,
+        "original": 0,
+        "added_questions_this_execution": 0,
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "findings": [
+          "CAMS, CI/CD, caminho crítico, drift, rollout e métricas."
+        ],
+        "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+        "runs": [
+          47689604882,
+          47689605080,
+          47689604887,
+          47690111437,
+          47727969839,
+          47727966239,
+          47727991237
+        ],
+        "latest_integration_workflows": [
+          {
+            "id": 47727969852,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47727969839,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966239,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966246,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+        "deploy_run": 47727991237,
+        "artifact_id": 16020222506,
+        "mobile": {
+          "run": 47690111437,
+          "artifact_id": 16004796577,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "checks_per_lesson": 10,
+          "overflow": 0,
+          "visual_inspection": true,
+          "html_and_dependencies_match_deployed_artifact": true
+        },
+        "synthetic": {
+          "blocks": 3,
+          "all_correct_counts_verified": true,
+          "wrong_ids_verified": true,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "review_completion_verified": true,
+          "isolated_local_storage": true
+        },
+        "verified": [
+          "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+          "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+          "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+          "Publicação Pages confirmada por workflow e inspeção de artefato"
+        ],
+        "limitations": [
+          "HTTP direto indisponível; confirmação pelo workflow e artefato",
+          "Cobertura semântica integral de todo edital não certificada nesta rodada",
+          "Progresso pessoal não alterado"
+        ]
+      },
+      "audit-20261206-2214-4d9ac063e7:ima-2027-01-02": {
+        "execution_id": "audit-20261206-2214-4d9ac063e7",
+        "date": "2026-12-07T01:19:30.000Z",
+        "count_before": 0,
+        "count_after": 1,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "df86fbde8a124d8e852b0f4763050310d332deaa",
+          "84115a8e8c390e6c75498c92172b585f05246031",
+          "1d7e289539cd17274d20e27383d75e10c1638c44"
+        ],
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1601-f4a9b72c",
+          "at": "2026-12-06T19:11:37.656Z",
+          "status": "aguardando_integracao_e_validacao",
+          "count_before": 0,
+          "count_after": 0,
+          "commits": [
+            "df86fbde8a124d8e852b0f4763050310d332deaa"
+          ],
+          "runs": [
+            47689604882,
+            47689605080,
+            47689604887
+          ],
+          "sections_improved": 4,
+          "questions_before": 8,
+          "questions_after": 8,
+          "explanations_improved": 4,
+          "added_questions": 0,
+          "section_map": {
+            "d28-1-1": [
+              "ima-d28-q2",
+              "ima-d28-integrada-1-v1"
+            ],
+            "d28-1-2": [
+              "ima-d28-q3",
+              "ima-d28-integrada-2-v1"
+            ],
+            "d28-2-1": [
+              "ima-d28-q1",
+              "ima-d28-integrada-3-v1"
+            ],
+            "d28-2-2": [
+              "ima-d28-q4",
+              "ima-d28-integrada-4-v1"
+            ]
+          },
+          "answers": "A C B D A B E C",
+          "findings": [
+            "TLB, permissões de diretório, sticky bit, idempotência e SOA."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "verified": [
+            "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+            "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+            "Commit main confirmado; CI geradores aprovado"
+          ],
+          "pending": [
+            "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+            "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+            "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+          ],
+          "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+        },
+        "section_map": {
+          "d28-1-1": [
+            "ima-d28-q2",
+            "ima-d28-integrada-1-v1"
+          ],
+          "d28-1-2": [
+            "ima-d28-q3",
+            "ima-d28-integrada-2-v1"
+          ],
+          "d28-2-1": [
+            "ima-d28-q1",
+            "ima-d28-integrada-3-v1"
+          ],
+          "d28-2-2": [
+            "ima-d28-q4",
+            "ima-d28-integrada-4-v1"
+          ]
+        },
+        "questions": 8,
+        "autoral": 7,
+        "adapted": 1,
+        "original": 0,
+        "added_questions_this_execution": 0,
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "findings": [
+          "TLB, permissões de diretório, sticky bit, idempotência e SOA."
+        ],
+        "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+        "runs": [
+          47689604882,
+          47689605080,
+          47689604887,
+          47690111437,
+          47727969839,
+          47727966239,
+          47727991237
+        ],
+        "latest_integration_workflows": [
+          {
+            "id": 47727969852,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47727969839,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966239,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966246,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+        "deploy_run": 47727991237,
+        "artifact_id": 16020222506,
+        "mobile": {
+          "run": 47690111437,
+          "artifact_id": 16004796577,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "checks_per_lesson": 10,
+          "overflow": 0,
+          "visual_inspection": true,
+          "html_and_dependencies_match_deployed_artifact": true
+        },
+        "synthetic": {
+          "blocks": 3,
+          "all_correct_counts_verified": true,
+          "wrong_ids_verified": true,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "review_completion_verified": true,
+          "isolated_local_storage": true
+        },
+        "verified": [
+          "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+          "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+          "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+          "Publicação Pages confirmada por workflow e inspeção de artefato"
+        ],
+        "limitations": [
+          "HTTP direto indisponível; confirmação pelo workflow e artefato",
+          "Cobertura semântica integral de todo edital não certificada nesta rodada",
+          "Progresso pessoal não alterado"
+        ]
+      },
+      "audit-20261206-2214-4d9ac063e7:ima-2027-01-04": {
+        "execution_id": "audit-20261206-2214-4d9ac063e7",
+        "date": "2026-12-07T01:19:30.000Z",
+        "count_before": 0,
+        "count_after": 1,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "992af80fbcfb645cb2d11279c28afeb1d9d167fe",
+          "84115a8e8c390e6c75498c92172b585f05246031",
+          "1d7e289539cd17274d20e27383d75e10c1638c44"
+        ],
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1601-f4a9b72c",
+          "at": "2026-12-06T19:11:37.656Z",
+          "status": "aguardando_integracao_e_validacao",
+          "count_before": 0,
+          "count_after": 0,
+          "commits": [
+            "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
+          ],
+          "runs": [
+            47689665143,
+            47689665062,
+            47689665146
+          ],
+          "sections_improved": 4,
+          "questions_before": 8,
+          "questions_after": 8,
+          "explanations_improved": 4,
+          "added_questions": 0,
+          "section_map": {
+            "d29-1-1": [
+              "ima-d29-q1",
+              "ima-d29-integrada-1-v1"
+            ],
+            "d29-1-2": [
+              "ima-d29-q2",
+              "ima-d29-integrada-2-v1"
+            ],
+            "d29-2-1": [
+              "ima-d29-q3",
+              "ima-d29-integrada-3-v1"
+            ],
+            "d29-2-2": [
+              "ima-d29-q4",
+              "ima-d29-integrada-4-v1"
+            ]
+          },
+          "answers": "B B C D B D A E",
+          "findings": [
+            "Responsabilidade compartilhada, zonas, virtualização KVM/QEMU e volumes."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "verified": [
+            "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+            "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+            "Commit main confirmado; CI geradores aprovado"
+          ],
+          "pending": [
+            "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+            "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+            "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+          ],
+          "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+        },
+        "section_map": {
+          "d29-1-1": [
+            "ima-d29-q1",
+            "ima-d29-integrada-1-v1"
+          ],
+          "d29-1-2": [
+            "ima-d29-q2",
+            "ima-d29-integrada-2-v1"
+          ],
+          "d29-2-1": [
+            "ima-d29-q3",
+            "ima-d29-integrada-3-v1"
+          ],
+          "d29-2-2": [
+            "ima-d29-q4",
+            "ima-d29-integrada-4-v1"
+          ]
+        },
+        "questions": 8,
+        "autoral": 7,
+        "adapted": 1,
+        "original": 0,
+        "added_questions_this_execution": 0,
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "findings": [
+          "Responsabilidade compartilhada, zonas, virtualização KVM/QEMU e volumes."
+        ],
+        "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+        "runs": [
+          47689665143,
+          47689665062,
+          47689665146,
+          47690111437,
+          47727969839,
+          47727966239,
+          47727991237
+        ],
+        "latest_integration_workflows": [
+          {
+            "id": 47727969852,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47727969839,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966239,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966246,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+        "deploy_run": 47727991237,
+        "artifact_id": 16020222506,
+        "mobile": {
+          "run": 47690111437,
+          "artifact_id": 16004796577,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "checks_per_lesson": 10,
+          "overflow": 0,
+          "visual_inspection": true,
+          "html_and_dependencies_match_deployed_artifact": true
+        },
+        "synthetic": {
+          "blocks": 3,
+          "all_correct_counts_verified": true,
+          "wrong_ids_verified": true,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "review_completion_verified": true,
+          "isolated_local_storage": true
+        },
+        "verified": [
+          "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+          "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+          "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+          "Publicação Pages confirmada por workflow e inspeção de artefato"
+        ],
+        "limitations": [
+          "HTTP direto indisponível; confirmação pelo workflow e artefato",
+          "Cobertura semântica integral de todo edital não certificada nesta rodada",
+          "Progresso pessoal não alterado"
+        ]
+      },
+      "audit-20261206-2214-4d9ac063e7:ima-2027-01-05": {
+        "execution_id": "audit-20261206-2214-4d9ac063e7",
+        "date": "2026-12-07T01:19:30.000Z",
+        "count_before": 0,
+        "count_after": 1,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "992af80fbcfb645cb2d11279c28afeb1d9d167fe",
+          "84115a8e8c390e6c75498c92172b585f05246031",
+          "1d7e289539cd17274d20e27383d75e10c1638c44"
+        ],
+        "prior_checkpoint": {
+          "execution_id": "audit-20261206-1601-f4a9b72c",
+          "at": "2026-12-06T19:11:37.656Z",
+          "status": "aguardando_integracao_e_validacao",
+          "count_before": 0,
+          "count_after": 0,
+          "commits": [
+            "992af80fbcfb645cb2d11279c28afeb1d9d167fe"
+          ],
+          "runs": [
+            47689665143,
+            47689665062,
+            47689665146
+          ],
+          "sections_improved": 4,
+          "questions_before": 8,
+          "questions_after": 8,
+          "explanations_improved": 4,
+          "added_questions": 0,
+          "section_map": {
+            "d30-1-1": [
+              "ima-d30-q1",
+              "ima-d30-integrada-1-v1"
+            ],
+            "d30-1-2": [
+              "ima-d30-q2",
+              "ima-d30-integrada-2-v1"
+            ],
+            "d30-2-1": [
+              "ima-d30-integrada-3-v1"
+            ],
+            "d30-2-2": [
+              "ima-d30-q3",
+              "ima-d30-integrada-4-v1",
+              "ima-d30-q4"
+            ]
+          },
+          "answers": "C B D A C A D B",
+          "findings": [
+            "AES-GCM, nonce, HMAC, certificados, IAM e tokens."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "edital_page": 60
+          },
+          "verified": [
+            "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
+            "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
+            "Commit main confirmado; CI geradores aprovado"
+          ],
+          "pending": [
+            "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
+            "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
+            "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+          ],
+          "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
+        },
+        "section_map": {
+          "d30-1-1": [
+            "ima-d30-q1",
+            "ima-d30-integrada-1-v1"
+          ],
+          "d30-1-2": [
+            "ima-d30-q2",
+            "ima-d30-integrada-2-v1"
+          ],
+          "d30-2-1": [
+            "ima-d30-integrada-3-v1"
+          ],
+          "d30-2-2": [
+            "ima-d30-q3",
+            "ima-d30-integrada-4-v1",
+            "ima-d30-q4"
+          ]
+        },
+        "questions": 8,
+        "autoral": 7,
+        "adapted": 1,
+        "original": 0,
+        "added_questions_this_execution": 0,
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_page": 60
+        },
+        "findings": [
+          "AES-GCM, nonce, HMAC, certificados, IAM e tokens."
+        ],
+        "source_check": "Adaptações existentes verificadas no caderno e gabarito definitivo FURB, questões 70 D, 76 A, 82 E, 97 D no conjunto; nenhuma questão real transcrita. Teoria e alternativas conferidas.",
+        "runs": [
+          47689665143,
+          47689665062,
+          47689665146,
+          47690111437,
+          47727969839,
+          47727966239,
+          47727991237
+        ],
+        "latest_integration_workflows": [
+          {
+            "id": 47727969852,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47727969839,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966239,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 47727966246,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "published_commit": "1d7e289539cd17274d20e27383d75e10c1638c44",
+        "deploy_run": 47727991237,
+        "artifact_id": 16020222506,
+        "mobile": {
+          "run": 47690111437,
+          "artifact_id": 16004796577,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "checks_per_lesson": 10,
+          "overflow": 0,
+          "visual_inspection": true,
+          "html_and_dependencies_match_deployed_artifact": true
+        },
+        "synthetic": {
+          "blocks": 3,
+          "all_correct_counts_verified": true,
+          "wrong_ids_verified": true,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "review_completion_verified": true,
+          "isolated_local_storage": true
+        },
+        "verified": [
+          "Revisão semântica das quatro subseções e todos os itens; IDs e gabaritos preservados",
+          "Mapeamento de questões, links, catálogo e agenda conferidos no artefato publicado",
+          "CI de geradores e navegação anterior aprovado; artefato mobile com HTML e dependências idênticos ao deploy",
+          "Publicação Pages confirmada por workflow e inspeção de artefato"
+        ],
+        "limitations": [
+          "HTTP direto indisponível; confirmação pelo workflow e artefato",
+          "Cobertura semântica integral de todo edital não certificada nesta rodada",
+          "Progresso pessoal não alterado"
+        ]
       }
     },
     "protocol": "docs/REGRA_AUDITORIA_PARALELA.md"
