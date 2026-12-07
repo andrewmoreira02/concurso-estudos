@@ -16,12 +16,12 @@
         "e": "ROLLBACK"
       },
       "correct": "c",
-      "explanation": "GRANT concede privilégios.",
+      "explanation": "GRANT concede privilégios a usuários ou papéis; REVOKE revoga concessões. Ambos são exemplos típicos de DCL (Data Control Language).",
       "distractors": {
-        "a": "DDL.",
-        "b": "DML.",
-        "d": "Consulta.",
-        "e": "Controle transacional."
+        "a": "ALTER TABLE modifica a definição de uma estrutura: DDL.",
+        "b": "INSERT acrescenta registros: DML.",
+        "d": "SELECT consulta dados; algumas classificações o tratam como DQL, outras como DML. Não é DCL.",
+        "e": "ROLLBACK desfaz alterações transacionais não confirmadas: TCL, não DCL."
       },
       "kind": "autoral",
       "id": "ima-d33-q1",
@@ -71,12 +71,12 @@
         "e": "Não pode conter SELECT"
       },
       "correct": "d",
-      "explanation": "View comum encapsula consulta; materializada tem persistência de resultado.",
+      "explanation": "A view comum guarda a definição de uma consulta e apresenta seus resultados quando acessada. Diferentemente da materialized view, não armazena por definição uma cópia persistente do resultado.",
       "distractors": {
-        "a": "Isso depende de materialização.",
-        "b": "Permissões importam.",
-        "c": "Não é regra.",
-        "e": "É definida por consulta."
+        "a": "Persistência do resultado é característica de view materializada, não de toda view.",
+        "b": "Uma view continua sujeita a permissões, regras de segurança e configuração do SGBD.",
+        "c": "Ler uma view comum não exige disparar trigger; triggers têm eventos específicos e dependem do SGBD.",
+        "e": "Uma view comum é justamente definida por uma consulta, tipicamente SELECT."
       },
       "kind": "autoral",
       "id": "ima-d33-q3",
@@ -94,12 +94,12 @@
         "e": "Somente bitmap em todos os casos"
       },
       "correct": "a",
-      "explanation": "B-tree pode atender prefixo ancorado conforme configuração.",
+      "explanation": "Um B-tree ordenado pode delimitar o intervalo correspondente ao prefixo ancorado (por exemplo, LIKE 'abc%'), se operador, collation e configuração forem compatíveis. Hash atende igualdade, não buscas ordenadas por prefixo.",
       "distractors": {
-        "b": "Hash não mantém ordem.",
-        "c": "Token.",
-        "d": "Meta de recuperação.",
-        "e": "Não é obrigatório."
+        "b": "Hash não preserva a ordem necessária à varredura de intervalo.",
+        "c": "JWT é um formato de token, não método de indexação do SGBD.",
+        "d": "RPO é objetivo de ponto de recuperação, não índice de busca.",
+        "e": "Bitmap não é requisito universal; o plano depende de operadores, estatísticas e implementação."
       },
       "kind": "adaptada",
       "source": {
@@ -211,7 +211,7 @@
     {
       "id": "ima-d33-objetivo-1-v1",
       "kind": "autoral",
-      "prompt": "Uma tabela exige que o identificador do cliente corresponda a uma linha existente em Cliente, que o custo seja não negativo e que um código de negócio não se repita. Quais restrições representam essas três exigências, respectivamente?",
+      "prompt": "Considerando valores não nulos, uma tabela exige que o identificador do cliente corresponda a uma linha existente em Cliente, que o custo seja não negativo e que um código de negócio não se repita. Quais restrições representam essas três exigências, respectivamente?",
       "options": {
         "a": "CHECK, UNIQUE, FOREIGN KEY",
         "b": "UNIQUE, CHECK, FOREIGN KEY",
@@ -220,12 +220,12 @@
         "e": "NOT NULL, FOREIGN KEY, DEFAULT"
       },
       "correct": "c",
-      "explanation": "FK garante referência, CHECK testa condição e UNIQUE limita duplicatas; NOT NULL pode ser necessário separadamente.",
+      "explanation": "FOREIGN KEY garante referência para valores não nulos; CHECK (custo >= 0) verifica a condição; UNIQUE impede duplicatas conforme a semântica do SGBD. Se campos forem obrigatórios, NOT NULL deve ser especificado separadamente.",
       "distractors": {
-        "a": "A ordem não corresponde às exigências.",
-        "b": "UNIQUE não garante referência a outra tabela.",
-        "d": "DEFAULT atribui valor padrão, não garante custo não negativo.",
-        "e": "NOT NULL e DEFAULT não substituem as demais restrições."
+        "a": "CHECK avalia condições; UNIQUE impede duplicidade; FOREIGN KEY verifica a referência. A ordem está invertida.",
+        "b": "UNIQUE não estabelece referência a outra tabela; FOREIGN KEY não impõe unicidade do código de negócio.",
+        "d": "PRIMARY KEY identifica a linha da própria tabela; DEFAULT fornece valor padrão; CHECK não é substituto geral de UNIQUE.",
+        "e": "NOT NULL impede ausência de valor, não garante que a referência exista; DEFAULT não assegura unicidade."
       },
       "section_ids": [
         "d33-1-1"

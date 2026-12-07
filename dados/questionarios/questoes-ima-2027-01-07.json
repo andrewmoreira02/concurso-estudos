@@ -39,12 +39,12 @@
         "e": "Herança UML"
       },
       "correct": "b",
-      "explanation": "Fluxo de mensagem liga participantes distintos.",
+      "explanation": "Fluxo de mensagem representa comunicação entre participantes distintos (pools); fluxo de sequência ordena atividades dentro de um processo, inclusive entre lanes.",
       "distractors": {
-        "a": "Dentro do processo.",
-        "c": "Lane é subdivisão.",
-        "d": "Não conduz execução.",
-        "e": "Outra notação."
+        "a": "Sequência não atravessa a fronteira de pools; ordena elementos no mesmo processo.",
+        "c": "Lane representa subdivisão de responsabilidade dentro de um participante, e a sequência não exige passagem por lane.",
+        "d": "Associação vincula informações ou artefatos; não substitui fluxo de mensagem.",
+        "e": "Herança/generalização é uma relação UML, não fluxo de comunicação BPMN."
       },
       "kind": "autoral",
       "id": "ima-d32-q2",
@@ -62,12 +62,12 @@
         "e": "Garantir consistência global automática"
       },
       "correct": "d",
-      "explanation": "Adaptadores ligam infraestrutura às portas do núcleo.",
+      "explanation": "Portas definem contratos de entrada e saída do núcleo. Adaptadores traduzem tecnologias concretas, como HTTP ou SQL, para esses contratos; não devem impor dependências de infraestrutura à regra de negócio.",
       "distractors": {
-        "a": "Regra deve ser protegida.",
-        "b": "Portas são abstrações.",
-        "c": "Não é requisito.",
-        "e": "Distribuição precisa de controles."
+        "a": "Substituir regras pelo banco acopla domínio e persistência; a arquitetura procura isolá-los.",
+        "b": "Portas são abstrações essenciais para separar o núcleo da infraestrutura.",
+        "c": "Hexagonal é uma metáfora para múltiplos pontos de interação, não uma exigência de seis servidores.",
+        "e": "Adaptadores não garantem consistência entre serviços; isso exige estratégias próprias."
       },
       "kind": "autoral",
       "id": "ima-d32-q3",
@@ -85,12 +85,12 @@
         "e": "Nenhuma necessidade de contrato"
       },
       "correct": "a",
-      "explanation": "Distribuição adiciona complexidade operacional e comunicação.",
+      "explanation": "A comunicação pela rede introduz latência e falhas parciais: um serviço pode permanecer disponível quando outro falha. Contratos, rastreamento e tratamento de falhas passam a ser necessários.",
       "distractors": {
-        "b": "Há rede.",
-        "c": "Observabilidade importa.",
-        "d": "Processos atravessam serviços.",
-        "e": "Contratos são essenciais."
+        "b": "A rede e a serialização adicionam latência; não a eliminam.",
+        "c": "Observabilidade é especialmente importante para localizar falhas em cadeias de chamadas.",
+        "d": "Transações locais são frequentes, mas a arquitetura não proíbe protocolos de transação distribuída; processos de negócio podem atravessar serviços.",
+        "e": "Contratos explícitos são necessários para interoperabilidade e evolução compatível."
       },
       "kind": "autoral",
       "id": "ima-d32-q4",

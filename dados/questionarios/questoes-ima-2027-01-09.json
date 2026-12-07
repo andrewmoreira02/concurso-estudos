@@ -16,12 +16,12 @@
         "e": "POST"
       },
       "correct": "b",
-      "explanation": "PUT pretende substituir/criar estado do recurso de forma idempotente; não é seguro.",
+      "explanation": "PUT é idempotente quanto ao efeito pretendido de criar ou substituir o estado do recurso no URI alvo. Não é seguro, pois solicita mudança de estado. Idempotência não significa códigos de resposta iguais.",
       "distractors": {
-        "a": "Seguro.",
-        "c": "Seguro.",
-        "d": "Seguro.",
-        "e": "Não por definição."
+        "a": "GET é seguro e idempotente na semântica HTTP; não atende ao requisito de método não seguro.",
+        "c": "HEAD é seguro e idempotente, com semântica semelhante a GET sem conteúdo de resposta.",
+        "d": "OPTIONS é seguro e idempotente, usado para consultar opções de comunicação.",
+        "e": "POST não é idempotente por definição, embora a aplicação possa implementar mecanismos de idempotência."
       },
       "kind": "autoral",
       "id": "ima-d34-q1",
@@ -39,12 +39,12 @@
         "e": "Dispensa autorização"
       },
       "correct": "c",
-      "explanation": "GraphQL define schema e linguagem de consulta.",
+      "explanation": "GraphQL define um esquema tipado e uma linguagem para selecionar campos e relações. Resolvers obtêm valores de uma ou mais fontes; o servidor continua responsável por autorização e limites de custo.",
       "distractors": {
-        "a": "Não é banco.",
-        "b": "Não é regra.",
-        "d": "Resolvers podem fazer várias operações.",
-        "e": "Autorização é necessária."
+        "a": "GraphQL é linguagem de consulta e sistema de tipos para APIs, não SGBD.",
+        "b": "O esquema permite tipos anuláveis e não anuláveis; não proíbe campos opcionais.",
+        "d": "Resolvers podem acessar bancos, serviços ou outras fontes e realizar diversas consultas.",
+        "e": "A seleção de campos não concede permissão; autorização deve ser aplicada pelo servidor."
       },
       "kind": "autoral",
       "id": "ima-d34-q2",
@@ -62,12 +62,12 @@
         "e": "Ordem global obrigatória"
       },
       "correct": "a",
-      "explanation": "Mensagens podem ser entregues mais de uma vez.",
+      "explanation": "Em uma política at-least-once, o mecanismo tenta entregar ao menos uma vez sob as garantias e hipóteses do sistema. A mesma mensagem pode reaparecer após falhas de confirmação; consumidores precisam tratar duplicação.",
       "distractors": {
-        "b": "É possível reentregar.",
-        "c": "Não é garantia.",
-        "d": "Falhas existem.",
-        "e": "Não garante ordem global."
+        "b": "Reentrega é justamente possível nessa política.",
+        "c": "Criptografia depende de controles de transporte e armazenamento, não da garantia de entrega.",
+        "d": "Falhas ainda podem ocorrer e motivar reentregas.",
+        "e": "Garantias de ordenação são distintas das garantias de entrega e dependem de configuração e escopo."
       },
       "kind": "autoral",
       "id": "ima-d34-q3",
@@ -85,12 +85,12 @@
         "e": "SAST"
       },
       "correct": "d",
-      "explanation": "Outbox mantém registro de publicação junto à alteração local.",
+      "explanation": "Transactional outbox persiste a alteração de negócio e o evento pendente na mesma transação local. Um publicador separado encaminha o evento; duplicatas ainda são possíveis.",
       "distractors": {
-        "a": "Autorização.",
-        "b": "Tempo.",
-        "c": "Dados.",
-        "e": "Análise de código."
+        "a": "RBAC controla autorização com papéis; não soluciona gravação dupla.",
+        "b": "NTP sincroniza relógios; não torna atômicos registros de negócio e eventos.",
+        "c": "Star schema é modelagem dimensional para análise de dados, não padrão de publicação confiável.",
+        "e": "SAST analisa código estaticamente; não fornece atomicidade de persistência de eventos."
       },
       "kind": "autoral",
       "id": "ima-d34-q4",
