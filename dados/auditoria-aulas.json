@@ -7297,12 +7297,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "global:integration": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:29:00.000Z",
-        "expires_at": "2026-12-07T19:29:00.000Z",
-        "status": "reserved"
-      },
       "ima-2026-11-29": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "reserved_at": "2026-12-07T15:07:00Z",
@@ -7427,60 +7421,6 @@
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "reserved_at": "2026-12-07T15:07:00Z",
         "expires_at": "2026-12-07T17:07:00Z",
-        "status": "reserved"
-      },
-      "administracao-publica-ima": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "algoritmos-oo": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "banco-dados": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "legislacao-ambiental-ima": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "seguranca": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "portugues": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "engenharia": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "rlm": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:36:00.000Z",
-        "expires_at": "2026-12-07T19:36:00.000Z",
-        "status": "reserved"
-      },
-      "legislacao-casan": {
-        "execution_id": "visual-final-20261207-1429-9f3c",
-        "reserved_at": "2026-12-07T17:47:00.000Z",
-        "expires_at": "2026-12-07T19:47:00.000Z",
         "status": "reserved"
       }
     },
@@ -10267,39 +10207,62 @@
         }
       },
       "global:mobile-audit": {
-        "execution_id": "audit-mobile-20261207-evidence-b7f3e10c",
-        "at": "2026-12-07T15:03:24Z",
-        "status": "ci_global_aprovado_deploy_confirmado_aceite_manual_pendente",
+        "execution_id": "visual-final-20261207-1429-9f3c",
+        "at": "2026-12-07T17:54:55.604Z",
+        "status": "correcoes_publicadas_deploy_confirmado_ci_final_e_aceite_manual_pendentes",
         "prior_checkpoint": {
-          "execution_id": "audit-mobile-20261207-final-9b3d7e12",
-          "at": "2026-12-07T14:43:00Z",
-          "status": "correcoes_publicadas_ci_pendente",
+          "execution_id": "audit-mobile-20261207-evidence-b7f3e10c",
+          "at": "2026-12-07T15:03:24Z",
+          "status": "ci_global_aprovado_deploy_confirmado_aceite_manual_pendente",
+          "prior_checkpoint": {
+            "execution_id": "audit-mobile-20261207-final-9b3d7e12",
+            "at": "2026-12-07T14:43:00Z",
+            "status": "correcoes_publicadas_ci_pendente",
+            "commits": [
+              "27ff25290d448999539c2bfbb6669cfd088e84f3"
+            ],
+            "verified": [
+              "CI 47840610809: 170 URLs × 6, 3302 verificações; extração do ZIP e 470 ocorrências de axe em 12 URLs.",
+              "Inspeção de 170 miniaturas iniciais 320 px e CASAN 1.1 a 320/390 px; corrigidos contraste, rótulos, ARIA, índice e gráfico RLM."
+            ],
+            "pending": [
+              "Validar novos CI, relatório axe e capturas da versão atual, incluindo estados interativos e pendências manuais.",
+              "Confirmar deploy e aceite completo antes de encerrar issue #2."
+            ],
+            "next_action": "Consultar execução do commit 27ff25290d448999539c2bfbb6669cfd088e84f3 e corrigir falhas; manter issue aberta até aceite."
+          },
           "commits": [
             "27ff25290d448999539c2bfbb6669cfd088e84f3"
           ],
           "verified": [
-            "CI 47840610809: 170 URLs × 6, 3302 verificações; extração do ZIP e 470 ocorrências de axe em 12 URLs.",
-            "Inspeção de 170 miniaturas iniciais 320 px e CASAN 1.1 a 320/390 px; corrigidos contraste, rótulos, ARIA, índice e gráfico RLM."
+            "170 URLs, 1020 análises, 4518 verificações sem overflow; 340 axe com zero violações; ZIP 16072371677 extraído.",
+            "1020 capturas iniciais finais em miniaturas, 304 componentes 320 da base, CASAN 1.1 final 320 e 390 integral, três capturas do código publicado.",
+            "Regressões geradores, navegação, backup, RLM, IMA 32–34, quizzes e código público aprovadas; Pages 47846025108 aprovado."
           ],
           "pending": [
-            "Validar novos CI, relatório axe e capturas da versão atual, incluindo estados interativos e pendências manuais.",
-            "Confirmar deploy e aceite completo antes de encerrar issue #2."
+            "Revisão manual integral dos componentes e estados restantes e 379 entradas de regras inconclusivas axe; não presumir certificação WCAG.",
+            "Estado vazio de templates sem u: rótulo de carregamento remanescente no índice apesar do aviso no corpo."
           ],
-          "next_action": "Consultar execução do commit 27ff25290d448999539c2bfbb6669cfd088e84f3 e corrigir falhas; manter issue aberta até aceite."
+          "next_action": "Completar revisão manual por componente/estado, resolver inconclusivos por seletor e estado vazio, revalidar alterações e issue #2."
         },
         "commits": [
-          "27ff25290d448999539c2bfbb6669cfd088e84f3"
+          "9b651db70b934374395fc8567dfc005cb21f9002",
+          "5d66a032d4c09b8452e60025f185dc7067076d29",
+          "d0d4b626ce66fb8a33665616331be5a6b5e70d78",
+          "f90571a4a949723eef8d54f9aa2ebe5c11542517"
         ],
         "verified": [
-          "170 URLs, 1020 análises, 4518 verificações sem overflow; 340 axe com zero violações; ZIP 16072371677 extraído.",
-          "1020 capturas iniciais finais em miniaturas, 304 componentes 320 da base, CASAN 1.1 final 320 e 390 integral, três capturas do código publicado.",
-          "Regressões geradores, navegação, backup, RLM, IMA 32–34, quizzes e código público aprovadas; Pages 47846025108 aprovado."
+          "CI 47879608465: ZIP 16087623831 extraído; 180 URLs, 1080 análises, 4862 verificações, zero erros e violações axe; 399 entradas de regras inconclusivas detalhadas.",
+          "Estados de microaula/quiz sem u ou com u inválido corrigidos; 28 alternativas verticais de diagramas e quatro gráficos RLM adaptados; tabelas com células mescladas e cabeçalhos compostos, sem duplicar IDs/controles.",
+          "d0d4b626: geradores, RLM, questionários, regressão IMA 32–34, navegação e código publicado aprovados.",
+          "f90571a: Pages 47884006978, código publicado 47884008180, geradores 47884008253, RLM 47884008130, backup/migração/planejamento 47884008114 aprovados.",
+          "Inventário por SHA e alterações registrados em docs/AUDITORIA_MOBILE.md."
         ],
         "pending": [
-          "Revisão manual integral dos componentes e estados restantes e 379 entradas de regras inconclusivas axe; não presumir certificação WCAG.",
-          "Estado vazio de templates sem u: rótulo de carregamento remanescente no índice apesar do aviso no corpo."
+          "Consultar resultados da auditoria mobile completa 47884008256, navegação 47884008084, regressão 47884008194 e quizzes 47884008109 da revisão f90571a.",
+          "Extrair ZIP final, comparar inconclusivos axe e concluir revisão manual dos componentes/estados. Navegador local bloqueou navegação por ERR_BLOCKED_BY_ADMINISTRATOR; não houve certificação WCAG nem inspeção visual exaustiva das novas capturas."
         ],
-        "next_action": "Completar revisão manual por componente/estado, resolver inconclusivos por seletor e estado vazio, revalidar alterações e issue #2."
+        "next_action": "Conferir CI e artefatos finais, documentar evidência de cada página/estado e corrigir falhas reais; não encerrar issue #2 antes do aceite integral."
       },
       "legislacao-casan": {
         "execution_id": "audit-20261207-1010-8e6d2a4b",
