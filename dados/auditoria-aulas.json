@@ -7226,14 +7226,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "audit-mobile-20261207-evidence-b7f3e10c",
-        "reserved_at": "2026-12-07T15:03:24Z",
-        "expires_at": "2026-12-07T17:03:24Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-1009-f47c9b62",
@@ -10027,21 +10020,39 @@
         }
       },
       "global:mobile-audit": {
-        "execution_id": "audit-mobile-20261207-final-9b3d7e12",
-        "at": "2026-12-07T14:43:00Z",
-        "status": "correcoes_publicadas_ci_pendente",
+        "execution_id": "audit-mobile-20261207-evidence-b7f3e10c",
+        "at": "2026-12-07T15:03:24Z",
+        "status": "ci_global_aprovado_deploy_confirmado_aceite_manual_pendente",
+        "prior_checkpoint": {
+          "execution_id": "audit-mobile-20261207-final-9b3d7e12",
+          "at": "2026-12-07T14:43:00Z",
+          "status": "correcoes_publicadas_ci_pendente",
+          "commits": [
+            "27ff25290d448999539c2bfbb6669cfd088e84f3"
+          ],
+          "verified": [
+            "CI 47840610809: 170 URLs × 6, 3302 verificações; extração do ZIP e 470 ocorrências de axe em 12 URLs.",
+            "Inspeção de 170 miniaturas iniciais 320 px e CASAN 1.1 a 320/390 px; corrigidos contraste, rótulos, ARIA, índice e gráfico RLM."
+          ],
+          "pending": [
+            "Validar novos CI, relatório axe e capturas da versão atual, incluindo estados interativos e pendências manuais.",
+            "Confirmar deploy e aceite completo antes de encerrar issue #2."
+          ],
+          "next_action": "Consultar execução do commit 27ff25290d448999539c2bfbb6669cfd088e84f3 e corrigir falhas; manter issue aberta até aceite."
+        },
         "commits": [
           "27ff25290d448999539c2bfbb6669cfd088e84f3"
         ],
         "verified": [
-          "CI 47840610809: 170 URLs × 6, 3302 verificações; extração do ZIP e 470 ocorrências de axe em 12 URLs.",
-          "Inspeção de 170 miniaturas iniciais 320 px e CASAN 1.1 a 320/390 px; corrigidos contraste, rótulos, ARIA, índice e gráfico RLM."
+          "170 URLs, 1020 análises, 4518 verificações sem overflow; 340 axe com zero violações; ZIP 16072371677 extraído.",
+          "1020 capturas iniciais finais em miniaturas, 304 componentes 320 da base, CASAN 1.1 final 320 e 390 integral, três capturas do código publicado.",
+          "Regressões geradores, navegação, backup, RLM, IMA 32–34, quizzes e código público aprovadas; Pages 47846025108 aprovado."
         ],
         "pending": [
-          "Validar novos CI, relatório axe e capturas da versão atual, incluindo estados interativos e pendências manuais.",
-          "Confirmar deploy e aceite completo antes de encerrar issue #2."
+          "Revisão manual integral dos componentes e estados restantes e 379 entradas de regras inconclusivas axe; não presumir certificação WCAG.",
+          "Estado vazio de templates sem u: rótulo de carregamento remanescente no índice apesar do aviso no corpo."
         ],
-        "next_action": "Consultar execução do commit 27ff25290d448999539c2bfbb6669cfd088e84f3 e corrigir falhas; manter issue aberta até aceite."
+        "next_action": "Completar revisão manual por componente/estado, resolver inconclusivos por seletor e estado vazio, revalidar alterações e issue #2."
       },
       "legislacao-casan": {
         "execution_id": "audit-20261207-1010-8e6d2a4b",

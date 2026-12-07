@@ -516,3 +516,230 @@ Correções integradas na mesma árvore:
 - `assets/sync.js`: `00fa626444a85d96d9b3d6f021df453712084e1e`
 
 Não marcar verificado integralmente até examinar a nova execução, capturas de todos os componentes e resoluções e deploy. Manter issue #2 aberta até comprovação.
+
+
+## 07/12/2026 — nova execução após correções de contraste, rótulos e índice
+
+**Revisão testada:** `27ff25290d448999539c2bfbb6669cfd088e84f3`. [CI global 47845966664](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47845966664), job 146721684454, [ZIP 16072371677](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47845966664/artifacts/16072371677), SHA256 do ZIP `b393c36fdb398c0f535b37183c71c1f7f738abd4dfce512ab997b5cd38376cac`. Relatório JSON efetivamente extraído: 170 URLs, 1.020 combinações, 4.518 verificações, zero overflow interno/externo, zero erros e zero violações axe em 340 análises (320/1280). As 470 ocorrências confirmadas na versão anterior foram eliminadas no teste. Há 379 entradas inconclusivas de regras axe (328 contraste, 49 ARIA, 2 rótulo), com 3.101 ocorrências de nós a conferir manualmente; não são violações confirmadas. Não equivale a certificação WCAG.
+
+**Visual:** inspeção efetiva em painéis de miniaturas das 1.020 capturas iniciais nas seis larguras, antes e depois das correções, e das 304 capturas de componentes em 320 px da base anterior; 373 das 809 imagens de componentes na nova execução são byte a byte iguais às da base, mas nem todas foram inspecionadas individualmente em escala integral. Figura CASAN 1.1 na revisão final aberta em escala integral a 320 e 390: quatro eixos, competências e nota integral legíveis, sem scroll lateral; a sobreposição observada na captura anterior de 390 não aparece na final. O teste de código público 47845966582 acessou a URL pública e confirmou CSS/JS publicados, realce de sintaxe sem bordas internas e overflow zero a 320/390/1280; suas três capturas também foram abertas. Índices recolhíveis das aulas diárias, microaulas e legados compatíveis foram testados abertos/fechados no CI; desktop mantém o índice. Capturas iniciais de templates sem parâmetro u mostram aviso no corpo, porém rótulo de carregamento remanescente no índice; registrar como melhoria de estado vazio, não como erro de rolagem. Sem teste físico. Não declarar conferência manual integral de cada componente/estado ou conclusão WCAG.
+
+**Regressões:** [navegação 47845966586](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47845966586) (4.518 verificações de reflow em todas as URLs mais navegação/Lido, padrão comum e sincronização simulada); geradores 47845966886, backup/migrações/planejamento 47845966672, RLM 47845966652, dirigido IMA 32–34 47845966662, [quizzes 47845966780](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47845966780) (84 URLs, 740 ocorrências, 243 blocos, 1.458 verificações de viewport; respostas sintéticas) e código público 47845966582, todos sucesso. [Pages 47846025108](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47846025108) concluído com sucesso para `6ea1d6b1b45e7a4bc052e0456990445095255d6f`, que difere da revisão testada apenas pelo registro de auditoria. Nenhum contador de aula ou progresso pessoal modificado.
+
+**Estado:** aceite automatizado de responsividade e acessibilidade concluído e publicação confirmada; aceite manual integral ainda pendente. Issue #2 permanece aberta conforme condição do usuário. Próxima ação: examinar em escala integral os componentes e estados restantes, resolver inconclusivos de axe por seletor/contraste efetivo, corrigir estado sem parâmetro u e revalidar alterações de dependência. As regras privadas e públicas de não rolagem permanecem aplicáveis.
+
+| URL | SHA HTML | Resoluções px | Overflow | Violações axe | Regras inconclusivas (320+1280) | Estado |
+|---|---|---|---:|---:|---:|---|
+| `aulas.html` | `1413bdbc4157fecb7344eecfb473555ab9f23609` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/administracao-publica-ima.html` | `3d8187127c2e517a1d2ab92ade0b51558c15126b` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/algoritmos-oo.html` | `245936ae2e862455b9c6ab9d2c77c771a05ad8a6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/banco-dados.html` | `3bbef362fdccd0c993d713f34c81c2402be69380` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/engenharia-qualidade.html` | `38aa14460a2d09c58975d3cfafc9d4a05a4590df` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 6 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-11-24.html` | `267ce2061f99997bf3aa3f44514236ac25a0f109` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-11-25.html` | `727287095eaf2e61ee43e4cc7a830a93c26f78c9` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-11-26.html` | `daa0607d4e920ab87a703588ff5506fe5e53998c` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-11-27.html` | `2729ec11efd8db1d4c5945b01c9bf8f7a13aade6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-11-28.html` | `2035426e7dcb0b96f17f2511d48ee13f90e84850` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-11-29.html` | `8716b491cc20d76463908eae6fa7f2a4c9483d5a` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-07.html` | `2eb97cec5cdcddd398ed8007f37d102a1a36d934` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-08.html` | `40153664e52c0800f348b1a01de9d1e4bfa21752` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-09.html` | `fd20ef50c50de383a8cc64c8b8f908f47c921534` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-10.html` | `3e5e8042eef57f869d47ca1e2a9d871c707676bf` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-11.html` | `56633685b2308eddeaad63949ebebcbdd054f8a6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-12.html` | `ec199a42e7c03028249b6704d31fcafa39a5d99b` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-14.html` | `e542e58bb6f81407fcb67aa71d7ed95c704ee8f9` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-15.html` | `fe50f88bcd6b0443af06e8951b1531acfcf8f0ef` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-16.html` | `80618579e2eadb52a17bd20f8c35143c014dc9de` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-17.html` | `400e464da8945e0c2ce4c61846c793373925799e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-18.html` | `9513bf8c14a0f346b5bfd130d40a2f536c26ed5d` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-19.html` | `0b28c415f4db741af09cb8c281b4aa1467da8b7a` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-21.html` | `084b6a006d8db6a881c5ddf1e94283bec9eb0efe` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-22.html` | `82d1f80d843beeb2b7b3f759d23831343c99a656` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-23.html` | `5aaf2c70b73a86d7f292c7469772d144fbe86be3` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-24.html` | `b4a38318fc14e93cb233d4d6acd85b364555175d` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-26.html` | `9a1b94c4711acfa3f94bcf73d2f4fb5e12409a11` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-28.html` | `f1a439d874ddfd441a5838a37847b70ddb9c341d` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-29.html` | `08fa5aa5c66326b3dfe67d13af89d66f260487ee` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-30.html` | `559bf9db0d256341993896671ded72a2f2e7a522` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2026-12-31.html` | `a394ff46793bb79b34be6479394b39560b73a219` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-02.html` | `8fbfeb1cb371fa03fbf0a483d0b3ea8dab23b2c6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-04.html` | `9ef72c4394147e8eb1a27fc19eb289c81b3c0fb0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-05.html` | `659ecf42d63354c1011550565f8aeb132107b111` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-06.html` | `e4129db30c33031c9ec87ee070115662eb52b3b6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-07.html` | `32baf4e751d87c4d0f1beb0562b7ee0a568a2d88` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-08.html` | `9f4b6695485edd54b24f7b25ffd41e7188f1ffd5` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-09.html` | `6b49577de546d3c99361933e4274cedad038b6ff` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-11.html` | `a15a98e0851c32e688e4777ab3b5143441740df8` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-12.html` | `37899b75e0bb2d8d6ea3f628aecd2a94681509e3` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-13.html` | `bcfdd850345043a7a856bb04db4f48db442c71fa` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-14.html` | `c61ff2f57607624e0a4017b6fb2530effbfef3b8` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-15.html` | `33a1e49e65aa283fdb3ecdfdab153daacaefd2e7` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-16.html` | `f50028650014652251b546180bdeea029e5102fa` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-18.html` | `a661a9f7048aebc705bc93b0ac77ec55a7a9b0a9` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-19.html` | `0466ef4cd6db036148a6a9c4effed482ee1cee23` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/ima-2027-01-20.html` | `68e712ac27dae45b0306146fbaa74fb2b752411b` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/legislacao-ambiental-ima.html` | `d8ca5d2a9333fb440a6a91d5bc04c1513cc9777d` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/legislacao-casan-20-11.html` | `a8e279039428fc98f1250f37b174b507e606f02d` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 4 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-1-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-1-2` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-1-3` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-2-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-2-2` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-2-3` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-3-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-3-2` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-adm-3-3` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-alg-1-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-alg-2-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-bd-1-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-bd-2-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-bd-3-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-1-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-1-2` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-1-3` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-2-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-2-2` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-2-3` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-3-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-3-2` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-la-3-3` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-seg-1-2` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/microaula-ima.html?u=ima-seg-2-1` | `ad9881097adf7b35eb2db1bf9b1d78e3ae78d5f0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/portugues-casan-19-11.html` | `ae4f04a21a46b8c7e4fe1e504aa0dd4bd59cb598` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-algoritmos-casan.html` | `bd6a0c19fd03b19b82c74fdd8be3ad80577012e7` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-banco-dados-casan.html` | `b86ef63a4c1ff17553d617bdd4368b089869e35e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-casan-21-11.html` | `742ce6d2efa26b5e849fee649046e4ac648ae1ac` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-engenharia-casan.html` | `26be84376197d8868ad8ccc6cb6c25a2f1ce20e5` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-extra-fundamentos-casan.html` | `1bc87288500d161789a6da2badcfd704be5864c8` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-extra-lacunas-casan.html` | `b2dfd8ee14edc367bccf66c8d46843fea9450d33` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-extra-processos-casan.html` | `8c95af36d0bb761772a8a805831af1df1056dc59` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-extra-revisao-casan.html` | `1bcbe50c8932099bff70416282194248321794b0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-extra-web-legado-casan.html` | `9c6fb5c18d3cdafb246874c8c75c186593aa5f39` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-11-24.html` | `fa35f13ad759e818911fd024dbe19406a7bf16b6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-11-25.html` | `04e8f3ef4779c281905e0c52d82b6d8cd14c8e68` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-11-26.html` | `a7037c04a18e959f72acb1b15bc4e1cc1279063f` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-11-27.html` | `0be9c3b2188229e0d88f36bf182ceca5bcbb0c9a` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-11-28.html` | `4a908c09cd933fed2f2c4bca53aca0c272f7c318` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-11-29.html` | `02c0e41cd4d2a354d91ceb66491997ae52875ca6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-07.html` | `0afdc483ca842106ef7975feff1eb0ccdb2ff3ad` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-08.html` | `568cc4f3b6c7c8122b18b03ab412d2b4e7747e9d` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-09.html` | `9a954f2955488e2de2e583717023cc5b9578ab12` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-10.html` | `c8e8a289ce41637b1b752d2ec30d7940c63853f6` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-11.html` | `3eb8c3ce035934dba03cc1699c4c59b63fe3c8b2` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-12.html` | `371ef044744b40d1e6e7d6141824b6628e493749` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-14.html` | `f0785db3550da9afb9a200229bacaec275b04201` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-15.html` | `b51083dabbbce3eb57fcc0724697e90376f2235a` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-16.html` | `cea4215b7b2d8f5ffad56f7fe695ca7840a877e8` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-17.html` | `f234a33b65384a9c3248b4ce5416fa3ab0198fb2` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-18.html` | `341afea80ca3ac546f0dc5bbafa5253bb5228039` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-19.html` | `2c6be89993d182ee352d8cfe59a38314924628c2` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-21.html` | `69318c2807fc3f744576690c7473371f52a22751` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-22.html` | `ee80d6cfad09c801d199b85cae434d0cc942a2d5` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-23.html` | `f85b8531f0965fb8fec2d48286013c63acfb7bfc` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-24.html` | `e459c56fff6819277aa4e7078e1b2ee506a30c15` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-26.html` | `8e81269a2e5ed6ffb7ef83ac737aa0fe33ca6bb5` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-28.html` | `c56f42e12e9166d877ecaf1a10d8684773b64e9a` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-29.html` | `cc4e385b49e49f0f3a549ef5bbcccae89bf8dbc0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-30.html` | `3e948d22c413cf030455ba51e6a23e049611ad57` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2026-12-31.html` | `0a00358ea0367b96ee372b6911f45373b074e3ae` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-02.html` | `a725c0acb94015fee986a59dd9c44398c4abe741` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-04.html` | `21112553b1c91cd09675abe73dfab087cd6688aa` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-05.html` | `9112d3cdfc8fedbb7da455538815f796a8dcb308` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-06.html` | `529e5ffd1bba2aaa00fb7e23c69865df59d88fc5` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-07.html` | `c645864dc44c40f92c8c1b88867e1d75976bb26e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-08.html` | `8a9818324143fc5f6dad289d3011d919d264d4a3` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-09.html` | `f1147cc2ca2695a6dd51c1f68d1f1e457abf70eb` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-11.html` | `cbc2caa38cf8edf54abf5b21da172705bc350a4c` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-12.html` | `5ebc41fcf53cfc6810765ae5a8486d785357236c` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-13.html` | `c4a6e4f237a03299c68393af735860f5d78d7eca` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-14.html` | `8fd8e6a61849270cc3b4e698227f2bad1b0d80c0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-15.html` | `d9e966d2ed121e2d83048296a614212b712482b5` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-16.html` | `15852717eaed605cf58a596ce0ee158e6473b742` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-18.html` | `7f43dd7ec563802e702713db86862a0dac620f86` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-19.html` | `b913713fc82e6f274bd4d61b1a57cbee2c75314e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-2027-01-20.html` | `fcbece045488da728cc397ac519933db0a9da6fc` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima-especificas.html` | `8497aeefe7abb99e812ca2a8bdc11d9474abf40f` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-ima.html` | `5dbf93b38efc2f43c4662c8d73e7e420024037c0` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-legislacao-atualidades-casan.html` | `544bfe418a5a2fb7778a43b9607d09c272b0ab41` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-2` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-3` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-2` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-3` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-2` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-3` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-alg-1-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-alg-2-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-bd-1-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-bd-2-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-bd-3-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-2` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-3` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-2` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-3` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-2` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-3` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-seg-1-2` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-micro-ima.html?u=ima-seg-2-1` | `ca4fdcbd45a1ef1be35005305347cf8f1deb9a8e` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-portugues-casan.html` | `500524e1ed18f92582b7185d5ee456d1729e14a4` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-rlm-casan.html` | `dfe664fa6273117902734e1a115871cf65539202` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/questoes-seguranca-casan.html` | `11fea91df43085b49a4cfd38346a621353defa58` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `aulas/revisao-casan-ima.html` | `e3608dc7815f7b9239fb5cff488831a8bcc04947` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 3 | verificado automático; inicial visual inspecionada |
+| `aulas/rlm.html` | `280e58169a91276501956e77c6f5a3a0e7fb5ead` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 4 | verificado automático; inicial visual inspecionada |
+| `aulas/seguranca.html` | `992c3ef56268a18bea12957f6ddc9f6b1f001203` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `conta.html` | `ec7822af79a936c40f8a0a852a8a53dd3d56bbc4` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 0 | verificado automático; inicial visual inspecionada |
+| `index.html` | `57595848a565f5ac16dba6082b18f139069f7c8d` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 4 | verificado automático; inicial visual inspecionada |
+| `planejamento.html` | `7f37e3ffbb17c5472787d81529f1bad640452822` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 0 | verificado automático; inicial visual inspecionada |
+| `progresso.html` | `ec7aa2337549b9e85ae1fc2a45355658b2a53dee` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 2 | verificado automático; inicial visual inspecionada |
+| `revisao-casan-ima.html` | `d9714d5d55ea6b08c52441db3d4534b106e76d78` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 0 | verificado automático; inicial visual inspecionada |
+| `revisoes.html` | `fedd1abac2d1514669788ae4209b2761afbb8f66` | 320, 360, 390, 430, 768, 1280 | 0 | 0 | 0 | verificado automático; inicial visual inspecionada |
+
+### Manifesto de assets da revisão testada
+
+- `assets/adaptive.css`: `1bbe43f074c8eb2c58cff2721f48498041e2554b`
+- `assets/adaptive.js`: `168986d430c0f901e0ffd282d5b3c2e9d5d41db4`
+- `assets/auditoria-aulas.js`: `51c07a710b8cc9edd0995c56bf98e21798e835b8`
+- `assets/cobertura-casan.js`: `5b3c28d1f7b4168460b48580d55bfcef5bcdbec9`
+- `assets/cobertura-ima.js`: `a885fa29cb8c04295498f6da13b97ee338ebafb4`
+- `assets/cobranca-dados.js`: `9a44a648c77707bc5a9e99a5b24d3638b5aed70b`
+- `assets/cobranca-na-pratica.js`: `b0b7209c7a2396e9bec11b051e19c2720fc3b8d6`
+- `assets/componentes-didaticos.css`: `07ee79ac4e4b8d0b4d5e7c7523a093f65fd64443`
+- `assets/curriculum-study.js`: `ff31c16d62c574bbf99bca1185429a9feeb6583d`
+- `assets/diagramas/bpmn-ima-gateway.svg`: `4395c1167b5f2451a0577c83c45dd18d85bb49f2`
+- `assets/diagramas/casan-revisao-bpmn.svg`: `328a266656a9fed7a82ec965590cc5dc4a737216`
+- `assets/diagramas/casan-revisao-sequencia.svg`: `1010401b217e2d2daaf6553c88c37f1fd8e782a1`
+- `assets/diagramas/ima-der-cliente-pedido.svg`: `6fc5cda907779de7bee03edcdc993c1a44f79e9c`
+- `assets/edital-pace.css`: `7ee762a94b5bd58f5becef17e4ee9e465ce9fe6e`
+- `assets/edital-pace.js`: `84d13a308c7e24257085a1296327a7c31a20fd71`
+- `assets/ima-micro-next.js`: `d59a81ef1a3c531644a5d6ed94253cd13fd40f9e`
+- `assets/ima-micro.js`: `adaf21c37499a365dc62b03d33b1838acf233e30`
+- `assets/ima-study-cycle.js`: `7961f41d191b61f18e0e38e283361448efd0c36b`
+- `assets/lesson-end-reading.js`: `515ee9aacde0faff7e18c92de3695f846771f9ef`
+- `assets/lesson-enhancements.css`: `9cf1cc316a5e00818edb5f09a9a61c9bcac50f6f`
+- `assets/lesson-unified.css`: `727ddabc02dedbf1314252e1ce36a0fee58a59ad`
+- `assets/lesson-unified.js`: `c22bf693d150412a3ec064c858336fdecae75e8a`
+- `assets/new-lesson.css`: `753d9fc97a7d488c47e814194ecc2a3f1300922c`
+- `assets/new-lesson.js`: `ddc386bbabac98a89b3ebe18690012ee05237d7e`
+- `assets/planner.css`: `6c923eb4276e3e2dd6fb1315ab86230e98b9950a`
+- `assets/planner.js`: `1bb65d36d64220294b5b296944af30ba90fc1ffe`
+- `assets/practice-auto.css`: `2aed520bac0604a1d0144c8ba0708306d1062dac`
+- `assets/practice-auto.js`: `189c525c38bc6a9ed8554d38a1d0fe52262b0441`
+- `assets/quiz.js`: `dfdee3a52d7ee549a8829f615f727bdeecafb896`
+- `assets/reader-focus.js`: `14dadf68a1e9fb1c57ff64fa3682388f0c73f7a4`
+- `assets/reading.css`: `54f849d9e5f090d9f53694c858b7603567cd705b`
+- `assets/reading.js`: `79952bc541a77ef8de3a93e6280ec9f40742738b`
+- `assets/registration.css`: `33e5c8aef8b19b49f3d99c2dca65e921b647e0b4`
+- `assets/registration.js`: `e4cba0ff150587065cb83de224e2338ece113946`
+- `assets/site.css`: `cd549740febc3f332013232a110c6e28779b719e`
+- `assets/site.js`: `9dd95284981c05083f7507ac2632657d34966bb3`
+- `assets/sync-config.js`: `50d2802a7cbc7f0de652aef6745a5e93966f655f`
+- `assets/sync.js`: `6732d85b0ea9c149eca7649e8a445da1e2d3148f`
+
+O JSON do artefato inclui as dependências diretas por combinação; qualquer mudança posterior em HTML, CSS/JS ou dados relevantes invalida a evidência aplicável. Não confundir este aceite técnico com auditoria curricular.
