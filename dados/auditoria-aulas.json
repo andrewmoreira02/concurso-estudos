@@ -4172,12 +4172,6 @@
         "expires_at": "2026-12-07T04:19:00.000Z",
         "status": "reserved"
       },
-      "global:integration": {
-        "execution_id": "audit-20261206-2319-c53be802",
-        "reserved_at": "2026-12-07T02:19:00.000Z",
-        "expires_at": "2026-12-07T04:19:00.000Z",
-        "status": "reserved"
-      },
       "ima-2027-01-11": {
         "execution_id": "audit-20261207-0220-7fa8d3c2",
         "reserved_at": "2026-12-07T02:20:00.000Z",
@@ -4332,70 +4326,190 @@
         ]
       },
       "ima-2027-01-07": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "at": "2026-12-07T01:20:00Z",
-        "status": "analise_realizada",
+        "execution_id": "audit-20261206-2319-c53be802",
+        "at": "2026-12-07T02:24:00Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "522b9cb5a3edddd9396533370f06ce9a7394309d"
+        ],
         "count_before": 0,
         "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 8,
+        "adapted": 0,
+        "section_map": {
+          "d32-1-1": [
+            "ima-d32-q1",
+            "ima-d32-audit-1-v1"
+          ],
+          "d32-1-2": [
+            "ima-d32-q2",
+            "ima-d32-audit-2-v1"
+          ],
+          "d32-2-1": [
+            "ima-d32-q3",
+            "ima-d32-audit-3-v1"
+          ],
+          "d32-2-2": [
+            "ima-d32-q4",
+            "ima-d32-audit-4-v1"
+          ]
+        },
         "findings": [
           "Reforçar XOR com marcador X opcional, AND e fronteiras de pools/lanes; distinguir entidade/objeto de valor e circuit breaker.",
           "Questões de BPMN, mensagem, adaptadores e distribuição"
         ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Pesquisa FURB Analista de Sistemas e provas de TI 2025 realizada; novos itens autorais, sem alegar equivalência verificada de caderno/gabarito. Duas adaptações anteriores da aula 33 mantidas, conferência de origem pendente.",
         "verified": [
-          "HTML e JSON de aula e questionário abertos",
-          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
-          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+          "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
+          "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
+          "Gabaritos conferidos: cbdacadb",
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
         ],
         "pending": [
-          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
-          "Conferir fontes de questões adaptadas e gabaritos oficiais",
-          "Testes integrados, visual mobile e deploy"
+          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
+          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
+        "runs": [
+          47734995255,
+          47734995144,
+          47734995118
+        ],
+        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
       },
       "ima-2027-01-08": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "at": "2026-12-07T01:20:00Z",
-        "status": "analise_realizada",
+        "execution_id": "audit-20261206-2319-c53be802",
+        "at": "2026-12-07T02:24:00Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "37d285c0451e730f2e45c9546c54493ad36dc7a0"
+        ],
         "count_before": 0,
         "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 6,
+        "adapted": 2,
+        "section_map": {
+          "d33-1-1": [
+            "ima-d33-audit-1-v1"
+          ],
+          "d33-1-2": [
+            "ima-d33-q1",
+            "ima-d33-audit-2-v1"
+          ],
+          "d33-2-1": [
+            "ima-d33-q3",
+            "ima-d33-audit-3-v1"
+          ],
+          "d33-2-2": [
+            "ima-d33-q4",
+            "ima-d33-q2",
+            "ima-d33-audit-4-v1"
+          ]
+        },
         "findings": [
           "Falta questão do modelo físico; reforçar HAVING/COUNT, trigger e índice composto. Duas adaptações FURB preexistentes precisam conferência de caderno/gabarito.",
           "C,B,D,A"
         ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Pesquisa FURB Analista de Sistemas e provas de TI 2025 realizada; novos itens autorais, sem alegar equivalência verificada de caderno/gabarito. Duas adaptações anteriores da aula 33 mantidas, conferência de origem pendente.",
         "verified": [
-          "HTML e JSON de aula e questionário abertos",
-          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
-          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+          "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
+          "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
+          "Gabaritos conferidos: cbdadbca",
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
         ],
         "pending": [
-          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
-          "Conferir fontes de questões adaptadas e gabaritos oficiais",
-          "Testes integrados, visual mobile e deploy"
+          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
+          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
+        "runs": [
+          47735099835,
+          47735099838,
+          47735099726
+        ],
+        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
       },
       "ima-2027-01-09": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "at": "2026-12-07T01:20:00Z",
-        "status": "analise_realizada",
+        "execution_id": "audit-20261206-2319-c53be802",
+        "at": "2026-12-07T02:24:00Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "37d285c0451e730f2e45c9546c54493ad36dc7a0"
+        ],
         "count_before": 0,
         "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 8,
+        "adapted": 0,
+        "section_map": {
+          "d34-1-1": [
+            "ima-d34-q1",
+            "ima-d34-audit-1-v1"
+          ],
+          "d34-1-2": [
+            "ima-d34-q2",
+            "ima-d34-audit-2-v1"
+          ],
+          "d34-2-1": [
+            "ima-d34-q3",
+            "ima-d34-audit-3-v1"
+          ],
+          "d34-2-2": [
+            "ima-d34-q4",
+            "ima-d34-audit-4-v1"
+          ]
+        },
         "findings": [
           "Aprimorar stateless REST, N+1 em GraphQL, deduplicação atômica e compensação saga.",
           "B,C,A,D"
         ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Pesquisa FURB Analista de Sistemas e provas de TI 2025 realizada; novos itens autorais, sem alegar equivalência verificada de caderno/gabarito. Duas adaptações anteriores da aula 33 mantidas, conferência de origem pendente.",
         "verified": [
-          "HTML e JSON de aula e questionário abertos",
-          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
-          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+          "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
+          "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
+          "Gabaritos conferidos: bcaddacb",
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
         ],
         "pending": [
-          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
-          "Conferir fontes de questões adaptadas e gabaritos oficiais",
-          "Testes integrados, visual mobile e deploy"
+          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
+          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
+        "runs": [
+          47735099835,
+          47735099838,
+          47735099726
+        ],
+        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
       },
       "ima-2027-01-11": {
         "execution_id": "audit-20261206-2215-b3e72c9f",
@@ -4502,26 +4616,66 @@
         }
       },
       "ima-2027-01-06": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "at": "2026-12-07T01:20:00Z",
-        "status": "analise_realizada",
+        "execution_id": "audit-20261206-2319-c53be802",
+        "at": "2026-12-07T02:24:00Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "522b9cb5a3edddd9396533370f06ce9a7394309d"
+        ],
         "count_before": 0,
         "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 8,
+        "added_questions": 4,
+        "autoral": 8,
+        "adapted": 0,
+        "section_map": {
+          "d31-1-1": [
+            "ima-d31-audit-1-v1"
+          ],
+          "d31-1-2": [
+            "ima-d31-q1",
+            "ima-d31-audit-2-v1"
+          ],
+          "d31-2-1": [
+            "ima-d31-q4",
+            "ima-d31-q2",
+            "ima-d31-audit-3-v1"
+          ],
+          "d31-2-2": [
+            "ima-d31-q3",
+            "ima-d31-audit-4-v1"
+          ]
+        },
         "findings": [
           "Falta questão específica sobre ameaças/ransomware; diferenciar IDS passivo de IPS em linha e reforçar RPO/RTO e consultas parametrizadas.",
           "A,C,B,D"
         ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false
+        },
+        "source_search": "Pesquisa FURB Analista de Sistemas e provas de TI 2025 realizada; novos itens autorais, sem alegar equivalência verificada de caderno/gabarito. Duas adaptações anteriores da aula 33 mantidas, conferência de origem pendente.",
         "verified": [
-          "HTML e JSON de aula e questionário abertos",
-          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
-          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+          "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
+          "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
+          "Gabaritos conferidos: acbdabcd",
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
         ],
         "pending": [
-          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
-          "Conferir fontes de questões adaptadas e gabaritos oficiais",
-          "Testes integrados, visual mobile e deploy"
+          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
+          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "Auditoria semântica integral do edital não certificada"
         ],
-        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
+        "runs": [
+          47734995255,
+          47734995144,
+          47734995118
+        ],
+        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
       },
       "ima-2027-01-13": {
         "execution_id": "audit-20261207-0114-5ed92b74",
