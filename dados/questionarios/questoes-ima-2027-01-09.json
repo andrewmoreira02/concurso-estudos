@@ -442,6 +442,153 @@
       "section_ids": [
         "d34-2-2"
       ]
+    },
+    {
+      "id": "ima-d34-fechamento-20-v1",
+      "kind": "autoral",
+      "prompt": "Qual afirmação sobre POST e PATCH é correta?",
+      "options": {
+        "a": "POST não é idempotente por definição; PATCH pode ser projetado para idempotência",
+        "b": "Ambos são necessariamente seguros",
+        "c": "PATCH sempre substitui integralmente o recurso",
+        "d": "POST nunca admite deduplicação"
+      },
+      "correct": "a",
+      "explanation": "POST não tem garantia semântica de idempotência; PATCH depende da operação.",
+      "distractors": {
+        "b": "Ambos podem modificar estado.",
+        "c": "Substituição integral é associada a PUT.",
+        "d": "Chaves de idempotência podem permitir deduplicação."
+      },
+      "section_ids": [
+        "d34-1-1"
+      ]
+    },
+    {
+      "id": "ima-d34-fechamento-21-v1",
+      "kind": "autoral",
+      "prompt": "Uma API cria recurso, exclui outro sem corpo de resposta, recebe requisição malformada e detecta conflito com estado atual. Quais códigos?",
+      "options": {
+        "a": "200, 201, 404, 400",
+        "b": "201, 204, 400, 409",
+        "c": "204, 200, 409, 404",
+        "d": "404, 409, 201, 204"
+      },
+      "correct": "b",
+      "explanation": "201 criação; 204 sucesso sem conteúdo; 400 requisição inválida; 409 conflito.",
+      "distractors": {
+        "a": "Não corresponde aos cenários de criação e ausência de conteúdo.",
+        "c": "204 não expressa criação e 409 não é erro sintático genérico.",
+        "d": "404 indica recurso ausente ou não revelado."
+      },
+      "section_ids": [
+        "d34-1-1"
+      ]
+    },
+    {
+      "id": "ima-d34-fechamento-22-v1",
+      "kind": "autoral",
+      "prompt": "Qual exemplo corresponde a hipermídia e cacheabilidade em REST?",
+      "options": {
+        "a": "Cliente precisa conhecer o banco e toda resposta é não cacheável",
+        "b": "JSON torna qualquer API REST",
+        "c": "Representação inclui links de ações disponíveis e metadados indicam condições de reutilização",
+        "d": "Servidor mantém obrigatoriamente sessão entre requisições"
+      },
+      "correct": "c",
+      "explanation": "Hipermídia orienta transições; metadados HTTP indicam validade e cacheabilidade.",
+      "distractors": {
+        "a": "Conhecer banco contraria abstração; cache não é proibido.",
+        "b": "JSON sozinho não caracteriza REST.",
+        "d": "Sessão obrigatória contraria stateless."
+      },
+      "section_ids": [
+        "d34-1-1"
+      ]
+    },
+    {
+      "id": "ima-d34-fechamento-23-v1",
+      "kind": "autoral",
+      "prompt": "Cliente envia várias medições ao servidor gRPC e recebe uma única resposta consolidada. Qual modalidade?",
+      "options": {
+        "a": "RPC unária",
+        "b": "Streaming de servidor",
+        "c": "Streaming bidirecional obrigatório",
+        "d": "Streaming de cliente"
+      },
+      "correct": "d",
+      "explanation": "Streaming de cliente envia várias mensagens e recebe resposta única.",
+      "distractors": {
+        "a": "Unária envia e recebe uma mensagem.",
+        "b": "Streaming de servidor produz várias respostas.",
+        "c": "Bidirecional não é exigido nesse cenário."
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
+    },
+    {
+      "id": "ima-d34-fechamento-24-v1",
+      "kind": "autoral",
+      "prompt": "Qual prática ajuda a preservar compatibilidade de Protocol Buffers?",
+      "options": {
+        "a": "Não reutilizar números de campos removidos e adicionar campos de forma compatível",
+        "b": "Renumerar todos os campos a cada versão",
+        "c": "Trocar tipo arbitrariamente sem testar clientes",
+        "d": "Eliminar contrato para manter compatibilidade"
+      },
+      "correct": "a",
+      "explanation": "Números identificam campos no formato binário; reserve os removidos e verifique compatibilidade.",
+      "distractors": {
+        "b": "Renumerar rompe interpretação.",
+        "c": "Mudanças de tipo podem ser incompatíveis.",
+        "d": "Contrato explícito favorece evolução segura."
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
+    },
+    {
+      "id": "ima-d34-fechamento-25-v1",
+      "kind": "autoral",
+      "prompt": "Qual relação entre garantias de entrega é correta?",
+      "options": {
+        "a": "At-most-once assegura que nenhum evento se perde",
+        "b": "At-most-once pode perder; at-least-once pode duplicar; exactly-once exige delimitar escopo e efeitos",
+        "c": "At-least-once elimina duplicação",
+        "d": "Exactly-once do broker garante efeito único em banco externo"
+      },
+      "correct": "b",
+      "explanation": "Perda, reentrega e efeitos externos são aspectos distintos.",
+      "distractors": {
+        "a": "At-most-once não assegura entrega.",
+        "c": "At-least-once admite reentrega.",
+        "d": "Garantia do broker não se estende automaticamente ao banco."
+      },
+      "section_ids": [
+        "d34-2-1"
+      ]
+    },
+    {
+      "id": "ima-d34-fechamento-26-v1",
+      "kind": "autoral",
+      "prompt": "Evento ganha campo opcional; consumidores antigos continuam lendo campos anteriores. Qual estratégia?",
+      "options": {
+        "a": "Remover campos antigos sem aviso",
+        "b": "Alterar significado do identificador sem versionamento",
+        "c": "Evoluir schema de forma compatível, testar consumidores e versionar mudanças incompatíveis",
+        "d": "Exigir atualização simultânea para qualquer mudança"
+      },
+      "correct": "c",
+      "explanation": "Evolução compatível preserva consumidores; mudanças incompatíveis exigem estratégia explícita.",
+      "distractors": {
+        "a": "Remoções podem quebrar consumidores.",
+        "b": "Mudança semântica silenciosa quebra contrato.",
+        "d": "Mudanças compatíveis não exigem atualização simultânea."
+      },
+      "section_ids": [
+        "d34-2-2"
+      ]
     }
   ]
 }

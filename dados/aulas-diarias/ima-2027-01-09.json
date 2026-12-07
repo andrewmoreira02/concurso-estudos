@@ -165,6 +165,15 @@
               "paragraphs": [
                 "GraphQL permite selecionar campos, mas o servidor precisa aplicar autorização a recursos e operações, inclusive em resolvers aninhados. Limites de complexidade e profundidade mitigam consultas excessivas. gRPC usa contrato de serviços e mensagens, com modalidades unária, streaming de cliente, de servidor ou bidirecional; a evolução do contrato deve preservar compatibilidade."
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Streaming e evolução",
+                  "text": "RPC unária: uma requisição e uma resposta; streaming de cliente: várias requisições e uma resposta; streaming de servidor: uma requisição e várias respostas; bidirecional: ambos os lados transmitem sequências. Em Protocol Buffers, preserve números de campos, reserve os removidos e verifique compatibilidade."
+                }
+              ]
             }
           ]
         }
@@ -294,6 +303,15 @@
               "paragraphs": [
                 "Consistência eventual permite divergência temporária entre projeções; espera-se convergência quando cessam atualizações e o sistema opera sob as hipóteses de entrega e processamento. Outbox não elimina duplicatas, pois publicação e registro de envio não são necessariamente atômicos entre banco e broker. Compensações de saga são operações de negócio que podem exigir novas tentativas ou intervenção."
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Compatibilidade de eventos",
+                  "text": "Adicionar campo opcional costuma ser compatível quando consumidores toleram campos desconhecidos. Remover campo obrigatório ou alterar significado pode quebrar contratos. Teste consumidores e use versionamento para mudanças incompatíveis."
+                }
+              ]
             }
           ]
         }
@@ -324,7 +342,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 19 questões autorais",
+      "label": "Questionário diário — 26 questões autorais",
       "href": "questoes-ima-2027-01-09.html"
     }
   ]
