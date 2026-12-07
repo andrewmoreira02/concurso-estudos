@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-07T13:30:14.106Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -5363,7 +5363,38 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "ima-2027-01-07": {
+        "execution_id": "audit-20261207-1030-61c8f2a9",
+        "reserved_at": "2026-12-07T13:30:14.106Z",
+        "expires_at": "2026-12-07T15:30:14.106Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-08": {
+        "execution_id": "audit-20261207-1030-61c8f2a9",
+        "reserved_at": "2026-12-07T13:30:14.106Z",
+        "expires_at": "2026-12-07T15:30:14.106Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-09": {
+        "execution_id": "audit-20261207-1030-61c8f2a9",
+        "reserved_at": "2026-12-07T13:30:14.106Z",
+        "expires_at": "2026-12-07T15:30:14.106Z",
+        "status": "reserved"
+      },
+      "engenharia": {
+        "execution_id": "audit-20261207-1030-61c8f2a9",
+        "reserved_at": "2026-12-07T13:30:14.106Z",
+        "expires_at": "2026-12-07T15:30:14.106Z",
+        "status": "reserved"
+      },
+      "global:integration": {
+        "execution_id": "audit-20261207-1030-61c8f2a9",
+        "reserved_at": "2026-12-07T13:30:14.106Z",
+        "expires_at": "2026-12-07T15:30:14.106Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-07": {
         "execution_id": "audit-20261207-1009-f4b8c26e",
