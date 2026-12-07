@@ -5,7 +5,7 @@
   "title": "Aula 46 — RLM: contagem, análise combinatória e probabilidade",
   "contest": "IMA-SC 2027 · Analista de Informática",
   "subject": "Raciocínio Lógico-Matemático",
-  "description": "Núcleo regular de estudo: teoria, exemplos resolvidos e recuperação ativa. Questões autorais separadas; publicação não comprova estudo.",
+  "description": "Núcleo regular: teoria, exemplos resolvidos e recuperação ativa. Questionário separado; publicação não comprova estudo.",
   "curriculum_exam": "ima",
   "modules": [
     {
@@ -39,6 +39,13 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "concept",
+              "title": "Contagem por casos",
+              "paragraphs": [
+                "Some casos disjuntos (escolher ônibus ou trem); multiplique etapas sucessivas (escolher ônibus e horário). Se restrições variam por caso, separe: números pares de dois algarismos distintos de {0,1,2,3} terminados em 0 têm 3 opções de dezena; terminados em 2 têm 2. Total 3+2=5."
+              ]
             }
           ]
         },
@@ -69,6 +76,47 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "table",
+              "title": "Escolha do método",
+              "headers": [
+                "Situação",
+                "Método",
+                "Exemplo"
+              ],
+              "rows": [
+                [
+                  "Todos, ordem relevante",
+                  "Permutação",
+                  "5!=120"
+                ],
+                [
+                  "Parte, ordem relevante",
+                  "Arranjo",
+                  "A(5,2)=20"
+                ],
+                [
+                  "Parte, ordem irrelevante",
+                  "Combinação",
+                  "C(5,2)=10"
+                ],
+                [
+                  "Letras repetidas",
+                  "Permutação com repetição",
+                  "ARARA: 5!/(3!2!)=10"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Quatro pessoas A, B, C, D em fila, A e B sempre lado a lado.",
+              "steps": [
+                "Trate AB como um bloco. Restam três elementos a ordenar: bloco, C e D.",
+                "3!=6 ordens dos elementos; no bloco há AB ou BA.",
+                "6×2=12."
+              ],
+              "conclusion": "12 filas; não multiplique por 2 se a ordem interna for imposta."
             }
           ]
         }
@@ -105,6 +153,13 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "concept",
+              "title": "Independência não é exclusão",
+              "paragraphs": [
+                "Eventos mutuamente exclusivos não ocorrem juntos: P(A∩B)=0. Se ambos têm probabilidade positiva, não são independentes. Independência significa que conhecer B não altera P(A), e permite multiplicar probabilidades. Em um dado, par e maior que 4 compartilham o resultado 6, portanto não são disjuntos."
+              ]
             }
           ]
         },
@@ -135,6 +190,30 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "table",
+              "title": "Dois sorteios na urna",
+              "headers": [
+                "Condição",
+                "Primeira verde",
+                "Segunda verde após verde",
+                "Produto"
+              ],
+              "rows": [
+                [
+                  "Sem reposição",
+                  "5/8",
+                  "4/7",
+                  "5/14"
+                ],
+                [
+                  "Com reposição",
+                  "5/8",
+                  "5/8",
+                  "25/64"
+                ]
+              ]
             }
           ]
         }
@@ -153,7 +232,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 9 questões autorais",
+      "label": "Questionário diário — 10 questões",
       "href": "questoes-ima-2027-01-23.html"
     }
   ]

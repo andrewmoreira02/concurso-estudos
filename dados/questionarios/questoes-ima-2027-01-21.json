@@ -22,12 +22,12 @@
         "e": "−28"
       },
       "correct": "a",
-      "explanation": "−12+7+9=4.",
+      "explanation": "−12+7=−5; subtrair −9 equivale a somar 9. Portanto, −5+9=4.",
       "distractors": {
-        "b": "Subtraiu 9.",
-        "c": "Inverteu sinal.",
-        "d": "Somou módulos.",
-        "e": "Somou módulos negativos."
+        "b": "−14 resulta de tratar −(−9) como −9.",
+        "c": "O oposto do resultado é −4; a soma final tem módulo 4 e sinal positivo.",
+        "d": "28 soma os módulos 12+7+9, ignorando sinais.",
+        "e": "−28 atribui sinal negativo à soma dos módulos, sem respeitar as operações."
       }
     },
     {
@@ -46,12 +46,12 @@
         "e": "0,9"
       },
       "correct": "b",
-      "explanation": "4+5=9.",
+      "explanation": "Primeiro divisão e multiplicação: 2,4÷0,6=4 e 1,25×4=5. Depois 4+5=9.",
       "distractors": {
-        "a": "Ignora prioridade.",
-        "c": "Omite quociente.",
-        "d": "Erra operações.",
-        "e": "Desloca vírgula."
+        "a": "6,25 não corresponde à soma dos dois resultados intermediários 4 e 5.",
+        "c": "5 é somente o produto 1,25×4.",
+        "d": "12 não é 4+5; confira as duas operações de mesma prioridade.",
+        "e": "0,9 é dez vezes menor; as vírgulas precisam ser tratadas em cada operação."
       }
     },
     {
@@ -70,12 +70,12 @@
         "e": "√5"
       },
       "correct": "c",
-      "explanation": "27/99 gera a dízima indicada.",
+      "explanation": "A dízima periódica 0,272727… é 27/99=3/11, portanto racional.",
       "distractors": {
-        "a": "Irracional.",
-        "b": "Irracional.",
-        "d": "Irracional.",
-        "e": "Irracional."
+        "a": "√2 é irracional, pois 2 não é quadrado perfeito.",
+        "b": "π é irracional.",
+        "d": "√3 é irracional, pois 3 não é quadrado perfeito.",
+        "e": "√5 é irracional, pois 5 não é quadrado perfeito."
       }
     },
     {
@@ -94,12 +94,12 @@
         "e": "7/12"
       },
       "correct": "d",
-      "explanation": "(9−10+4)/12=1/4.",
+      "explanation": "MMC(4,6,3)=12. 3/4=9/12; 5/6=10/12; 1/3=4/12. (9−10+4)/12=3/12=1/4.",
       "distractors": {
-        "a": "Sinal invertido.",
-        "b": "Somou denominadores.",
-        "c": "Omitiu parcela.",
-        "e": "Conversão incorreta."
+        "a": "−1/4 tem o sinal oposto ao de 9−10+4=3.",
+        "b": "Não se somam denominadores; o comum correto é 12.",
+        "c": "−1/12 corresponde apenas a 3/4−5/6.",
+        "e": "7/12 não corresponde ao numerador 9−10+4."
       }
     },
     {
@@ -118,12 +118,12 @@
         "e": "2/3"
       },
       "correct": "e",
-      "explanation": "5/8×16/15=2/3.",
+      "explanation": "Multiplique pela inversa do divisor: 5/8×16/15=(5×2)/15=10/15=2/3.",
       "distractors": {
-        "a": "Multiplicou sem inverter.",
-        "b": "Inverteu o dividendo.",
-        "c": "Perdeu fator 2.",
-        "d": "Divisão incorreta."
+        "a": "75/128 é a multiplicação das duas frações sem inverter a segunda.",
+        "b": "3/2 é o inverso do quociente correto.",
+        "c": "1/3 perde o fator 2 de 16/8.",
+        "d": "5/16 não é obtido por multiplicar pela inversa 16/15."
       }
     },
     {
@@ -142,12 +142,12 @@
         "e": "1/3"
       },
       "correct": "a",
-      "explanation": "375/1000=3/8.",
+      "explanation": "0,375=375/1000. Dividindo numerador e denominador por 125, resulta 3/8.",
       "distractors": {
-        "b": "Vale 0,75.",
-        "c": "Vale 0,37.",
-        "d": "Vale 3,75.",
-        "e": "Dízima 0,333…."
+        "b": "3/4=0,75.",
+        "c": "37/100=0,37.",
+        "d": "375/100=3,75.",
+        "e": "1/3=0,333… periódico."
       }
     },
     {
@@ -166,12 +166,12 @@
         "e": "120"
       },
       "correct": "b",
-      "explanation": "180−60=120; 120−30=90.",
+      "explanation": "Primeira retirada: 180/3=60, restam 120. Segunda retirada: 120/4=30, restam 90.",
       "distractors": {
-        "a": "Usou base inicial.",
-        "c": "Subtração incorreta.",
-        "d": "Confunde retirada e restante.",
-        "e": "Ignora segunda retirada."
+        "a": "75 resulta de retirar 45 (1/4 de 180) do restante, usando base errada.",
+        "c": "105 exigiria retirar apenas 15 dos 120, e não 30.",
+        "d": "45 é 1/4 do total original, não o restante.",
+        "e": "120 é o restante após apenas a primeira retirada."
       }
     },
     {
@@ -190,12 +190,12 @@
         "e": "−9"
       },
       "correct": "c",
-      "explanation": "−9+9=0.",
+      "explanation": "−3²=−(3²)=−9; (−3)²=9. A soma é 0.",
       "distractors": {
-        "a": "Ambos positivos.",
-        "b": "Ambos negativos.",
-        "d": "Omitiu primeiro termo.",
-        "e": "Omitiu segundo termo."
+        "a": "18 trata os dois termos como positivos.",
+        "b": "−18 trata os dois termos como negativos.",
+        "d": "9 considera apenas o segundo termo.",
+        "e": "−9 considera apenas o primeiro termo."
       }
     },
     {
@@ -214,12 +214,12 @@
         "e": "64"
       },
       "correct": "d",
-      "explanation": "2⁶/2⁴=2²=4.",
+      "explanation": "(2³)²=2⁶; 2⁶÷2⁴=2²=4.",
       "distractors": {
-        "a": "Diferença errada.",
-        "b": "Expoente 3 indevido.",
-        "c": "Expoente 4 indevido.",
-        "e": "Ignora divisor."
+        "a": "2 corresponde a 2¹, não 2².",
+        "b": "8 corresponde a 2³, não 2².",
+        "c": "16 corresponde a 2⁴, não 2².",
+        "e": "64 é o numerador antes da divisão."
       }
     },
     {
@@ -238,12 +238,12 @@
         "e": "4/9"
       },
       "correct": "e",
-      "explanation": "Inverta e eleve: (2/3)².",
+      "explanation": "(3/2)⁻²=(2/3)²=4/9.",
       "distractors": {
-        "a": "Não inverteu.",
-        "b": "Introduziu sinal.",
-        "c": "Introduziu sinal.",
-        "d": "Não elevou."
+        "a": "9/4 usa expoente +2 sem inverter.",
+        "b": "−9/4 também introduz sinal indevido.",
+        "c": "−4/9 inverte corretamente, mas introduz sinal indevido.",
+        "d": "2/3 inverte sem elevar ao quadrado."
       }
     },
     {
@@ -262,12 +262,12 @@
         "e": "y=4"
       },
       "correct": "a",
-      "explanation": "y/x=4 quando x≠0.",
+      "explanation": "Em y=4x, a constante de proporcionalidade é 4; y/x=4 para x≠0 e a relação passa pela origem.",
       "distractors": {
-        "b": "Termo independente.",
-        "c": "Inversa.",
-        "d": "Razão variável.",
-        "e": "y constante."
+        "b": "y=x+4 possui termo independente e não passa pela origem.",
+        "c": "y=4/x tem produto xy=4, proporcionalidade inversa.",
+        "d": "y/x=x, que varia.",
+        "e": "y=4 é constante, não proporcional a x."
       }
     },
     {
@@ -286,12 +286,12 @@
         "e": "12"
       },
       "correct": "b",
-      "explanation": "12×27=18a; a=18.",
+      "explanation": "12/a=18/27. Produto cruzado: 12×27=18a; a=324/18=18.",
       "distractors": {
-        "a": "Razão invertida.",
-        "c": "Denominador conhecido.",
-        "d": "Produto incorreto.",
-        "e": "Iguala termos indevidamente."
+        "a": "Se a=8, 12/8=1,5, diferente de 18/27.",
+        "c": "Se a=27, os numeradores 12 e 18 não são iguais.",
+        "d": "Se a=9, 12/9=4/3, diferente de 2/3.",
+        "e": "Se a=12, 12/12=1, diferente de 2/3."
       }
     },
     {
@@ -329,6 +329,33 @@
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/282/anexos/EJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf",
         "question": "Q10",
         "original_answer": "D"
+      }
+    },
+    {
+      "id": "ima-gerais-d44-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-2-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-050"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Considere a = −2. Calcule a⁰ + a⁻² − (−a)³.",
+      "options": {
+        "a": "−27/4",
+        "b": "−31/4",
+        "c": "−7",
+        "d": "37/4",
+        "e": "−3/4"
+      },
+      "correct": "a",
+      "explanation": "a⁰=1; a⁻²=1/4; −a=2 e (−a)³=8. Logo, 1+1/4−8=−27/4.",
+      "distractors": {
+        "b": "−31/4 omite a parcela a⁰=1.",
+        "c": "−7 omite o termo 1/4.",
+        "d": "37/4 soma o cubo em vez de subtraí-lo.",
+        "e": "−3/4 não desconta corretamente o cubo de 2."
       }
     }
   ]

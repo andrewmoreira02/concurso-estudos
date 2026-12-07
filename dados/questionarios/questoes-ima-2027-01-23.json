@@ -13,7 +13,7 @@
         "d46-1-1"
       ],
       "difficulty": "intermediária",
-      "prompt": "Código de 2 letras A,B,C e 3 dígitos 0–9, repetição permitida. Quantos?",
+      "prompt": "Um código tem duas letras (A, B ou C) seguidas de três algarismos (0 a 9), com repetição permitida. Quantos códigos são possíveis?",
       "options": {
         "a": "9000",
         "b": "900",
@@ -22,12 +22,12 @@
         "e": "3000"
       },
       "correct": "a",
-      "explanation": "3²×10³=9000.",
+      "explanation": "As duas primeiras posições admitem 3 letras cada, e as três seguintes, 10 algarismos cada: 3×3×10×10×10=9000.",
       "distractors": {
-        "b": "Omite dígito.",
-        "c": "Exclui repetição de letras.",
-        "d": "Exclui repetição de dígitos.",
-        "e": "Usa uma letra."
+        "b": "900 usa apenas dois algarismos (3²×10²).",
+        "c": "6000 exige letras distintas (3×2×10³), contra a repetição permitida.",
+        "d": "7200 exige dígitos distintos (3²×10×9×8).",
+        "e": "3000 usa somente uma letra (3×10³)."
       }
     },
     {
@@ -46,12 +46,12 @@
         "e": "9"
       },
       "correct": "b",
-      "explanation": "Unidade 0: 3 opções; unidade 2: 2; total 5.",
+      "explanation": "Unidade 0: dezena 1,2,3 (3 casos). Unidade 2: dezena 1 ou 3 (2 casos). Total 5.",
       "distractors": {
-        "a": "Admite caso proibido.",
-        "c": "Conta casos inválidos.",
-        "d": "Omite caso válido.",
-        "e": "Ignora paridade."
+        "a": "6 inclui um caso proibido, como 02 ou 22.",
+        "c": "8=4×2 inclui zero inicial ou repetição.",
+        "d": "4 elimina um número permitido.",
+        "e": "9 é o total de números distintos de dois algarismos, sem exigir paridade."
       }
     },
     {
@@ -70,12 +70,12 @@
         "e": "120"
       },
       "correct": "c",
-      "explanation": "5×4×3/6=10.",
+      "explanation": "Comissão sem funções distintas: C(5,3)=5×4×3/(3×2×1)=10.",
       "distractors": {
-        "a": "Arranjo.",
-        "b": "Fórmula incorreta.",
-        "d": "Com repetição.",
-        "e": "5!."
+        "a": "60 conta ordens distintas das mesmas três pessoas.",
+        "b": "15 não é C(5,3); confira divisão por 3!=6.",
+        "d": "125 conta escolhas ordenadas com repetição (5³).",
+        "e": "120 é 5!, ordenação das cinco pessoas."
       }
     },
     {
@@ -94,12 +94,12 @@
         "e": "12"
       },
       "correct": "d",
-      "explanation": "5!/(3!2!)=10.",
+      "explanation": "ARARA possui 5 letras, três A e dois R. Anagramas distintos: 5!/(3!2!)=120/12=10.",
       "distractors": {
-        "a": "Ignora repetição.",
-        "b": "Divide só por 3!.",
-        "c": "Divide só por 2!.",
-        "e": "Multiplicidade errada."
+        "a": "120 trata letras repetidas como distintas.",
+        "b": "20 divide apenas por 3!.",
+        "c": "60 divide apenas por 2!.",
+        "e": "12 é o produto dos fatoriais 3!2!, não o quociente."
       }
     },
     {
@@ -109,7 +109,7 @@
         "d46-1-2"
       ],
       "difficulty": "intermediária",
-      "prompt": "8 pessoas concorrem a 3 cargos distintos. Quantas atribuições?",
+      "prompt": "Oito pessoas concorrem a três cargos distintos; cada cargo recebe uma pessoa e ninguém pode ocupar dois. Quantas atribuições são possíveis?",
       "options": {
         "a": "56",
         "b": "512",
@@ -118,12 +118,12 @@
         "e": "336"
       },
       "correct": "e",
-      "explanation": "8×7×6=336.",
+      "explanation": "Escolha uma pessoa distinta para cada cargo: 8×7×6=336.",
       "distractors": {
-        "a": "Combinação.",
-        "b": "Com repetição.",
-        "c": "Conta só 3 pessoas.",
-        "d": "8!."
+        "a": "56=C(8,3) não distingue os cargos.",
+        "b": "512=8³ permite a mesma pessoa em vários cargos.",
+        "c": "24 não seleciona ordenadamente três pessoas entre oito.",
+        "d": "40320=8!, ordenação de todos."
       }
     },
     {
@@ -142,12 +142,12 @@
         "e": "1/6"
       },
       "correct": "a",
-      "explanation": "União {2,3,4,6}.",
+      "explanation": "No dado honesto, múltiplos de 2: 2,4,6; de 3: 3,6. União: 2,3,4,6, quatro resultados entre seis. P=2/3.",
       "distractors": {
-        "b": "Duplica 6.",
-        "c": "Só pares.",
-        "d": "Só múltiplos de 3.",
-        "e": "Só interseção."
+        "b": "5/6 soma 3+2 casos sem retirar a repetição do 6.",
+        "c": "1/2 considera só os pares.",
+        "d": "1/3 considera só múltiplos de 3.",
+        "e": "1/6 é apenas a interseção, resultado 6."
       }
     },
     {
@@ -166,12 +166,12 @@
         "e": "2/3"
       },
       "correct": "b",
-      "explanation": "1−1/4=3/4.",
+      "explanation": "Há quatro resultados equiprováveis: CC, CK, KC, KK (C=cara, K=coroa). Só KK não tem cara. P=1−1/4=3/4.",
       "distractors": {
-        "a": "Um lançamento.",
-        "c": "Nenhuma cara.",
-        "d": "Há caso sem cara.",
-        "e": "Espaço de quatro pares."
+        "a": "1/2 é a probabilidade de exatamente uma cara.",
+        "c": "1/4 é a probabilidade de nenhuma cara, ou de duas caras.",
+        "d": "1 excluiria indevidamente KK.",
+        "e": "2/3 supõe três resultados equiprováveis; há quatro pares ordenados."
       }
     },
     {
@@ -190,12 +190,12 @@
         "e": "1/15"
       },
       "correct": "c",
-      "explanation": "4/10×3/9=2/15.",
+      "explanation": "P(duas vermelhas)=4/10×3/9=12/90=2/15, pois a primeira vermelha não retorna.",
       "distractors": {
-        "a": "Com reposição.",
-        "b": "Segundo sorteio errado.",
-        "d": "Primeiro sorteio.",
-        "e": "Perde fator 2."
+        "a": "4/25 seria (4/10)² com reposição.",
+        "b": "1/5 não corresponde ao produto de 4/10 por 3/9.",
+        "d": "2/5 é somente a chance de primeira vermelha.",
+        "e": "1/15 é metade do produto correto."
       }
     },
     {
@@ -214,12 +214,39 @@
         "e": "4/5"
       },
       "correct": "d",
-      "explanation": "8/12=2/3.",
+      "explanation": "Restringindo o universo aos 12 registros com erro, 8 são atrasados. P(atraso|erro)=8/12=2/3.",
       "distractors": {
-        "a": "8/40 não condicional.",
-        "b": "Proporção de erros.",
-        "c": "Denominador errado.",
-        "e": "Dados não sustentam."
+        "a": "1/5=8/40 é a probabilidade conjunta de erro e atraso, não a condicional.",
+        "b": "3/10=12/40 é P(erro).",
+        "c": "1/2 não corresponde à fração 8/12.",
+        "e": "4/5 não corresponde à fração 8/12."
+      }
+    },
+    {
+      "id": "ima-gerais-d46-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d46-1-2"
+      ],
+      "curriculum_objective_ids": [
+        "G-057"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Cinco servidores distintos serão dispostos em fila. Dois servidores específicos devem permanecer juntos, em qualquer ordem. Quantas filas são possíveis?",
+      "options": {
+        "a": "120",
+        "b": "24",
+        "c": "48",
+        "d": "20",
+        "e": "60"
+      },
+      "correct": "c",
+      "explanation": "Trate os dois servidores como um bloco. Ordene quatro elementos em 4!=24 formas, e multiplique pelas duas ordens internas: 48.",
+      "distractors": {
+        "a": "120=5! ignora a restrição.",
+        "b": "24=4! omite as duas ordens internas.",
+        "d": "20 não corresponde à ordenação de quatro elementos e do bloco.",
+        "e": "60 supõe que metade das 120 filas satisfaça a restrição, mas são 48."
       }
     }
   ]

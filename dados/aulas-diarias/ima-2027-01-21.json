@@ -5,7 +5,7 @@
   "title": "Aula 44 — RLM: inteiros, racionais, potência e razão",
   "contest": "IMA-SC 2027 · Analista de Informática",
   "subject": "Raciocínio Lógico-Matemático",
-  "description": "Núcleo regular de estudo: teoria, exemplos resolvidos e recuperação ativa. Questões autorais separadas; publicação não comprova estudo.",
+  "description": "Núcleo regular: teoria, exemplos resolvidos e recuperação ativa. Questionário separado; publicação não comprova estudo.",
   "curriculum_exam": "ima",
   "modules": [
     {
@@ -40,6 +40,13 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "concept",
+              "title": "Inteiros e racionais",
+              "paragraphs": [
+                "ℤ contém …, −2, −1, 0, 1, 2, … . ℚ contém toda razão a/b com a e b inteiros e b diferente de zero. Todo inteiro é racional, pois n=n/1; todo decimal finito ou periódico é racional. √2 e π são irracionais. A ordem na reta numérica não é a mesma ordem de módulos: −8 é menor que −3, embora |−8|>|−3|."
+              ]
             }
           ]
         },
@@ -71,6 +78,52 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "example",
+              "situation": "Calcule 7/12 − 5/18.",
+              "steps": [
+                "MMC(12,18)=36.",
+                "7/12=21/36 e 5/18=10/36.",
+                "Subtraia numeradores: 11/36."
+              ],
+              "conclusion": "11/36, já irredutível."
+            },
+            {
+              "type": "table",
+              "title": "Operações racionais",
+              "headers": [
+                "Operação",
+                "Exemplo",
+                "Por quê"
+              ],
+              "rows": [
+                [
+                  "Adição",
+                  "1/3+1/6=1/2",
+                  "Denominador comum 6"
+                ],
+                [
+                  "Subtração",
+                  "5/8−1/4=3/8",
+                  "1/4=2/8"
+                ],
+                [
+                  "Multiplicação",
+                  "3/5×10/9=2/3",
+                  "Simplificar fatores antes de multiplicar"
+                ],
+                [
+                  "Divisão",
+                  "3/5÷9/10=2/3",
+                  "Multiplicar por 10/9"
+                ],
+                [
+                  "Comparação",
+                  "5/6>7/9",
+                  "45>42, denominadores positivos"
+                ]
+              ]
             }
           ]
         }
@@ -108,6 +161,13 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "concept",
+              "title": "Condições das propriedades",
+              "paragraphs": [
+                "A base precisa ser diferente de zero para expoente zero, negativo e quocientes de mesma base. Na aritmética elementar, 0⁰ não é usado como regra de potência definida. Expoente negativo produz inverso, não um sinal negativo: 2⁻³=1/8. Potência não se distribui sobre adição: (2+3)²=25, mas 2²+3²=13."
+              ]
             }
           ]
         },
@@ -139,6 +199,36 @@
             {
               "type": "warning",
               "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            },
+            {
+              "type": "table",
+              "title": "Identifique a relação",
+              "headers": [
+                "x",
+                "y=3x",
+                "y=12/x"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "3",
+                  "12"
+                ],
+                [
+                  "2",
+                  "6",
+                  "6"
+                ],
+                [
+                  "4",
+                  "12",
+                  "3"
+                ]
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "Direta: razão y/x constante (x≠0). Inversa: produto xy constante. Uma relação afim y=3x+1 não é proporcional."
             }
           ]
         }
@@ -157,7 +247,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 13 questões",
+      "label": "Questionário diário — 14 questões",
       "href": "questoes-ima-2027-01-21.html"
     }
   ]

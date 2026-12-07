@@ -22,12 +22,12 @@
         "e": "600"
       },
       "correct": "a",
-      "explanation": "960/16=60; 8×60=480.",
+      "explanation": "3+5+8=16 partes; cada parte vale 960/16=60. Parcelas: 180, 300 e 480; maior 480.",
       "distractors": {
-        "b": "Parcela de 5.",
-        "c": "Parcela de 3.",
-        "d": "Divisão igual.",
-        "e": "Não conserva proporção."
+        "b": "300 é a parcela de peso 5.",
+        "c": "180 é a parcela de peso 3.",
+        "d": "320 é a divisão em três partes iguais.",
+        "e": "600 não corresponde a nenhum dos pesos normalizados."
       }
     },
     {
@@ -46,12 +46,12 @@
         "e": "450"
       },
       "correct": "b",
-      "explanation": "Pesos 7:2; 540×7/9=420.",
+      "explanation": "Pesos inversos 1/2 e 1/7 equivalem a 7 e 2. Parcela associada a 2: 540×7/9=420.",
       "distractors": {
-        "a": "Parcela de 7.",
-        "c": "Divisão igual.",
-        "d": "Razão errada.",
-        "e": "Não respeita 7:2."
+        "a": "120 é a parcela associada a 7.",
+        "c": "270 divide o total igualmente, ignorando pesos.",
+        "d": "360 não conserva a razão 7:2 entre parcelas.",
+        "e": "450 deixaria 90, razão 5:1 em vez de 7:2."
       }
     },
     {
@@ -70,12 +70,12 @@
         "e": "60"
       },
       "correct": "c",
-      "explanation": "4×15/6=10.",
+      "explanation": "Trabalho fixo: 4×15=60 equipes-dia. Com 6 equipes de mesma produtividade, 60/6=10 dias.",
       "distractors": {
-        "a": "Tratou como direta.",
-        "b": "Fator errado.",
-        "d": "Não conserva trabalho.",
-        "e": "Equipe-dias, não dias."
+        "a": "22,5 resulta de tratar o tempo como diretamente proporcional.",
+        "b": "9×6=54 equipes-dia, insuficientes.",
+        "d": "12×6=72 equipes-dia, acima das 60 necessárias.",
+        "e": "60 é o trabalho em equipes-dia, não a duração."
       }
     },
     {
@@ -94,12 +94,12 @@
         "e": "1500"
       },
       "correct": "d",
-      "explanation": "600×8/5×5/4=1200.",
+      "explanation": "Produção por máquina-hora: 600/(5×4)=30. Com 8 máquinas por 5h: 8×5×30=1200 peças.",
       "distractors": {
-        "a": "Ignora horas.",
-        "b": "Ignora máquinas.",
-        "c": "Inverte fator.",
-        "e": "Escala errada."
+        "a": "960 considera 8 máquinas mantendo 4h.",
+        "b": "750 considera 5h mantendo 5 máquinas.",
+        "c": "375 não corresponde a 40 máquinas-hora à taxa de 30.",
+        "e": "1500 exigiria 50 máquinas-hora."
       }
     },
     {
@@ -118,12 +118,12 @@
         "e": "4"
       },
       "correct": "e",
-      "explanation": "Taxa 6 por técnico-dia; 240/60=4.",
+      "explanation": "Taxa=180/(6×5)=6 análises por técnico-dia. 10 técnicos produzem 60 por dia; 240/60=4 dias.",
       "distractors": {
-        "a": "Taxa incorreta.",
-        "b": "Ignora demanda.",
-        "c": "Fator invertido.",
-        "d": "Não conserva trabalho."
+        "a": "8 dias gerariam 480 análises.",
+        "b": "3 dias gerariam 180, não 240.",
+        "c": "6,67 dias desconsidera a produtividade dos 10 técnicos.",
+        "d": "2,5 dias gerariam apenas 150."
       }
     },
     {
@@ -142,12 +142,12 @@
         "e": "390"
       },
       "correct": "a",
-      "explanation": "306/0,85=360.",
+      "explanation": "Após desconto de 15%, 306 representa 85% da base: 306/0,85=360.",
       "distractors": {
-        "b": "Novo desconto.",
-        "c": "Aumento sobre base errada.",
-        "d": "Fator 0,9.",
-        "e": "Não corresponde ao desconto."
+        "b": "260,10 aplica outro desconto de 15%.",
+        "c": "351,90 aumenta o valor já reduzido em 15%.",
+        "d": "340 corresponde a 306/0,9, desconto de 10%.",
+        "e": "390×0,85=331,50, não 306."
       }
     },
     {
@@ -166,12 +166,12 @@
         "e": "25% e 25 p.p."
       },
       "correct": "b",
-      "explanation": "5/20=25%; diferença 5 p.p.",
+      "explanation": "A diferença absoluta é 25−20=5 p.p. A variação relativa é (25−20)/20=0,25=25%.",
       "distractors": {
-        "a": "Troca conceitos.",
-        "c": "Confunde razão.",
-        "d": "Base final indevida.",
-        "e": "Confunde diferença."
+        "a": "Troca as duas medidas.",
+        "c": "5% usa a diferença como se fosse variação relativa.",
+        "d": "20% resulta de dividir a diferença pela taxa final 25, não pela inicial.",
+        "e": "25 p.p. é incorreto: as taxas diferem em 5 p.p."
       }
     },
     {
@@ -190,12 +190,12 @@
         "e": "∅"
       },
       "correct": "c",
-      "explanation": "Somente 1 pertence a A sem B.",
+      "explanation": "A\\B inclui somente elementos de A que não estão em B. O único é 1.",
       "distractors": {
-        "a": "Interseção.",
-        "b": "B\\A.",
-        "d": "Diferença simétrica.",
-        "e": "Há elemento."
+        "a": "{2,4} é A∩B.",
+        "b": "{3} é B\\A.",
+        "d": "{1,3} é a diferença simétrica.",
+        "e": "A\\B não é vazio: contém 1."
       }
     },
     {
@@ -214,12 +214,12 @@
         "e": "29"
       },
       "correct": "d",
-      "explanation": "80−(45+30−12)=17.",
+      "explanation": "União=45+30−12=63. Fora da união: 80−63=17.",
       "distractors": {
-        "a": "Ignora sobreposição.",
-        "b": "União.",
-        "c": "Interseção.",
-        "e": "Inclusão-exclusão errada."
+        "a": "5=80−45−30 ignora sobreposição.",
+        "b": "63 é a união, não quem não usa nenhum.",
+        "c": "12 é a interseção.",
+        "e": "29 adiciona a interseção duas vezes ao cálculo do complemento."
       }
     },
     {
@@ -229,7 +229,7 @@
         "d45-2-2"
       ],
       "difficulty": "intermediária",
-      "prompt": "|A|=20, |B|=18, |C|=15, AB=8, AC=6, BC=5, ABC=2. União?",
+      "prompt": "|A|=20, |B|=18, |C|=15, |A∩B|=8, |A∩C|=6, |B∩C|=5 e |A∩B∩C|=2. Qual a cardinalidade de A∪B∪C?",
       "options": {
         "a": "34",
         "b": "38",
@@ -238,12 +238,39 @@
         "e": "36"
       },
       "correct": "e",
-      "explanation": "20+18+15−8−6−5+2=36.",
+      "explanation": "Inclusão-exclusão: 20+18+15−8−6−5+2=36. Adicione a tripla de volta após retirar as três duplas.",
       "distractors": {
-        "a": "Omite tripla.",
-        "b": "Duplica tripla.",
-        "c": "Soma bruta.",
-        "d": "Soma interseções."
+        "a": "34 omite o +2 da tripla.",
+        "b": "38 adiciona a tripla duas vezes.",
+        "c": "53 soma os três conjuntos sem retirar sobreposições.",
+        "d": "19 é a soma das interseções duplas, não a união."
+      }
+    },
+    {
+      "id": "ima-gerais-d45-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d45-1-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-052"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Dividem-se 840 unidades diretamente na razão da produção (6 e 10) e inversamente na razão do tempo (2 e 5), respectivamente. Qual parcela corresponde à primeira equipe?",
+      "options": {
+        "a": "315",
+        "b": "504",
+        "c": "336",
+        "d": "525",
+        "e": "420"
+      },
+      "correct": "b",
+      "explanation": "Pesos combinados: 6/2=3 e 10/5=2. A primeira recebe 840×3/(3+2)=504; a segunda, 336. A soma é 840.",
+      "distractors": {
+        "a": "315 divide diretamente na razão 6:10 e ignora o tempo.",
+        "c": "336 é a parcela da segunda equipe.",
+        "d": "525 não corresponde aos pesos combinados 3:2.",
+        "e": "420 é divisão igual."
       }
     }
   ]
