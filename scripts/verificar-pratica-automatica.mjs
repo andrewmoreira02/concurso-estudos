@@ -200,6 +200,27 @@ try{
    }
    await answerQuiz(block===0?1:0);
    assert(await page.locator('[data-ce-feedback] li').count()===shown.length,'Correção não explicou todas as questões do bloco');
+   const feedback=await page.locator('[data-ce-feedback] .ce-quiz-feedback-list>li').evaluateAll(items=>items.map(li=>({
+     number:li.value,status:li.querySelector('.ce-quiz-feedback-status')?.textContent,
+     result:li.querySelector('.ce-quiz-feedback-status')?.dataset.result,
+     lines:[...li.querySelectorAll('.ce-quiz-feedback-line')].map(p=>p.textContent),
+     distractors:[...li.querySelectorAll('.ce-quiz-feedback-distractor')].map(p=>p.textContent)
+   })));
+   for(const [i,entry] of feedback.entries()){
+     const q=expectedDaily.get(shown[i].id);
+     assert(entry.number===seenDaily.indexOf(q.id)+1,'Numeração do feedback difere da legenda');
+     assert(entry.status===(block===0&&i===0?'INCORRETA':'CORRETA'),'Status repetido ou incorreto');
+     assert(entry.lines.some(x=>x.startsWith('Sua resposta:'))&&entry.lines.some(x=>x.startsWith('Gabarito:'))&&entry.lines.some(x=>x.startsWith('Fundamentação:')),'Feedback sem resposta/gabarito/fundamento');
+     assert(entry.distractors.length===Object.keys(q.options).length-1,'Distratores não separados');
+     assert(entry.distractors.every(x=>/^[A-E]:\s/i.test(x)),'Justificativa sem identificação da alternativa');
+   }
+   if(block===0){
+     for(const width of [320,360,390,430,768]){
+       await page.setViewportSize({width,height:780});
+       assert(await page.locator('[data-ce-feedback] .ce-quiz-feedback-list>li').evaluateAll(items=>items.every(x=>x.scrollWidth<=x.clientWidth+1)), 'Overflow do feedback em '+width+' px');
+     }
+     await page.setViewportSize({width:390,height:780});
+   }
    block++;
    const next=page.getByRole('button',{name:'Próximo bloco de questões →'});
    if(!await next.count())break;
@@ -222,6 +243,8 @@ try{
  assert(await page.locator('#reviewAutoPractice [data-ce-question="'+wrongDaily[0]+'"]').count()===1,'Revisão não recuperou a questão diária errada');
  assert(!(await inspect()).done[dailyReviewId],'Abrir revisão não pode concluí-la');
  await answerQuiz(0);
+ assert(await page.locator('[data-ce-feedback] .ce-quiz-feedback-status').count()===1,'Revisão sem feedback estruturado');
+ assert(await page.locator('[data-ce-feedback] .ce-quiz-feedback-distractor').count()===Object.keys(expectedDaily.get(wrongDaily[0]).options).length-1,'Revisão concatenou distratores');
  const reviewedDaily=await inspect();
  assert(reviewedDaily.done[dailyReviewId]===true&&reviewedDaily.logs.some(s=>s.reviewOf===dailyReviewId&&s.exam==='ima'),'Revisão diária não registrada após envio');
  console.log('OK: aula 06, seis subseções, leitura reversível, '+seenDaily.length+' questões em '+block+' blocos, disciplinas separadas e revisão do erro por ID.');

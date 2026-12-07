@@ -14,15 +14,53 @@ const DATE=()=>{
 };
 const safeJSON=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback;}catch{return fallback;}};
 const safeLogs=()=>{const v=safeJSON(LOG_KEY,[]);return Array.isArray(v)?v.filter(s=>s&&typeof s==='object'&&typeof s.id==='string'&&/^session-\d+-[a-z0-9]+$/.test(s.id)):[];};
+// Aceita o formato histórico "B: ... | C: ..." sem quebrar operadores ou
+// barras dentro de uma justificativa. Textos antigos sem letras são preservados.
+function distractorParagraphs(raw){
+ const body=raw.replace(/^Alternativas incorretas:\s*/i,'').trim();
+ return body?body.split(/\s*\|\s*(?=[A-E]\s*[:.)—-]\s)/i).map(x=>x.trim()).filter(Boolean):[];
+}
+function feedbackLine(parent,label,value,className){
+ const p=document.createElement('p');p.className=className||'ce-quiz-feedback-line';
+ if(label){const strong=document.createElement('strong');strong.textContent=label+' ';p.append(strong);}
+ p.append(document.createTextNode(value));parent.append(p);
+}
+function ensureFeedbackStyle(){
+ if(document.getElementById('ce-quiz-feedback-style'))return;
+ const style=document.createElement('style');style.id='ce-quiz-feedback-style';
+ style.textContent=`
+ [data-ce-feedback] .ce-quiz-feedback-list{margin:.75rem 0 0;padding-inline-start:1.5rem;display:block;min-width:0;max-width:100%;box-sizing:border-box}
+ [data-ce-feedback] .ce-quiz-feedback-list>li{padding:.75rem .5rem;margin:.5rem 0;border:1px solid #60738b;border-radius:.6rem;background:#152637;color:#e7f0fa;min-width:0;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box}
+ [data-ce-feedback] .ce-quiz-feedback-list>li::marker{color:inherit;font-weight:700}
+ [data-ce-feedback] .ce-quiz-feedback-list p{margin:.35rem 0;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+ [data-ce-feedback] .ce-quiz-feedback-status{font-weight:800;color:#f4d28b}
+ [data-ce-feedback] .ce-quiz-feedback-status[data-result="correct"]{color:#a8ebc2}
+ [data-ce-feedback] .ce-quiz-feedback-status[data-result="wrong"]{color:#ffb9ab}
+ [data-ce-feedback] .ce-quiz-feedback-distractor{padding-inline-start:.55rem;border-inline-start:2px solid #bd9479}
+ [data-ce-feedback] .ce-quiz-feedback-heading{margin-top:.75rem!important;font-weight:700;color:#cce7ff}
+ `;
+ document.head.append(style);
+}
 function report(form,message,isError=false,details=[]){
  let status=form.querySelector('[data-ce-feedback]');
  if(!status){status=document.createElement('div');status.dataset.ceFeedback='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');form.append(status);}
  status.replaceChildren();
  const lead=document.createElement('p');lead.textContent=message;status.append(lead);
  if(details.length){
+   ensureFeedbackStyle();
    const list=document.createElement('ol');list.className='ce-quiz-feedback-list';
    for(const d of details){
-     const li=document.createElement('li');li.textContent=d;list.append(li);
+     const li=document.createElement('li');li.value=d.number;
+     feedbackLine(li,'',d.status,'ce-quiz-feedback-status');
+     li.firstElementChild.dataset.result=d.result;
+     feedbackLine(li,'Sua resposta:',d.selected);
+     if(d.answer!==null)feedbackLine(li,'Gabarito:',d.answer);
+     feedbackLine(li,d.answer===null?'Fundamentação da anulação:':'Fundamentação:',d.reason);
+     if(d.distractors.length){
+       feedbackLine(li,'','Alternativas incorretas','ce-quiz-feedback-heading');
+       for(const explanation of d.distractors)feedbackLine(li,'',explanation,'ce-quiz-feedback-distractor');
+     }
+     list.append(li);
    }
    status.append(list);
  }
@@ -78,8 +116,14 @@ function score(form){
    const correctRadio=radios.find(r=>r.value===answer);
    const answerText=correctRadio?.closest('label')?.textContent?.trim()||answer.toUpperCase();
    const selectedText=selected.closest('label')?.textContent?.trim()||selected.value.toUpperCase();
-   const text=(idx+1)+'. '+(isAnnulled?'ANULADA':pass?'CORRETA':'INCORRETA')+'. Sua resposta: '+selectedText+(isAnnulled?'':'. Gabarito: '+answerText)+'. '+reason+(wrong?' '+wrong:'');
-   feedback.push(text);
+   // A legenda original mantém a numeração entre blocos; a lista é o único
+   // lugar que apresenta o número, sem repeti-lo no texto do feedback.
+   const legendNumber=item.querySelector('legend')?.textContent?.trim().match(/^Questão\s+(\d+)\b/i);
+   feedback.push({number:legendNumber?Number(legendNumber[1]):idx+1,
+     status:isAnnulled?'ANULADA':pass?'CORRETA':'INCORRETA',
+     result:isAnnulled?'annulled':pass?'correct':'wrong',
+     selected:selectedText,answer:isAnnulled?null:answerText,reason,
+     distractors:distractorParagraphs(wrong)});
  }
  if(!valid){report(form,'Todas as questões foram anuladas; nenhuma sessão válida será criada.',true);return null;}
  return {meta,grouped:[...grouped.values()].filter(x=>x.valid>0),correct,valid,annulled,feedback};
