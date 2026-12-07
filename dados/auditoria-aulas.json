@@ -5067,7 +5067,62 @@
       }
     ],
     "resume_regular_after_queue": true,
-    "next_regular": "ima-2026-11-29"
+    "next_regular": "ima-2026-11-29",
+    "objective_coverage_followup": {
+      "status": "pendente_validacao_semantica_global",
+      "origin": "solicitação de 06/12/2026: conteúdos sem questões",
+      "rule": "Mapear conceitos, distinções, aplicações, cálculos e habilidades de cada subseção a questões que efetivamente os avaliem. Ausência de questão para objetivo avaliável é lacuna, ainda que exista questão na subseção.",
+      "priority": "Primeiras cinco aulas; respeitar reservas alheias. Depois demais aulas na ordem de estudo.",
+      "initial_candidates": [
+        {
+          "id": "ima-2026-11-24",
+          "check": [
+            "lista/fila/conjunto/mapa",
+            "sobrecarga versus sobrescrita",
+            "princípios SOLID não avaliados individualmente"
+          ]
+        },
+        {
+          "id": "ima-2026-11-25",
+          "check": [
+            "3FN e dependências transitivas",
+            "INNER JOIN",
+            "isolamento e consistência de transações"
+          ]
+        },
+        {
+          "id": "ima-2026-11-26",
+          "check": [
+            "controles de cookies e CSRF",
+            "distinção OAuth/OIDC e proteção PKCE",
+            "assinatura e expiração JWT"
+          ]
+        },
+        {
+          "id": "ima-2026-11-27",
+          "check": [
+            "espécies de poderes e atributos dos atos",
+            "anulação versus revogação",
+            "garantias do processo administrativo"
+          ]
+        },
+        {
+          "id": "ima-2026-11-28",
+          "check": [
+            "deveres constitucionais específicos",
+            "cooperação ambiental",
+            "instrumentos e licenciamento PNMA"
+          ]
+        }
+      ],
+      "note": "Candidatos obtidos por comparação de títulos e enunciados, não constituem certificação de ausência ou cobertura; abrir teoria integral e alternativas antes de adicionar. Primeiras cinco aulas estavam reservadas por outra execução; não sobrescrever seus checkpoints.",
+      "catalog_fix_commits": [
+        "544a1ebee83c973d785c6f3c65a68ddce5e4ad8e",
+        "44ccede7b421681574a81eac5a47bfb689d8cb87",
+        "b265a87d75b74c9d3cbb3e1ab4ec7907386202c5"
+      ],
+      "complement_commit": "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
+    }
   },
   "parallel_audit": {
     "version": 1,
@@ -5104,36 +5159,6 @@
         "reserved_at": "2026-12-07T02:21:00.000Z",
         "expires_at": "2026-12-07T04:21:00.000Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-question-coverage-7b2c11",
-        "reserved_at": "2026-12-07T02:27:00Z",
-        "expires_at": "2026-12-07T04:27:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-06": {
-        "execution_id": "audit-question-coverage-7b2c11",
-        "reserved_at": "2026-12-07T02:33:00Z",
-        "expires_at": "2026-12-07T04:33:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-07": {
-        "execution_id": "audit-question-coverage-7b2c11",
-        "reserved_at": "2026-12-07T02:33:00Z",
-        "expires_at": "2026-12-07T04:33:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-08": {
-        "execution_id": "audit-question-coverage-7b2c11",
-        "reserved_at": "2026-12-07T02:33:00Z",
-        "expires_at": "2026-12-07T04:33:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-09": {
-        "execution_id": "audit-question-coverage-7b2c11",
-        "reserved_at": "2026-12-07T02:33:00Z",
-        "expires_at": "2026-12-07T04:33:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -5142,20 +5167,22 @@
         "at": "2026-12-07T02:24:00Z",
         "status": "aguardando_validacao",
         "commits": [
-          "522b9cb5a3edddd9396533370f06ce9a7394309d"
+          "522b9cb5a3edddd9396533370f06ce9a7394309d",
+          "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "count_before": 0,
         "count_after": 0,
         "sections_improved": 4,
         "questions_before": 4,
-        "questions_after": 8,
-        "added_questions": 4,
-        "autoral": 8,
+        "questions_after": 12,
+        "added_questions": 8,
+        "autoral": 12,
         "adapted": 0,
         "section_map": {
           "d32-1-1": [
             "ima-d32-q1",
-            "ima-d32-audit-1-v1"
+            "ima-d32-audit-1-v1",
+            "ima-d32-objetivo-1-v1"
           ],
           "d32-1-2": [
             "ima-d32-q2",
@@ -5163,11 +5190,14 @@
           ],
           "d32-2-1": [
             "ima-d32-q3",
-            "ima-d32-audit-3-v1"
+            "ima-d32-audit-3-v1",
+            "ima-d32-objetivo-2-v1",
+            "ima-d32-objetivo-3-v1"
           ],
           "d32-2-2": [
             "ima-d32-q4",
-            "ima-d32-audit-4-v1"
+            "ima-d32-audit-4-v1",
+            "ima-d32-objetivo-4-v1"
           ]
         },
         "findings": [
@@ -5186,50 +5216,65 @@
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: cbdacadb",
           "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
-          "CI geradores aprovado no commit da melhoria"
+          "CI geradores aprovado no commit da melhoria",
+          "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "pending": [
-          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
-          "Auditoria semântica integral do edital não certificada"
+          "Confirmar mobile, navegação, inspeção visual e implantação Pages na versão complementada; retestar registro/revisões sintéticos; completar mapa semântico dos demais objetivos avaliáveis."
         ],
         "runs": [
           47734995255,
           47734995144,
-          47734995118
+          47734995118,
+          47736493603,
+          47736493702,
+          47736493758
         ],
-        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
+        "next_action": "Validar versão complementada e ampliar mapeamento por objetivo, sem repetir questões ou incrementar contador antes do aceite integral.",
+        "objective_map": {
+          "gateway inclusivo": "ima-d32-objetivo-1-v1",
+          "MVC versus camadas": "ima-d32-objetivo-2-v1",
+          "contexto delimitado": "ima-d32-objetivo-3-v1",
+          "autonomia e distribuição": "ima-d32-objetivo-4-v1"
+        }
       },
       "ima-2027-01-08": {
         "execution_id": "audit-20261206-2319-c53be802",
         "at": "2026-12-07T02:24:00Z",
         "status": "aguardando_validacao",
         "commits": [
-          "37d285c0451e730f2e45c9546c54493ad36dc7a0"
+          "37d285c0451e730f2e45c9546c54493ad36dc7a0",
+          "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "count_before": 0,
         "count_after": 0,
         "sections_improved": 4,
         "questions_before": 4,
-        "questions_after": 8,
-        "added_questions": 4,
-        "autoral": 6,
+        "questions_after": 13,
+        "added_questions": 9,
+        "autoral": 11,
         "adapted": 2,
         "section_map": {
           "d33-1-1": [
-            "ima-d33-audit-1-v1"
+            "ima-d33-audit-1-v1",
+            "ima-d33-objetivo-1-v1"
           ],
           "d33-1-2": [
             "ima-d33-q1",
-            "ima-d33-audit-2-v1"
+            "ima-d33-audit-2-v1",
+            "ima-d33-objetivo-2-v1",
+            "ima-d33-objetivo-3-v1"
           ],
           "d33-2-1": [
             "ima-d33-q3",
-            "ima-d33-audit-3-v1"
+            "ima-d33-audit-3-v1",
+            "ima-d33-objetivo-4-v1"
           ],
           "d33-2-2": [
             "ima-d33-q4",
             "ima-d33-q2",
-            "ima-d33-audit-4-v1"
+            "ima-d33-audit-4-v1",
+            "ima-d33-objetivo-5-v1"
           ]
         },
         "findings": [
@@ -5249,46 +5294,61 @@
           "Gabaritos conferidos: cbdadbca",
           "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
           "CI geradores aprovado no commit da melhoria",
-          "Caderno oficial FURB Florianópolis 2025 TI bloco 02, Q55 e Q80 (gabarito A em ambas), páginas 16 e 22 e gabarito final conferidos visualmente; duas adaptações válidas preservadas."
+          "Caderno oficial FURB Florianópolis 2025 TI bloco 02, Q55 e Q80 (gabarito A em ambas), páginas 16 e 22 e gabarito final conferidos visualmente; duas adaptações válidas preservadas.",
+          "Complementação de objetivos avaliáveis, 5 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "pending": [
-          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
-          "Auditoria semântica integral do edital não certificada"
+          "Confirmar mobile, navegação, inspeção visual e implantação Pages na versão complementada; retestar registro/revisões sintéticos; completar mapa semântico dos demais objetivos avaliáveis."
         ],
         "runs": [
           47735099835,
           47735099838,
-          47735099726
+          47735099726,
+          47736493603,
+          47736493702,
+          47736493758
         ],
-        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
+        "next_action": "Validar versão complementada e ampliar mapeamento por objetivo, sem repetir questões ou incrementar contador antes do aceite integral.",
+        "objective_map": {
+          "restrições de integridade": "ima-d33-objetivo-1-v1",
+          "NOT IN e NULL": "ima-d33-objetivo-2-v1",
+          "COUNT e NULL": "ima-d33-objetivo-3-v1",
+          "procedure versus trigger": "ima-d33-objetivo-4-v1",
+          "EXPLAIN ANALYZE": "ima-d33-objetivo-5-v1"
+        }
       },
       "ima-2027-01-09": {
         "execution_id": "audit-20261206-2319-c53be802",
         "at": "2026-12-07T02:24:00Z",
         "status": "aguardando_validacao",
         "commits": [
-          "37d285c0451e730f2e45c9546c54493ad36dc7a0"
+          "37d285c0451e730f2e45c9546c54493ad36dc7a0",
+          "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "count_before": 0,
         "count_after": 0,
         "sections_improved": 4,
         "questions_before": 4,
-        "questions_after": 8,
-        "added_questions": 4,
-        "autoral": 8,
+        "questions_after": 12,
+        "added_questions": 8,
+        "autoral": 12,
         "adapted": 0,
         "section_map": {
           "d34-1-1": [
             "ima-d34-q1",
-            "ima-d34-audit-1-v1"
+            "ima-d34-audit-1-v1",
+            "ima-d34-objetivo-1-v1"
           ],
           "d34-1-2": [
             "ima-d34-q2",
-            "ima-d34-audit-2-v1"
+            "ima-d34-audit-2-v1",
+            "ima-d34-objetivo-2-v1",
+            "ima-d34-objetivo-3-v1"
           ],
           "d34-2-1": [
             "ima-d34-q3",
-            "ima-d34-audit-3-v1"
+            "ima-d34-audit-3-v1",
+            "ima-d34-objetivo-4-v1"
           ],
           "d34-2-2": [
             "ima-d34-q4",
@@ -5311,50 +5371,64 @@
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: bcaddacb",
           "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
-          "CI geradores aprovado no commit da melhoria"
+          "CI geradores aprovado no commit da melhoria",
+          "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "pending": [
-          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
-          "Auditoria semântica integral do edital não certificada"
+          "Confirmar mobile, navegação, inspeção visual e implantação Pages na versão complementada; retestar registro/revisões sintéticos; completar mapa semântico dos demais objetivos avaliáveis."
         ],
         "runs": [
           47735099835,
           47735099838,
-          47735099726
+          47735099726,
+          47736493603,
+          47736493702,
+          47736493758
         ],
-        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
+        "next_action": "Validar versão complementada e ampliar mapeamento por objetivo, sem repetir questões ou incrementar contador antes do aceite integral.",
+        "objective_map": {
+          "restrição stateless": "ima-d34-objetivo-1-v1",
+          "gRPC streaming": "ima-d34-objetivo-2-v1",
+          "GraphQL mutation e subscription": "ima-d34-objetivo-3-v1",
+          "evento versus comando": "ima-d34-objetivo-4-v1"
+        }
       },
       "ima-2027-01-06": {
         "execution_id": "audit-20261206-2319-c53be802",
         "at": "2026-12-07T02:24:00Z",
         "status": "aguardando_validacao",
         "commits": [
-          "522b9cb5a3edddd9396533370f06ce9a7394309d"
+          "522b9cb5a3edddd9396533370f06ce9a7394309d",
+          "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "count_before": 0,
         "count_after": 0,
         "sections_improved": 4,
         "questions_before": 4,
-        "questions_after": 8,
-        "added_questions": 4,
-        "autoral": 8,
+        "questions_after": 12,
+        "added_questions": 8,
+        "autoral": 12,
         "adapted": 0,
         "section_map": {
           "d31-1-1": [
-            "ima-d31-audit-1-v1"
+            "ima-d31-audit-1-v1",
+            "ima-d31-objetivo-1-v1"
           ],
           "d31-1-2": [
             "ima-d31-q1",
-            "ima-d31-audit-2-v1"
+            "ima-d31-audit-2-v1",
+            "ima-d31-objetivo-2-v1"
           ],
           "d31-2-1": [
             "ima-d31-q4",
             "ima-d31-q2",
-            "ima-d31-audit-3-v1"
+            "ima-d31-audit-3-v1",
+            "ima-d31-objetivo-3-v1"
           ],
           "d31-2-2": [
             "ima-d31-q3",
-            "ima-d31-audit-4-v1"
+            "ima-d31-audit-4-v1",
+            "ima-d31-objetivo-4-v1"
           ]
         },
         "findings": [
@@ -5373,18 +5447,27 @@
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: acbdabcd",
           "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
-          "CI geradores aprovado no commit da melhoria"
+          "CI geradores aprovado no commit da melhoria",
+          "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0"
         ],
         "pending": [
-          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
-          "Auditoria semântica integral do edital não certificada"
+          "Confirmar mobile, navegação, inspeção visual e implantação Pages na versão complementada; retestar registro/revisões sintéticos; completar mapa semântico dos demais objetivos avaliáveis."
         ],
         "runs": [
           47734995255,
           47734995144,
-          47734995118
+          47734995118,
+          47736493603,
+          47736493702,
+          47736493758
         ],
-        "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
+        "next_action": "Validar versão complementada e ampliar mapeamento por objetivo, sem repetir questões ou incrementar contador antes do aceite integral.",
+        "objective_map": {
+          "vetores de ameaça": "ima-d31-objetivo-1-v1",
+          "EDR versus SIEM": "ima-d31-objetivo-2-v1",
+          "regra de backup 3-2-1": "ima-d31-objetivo-3-v1",
+          "SAST versus DAST": "ima-d31-objetivo-4-v1"
+        }
       },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0114-5ed92b74",
