@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-12-07",
   "purpose": "25 questões adicionais para estudo pós-conteúdo CASAN 404: 13 adaptações didáticas de itens verificáveis AOCP 2025 Joinville e 12 autorais para lacunas do edital; gabaritos próprios das adaptações.",
   "source_note": "Adaptadas não são transcrições literais. Fonte e número original são informados por item, gabarito da adaptação é independente. Autorais são rotuladas. Não adicionar resultados pessoais.",
   "questions": [
@@ -24,7 +24,7 @@
       },
       "correct": "c",
       "explanation": "Cassandra é um banco NoSQL distribuído, organizado pelo modelo de colunas largas (wide-column). É adequado a cargas distribuídas, com modelagem orientada às consultas.",
-      "whyWrong": "Neo4j usa grafos; Redis é chave-valor; SQLite é relacional embutido; CouchDB é orientado a documentos.",
+      "whyWrong": "A: Neo4j adota modelo de grafos. | B: Redis é principalmente estrutura de dados chave-valor. | D: SQLite é relacional e embutido. | E: CouchDB é orientado a documentos.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -60,7 +60,7 @@
       },
       "correct": "c",
       "explanation": "Sprint Planning e Daily Scrum são eventos do Scrum. Sprint, Sprint Review e Sprint Retrospective também são eventos.",
-      "whyWrong": "Backlogs, Incremento e Product Goal são artefatos/compromissos; Product Owner, Scrum Master e Developers representam responsabilidades.",
+      "whyWrong": "A: Backlogs são artefatos, não eventos. | B: Product Owner e Scrum Master são responsabilidades. | D: Incremento é artefato; Product Goal é compromisso. | E: Developers é responsabilidade; somente Sprint Review é evento.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -96,7 +96,7 @@
       },
       "correct": "b",
       "explanation": "DNS associa nomes de domínio a informações de recursos, como endereços IPv4 e IPv6. Há também outros tipos de registros.",
-      "whyWrong": "DHCP distribui parâmetros de rede; NAT traduz endereços; NTP sincroniza relógios; SSH fornece conexão remota segura.",
+      "whyWrong": "A: DHCP fornece parâmetros de configuração de rede. | C: NAT traduz endereços e portas conforme configuração. | D: NTP sincroniza relógios. | E: SSH oferece comunicação remota segura.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -132,7 +132,7 @@
       },
       "correct": "d",
       "explanation": "No modelo TCP/IP de quatro camadas, HTTP e DNS são protocolos da camada de aplicação.",
-      "whyWrong": "Transporte inclui TCP/UDP; Internet inclui IP; acesso à rede trata o enlace. A camada física separada é característica de outros desdobramentos.",
+      "whyWrong": "A: Acesso à rede trata transmissão no enlace. | B: Internet inclui IP e roteamento de datagramas. | C: Transporte inclui TCP e UDP. | E: No modelo de quatro camadas, aspectos físicos integram acesso à rede.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -168,7 +168,7 @@
       },
       "correct": "a",
       "explanation": "DBSCAN agrupa pontos pela densidade, identificando regiões densas e pontos classificados como ruído.",
-      "whyWrong": "Apriori descobre regras de associação; Random Forest é supervisionado; regressão estima relações; busca binária procura elementos ordenados.",
+      "whyWrong": "B: Apriori descobre conjuntos frequentes e regras de associação. | C: Random Forest é método supervisionado para classificação/regressão. | D: Regressão linear estima relação entre variáveis. | E: Busca binária procura valores em conjunto ordenado.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -204,7 +204,7 @@
       },
       "correct": "b",
       "explanation": "OutSystems e Mendix são plataformas de desenvolvimento low-code que oferecem componentes e modelos visuais para criar aplicações.",
-      "whyWrong": "As demais opções combinam ferramentas de orquestração, diagnóstico, servidores, bancos ou controle de versão, não plataformas low-code do par pedido.",
+      "whyWrong": "A: Kubernetes orquestra contêineres; Wireshark analisa tráfego. | C: Nginx e Apache são servidores/proxies web. | D: PostgreSQL e SQLite são SGBDs relacionais. | E: Git e Subversion controlam versões.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -240,7 +240,7 @@
       },
       "correct": "b",
       "explanation": "Slice fixa uma dimensão do cubo em determinado valor e obtém uma fatia. Dice usa filtros em múltiplas dimensões.",
-      "whyWrong": "Drill-down aprofunda hierarquias; normalização organiza esquemas; join combina tabelas; hashing transforma chaves.",
+      "whyWrong": "A: Drill-down navega para nível mais detalhado de uma hierarquia. | C: Normalização trata dependências em esquemas de dados. | D: Merge join é estratégia de junção de dados. | E: Hashing transforma entradas em valores de hash.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -276,7 +276,7 @@
       },
       "correct": "a",
       "explanation": "ITIL 4 define quatro dimensões do gerenciamento de serviços e sete princípios orientadores.",
-      "whyWrong": "Os demais pares não correspondem ao framework. Os quatro elementos ajudam a analisar pessoas, tecnologia, parceiros e fluxos de valor.",
+      "whyWrong": "B: ITIL 4 possui quatro dimensões, não cinco, e sete princípios, não seis. | C: Inverte os números corretos: quatro dimensões e sete princípios. | D: O par 3/5 não corresponde ao ITIL 4. | E: O par 6/8 não corresponde ao ITIL 4.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -312,7 +312,7 @@
       },
       "correct": "c",
       "explanation": "Pool representa um participante do processo; lanes subdividem responsabilidades dentro de um pool.",
-      "whyWrong": "Gateway decide rotas; evento representa ocorrências; fluxo de sequência liga elementos dentro de um processo; atividade executa trabalho.",
+      "whyWrong": "A: Gateway controla divergência e convergência de fluxos. | B: Evento intermediário representa ocorrência durante o processo. | D: Fluxo de sequência representa ordem entre elementos de um processo. | E: Atividade de usuário representa trabalho executado.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -348,7 +348,7 @@
       },
       "correct": "c",
       "explanation": "git fetch busca objetos e atualiza referências de rastreamento remoto sem integrar automaticamente a branch local.",
-      "whyWrong": "push envia alterações; merge integra branches; reset altera referências locais; commit registra alterações.",
+      "whyWrong": "A: git push envia alterações ao repositório remoto. | B: git merge integra históricos ou branches. | D: git reset --hard modifica referências, índice e arquivos de trabalho locais, podendo descartar alterações. | E: git commit registra mudanças no histórico local.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -384,7 +384,7 @@
       },
       "correct": "d",
       "explanation": "<tr> define uma linha; dentro dela, <th> e <td> representam células de cabeçalho e de dados.",
-      "whyWrong": "<thead> agrupa o cabeçalho; <table> envolve a tabela; <caption> fornece sua legenda; <td> é uma célula, não a linha.",
+      "whyWrong": "A: td representa célula de dados. | B: thead agrupa linhas de cabeçalho. | C: table delimita toda a tabela. | E: caption fornece legenda da tabela.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -420,7 +420,7 @@
       },
       "correct": "b",
       "explanation": "Sniffer é a designação usual de ferramenta de captura e inspeção de tráfego. Seu uso deve respeitar autorização e privacidade.",
-      "whyWrong": "As demais ferramentas têm finalidades diferentes; capturar tráfego não significa necessariamente descriptografar conteúdo cifrado.",
+      "whyWrong": "A: Gerenciador de senhas armazena ou administra credenciais. | C: Compilador transforma código-fonte em outra representação. | D: Balanceador distribui requisições ou conexões. | E: Controlador de domínio administra identidades e políticas, não é a ferramenta genérica de captura.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -456,7 +456,7 @@
       },
       "correct": "c",
       "explanation": "O art. 7º da LGPD contempla a proteção da vida ou da incolumidade física entre as bases legais para tratamento de dados pessoais.",
-      "whyWrong": "Usos sem finalidade ou base legal e divulgação irrestrita não são autorizados; transparência e demais princípios continuam relevantes.",
+      "whyWrong": "A: Uso comercial sem finalidade definida não constitui base legal geral. | B: Publicação irrestrita não é autorizada apenas por se tratar de cadastro. | D: Venda de senhas não corresponde à base legal de proteção da vida. | E: Transparência é princípio e não existe dispensa geral.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -490,7 +490,7 @@
       },
       "correct": "a",
       "explanation": "OnClick é o evento usual de clique dos controles VCL. Seu handler frequentemente recebe um parâmetro Sender do tipo TObject.",
-      "whyWrong": "DataSource conecta controles a dados; Caption define texto; Parent indica o contêiner visual.",
+      "whyWrong": "B: DataSource conecta controles ou componentes a dados. | C: Caption indica texto visível do controle. | D: Parent indica contêiner visual.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -511,7 +511,7 @@
       },
       "correct": "b",
       "explanation": "Open abre um dataset configurado. Antes disso, não há navegação válida dos registros; Close o fecha.",
-      "whyWrong": "Free libera objeto; DisableControls suspende atualizações de controles ligados; Bookmark é mecanismo de posicionamento.",
+      "whyWrong": "A: Free libera a instância do objeto. | C: DisableControls suspende atualizações dos controles vinculados; não abre o dataset. | D: Bookmark identifica uma posição no conjunto de registros.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -532,7 +532,7 @@
       },
       "correct": "b",
       "explanation": "ALI é um grupo lógico de dados reconhecível pelo usuário, mantido dentro da fronteira da aplicação. AIE é referenciado mas mantido por outra aplicação.",
-      "whyWrong": "CE e SE são funções transacionais; AIE não é mantido pela aplicação contada.",
+      "whyWrong": "A: Consulta externa é função transacional de recuperação de informação. | C: Arquivo de interface externa é mantido por outra aplicação e apenas referenciado. | D: Saída externa é função transacional de apresentação/processamento de informações.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -553,7 +553,7 @@
       },
       "correct": "a",
       "explanation": "Uma page fault pode indicar página válida ausente de RAM; o sistema trata a falta e a carrega conforme sua política de memória.",
-      "whyWrong": "Falha de página não implica obrigatoriamente acesso inválido; DNS e linguagem não resolvem paginação.",
+      "whyWrong": "B: Page fault pode ser tratável quando a página é válida mas está ausente da memória física. | C: DNS resolve nomes, não páginas de memória. | D: Não há mudança de linguagem exigida pelo acesso à memória.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -574,7 +574,7 @@
       },
       "correct": "b",
       "explanation": "WSDL descreve a interface de serviços web, operações e formatos de mensagens, sendo tradicionalmente usado com SOAP.",
-      "whyWrong": "CSS estiliza páginas; JWT é formato de token; CORS define regras de acesso entre origens em navegadores.",
+      "whyWrong": "A: CSS define estilo de documentos. | C: JWT é formato de token, não descrição de interface SOAP. | D: CORS disciplina compartilhamento entre origens por navegadores.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -595,7 +595,7 @@
       },
       "correct": "a",
       "explanation": "A consulta GraphQL declara o conjunto de campos desejados. O servidor valida o schema e as permissões antes de resolvê-los.",
-      "whyWrong": "GraphQL não obriga retornar todos os atributos nem dispensa autenticação, e consultar dados não cria automaticamente tabelas.",
+      "whyWrong": "B: GraphQL permite selecionar campos, não exige retorno integral. | C: Autenticação e autorização continuam necessárias. | D: A consulta não cria automaticamente tabela física.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -616,7 +616,7 @@
       },
       "correct": "b",
       "explanation": "Uma trigger pode executar lógica associada a eventos DML de uma tabela, como inserções e alterações, respeitando limitações de transação e mutating table.",
-      "whyWrong": "Views representam consultas; índices aceleram acessos; PK mantém unicidade e integridade, não dispara a auditoria personalizada.",
+      "whyWrong": "A: View encapsula uma consulta. | C: Índice acelera acesso a dados conforme o plano. | D: Chave primária garante identificação/unicidade, não execução automática de auditoria personalizada.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -637,7 +637,7 @@
       },
       "correct": "b",
       "explanation": "O problema N+1 ocorre quando uma consulta principal leva a várias consultas individuais adicionais; carregamento em lote ou joins apropriados podem reduzi-lo.",
-      "whyWrong": "Deadlock é bloqueio circular; XSS é falha de segurança web; particionamento horizontal é técnica de distribuição de dados.",
+      "whyWrong": "A: Deadlock é espera circular entre transações ou processos. | C: XSS envolve execução de conteúdo/script indevido no navegador. | D: Particionamento horizontal divide linhas entre partições; não é a multiplicação de consultas descrita.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -658,7 +658,7 @@
       },
       "correct": "b",
       "explanation": "Deployment gerencia ReplicaSets e Pods, replica uma carga declarativa e apoia rolling updates.",
-      "whyWrong": "ConfigMap fornece configuração; Secret armazena dados sensíveis; Namespace é escopo organizacional.",
+      "whyWrong": "A: ConfigMap fornece parâmetros de configuração. | C: Secret armazena dados sensíveis conforme configuração e controles de segurança. | D: Namespace organiza recursos em escopos lógicos.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -679,7 +679,7 @@
       },
       "correct": "c",
       "explanation": "Há 5 opções para a primeira posição e 4 para a segunda, pois não pode repetir: 5 × 4 = 20.",
-      "whyWrong": "10 é combinação sem considerar ordem; 25 permite repetição; 15 não corresponde à regra.",
+      "whyWrong": "A: 10 conta combinações sem considerar que 12 e 21 são senhas distintas. | B: 15 não corresponde a 5 escolhas na primeira posição e 4 na segunda. | D: 25 permite repetir dígito, pois calcula 5×5.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -700,7 +700,7 @@
       },
       "correct": "b",
       "explanation": "Embora introduz concessão: existe uma circunstância contrária à expectativa, mas o fato principal ocorre.",
-      "whyWrong": "Causa seria porquanto/porque; finalidade usa para que; condição pode ser introduzida por se.",
+      "whyWrong": "A: Causa explica motivo; embora expressa oposição à expectativa. | C: Finalidade indica objetivo, por exemplo para que. | D: Condição estabelece hipótese necessária ou suficiente conforme o contexto.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     },
     {
@@ -721,7 +721,7 @@
       },
       "correct": "c",
       "explanation": "Adaptação busca reduzir vulnerabilidades e danos dos impactos climáticos, como enchentes; mitigação combate as causas das mudanças climáticas reduzindo emissões.",
-      "whyWrong": "Troca de energia, eficiência e controle de metano reduzem emissões e são principalmente medidas de mitigação.",
+      "whyWrong": "A: Substituição de combustível fóssil reduz emissões e é principalmente mitigação. | B: Eficiência para emitir menos CO₂ reduz causas das mudanças climáticas. | D: Redução de vazamento de metano reduz emissão de gás de efeito estufa.",
       "source": "Questão autoral produzida para cobrir lacuna do edital CASAN 404, sem atribuição a banca"
     }
   ]
