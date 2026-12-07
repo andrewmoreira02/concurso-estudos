@@ -273,13 +273,22 @@ function afterBlock(form){
   actions.append(b);
  }else queueLink(state.flow,actions);
 }
+function plannedFields(all,search){
+ const params=new URLSearchParams(search);
+ if(params.get('plano')!=='1')return all;
+ const from=params.get('de'),to=params.get('ate');
+ if(!/^\d+$/.test(from||'')||!/^\d+$/.test(to||''))return [];
+ const start=Number(from),end=Number(to);
+ if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<1||end<start||end>all.length||end-start>=3)return [];
+ return all.slice(start-1,end);
+}
 function setupBlocks(form){
  if(blockStates.has(form))return;
  const flow=getFlow();
  if(!form.matches('.ce-generated-quiz')&&!flow)return;
  const all=[...form.querySelectorAll('fieldset[data-ce-question]')],submit=form.querySelector('button[type=submit]');
  if(!all.length||!submit)return;
- const prior=new Set(flow?.f.doneIds||[]),eligible=all.filter(x=>!prior.has(x.dataset.ceQuestion)),groups=[];
+ const prior=new Set(flow?.f.doneIds||[]),planned=form.matches('.ce-generated-quiz')&&!flow?plannedFields(all,location.search):all,eligible=planned.filter(x=>!prior.has(x.dataset.ceQuestion)),groups=[];
  for(const field of eligible){
   const key=field.dataset.ceQuestion.replace(/-q\d+$/,'');
   const last=groups.at(-1),prev=last?.[0].dataset.ceQuestion.replace(/-q\d+$/,'');

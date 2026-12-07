@@ -110,8 +110,10 @@ function priorityFor(iso){
    }
    // Se revisão prioritária não cabe nem no dia completo, indicar e reservar teoria sem falsa conclusão.
    while(left>0&&cursor<theory.length){
-    const u=theory[cursor],duration=Math.min(u.left,left),partial=u.left!==u.minutes||duration<u.left;
-    tasks.push({type:'theory',id:u.id,title:u.lesson+' · '+u.title,href:u.href,minutes:duration,partial});
+    const u=theory[cursor];
+    if(u.type==='practice'&&u.left>left)break;
+    const duration=Math.min(u.left,left),partial=u.left!==u.minutes||duration<u.left;
+    tasks.push({type:u.type==='practice'?'practice':'theory',id:u.id,title:u.lesson+' · '+u.title,href:u.href,minutes:duration,partial});
     left-=duration;u.left-=duration;if(!u.left)cursor++;
    }
    out.push({date,minutes:minutes-left,tasks});
@@ -208,13 +210,13 @@ function priorityFor(iso){
    adaptivePanel.replaceChildren(elem('h2',{},'Proposta adaptativa desta semana'));
    const model=window.ConcursoAdaptive?.model?.();
    if(!Number.isInteger(minutes)||!available.size)adaptivePanel.append(elem('p',{class:'note-small'},'Configure dias e minutos para distribuir atividades sem presumir sua disponibilidade.'));
-   else if(!model||model.exam!==exam||!Array.isArray(model.planningUnits))adaptivePanel.append(elem('p',{class:'note-small'},'Aguardando dados curriculares para distribuir a teoria.'));
+   else if(!model||model.exam!==exam||!Array.isArray(model.planningUnits))adaptivePanel.append(elem('p',{class:'note-small'},'Aguardando dados curriculares para distribuir teoria e prática.'));
    else{
     const proposal=allocateWeek({start:week,today:TODAY,days:[...available],minutes,units:model.planningUnits,reviews:pending});
-    adaptivePanel.append(elem('p',{class:'note-small'},'Revisões devidas primeiro (estimativa de 5 min por erro, entre 10 e 30 min); teoria em ordem editorial com esforço cadastrado. Esta proposta não altera o roteiro original, marcações ou metas. Uma subseção dividida deve ser marcada Lido somente após sua leitura completa.'));
+    adaptivePanel.append(elem('p',{class:'note-small'},'Revisões devidas primeiro (estimativa de 5 min por erro, entre 10 e 30 min); teoria em ordem editorial com esforço cadastrado e prática regular em blocos de até 3 questões inéditas (estimativa de 3 min por questão). Esta proposta não altera o roteiro original, marcações ou metas. Uma subseção dividida deve ser marcada Lido somente após sua leitura completa.'));
     if(!model.planningUnits.length&&model.exam!=='ima')adaptivePanel.append(elem('p',{class:'note-small'},'Este edital ainda não tem estimativas granulares de teoria; não serão inventadas durações.'));
     if(!proposal.length)adaptivePanel.append(elem('p',{},'Nenhum dia futuro disponível nesta semana.'));
-    for(const day of proposal){const block=elem('article',{class:'day-card'});block.append(elem('h3',{},localDateLabel(day.date)+' · '+day.minutes+'/'+minutes+' min'));if(!day.tasks.length)block.append(elem('p',{},'Sem atividade mapeada para esta capacidade.'));for(const task of day.tasks){const row=elem('p',{},task.minutes+' min · '+(task.type==='review'?'Revisão — ':'')+(task.partial?'Parte da subseção — ':''));row.append(link(task.title,task.href));block.append(row);}adaptivePanel.append(block);}
+    for(const day of proposal){const block=elem('article',{class:'day-card'});block.append(elem('h3',{},localDateLabel(day.date)+' · '+day.minutes+'/'+minutes+' min'));if(!day.tasks.length)block.append(elem('p',{},'Sem atividade mapeada para esta capacidade.'));for(const task of day.tasks){const row=elem('p',{},task.minutes+' min · '+(task.type==='review'?'Revisão — ':task.type==='practice'?'Prática regular — ':'')+(task.partial?'Parte da subseção — ':''));row.append(link(task.title,task.href));block.append(row);}adaptivePanel.append(block);}
     if(pending.some(t=>Math.max(10,Math.min(30,t.errors*5))>minutes))adaptivePanel.append(elem('p',{},'Há revisão cuja estimativa excede a capacidade diária; ajuste a disponibilidade ou organize sua execução manualmente.'));
    }
 

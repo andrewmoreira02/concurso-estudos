@@ -313,13 +313,28 @@ function model(){
  const minEquivalents=Math.max(1,Math.min(10,config.adaptive_study?.minimum_unread_equivalents||5));
  const dailyPending=exam==='ima'?relevant.filter(l=>l.read<l.total).length:0;
  const dailyUntouched=exam==='ima'?relevant.filter(l=>l.read===0).length:0;
+ function plannedPracticeUnits(lesson,attempted){
+  const ids=lesson.question_ids||[],href=lesson.question_href;
+  if(!/^aulas\/questoes-[a-z0-9-]+\.html$/.test(href||''))return [];
+  const result=[];
+  for(let i=0;i<ids.length;){
+   if(attempted.has(ids[i])){i++;continue;}
+   let end=i+1;while(end<ids.length&&end-i<3&&!attempted.has(ids[end]))end++;
+   result.push({type:'practice',id:'practice:'+lesson.id+':'+(i+1)+'-'+end,minutes:(end-i)*3,title:'Questões '+(i+1)+'–'+end,lesson:lesson.title,href:href+'?plano=1&de='+(i+1)+'&ate='+end});
+   i=end;
+  }
+  return result;
+ }
  const planningUnits=[];
  if(exam==='ima'&&curriculum&&window.CECurriculum){
   const values=window.CECurriculum.readings(curriculum),seen=new Set();
   const daily=lessons.filter(l=>l.daily&&l.subjects?.ima).sort((x,y)=>x.date.localeCompare(y.date));
-  for(const lesson of daily)for(const u of curriculum.byLesson.get(lesson.id)||[]){
-   if(seen.has(u.id)||window.CECurriculum.isRead(u,values,curriculum))continue;
-   seen.add(u.id);planningUnits.push({id:u.id,minutes:u.minutes,title:u.title,lesson:lesson.title,href:lesson.url+'#'+u.section});
+  for(const lesson of daily){
+   for(const u of curriculum.byLesson.get(lesson.id)||[]){
+    if(seen.has(u.id)||window.CECurriculum.isRead(u,values,curriculum))continue;
+    seen.add(u.id);planningUnits.push({id:u.id,minutes:u.minutes,title:u.title,lesson:lesson.title,href:lesson.url+'#'+u.section});
+   }
+   if(usableDailyQuiz(lesson))planningUnits.push(...plannedPracticeUnits(lesson,attempted));
   }
  }
  return {planningUnits,today,exam,daysRemaining,imaPhase,availableQuestionSets,allCourseModules,extraReady,imaSuggestedQuestion,imaSuggestedLesson,windowRule,lessons,subjects,picks,due,agenda:agenda(today),active,
