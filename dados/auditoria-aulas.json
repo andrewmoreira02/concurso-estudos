@@ -5398,12 +5398,6 @@
         "reserved_at": "2026-12-07T11:50:00.000Z",
         "expires_at": "2026-12-07T13:50:00.000Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "audit-20261207-0851-72c9ad4f",
-        "reserved_at": "2026-12-07T11:51:00Z",
-        "expires_at": "2026-12-07T13:51:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -5912,6 +5906,80 @@
           ],
           "count_before": 1,
           "count_after": 1
+        },
+        "correction_20261207_0851": {
+          "execution_id": "audit-20261207-0851-72c9ad4f",
+          "status": "correcoes_em_branch_aguardando_integracao",
+          "branch": "audit/aula-01-20261207-0851",
+          "head": "aa53d3d9cf791a3a1b4cd3c70e5a81423d9fd786",
+          "base": "5e334b296cddcaa67cf611c0950df5f68f867baa",
+          "count_before": 1,
+          "count_after": 1,
+          "questions_total": 32,
+          "questions_valid": 31,
+          "questions_annulled": 1,
+          "questions_new": 16,
+          "section_map": {
+            "d24-1-1": [
+              "ima-alg-1-1-q1",
+              "ima-alg-1-1-q2",
+              "ima-alg-audit2-d24-1-v1",
+              "ima-d24-aprofundamento-20261207-1",
+              "ima-d24-audit3-limites",
+              "ima-d24-audit3-aninhados",
+              "ima-d24-audit3-rastreio"
+            ],
+            "d24-1-2": [
+              "ima-alg-d24-12-v1",
+              "ima-d24-revisao-20261207-1",
+              "ima-d24-audit3-conjunto",
+              "ima-d24-audit3-custos",
+              "ima-d24-audit3-hash",
+              "ima-d24-audit3-prioridade",
+              "ima-d24-audit3-circular"
+            ],
+            "d24-1-3": [
+              "ima-alg-d24-13-v1",
+              "ima-d24-audit3-recursao-v2"
+            ],
+            "d24-2-1": [
+              "ima-alg-2-1-q1",
+              "ima-alg-2-1-q2",
+              "ima-d24-aprofundamento-20261207-3",
+              "ima-d24-audit3-abstracao",
+              "ima-d24-audit3-agregacao",
+              "ima-d24-audit3-uml-uso"
+            ],
+            "d24-2-2": [
+              "ima-alg-furb23-q26-v2",
+              "ima-d24-revisao-20261207-2",
+              "ima-d24-audit3-java"
+            ],
+            "d24-2-3": [
+              "ima-alg-d24-23-v1",
+              "ima-alg-audit2-d24-2-v1",
+              "ima-d24-aprofundamento-20261207-4",
+              "ima-d24-audit3-srp",
+              "ima-d24-audit3-ocp",
+              "ima-d24-audit3-di-dip"
+            ]
+          },
+          "verified": [
+            "Funções originais dos geradores reproduziram os HTMLs anteriores byte a byte; novos HTMLs renderizados pelas mesmas funções.",
+            "Seis IDs de leitura e 16 IDs anteriores preservados; 32 IDs únicos, distratores individuais completos.",
+            "Teste sintético da função de pontuação e persistência em memória: {\"valid\":31,\"correct\":30,\"annulled\":1,\"wrong\":[\"ima-alg-1-1-q1\"],\"save\":true,\"review\":true,\"duplicateRejected\":true,\"feedback\":32,\"idsMatch\":true}",
+            "Removidos da aula os links complementares redundantes; acervo legado preservado."
+          ],
+          "pending": [
+            "Integração global reservada por outro agente: não alterar catálogo, agenda, dados/concursos.json e banco legado sem reserva.",
+            "Integrar os quatro arquivos sobre HEAD atual, atualizar question_ids em ordem (32 IDs incluindo 1 anulado), contagem do catálogo e agenda; verificar manifesto e todos os vínculos.",
+            "Melhorar whyWrong dos quatro itens legados compartilhados, sem duplicar registros; motor atual exige marcar uma alternativa também no item anulado, corrigir globalmente mediante reserva e testes.",
+            "CI mobile/geradores/navegação, inspeção visual e implantação Pages da versão final pendentes; branch não publicada."
+          ],
+          "runs": [
+            47814671083,
+            47814671210
+          ]
         }
       },
       "ima-2026-11-25": {
