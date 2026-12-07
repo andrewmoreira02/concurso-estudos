@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T13:46:07.331Z",
+  "updated_at": "2026-12-07T13:47:34.764Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -5381,12 +5381,6 @@
         "reserved_at": "2026-12-07T13:30:14.106Z",
         "expires_at": "2026-12-07T15:30:14.106Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-1030-61c8f2a9",
-        "reserved_at": "2026-12-07T13:46:07.331Z",
-        "expires_at": "2026-12-07T15:46:07.331Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -5935,24 +5929,23 @@
           }
         },
         "pending": [
-          "Confirmar conclusão dos workflows finais de navegação e auditoria mobile e executar/confirmar regressão dirigida dos 88 itens novos e preexistentes, com armazenamento sintético e revisões.",
-          "Inspecionar visualmente capturas das três aulas e questionários em 320/390/430px; acesso direto a GitHub Pages indisponível no navegador de consulta deste Chat.",
-          "Verificar resolução da falha anterior em engenharia-qualidade.html, fora do escopo reservado; não invadir reserva.",
-          "Somente após aceite integral, registrar completed e incrementar uma vez o contador."
+          "Confirmar regressão e deploy após 86abb09; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
         ],
-        "next_action": "Retomar este checkpoint sem repetir publicação nem adicionar duplicatas: conferir CI e Pages do commit final d230ad1903adcc12744a7397f0e76557b1629975, realizar regressão dirigida e inspeção visual, resolver dependência com agente proprietário e registrar aceite idempotente.",
+        "next_action": "Conferir testes do commit 86abb09, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
         "resume_execution": {
           "execution_id": "audit-20261207-1030-61c8f2a9",
           "at": "2026-12-07T13:36:05.624Z",
           "commits": [
             "277cb63aef14c9e5136d7287ffc983c24d4b61e4",
-            "fac5d3b81d5d32733979505f8c61dba554c07091"
+            "fac5d3b81d5d32733979505f8c61dba554c07091",
+            "86abb09aa94310490c978243ff2fe7bd84426e5a"
           ],
           "corrections": [
             "CSS de ferramentas de leitura/backup com trilha de grade flexível, largura de input file, quebra de texto/código e diagramas",
             "Teste CASAN/IMA verifica separação de provas/metadados/avaliação e referências explícitas válidas, sem proibir continuidade teórica",
             "Carregamento do banco diário antes de exibir fila de revisão",
-            "Regressão dirigida permanente de três aulas em seis larguras"
+            "Regressão dirigida permanente de três aulas em seis larguras",
+            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping."
           ],
           "runs": [
             47832136905,
@@ -5966,6 +5959,48 @@
             "edital": "Anexo V, página 60",
             "errata": "01 de 12/11/2026, sem nova errata no portal FURB",
             "furbs": "Florianópolis 2025, TI, bloco 02, Q55 A, Q74 C, Q80 A; imagens oficiais das páginas 16, 21, 22 e gabarito conferidas."
+          },
+          "evidence": {
+            "directed": {
+              "run": 47832136905,
+              "result": "success",
+              "ids": 88,
+              "responses": 528,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "review_tasks": 540,
+              "artifact": 16065801282
+            },
+            "global_smoke": {
+              "run": 47831738642,
+              "result": "success",
+              "pages": 170,
+              "assertions": 3302,
+              "overflow": 0
+            },
+            "global_audit": {
+              "run": 47831738594,
+              "result": "success",
+              "artifact": 16065354647
+            },
+            "final_smoke": {
+              "run": 47832136779,
+              "result": "success"
+            },
+            "visual": {
+              "widths": [
+                320,
+                390,
+                430
+              ],
+              "finding": "CTA fixo cortado em 320; axe label-content-name-mismatch; ambos corrigidos em 86abb09, nova verificação obrigatória"
+            }
           }
         }
       },
@@ -6439,24 +6474,23 @@
           }
         },
         "pending": [
-          "Confirmar conclusão dos workflows finais de navegação e auditoria mobile e executar/confirmar regressão dirigida dos 88 itens novos e preexistentes, com armazenamento sintético e revisões.",
-          "Inspecionar visualmente capturas das três aulas e questionários em 320/390/430px; acesso direto a GitHub Pages indisponível no navegador de consulta deste Chat.",
-          "Verificar resolução da falha anterior em engenharia-qualidade.html, fora do escopo reservado; não invadir reserva.",
-          "Somente após aceite integral, registrar completed e incrementar uma vez o contador."
+          "Confirmar regressão e deploy após 86abb09; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
         ],
-        "next_action": "Retomar este checkpoint sem repetir publicação nem adicionar duplicatas: conferir CI e Pages do commit final d230ad1903adcc12744a7397f0e76557b1629975, realizar regressão dirigida e inspeção visual, resolver dependência com agente proprietário e registrar aceite idempotente.",
+        "next_action": "Conferir testes do commit 86abb09, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
         "resume_execution": {
           "execution_id": "audit-20261207-1030-61c8f2a9",
           "at": "2026-12-07T13:36:05.624Z",
           "commits": [
             "277cb63aef14c9e5136d7287ffc983c24d4b61e4",
-            "fac5d3b81d5d32733979505f8c61dba554c07091"
+            "fac5d3b81d5d32733979505f8c61dba554c07091",
+            "86abb09aa94310490c978243ff2fe7bd84426e5a"
           ],
           "corrections": [
             "CSS de ferramentas de leitura/backup com trilha de grade flexível, largura de input file, quebra de texto/código e diagramas",
             "Teste CASAN/IMA verifica separação de provas/metadados/avaliação e referências explícitas válidas, sem proibir continuidade teórica",
             "Carregamento do banco diário antes de exibir fila de revisão",
-            "Regressão dirigida permanente de três aulas em seis larguras"
+            "Regressão dirigida permanente de três aulas em seis larguras",
+            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping."
           ],
           "runs": [
             47832136905,
@@ -6470,6 +6504,48 @@
             "edital": "Anexo V, página 60",
             "errata": "01 de 12/11/2026, sem nova errata no portal FURB",
             "furbs": "Florianópolis 2025, TI, bloco 02, Q55 A, Q74 C, Q80 A; imagens oficiais das páginas 16, 21, 22 e gabarito conferidas."
+          },
+          "evidence": {
+            "directed": {
+              "run": 47832136905,
+              "result": "success",
+              "ids": 88,
+              "responses": 528,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "review_tasks": 540,
+              "artifact": 16065801282
+            },
+            "global_smoke": {
+              "run": 47831738642,
+              "result": "success",
+              "pages": 170,
+              "assertions": 3302,
+              "overflow": 0
+            },
+            "global_audit": {
+              "run": 47831738594,
+              "result": "success",
+              "artifact": 16065354647
+            },
+            "final_smoke": {
+              "run": 47832136779,
+              "result": "success"
+            },
+            "visual": {
+              "widths": [
+                320,
+                390,
+                430
+              ],
+              "finding": "CTA fixo cortado em 320; axe label-content-name-mismatch; ambos corrigidos em 86abb09, nova verificação obrigatória"
+            }
           }
         }
       },
@@ -6940,24 +7016,23 @@
           }
         },
         "pending": [
-          "Confirmar conclusão dos workflows finais de navegação e auditoria mobile e executar/confirmar regressão dirigida dos 88 itens novos e preexistentes, com armazenamento sintético e revisões.",
-          "Inspecionar visualmente capturas das três aulas e questionários em 320/390/430px; acesso direto a GitHub Pages indisponível no navegador de consulta deste Chat.",
-          "Verificar resolução da falha anterior em engenharia-qualidade.html, fora do escopo reservado; não invadir reserva.",
-          "Somente após aceite integral, registrar completed e incrementar uma vez o contador."
+          "Confirmar regressão e deploy após 86abb09; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
         ],
-        "next_action": "Retomar este checkpoint sem repetir publicação nem adicionar duplicatas: conferir CI e Pages do commit final d230ad1903adcc12744a7397f0e76557b1629975, realizar regressão dirigida e inspeção visual, resolver dependência com agente proprietário e registrar aceite idempotente.",
+        "next_action": "Conferir testes do commit 86abb09, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
         "resume_execution": {
           "execution_id": "audit-20261207-1030-61c8f2a9",
           "at": "2026-12-07T13:36:05.624Z",
           "commits": [
             "277cb63aef14c9e5136d7287ffc983c24d4b61e4",
-            "fac5d3b81d5d32733979505f8c61dba554c07091"
+            "fac5d3b81d5d32733979505f8c61dba554c07091",
+            "86abb09aa94310490c978243ff2fe7bd84426e5a"
           ],
           "corrections": [
             "CSS de ferramentas de leitura/backup com trilha de grade flexível, largura de input file, quebra de texto/código e diagramas",
             "Teste CASAN/IMA verifica separação de provas/metadados/avaliação e referências explícitas válidas, sem proibir continuidade teórica",
             "Carregamento do banco diário antes de exibir fila de revisão",
-            "Regressão dirigida permanente de três aulas em seis larguras"
+            "Regressão dirigida permanente de três aulas em seis larguras",
+            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping."
           ],
           "runs": [
             47832136905,
@@ -6971,6 +7046,48 @@
             "edital": "Anexo V, página 60",
             "errata": "01 de 12/11/2026, sem nova errata no portal FURB",
             "furbs": "Florianópolis 2025, TI, bloco 02, Q55 A, Q74 C, Q80 A; imagens oficiais das páginas 16, 21, 22 e gabarito conferidas."
+          },
+          "evidence": {
+            "directed": {
+              "run": 47832136905,
+              "result": "success",
+              "ids": 88,
+              "responses": 528,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "review_tasks": 540,
+              "artifact": 16065801282
+            },
+            "global_smoke": {
+              "run": 47831738642,
+              "result": "success",
+              "pages": 170,
+              "assertions": 3302,
+              "overflow": 0
+            },
+            "global_audit": {
+              "run": 47831738594,
+              "result": "success",
+              "artifact": 16065354647
+            },
+            "final_smoke": {
+              "run": 47832136779,
+              "result": "success"
+            },
+            "visual": {
+              "widths": [
+                320,
+                390,
+                430
+              ],
+              "finding": "CTA fixo cortado em 320; axe label-content-name-mismatch; ambos corrigidos em 86abb09, nova verificação obrigatória"
+            }
           }
         }
       },
