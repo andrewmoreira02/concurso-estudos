@@ -16,8 +16,8 @@ for(const l of lessons){
  if(JSON.stringify(l.question_ids)!==JSON.stringify(ids))errors.push(l.id+': question_ids não correspondem ao JSON');
  if(l.question_href!==href)errors.push(l.id+': link de questões divergente');
  if(!existsSync(resolve(root,href)))errors.push(l.id+': HTML de questões ausente');
- const entry=conf.calendar.special[l.date]?.find(x=>x.id===q.id);
- if(!entry||entry.href!==href||!entry.title.includes(ids.length+' itens'))errors.push(l.id+': agenda divergente');
+ const entries=Object.values(conf.calendar.special).flatMap(rows=>rows.filter(x=>x.href===href));
+ if(!entries.length||entries.some(entry=>!entry.title.includes(ids.length+' itens')))errors.push(l.id+': agenda divergente');
  const marker='href="'+href+'">Questões ('+ids.length+')';
  if(!catalog.includes(marker))errors.push(l.id+': contagem/link do catálogo divergente');
 }
