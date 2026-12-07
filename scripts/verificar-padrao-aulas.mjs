@@ -45,6 +45,7 @@ try{
      return {count,admin:!!admin,adminOpen:admin?.open,panel:!!panel,
         hasHeader:!!header,hasIndex:!!document.querySelector('#sidebar,.nl-sidebar,aside.sidebar'),
         hasHero:!!hero,heroImage:hero?getComputedStyle(hero).backgroundImage:'',
+        heroColor:hero?getComputedStyle(hero).backgroundColor:'',heroBorder:hero?getComputedStyle(hero).borderTopColor:'',heroRadius:hero?getComputedStyle(hero).borderTopLeftRadius:'',heroText:hero?getComputedStyle(hero).color:'',
         dark:s.backgroundColor,overflow,height,
         visibleText:document.body.innerText.includes('Sugestões locais')||document.body.innerText.includes('Registro de leitura (não é avaliação)')
      };
@@ -53,7 +54,7 @@ try{
    check(info.admin&&!info.adminOpen,lesson.p+': ferramentas não recolhidas');
    check(!info.panel&&!info.visibleText,lesson.p+': painel interno/administrativo ainda visível');
    check(info.hasHeader&&info.hasIndex&&info.hasHero,lesson.p+': falta topo, índice ou hero');
-   check(info.heroImage.includes('gradient'),lesson.p+': hero não segue identidade comum');
+   check(info.heroImage==='none'&&info.heroColor==='rgb(18, 52, 74)'&&info.heroBorder==='rgb(82, 123, 136)'&&info.heroRadius==='20px'&&info.heroText==='rgb(255, 255, 255)',lesson.p+': hero não segue identidade comum de contraste: '+JSON.stringify({image:info.heroImage,color:info.heroColor,border:info.heroBorder,radius:info.heroRadius,text:info.heroText}));
    check(info.overflow<=width+3,lesson.p+': rolagem horizontal ('+width+'px), conteúdo tem '+info.overflow);
    const backup=page.locator('#'+lesson.backup);
    check(await backup.count()===1,lesson.p+': botão de backup foi perdido');
