@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-19",
+  "updated_at": "2026-12-07",
   "source_note": "Todos os itens são AUTORAIS. Não são transcrições nem adaptações verificadas de provas anteriores. Tópicos escolhidos conforme disciplinas do cargo CASAN 404 e conteúdos compartilhados de TI, Português e RLM.",
   "saturday": {
     "date": "2026-11-21",
@@ -27,7 +27,7 @@
       },
       "correct": "a",
       "explanation": "O comportamento que o sistema deve oferecer ao usuário é um requisito funcional.",
-      "whyWrong": "Desempenho e disponibilidade são atributos de qualidade; tecnologia é restrição, não o comportamento pedido.",
+      "whyWrong": "B: Desempenho mede atributos como tempo de resposta, não o comportamento de cadastrar. | C: Restrição tecnológica determina como implementar, não qual função entregar. | D: Disponibilidade mede acesso ao serviço no tempo necessário.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -48,7 +48,7 @@
       },
       "correct": "c",
       "explanation": "O diagrama de sequência mostra linhas de vida e a ordem temporal de mensagens.",
-      "whyWrong": "Classes modelam estrutura; componentes mostram unidades; implantação mostra nós físicos/lógicos.",
+      "whyWrong": "A: Classes descrevem estrutura estática e relações. | B: Componentes representam unidades de software e dependências. | D: Implantação descreve nós físicos ou lógicos e distribuição.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -69,7 +69,7 @@
       },
       "correct": "b",
       "explanation": "LEFT JOIN preserva todas as linhas da tabela à esquerda (clientes), mesmo sem correspondência.",
-      "whyWrong": "INNER remove clientes sem ordens; CROSS multiplica combinações; NATURAL não garante o requisito.",
+      "whyWrong": "A: INNER JOIN exclui clientes sem correspondência em ordens. | C: CROSS JOIN produz combinações cartesianas sem impor correspondência. | D: NATURAL JOIN não garante a preservação de todos os clientes.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -90,7 +90,7 @@
       },
       "correct": "c",
       "explanation": "Atomicidade exige que todas as operações da transação ocorram ou nenhuma produza efeito.",
-      "whyWrong": "Isolamento separa transações concorrentes; durabilidade protege commit; consistência eventual é outro conceito.",
+      "whyWrong": "A: Isolamento controla interação entre transações concorrentes. | B: Durabilidade garante persistência do resultado confirmado. | D: Consistência eventual descreve convergência em sistemas distribuídos, não a indivisibilidade da transação.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -111,7 +111,7 @@
       },
       "correct": "a",
       "explanation": "Autenticação identifica o usuário; autorização verifica o direito sobre CADA objeto. A falha é típica de controle de acesso por objeto.",
-      "whyWrong": "Senha, Base64 e expiração não substituem verificação de permissões para o recurso solicitado.",
+      "whyWrong": "B: Senha longa reforça autenticação, não a permissão sobre o objeto. | C: Base64 é codificação reversível e não controla acesso. | D: Expiração maior não verifica se o objeto pertence ao usuário.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -132,7 +132,7 @@
       },
       "correct": "c",
       "explanation": "Responsabilidade Única recomenda uma razão principal de mudança por componente, evitando misturar cobrança, apresentação e envio.",
-      "whyWrong": "Os demais princípios tratam de extensão, dependências e interfaces específicas.",
+      "whyWrong": "A: Open/Closed favorece extensão sem modificar componentes estáveis. | B: Dependency Inversion trata dependência de abstrações. | D: Interface Segregation evita interfaces excessivamente amplas para seus clientes.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -153,7 +153,7 @@
       },
       "correct": "b",
       "explanation": "CI automatiza integração, compilação e testes frequentes; CD padroniza entrega, reduzindo variação operacional.",
-      "whyWrong": "Pipeline não dispensa revisão, análise de segurança nem validação dos requisitos.",
+      "whyWrong": "A: Integração contínua não substitui revisão de código. | C: Testes de pipeline não garantem ausência de vulnerabilidades. | D: Automação não elimina ambiguidades de requisitos.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -195,7 +195,7 @@
       },
       "correct": "b",
       "explanation": "Parâmetros vinculados mantêm dados separados da estrutura do comando SQL.",
-      "whyWrong": "Concatenar continua arriscado; ofuscação e GET não alteram a segurança do banco.",
+      "whyWrong": "A: Escapar apenas espaços não impede que entradas alterem a estrutura SQL. | C: Ofuscar JavaScript não protege a consulta no servidor. | D: Método HTTP GET não impede SQL injection.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -216,7 +216,7 @@
       },
       "correct": "c",
       "explanation": "PKCE usa code_verifier e code_challenge para reduzir a possibilidade de troca indevida de um código interceptado.",
-      "whyWrong": "Não substitui TLS nem a autorização de recursos; ID Token é conceito de OIDC.",
+      "whyWrong": "A: PKCE não elimina autorização de recursos; protege a troca do código. | B: PKCE não substitui TLS. | D: ID Token pertence ao OpenID Connect; PKCE não converte tokens.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -237,7 +237,7 @@
       },
       "correct": "a",
       "explanation": "O clique dispara um evento associado a um manipulador (handler), característica da programação orientada a eventos.",
-      "whyWrong": "DDL atua no banco; sobrecarga/herança não são implicadas por um clique.",
+      "whyWrong": "B: DDL define estruturas de dados em um SGBD. | C: O clique não implica sobrecarga de métodos. | D: Tratamento de eventos não exige herança múltipla.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -258,7 +258,7 @@
       },
       "correct": "b",
       "explanation": "Uma fila segue FIFO: o primeiro a entrar é o primeiro a sair.",
-      "whyWrong": "Pilha é LIFO; árvore e hash não impõem por si só a ordem cronológica de atendimento.",
+      "whyWrong": "A: Pilha segue LIFO, retirando primeiro o último elemento inserido. | C: Árvore de busca organiza por chave; não impõe FIFO. | D: Tabela hash organiza acesso por chave, sem impor ordem de chegada.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -279,7 +279,7 @@
       },
       "correct": "c",
       "explanation": "Teste unitário exercita uma unidade isolada, verificando seu comportamento com dependências controladas.",
-      "whyWrong": "Aceitação valida requisitos; integração envolve componentes reais; carga mede comportamento sob volume.",
+      "whyWrong": "A: Aceitação verifica requisitos sob a perspectiva do usuário. | B: Integração ponta a ponta exercita componentes em conjunto. | D: Carga mede comportamento sob volume de trabalho.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -300,7 +300,7 @@
       },
       "correct": "c",
       "explanation": "Embora introduz uma circunstância contrária à expectativa que NÃO impediu o resultado.",
-      "whyWrong": "Se e caso exprimem condição; porque indica causa.",
+      "whyWrong": "A: Se introduz hipótese ou condição. | B: Porque introduz causa ou explicação, conforme o contexto. | D: Caso introduz condição.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -321,7 +321,7 @@
       },
       "correct": "b",
       "explanation": "O pronome oblíquo 'o' substitui o objeto direto masculino singular 'o relatório'.",
-      "whyWrong": "O sujeito é supervisor; setor aparece depois da preposição; verbo não é referente nominal.",
+      "whyWrong": "A: Supervisor é o sujeito que pratica a ação; o pronome substitui o relatório revisado. | C: Setor é destino do encaminhamento, não o objeto direto retomado. | D: O pronome retoma um referente nominal, não o verbo revisar.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -342,7 +342,7 @@
       },
       "correct": "b",
       "explanation": "A oração adverbial temporal 'Após concluir o teste' está anteposta à oração principal.",
-      "whyWrong": "A vírgula não separa diretamente sujeito/predicado nem verbo/complemento aqui.",
+      "whyWrong": "A: Sujeito e predicado da oração principal não são separados pela vírgula. | C: O verbo registrou e seu objeto permanecem juntos. | D: Não existe elipse verbal indicada por essa vírgula.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -363,7 +363,7 @@
       },
       "correct": "c",
       "explanation": "A oração introduzida por 'Se' estabelece condição para a ação posterior.",
-      "whyWrong": "Não expressa fato contrário à expectativa, comparação nem causa incondicional.",
+      "whyWrong": "A: Concessão expressa obstáculo que não impede o resultado. | B: A oração introduz uma hipótese, não uma consequência incondicional. | D: Não há comparação entre entidades.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -384,7 +384,7 @@
       },
       "correct": "b",
       "explanation": "O texto informa expressamente o adiamento; não informa execução, falha irreversível nem conhecimento da equipe.",
-      "whyWrong": "As demais alternativas acrescentam fatos que não constam do texto.",
+      "whyWrong": "A: O texto informa falta de homologação e adiamento, não execução. | C: Não há informação sobre falha irreversível. | D: O adiamento não permite concluir desconhecimento do planejamento.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -405,7 +405,7 @@
       },
       "correct": "c",
       "explanation": "Os termos são 2, 6, 18 e 54; a soma é 80. Pela fórmula: S₄ = 2 × (3⁴ − 1)/(3 − 1) = 80.",
-      "whyWrong": "As outras somas não correspondem à sequência dos quatro termos.",
+      "whyWrong": "A: 40 não é a soma de 2, 6, 18 e 54. | B: 54 é somente o quarto termo, não a soma dos quatro. | D: 162 é o quinto termo, não a soma solicitada.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -426,7 +426,7 @@
       },
       "correct": "b",
       "explanation": "P(vermelha e vermelha)=3/5 × 2/4 = 6/20 = 3/10.",
-      "whyWrong": "9/25 ignora a falta de reposição; 3/5 é só a primeira retirada; 1/2 não decorre do espaço amostral.",
+      "whyWrong": "A: 3/5 é a probabilidade apenas da primeira retirada vermelha. | C: 9/25 corresponderia a duas retiradas com reposição. | D: 1/2 não corresponde a (3/5)×(2/4).",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -447,7 +447,7 @@
       },
       "correct": "b",
       "explanation": "a₁₀ = a₁ + (10−1)r = 5 + 9×4 = 41.",
-      "whyWrong": "É necessário usar n−1 intervalos, não n; os demais valores são incompatíveis.",
+      "whyWrong": "A: 36 não resulta de 5 + 9×4. | C: 45 usa dez incrementos e corresponde ao 11º termo. | D: 50 não pertence a essa progressão de razão 4 e primeiro termo 5.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -468,7 +468,7 @@
       },
       "correct": "a",
       "explanation": "Os fatores sucessivos são 1,20×0,80=0,96; o resultado é 96% do original, queda de 4%.",
-      "whyWrong": "Percentuais sucessivos têm bases diferentes; não se anulam.",
+      "whyWrong": "B: As bases das variações são distintas, logo não se anulam. | C: O fator resultante é 0,96, menor que 1. | D: Não se somam os percentuais como queda de 40%.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -489,7 +489,7 @@
       },
       "correct": "b",
       "explanation": "A mediana é o terceiro elemento depois de ordenar os cinco valores: 12.",
-      "whyWrong": "20 é a média, afetada pelo valor extremo 52; não é a mediana.",
+      "whyWrong": "A: 10 é o menor valor, não o central. | C: 20 é a média aritmética, influenciada pelo valor extremo. | D: 52 é o maior valor, não a mediana.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -509,7 +509,7 @@
       },
       "correct": "b",
       "explanation": "Transparência sobre conflitos e observância dos procedimentos formais protegem a impessoalidade e a integridade da decisão. Item conceitual, não transcrição de regra específica da CASAN.",
-      "whyWrong": "Omissão e favorecimento comprometem a imparcialidade; a transferência sem registro não substitui o procedimento.",
+      "whyWrong": "A: Omissão do conflito compromete transparência e imparcialidade. | C: Favorecer proposta por relação privada desrespeita a integridade. | D: Transferência informal não satisfaz o procedimento institucional de registro e avaliação.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -529,7 +529,7 @@
       },
       "correct": "b",
       "explanation": "O próprio enunciado traz as duas condições: autorização formal e registro. Trata-se de interpretação de regra hipotética, não de artigo real.",
-      "whyWrong": "As demais alternativas omitem ao menos um requisito expresso.",
+      "whyWrong": "A: Altera documento sem autorização formal e registro. | C: Mensagem informal não garante os requisitos expressos. | D: Justificar depois de auditoria não substitui autorização e registro prévios exigidos.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -549,7 +549,7 @@
       },
       "correct": "b",
       "explanation": "Uma norma que restringe acesso exige controle de autorização; transparência não é autorização irrestrita para dados pessoais.",
-      "whyWrong": "As demais alternativas desrespeitam a restrição explícita do enunciado.",
+      "whyWrong": "A: Transparência não autoriza acesso indiscriminado contra a norma. | C: Envio a aplicativos pessoais pode divulgar dados a pessoas não autorizadas. | D: Evitar atrasos não afasta a restrição de acesso.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -569,7 +569,7 @@
       },
       "correct": "b",
       "explanation": "Infraestrutura preventiva, proteção de bacias e monitoramento reduzem vulnerabilidade socioambiental. Item temático, não notícia factual específica.",
-      "whyWrong": "Reduzir controle, ignorar solo ou agir só depois do desastre fragiliza a adaptação.",
+      "whyWrong": "A: Reduzir monitoramento diminui capacidade de detectar contaminação. | C: Ignorar uso do solo aumenta vulnerabilidade da bacia. | D: Responder só após desastre não realiza adaptação preventiva.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -589,7 +589,7 @@
       },
       "correct": "b",
       "explanation": "O conceito integra dimensões ambiental, econômica e social e preserva possibilidades das próximas gerações.",
-      "whyWrong": "As demais propostas ignoram alguma dimensão relevante ou caricaturam o conceito.",
+      "whyWrong": "A: Crescimento sem considerar custos sociais e ambientais não é sustentável. | C: Desenvolvimento sustentável não exige abolir toda atividade econômica. | D: Priorizar um setor sem avaliar impactos desconsidera as dimensões integradas.",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {
@@ -609,7 +609,7 @@
       },
       "correct": "b",
       "explanation": "O monitoramento técnico periódico de parâmetros de potabilidade fornece evidência objetiva de qualidade da água.",
-      "whyWrong": "Publicidade e métricas institucionais não substituem análises de qualidade.",
+      "whyWrong": "A: Publicidade não mede potabilidade da água. | C: Seguidores medem alcance de comunicação, não qualidade da água. | D: Quantidade de prédios não demonstra atendimento a parâmetros de potabilidade.",
       "source": "Questão autoral; não transcrita de concurso"
     }
   ]
