@@ -51,6 +51,15 @@
             {
               "type": "warning",
               "text": "Gateway não é tarefa que executa trabalho."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Gateway XOR de dados escolhe uma saída; marcador X é opcional. AND ativa ramos e sincroniza tokens esperados."
+                }
+              ]
             }
           ]
         },
@@ -106,6 +115,15 @@
             {
               "type": "warning",
               "text": "Pool não equivale a classe UML."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Sequência pode cruzar lanes do mesmo pool. Fluxo de mensagem conecta participantes distintos; pool pode ser caixa-preta."
+                }
+              ]
             }
           ]
         }
@@ -145,6 +163,15 @@
             {
               "type": "warning",
               "text": "Hexagonal não significa obrigatoriamente seis camadas."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Entidade tem identidade persistente; objeto de valor é definido pelos atributos. Agregado delimita consistência e possui raiz."
+                }
+              ]
             }
           ]
         },
@@ -178,6 +205,15 @@
             {
               "type": "warning",
               "text": "Dividir aplicação em muitos serviços não garante melhor arquitetura."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Circuit breaker suspende chamadas após falhas segundo política; timeout limita espera; retry com backoff e jitter reduz rajadas."
+                }
+              ]
             }
           ]
         }

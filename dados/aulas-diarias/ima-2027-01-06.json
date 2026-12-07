@@ -51,6 +51,15 @@
                   "text": "Phishing induz ação por comunicação fraudulenta; ransomware extorque por bloqueio ou vazamento; DDoS compromete disponibilidade. MFA resistente a phishing, backup isolado e proteção de tráfego são controles distintos."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "MFA resistente a phishing, backups isolados e restauração testada tratam riscos diferentes. Backup não impede exfiltração."
+                }
+              ]
             }
           ]
         },
@@ -119,6 +128,15 @@
                   "text": "SIEM correlaciona registros; EDR observa e responde em endpoints; IPS pode bloquear tráfego. SOC usa procedimentos e evidências para confirmar incidentes."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "IDS passivo observa e alerta; IPS em linha pode bloquear tráfego. Um falso positivo de IPS pode interromper tráfego legítimo."
+                }
+              ]
             }
           ]
         }
@@ -165,6 +183,15 @@
                 {
                   "term": "NIST SP 800-61 Rev. 3",
                   "text": "A revisão de abril de 2025 integra resposta a incidentes às seis funções do CSF 2.0: Governar, Identificar, Proteger, Detectar, Responder e Recuperar. Preparação e melhoria são contínuas."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "RPO e RTO têm referências temporais distintas: ponto recuperável e duração da interrupção. Teste ambos."
                 }
               ]
             }
@@ -229,6 +256,15 @@
                 {
                   "term": "Análises complementares",
                   "text": "SAST examina código ou artefato sem executar a aplicação; DAST observa aplicação em execução; SCA identifica componentes e dependências. Nenhuma substitui autorização, parametrização de consultas ou os demais testes."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Aplicação em prova",
+                  "text": "Consultas parametrizadas separam valores de instruções SQL; validação e autorização permanecem necessárias."
                 }
               ]
             }

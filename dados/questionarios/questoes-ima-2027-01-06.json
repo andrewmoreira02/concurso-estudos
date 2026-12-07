@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d31-q4"
+    },
+    {
+      "id": "ima-d31-audit-1-v1",
+      "kind": "autoral",
+      "prompt": "Qual controle permite recuperação mesmo quando ransomware atinge cópias de rede graváveis?",
+      "options": {
+        "a": "Backup isolado e restauração testada",
+        "b": "Apenas senha longa",
+        "c": "Trocar SIEM por IDS",
+        "d": "Todas as cópias montadas com escrita",
+        "e": "Apagar logs"
+      },
+      "correct": "a",
+      "explanation": "Cópias isoladas reduzem alcance do ataque e testes comprovam recuperação.",
+      "distractors": {
+        "b": "Senha não restaura arquivos.",
+        "c": "Sensores não restauram dados.",
+        "d": "Cópias graváveis também podem ser atingidas.",
+        "e": "Logs ajudam a investigar."
+      }
+    },
+    {
+      "id": "ima-d31-audit-2-v1",
+      "kind": "autoral",
+      "prompt": "Sensor passivo alerta sobre tráfego suspeito, sem poder descartar pacotes. Qual função?",
+      "options": {
+        "a": "EDR isolando estação",
+        "b": "IDS passivo",
+        "c": "IPS em linha",
+        "d": "WAF bloqueando HTTP",
+        "e": "Backup"
+      },
+      "correct": "b",
+      "explanation": "IDS observa e alerta sem intervir diretamente.",
+      "distractors": {
+        "a": "EDR atua em endpoints.",
+        "c": "IPS em linha pode bloquear.",
+        "d": "WAF protege requisições web.",
+        "e": "Backup trata recuperação."
+      }
+    },
+    {
+      "id": "ima-d31-audit-3-v1",
+      "kind": "autoral",
+      "prompt": "Incidente às 12h, backup recuperável às 10h e serviço restaurado às 15h. RPO 3h, RTO 2h. Resultado?",
+      "options": {
+        "a": "Ambos violados",
+        "b": "Só RPO violado",
+        "c": "RPO atendido, RTO violado",
+        "d": "Ambos atendidos",
+        "e": "Horários não permitem cálculo"
+      },
+      "correct": "c",
+      "explanation": "12−10=2h; 15−12=3h.",
+      "distractors": {
+        "a": "Perda potencial de 2h atende RPO.",
+        "b": "Recuperação de 3h excede RTO.",
+        "d": "RTO excedido em 1h.",
+        "e": "Os marcos permitem calcular ambos."
+      }
+    },
+    {
+      "id": "ima-d31-audit-4-v1",
+      "kind": "autoral",
+      "prompt": "Qual medida trata diretamente injeção causada por concatenação de entrada em SQL?",
+      "options": {
+        "a": "Trocar GET por POST",
+        "b": "Hash de todos parâmetros",
+        "c": "Exigir login apenas",
+        "d": "Usar consulta parametrizada",
+        "e": "Executar apenas SCA"
+      },
+      "correct": "d",
+      "explanation": "Parâmetros vinculados separam dados e comandos.",
+      "distractors": {
+        "a": "Método HTTP não impede injeção.",
+        "b": "Hash não é defesa geral.",
+        "c": "Usuários autenticados também podem enviar entradas perigosas.",
+        "e": "SCA identifica componentes, não corrige concatenação."
+      }
     }
   ]
 }

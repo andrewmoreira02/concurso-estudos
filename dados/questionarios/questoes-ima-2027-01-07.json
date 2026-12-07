@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d32-q4"
+    },
+    {
+      "id": "ima-d32-audit-1-v1",
+      "kind": "autoral",
+      "prompt": "Duas verificações independentes devem terminar antes da decisão seguinte. Qual composição?",
+      "options": {
+        "a": "XOR em ambos pontos",
+        "b": "Evento de mensagem único",
+        "c": "Gateway paralelo na abertura e sincronização",
+        "d": "XOR com duas saídas obrigatórias",
+        "e": "Mensagem entre tarefas do mesmo pool"
+      },
+      "correct": "c",
+      "explanation": "AND ativa e aguarda os ramos esperados.",
+      "distractors": {
+        "a": "XOR escolhe alternativa.",
+        "b": "Mensagem não sincroniza dois ramos.",
+        "d": "XOR não ativa duas saídas obrigatórias.",
+        "e": "Sequência representa fluxo interno."
+      }
+    },
+    {
+      "id": "ima-d32-audit-2-v1",
+      "kind": "autoral",
+      "prompt": "Tarefa de Protocolo seguida de tarefa de Análise no mesmo pool. Como conectar?",
+      "options": {
+        "a": "Sequência entre lanes",
+        "b": "Mensagem obrigatória",
+        "c": "Associação em lugar de sequência",
+        "d": "Generalização UML",
+        "e": "AND obrigatório"
+      },
+      "correct": "a",
+      "explanation": "Lanes subdividem responsabilidades no mesmo processo.",
+      "distractors": {
+        "b": "Mensagem conecta pools distintos.",
+        "c": "Associação não conduz tokens.",
+        "d": "Generalização é relação UML.",
+        "e": "Mudança de setor não implica paralelismo."
+      }
+    },
+    {
+      "id": "ima-d32-audit-3-v1",
+      "kind": "autoral",
+      "prompt": "Dois valores monetários com mesma quantia e moeda são intercambiáveis, sem identidade individual. Qual conceito DDD?",
+      "options": {
+        "a": "Entidade com ID obrigatório",
+        "b": "Serviço de infraestrutura",
+        "c": "Gateway BPMN",
+        "d": "Objeto de valor",
+        "e": "Contexto delimitado obrigatoriamente distinto"
+      },
+      "correct": "d",
+      "explanation": "Atributos definem igualdade do objeto de valor.",
+      "distractors": {
+        "a": "Valor não requer identidade individual.",
+        "b": "É conceito de domínio.",
+        "c": "Gateway modela fluxo.",
+        "e": "Não exige um contexto separado."
+      }
+    },
+    {
+      "id": "ima-d32-audit-4-v1",
+      "kind": "autoral",
+      "prompt": "Após falhas repetidas, cliente suspende chamadas e depois permite sondagens de recuperação. Qual padrão?",
+      "options": {
+        "a": "Retry infinito",
+        "b": "Circuit breaker",
+        "c": "Cache-aside",
+        "d": "Transação distribuída",
+        "e": "Balanceamento como garantia de sucesso"
+      },
+      "correct": "b",
+      "explanation": "Circuit breaker abre e permite testes no estado semiaberto.",
+      "distractors": {
+        "a": "Retry continua tentativas conforme política.",
+        "c": "Cache não modela essa proteção.",
+        "d": "Transação distribuída trata consistência.",
+        "e": "Balanceamento não garante sucesso."
+      }
     }
   ]
 }
