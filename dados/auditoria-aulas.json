@@ -5154,12 +5154,6 @@
         "expires_at": "2026-12-07T13:24:54.910Z",
         "status": "reserved"
       },
-      "global:integration": {
-        "execution_id": "audit-20261207-0824-2bd9ef71",
-        "reserved_at": "2026-12-07T11:26:16.152Z",
-        "expires_at": "2026-12-07T13:26:16.152Z",
-        "status": "reserved"
-      },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-1127-c47d3e9b",
         "reserved_at": "2026-12-07T11:28:00Z",
@@ -5424,41 +5418,51 @@
         }
       },
       "ima-2027-01-06": {
-        "execution_id": "audit-20261206-2319-c53be802",
-        "at": "2026-12-07T02:24:00Z",
-        "status": "aguardando_validacao",
+        "execution_id": "audit-20261207-0824-2bd9ef71",
+        "at": "2026-12-07T11:28:24.043Z",
+        "status": "aguardando_validacao_final",
         "commits": [
           "522b9cb5a3edddd9396533370f06ce9a7394309d",
-          "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
+          "0113829d36d5d9b769cf4d558c643d1f35f79bb0",
+          "d6594eef47eb84d4042b0bb86484820f020b2105"
         ],
         "count_before": 0,
         "count_after": 0,
         "sections_improved": 4,
         "questions_before": 4,
-        "questions_after": 12,
-        "added_questions": 8,
-        "autoral": 12,
+        "questions_after": 21,
+        "added_questions": 17,
+        "autoral": 21,
         "adapted": 0,
         "section_map": {
           "d31-1-1": [
             "ima-d31-audit-1-v1",
-            "ima-d31-objetivo-1-v1"
+            "ima-d31-objetivo-1-v1",
+            "ima-d31-fechamento-1-v1",
+            "ima-d31-fechamento-2-v1"
           ],
           "d31-1-2": [
             "ima-d31-q1",
             "ima-d31-audit-2-v1",
-            "ima-d31-objetivo-2-v1"
+            "ima-d31-objetivo-2-v1",
+            "ima-d31-fechamento-3-v1",
+            "ima-d31-fechamento-4-v1"
           ],
           "d31-2-1": [
-            "ima-d31-q4",
             "ima-d31-q2",
+            "ima-d31-q4",
             "ima-d31-audit-3-v1",
-            "ima-d31-objetivo-3-v1"
+            "ima-d31-objetivo-3-v1",
+            "ima-d31-fechamento-5-v1",
+            "ima-d31-fechamento-6-v1",
+            "ima-d31-fechamento-7-v1"
           ],
           "d31-2-2": [
             "ima-d31-q3",
             "ima-d31-audit-4-v1",
-            "ima-d31-objetivo-4-v1"
+            "ima-d31-objetivo-4-v1",
+            "ima-d31-fechamento-8-v1",
+            "ima-d31-fechamento-9-v1"
           ]
         },
         "findings": [
@@ -5466,22 +5470,24 @@
           "A,C,B,D"
         ],
         "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
+          "date": "2026-12-07",
+          "url": "https://concursos.furb.br/informacoes/584/",
           "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false
+          "new_errata_found": false,
+          "edital_page": 60
         },
-        "source_search": "Pesquisa FURB Analista de Sistemas e provas de TI 2025 realizada; novos itens autorais, sem alegar equivalência verificada de caderno/gabarito. Duas adaptações anteriores da aula 33 mantidas, conferência de origem pendente.",
+        "source_search": "Portal FURB 373 (Brusque 2024) e 511 (Analista de Sistemas 2026) consultados; cadernos ZIP inacessíveis via web, gabarito 2024 aberto, novos itens autorais sem atribuição à banca. NIST SP 800-61r3 consultado.",
         "verified": [
           "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: acbdabcd",
           "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
           "CI geradores aprovado no commit da melhoria",
-          "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0"
+          "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0",
+          "21 questões: 12 anteriores intactas, 9 novas autorais; 18 objetivos avaliáveis agrupados; quatro subseções ampliadas; HTML reproduzido a partir do gerador original; agenda, catálogo e IDs sincronizados; commit main confirmado."
         ],
         "pending": [
-          "Confirmar mobile, navegação, inspeção visual e implantação Pages na versão complementada; retestar registro/revisões sintéticos; completar mapa semântico dos demais objetivos avaliáveis."
+          "Verificar workflows e Pages do commit final; testar correção e persistência sintética com os 21 itens, confirmar inspeção visual da versão publicada."
         ],
         "runs": [
           47734995255,
@@ -5491,13 +5497,71 @@
           47736493702,
           47736493758
         ],
-        "next_action": "Validar versão complementada e ampliar mapeamento por objetivo, sem repetir questões ou incrementar contador antes do aceite integral.",
+        "next_action": "Concluir apenas a validação do conteúdo já publicado; não duplicar questões ou incrementar antes do aceite.",
         "objective_map": {
-          "vetores de ameaça": "ima-d31-objetivo-1-v1",
-          "EDR versus SIEM": "ima-d31-objetivo-2-v1",
-          "regra de backup 3-2-1": "ima-d31-objetivo-3-v1",
-          "SAST versus DAST": "ima-d31-objetivo-4-v1"
-        }
+          "engenharia social e phishing": [
+            "ima-d31-objetivo-1-v1",
+            "ima-d31-fechamento-2-v1"
+          ],
+          "malware e ransomware": [
+            "ima-d31-audit-1-v1",
+            "ima-d31-fechamento-2-v1"
+          ],
+          "DDoS": [
+            "ima-d31-objetivo-1-v1"
+          ],
+          "spoofing e força bruta": [
+            "ima-d31-fechamento-1-v1"
+          ],
+          "NGFW e WAF": [
+            "ima-d31-fechamento-3-v1"
+          ],
+          "IDS e IPS": [
+            "ima-d31-audit-2-v1",
+            "ima-d31-fechamento-4-v1"
+          ],
+          "SIEM e EDR": [
+            "ima-d31-q1",
+            "ima-d31-objetivo-2-v1"
+          ],
+          "SOC, alerta, triagem e falso positivo": [
+            "ima-d31-fechamento-4-v1"
+          ],
+          "gestão de vulnerabilidades": [
+            "ima-d31-fechamento-5-v1"
+          ],
+          "resposta a incidentes": [
+            "ima-d31-fechamento-6-v1"
+          ],
+          "backup 3-2-1 e restauração": [
+            "ima-d31-objetivo-3-v1",
+            "ima-d31-audit-1-v1"
+          ],
+          "RPO e RTO": [
+            "ima-d31-q2",
+            "ima-d31-audit-3-v1"
+          ],
+          "continuidade e DRP": [
+            "ima-d31-fechamento-7-v1"
+          ],
+          "Zero Trust": [
+            "ima-d31-q4"
+          ],
+          "SAST, DAST e SCA": [
+            "ima-d31-q3",
+            "ima-d31-objetivo-4-v1"
+          ],
+          "DevSecOps, autorização e segredos": [
+            "ima-d31-fechamento-8-v1"
+          ],
+          "parametrização de SQL": [
+            "ima-d31-audit-4-v1"
+          ],
+          "validação, sanitização e codificação de saída": [
+            "ima-d31-fechamento-9-v1"
+          ]
+        },
+        "prior_execution_id": "audit-20261206-2319-c53be802"
       },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0114-5ed92b74",
