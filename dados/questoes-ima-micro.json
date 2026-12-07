@@ -101,7 +101,7 @@
       },
       "correct": "d",
       "explanation": "Um cliente relaciona-se a muitos pedidos, mas cada pedido referencia um cliente; a relação é 1:N.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: N:N exigiria que cada pedido pudesse pertencer a vários clientes. | B: 1:1 impediria um cliente de ter vários pedidos. | C: N:1 inverte a cardinalidade na ordem Cliente–Pedido.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -121,7 +121,7 @@
       },
       "correct": "b",
       "explanation": "Uma relação N:N costuma ser implementada por uma tabela associativa que referencia ambas as entidades.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Lista em uma coluna prejudica atomicidade e integridade referencial. | C: Duplicar Produto introduz redundância e inconsistências. | D: Colunas repetidas limitam a quantidade de produtos e dificultam consultas.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -141,7 +141,7 @@
       },
       "correct": "d",
       "explanation": "Na notação Chen, entidade é retângulo, atributo é oval e relacionamento é losango; outras notações, como pé de galinha, diferem.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Chave primária costuma ser indicada por atributo sublinhado. | B: Atributo é representado por oval. | C: Entidade é representada por retângulo.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -161,7 +161,7 @@
       },
       "correct": "a",
       "explanation": "HAVING filtra grupos depois da agregação; WHERE filtra linhas antes da formação dos grupos.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: JOIN combina relações, não filtra grupos agregados. | C: WHERE filtra linhas antes do agrupamento; não recebe COUNT agregado dessa forma. | D: ORDER BY ordena resultados, não elimina grupos.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -181,7 +181,7 @@
       },
       "correct": "d",
       "explanation": "GROUP BY reúne as linhas por departamento e COUNT(*) calcula uma contagem em cada grupo.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Uma contagem global sem GROUP BY produziria um único grupo. | B: Sem junção externa, departamentos sem servidores não aparecem. | C: O agrupamento elimina a granularidade de uma linha por servidor.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -201,7 +201,7 @@
       },
       "correct": "a",
       "explanation": "A ordem lógica relevante é FROM, WHERE, GROUP BY, HAVING e SELECT, seguida de ORDER BY quando presente.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: ORDER BY é logicamente posterior à projeção. | C: HAVING depende dos grupos já formados. | D: SELECT é logicamente posterior à seleção e ao agrupamento.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -221,7 +221,7 @@
       },
       "correct": "a",
       "explanation": "Atomicidade exige que as alterações da transação sejam indivisíveis: tudo ou nada.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Durabilidade preserva alterações confirmadas. | C: Isolamento controla efeitos da concorrência. | D: Consistência eventual não garante indivisibilidade da transação.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -241,7 +241,7 @@
       },
       "correct": "c",
       "explanation": "ROLLBACK reverte modificações pendentes na transação, conforme o comportamento do SGBD e das instruções usadas.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: ROLLBACK não institui bloqueios permanentes. | B: COMMIT confirma a transação. | D: CREATE TABLE é instrução de definição de dados.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -261,7 +261,7 @@
       },
       "correct": "d",
       "explanation": "Consultas parametrizadas separam dados de código SQL, evitando que texto do usuário seja interpretado como parte da consulta.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Desativar logs reduz visibilidade e não separa dados de código. | B: Concatenação de entrada não confiável permite modificar o SQL. | C: Codificação HTML trata contexto de apresentação, não injeção SQL.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -281,7 +281,7 @@
       },
       "correct": "c",
       "explanation": "A codificação contextual de saída impede que texto seja interpretado como marcação ou script; CSP pode acrescentar proteção.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Índice melhora acesso a dados, não neutraliza scripts. | B: FTP não resolve interpretação de texto como código HTML. | D: SELECT pode devolver conteúdo malicioso; não é defesa de saída.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -301,7 +301,7 @@
       },
       "correct": "a",
       "explanation": "A aplicação verificou a identidade, mas não a permissão do usuário sobre o pedido específico.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: O caso não contém evidência de problema criptográfico. | C: Não houve tentativa de adivinhar credenciais; o login foi válido. | D: Autenticação forte não implica autorização sobre cada objeto.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -321,7 +321,7 @@
       },
       "correct": "c",
       "explanation": "A autorização precisa conferir permissões sobre o recurso alvo, não só autenticação global ou formato da URL.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Login válido não garante acesso a qualquer conta. | B: Versão do navegador não define permissões. | D: Formato numérico válido não comprova titularidade ou autorização.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -341,7 +341,7 @@
       },
       "correct": "a",
       "explanation": "A publicidade exige transparência dos atos administrativos, ressalvadas hipóteses legítimas de sigilo.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Hierarquia militar não é o princípio de transparência aplicável. | C: Informalidade não legitima ocultação de critérios. | D: Efetividade privada não é princípio constitucional que justifique o sigilo.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -361,7 +361,7 @@
       },
       "correct": "b",
       "explanation": "A impessoalidade veda tratamento favorecido por vínculos pessoais alheios à finalidade pública.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Autotutela é poder-dever de controlar os próprios atos. | C: Continuidade refere-se à prestação regular de serviços. | D: Presunção de inocência não é a regra diretamente violada pelo favoritismo.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -381,7 +381,7 @@
       },
       "correct": "a",
       "explanation": "Eficiência orienta resultados e boa gestão, mas deve conviver com legalidade e garantias constitucionais.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Eficiência não estabelece sigilo geral. | C: Rapidez deve respeitar legalidade. | D: A exigência legal de motivação permanece.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -401,7 +401,7 @@
       },
       "correct": "d",
       "explanation": "Distribuir competências no interior da mesma pessoa jurídica caracteriza desconcentração.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Não houve transferência a pessoa jurídica distinta. | B: Não ocorreu transferência ao setor privado. | C: Criação de autarquia exigiria entidade com personalidade própria.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -421,7 +421,7 @@
       },
       "correct": "a",
       "explanation": "Autarquias integram a administração indireta e possuem personalidade jurídica de direito público; órgãos internos não têm personalidade própria.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Departamento é órgão interno da pessoa jurídica. | C: Coordenadoria integra a estrutura da autarquia. | D: Gabinete não possui, por si, personalidade jurídica própria.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -441,7 +441,7 @@
       },
       "correct": "a",
       "explanation": "Desvio de finalidade ocorre quando a competência é utilizada para objetivo diverso do interesse público legalmente previsto.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Competência regular não torna legítima finalidade pessoal. | C: Delegação é transferência de exercício de atribuição, não uso para vingança. | D: O vício descrito é de finalidade, não exclusivamente de forma.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -461,7 +461,7 @@
       },
       "correct": "b",
       "explanation": "A atuação além dos limites de competência caracteriza excesso de poder, sujeita a controle de legalidade.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Revogação pressupõe ato válido e análise de mérito. | C: Não houve distribuição de atividade a outra entidade. | D: Regulamentação não autoriza agente incompetente a interditar.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -481,7 +481,7 @@
       },
       "correct": "d",
       "explanation": "Poder de polícia permite condicionar direitos dentro dos limites legais e com proporcionalidade; não é punição sem controle.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Poder constituinte estabelece ou altera a Constituição. | B: Poder jurisdicional é função de julgamento. | C: Poder disciplinar atua sobre relações especiais de sujeição; não abrange, sozinho, a restrição geral descrita.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -501,7 +501,7 @@
       },
       "correct": "c",
       "explanation": "A doutrina clássica trata competência, finalidade, forma, motivo e objeto como elementos do ato administrativo.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Esses termos não são os cinco elementos tradicionais. | B: Vontade e publicação não esgotam os elementos do ato. | D: Prazo, meta e custeio não formam a classificação tradicional.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -521,7 +521,7 @@
       },
       "correct": "a",
       "explanation": "A presunção é relativa: um ato pode ser questionado e invalidado após demonstração de ilegalidade.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Presunção refere-se a atos administrativos, não somente a contratos particulares. | C: Atos de autarquias também podem apresentar esse atributo. | D: A presunção é relativa e admite controle administrativo e judicial.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -541,7 +541,7 @@
       },
       "correct": "c",
       "explanation": "Nem todo ato é autoexecutório; sua incidência depende de previsão ou condições jurídicas específicas.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Nem todo ato admite execução direta. | B: A Administração continua vinculada à lei. | D: Autoexecutoriedade não exclui revisão judicial.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -561,7 +561,7 @@
       },
       "correct": "b",
       "explanation": "A anulação decorre de ilegalidade; revogação analisa conveniência e oportunidade de ato válido.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Homologação não sana automaticamente ilegalidade insanável. | C: Revogação trata mérito de ato válido, não ilegalidade. | D: Renovação automática não elimina vício.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -581,7 +581,7 @@
       },
       "correct": "c",
       "explanation": "Revogação é controle de mérito de ato válido; não pode atingir indistintamente atos vinculados ou direitos adquiridos.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Transformar entidade em órgão é questão de organização administrativa. | B: Desfazer ato inválido é anulação. | D: Convalidação exige vício sanável e condições legais.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -601,7 +601,7 @@
       },
       "correct": "c",
       "explanation": "O interessado deve ter possibilidade de conhecer a imputação e exercer contraditório e ampla defesa.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A parte deve poder conhecer os elementos necessários à sua defesa. | B: Decisões sancionatórias exigem motivação adequada. | D: Punição sem oportunidade de defesa viola garantias processuais.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -621,7 +621,7 @@
       },
       "correct": "d",
       "explanation": "Motivação explicita razões de fato e de direito para permitir compreensão e controle do ato.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Comunicar apenas o resultado não explicita suas razões. | B: A autoridade deve fundamentar sua decisão; não cabe ao recorrente suprir isso. | C: Identificar o decisor não substitui fatos e fundamentos.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -641,7 +641,7 @@
       },
       "correct": "b",
       "explanation": "O impedimento protege a imparcialidade e a integridade do processo administrativo.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: O vínculo deve ser considerado conforme as regras de impedimento. | C: Eficiência não afasta imparcialidade. | D: Ocultar vínculo agrava a irregularidade e compromete a integridade dos autos.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -661,7 +661,7 @@
       },
       "correct": "a",
       "explanation": "A Constituição prevê aprovação prévia em concurso de provas ou provas e títulos para cargo ou emprego público, com exceções expressas.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Indicação informal não substitui concurso para cargo efetivo. | C: Fornecedor não tem competência para decidir a investidura. | D: Prestação de serviços não equivale à investidura em cargo efetivo.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -681,7 +681,7 @@
       },
       "correct": "c",
       "explanation": "A atuação exige probidade, respeito às competências e observância de deveres legais.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Ordem legal não pode ser ignorada por mera conveniência. | B: Uso privado de informação sigilosa contraria deveres funcionais. | D: Vantagem indevida viola probidade.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -701,7 +701,7 @@
       },
       "correct": "c",
       "explanation": "O art. 37, §6º trata da responsabilidade objetiva do ente perante terceiros, com regresso contra agente nas condições legais.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Pode haver responsabilidade do ente e, nas condições legais, do agente. | B: Dano não implica demissão automática; responsabilidade disciplinar depende de apuração. | D: A CF prevê responsabilidade do ente perante terceiros, com eventual regresso.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -721,7 +721,7 @@
       },
       "correct": "d",
       "explanation": "Menor preço é critério legal de julgamento; preferências pessoais não são critérios legítimos.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Amizade viola impessoalidade. | B: Sorteio não é critério geral de julgamento previsto no art. 33. | C: Habitualidade não constitui critério legal autônomo.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -741,7 +741,7 @@
       },
       "correct": "d",
       "explanation": "Planejar significa entender necessidade, riscos e requisitos antes da seleção e execução contratual.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Planejamento não serve para favorecer fornecedor previamente escolhido. | B: Riscos integram a análise conforme as regras aplicáveis. | C: Requisitos devem ser definidos e divulgados nos termos da lei.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -761,7 +761,7 @@
       },
       "correct": "a",
       "explanation": "A Constituição atribui controle externo ao Legislativo com auxílio dos tribunais de contas, conforme competências do ente.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: O fiscalizado não é titular exclusivo do controle externo. | C: O Judiciário exerce controle jurisdicional, não substitui o Legislativo nessa função. | D: Auditor privado não é titular constitucional do controle externo.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -781,7 +781,7 @@
       },
       "correct": "b",
       "explanation": "O controle interno acompanha legalidade e gestão dentro da Administração, complementando o controle externo.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Controle interno pode detectar irregularidades e subsidiar responsabilização. | C: Prestação de contas integra o sistema de controle. | D: Controle interno complementa o externo, não o elimina.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -801,7 +801,7 @@
       },
       "correct": "c",
       "explanation": "O art. 225 assegura o direito e impõe ao Poder Público e à coletividade o dever de defendê-lo para presentes e futuras gerações.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A Constituição impõe dever ao Poder Público e à coletividade. | B: O dever abrange gerações presentes e futuras. | D: Propriedade privada não elimina o caráter difuso do direito ambiental.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -821,7 +821,7 @@
       },
       "correct": "c",
       "explanation": "A proteção ambiental envolve prevenção, fiscalização e responsabilidade compartilhada entre Estado e sociedade.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A coletividade participa do dever de proteção. | B: O Poder Público também possui dever constitucional. | D: Fiscalização é instrumento de proteção, não universalmente dispensável.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -841,7 +841,7 @@
       },
       "correct": "d",
       "explanation": "A Constituição prevê estudo prévio de impacto para instalação de obra ou atividade potencialmente causadora de significativa degradação ambiental.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: O EIA constitui exame técnico prévio. | B: Interesse econômico não torna automática a autorização. | C: O estudo subsidia decisão fundamentada e deve receber publicidade.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -861,7 +861,7 @@
       },
       "correct": "a",
       "explanation": "A proteção ambiental integra competências administrativas comuns da União, estados, DF e municípios.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Competência administrativa comum não equivale a exclusividade legislativa federal. | C: Julgar recursos não é a competência comum ambiental em questão. | D: Emissão de moeda não constitui competência ambiental estadual.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -881,7 +881,7 @@
       },
       "correct": "b",
       "explanation": "Na competência concorrente, cabe à União estabelecer normas gerais e aos estados suplementá-las nos termos da CF.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Competência legislativa não se transfere obrigatoriamente ao Judiciário. | C: Estados exercem competência suplementar e, na ausência de normas gerais, competência plena nos limites constitucionais. | D: A concorrência do art. 24 envolve União, estados e DF; municípios atuam conforme art. 30.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -901,7 +901,7 @@
       },
       "correct": "b",
       "explanation": "Interesse local e suplementação normativa têm limites constitucionais e não autorizam desrespeito às normas gerais.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Municípios continuam sujeitos a controle de constitucionalidade e legalidade. | C: Suplementar normas não significa invalidar qualquer regra federal. | D: Ausência de órgão ambiental não é condição constitucional para legislar.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -921,7 +921,7 @@
       },
       "correct": "c",
       "explanation": "A LC 140/2011 disciplina a cooperação federativa em matéria ambiental no campo das competências comuns.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Tributação de combustíveis não é o objeto principal da LC 140. | B: A LC disciplina cooperação ambiental, não concursos. | D: Crimes ambientais têm disciplina própria, notadamente a Lei 9.605/1998.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -941,7 +941,7 @@
       },
       "correct": "d",
       "explanation": "O licenciamento ordinário por um ente competente evita sobreposição procedimental, preservadas manifestações nos limites legais.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A regra evita licenciamentos simultâneos por múltiplos entes. | B: Competência federal depende das hipóteses legais. | C: A identificação do ente competente é necessária.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -961,7 +961,7 @@
       },
       "correct": "a",
       "explanation": "A LC 140 prevê situações de atuação supletiva ou subsidiária específicas; não é transferência informal e irrestrita.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Conveniência política não substitui hipótese legal. | C: Atuação supletiva não pressupõe inexistência de empreendimento. | D: Cooperação administrativa não substitui controle jurisdicional.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -981,7 +981,7 @@
       },
       "correct": "a",
       "explanation": "A Lei 6.938/1981 estabelece objetivos, princípios e instrumentos da Política Nacional do Meio Ambiente.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Lei 14.133/2021 trata de licitações e contratos. | C: Lei 9.784/1999 regula processo administrativo federal. | D: LC 101/2000 disciplina responsabilidade fiscal.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1001,7 +1001,7 @@
       },
       "correct": "b",
       "explanation": "A PNMA procura compatibilizar desenvolvimento socioeconômico e manutenção da qualidade ambiental, nos termos da lei.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A PNMA prevê instrumentos de controle ambiental. | C: A política busca compatibilizar desenvolvimento e proteção, não abolir economia. | D: O SISNAMA mantém órgãos estaduais com funções próprias.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1021,7 +1021,7 @@
       },
       "correct": "c",
       "explanation": "Avaliação de impactos ambientais é instrumento previsto no sistema da política ambiental.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Sigilo automático contraria acesso à informação nos termos legais. | B: Padrões de qualidade são instrumentos previstos na PNMA. | D: Estudos são exigíveis nas hipóteses aplicáveis.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1041,7 +1041,7 @@
       },
       "correct": "d",
       "explanation": "O CONAMA atua como órgão consultivo e deliberativo do SISNAMA, nos limites das atribuições legais.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: CONAMA não é órgão policial estadual. | B: CONAMA não exerce jurisdição judicial. | C: CONAMA é colegiado federal integrante do SISNAMA, não autarquia municipal.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1061,7 +1061,7 @@
       },
       "correct": "d",
       "explanation": "O IBAMA atua na execução de competências ambientais federais, juntamente com outros órgãos integrantes do sistema.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Tribunal de contas exerce controle externo financeiro, não essa função ambiental executiva. | B: IBAMA é entidade federal, não secretaria municipal. | C: IBAMA é autarquia ambiental federal, não empresa mineradora.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1081,7 +1081,7 @@
       },
       "correct": "a",
       "explanation": "O SISNAMA é federativo, com distribuição de funções conforme normas e competências.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Órgãos estaduais e municipais executam atribuições ambientais legalmente definidas. | C: Não substituem automaticamente o órgão consultivo e deliberativo nacional. | D: Atuação federativa deve respeitar normas gerais e competências.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1101,7 +1101,7 @@
       },
       "correct": "b",
       "explanation": "A avaliação de impacto é instrumento da PNMA e informa decisões preventivas.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Auditoria contábil não substitui avaliação de efeitos ambientais. | C: Registro de férias é procedimento de gestão de pessoal. | D: Tributação de folha não avalia impactos de projeto.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1121,7 +1121,7 @@
       },
       "correct": "d",
       "explanation": "Licença não equivale a imunidade a controle, monitoramento ou obrigações ambientais.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Contrato privado não elimina fiscalização administrativa. | B: Número de trabalhadores não cria imunidade geral. | C: A licença mantém condicionantes e sujeição a controle.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1141,7 +1141,7 @@
       },
       "correct": "c",
       "explanation": "A Lei 14.675/2009 institui o Código Estadual do Meio Ambiente de Santa Catarina.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: O CTN é a Lei 5.172/1966. | B: Regime jurídico federal é disciplinado principalmente pela Lei 8.112/1990. | D: Estatuto da Advocacia é a Lei 8.906/1994.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1161,7 +1161,7 @@
       },
       "correct": "d",
       "explanation": "A legislação ambiental exige consulta à versão vigente e respeito à repartição de competências.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Alterações posteriores podem modificar a norma aplicável. | B: Artigo revogado não deve ser tratado como vigente. | C: Apostila é fonte didática, não substitui texto normativo.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1181,7 +1181,7 @@
       },
       "correct": "a",
       "explanation": "O estado pode regulamentar competências ambientais próprias sem afastar limites jurídicos superiores.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: Estado deve respeitar normas gerais federais aplicáveis. | C: Decisões vinculantes ou definitivas nos respectivos limites devem ser observadas. | D: Acordo verbal não substitui disciplina normativa competente.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1201,7 +1201,7 @@
       },
       "correct": "b",
       "explanation": "A política estadual deve coexistir com os deveres constitucionais e com a legislação geral pertinente.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Acordos privados não afastam deveres públicos ambientais. | C: Preferência pessoal não fundamenta decisão administrativa. | D: Lucro isolado não prevalece automaticamente sobre proteção ambiental.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1221,7 +1221,7 @@
       },
       "correct": "b",
       "explanation": "Instrumentos de política ambiental operam conforme hipóteses e finalidades definidas na legislação estadual vigente.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Autorização depende do atendimento aos requisitos legais. | C: Participação técnica pode ser necessária à avaliação de impactos. | D: Instrumentos de controle não substituem automaticamente licenças exigidas.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1241,7 +1241,7 @@
       },
       "correct": "c",
       "explanation": "A Lei 17.354/2017 trata do Instituto do Meio Ambiente de Santa Catarina, conforme redação vigente.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A lei trata de organização ambiental, não contratação exclusiva de docentes. | B: O IMA integra a estrutura pública de proteção ambiental. | D: Criptomoedas não são o objeto dessa lei.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1261,7 +1261,7 @@
       },
       "correct": "d",
       "explanation": "As competências institucionais decorrem das normas que as atribuem, respeitando repartição federativa e alterações.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A competência ambiental é repartida entre entes e órgãos. | B: LC 140/2011 integra o marco de cooperação federativa. | C: IMA é entidade administrativa estadual, não tribunal federal.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -1281,7 +1281,7 @@
       },
       "correct": "a",
       "explanation": "A atuação institucional deve respeitar competências, finalidade pública, controles e legislação específica.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "B: IMA não possui poder legislativo federal. | C: A entidade está sujeita à prestação de contas e aos controles legais. | D: A atuação administrativa depende de competência e finalidade legal.",
       "source": "Questão didática autoral, não atribuída à FURB"
     }
   ]
