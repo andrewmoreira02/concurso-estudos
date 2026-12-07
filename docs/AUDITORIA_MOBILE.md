@@ -1689,3 +1689,5 @@ As dependências específicas por página permanecem no JSON do artefato 1610735
 | `assets/site.js` | `9dd95284981c05083f7507ac2632657d34966bb3` |
 | `assets/sync-config.js` | `50d2802a7cbc7f0de652aef6745a5e93966f655f` |
 | `assets/sync.js` | `6732d85b0ea9c149eca7649e8a445da1e2d3148f` |
+
+**Encerramento:** smoke-mobile e smoke-adaptive da revisão final [47922751752](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47922751752) concluíram com sucesso. Nenhuma pendência técnica concreta desta rodada. Permanecem os limites de inspeção humana exaustiva, dispositivos físicos e leitores de tela explicitados acima.

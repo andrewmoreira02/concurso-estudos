@@ -7427,12 +7427,6 @@
         "reserved_at": "2026-12-07T19:32:00Z",
         "expires_at": "2026-12-07T21:32:00Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "visual-close-20261207-2133",
-        "reserved_at": "2026-12-07T21:33:00Z",
-        "expires_at": "2026-12-07T23:33:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -10220,7 +10214,7 @@
       "global:mobile-audit": {
         "execution_id": "visual-final-doc-20261207-2129",
         "at": "2026-12-07T21:32:00Z",
-        "status": "aceite_matriz_final_contraste_individual_publicacao_confirmada",
+        "status": "aceite_visual_tecnico_concluido_contraste_individual",
         "prior_checkpoint": {
           "execution_id": "visual-overlay-capture-20261207-2124-9d31",
           "at": "2026-12-07T21:25:00Z",
@@ -10490,15 +10484,14 @@
           "Matriz final 47922751639 consolidada com sucesso; 180 URLs × 6, 6203 verificações, 2274 PNGs íntegros, 1192 recortes isolados, zero overflow e zero violação axe.",
           "549 nós originais tratados individualmente; 545 aprovados antes de quatro correções; 7 seletores novos/alterados retestados e aprovados; 547 inconclusões automáticas finais preservadas sem desativar a regra.",
           "444 estados de simuladores, 1006 textos SVG inline e 156 externos verificados offline, 2 legendas BPMN corrigidas, 73 imagens alteradas na primeira matriz revistas.",
-          "Deploy 47921259849 e pacote 16103673579 confirmados, 165 arquivos idênticos ao testado; regressões de conteúdo aprovadas."
+          "Deploy 47921259849 e pacote 16103673579 confirmados, 165 arquivos idênticos ao testado; regressões de conteúdo aprovadas.",
+          "Smoke-mobile e smoke-adaptive finais (47922751752) concluídos com sucesso."
         ],
-        "pending": [
-          "Confirmar conclusão da repetição smoke-mobile 47922751752 (commit exclusivamente de infraestrutura de captura); nenhum defeito concreto de interface identificado em aberto."
-        ],
+        "pending": [],
         "remaining_scope": [
           "Inspeção humana exaustiva de todas as capturas em escala nativa, leitores de tela, dispositivos físicos e certificação WCAG integral não executados."
         ],
-        "next_action": "Consultar smoke-mobile final e registrar conclusão sem repetir auditorias já aprovadas. Tratar falhas reais, se houver."
+        "next_action": "Nenhuma pendência técnica concreta desta rodada; somente novos requisitos ou regressões comprovadas. Preservar limites de evidência."
       },
       "legislacao-casan": {
         "execution_id": "audit-20261207-1010-8e6d2a4b",
