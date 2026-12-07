@@ -24,8 +24,18 @@
             {
               "type": "text",
               "paragraphs": [
-                "Complexidade temporal descreve como o custo de um algoritmo cresce com o tamanho n da entrada. Busca linear examina itens em sequência: no pior caso precisa de n comparações, representado por O(n). Busca binária reduz pela metade uma lista ordenada a cada passo, produzindo O(log n).",
-                "Big-O é limite assintótico de crescimento, não tempo exato em segundos. Para entradas pequenas, uma busca linear pode ser mais simples e até mais rápida pela constante envolvida. A ordenação prévia é requisito importante da busca binária."
+                {
+                  "term": "Busca linear",
+                  "text": "Percorre elementos em sequência. Melhor caso Θ(1), pior caso Θ(n)."
+                },
+                {
+                  "term": "Busca binária",
+                  "text": "Em vetor ordenado com acesso posicional O(1), descarta aproximadamente metade dos candidatos. Melhor caso Θ(1); pior caso Θ(log n)."
+                },
+                {
+                  "term": "Notação assintótica",
+                  "text": "Descreve o crescimento de uma função de custo, não segundos. Constantes e custo de ordenar previamente importam em entradas pequenas."
+                }
               ]
             },
             {
@@ -49,7 +59,7 @@
             },
             {
               "type": "table",
-              "title": "Pior caso de comparações (busca clássica)",
+              "title": "Pior caso de sondagens de elementos",
               "headers": [
                 "n",
                 "Linear",
@@ -76,7 +86,7 @@
             {
               "type": "text",
               "paragraphs": [
-                "Para a busca binária clássica, um limite no pior caso é piso(log₂ n)+1 comparações de elementos. É um limite, não o número de comparações em toda execução."
+                "Para n ≥ 1, a busca binária clássica com limites inclusivos tem no máximo piso(log₂ n)+1 sondagens. Para n=0, são zero. Uma sondagem pode envolver mais de uma comparação primitiva."
               ]
             },
             {
@@ -90,7 +100,30 @@
               "type": "concept",
               "title": "Tempo e espaço auxiliar",
               "paragraphs": [
-                "Big-O é limite superior assintótico; Ω é limite inferior; Θ é limite ajustado pelos dois lados. Dois laços consecutivos com n iterações custam Θ(n); dois laços aninhados com n iterações cada custam Θ(n²). Declare melhor, médio ou pior caso. Busca binária iterativa usa espaço auxiliar O(1), enquanto a recursiva usual usa O(log n). Ordenar antes de uma única busca pode custar mais que varrer o vetor."
+                {
+                  "term": "O (Big-O)",
+                  "text": "Limite superior assintótico de uma função de custo."
+                },
+                {
+                  "term": "Ω (ômega)",
+                  "text": "Limite inferior assintótico."
+                },
+                {
+                  "term": "Θ (teta)",
+                  "text": "Limite ajustado: superior e inferior da mesma ordem."
+                },
+                {
+                  "term": "Caso de execução",
+                  "text": "Melhor, médio ou pior caso define qual função de custo se analisa; cada uma pode ser descrita por O, Ω ou Θ. Ω não significa automaticamente melhor caso."
+                },
+                {
+                  "term": "Laços",
+                  "text": "Dois laços consecutivos de n passos, com trabalho constante, custam Θ(n); dois aninhados custam Θ(n²) se o interno percorre n passos para cada externo."
+                },
+                {
+                  "term": "Espaço auxiliar",
+                  "text": "Busca binária iterativa usa O(1); recursiva usual usa O(log n) de pilha. Ordenar antes de uma única busca pode custar mais que varrer."
+                }
               ]
             },
             {
@@ -115,8 +148,34 @@
             {
               "type": "text",
               "paragraphs": [
-                "Uma lista mantém sequência e permite elementos repetidos; uma pilha segue LIFO (último a entrar, primeiro a sair); uma fila segue FIFO (primeiro a entrar, primeiro a sair). Um conjunto evita duplicidades segundo a regra de igualdade; um mapa/dicionário associa chaves a valores.",
-                "Tabelas hash oferecem busca média próxima de O(1) em condições adequadas, mas colisões e implementação alteram o custo; uma árvore balanceada costuma permitir operações O(log n). Essas garantias não são idênticas para todas as linguagens."
+                {
+                  "term": "Lista",
+                  "text": "Sequência que admite repetição."
+                },
+                {
+                  "term": "Pilha",
+                  "text": "LIFO: último a entrar, primeiro a sair."
+                },
+                {
+                  "term": "Fila",
+                  "text": "FIFO: primeiro a entrar, primeiro a sair."
+                },
+                {
+                  "term": "Conjunto",
+                  "text": "Mantém elementos distintos conforme igualdade."
+                },
+                {
+                  "term": "Mapa",
+                  "text": "Associa chaves únicas a valores; valores podem se repetir."
+                },
+                {
+                  "term": "Hash",
+                  "text": "Busca esperada O(1) sob distribuição adequada, controle da carga e custo constante de hash/igualdade; colisões podem degradar o custo."
+                },
+                {
+                  "term": "Árvore balanceada de busca",
+                  "text": "Busca, inserção e remoção por chave em O(log n) em implementações usuais; suporta ordem e intervalos."
+                }
               ]
             },
             {
@@ -207,7 +266,66 @@
               "type": "concept",
               "title": "Custo por operação",
               "paragraphs": [
-                "Vetor: acesso posicional O(1), inserção no meio O(n). Lista ligada: acesso posicional O(n), inserção após nó já localizado O(1). Fila circular evita deslocar todos os itens a cada retirada. Fila de prioridade remove pela prioridade, não necessariamente pela chegada; árvores balanceadas permitem consultas por intervalo, ao contrário de tabelas hash comuns."
+                {
+                  "term": "Vetor dinâmico",
+                  "text": "Acesso por índice Θ(1); inserção no meio Θ(n) no pior caso; anexar ao fim O(1) amortizado, realocação isolada Θ(n)."
+                },
+                {
+                  "term": "Lista ligada",
+                  "text": "Acesso posicional Θ(n) no pior caso; inserir após nó já localizado Θ(1). Localização pode custar Θ(n)."
+                },
+                {
+                  "term": "Fila circular",
+                  "text": "Índices de início e fim permitem remover sem deslocar elementos, em Θ(1), sem redimensionamentos."
+                },
+                {
+                  "term": "Fila de prioridade",
+                  "text": "Remove o item de maior prioridade segundo a política adotada. Empates não implicam FIFO a menos que o contrato determine."
+                },
+                {
+                  "term": "Tabela hash",
+                  "text": "Colisões entre chaves diferentes podem ser tratadas com encadeamento ou endereçamento aberto. No pior caso, busca pode ser Θ(n)."
+                },
+                {
+                  "term": "Árvore balanceada",
+                  "text": "Mantém altura O(log n) e permite operações por intervalo em O(log n + k), com k resultados, em implementações apropriadas."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Estado das estruturas após cada operação",
+              "headers": [
+                "Operação",
+                "Pilha (base → topo)",
+                "Fila (frente → fim)"
+              ],
+              "rows": [
+                [
+                  "Inserir A",
+                  "A",
+                  "A"
+                ],
+                [
+                  "Inserir B",
+                  "A, B",
+                  "A, B"
+                ],
+                [
+                  "Inserir C",
+                  "A, B, C",
+                  "A, B, C"
+                ],
+                [
+                  "Remover",
+                  "Sai C; A, B",
+                  "Sai A; B, C"
+                ],
+                [
+                  "Remover",
+                  "Sai B; A",
+                  "Sai B; C"
+                ]
               ]
             }
           ],
@@ -278,6 +396,28 @@
             {
               "type": "code",
               "code": "def soma_iterativa(n):\n    if n < 0:\n        raise ValueError('n deve ser não negativo')\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n\nassert soma_iterativa(4) == 10"
+            },
+            {
+              "type": "code",
+              "code": "def soma_recursiva(n):\n    if not isinstance(n, int) or n < 0:\n        raise ValueError('n deve ser inteiro não negativo')\n    if n == 0:\n        return 0\n    return n + soma_recursiva(n - 1)\n\nassert soma_recursiva(4) == 10\nassert soma_recursiva(0) == 0"
+            },
+            {
+              "type": "concept",
+              "title": "Execução da recursão",
+              "paragraphs": [
+                {
+                  "term": "Descida",
+                  "text": "As chamadas f(4), f(3), f(2), f(1) e f(0) empilham cinco quadros."
+                },
+                {
+                  "term": "Retorno",
+                  "text": "O caso-base retorna zero; os quadros retornam 1, 3, 6 e 10."
+                },
+                {
+                  "term": "Limite",
+                  "text": "Sob aritmética de custo constante, tempo Θ(n) e espaço auxiliar Θ(n). A versão iterativa com acumulador custa Θ(n) de tempo e Θ(1) de espaço."
+                }
+              ]
             }
           ],
           "legacy_source": {
@@ -303,8 +443,26 @@
             {
               "type": "text",
               "paragraphs": [
-                "Encapsulamento protege invariantes por meio de uma interface de operações, em vez de permitir alteração arbitrária de estado. Herança estabelece relação de especialização quando há um 'é um'. Associação representa vínculos entre objetos; composição, em UML, é uma forma forte de associação todo-parte com propriedade exclusiva da parte.",
-                "Composição costuma reduzir acoplamento a hierarquias rígidas e favorecer substituição de comportamentos. Herança não é sempre proibida: é apropriada quando o subtipo realmente respeita o contrato esperado do tipo-base."
+                {
+                  "term": "Encapsulamento",
+                  "text": "Protege invariantes por meio de operações controladas."
+                },
+                {
+                  "term": "Herança",
+                  "text": "Expressa especialização; subtipo deve respeitar o contrato do tipo-base."
+                },
+                {
+                  "term": "Associação",
+                  "text": "Vínculo estrutural entre objetos."
+                },
+                {
+                  "term": "Composição",
+                  "text": "Associação todo-parte forte em UML, com propriedade exclusiva enquanto a parte está vinculada."
+                },
+                {
+                  "term": "Preferência por composição",
+                  "text": "Compor colaboradores pode reduzir acoplamento; herança é adequada quando existe uma especialização consistente."
+                }
               ]
             },
             {
@@ -365,7 +523,74 @@
               "type": "concept",
               "title": "Abstração e relações UML",
               "paragraphs": [
-                "Abstração seleciona características relevantes e omite detalhes desnecessários. Encapsulamento controla acesso e protege invariantes. Associação é vínculo estrutural; agregação compartilhada usa losango vazio junto ao todo e tem semântica fraca, dependente do modelo; composição usa losango preenchido junto ao todo, com propriedade forte e parte vinculada a no máximo um composto por vez. A destruição do composto destrói suas partes enquanto vinculadas. Dependência é uso, sem implicar propriedade. Pedido contém ItemPedido por composição, consulta Cliente por associação e usa um gateway por dependência."
+                {
+                  "term": "Abstração",
+                  "text": "Seleciona características relevantes e omite detalhes desnecessários."
+                },
+                {
+                  "term": "Encapsulamento",
+                  "text": "Controla acesso e protege invariantes."
+                },
+                {
+                  "term": "Associação",
+                  "text": "Vínculo estrutural, representado por linha contínua."
+                },
+                {
+                  "term": "Agregação compartilhada",
+                  "text": "Losango vazio junto ao todo; semântica fraca dependente do modelo, sem exclusividade ou destruição obrigatória."
+                },
+                {
+                  "term": "Composição",
+                  "text": "Losango preenchido junto ao todo; parte pertence a no máximo um composto por vez e é destruída com ele enquanto vinculada."
+                },
+                {
+                  "term": "Dependência",
+                  "text": "Uso de outro elemento; seta tracejada do cliente para o fornecedor."
+                },
+                {
+                  "term": "Exemplo",
+                  "text": "Pedido contém ItemPedido por composição, consulta Cliente por associação e usa um gateway por dependência."
+                }
+              ]
+            },
+            {
+              "type": "uml-relation",
+              "title": "Associação",
+              "kind": "association",
+              "from": "Pedido",
+              "to": "Cliente",
+              "explanation": [
+                "Linha contínua: vínculo estrutural; não implica propriedade do ciclo de vida."
+              ]
+            },
+            {
+              "type": "uml-relation",
+              "title": "Agregação compartilhada",
+              "kind": "aggregation",
+              "from": "Jogador",
+              "to": "Equipe",
+              "explanation": [
+                "Losango vazio junto à Equipe (todo). Jogador pode existir independentemente; a semântica depende do modelo."
+              ]
+            },
+            {
+              "type": "uml-relation",
+              "title": "Dependência",
+              "kind": "dependency",
+              "from": "Pedido",
+              "to": "Gateway",
+              "explanation": [
+                "Seta tracejada aponta do elemento que usa para o fornecedor. Uso não implica propriedade."
+              ]
+            },
+            {
+              "type": "uml-relation",
+              "title": "Realização de interface",
+              "kind": "realization",
+              "from": "NotificadorEmail",
+              "to": "Notificador",
+              "explanation": [
+                "Linha tracejada com triângulo vazio apontando para a interface. Generalização tem linha contínua."
               ]
             }
           ],
@@ -386,8 +611,22 @@
             {
               "type": "text",
               "paragraphs": [
-                "Sobrecarga (overloading) é declarar métodos com mesmo nome e listas de parâmetros diferentes, em linguagens que oferecem esse mecanismo. A seleção normalmente considera os tipos estáticos dos argumentos em compilação. Sobrescrita (overriding) é redefinir em um subtipo um método herdado compatível, com despacho dinâmico quando o mecanismo é polimórfico.",
-                "O tipo da referência define quais operações podem ser chamadas estaticamente, enquanto o objeto real pode determinar a implementação executada. Essa distinção costuma aparecer em questões conceituais."
+                {
+                  "term": "Sobrecarga",
+                  "text": "Mesmo nome, listas de parâmetros diferentes. Em Java, seleção por assinaturas aplicáveis e tipos estáticos."
+                },
+                {
+                  "term": "Sobrescrita",
+                  "text": "Redefinição compatível de método de instância herdado; implementação polimórfica depende do objeto real."
+                },
+                {
+                  "term": "Tipo estático",
+                  "text": "Determina operações disponíveis e resolução de sobrecarga."
+                },
+                {
+                  "term": "Tipo dinâmico",
+                  "text": "Determina a implementação de instância sobrescrita que será executada."
+                }
               ]
             },
             {
@@ -407,6 +646,12 @@
             {
               "type": "warning",
               "text": "Mudar apenas tipo de retorno não caracteriza uma sobrecarga válida em Java; o conjunto de parâmetros deve distinguir as assinaturas."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                "Trecho ilustrativo: as duas últimas instruções devem estar dentro de um método, como main; o programa completo aparece abaixo."
+              ]
             },
             {
               "type": "code",
@@ -429,7 +674,26 @@
               "type": "concept",
               "title": "Regras de despacho em Java",
               "paragraphs": [
-                "Sobrecarga usa assinaturas aplicáveis e tipos estáticos; sobrescrita de métodos de instância permite despacho dinâmico. Métodos static são ocultados, não sobrescritos polimorficamente; private não são herdados; final não podem ser sobrescritos."
+                {
+                  "term": "Sobrecarga",
+                  "text": "Usa assinaturas aplicáveis e tipos estáticos."
+                },
+                {
+                  "term": "Sobrescrita",
+                  "text": "Métodos de instância sobrescritos permitem despacho dinâmico."
+                },
+                {
+                  "term": "static",
+                  "text": "Métodos estáticos são ocultados, não sobrescritos polimorficamente."
+                },
+                {
+                  "term": "private",
+                  "text": "Métodos privados não são herdados."
+                },
+                {
+                  "term": "final",
+                  "text": "Métodos finais não podem ser sobrescritos."
+                }
               ]
             },
             {
@@ -454,8 +718,27 @@
             {
               "type": "text",
               "paragraphs": [
-                "SOLID reúne cinco princípios: SRP uma razão para mudar; OCP aberto para extensão e fechado para alteração; LSP substituição segura de subtipos; ISP interfaces específicas; DIP depender de abstrações e não de implementações concretas.",
-                "São orientações de design, não regras mecânicas. Dividir tudo em uma classe por linha não garante SRP, e criar interfaces sem necessidade pode prejudicar legibilidade. O objetivo é reduzir acoplamento desnecessário e manter contratos coerentes."
+                {
+                  "term": "SRP — responsabilidade única",
+                  "text": "Uma razão para mudar, associada a uma responsabilidade ou ator."
+                },
+                {
+                  "term": "OCP — aberto/fechado",
+                  "text": "Permitir extensão de comportamento sem modificar código estável."
+                },
+                {
+                  "term": "LSP — substituição de Liskov",
+                  "text": "Subtipos preservam o contrato observável do tipo-base."
+                },
+                {
+                  "term": "ISP — segregação de interfaces",
+                  "text": "Clientes não dependem de operações de que não precisam."
+                },
+                {
+                  "term": "DIP — inversão de dependência",
+                  "text": "Políticas de alto nível e detalhes dependem de abstrações."
+                },
+                "São orientações de design, não regras mecânicas; interfaces desnecessárias podem prejudicar a legibilidade."
               ]
             },
             {
@@ -526,7 +809,26 @@
               "type": "concept",
               "title": "Diagnóstico SOLID",
               "paragraphs": [
-                "SRP separa responsabilidades que mudam por razões distintas; OCP incorpora novas estratégias sem reescrever regras estáveis; LSP preserva contratos de comportamento; ISP evita impor operações não utilizadas aos clientes; DIP orienta dependências para abstrações. Injeção de dependência é técnica, não sinônimo de DIP."
+                {
+                  "term": "SRP",
+                  "text": "Separar responsabilidades que mudam por razões distintas."
+                },
+                {
+                  "term": "OCP",
+                  "text": "Incorporar estratégias sem reescrever regras estáveis."
+                },
+                {
+                  "term": "LSP",
+                  "text": "Preservar contratos, sem fortalecer pré-condições nem enfraquecer pós-condições."
+                },
+                {
+                  "term": "ISP",
+                  "text": "Evitar impor operações irrelevantes."
+                },
+                {
+                  "term": "DIP",
+                  "text": "Orientar dependências para abstrações. Injeção de dependência é uma técnica de fornecer colaboradores, não sinônimo de DIP."
+                }
               ]
             }
           ],
@@ -563,16 +865,8 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 16 questões (autorais e adaptadas)",
+      "label": "Questionário diário — 27 questões válidas (autorais e adaptadas; 1 item anulado preservado)",
       "href": "questoes-ima-2026-11-24.html"
-    },
-    {
-      "label": "Prática complementar do acervo: Busca linear, busca binária e Big-O",
-      "href": "questoes-micro-ima.html?u=ima-alg-1-1"
-    },
-    {
-      "label": "Prática complementar do acervo: Encapsulamento, herança e composição",
-      "href": "questoes-micro-ima.html?u=ima-alg-2-1"
     }
   ],
   "curriculum_exam": "ima"
