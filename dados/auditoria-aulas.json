@@ -5363,56 +5363,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2027-01-07": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-08": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-09": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-16": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-18": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-19": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-20": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-0952-7e3b6c12",
-        "reserved_at": "2026-12-07T12:52:00Z",
-        "expires_at": "2026-12-07T14:52:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-07": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
@@ -5497,14 +5448,15 @@
         },
         "commits": [
           "8c8c6fb4223230a4822e8f9db920e9ea68b8cd27",
-          "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+          "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec",
+          "a46f12419c50795f533feeca7ffb15d68fa46593"
         ],
         "count_before": 0,
         "count_after": 0,
         "sections_improved": 4,
         "questions_before": 12,
-        "questions_after": 20,
-        "added_questions": 8,
+        "questions_after": 28,
+        "added_questions": 16,
         "autoral": 20,
         "adapted": 0,
         "section_map": {
@@ -5610,7 +5562,8 @@
           "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
           "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
           "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital."
+          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+          "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
         ],
         "runs": [
           47817507709,
@@ -5620,9 +5573,11 @@
         ],
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress",
-            "commit": "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+            "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
           },
           "global_ci": [
             {
@@ -5645,17 +5600,49 @@
               "status": "completed",
               "conclusion": "success"
             }
+          ],
+          "latest_complement": [
+            {
+              "id": 47825740450,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47825740363,
+              "name": "Verificar código no site publicado",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 47825740260,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47825740231,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47825738447,
+              "name": "pages build and deployment",
+              "status": "completed",
+              "conclusion": "success"
+            }
           ]
         },
         "pending": [
-          "Confirmar teste sintético dirigido das sete aulas e inspeção visual de feedback da versão integrada; concluir revisão semântica de objetivos remanescentes antes do incremento."
+          "Conferir regressão e mobile da versão com 28 questões; atualizar mapa dos oito objetivos novos; concluir aceite semântico e visual."
         ],
-        "next_action": "Verificar run 47821610566, analisar eventuais falhas, conferir cobertura semântica e concluir aceite integral sem duplicar questões."
+        "next_action": "Validar oito questões de requisitos, testes e branching adicionadas na última versão."
       },
       "ima-2027-01-08": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "at": "2026-12-07T12:36:30Z",
-        "status": "aguardando_validacao_dirigida",
+        "status": "regressao_aprovada_aceite_semantico_pendente",
         "prior_execution_id": "audit-20261206-2319-c53be802",
         "prior_checkpoint": {
           "execution_id": "audit-20261206-2319-c53be802",
@@ -5847,7 +5834,8 @@
           "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
           "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
           "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital."
+          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+          "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
         ],
         "runs": [
           47817769945,
@@ -5857,9 +5845,11 @@
         ],
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress",
-            "commit": "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+            "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
           },
           "global_ci": [
             {
@@ -5885,14 +5875,14 @@
           ]
         },
         "pending": [
-          "Confirmar teste sintético dirigido das sete aulas e inspeção visual de feedback da versão integrada; concluir revisão semântica de objetivos remanescentes antes do incremento."
+          "Aceite semântico e inspeção visual integral ainda não certificados."
         ],
-        "next_action": "Verificar run 47821610566, analisar eventuais falhas, conferir cobertura semântica e concluir aceite integral sem duplicar questões."
+        "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
       },
       "ima-2027-01-09": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "at": "2026-12-07T12:36:30Z",
-        "status": "aguardando_validacao_dirigida",
+        "status": "regressao_aprovada_aceite_semantico_pendente",
         "prior_execution_id": "audit-20261206-2319-c53be802",
         "prior_checkpoint": {
           "execution_id": "audit-20261206-2319-c53be802",
@@ -6081,7 +6071,8 @@
           "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
           "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
           "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital."
+          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+          "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
         ],
         "runs": [
           47818044518,
@@ -6091,9 +6082,11 @@
         ],
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress",
-            "commit": "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+            "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
           },
           "global_ci": [
             {
@@ -6119,14 +6112,14 @@
           ]
         },
         "pending": [
-          "Confirmar teste sintético dirigido das sete aulas e inspeção visual de feedback da versão integrada; concluir revisão semântica de objetivos remanescentes antes do incremento."
+          "Aceite semântico e inspeção visual integral ainda não certificados."
         ],
-        "next_action": "Verificar run 47821610566, analisar eventuais falhas, conferir cobertura semântica e concluir aceite integral sem duplicar questões."
+        "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
       },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "at": "2026-12-07T12:36:30Z",
-        "status": "aguardando_validacao_dirigida",
+        "status": "regressao_aprovada_aceite_semantico_pendente",
         "prior_execution_id": "audit-20261207-0843-9e5c21f4",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-0843-9e5c21f4",
@@ -6401,7 +6394,8 @@
           "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
           "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
           "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital."
+          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+          "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
         ],
         "runs": [
           47818482251,
@@ -6411,9 +6405,11 @@
         ],
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress",
-            "commit": "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+            "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
           },
           "global_ci": [
             {
@@ -6439,9 +6435,9 @@
           ]
         },
         "pending": [
-          "Confirmar teste sintético dirigido das sete aulas e inspeção visual de feedback da versão integrada; concluir revisão semântica de objetivos remanescentes antes do incremento."
+          "Aceite semântico e inspeção visual integral ainda não certificados."
         ],
-        "next_action": "Verificar run 47821610566, analisar eventuais falhas, conferir cobertura semântica e concluir aceite integral sem duplicar questões."
+        "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
       },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-1127-c47d3e9b",
@@ -7509,7 +7505,7 @@
       "ima-2027-01-18": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "at": "2026-12-07T12:36:30Z",
-        "status": "aguardando_validacao_dirigida",
+        "status": "regressao_aprovada_aceite_semantico_pendente",
         "prior_execution_id": "audit-20261207-0843-9e5c21f4",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-0843-9e5c21f4",
@@ -7732,7 +7728,8 @@
           "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
           "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
           "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital."
+          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+          "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
         ],
         "runs": [
           47818811889,
@@ -7742,9 +7739,11 @@
         ],
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress",
-            "commit": "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+            "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
           },
           "global_ci": [
             {
@@ -7770,14 +7769,14 @@
           ]
         },
         "pending": [
-          "Confirmar teste sintético dirigido das sete aulas e inspeção visual de feedback da versão integrada; concluir revisão semântica de objetivos remanescentes antes do incremento."
+          "Aceite semântico e inspeção visual integral ainda não certificados."
         ],
-        "next_action": "Verificar run 47821610566, analisar eventuais falhas, conferir cobertura semântica e concluir aceite integral sem duplicar questões."
+        "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
       },
       "ima-2027-01-19": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "at": "2026-12-07T12:36:30Z",
-        "status": "aguardando_validacao_dirigida",
+        "status": "regressao_aprovada_aceite_semantico_pendente",
         "prior_execution_id": "audit-20261207-0843-9e5c21f4",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-0843-9e5c21f4",
@@ -7989,7 +7988,8 @@
           "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
           "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
           "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital."
+          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+          "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
         ],
         "runs": [
           47819136443,
@@ -7999,9 +7999,11 @@
         ],
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress",
-            "commit": "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+            "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
           },
           "global_ci": [
             {
@@ -8027,14 +8029,14 @@
           ]
         },
         "pending": [
-          "Confirmar teste sintético dirigido das sete aulas e inspeção visual de feedback da versão integrada; concluir revisão semântica de objetivos remanescentes antes do incremento."
+          "Aceite semântico e inspeção visual integral ainda não certificados."
         ],
-        "next_action": "Verificar run 47821610566, analisar eventuais falhas, conferir cobertura semântica e concluir aceite integral sem duplicar questões."
+        "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
       },
       "ima-2027-01-20": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "at": "2026-12-07T12:36:30Z",
-        "status": "aguardando_validacao_dirigida",
+        "status": "regressao_aprovada_aceite_semantico_pendente",
         "prior_execution_id": "audit-20261207-0843-9e5c21f4",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-0843-9e5c21f4",
@@ -8261,7 +8263,8 @@
           "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
           "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
           "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital."
+          "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+          "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
         ],
         "runs": [
           47819435360,
@@ -8271,9 +8274,11 @@
         ],
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress",
-            "commit": "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+            "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
           },
           "global_ci": [
             {
@@ -8299,9 +8304,9 @@
           ]
         },
         "pending": [
-          "Confirmar teste sintético dirigido das sete aulas e inspeção visual de feedback da versão integrada; concluir revisão semântica de objetivos remanescentes antes do incremento."
+          "Aceite semântico e inspeção visual integral ainda não certificados."
         ],
-        "next_action": "Verificar run 47821610566, analisar eventuais falhas, conferir cobertura semântica e concluir aceite integral sem duplicar questões."
+        "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
       },
       "revisao-casan-ima": {
         "execution_id": "audit-20261207-0221-2c9e6f81",
@@ -8323,7 +8328,7 @@
       "global:issue-3": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "at": "2026-12-07T12:36:30Z",
-        "status": "publicado_aguardando_regressao_final",
+        "status": "regressao_aprovada_aceite_final_pendente",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-0843-9e5c21f4",
           "at": "2026-12-07T11:46:00Z",
@@ -8386,13 +8391,14 @@
           "Pages da implementação contextual aprovado 47821372046; geradores do teste final aprovados 47821612627."
         ],
         "pending": [
-          "Verificar regressão dirigida 47821610566, mobile 47821373661 e navegação 47821373678; confirmar comportamento visual. 17 referências de questões reais sem alternativas são metadados não jogáveis, não inventar justificativas."
+          "Conferir aceite visual e escopo final, incluindo versão mais recente; encerrar issue somente após aceite."
         ],
         "next_action": "Encerrar issue #3 apenas após aceite final.",
         "tests": {
           "directed_regression": {
-            "id": 47821610566,
-            "status": "in_progress"
+            "id": 47824694178,
+            "status": "completed",
+            "conclusion": "success"
           },
           "pages": {
             "id": 47821372046,
