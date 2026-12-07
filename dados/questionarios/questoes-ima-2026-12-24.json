@@ -24,7 +24,10 @@
         "e": "Explica código."
       },
       "kind": "autoral",
-      "id": "ima-d22-q1"
+      "id": "ima-d22-q1",
+      "section_ids": [
+        "d22-1-1"
+      ]
     },
     {
       "prompt": "Em 'A cidade acordou assustada', qual figura ocorre ao atribuir reação humana à cidade?",
@@ -44,7 +47,10 @@
         "e": "Não há marcador comparativo."
       },
       "kind": "autoral",
-      "id": "ima-d22-q2"
+      "id": "ima-d22-q2",
+      "section_ids": [
+        "d22-1-2"
+      ]
     },
     {
       "prompt": "A diferença de registro entre conversa familiar e despacho formal exemplifica principalmente qual variação?",
@@ -64,7 +70,10 @@
         "e": "Há variação situacional."
       },
       "kind": "autoral",
-      "id": "ima-d22-q3"
+      "id": "ima-d22-q3",
+      "section_ids": [
+        "d22-2-1"
+      ]
     },
     {
       "prompt": "Qual reescrita mantém ação e prazo de 'Manda a ficha até sexta' em registro formal?",
@@ -84,7 +93,10 @@
         "e": "Inverte sentido."
       },
       "kind": "autoral",
-      "id": "ima-d22-q4"
+      "id": "ima-d22-q4",
+      "section_ids": [
+        "d22-2-2"
+      ]
     },
     {
       "id": "ima-audit-d22-1-v1",
@@ -104,7 +116,10 @@
         "b": "Informar não é a finalidade central.",
         "d": "Não enfatiza sentimento do emissor.",
         "e": "Não explica o código."
-      }
+      },
+      "section_ids": [
+        "d22-1-1"
+      ]
     },
     {
       "id": "ima-audit-d22-2-v1",
@@ -124,7 +139,10 @@
         "c": "Não ocorre substituição por contiguidade.",
         "d": "Não há oposição semântica necessária.",
         "e": "Não se atribui ação humana a objeto."
-      }
+      },
+      "section_ids": [
+        "d22-1-2"
+      ]
     },
     {
       "id": "ima-audit-d22-3-v1",
@@ -144,7 +162,10 @@
         "c": "Não há comparação entre épocas.",
         "d": "Não é dimensão da variação.",
         "e": "São formas lexicais distintas, não meras grafias."
-      }
+      },
+      "section_ids": [
+        "d22-2-1"
+      ]
     },
     {
       "id": "ima-audit-d22-4-v1",
@@ -164,6 +185,153 @@
         "b": "Transforma permissão em obrigação.",
         "c": "Elimina a condição.",
         "e": "Transforma possibilidade em fato."
+      },
+      "section_ids": [
+        "d22-2-2"
+      ]
+    },
+    {
+      "id": "ima-gerais-d22-9-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d22-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Associe, na ordem, 'O prazo termina amanhã'; 'Que alegria!'; 'Inscreva-se já'; 'Alô, está me ouvindo?'; 'Verbo é palavra variável'; 'O vento inventa caminhos'.",
+      "options": {
+        "a": "Emotiva, referencial, fática, conativa, poética, metalinguística",
+        "b": "Referencial, poética, fática, conativa, metalinguística, emotiva",
+        "c": "Conativa, emotiva, referencial, poética, fática, metalinguística",
+        "d": "Referencial, emotiva, conativa, fática, metalinguística, poética",
+        "e": "Metalinguística, emotiva, conativa, referencial, fática, poética"
+      },
+      "correct": "d",
+      "explanation": "Cada fragmento privilegia respectivamente contexto, emissor, destinatário, canal, código e mensagem.",
+      "distractors": {
+        "a": "Inverte informação e emoção, canal e apelo.",
+        "b": "Confunde emoção com forma e apelo com canal.",
+        "c": "Confunde informação e apelo, canal e forma.",
+        "e": "Definição do código é o quinto, não o primeiro."
+      }
+    },
+    {
+      "id": "ima-gerais-d22-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d22-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em 'Li Machado e encontrei um silêncio ensurdecedor', as figuras nos dois segmentos são:",
+      "options": {
+        "a": "Metáfora e eufemismo",
+        "b": "Comparação e antítese",
+        "c": "Personificação e hipérbole",
+        "d": "Metalinguagem e elipse",
+        "e": "Metonímia e paradoxo"
+      },
+      "correct": "e",
+      "explanation": "Machado representa sua obra (contiguidade); silêncio ensurdecedor combina sentidos aparentemente contraditórios.",
+      "distractors": {
+        "a": "Não há suavização.",
+        "b": "Não há conectivo comparativo; segundo é paradoxo.",
+        "c": "Não atribui ação humana nem apenas exagero.",
+        "d": "Não explica código nem omite termo."
+      }
+    },
+    {
+      "id": "ima-gerais-d22-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d22-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em 'Uma voz doce atravessou a sala', doce caracteriza som por sensação gustativa. Qual efeito?",
+      "options": {
+        "a": "Sinestesia, aproximação de sentidos diferentes",
+        "b": "Hipérbato, inversão de ordem",
+        "c": "Zeugma, omissão de termo já dito",
+        "d": "Eufemismo, suavização de notícia",
+        "e": "Metonímia, substituição por autor"
+      },
+      "correct": "a",
+      "explanation": "Gosto e audição se combinam metaforicamente.",
+      "distractors": {
+        "b": "Não há inversão.",
+        "c": "Não há omissão.",
+        "d": "Não suaviza fato desagradável.",
+        "e": "Não há contiguidade autor-obra."
+      }
+    },
+    {
+      "id": "ima-gerais-d22-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d22-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "'Pedi, insisti, implorei por resposta.' Qual recurso e efeito?",
+      "options": {
+        "a": "Antítese, oposição de ideias",
+        "b": "Gradação, intensificação do pedido",
+        "c": "Assíndeto exclusivamente, sem progressão",
+        "d": "Eufemismo, diminuição da intensidade",
+        "e": "Prosopopeia, humanização de objeto"
+      },
+      "correct": "b",
+      "explanation": "Os verbos apresentam intensidade crescente; a enumeração sem conjunção também existe, mas o efeito solicitado é gradação.",
+      "distractors": {
+        "a": "Não há oposição.",
+        "c": "Há progressão expressiva.",
+        "d": "Não atenua.",
+        "e": "Agente já humano."
+      }
+    },
+    {
+      "id": "ima-gerais-d22-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d22-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "A passagem de 'vossa mercê' a 'você' e o uso de jargão médico por profissionais ilustram, respectivamente:",
+      "options": {
+        "a": "Regional e histórica",
+        "b": "Situacional e regional",
+        "c": "Variação histórica e social",
+        "d": "Social e histórica",
+        "e": "Histórica e exclusivamente geográfica"
+      },
+      "correct": "c",
+      "explanation": "Mudança no tempo é diacrônica; jargão de grupo é diastrático.",
+      "distractors": {
+        "a": "Primeira não é geográfica.",
+        "b": "Não depende apenas da situação ou região.",
+        "d": "Inverte as dimensões.",
+        "e": "Jargão profissional não é exclusivamente regional."
+      }
+    },
+    {
+      "id": "ima-gerais-d22-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d22-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma chefia substitui 'manda aí quando der' por 'Encaminhe o relatório quando possível', sem estabelecer prazo. Qual análise?",
+      "options": {
+        "a": "Introdução de prazo obrigatório",
+        "b": "Transformação de pedido em proibição",
+        "c": "Eliminação da ação solicitada",
+        "d": "Ajuste de registro preservando ausência de prazo determinado",
+        "e": "Variação exclusivamente histórica"
+      },
+      "correct": "d",
+      "explanation": "Mantém ação e condição temporal indefinida.",
+      "distractors": {
+        "a": "Não fixa data.",
+        "b": "Solicita envio.",
+        "c": "A ação permanece.",
+        "e": "Mudança é situacional."
       }
     }
   ]

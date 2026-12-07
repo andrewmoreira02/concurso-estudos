@@ -24,7 +24,10 @@
         "e": "Oxítona."
       },
       "kind": "autoral",
-      "id": "ima-d36-q1"
+      "id": "ima-d36-q1",
+      "section_ids": [
+        "d36-1-1"
+      ]
     },
     {
       "prompt": "Complete: 'Não entendi ___ o pedido foi negado; explique o ___.'",
@@ -44,7 +47,10 @@
         "e": "Primeiro é pergunta indireta."
       },
       "kind": "autoral",
-      "id": "ima-d36-q2"
+      "id": "ima-d36-q2",
+      "section_ids": [
+        "d36-1-2"
+      ]
     },
     {
       "prompt": "Em 'Ela trabalha muito', muito é:",
@@ -64,7 +70,10 @@
         "e": "Não liga termos como preposição."
       },
       "kind": "autoral",
-      "id": "ima-d36-q3"
+      "id": "ima-d36-q3",
+      "section_ids": [
+        "d36-2-1"
+      ]
     },
     {
       "prompt": "Em 'Se chovesse, cancelaríamos a vistoria', chovesse está no:",
@@ -84,7 +93,10 @@
         "d": "Não é fato perfeito."
       },
       "kind": "autoral",
-      "id": "ima-d36-q4"
+      "id": "ima-d36-q4",
+      "section_ids": [
+        "d36-2-2"
+      ]
     },
     {
       "id": "ima-audit-d36-1-v1",
@@ -104,7 +116,10 @@
         "c": "Saída exige acento; feiúra não.",
         "d": "Feiúra usa grafia anterior ao Acordo.",
         "e": "Saída e rainha estão grafadas incorretamente."
-      }
+      },
+      "section_ids": [
+        "d36-1-1"
+      ]
     },
     {
       "id": "ima-audit-d36-2-v1",
@@ -124,7 +139,10 @@
         "c": "Antisocial e auto-escola estão incorretas.",
         "d": "Microondas omite hífen.",
         "e": "Anti-social deveria ser antissocial."
-      }
+      },
+      "section_ids": [
+        "d36-1-2"
+      ]
     },
     {
       "id": "ima-audit-d36-3-v1",
@@ -144,7 +162,10 @@
         "b": "Flexão de número.",
         "d": "Justaposição.",
         "e": "Derivação sufixal."
-      }
+      },
+      "section_ids": [
+        "d36-2-1"
+      ]
     },
     {
       "id": "ima-audit-d36-4-v1",
@@ -164,6 +185,225 @@
         "b": "Não é imperativo.",
         "c": "Já indica anterioridade.",
         "e": "Não há projeção futura."
+      },
+      "section_ids": [
+        "d36-2-2"
+      ]
+    },
+    {
+      "id": "ima-gerais-d36-9-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual série está integralmente correta conforme ortografia vigente?",
+      "options": {
+        "a": "idéia, heroi, feiúra, país",
+        "b": "ideia, heroi, feiura, pais (no sentido de nação)",
+        "c": "idéia, herói, feiura, paíz",
+        "d": "ideia, herói, feiura, país",
+        "e": "ideia, herói, feiúra, pais (nação)"
+      },
+      "correct": "d",
+      "explanation": "Ideia e feiura sem acento; herói e país com acento.",
+      "distractors": {
+        "a": "Ideia/feiura sem acento e herói com.",
+        "b": "Herói e país precisam de acento.",
+        "c": "Ideia sem acento; país usa s.",
+        "e": "Feiura sem acento; país acentuado."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Complete: ontem ela não ___ comparecer; hoje ___; os demais ___ autorização.",
+      "options": {
+        "a": "pode / pôde / tem",
+        "b": "pôde / pode / tem",
+        "c": "pode / pode / têm",
+        "d": "pôde / pôde / têm",
+        "e": "pôde / pode / têm"
+      },
+      "correct": "e",
+      "explanation": "Pôde é pretérito, pode presente, têm plural.",
+      "distractors": {
+        "a": "Inverte tempos e número.",
+        "b": "Tem singular.",
+        "c": "Ontem exige pretérito.",
+        "d": "Hoje exige presente."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Complete: '___ você saiu? Saí ___ precisava. Não explicou ___; desconheço o ___.'",
+      "options": {
+        "a": "Por que / porque / por quê / porquê",
+        "b": "Porque / por que / porquê / por quê",
+        "c": "Por quê / porque / por que / porquê",
+        "d": "Por que / porquê / porque / por quê",
+        "e": "Porquê / por que / por quê / porque"
+      },
+      "correct": "a",
+      "explanation": "Pergunta direta; causa; pergunta final; substantivo.",
+      "distractors": {
+        "b": "Troca todos os empregos.",
+        "c": "Primeiro não é final; terceiro precisa acento.",
+        "d": "Segundo é conjunção; terceiro interrogativo; quarto substantivo.",
+        "e": "Primeiro não é substantivo; segundo é conjunção."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual frase emprega grafias adequadas ao contexto?",
+      "options": {
+        "a": "A seção foi encerrada após a sessão do espaço à cessão técnica.",
+        "b": "A sessão foi encerrada após a cessão do espaço à seção técnica.",
+        "c": "A cessão foi encerrada após a seção do espaço à sessão técnica.",
+        "d": "A sessão foi encerrada após a seção do espaço à cessão técnica.",
+        "e": "A cessão foi encerrada após a sessão do espaço à seção técnica."
+      },
+      "correct": "b",
+      "explanation": "Sessão = reunião; cessão = ato de ceder; seção = divisão.",
+      "distractors": {
+        "a": "Seção não significa reunião; troca cessão e seção.",
+        "c": "Cessão não é reunião; seção não é ato de ceder.",
+        "d": "Troca cessão e seção.",
+        "e": "Cessão não é reunião; sessão não é transferência."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em 'infelizmente', 'reler' e 'envelhecer', quais processos são reconhecíveis?",
+      "options": {
+        "a": "Parassintética; regressiva; composição",
+        "b": "Sufixal apenas; composição; imprópria",
+        "c": "Prefixal e sufixal; prefixal; parassintética",
+        "d": "Aglutinação; sufixal; regressiva",
+        "e": "Composição; prefixal; justaposição"
+      },
+      "correct": "c",
+      "explanation": "Infeliz e felizmente existem; re- antecede ler; en- e -ecer formam envelhecer.",
+      "distractors": {
+        "a": "Infelizmente não exige afixos simultâneos.",
+        "b": "Ignora prefixo de infelizmente e reler.",
+        "d": "Não há junção de bases; reler tem prefixo.",
+        "e": "Não há composição nos exemplos."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "'Os três relatórios novos chegaram cedo.' Classes, na ordem dos seis termos:",
+      "options": {
+        "a": "Pronome, numeral, adjetivo, substantivo, verbo, preposição",
+        "b": "Artigo, artigo, substantivo, advérbio, verbo, conjunção",
+        "c": "Numeral, artigo, substantivo, adjetivo, verbo, interjeição",
+        "d": "Artigo, numeral, substantivo, adjetivo, verbo, advérbio",
+        "e": "Artigo, pronome, verbo, substantivo, adjetivo, advérbio"
+      },
+      "correct": "d",
+      "explanation": "Classificação depende da função morfológica de cada termo.",
+      "distractors": {
+        "a": "Os determina nome; novos caracteriza; cedo modifica verbo.",
+        "b": "Três é numeral; novos é adjetivo; cedo advérbio.",
+        "c": "Os não quantifica; três não é artigo; cedo não exprime reação.",
+        "e": "Três é numeral; relatórios nomeia; chegaram é verbo."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-15-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "'Ah! Ela falou com o diretor, mas não resolveu o problema.' Classes de Ah, Ela, com, mas:",
+      "options": {
+        "a": "Advérbio, artigo, conjunção, preposição",
+        "b": "Substantivo, pronome, advérbio, artigo",
+        "c": "Interjeição, numeral, preposição, advérbio",
+        "d": "Conjunção, adjetivo, preposição, verbo",
+        "e": "Interjeição, pronome, preposição, conjunção"
+      },
+      "correct": "e",
+      "explanation": "Ah exprime reação, ela retoma pessoa, com liga termos, mas coordena adversativamente.",
+      "distractors": {
+        "a": "Troca todas as classes.",
+        "b": "Ah não nomeia, com não modifica, mas não determina.",
+        "c": "Ela é pronome; mas é conjunção.",
+        "d": "Ah não conecta, ela não caracteriza, mas não é verbo."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-16-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em 'Você poderia enviar o parecer?' o futuro do pretérito produz principalmente:",
+      "options": {
+        "a": "Pedido atenuado por polidez",
+        "b": "Certeza de fato passado",
+        "c": "Ordem no imperativo",
+        "d": "Ação já concluída",
+        "e": "Proibição absoluta"
+      },
+      "correct": "a",
+      "explanation": "Poderia modaliza o pedido, sem afirmar fato passado.",
+      "distractors": {
+        "b": "Não relata ocorrência.",
+        "c": "Flexão é futuro do pretérito.",
+        "d": "Pedido não significa conclusão.",
+        "e": "Não proíbe."
+      }
+    },
+    {
+      "id": "ima-gerais-d36-17-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d36-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual sequência identifica as formas nominais em 'Ao analisar os dados, permaneceu trabalhando e tinha concluído a etapa'?",
+      "options": {
+        "a": "Gerúndio, infinitivo, particípio",
+        "b": "Infinitivo, gerúndio, particípio",
+        "c": "Particípio, gerúndio, infinitivo",
+        "d": "Infinitivo, particípio, gerúndio",
+        "e": "Indicativo, subjuntivo, imperativo"
+      },
+      "correct": "b",
+      "explanation": "Analisar, trabalhando, concluído correspondem às três formas.",
+      "distractors": {
+        "a": "Inverte as duas primeiras.",
+        "c": "Analisar não é particípio.",
+        "d": "Trabalhando é gerúndio.",
+        "e": "São formas nominais."
       }
     }
   ]
