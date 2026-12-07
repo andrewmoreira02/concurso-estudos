@@ -347,7 +347,7 @@
 .ce-lesson-page .ce-reader-bottom{display:none}
 @media(max-width:700px){
  .ce-lesson-page{padding-bottom:78px!important}
- .ce-lesson-page .ce-reader-bottom{position:fixed;z-index:99;bottom:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));background:rgba(10,26,40,.97);border-top:1px solid #466679;box-shadow:0 -8px 20px #0007}
+ .ce-lesson-page .ce-reader-bottom{position:fixed;z-index:99;bottom:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));background:#0a1a28;border-top:1px solid #466679;box-shadow:0 -8px 20px #0007}
  .ce-lesson-page .ce-reader-bottom a{min-height:42px;display:flex;justify-content:center;align-items:center;padding:7px 10px;border:1px solid #4f8991;background:#194c50;border-radius:9px;color:#ebfffe;text-decoration:none;font-weight:750;white-space:nowrap;font-size:.82rem;max-width:38%;overflow:hidden;text-overflow:ellipsis}
  .ce-lesson-page .ce-reader-bottom .ce-reader-step{flex:1;min-width:0;text-align:center;line-height:1.35;color:#c7dfed;font-size:.75rem}
  .ce-lesson-page .ce-reader-bottom .ce-reader-inactive{opacity:.48;pointer-events:none}
