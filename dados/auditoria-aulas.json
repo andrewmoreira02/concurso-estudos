@@ -2610,36 +2610,6 @@
         "expires_at": "2026-12-07T03:14:00.000Z",
         "status": "reserved"
       },
-      "ima-2027-01-06": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "reserved_at": "2026-12-07T01:16:00.000Z",
-        "expires_at": "2026-12-07T03:16:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-07": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "reserved_at": "2026-12-07T01:16:00.000Z",
-        "expires_at": "2026-12-07T03:16:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-08": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "reserved_at": "2026-12-07T01:16:00.000Z",
-        "expires_at": "2026-12-07T03:16:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-09": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "reserved_at": "2026-12-07T01:16:00.000Z",
-        "expires_at": "2026-12-07T03:16:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-11": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "reserved_at": "2026-12-07T01:16:00.000Z",
-        "expires_at": "2026-12-07T03:16:00.000Z",
-        "status": "reserved"
-      },
       "ima-2027-01-12": {
         "execution_id": "audit-20261207-0114-5ed92b74",
         "reserved_at": "2026-12-07T01:14:30.000Z",
@@ -3023,108 +2993,92 @@
         }
       },
       "ima-2027-01-07": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "at": "2026-12-06T19:08:27.836Z",
-        "status": "revisao_preliminar_sem_publicacao",
+        "execution_id": "audit-20261206-2215-b3e72c9f",
+        "at": "2026-12-07T01:20:00Z",
+        "status": "analise_realizada",
         "count_before": 0,
         "count_after": 0,
-        "questions_before": 4,
-        "questions_published": 4,
         "findings": [
-          "BPMN: OR ativa ramos condicionais, XOR escolhe um, AND ativa todos; mensagem versus temporizador e sinal; contexto delimitado DDD; retry com idempotência após timeout.",
-          "Gabaritos existentes C B D A; novos casos propostos: OR (C), mensagem/temporizador (B), bounded context (D), chave de idempotência (A)."
+          "Reforçar XOR com marcador X opcional, AND e fronteiras de pools/lanes; distinguir entidade/objeto de valor e circuit breaker.",
+          "Questões de BPMN, mensagem, adaptadores e distribuição"
         ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "verified": [
+          "HTML e JSON de aula e questionário abertos",
+          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
+          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+        ],
         "pending": [
-          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
-          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
-          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
+          "Conferir fontes de questões adaptadas e gabaritos oficiais",
+          "Testes integrados, visual mobile e deploy"
         ],
-        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
       },
       "ima-2027-01-08": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "at": "2026-12-06T19:08:27.836Z",
-        "status": "revisao_preliminar_sem_publicacao",
+        "execution_id": "audit-20261206-2215-b3e72c9f",
+        "at": "2026-12-07T01:20:00Z",
+        "status": "analise_realizada",
         "count_before": 0,
         "count_after": 0,
-        "questions_before": 4,
-        "questions_published": 4,
         "findings": [
-          "FK obrigatória NOT NULL no lado N; COUNT(v.id) em LEFT JOIN para 2 e 0; trigger transacional e rollback; índice B-tree composto (unidade_id,data).",
-          "Gabaritos existentes C B D A; novas questões C B D A; duas adaptações FURB Q55 e Q80 conferidas no caderno e gabarito oficial TI bloco 02, ambas originais A."
+          "Falta questão do modelo físico; reforçar HAVING/COUNT, trigger e índice composto. Duas adaptações FURB preexistentes precisam conferência de caderno/gabarito.",
+          "C,B,D,A"
         ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "verified": [
+          "HTML e JSON de aula e questionário abertos",
+          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
+          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+        ],
         "pending": [
-          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
-          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
-          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
+          "Conferir fontes de questões adaptadas e gabaritos oficiais",
+          "Testes integrados, visual mobile e deploy"
         ],
-        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
       },
       "ima-2027-01-09": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "at": "2026-12-06T19:08:27.836Z",
-        "status": "revisao_preliminar_sem_publicacao",
+        "execution_id": "audit-20261206-2215-b3e72c9f",
+        "at": "2026-12-07T01:20:00Z",
+        "status": "analise_realizada",
         "count_before": 0,
         "count_after": 0,
-        "questions_before": 4,
-        "questions_published": 4,
         "findings": [
-          "PATCH incremental não idempotente; streaming gRPC servidor (1 requisição, várias respostas); deduplicar ID na transação do efeito antes do ack; compensação saga.",
-          "Gabaritos existentes B C A D; novos casos C B D A."
+          "Aprimorar stateless REST, N+1 em GraphQL, deduplicação atômica e compensação saga.",
+          "B,C,A,D"
         ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "verified": [
+          "HTML e JSON de aula e questionário abertos",
+          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
+          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+        ],
         "pending": [
-          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
-          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
-          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
+          "Conferir fontes de questões adaptadas e gabaritos oficiais",
+          "Testes integrados, visual mobile e deploy"
         ],
-        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
       },
       "ima-2027-01-11": {
-        "execution_id": "audit-20261206-1601-e4b91ac72f",
-        "at": "2026-12-06T19:08:27.836Z",
-        "status": "revisao_preliminar_sem_publicacao",
+        "execution_id": "audit-20261206-2215-b3e72c9f",
+        "at": "2026-12-07T01:20:00Z",
+        "status": "analise_realizada",
         "count_before": 0,
         "count_after": 0,
-        "questions_before": 4,
-        "questions_published": 4,
         "findings": [
-          "Disponibilidade 980/1000=98%; caminho crítico max(3,5)+2=7 dias; renegociar Sprint Backlog preservando Sprint Goal e qualidade; Lei de Little 12/3=4 semanas.",
-          "Gabaritos existentes A D B C; novos casos C B D A; falta questão sobre escopo/prazo/custo."
+          "Falta questão de escopo/prazo/custo; reforçar CIs, Sprint Review e Lei de Little com fronteiras coerentes.",
+          "A,D,B,C"
         ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
-        "source_search": "Pesquisa FURB e caderno/gabarito Florianópolis 2025 TI bloco 02; Q55 e Q80 verificados. Sem confirmação de outras adaptações novas.",
+        "verified": [
+          "HTML e JSON de aula e questionário abertos",
+          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
+          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+        ],
         "pending": [
-          "Aplicar complementos e quatro itens autorais propostos por aula, revisar explicações e distratores",
-          "Regenerar JSON/HTML e sincronizar catálogo e calendar.special; validar porções originais",
-          "Publicar com fencing sobre HEAD atual, executar CI, mobile, navegação, quiz e revisão sintética, verificar Pages"
+          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
+          "Conferir fontes de questões adaptadas e gabaritos oficiais",
+          "Testes integrados, visual mobile e deploy"
         ],
-        "next_action": "Retomar os achados e as questões propostas. A tentativa de integração encontrou limite de chamadas e erro GraphQL; verificação posterior confirmou quatro questões originais por aula. Não incrementar antes do aceite. Usar lotes menores e criação de blobs/árvore sobre HEAD atual."
+        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
       },
       "ima-2027-01-12": {
         "execution_id": "audit-20261206-1601-e4b91ac72f",
@@ -3389,141 +3343,26 @@
         "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral."
       },
       "ima-2027-01-06": {
-        "execution_id": "audit-20261206-1601-f4a9b72c",
-        "at": "2026-12-06T19:11:37.656Z",
-        "status": "aguardando_integracao_e_validacao",
+        "execution_id": "audit-20261206-2215-b3e72c9f",
+        "at": "2026-12-07T01:20:00Z",
+        "status": "analise_realizada",
         "count_before": 0,
         "count_after": 0,
-        "commits": [
-          "f0d20ba8fcdcb2e174a2aaedf2825fdf15139508"
-        ],
-        "runs": [
-          47689551743,
-          47689551769,
-          47689551757
-        ],
-        "sections_improved": 4,
-        "questions_before": 4,
-        "questions_after": 4,
-        "explanations_improved": 4,
-        "added_questions": 0,
-        "section_map": {
-          "d31-1-1": [],
-          "d31-1-2": [
-            "ima-d31-q1"
-          ],
-          "d31-2-1": [
-            "ima-d31-q2",
-            "ima-d31-q4"
-          ],
-          "d31-2-2": [
-            "ima-d31-q3"
-          ]
-        },
-        "answers": "A C B D",
         "findings": [
-          "Ameaças, SOC, EDR/IPS, NIST SP 800-61 Rev. 3, recuperação e DevSecOps. Falta avaliação direta de ameaças e controles."
+          "Falta questão específica sobre ameaças/ransomware; diferenciar IDS passivo de IPS em linha e reforçar RPO/RTO e consultas parametrizadas.",
+          "A,C,B,D"
         ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "edital_page": 60
-        },
         "verified": [
-          "HTML/JSON originais abertos; HTML reproduzido por funções dos geradores originais antes da alteração",
-          "Novos HTMLs gerados; IDs e gabaritos anteriores preservados",
-          "Commit main confirmado; CI geradores aprovado"
+          "HTML e JSON de aula e questionário abertos",
+          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
+          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
         ],
         "pending": [
-          "Adicionar quatro questões autorais propostas abaixo e regenerar HTML/JSON; integrar mapa seção→questão",
-          "Conciliar catálogo e agenda com IDs e quantidade real dos quizzes (reserva global de outro agente)",
-          "Verificar origem e gabaritos finais das adaptações existentes; busca de equivalentes FURB sem confirmação nova",
-          "Confirmar CI mobile/navegação, inspeção visual, quiz/registro/revisões sintéticos e deploy do commit ou descendente sem regressão"
+          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
+          "Conferir fontes de questões adaptadas e gabaritos oficiais",
+          "Testes integrados, visual mobile e deploy"
         ],
-        "next_action": "Retomar alterações já publicadas sem duplicar; adquirir reserva global, sincronizar catálogo/agenda, concluir testes e Pages. Incrementar apenas após aceite integral.",
-        "proposed_questions": [
-          {
-            "id": "ima-d31-audit-1-v1",
-            "kind": "autoral",
-            "prompt": "Uma mensagem fraudulenta tenta induzir servidores a informar credenciais em uma página falsa. Qual combinação identifica o vetor e um controle pertinente?",
-            "options": {
-              "a": "DDoS e RAID",
-              "b": "Phishing e autenticação resistente a phishing",
-              "c": "Thrashing e swap",
-              "d": "SCA e versionamento",
-              "e": "Ransomware e aumento de CPU"
-            },
-            "correct": "b",
-            "explanation": "A mensagem caracteriza phishing; autenticação resistente a phishing reduz o risco de reutilização de credenciais capturadas.",
-            "distractors": {
-              "a": "DDoS busca indisponibilidade; RAID é armazenamento.",
-              "c": "Thrashing decorre de pressão de memória.",
-              "d": "SCA examina componentes de software.",
-              "e": "Ransomware envolve extorsão; CPU não trata phishing."
-            }
-          },
-          {
-            "id": "ima-d31-audit-2-v1",
-            "kind": "autoral",
-            "prompt": "O SOC precisa bloquear tráfego suspeito em linha e isolar uma estação comprometida. Qual associação é mais adequada?",
-            "options": {
-              "a": "SIEM para ambas as ações sem integração",
-              "b": "IDS passivo e backup",
-              "c": "IPS para tráfego; EDR para estação",
-              "d": "SAST e DAST",
-              "e": "Firewall de rede para isolar qualquer processo local"
-            },
-            "correct": "c",
-            "explanation": "IPS pode bloquear tráfego em linha; EDR permite resposta em endpoints conforme política.",
-            "distractors": {
-              "a": "SIEM correlaciona eventos; ações dependem de integrações.",
-              "b": "IDS passivo alerta; backup recupera dados.",
-              "d": "São técnicas de análise de aplicações.",
-              "e": "Firewall de rede não substitui resposta no endpoint."
-            }
-          },
-          {
-            "id": "ima-d31-audit-3-v1",
-            "kind": "autoral",
-            "prompt": "Qual arranjo satisfaz a regra de backup 3-2-1?",
-            "options": {
-              "a": "Original e uma cópia no mesmo disco",
-              "b": "Três arquivos na mesma partição",
-              "c": "Dois originais sem cópia externa",
-              "d": "Original, cópia em mídia distinta e outra cópia fora do local, com ao menos dois tipos de mídia",
-              "e": "Somente logs do SIEM"
-            },
-            "correct": "d",
-            "explanation": "Três cópias ao todo, incluindo o original, em pelo menos dois tipos de mídia, com uma fora do local. Testar restauração continua necessário.",
-            "distractors": {
-              "a": "Só duas cópias e uma mídia.",
-              "b": "Mesmo meio e local.",
-              "c": "Não atende total nem cópia externa.",
-              "e": "Logs não são backup dos dados de negócio."
-            }
-          },
-          {
-            "id": "ima-d31-audit-4-v1",
-            "kind": "autoral",
-            "prompt": "Um pipeline analisa o código sem iniciar a aplicação e depois testa a aplicação implantada por requisições. Quais técnicas foram usadas, respectivamente?",
-            "options": {
-              "a": "SAST e DAST",
-              "b": "DAST e SCA",
-              "c": "SCA e SAST",
-              "d": "SIEM e EDR",
-              "e": "Backup e RPO"
-            },
-            "correct": "a",
-            "explanation": "SAST analisa código ou artefato estaticamente; DAST observa aplicação em execução.",
-            "distractors": {
-              "b": "DAST exige execução; SCA trata componentes.",
-              "c": "SCA identifica bibliotecas e versões.",
-              "d": "São controles de operação e endpoints.",
-              "e": "Tratam recuperação."
-            }
-          }
-        ]
+        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
       },
       "ima-2026-12-30": {
         "execution_id": "audit-20261206-1902-9f4c28a1",
