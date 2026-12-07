@@ -49,7 +49,7 @@ a{color:var(--aqua)} button,input,textarea{font:inherit} button{cursor:pointer} 
 .sub-link{display:flex;align-items:flex-start;gap:7px;padding:6px 5px;font-size:11px;line-height:1.35;color:var(--muted);text-decoration:none;border-radius:7px;scroll-margin-top:100px}
 .sub-link:hover,.sub-link:focus-visible{background:var(--panel2);color:var(--ink)}
 .sub-link.is-read{color:var(--green)}
-.nav-dot{min-width:12px;color:var(--soft)}.sub-link.is-read .nav-dot{color:var(--green)}
+.nav-dot{min-width:12px;color:var(--soft)}.ce-index-current .nav-dot{color:#d9f9f6}.sub-link.is-read .nav-dot{color:var(--green)}
 .module-nav-count{margin-left:auto;color:var(--soft);font-size:10px;white-space:nowrap;flex:none}
 .side-link.done .module-nav-count{color:var(--green)}
 .step-index a{display:inline-flex;align-items:center;gap:7px}.step-index-state{font-size:11px;color:var(--soft)}
@@ -135,7 +135,7 @@ a{color:var(--aqua)} button,input,textarea{font:inherit} button{cursor:pointer} 
 <link rel="stylesheet" href="../assets/lesson-unified.css?v=eab71719dabb">
 <script src="../assets/lesson-unified.js?v=686f2546a557" defer></script>
 <script src="../assets/reader-focus.js?v=20261120introfix2" defer></script>
-<link rel="stylesheet" href="../assets/diagramas-mobile.css?v=20261207a"><script src="../assets/diagramas-mobile.js?v=20261207b" defer></script><style>
+<link rel="stylesheet" href="../assets/diagramas-mobile.css?v=20261207a"><script src="../assets/diagramas-mobile.js?v=20261207c" defer></script><style>
 /* The UML symbols themselves remain visible at a readable scale. */
 .uml-symbol-card .ce-uml-narrow{display:none}
 @media screen and (max-width:650px){
@@ -202,7 +202,7 @@ a{color:var(--aqua)} button,input,textarea{font:inherit} button{cursor:pointer} 
 <rect class="uml-state" x="248" y="59" width="125" height="58" rx="15"/><text x="311" y="93" text-anchor="middle">Atribuída</text>
 <path class="uml-transition" marker-end="url(#uml-state-26-arrow)" d="M373 88 H419"/><text x="396" y="75" text-anchor="middle" style="font-size:11px">iniciar</text>
 <rect class="uml-state" x="421" y="59" width="125" height="58" rx="15"/><text x="484" y="93" text-anchor="middle">Em execução</text>
-<path class="uml-transition" marker-end="url(#uml-state-26-arrow)" d="M546 88 H588"/><text x="566" y="75" text-anchor="middle" style="font-size:11px">finalizar</text>
+<path class="uml-transition" marker-end="url(#uml-state-26-arrow)" d="M546 88 H588"/><text x="566" y="48" text-anchor="middle" style="font-size:11px">finalizar</text>
 <rect class="uml-state" x="590" y="59" width="123" height="58" rx="15"/><text x="651" y="93" text-anchor="middle">Encerrada</text>
 <path class="uml-transition" marker-end="url(#uml-state-26-arrow)" d="M713 88 H729"/>
 <circle cx="742" cy="88" r="12" class="uml-state"/><circle cx="742" cy="88" r="7" fill="var(--aqua)"/>

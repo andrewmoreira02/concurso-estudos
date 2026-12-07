@@ -251,6 +251,26 @@ try {
         if(file==='aulas/rlm.html'){
           const chart=await page.locator('#interestChart').evaluate(n=>({view:n.viewBox.baseVal.width,render:n.getBoundingClientRect().width}));
           check(width<=650?chart.view<=chart.render+2:chart.view===650,file+' gráfico interativo sem ajuste da escala');
+          // Não basta a caixa externa do SVG: verificar texto interno em todos os extremos do simulador.
+          const cases=await page.evaluate(()=>{
+            const controls=['pctBase','pctRate','pctType'].map(id=>document.getElementById(id)),original=controls.map(n=>n.value),result=[];
+            const render=()=>controls[2].dispatchEvent(new Event('input',{bubbles:true}));
+            try{
+              for(const base of [100,1000,5000])for(const rate of [0,20,80])for(const type of ['up','down']){
+                [base,rate,type].forEach((v,i)=>controls[i].value=String(v));render();
+                const svg=document.getElementById('pctSvg'),v=svg.viewBox.baseVal,r=svg.getBoundingClientRect();
+                const labels=[...svg.querySelectorAll('text')].map(n=>{
+                  const b=n.getBBox(),q=n.getBoundingClientRect();
+                  return {text:n.textContent,inside:b.x>=v.x-.25&&b.y>=v.y-.25&&b.x+b.width<=v.x+v.width+.25&&b.y+b.height<=v.y+v.height+.25&&q.left>=r.left-.5&&q.right<=r.right+.5};
+                });
+                const after=base*(1+(type==='up'?1:-1)*rate/100);
+                const fmt=n=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(n);
+                result.push({base,rate,type,labels,correct:labels.length===2&&labels[0].text==='Antes · '+fmt(base)&&labels[1].text==='Depois · '+fmt(after)});
+              }
+            }finally{original.forEach((v,i)=>controls[i].value=v);render();}
+            return result;
+          });
+          for(const c of cases)check(c.correct&&c.labels.every(n=>n.inside),'RLM: rótulos do gráfico percentual incorretos/cortados em '+width+'px '+JSON.stringify(c));
         }
       }
       if(file==='aulas/rlm.html'&&width>=1280){
