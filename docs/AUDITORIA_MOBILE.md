@@ -1172,3 +1172,246 @@ Revisão de conteúdo: `f670623c23043457dafb81c82b9b736992243b4a`. Cinco largura
 
 Dependências dinâmicas: todos os dados e fontes de conteúdo pertencem à revisão indicada; em particular `dados/microaulas-ima.json` (`63a0ab17f11c595d2eea3f77c92d931e7b5d0410`) e `dados/questoes-ima-micro.json` (`6321e92b55941535c9581730a1432900540ec53a`). O manifesto completo de cada teste permanece nos ZIPs da execução 47894517390.
 
+## Aceite final da matriz completa — 07/12/2026
+
+Revisão testada: `a7a1440af94875f8c951a4197f86278d4f088619`. Este registro substitui o aceite anterior para os mesmos arquivos e mantém seu histórico. [Matriz consolidada 47914993258](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47914993258): seis shards e consolidação concluídos com sucesso, 128 HTMLs distintos, 180 URLs e estados, 1.080 análises geométricas, 6.053 verificações, zero overflow interno/externo, 2.274 PNGs. ZIP consolidado 16102823511 extraído e CRC conferido, SHA256 `4de2655c7385dce3aaa27840930e6641abbf521591466348d1c8072074aff951`. Manifesto JSON por URL, viewport, arquivo e dependências dentro do ZIP.
+
+| Largura (px) | URLs | PNGs | Overflow |
+|---:|---:|---:|---:|
+| 320 | 180 | 580 | 0 |
+| 360 | 180 | 180 | 0 |
+| 390 | 180 | 580 | 0 |
+| 430 | 180 | 180 | 0 |
+| 768 | 180 | 180 | 0 |
+| 1280 | 180 | 574 | 0 |
+
+Correções adicionais: em `61dffc5`, rótulo Fora dos dois no Venn da RLM reposicionado, nó Vermelha alargado, linha da média com contorno contrastante; em `5bc5ef3`, barra de leitura opaca e cache de 121 HTMLs atualizado, eliminando 56 alertas repetidos do texto da barra; em `a7a1440`, captura de componentes RLM altos por faixas na viewport original (69 imagens em cada uma das larguras 320 e 390, com checagem de geometria e restauração de overlays). Falhas de captura anteriores resolvidas, sem remover conteúdo nem suprimir a validação geométrica ou axe. Revisão visual de pranchas e componentes, figuras RLM corrigidas e barra opaca conferidas. CASAN 1.1 já inspecionado integralmente nas duas larguras críticas. Não houve alteração de estados pessoais, IDs de leitura ou contadores de aulas.
+
+Acessibilidade: 360 análises axe (320 e 1280), zero violações automatizadas. Permanecem 135 nós inconclusivos de contraste a 320 e 414 a 1280, concentrados em SVG, símbolos, sobreposições e textos curtos; não são violações confirmadas nem foram descartados. Revisão agrupada e checagens de pares de cores realizadas (ex.: barra 12,76:1, nó Vermelha 7,03:1, nó Azul 6,33:1). Não houve inspeção individual exaustiva de todos os 549 nós nem teste com leitor de tela ou dispositivo físico; não constitui certificação WCAG integral. A limitação de navegação local não impediu o teste em Chromium no CI e a análise de PNGs.
+
+Regressões aprovadas: navegação 47914993030, geradores 47914993261, questionários 47914523729, IMA 32–34 47914523618, RLM 47914523556, código público 47914523510. [Deploy 47915063856](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47915063856) concluído com sucesso, artefato Pages 16101318018: 128 HTMLs e 31 dependências diretas CSS/JS comparadas com o manifesto de teste por blob SHA, zero divergências. Revisão publicada `fde37ee0b237c6c720c3521bc5b54b07867adf64` (mesma interface testada). Aceite da issue #2 restrito aos critérios de responsividade, captura, regressão e publicação, não à certificação integral de acessibilidade.
+
+### Inventário final por URL e revisão
+
+Data 07/12/2026; resoluções 320/360/390/430/768/1280; cada linha verificada por CI 47914993258; grupos e componentes suspeitos conforme histórico acima, com hashes atualizados. Alteração posterior no HTML ou em dependência relevante exige revalidação.
+
+| URL | SHA do HTML | Grupo | Componentes examinados | Estado |
+|---|---|---:|---|---|
+| `aulas.html` | `f009ad28fbf96c924873292897432c41c9d6da48` | 1 | Catálogo: navegação, cartões, filtros | Verificado (6 larguras) |
+| `aulas/administracao-publica-ima.html` | `d029e67d9227b77d6e816db345ce267a6c65dea6` | 2 | Aulas legais: diagramas e índice | Verificado (6 larguras) |
+| `aulas/algoritmos-oo.html` | `fee7f6872ff00bf87db6a0514dd61a1aa8dd99c1` | 3 | TI legada: diagramas, tabelas, código | Verificado (6 larguras) |
+| `aulas/banco-dados.html` | `2e7ac37413e748390b49a634d4a9b6bd0f094585` | 3 | TI legada: diagramas, tabelas, código | Verificado (6 larguras) |
+| `aulas/engenharia-qualidade.html` | `6f1798d3c3e06ce4e8d2bfe8bbe69a9caf61e759` | 4 | Engenharia: UML vertical e tabelas | Verificado (6 larguras) |
+| `aulas/ima-2026-11-24.html` | `5becfc82912470d3028d051530fa0d9bdc5d1b6c` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-11-25.html` | `4407b0b922969cef51bb70be15b1b9dd40f44d40` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-11-26.html` | `0139e8c892820107382b6cfc0cbcebc834e34c2d` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-11-27.html` | `8e2443bd5b4b5374b3ae6a05bc5b4714bc866baf` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-11-28.html` | `3a586e189aed96d281e99c160c0edb6e488dc378` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-11-29.html` | `c035debdfa24a6f1d6ad23f67c7d10ca32f0171e` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-07.html` | `054a194145dbaceb7315cad7bb8ec640d810138c` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-08.html` | `a69849a686742b40dad9a1278a85596c1407db77` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-09.html` | `b84c17f07db3b7f0c708e0fcf5b2a9256a64ad0d` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-10.html` | `55a6ece386494297ef5b221733c321402d294aaa` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-11.html` | `5082cb8c72df7a08cadc28b793b9b9d73b8fc23f` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-12.html` | `ce19c064c937c20f1016b1737326caf700b0cea7` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-14.html` | `d24be0f9669aa4f288137c3c5a27c1402474dd05` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-15.html` | `7390489ce63cb99fc0c75f97c7c9ea11fe0c78a7` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-16.html` | `c58e0e9d120b5732561bdd6fc5aa1762ec3393ce` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-17.html` | `0c2324c816028cd39c1343d1f49cc6129a469268` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-18.html` | `6755d49124cc25934c97279da40276a5be54d00f` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-19.html` | `20ebeda78d0122d7bcb4d48400e1facea36f8fdc` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-21.html` | `50ba46393c62cd60ac9f0a16065e29bcca4a2e7c` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-22.html` | `81d0dad254365cdaf38519474f936792b4350a0d` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-23.html` | `31d881720facb4d2a0dc651653217bb2e96cd326` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-24.html` | `ddebd508f9b5bba1bdc360a1c22b02ecda7d3b49` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-26.html` | `5ef7901c662dbbdefe90b8a0beeeb8917f8814c7` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-28.html` | `ea58a1906f76fb2074e39712aa9d3b2d8c7499a0` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-29.html` | `edf063d5329231516f37404315a278ea796da3f2` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-30.html` | `e5a44329b6de1029443367592b14c2f073ca9034` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2026-12-31.html` | `509152f2d9501c944b5ce5eb22ba2c99d53e3b58` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-02.html` | `de2feb702f6db6a021b6fa6d5048b1859a33169b` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-04.html` | `8a4b577d8533668e8d0e0e19ef98d98e18ace714` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-05.html` | `41e47dc74ccbafea2a6ca060cab3a24c4ba8c677` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-06.html` | `6c9fa8ec47753926c2f435bdd27c566edd4dd902` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-07.html` | `76763ae4cc5b7dd55e0b150acdbc01b9c49618c0` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-08.html` | `f8bd989342d864d114ee25470faea382232bac1a` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-09.html` | `4beeacaed2a1a615115cda3038603410805e3271` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-11.html` | `68208dbf18599171184f86e798676a0e1c0f9edc` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-12.html` | `27d91b0a64caad6328329f402bf61e802eba08b4` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-13.html` | `c7485504d7e8de32f75fa464fba9b988425e178c` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-14.html` | `7258d693fb08920b7dd7c100167e32ae500c7a6a` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-15.html` | `1cc9564affb8d7e35b3abed65a230489808459be` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-16.html` | `b6573c849e9d3b546eab967cd0f03375e791fc8a` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-18.html` | `d8211fded01a73d1851a9cedabf112ca9f99abf8` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-19.html` | `eb93f3de3f29db9cba0a4e2c902efd66f502062f` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-20.html` | `39e1d7873b637a24eb96193fb72e8c0e8334263c` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-21.html` | `348983064f409ebbc07428a01f97987cac30e9ec` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-22.html` | `7cde0e8e7a8c3ced9f16bed250faa1ac3e4741f6` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-23.html` | `70ca8e603f366551b8fbe3f33afbeb087cb82a00` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/ima-2027-01-25.html` | `c800a7badf2f7e459e4908623e49a1ce8de08ab7` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/legislacao-ambiental-ima.html` | `42433032df28771c3674493a6b1298c1f2529e76` | 2 | Aulas legais: diagramas e índice | Verificado (6 larguras) |
+| `aulas/legislacao-casan-20-11.html` | `f28ffb189a76f6f3b85ada45b5a5c347a9c682b0` | 6 | CASAN 1.1: quatro cartões verticais e competências | Verificado (6 larguras) |
+| `aulas/microaula-ima.html` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; ausência de parâmetro tratada | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=__invalida__` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; parâmetro inválido tratado | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-1-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-1-2` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-1-3` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-2-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-2-2` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-2-3` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-3-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-3-2` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-adm-3-3` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/administracao-publica-ima.html` (`09b74df667340a50c7f247d6374154083bc7c12c`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-alg-1-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/algoritmos-oo.html` (`7f5af39ef65c5e6022bb352cc5f759ce1844785b`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-alg-2-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/algoritmos-oo.html` (`7f5af39ef65c5e6022bb352cc5f759ce1844785b`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-bd-1-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/banco-dados.html` (`a7b77dd04dff9d75353bfc23f9defda3fccf9459`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-bd-2-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/banco-dados.html` (`a7b77dd04dff9d75353bfc23f9defda3fccf9459`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-bd-3-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/banco-dados.html` (`a7b77dd04dff9d75353bfc23f9defda3fccf9459`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-1-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-1-2` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-1-3` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-2-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-2-2` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-2-3` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-3-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-3-2` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-la-3-3` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/legislacao-ambiental-ima.html` (`664ddec3033368a1b64f50c6130abd181e1f40d1`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-seg-1-2` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/seguranca.html` (`eed4044b3f61c2817f0a95a193846ce65252ed60`) | Verificado (6 larguras) |
+| `aulas/microaula-ima.html?u=ima-seg-2-1` | `6c7e4c7785500a6d1774f661e46eead0244fb498` | 7 | Microaulas: estados vazios, diagrama e navegação; fonte `aulas/seguranca.html` (`eed4044b3f61c2817f0a95a193846ce65252ed60`) | Verificado (6 larguras) |
+| `aulas/portugues-casan-19-11.html` | `fa6186564715721e7590c3ea9ad76fb44e0f8c2d` | 8 | Português/RLM: tabelas, fórmulas, gráficos e contraste | Verificado (6 larguras) |
+| `aulas/questoes-algoritmos-casan.html` | `2b62dec0b7106b72e77d20c152dd85803230c0dd` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-banco-dados-casan.html` | `3e57c038324165421d7ae3423316da355e92d626` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-casan-21-11.html` | `0aeebf868f219632375a35960bbd63dd05b4b873` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-engenharia-casan.html` | `bea6ba0eddc385cc9e870a6a120eeeb46d023491` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-extra-fundamentos-casan.html` | `3a7ee8def26f4f094ac8eacf278451a012743730` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-extra-lacunas-casan.html` | `ff30552b385e5691c29ded13a7afaa3035fdc81d` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-extra-processos-casan.html` | `5ad9da6f5357ff54949074f0c5b7af422f422aca` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-extra-revisao-casan.html` | `5bacab78bd8a85de8f57c40d1c3a5d8378d3bf13` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-extra-web-legado-casan.html` | `f67aca07fbfb7be1610ba864bf5beabd9c178326` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-11-24.html` | `3ecba438c9e5ebe9138d0e5a45e7c03dcb2e48b6` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-11-25.html` | `b8a5eb3dd998a37805cf6a1295732e7fe3be8ede` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-11-26.html` | `e33a031dafddf93c92bc972ff6139382a84e965a` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-11-27.html` | `18b4cc744c72bb10f65c98013ee42d64abb0ba76` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-11-28.html` | `7d52ed8525ec7de6299d1218af2403b6c15a4fdd` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-11-29.html` | `6a4a636b45a8e02b94d3b3c9704e67571f095cd9` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-07.html` | `a7d36c0dec18c174d2c292d8b7f52afc726ecb10` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-08.html` | `b74f4f04d227c566659a927315b715d0115bcffb` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-09.html` | `1a86ff1d8178b265fd650a7008747b894e5179f8` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-10.html` | `273da484ee0d8c89bffb5216677651ca7336f930` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-11.html` | `be7289500bc12010a7c586c892c79a62dcd3896e` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-12.html` | `bc61e5c289a027b95e4b9a4189ae70e276479021` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-14.html` | `51f03b429a7705467ea08cb1ca976c62f8f88f82` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-15.html` | `e9657c111fa87855319a06cc67f6b747c824209c` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-16.html` | `db6b1f9ffccb8e666ded43247986dfd795876904` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-17.html` | `5efce95a1b9748458be00a5ea32f87c0164ae771` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-18.html` | `262ecee2e0970b9f9b377541d7f5881e7a33ba82` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-19.html` | `62b854fdefa300953ce035b4bb7941bc687dcb64` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-21.html` | `e0a26adefc8405feac6dcaa4149c5d08ffca3626` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-22.html` | `d10761087ac17313d79169febe035314b9753fc3` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-23.html` | `60cc8a8bcfacb261e822c70fb7604d4f64910c45` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-24.html` | `962d5743e7b76bcba46594f5195886c2addf27fb` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-26.html` | `5ac24a39b05e606fcf57a2daf726efbe710545b6` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-28.html` | `6ca80e272f6716cf66ea0bddc0ae278302c3575e` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-29.html` | `0a61b765b537ae9fa9ac6aee4a1480056ab65876` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-30.html` | `348f709c9c02bda11125975ebf920df6a2365506` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2026-12-31.html` | `05e70530d436434b3c17f4f19f394083938d0d4b` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-02.html` | `20d09833914c8fb28ab8c5df4e0752a0442a5fa6` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-04.html` | `6c1f38967a49c0f3144dadf225212062f8b0de0e` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-05.html` | `cc51d5ceb4f48f7cf2019b55897b639377a1be10` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-06.html` | `2e2de4d5296d785e470d031134cb3706aed1bbf8` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-07.html` | `b978fb94f8d3d54f71d2b43478902534046e6c7f` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-08.html` | `37518ce7832ccee02b394370687f84e28cf25ef7` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-09.html` | `19c13b08bca9af4cb81dc0337f1f436eca4aa3d5` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-11.html` | `3c26ba212707fe6bc10d21189cdd98735a833f9f` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-12.html` | `61bc5d4283e515f9146d041c3ea8edc8f046bf2c` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-13.html` | `f73194c7c8f708e2d04072dc163cde248d59ba55` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-14.html` | `0d632a93085d4b50efcbc79ff6cf83a6a3c1b0fa` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-15.html` | `8b85bd3c21eec9c9630468e1d7a463328f402d42` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-16.html` | `f800d76ff6bb9f7a62591a450da1ce098cd021d1` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-18.html` | `4edaf7bef2c9d5ac1027e5cb391d3b9ed6611915` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-19.html` | `047247dd8ebccf3dffe753a392ac5f372673d8b3` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-20.html` | `b1ae4ccbbb2412981a2026041ffc7aedf246f4ac` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-21.html` | `3f435d39e84373d02c38982c98f6dc38cfc61ba6` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-22.html` | `2d3cc9827442af8886ebd0a9e335b3689e60751f` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-23.html` | `f54214c388e10da9b195638d7e1faaf2233d8f6f` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-2027-01-25.html` | `064b15e69ca2a98e2b4c554a48854429206cbaed` | 10 | Questionários diários: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-ima-especificas.html` | `e15630c69d0017c0bfac1177c67a59aa3674d82a` | 11 | Questionários específicos: alternativas, feedback | Verificado (6 larguras) |
+| `aulas/questoes-ima.html` | `7542f1ea8d0e72a734bd02c8282ddea92509b56c` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-legislacao-atualidades-casan.html` | `f20ee16eeae30b46f5a0ad42fe4555e1547893ab` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação; ausência de parâmetro tratada | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=__invalida__` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação; parâmetro inválido tratado | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-1-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-2-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-adm-3-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-alg-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-alg-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-bd-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-bd-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-bd-3-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-1-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-2-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-la-3-3` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-seg-1-2` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-micro-ima.html?u=ima-seg-2-1` | `1c8e74b12e0d0c2f73cab70f6031570e489e7e47` | 12 | Microquizzes: estados vazios e navegação | Verificado (6 larguras) |
+| `aulas/questoes-portugues-casan.html` | `e09d0d3559f700e469cd939cb99bf9fdeb67c16f` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-rlm-casan.html` | `d18366046f5d4269c60205cec3df15e6ab53f06c` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/questoes-seguranca-casan.html` | `c520a4ffa233b5aef6f4d8d39194d7a391b386ee` | 9 | Questionários legados: alternativas, feedback, controles | Verificado (6 larguras) |
+| `aulas/revisao-casan-ima.html` | `36839bf09bde69cb60592680c0861ff59d850f11` | 5 | Aula diária/revisão: índice, componentes, exemplos | Verificado (6 larguras) |
+| `aulas/rlm.html` | `0c5d49f95efb94c09c1f44f940404b6936c004e9` | 8 | Português/RLM: tabelas, fórmulas, gráficos e contraste | Verificado (6 larguras) |
+| `aulas/seguranca.html` | `e3c53983c2936f545ef8df171c28273b98af5d8e` | 3 | TI legada: diagramas, tabelas, código | Verificado (6 larguras) |
+| `conta.html` | `a6c72be88416067c3a9da90e1f8e74b3d543dc6b` | 13 | Conta: formulários e layout | Verificado (6 larguras) |
+| `index.html` | `05fafae19042b1f902e5cd1c9ad77e34b844579c` | 14 | Painel: navegação, cartões, agenda | Verificado (6 larguras) |
+| `planejamento.html` | `56cd4a1a9c4840e836be83f61e1d30233f327f55` | 15 | Planejamento: agenda, tabelas e cartões | Verificado (6 larguras) |
+| `progresso.html` | `ec7aa2337549b9e85ae1fc2a45355658b2a53dee` | 16 | Redirecionamento: destino e layout | Verificado (6 larguras) |
+| `revisao-casan-ima.html` | `c4b63d968cd3e21e5b48d1a0442eebf717b16595` | 17 | Revisão legada: navegação | Verificado (6 larguras) |
+| `revisoes.html` | `64501ba58a43800bb801e21ffbe565469004a5bb` | 18 | Revisões: cartões, alternativas, feedback | Verificado (6 larguras) |
+
+### Dependências diretas atualizadas
+
+Grupos G1–G18 definidos no inventário anterior; o manifesto JSON preserva dependências por URL.
+
+| Arquivo | SHA |
+|---|---|
+| `assets/adaptive.css` | `1bbe43f074c8eb2c58cff2721f48498041e2554b` |
+| `assets/adaptive.js` | `5748e8b193b956c15fec39524aedd8a89de922c1` |
+| `assets/auditoria-aulas.js` | `51c07a710b8cc9edd0995c56bf98e21798e835b8` |
+| `assets/cobertura-casan.js` | `5b3c28d1f7b4168460b48580d55bfcef5bcdbec9` |
+| `assets/cobertura-ima.js` | `a885fa29cb8c04295498f6da13b97ee338ebafb4` |
+| `assets/cobranca-dados.js` | `9a44a648c77707bc5a9e99a5b24d3638b5aed70b` |
+| `assets/componentes-didaticos.css` | `07ee79ac4e4b8d0b4d5e7c7523a093f65fd64443` |
+| `assets/curriculum-study.js` | `ff31c16d62c574bbf99bca1185429a9feeb6583d` |
+| `assets/diagramas-mobile.css` | `c79c59218f500c507964b7a3cfbc11dee0eed2f9` |
+| `assets/diagramas-mobile.js` | `c9c8c52d09553e16ddd933296516b6b87bf7e707` |
+| `assets/edital-pace.css` | `7ee762a94b5bd58f5becef17e4ee9e465ce9fe6e` |
+| `assets/edital-pace.js` | `84d13a308c7e24257085a1296327a7c31a20fd71` |
+| `assets/ima-micro-next.js` | `d59a81ef1a3c531644a5d6ed94253cd13fd40f9e` |
+| `assets/ima-micro.js` | `e42f93fe9d3aee34b535b02489dfcaec7ea7d432` |
+| `assets/ima-study-cycle.js` | `7961f41d191b61f18e0e38e283361448efd0c36b` |
+| `assets/lesson-end-reading.js` | `515ee9aacde0faff7e18c92de3695f846771f9ef` |
+| `assets/lesson-enhancements.css` | `9cf1cc316a5e00818edb5f09a9a61c9bcac50f6f` |
+| `assets/lesson-unified.css` | `eab71719dabb3330362d78def8940483cc2b9f3c` |
+| `assets/lesson-unified.js` | `686f2546a557a0fa04eba3eb5fd32264ae87ad86` |
+| `assets/new-lesson.css` | `753d9fc97a7d488c47e814194ecc2a3f1300922c` |
+| `assets/new-lesson.js` | `ddc386bbabac98a89b3ebe18690012ee05237d7e` |
+| `assets/planner.css` | `6c923eb4276e3e2dd6fb1315ab86230e98b9950a` |
+| `assets/planner.js` | `08e4d0d9a1bdd17fd8179e476f1151bd199e514a` |
+| `assets/practice-auto.css` | `2aed520bac0604a1d0144c8ba0708306d1062dac` |
+| `assets/practice-auto.js` | `3407363b93df34568e680c64df78c2d1a7956ee8` |
+| `assets/quiz.js` | `994bffaf6f70bb0bdb0cc418ee7483c327532dff` |
+| `assets/reader-focus.js` | `14dadf68a1e9fb1c57ff64fa3682388f0c73f7a4` |
+| `assets/site.css` | `340de94845d3a6ba94adc5dbe804832137ef65c1` |
+| `assets/site.js` | `9dd95284981c05083f7507ac2632657d34966bb3` |
+| `assets/sync-config.js` | `50d2802a7cbc7f0de652aef6745a5e93966f655f` |
+| `assets/sync.js` | `6732d85b0ea9c149eca7649e8a445da1e2d3148f` |
