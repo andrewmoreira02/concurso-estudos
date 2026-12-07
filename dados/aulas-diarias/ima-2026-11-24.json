@@ -78,6 +78,13 @@
               "paragraphs": [
                 "Para a busca binária clássica, um limite no pior caso é piso(log₂ n)+1 comparações de elementos. É um limite, não o número de comparações em toda execução."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Distinguir limite assintótico e contagem exata: em 1.024 elementos, a busca binária clássica pode fazer 11 sondagens no pior caso, embora log₂(1.024)=10. Em vetor, acesso pelo índice custa O(1); em lista ligada, chegar ao meio pode custar O(n)."
+              ]
             }
           ],
           "legacy_source": {
@@ -177,6 +184,13 @@
               "explanation": [
                 "A ordem de remoção distingue as estruturas."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Em vetor dinâmico, inserir ao fim costuma custar O(1) amortizado; realocações isoladas custam O(n). Em lista ligada, inserir depois de nó já localizado pode custar O(1); localizar o nó pode custar O(n)."
+              ]
             }
           ],
           "legacy_source": {
@@ -228,6 +242,13 @@
                 "Na volta: 1, 1, 2, 6, 24."
               ],
               "conclusion": "O resultado é 24; cada chamada ocupa espaço na pilha."
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "A recursão linear que reduz n em uma unidade faz n+1 chamadas incluindo o caso-base n=0; sua pilha costuma crescer O(n). Uma implementação iterativa equivalente pode usar O(1) espaço auxiliar. Não suponha otimização de cauda."
+              ]
             }
           ],
           "legacy_source": {
@@ -303,6 +324,13 @@
               "explanation": [
                 "Losango preenchido fica no todo; a parte integra sua composição."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Encapsulamento é mais que campos privados: um método setter sem validação pode permitir estado inválido. Composição UML exige propriedade forte; possuir uma referência não basta para concluir composição."
+              ]
             }
           ],
           "legacy_source": {
@@ -352,6 +380,13 @@
               "type": "text",
               "paragraphs": [
                 "Sobrecarga é resolvida pelos tipos estáticos em Java; métodos de instância sobrescritos usam despacho dinâmico."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Em Java, com métodos f(Object) e f(String), uma variável Object x = \"a\" seleciona f(Object) por sobrecarga. Se o método escolhido estiver sobrescrito no tipo concreto do receptor, a implementação é determinada em execução."
               ]
             }
           ],
@@ -431,6 +466,13 @@
               "type": "text",
               "paragraphs": [
                 "Fechamento: reconstrua os conceitos e os exemplos de memória, confira as lacunas e abra as questões separadas. Extensão opcional: aprofundar dificuldades, sem preencher tempo artificialmente."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "DIP não se confunde com injeção de dependência: DIP orienta dependências para abstrações; injeção é uma técnica de fornecer colaboradores. LSP exige preservar o contrato observável, inclusive pré e pós-condições."
               ]
             }
           ],

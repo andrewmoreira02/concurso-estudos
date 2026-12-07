@@ -83,7 +83,7 @@
         "d": "Consistência eventual"
       },
       "correct": "a",
-      "explanation": "Atomicidade exige que as alterações da transação sejam indivisíveis: tudo ou nada.",
+      "explanation": "Atomicidade exige que as alterações da transação sejam indivisíveis: tudo ou nada. Durabilidade protege o resultado após confirmação; isolamento regula interações concorrentes. Consistência eventual é outro conceito.",
       "distractors": {
         "b": "Durabilidade é persistência após confirmação.",
         "c": "Isolamento limita interferência.",
@@ -202,6 +202,55 @@
         "role": "Auditor Fiscal de Tributos Municipais — TI",
         "year": 2025,
         "question": "Bloco 2, questão 68",
+        "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
+      }
+    },
+    {
+      "id": "ima-bd-audit2-d25-1-v1",
+      "kind": "autoral",
+      "prompt": "Uma consulta deve listar todos os clientes, inclusive os que não possuem pedidos aprovados. Qual condição preserva os clientes sem correspondência?",
+      "options": {
+        "a": "INNER JOIN Pedido p ON p.cliente_id=c.id",
+        "b": "LEFT JOIN Pedido p ON p.cliente_id=c.id WHERE p.status='aprovado'",
+        "c": "LEFT JOIN Pedido p ON p.cliente_id=c.id AND p.status='aprovado'",
+        "d": "CROSS JOIN Pedido p",
+        "e": "LEFT JOIN Pedido p ON p.cliente_id=c.id WHERE p.id IS NOT NULL"
+      },
+      "correct": "c",
+      "explanation": "O filtro no ON limita os pares correspondentes; LEFT JOIN mantém o cliente sem par com colunas de p nulas.",
+      "distractors": {
+        "a": "INNER JOIN elimina clientes sem par.",
+        "b": "WHERE rejeita a linha com p.status nulo.",
+        "d": "CROSS JOIN forma produto cartesiano.",
+        "e": "WHERE elimina precisamente linhas sem par."
+      }
+    },
+    {
+      "id": "ima-bd-furb25-q67-audit2-v1",
+      "kind": "adaptada",
+      "prompt": "Em um SGBD configurado para commits duráveis, uma queda de energia ocorre depois de confirmar uma transação e antes de gravar todas as páginas alteradas. Qual mecanismo permite recuperar alterações confirmadas?",
+      "options": {
+        "a": "Apenas o índice secundário",
+        "b": "Apenas o otimizador de consultas",
+        "c": "Apenas a restrição UNIQUE",
+        "d": "Log de transações persistido e sistema de recuperação",
+        "e": "Apenas o bloqueio de leitura"
+      },
+      "correct": "d",
+      "explanation": "O log persistente (por exemplo, WAL) e o mecanismo de recuperação permitem refazer alterações confirmadas. A questão original da FURB, nº 67, tem gabarito D; este cenário é uma adaptação.",
+      "distractors": {
+        "a": "Índice acelera acesso e não substitui o log.",
+        "b": "Otimizador escolhe planos de consulta.",
+        "c": "UNIQUE trata integridade, não recuperação.",
+        "e": "Bloqueio controla concorrência, não persistência."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Prefeitura de Florianópolis",
+        "role": "Auditor Fiscal de Tributos Municipais — TI",
+        "year": 2025,
+        "question": "Bloco 2, questão 67",
         "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       }

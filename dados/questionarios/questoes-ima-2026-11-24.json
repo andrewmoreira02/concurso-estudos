@@ -39,7 +39,7 @@
         "d": "O(n)"
       },
       "correct": "c",
-      "explanation": "A cada passo, a busca binária elimina aproximadamente metade dos candidatos; sua complexidade é logarítmica.",
+      "explanation": "A cada passo, a busca binária elimina aproximadamente metade dos candidatos; sua complexidade é logarítmica. Para 1.024 elementos, a implementação clássica pode sondar 11 posições, não necessariamente 10; Big-O não é contagem exata.",
       "distractors": {
         "a": "Não há comparação de todos os pares.",
         "b": "O custo aumenta com n.",
@@ -197,6 +197,46 @@
         "b": "ISP trata de contratos pequenos e pertinentes.",
         "c": "LSP trata de substituibilidade comportamental.",
         "e": "OCP pode ser favorecido, mas a alteração descrita caracteriza diretamente DIP."
+      }
+    },
+    {
+      "id": "ima-alg-audit2-d24-1-v1",
+      "kind": "autoral",
+      "prompt": "Em um vetor ordenado de 1.024 elementos, usando busca binária clássica inclusiva e sondando um elemento por iteração, qual é o número máximo de sondagens?",
+      "options": {
+        "a": "10",
+        "b": "11",
+        "c": "512",
+        "d": "1.024",
+        "e": "1"
+      },
+      "correct": "b",
+      "explanation": "O pior caso reduz a região de 1.024 para 512, 256, ..., 2 e 1; há 11 sondagens. A ordem continua O(log n).",
+      "distractors": {
+        "a": "Confunde log₂(n) com a contagem exata nesse algoritmo.",
+        "c": "Não há varredura de metade do vetor.",
+        "d": "Corresponde ao pior caso da busca linear.",
+        "e": "O alvo pode não estar no primeiro meio."
+      }
+    },
+    {
+      "id": "ima-alg-audit2-d24-2-v1",
+      "kind": "autoral",
+      "prompt": "Um subtipo de Conta permite sacar apenas valores inferiores a 100, embora Conta prometa aceitar qualquer saque até o saldo disponível. Qual princípio é violado diretamente?",
+      "options": {
+        "a": "SRP",
+        "b": "OCP",
+        "c": "ISP",
+        "d": "LSP",
+        "e": "DIP"
+      },
+      "correct": "d",
+      "explanation": "O subtipo fortalece uma pré-condição e deixa de ser substituível pelo tipo-base conforme seu contrato.",
+      "distractors": {
+        "a": "Não se trata principalmente de razões para mudança.",
+        "b": "Extensibilidade não é a questão direta.",
+        "c": "Não se discutem interfaces excessivas.",
+        "e": "Não se discutem dependências de alto nível."
       }
     }
   ]

@@ -61,6 +61,13 @@
               "explanation": [
                 "Cada ordem pertence a um cliente; o cliente pode ter zero ou muitas ordens. A FK fica em Ordem de Serviço."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Cardinalidade mínima e máxima são distintas: 0..N significa que um cliente pode ter nenhum ou muitos pedidos; a FK NOT NULL no pedido exige um cliente para cada pedido. UNIQUE na FK restringiria a relação a no máximo um pedido por cliente."
+              ]
             }
           ],
           "legacy_source": {
@@ -112,6 +119,13 @@
                 "NULL pode ser admitido sem NOT NULL."
               ],
               "conclusion": "FK não implica obrigatoriedade."
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Em SQL, UNKNOWN não passa no WHERE, mas uma restrição CHECK aceita UNKNOWN em SGBDs usuais. Exemplo: CHECK (saldo >= 0) não impede saldo NULL; para obrigar preenchimento, combine NOT NULL. Uma PK composta torna não nulos todos os componentes."
+              ]
             }
           ],
           "legacy_source": {
@@ -184,6 +198,13 @@
               "type": "text",
               "paragraphs": [
                 "Dependências funcionais decorrem de regras do domínio. A decomposição deve permitir reconstrução por junção sem perda."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "3FN, formalmente: para toda dependência funcional não trivial X→A, X é superchave ou A é atributo primo (pertence a alguma chave candidata). O caso típico de prova é pedido→cliente→nome_cliente; separar Cliente reduz dependência transitiva."
               ]
             }
           ],
@@ -264,6 +285,13 @@
               ],
               "explanation": [
                 "O plano físico do otimizador pode diferir da ordem lógica."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "COUNT(*) inclui linhas com valores nulos, COUNT(coluna) exclui nulos, COUNT(DISTINCT coluna) conta valores distintos não nulos. WHERE filtra antes de agregar; HAVING pode usar agregações. Não presuma ordem sem ORDER BY."
               ]
             }
           ],
@@ -389,6 +417,13 @@
               "paragraphs": [
                 "INNER JOIN retorna as três primeiras linhas. WHERE sobre coluna direita que rejeite NULL pode eliminar as linhas sem correspondência."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "LEFT JOIN preserva linhas sem correspondência, mas uma condição sobre a tabela direita em WHERE pode eliminá-las. Para manter clientes sem pedidos aprovados, coloque o filtro de status na condição ON da junção."
+              ]
             }
           ],
           "legacy_source": {
@@ -461,6 +496,13 @@
               "type": "text",
               "paragraphs": [
                 "Fechamento: reconstrua os conceitos e os exemplos de memória, confira as lacunas e abra as questões separadas. Extensão opcional: aprofundar dificuldades, sem preencher tempo artificialmente."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Durabilidade: em SGBDs com WAL, registros de alteração são persistidos antes das páginas de dados correspondentes; recuperação refaz alterações confirmadas conforme a configuração de persistência. Isolamento trata visibilidade e concorrência, não substitui mecanismos de recuperação."
               ]
             }
           ],
