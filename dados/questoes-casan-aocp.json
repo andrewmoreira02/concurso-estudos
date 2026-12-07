@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-20",
+  "updated_at": "2026-12-07",
   "purpose": "13 adaptações didáticas para CASAN 404, vinculadas a itens verificáveis da prova AOCP Joinville 2025; não são transcrições e possuem gabaritos próprios.",
   "selection_note": "AOCP primeiro (mesma banca e cargo equivalente); conteúdo selecionado por afinidade com o edital CASAN. Questões 1,5,7,22 anuladas foram excluídas. Fonte de cada questão contém caderno e gabarito definitivo.",
   "questions": [
@@ -24,7 +24,7 @@
       },
       "correct": "c",
       "explanation": "Storytelling facilita expor o contexto e as necessidades dos envolvidos por meio de histórias. Não substitui a validação dos requisitos e a definição posterior de critérios de aceitação mensuráveis.",
-      "whyWrong": "Particionar banco de dados, refatorar código, cifrar dados e testar carga não são técnicas de elicitação narrativa de requisitos.",
+      "whyWrong": "A: Particionamento organiza armazenamento de dados, não elicitação. | B: Refatoração melhora estrutura interna do código, não captura histórias dos usuários. | D: Encriptação protege informação, não é técnica narrativa de requisitos. | E: Teste de carga mede comportamento sob volume.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -60,7 +60,7 @@
       },
       "correct": "e",
       "explanation": "Builder separa a sequência de construção da representação final de um objeto complexo. Observer trata notificações; Strategy troca algoritmos; Adapter compatibiliza interfaces.",
-      "whyWrong": "Observer notifica; Strategy intercambia algoritmos; Adapter adapta interfaces; Singleton controla instâncias. Apenas Builder descreve construção em etapas.",
+      "whyWrong": "A: Observer notifica dependentes sobre mudanças. | B: Strategy permite trocar algoritmos. | C: Adapter torna interfaces compatíveis. | D: Singleton controla a existência de uma instância.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -96,7 +96,7 @@
       },
       "correct": "c",
       "explanation": "A entidade fraca depende da entidade proprietária para sua identificação; a combinação do identificador do pedido com o discriminador do item pode identificá-la. Não se deve confundir existência física de uma linha com independência de chave.",
-      "whyWrong": "Uma entidade fraca possui atributos e depende de uma entidade identificadora. Não é relação unária nem atributo multivalorado.",
+      "whyWrong": "A: Entidade fraca pode ter atributos e discriminador próprio. | B: Entidade forte possui identificação independente. | D: Relação unária envolve um tipo de entidade consigo mesmo, não a dependência descrita. | E: Item é entidade com identificação dependente, não simples atributo multivalorado.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -132,7 +132,7 @@
       },
       "correct": "b",
       "explanation": "setor_nome depende de setor_id e este depende do identificador de funcionário. A tabela Setor retém sua própria chave; Funcionário passa a referenciá-la por chave estrangeira.",
-      "whyWrong": "Repetir setor_nome mantém dependência transitiva. Excluir chaves ou trocar tipos de coluna não resolve a normalização.",
+      "whyWrong": "A: Repetir setor_nome preserva a dependência transitiva. | C: Remover a chave compromete identificação, sem eliminar a dependência. | D: Trocar tipos não altera dependências funcionais. | E: Guardar apenas nome mantém redundância e pode perder identificação inequívoca do setor.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -168,7 +168,7 @@
       },
       "correct": "a",
       "explanation": "O atacante explora identidade falsa e urgência para obter segredos. Não informe credenciais nem código MFA; valide o canal pela aplicação oficial, não pelo link da mensagem.",
-      "whyWrong": "Compressão, balanceamento, firewall e assinatura digital não descrevem a fraude de identidade para obtenção de credenciais.",
+      "whyWrong": "B: Compressão reduz tamanho de dados; não é fraude por identidade falsa. | C: Balanceamento distribui carga entre recursos. | D: Firewall stateful acompanha estado de conexões. | E: Assinatura digital oferece verificação de integridade e origem, não o ataque descrito.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -204,7 +204,7 @@
       },
       "correct": "c",
       "explanation": "DSA é usado para assinatura, não para cifrar dados. A assinatura pode oferecer verificação de autenticidade e integridade no modelo adequado; confidencialidade requer mecanismo próprio de criptografia.",
-      "whyWrong": "Assinatura não é cifragem, não depende de expor chave privada para verificar, não dispensa proteção de chaves e não é compressão.",
+      "whyWrong": "A: Assinar não cifra o arquivo para sigilo. | B: A verificação usa a chave pública, não revela chave privada. | D: A proteção da chave privada continua fundamental. | E: DSA é algoritmo criptográfico de assinatura, não compressão.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -240,7 +240,7 @@
       },
       "correct": "d",
       "explanation": "Para n grande, domina o termo quadrático. O(n²) é limite superior, Ω(n²) é limite inferior e Θ(n²) descreve limite justo; termos de menor ordem e constantes são omitidos na notação assintótica.",
-      "whyWrong": "O termo 3n² domina o crescimento; crescimento linear, constante, cúbico inferior ou apenas constante contradizem a análise assintótica.",
+      "whyWrong": "A: O termo quadrático impede crescimento justo linear. | B: A função cresce com n, não é constante. | C: Não cresce pelo menos como n³; o termo dominante é n². | E: A constante 8 não domina para n grande.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -276,7 +276,7 @@
       },
       "correct": "a",
       "explanation": "Pilha usa LIFO: o último a entrar é o primeiro a sair. C foi inserido por último, depois B e A.",
-      "whyWrong": "Uma pilha é LIFO. Sequências que removem A ou B antes de C não correspondem ao último elemento inserido.",
+      "whyWrong": "B: A, B, C segue FIFO, não LIFO. | C: C deve sair antes de B. | D: A deve sair por último. | E: Depois de C, B deve sair antes de A.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -312,7 +312,7 @@
       },
       "correct": "a",
       "explanation": "O pronome relativo retoma “os técnicos”. Na oração “que analisaram os documentos”, são os técnicos que analisaram; portanto, “que” é sujeito de “analisaram”, enquanto “os documentos” é objeto direto.",
-      "whyWrong": "O pronome relativo substitui 'os técnicos' como sujeito de 'analisaram'. As outras opções trocam a função sintática ou negam a natureza do pronome.",
+      "whyWrong": "B: O pronome está na oração subordinada, não como objeto indireto de emitiram. | C: Não expressa circunstância temporal. | D: Que é pronome relativo com função sintática, não conjunção integrante. | E: Não atribui qualidade ao sujeito; exerce função de sujeito de analisaram.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -348,7 +348,7 @@
       },
       "correct": "c",
       "explanation": "As duas equipes realizaram atividades diferentes, colocadas em contraste. “Enquanto” também pode ser temporal em outros contextos: o sentido precisa ser decidido pelo conjunto da frase.",
-      "whyWrong": "'Enquanto' exprime contraste neste período. Não há conclusão, causalidade, finalidade nem hipótese condicional.",
+      "whyWrong": "A: Não há inferência conclusiva entre as ações. | B: Uma atividade não é apresentada como causa da outra. | D: A frase não indica objetivo ou propósito entre as ações. | E: Não há condição hipotética.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -384,7 +384,7 @@
       },
       "correct": "b",
       "explanation": "'Os relatórios' é objeto direto masculino plural e pode ser retomado por 'os'. A palavra negativa 'não' atrai o pronome átono: 'não os divulgaram'.",
-      "whyWrong": "A e E infringem a próclise após 'não'; C tem ordem inadequada; D usa 'lhes', pronome típico de objeto indireto, sem preservar o objeto direto original.",
+      "whyWrong": "A: Não atrai o pronome átono para antes do verbo; a ênclise está inadequada. | C: Lhes não substitui objeto direto e a posição de não está inadequada. | D: Lhes representa objeto indireto e não preserva os relatórios como objeto direto. | E: Não exige próclise; além disso, lhes não é o pronome do objeto direto original.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -420,7 +420,7 @@
       },
       "correct": "b",
       "explanation": "Multiplique médias pelos tamanhos: 10×8 + 5×6 = 110 pontos; a turma total reúne 15 pessoas. 110÷15 = 7,333… Não calcule (8+6)÷2, pois os grupos têm tamanhos diferentes.",
-      "whyWrong": "Média de grupos com tamanhos diferentes deve ponderar quantidades: 10×8 + 5×6 = 110, depois 110÷15.",
+      "whyWrong": "A: 6 é apenas a média do segundo grupo. | C: 7 é a média simples das duas médias, ignorando tamanhos diferentes. | D: 8 é apenas a média do primeiro grupo. | E: 9 excede ambas as médias, incompatível com média ponderada de pesos positivos.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
@@ -456,7 +456,7 @@
       },
       "correct": "d",
       "explanation": "A ordem não importa. C(6,3)=6!/(3!×3!)=720/36=20. Contar 6×5×4=120 sem dividir por 3! repetiria cada comissão seis vezes.",
-      "whyWrong": "A ordem dos três integrantes não importa. O resultado é uma combinação C(6,3)=20, não um arranjo 6×5×4.",
+      "whyWrong": "A: 6 não conta os subconjuntos de três integrantes. | B: 12 não é C(6,3). | C: 18 não resulta de 6!/(3!3!). | E: 120 conta arranjos ordenados, repetindo cada comissão 3! vezes.",
       "source": {
         "bank": "Instituto AOCP",
         "organizer": "Instituto AOCP",
