@@ -27,7 +27,7 @@
       "id": "ima-d37-q1"
     },
     {
-      "prompt": "Complete: 'Referiu-se ___ norma e começou ___ estudar.'",
+      "prompt": "Complete, considerando a norma específica já mencionada com artigo definido: 'Referiu-se ___ norma e começou ___ estudar.'",
       "options": {
         "a": "à / a",
         "b": "a / à",
@@ -36,7 +36,7 @@
         "e": "ao / à"
       },
       "correct": "a",
-      "explanation": "Referir-se a + artigo a; estudar é verbo, sem artigo.",
+      "explanation": "Referir-se exige preposição a; norma recebe artigo definido a. Antes de estudar não há artigo.",
       "distractors": {
         "b": "Primeiro admite crase, segundo não.",
         "c": "Antes de verbo não.",
@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d37-q4"
+    },
+    {
+      "id": "ima-audit-d37-1-v1",
+      "kind": "autoral",
+      "prompt": "Em 'Os técnicos que chegaram cedo assinaram a ata', que chegaram cedo é oração:",
+      "options": {
+        "a": "Adjetiva restritiva",
+        "b": "Adjetiva explicativa",
+        "c": "Adverbial causal",
+        "d": "Substantiva objetiva direta",
+        "e": "Coordenada conclusiva"
+      },
+      "correct": "a",
+      "explanation": "Sem vírgulas, delimita o conjunto de técnicos.",
+      "distractors": {
+        "b": "A explicativa seria isolada por vírgulas.",
+        "c": "Não indica causa.",
+        "d": "Não é objeto do verbo principal.",
+        "e": "Não é coordenação."
+      }
+    },
+    {
+      "id": "ima-audit-d37-2-v1",
+      "kind": "autoral",
+      "prompt": "Qual construção está conforme a norma-padrão?",
+      "options": {
+        "a": "Devem haver falhas",
+        "b": "Fazem dois meses",
+        "c": "Deve haver falhas",
+        "d": "Existe duas falhas",
+        "e": "Houveram reuniões"
+      },
+      "correct": "c",
+      "explanation": "Haver existencial é impessoal; o auxiliar fica no singular.",
+      "distractors": {
+        "a": "Auxiliar não flexiona nesse caso.",
+        "b": "Fazer temporal é impessoal.",
+        "d": "Existir concorda com duas falhas.",
+        "e": "Haver existencial não vai ao plural."
+      }
+    },
+    {
+      "id": "ima-audit-d37-3-v1",
+      "kind": "autoral",
+      "prompt": "Qual frase combina colocação pronominal e pontuação adequadas?",
+      "options": {
+        "a": "Não enviarei-lhe o relatório.",
+        "b": "Senhores revisem, a ata.",
+        "c": "Os técnicos, revisaram o arquivo.",
+        "d": "Senhores, não me enviem o relatório.",
+        "e": "Não, me enviem o relatório. (ordem de não enviar)"
+      },
+      "correct": "d",
+      "explanation": "Vocativo isolado e próclise por palavra negativa.",
+      "distractors": {
+        "a": "Negação atrai lhe.",
+        "b": "Isole o vocativo, não o objeto.",
+        "c": "Não separe sujeito e verbo.",
+        "e": "Vírgula após não muda a leitura para uma ordem de enviar."
+      }
+    },
+    {
+      "id": "ima-audit-d37-4-v1",
+      "kind": "autoral",
+      "prompt": "Em 'A raiz do problema é a falta de manutenção', raiz tem sentido:",
+      "options": {
+        "a": "Literal botânico",
+        "b": "Figurado, de origem ou causa",
+        "c": "Antônimo de problema",
+        "d": "Numeral",
+        "e": "Hipônimo de manutenção"
+      },
+      "correct": "b",
+      "explanation": "Raiz indica origem ou causa.",
+      "distractors": {
+        "a": "Contexto não é botânico.",
+        "c": "Não expressa oposição.",
+        "d": "Não quantifica.",
+        "e": "Não há inclusão lexical."
+      }
     }
   ]
 }
