@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T14:01:15.700Z",
+  "updated_at": "2026-12-07T15:07:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7226,7 +7226,74 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "global:integration": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2026-11-29": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2026-12-24": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2026-12-26": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2026-12-28": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-12": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-13": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-14": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-15": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-21": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-22": {
+        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+        "reserved_at": "2026-12-07T15:07:00Z",
+        "expires_at": "2026-12-07T17:07:00Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-1009-f47c9b62",
