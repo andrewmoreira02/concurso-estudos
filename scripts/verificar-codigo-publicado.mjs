@@ -15,7 +15,9 @@ try{
   for(let attempt=0;attempt<12;attempt++){
    try{
     const url=base+'aulas/ima-2026-11-24.html?verificacao='+lessonAssetVersion('js')+'#d24-1-1';
-    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
+    // Navegação completa a cada tentativa: repetir URL com fragmento pode retornar null.
+    await page.goto('about:blank');
+    const response=await page.goto(url.replace('#', '&tentativa='+attempt+'-'+Date.now()+'#'),{waitUntil:'domcontentloaded',timeout:20000});
     assert(response?.ok(),'HTTP '+response?.status());
     await page.locator('#d24-1-1 pre code[data-ce-syntax="python"] .ce-syntax-keyword').first().waitFor({timeout:5000});
     const result=await page.locator('#d24-1-1 pre > code').evaluate(el=>{
@@ -25,8 +27,8 @@ try{
     assert.equal(result.text,expected);
     assert.equal(result.border,'0px');assert.equal(result.padding,'0px');assert.notEqual(result.outer,'0px');
     assert(result.colors.length>=4);assert(result.overflow<=3);
-    assert(result.css.endsWith('?v='+lessonAssetVersion('css')));
-    assert(result.js.endsWith('?v='+lessonAssetVersion('js')));
+    assert(result.css.endsWith('?v='+lessonAssetVersion('css')), 'CSS publicado ainda não corresponde: '+result.css);
+    assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
     await page.locator('#d24-1-1 pre').screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
     last=null;break;
