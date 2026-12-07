@@ -25,7 +25,10 @@
         "d": "É parte da verificação.",
         "e": "Pode contribuir para evidência."
       },
-      "kind": "autoral"
+      "kind": "autoral",
+      "section_ids": [
+        "d43-1-1"
+      ]
     },
     {
       "id": "ima-d43-q2",
@@ -46,7 +49,10 @@
         "d": "Não garante sigilo.",
         "e": "Não é anonimização."
       },
-      "kind": "autoral"
+      "kind": "autoral",
+      "section_ids": [
+        "d43-1-1"
+      ]
     },
     {
       "id": "ima-d43-q3",
@@ -63,11 +69,14 @@
       "explanation": "Taxa líquida 20 L/min; 240÷20=12.",
       "distractors": {
         "a": "Taxa incorreta.",
-        "b": "Ignora a perda.",
+        "b": "Ignora a saída de 5 L/min e arredonda indevidamente: 240/25 = 9,6 min.",
         "c": "Divisor incorreto.",
         "e": "Usa somente a perda."
       },
-      "kind": "autoral"
+      "kind": "autoral",
+      "section_ids": [
+        "d43-1-2"
+      ]
     },
     {
       "id": "ima-d43-q4",
@@ -88,7 +97,10 @@
         "d": "Integração institucional.",
         "e": "Fundo."
       },
-      "kind": "autoral"
+      "kind": "autoral",
+      "section_ids": [
+        "d43-2-1"
+      ]
     },
     {
       "id": "ima-d43-q5",
@@ -109,7 +121,226 @@
         "c": "Não é fundo de saúde.",
         "d": "Não é fundo previdenciário."
       },
-      "kind": "autoral"
+      "kind": "autoral",
+      "section_ids": [
+        "d43-2-2"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-6-v1",
+      "kind": "autoral",
+      "subject": "ti",
+      "prompt": "Equipe recebe arquivo e compara SHA-256 calculado com o valor publicado por canal confiável. O que procura verificar?",
+      "options": {
+        "a": "Disponibilidade futura.",
+        "b": "Integridade do arquivo.",
+        "c": "Sigilo do conteúdo.",
+        "d": "Identidade do autor necessariamente.",
+        "e": "Restauração automática."
+      },
+      "correct": "b",
+      "explanation": "Comparação com referência confiável permite detectar alterações; não autentica por si só a autoria.",
+      "distractors": {
+        "a": "Disponibilidade é outra propriedade.",
+        "c": "Hash não cifra conteúdo.",
+        "d": "Autoria exige mecanismo adicional.",
+        "e": "Hash não realiza restauração."
+      },
+      "section_ids": [
+        "d43-1-1"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-7-v1",
+      "kind": "autoral",
+      "subject": "ti",
+      "prompt": "Serviço exige senha e código temporário gerado em dispositivo cadastrado. Qual análise é correta?",
+      "options": {
+        "a": "São sempre dois fatores de conhecimento.",
+        "b": "Prova automaticamente autoria jurídica de toda ação.",
+        "c": "É MFA se senha e dispositivo representarem fatores independentes de conhecimento e posse.",
+        "d": "Código torna criptografia desnecessária.",
+        "e": "Finalidade principal é restaurar disponibilidade."
+      },
+      "correct": "c",
+      "explanation": "Senha representa conhecimento; dispositivo autenticador pode representar posse. MFA não equivale a não repúdio automático.",
+      "distractors": {
+        "a": "Categorias podem ser distintas.",
+        "b": "Autenticação não garante não repúdio.",
+        "d": "MFA não substitui criptografia.",
+        "e": "MFA verifica identidade."
+      },
+      "section_ids": [
+        "d43-1-1"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-8-v1",
+      "kind": "autoral",
+      "subject": "ti",
+      "prompt": "Assinatura digital verificável associa documento a uma chave vinculada ao signatário. Qual propriedade adicional à integridade pode apoiar?",
+      "options": {
+        "a": "Disponibilidade ininterrupta.",
+        "b": "Anonimato.",
+        "c": "Confidencialidade obrigatória.",
+        "d": "Não repúdio, observadas condições técnicas e probatórias.",
+        "e": "Eliminação de comprometimento de chave."
+      },
+      "correct": "d",
+      "explanation": "Assinatura pode apoiar autenticidade e não repúdio com vínculo confiável entre chave, agente e ação.",
+      "distractors": {
+        "a": "Não evita indisponibilidade.",
+        "b": "Busca vincular o signatário.",
+        "c": "Assinar não equivale a cifrar.",
+        "e": "Chave ainda pode ser comprometida."
+      },
+      "section_ids": [
+        "d43-1-1"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-9-v1",
+      "kind": "autoral",
+      "subject": "rlm",
+      "prompt": "Contrato de R$ 250 recebe desconto de 20% e depois reajuste de 20% sobre o valor descontado. Qual valor final?",
+      "options": {
+        "a": "R$ 250,00.",
+        "b": "R$ 200,00.",
+        "c": "R$ 260,00.",
+        "d": "R$ 230,00.",
+        "e": "R$ 240,00."
+      },
+      "correct": "e",
+      "explanation": "250 × 0,8 × 1,2 = 240. Perda final de 4%.",
+      "distractors": {
+        "a": "Percentuais têm bases distintas.",
+        "b": "É apenas a etapa do desconto.",
+        "c": "Não decorre dos fatores.",
+        "d": "Reajuste sobre 200 soma 40, não 30."
+      },
+      "section_ids": [
+        "d43-1-2"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-10-v1",
+      "kind": "autoral",
+      "subject": "rlm",
+      "prompt": "Área retangular de 5 m por 4 m possui recorte quadrado de lado 1 m. Qual área restante em cm²?",
+      "options": {
+        "a": "190.000 cm².",
+        "b": "19.000 cm².",
+        "c": "200.000 cm².",
+        "d": "160.000 cm².",
+        "e": "1.900 cm²."
+      },
+      "correct": "a",
+      "explanation": "5 × 4 − 1² = 19 m²; multiplicando por 10.000, resulta 190.000 cm².",
+      "distractors": {
+        "b": "Fator de conversão incorreto.",
+        "c": "Não desconta recorte.",
+        "d": "Subtrai área de 4 m², não 1 m².",
+        "e": "Aplica conversão linear."
+      },
+      "section_ids": [
+        "d43-1-2"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-11-v1",
+      "kind": "autoral",
+      "subject": "rlm",
+      "prompt": "Veículo percorre 60 km a 60 km/h e outros 60 km a 30 km/h. Sem paradas, qual velocidade média?",
+      "options": {
+        "a": "45 km/h.",
+        "b": "40 km/h.",
+        "c": "30 km/h.",
+        "d": "50 km/h.",
+        "e": "60 km/h."
+      },
+      "correct": "b",
+      "explanation": "Tempos: 1 h e 2 h. Média = 120/3 = 40 km/h.",
+      "distractors": {
+        "a": "Média simples ignora tempos distintos.",
+        "c": "Considera apenas segundo trecho.",
+        "d": "Não corresponde à distância total dividida pelo tempo total.",
+        "e": "Considera apenas primeiro trecho."
+      },
+      "section_ids": [
+        "d43-1-2"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-12-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "Membro da JARIA lavrou pessoalmente o auto de infração objeto do recurso. Qual providência é compatível com a lei estadual?",
+      "options": {
+        "a": "Deve relatar para garantir eficiência.",
+        "b": "Pode julgar se multa já tiver sido paga.",
+        "c": "Não pode participar do julgamento do recurso correspondente.",
+        "d": "Só não pode votar em empate.",
+        "e": "Lavratura torna participação obrigatória."
+      },
+      "correct": "c",
+      "explanation": "A disciplina legal das JARIAs impede o agente que lavrou o auto de julgar o recurso correspondente.",
+      "distractors": {
+        "a": "Eficiência não afasta impedimento.",
+        "b": "Pagamento não afasta impedimento.",
+        "d": "Restrição não se limita ao desempate.",
+        "e": "Lavratura é a circunstância impeditiva."
+      },
+      "section_ids": [
+        "d43-2-1"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-13-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "Sobre as JARIAs, assinale alternativa compatível com a Lei 14.675/2009.",
+      "options": {
+        "a": "Mandato vitalício e julgamento secreto.",
+        "b": "Mandato de quatro anos sem renovação.",
+        "c": "Mandato de dois anos sem renovação e julgamento secreto.",
+        "d": "Mandato de dois anos, permitida renovação, e julgamento público ressalvado sigilo industrial.",
+        "e": "Mandato de um ano e publicidade proibida."
+      },
+      "correct": "d",
+      "explanation": "A lei prevê mandato de dois anos, renovação e publicidade ressalvada hipótese de sigilo industrial.",
+      "distractors": {
+        "a": "Não prevê vitaliciedade nem sigilo geral.",
+        "b": "Prazo não é quatro anos.",
+        "c": "Renovação é permitida e publicidade é regra.",
+        "e": "Prazo e publicidade estão incorretos."
+      },
+      "section_ids": [
+        "d43-2-1"
+      ]
+    },
+    {
+      "id": "ima-d43-objetivo-14-v1",
+      "kind": "autoral",
+      "subject": "legislacao",
+      "prompt": "Qual alternativa distingue os fundos ambientais da Lei estadual 14.675/2009?",
+      "options": {
+        "a": "FCAD julga recursos e FEPEMA é força policial.",
+        "b": "FEPEMA é órgão central e FCAD licencia.",
+        "c": "Os nomes identificam necessariamente a mesma pessoa jurídica.",
+        "d": "Substituem CONSEMA em suas deliberações.",
+        "e": "FEPEMA relaciona-se à proteção ambiental; FCAD, à compensação ambiental e desenvolvimento, ambos fundos disciplinados legalmente."
+      },
+      "correct": "e",
+      "explanation": "Arts. 24 a 27 distinguem os fundos; não são órgãos julgadores, policiais ou licenciadores.",
+      "distractors": {
+        "a": "Fundo não é órgão julgador nem policial.",
+        "b": "Fundo não equivale a Secretaria ou autarquia.",
+        "c": "As denominações correspondem a fundos distintos.",
+        "d": "Não substituem as funções deliberativas do CONSEMA."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ]
     }
   ]
 }
