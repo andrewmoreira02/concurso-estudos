@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:33:00Z",
+  "updated_at": "2026-12-07T02:35:05.219Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -3855,10 +3855,260 @@
       "history": []
     },
     "ima-2027-01-11": {
-      "count": 0,
+      "count": 1,
       "initial_order": 35,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "execution_id": "audit-20261207-0220-7fa8d3c2",
+          "date": "2026-12-07T02:35:05.219Z",
+          "count_before": 0,
+          "count_after": 1,
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "questions": 9,
+          "questions_before": 4,
+          "autoral": 9,
+          "adapted": 0,
+          "section_map": {
+            "d35-1-1": [
+              "ima-d35-q1",
+              "ima-audit-d35-1-v1"
+            ],
+            "d35-1-2": [
+              "ima-audit-d35-2-v1"
+            ],
+            "d35-2-1": [
+              "ima-d35-q2",
+              "ima-audit-d35-3-v1"
+            ],
+            "d35-2-2": [
+              "ima-d35-q3",
+              "ima-d35-q4",
+              "ima-audit-d35-4-v1",
+              "ima-audit-d35-5-v1"
+            ]
+          },
+          "findings": [
+            "ITIL 4: ativos vs CI, catálogo e disponibilidade/continuidade; restrição tripla e caminho crítico; Sprint Review vs Retrospective; Lei de Little, Work Item Age e SLE com fronteiras explícitas."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false,
+            "edital_page": 60
+          },
+          "commits": [
+            "6e0f771524ff99cc389627e62c8a86c4d66dd57d"
+          ],
+          "runs": [
+            47735461761,
+            47735461646,
+            47735461662,
+            47735736808
+          ],
+          "mobile": {
+            "artifact_id": 16022889824,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "checks": 10,
+            "overflow": 0,
+            "visual_inspection_widths": [
+              320
+            ],
+            "errors": 0
+          },
+          "deployment": {
+            "run_id": 47735736808,
+            "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+            "artifact_id": 16023299816,
+            "hashes_verified": 12,
+            "head_verified": "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
+          },
+          "html_shas": {
+            "lesson": "56817f4b53f62985b39f7249870c67a60f60d82f",
+            "quiz": "e8bad87bafc5ecc5b06bfbe7e93d804e59f97c36"
+          },
+          "synthetic_quiz": {
+            "questions": 9,
+            "blocks": 3,
+            "correct": 6,
+            "wrong": 3,
+            "incompleteRejected": true,
+            "duplicateRejected": true,
+            "reviewPersistence": true,
+            "storage": "isolated",
+            "realQuizCode": true
+          },
+          "prior_checkpoint": {
+            "execution_id": "audit-20261207-0220-7fa8d3c2",
+            "at": "2026-12-07T02:25:00Z",
+            "status": "aguardando_validacao",
+            "commits": [
+              "6e0f771524ff99cc389627e62c8a86c4d66dd57d"
+            ],
+            "count_before": 0,
+            "count_after": 0,
+            "sections_improved": 4,
+            "questions_before": 4,
+            "questions_after": 9,
+            "added_questions": 5,
+            "autoral": 9,
+            "adapted": 0,
+            "section_map": {
+              "d35-1-1": [
+                "ima-d35-q1",
+                "ima-audit-d35-1-v1"
+              ],
+              "d35-1-2": [
+                "ima-audit-d35-2-v1"
+              ],
+              "d35-2-1": [
+                "ima-d35-q2",
+                "ima-audit-d35-3-v1"
+              ],
+              "d35-2-2": [
+                "ima-d35-q3",
+                "ima-d35-q4",
+                "ima-audit-d35-4-v1",
+                "ima-audit-d35-5-v1"
+              ]
+            },
+            "findings": [
+              "ITIL 4: ativos vs CI, catálogo e disponibilidade/continuidade; restrição tripla e caminho crítico; Sprint Review vs Retrospective; Lei de Little, Work Item Age e SLE com fronteiras explícitas."
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false,
+              "edital_page": 60
+            },
+            "source_search": "Edital e errata oficiais, Scrum Guide 2020 e Kanban Guide maio 2025 conferidos. Portal FURB TA 002/2026 consultado; ZIP oficial indisponível à ferramenta web, não comprovada equivalência de novos itens com caderno e gabarito. Cinco questões autorais identificadas.",
+            "verified": [
+              "JSON/HTML exatos abertos; blocos e questões anteriores reproduzidos conforme geradores, IDs preservados",
+              "Diff de seis arquivos e ref sem force confirmados; catálogo e agenda sincronizados"
+            ],
+            "pending": [
+              "Concluir CI mobile e navegação; conferir artefato oficial e hashes da versão",
+              "Confirmar deploy Pages de descendente e integridade dos HTMLs e dependências"
+            ],
+            "next_action": "Retomar apenas validação da aula 35. Geradores aprovados, estrutura HTML/JSON, teste estático em cinco larguras e teste sintético do motor real aprovados; não duplicar questões. Confirmar CI dinâmico, capturas oficiais e deploy antes de incrementar.",
+            "runs": [
+              47735461646,
+              47735461662,
+              47735461761
+            ],
+            "html_shas": {
+              "lesson": "56817f4b53f62985b39f7249870c67a60f60d82f",
+              "quiz": "e8bad87bafc5ecc5b06bfbe7e93d804e59f97c36"
+            },
+            "tests": {
+              "generator_result": "success",
+              "generator_ci": 47735461761,
+              "mobile_ci": 47735461646,
+              "navigation_ci": 47735461662,
+              "latest_runs": [
+                {
+                  "id": 47735461646,
+                  "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                  "status": "in_progress",
+                  "conclusion": null
+                },
+                {
+                  "id": 47735461662,
+                  "name": "Validar navegação e leitura mobile",
+                  "status": "in_progress",
+                  "conclusion": null
+                },
+                {
+                  "id": 47735461761,
+                  "name": "Validar geradores didáticos",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "static_chromium": {
+                "widths": [
+                  320,
+                  360,
+                  390,
+                  430,
+                  768
+                ],
+                "checks": 10,
+                "overflow": 0,
+                "inline_css": true,
+                "scripts_disabled": true
+              },
+              "synthetic_quiz": {
+                "questions": 9,
+                "blocks": 3,
+                "correct": 6,
+                "wrong": 3,
+                "incompleteRejected": true,
+                "duplicateRejected": true,
+                "reviewPersistence": true,
+                "storage": "isolated",
+                "realQuizCode": true
+              },
+              "build_artifact": 16023029063,
+              "build_artifact_verified": true
+            },
+            "latest_deploy_observations": [
+              {
+                "sha": "193be5e455adb04c93ae879c382abb2be6640007",
+                "runs": [
+                  {
+                    "id": 47735851835,
+                    "status": "in_progress",
+                    "conclusion": null
+                  }
+                ]
+              },
+              {
+                "sha": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+                "runs": [
+                  {
+                    "id": 47735736808,
+                    "status": "completed",
+                    "conclusion": "success"
+                  }
+                ]
+              },
+              {
+                "sha": "db5869bb0468651c42f976e35b5c03218dd19e1f",
+                "runs": [
+                  {
+                    "id": 47735719997,
+                    "status": "completed",
+                    "conclusion": "cancelled"
+                  }
+                ]
+              },
+              {
+                "sha": "f30b481e7b9b65aa00319cfb1d6348fb2cea8e62",
+                "runs": [
+                  {
+                    "id": 47735679950,
+                    "status": "completed",
+                    "conclusion": "cancelled"
+                  }
+                ]
+              }
+            ]
+          },
+          "note": "Retomada concluída: geradores, navegação e auditoria mobile aprovados. Artefato publicado comparado com relatório oficial e HEAD: dois HTMLs e dez dependências idênticos. Duas capturas de 320px inspecionadas. Nove questões em três blocos; testes sintéticos de correção e persistência anteriores preservados. Sem teste em dispositivo físico; sem progresso pessoal alterado."
+        }
+      ]
     },
     "ima-2027-01-12": {
       "count": 1,
@@ -4884,12 +5134,6 @@
         "reserved_at": "2026-12-07T02:33:00Z",
         "expires_at": "2026-12-07T04:33:00Z",
         "status": "reserved"
-      },
-      "ima-2027-01-11": {
-        "execution_id": "audit-20261207-0220-7fa8d3c2",
-        "reserved_at": "2026-12-07T02:33:09.079Z",
-        "expires_at": "2026-12-07T04:33:09.079Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -5079,164 +5323,6 @@
           47735099726
         ],
         "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
-      },
-      "ima-2027-01-11": {
-        "execution_id": "audit-20261207-0220-7fa8d3c2",
-        "at": "2026-12-07T02:25:00Z",
-        "status": "aguardando_validacao",
-        "commits": [
-          "6e0f771524ff99cc389627e62c8a86c4d66dd57d"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 4,
-        "questions_before": 4,
-        "questions_after": 9,
-        "added_questions": 5,
-        "autoral": 9,
-        "adapted": 0,
-        "section_map": {
-          "d35-1-1": [
-            "ima-d35-q1",
-            "ima-audit-d35-1-v1"
-          ],
-          "d35-1-2": [
-            "ima-audit-d35-2-v1"
-          ],
-          "d35-2-1": [
-            "ima-d35-q2",
-            "ima-audit-d35-3-v1"
-          ],
-          "d35-2-2": [
-            "ima-d35-q3",
-            "ima-d35-q4",
-            "ima-audit-d35-4-v1",
-            "ima-audit-d35-5-v1"
-          ]
-        },
-        "findings": [
-          "ITIL 4: ativos vs CI, catálogo e disponibilidade/continuidade; restrição tripla e caminho crítico; Sprint Review vs Retrospective; Lei de Little, Work Item Age e SLE com fronteiras explícitas."
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false,
-          "edital_page": 60
-        },
-        "source_search": "Edital e errata oficiais, Scrum Guide 2020 e Kanban Guide maio 2025 conferidos. Portal FURB TA 002/2026 consultado; ZIP oficial indisponível à ferramenta web, não comprovada equivalência de novos itens com caderno e gabarito. Cinco questões autorais identificadas.",
-        "verified": [
-          "JSON/HTML exatos abertos; blocos e questões anteriores reproduzidos conforme geradores, IDs preservados",
-          "Diff de seis arquivos e ref sem force confirmados; catálogo e agenda sincronizados"
-        ],
-        "pending": [
-          "Concluir CI mobile e navegação; conferir artefato oficial e hashes da versão",
-          "Confirmar deploy Pages de descendente e integridade dos HTMLs e dependências"
-        ],
-        "next_action": "Retomar apenas validação da aula 35. Geradores aprovados, estrutura HTML/JSON, teste estático em cinco larguras e teste sintético do motor real aprovados; não duplicar questões. Confirmar CI dinâmico, capturas oficiais e deploy antes de incrementar.",
-        "runs": [
-          47735461646,
-          47735461662,
-          47735461761
-        ],
-        "html_shas": {
-          "lesson": "56817f4b53f62985b39f7249870c67a60f60d82f",
-          "quiz": "e8bad87bafc5ecc5b06bfbe7e93d804e59f97c36"
-        },
-        "tests": {
-          "generator_result": "success",
-          "generator_ci": 47735461761,
-          "mobile_ci": 47735461646,
-          "navigation_ci": 47735461662,
-          "latest_runs": [
-            {
-              "id": 47735461646,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 47735461662,
-              "name": "Validar navegação e leitura mobile",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 47735461761,
-              "name": "Validar geradores didáticos",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ],
-          "static_chromium": {
-            "widths": [
-              320,
-              360,
-              390,
-              430,
-              768
-            ],
-            "checks": 10,
-            "overflow": 0,
-            "inline_css": true,
-            "scripts_disabled": true
-          },
-          "synthetic_quiz": {
-            "questions": 9,
-            "blocks": 3,
-            "correct": 6,
-            "wrong": 3,
-            "incompleteRejected": true,
-            "duplicateRejected": true,
-            "reviewPersistence": true,
-            "storage": "isolated",
-            "realQuizCode": true
-          },
-          "build_artifact": 16023029063,
-          "build_artifact_verified": true
-        },
-        "latest_deploy_observations": [
-          {
-            "sha": "193be5e455adb04c93ae879c382abb2be6640007",
-            "runs": [
-              {
-                "id": 47735851835,
-                "status": "in_progress",
-                "conclusion": null
-              }
-            ]
-          },
-          {
-            "sha": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
-            "runs": [
-              {
-                "id": 47735736808,
-                "status": "completed",
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "sha": "db5869bb0468651c42f976e35b5c03218dd19e1f",
-            "runs": [
-              {
-                "id": 47735719997,
-                "status": "completed",
-                "conclusion": "cancelled"
-              }
-            ]
-          },
-          {
-            "sha": "f30b481e7b9b65aa00319cfb1d6348fb2cea8e62",
-            "runs": [
-              {
-                "id": 47735679950,
-                "status": "completed",
-                "conclusion": "cancelled"
-              }
-            ]
-          }
-        ]
       },
       "ima-2027-01-06": {
         "execution_id": "audit-20261206-2319-c53be802",
@@ -9866,6 +9952,255 @@
             47728685352
           ]
         }
+      },
+      "audit-20261207-0220-7fa8d3c2:ima-2027-01-11": {
+        "execution_id": "audit-20261207-0220-7fa8d3c2",
+        "date": "2026-12-07T02:35:05.219Z",
+        "count_before": 0,
+        "count_after": 1,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "questions": 9,
+        "questions_before": 4,
+        "autoral": 9,
+        "adapted": 0,
+        "section_map": {
+          "d35-1-1": [
+            "ima-d35-q1",
+            "ima-audit-d35-1-v1"
+          ],
+          "d35-1-2": [
+            "ima-audit-d35-2-v1"
+          ],
+          "d35-2-1": [
+            "ima-d35-q2",
+            "ima-audit-d35-3-v1"
+          ],
+          "d35-2-2": [
+            "ima-d35-q3",
+            "ima-d35-q4",
+            "ima-audit-d35-4-v1",
+            "ima-audit-d35-5-v1"
+          ]
+        },
+        "findings": [
+          "ITIL 4: ativos vs CI, catálogo e disponibilidade/continuidade; restrição tripla e caminho crítico; Sprint Review vs Retrospective; Lei de Little, Work Item Age e SLE com fronteiras explícitas."
+        ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false,
+          "edital_page": 60
+        },
+        "commits": [
+          "6e0f771524ff99cc389627e62c8a86c4d66dd57d"
+        ],
+        "runs": [
+          47735461761,
+          47735461646,
+          47735461662,
+          47735736808
+        ],
+        "mobile": {
+          "artifact_id": 16022889824,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "checks": 10,
+          "overflow": 0,
+          "visual_inspection_widths": [
+            320
+          ],
+          "errors": 0
+        },
+        "deployment": {
+          "run_id": 47735736808,
+          "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+          "artifact_id": 16023299816,
+          "hashes_verified": 12,
+          "head_verified": "0113829d36d5d9b769cf4d558c643d1f35f79bb0"
+        },
+        "html_shas": {
+          "lesson": "56817f4b53f62985b39f7249870c67a60f60d82f",
+          "quiz": "e8bad87bafc5ecc5b06bfbe7e93d804e59f97c36"
+        },
+        "synthetic_quiz": {
+          "questions": 9,
+          "blocks": 3,
+          "correct": 6,
+          "wrong": 3,
+          "incompleteRejected": true,
+          "duplicateRejected": true,
+          "reviewPersistence": true,
+          "storage": "isolated",
+          "realQuizCode": true
+        },
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-0220-7fa8d3c2",
+          "at": "2026-12-07T02:25:00Z",
+          "status": "aguardando_validacao",
+          "commits": [
+            "6e0f771524ff99cc389627e62c8a86c4d66dd57d"
+          ],
+          "count_before": 0,
+          "count_after": 0,
+          "sections_improved": 4,
+          "questions_before": 4,
+          "questions_after": 9,
+          "added_questions": 5,
+          "autoral": 9,
+          "adapted": 0,
+          "section_map": {
+            "d35-1-1": [
+              "ima-d35-q1",
+              "ima-audit-d35-1-v1"
+            ],
+            "d35-1-2": [
+              "ima-audit-d35-2-v1"
+            ],
+            "d35-2-1": [
+              "ima-d35-q2",
+              "ima-audit-d35-3-v1"
+            ],
+            "d35-2-2": [
+              "ima-d35-q3",
+              "ima-d35-q4",
+              "ima-audit-d35-4-v1",
+              "ima-audit-d35-5-v1"
+            ]
+          },
+          "findings": [
+            "ITIL 4: ativos vs CI, catálogo e disponibilidade/continuidade; restrição tripla e caminho crítico; Sprint Review vs Retrospective; Lei de Little, Work Item Age e SLE com fronteiras explícitas."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false,
+            "edital_page": 60
+          },
+          "source_search": "Edital e errata oficiais, Scrum Guide 2020 e Kanban Guide maio 2025 conferidos. Portal FURB TA 002/2026 consultado; ZIP oficial indisponível à ferramenta web, não comprovada equivalência de novos itens com caderno e gabarito. Cinco questões autorais identificadas.",
+          "verified": [
+            "JSON/HTML exatos abertos; blocos e questões anteriores reproduzidos conforme geradores, IDs preservados",
+            "Diff de seis arquivos e ref sem force confirmados; catálogo e agenda sincronizados"
+          ],
+          "pending": [
+            "Concluir CI mobile e navegação; conferir artefato oficial e hashes da versão",
+            "Confirmar deploy Pages de descendente e integridade dos HTMLs e dependências"
+          ],
+          "next_action": "Retomar apenas validação da aula 35. Geradores aprovados, estrutura HTML/JSON, teste estático em cinco larguras e teste sintético do motor real aprovados; não duplicar questões. Confirmar CI dinâmico, capturas oficiais e deploy antes de incrementar.",
+          "runs": [
+            47735461646,
+            47735461662,
+            47735461761
+          ],
+          "html_shas": {
+            "lesson": "56817f4b53f62985b39f7249870c67a60f60d82f",
+            "quiz": "e8bad87bafc5ecc5b06bfbe7e93d804e59f97c36"
+          },
+          "tests": {
+            "generator_result": "success",
+            "generator_ci": 47735461761,
+            "mobile_ci": 47735461646,
+            "navigation_ci": 47735461662,
+            "latest_runs": [
+              {
+                "id": 47735461646,
+                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 47735461662,
+                "name": "Validar navegação e leitura mobile",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 47735461761,
+                "name": "Validar geradores didáticos",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ],
+            "static_chromium": {
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768
+              ],
+              "checks": 10,
+              "overflow": 0,
+              "inline_css": true,
+              "scripts_disabled": true
+            },
+            "synthetic_quiz": {
+              "questions": 9,
+              "blocks": 3,
+              "correct": 6,
+              "wrong": 3,
+              "incompleteRejected": true,
+              "duplicateRejected": true,
+              "reviewPersistence": true,
+              "storage": "isolated",
+              "realQuizCode": true
+            },
+            "build_artifact": 16023029063,
+            "build_artifact_verified": true
+          },
+          "latest_deploy_observations": [
+            {
+              "sha": "193be5e455adb04c93ae879c382abb2be6640007",
+              "runs": [
+                {
+                  "id": 47735851835,
+                  "status": "in_progress",
+                  "conclusion": null
+                }
+              ]
+            },
+            {
+              "sha": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+              "runs": [
+                {
+                  "id": 47735736808,
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ]
+            },
+            {
+              "sha": "db5869bb0468651c42f976e35b5c03218dd19e1f",
+              "runs": [
+                {
+                  "id": 47735719997,
+                  "status": "completed",
+                  "conclusion": "cancelled"
+                }
+              ]
+            },
+            {
+              "sha": "f30b481e7b9b65aa00319cfb1d6348fb2cea8e62",
+              "runs": [
+                {
+                  "id": 47735679950,
+                  "status": "completed",
+                  "conclusion": "cancelled"
+                }
+              ]
+            }
+          ]
+        },
+        "note": "Retomada concluída: geradores, navegação e auditoria mobile aprovados. Artefato publicado comparado com relatório oficial e HEAD: dois HTMLs e dez dependências idênticos. Duas capturas de 320px inspecionadas. Nove questões em três blocos; testes sintéticos de correção e persistência anteriores preservados. Sem teste em dispositivo físico; sem progresso pessoal alterado."
       }
     },
     "protocol": "docs/REGRA_AUDITORIA_PARALELA.md"
