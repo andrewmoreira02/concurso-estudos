@@ -630,3 +630,8 @@ As aulas 01–05 conservam suas auditorias anteriores (contador 1), mas entram e
 ### 06/12/2026 — Retomada da auditoria integrada 07–10
 - Redes, ITIL 4, Java e Python: 18 subseções aprofundadas, 20 questões autorais novas; 36 questões no total (12/8/8/8), duas vinculadas a cada subseção. IDs antigos e gabaritos preservados; autorais sem atribuição de banca. Pesquisa de provas FURB não validou caderno e gabarito final para novos itens equivalentes nesta rodada.
 - HTMLs gerados a partir das fontes canônicas; catálogo e agenda sincronizados com os IDs dos questionários. Contadores sujeitos ao aceite de testes mobile, navegação, quiz e deploy. Nenhum dado privado alterado.
+
+## 07/12/2026 — Aula 01: integração da revisão aprofundada
+- Seis subseções corrigidas, 32 itens (31 válidos, um anulado mantido com ID original); 16 novos autorais, mapa de questões por seção no registro de auditoria. Catálogo e agenda alinhados aos IDs. Acervo legado preservado; seis explicações de distratores individualizadas.
+- Motor compartilhado `assets/quiz.js`: anuladas dispensam resposta, não entram em erros nem bloqueiam blocos; teste sintético de regressão incluído no CI. Pontuação, registro, revisão e rejeição de envio incompleto/duplicado conferidos com dados sintéticos. Nenhum progresso pessoal alterado.
+- Contador permanece sujeito à confirmação de CI, mobile, inspeção visual e deploy. Não implica cobertura integral do edital.

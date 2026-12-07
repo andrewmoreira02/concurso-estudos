@@ -95,15 +95,15 @@ function score(form){
    if(!radios.length||!radios.every(r=>r.name===id)||!radios.some(r=>r.value===answer)){
      report(form,'Alternativas incorretamente configuradas na questão '+(idx+1)+'.',true);return null;
    }
+   const isAnnulled=item.dataset.annulled==='true';
    const selected=radios.find(r=>r.checked);
-   if(!selected){
+   if(!selected&&!isAnnulled){
      report(form,'Responda todas as questões antes de enviar. Falta a questão '+(idx+1)+'.',true);
      radios[0]?.focus();return null;
    }
    const state=grouped.get(subject)||{subject,valid:0,correct:0,annulled:0,questionIds:[],wrongQuestionIds:[]};
    state.questionIds.push(id);
-   const isAnnulled=item.dataset.annulled==='true';
-   const pass=selected.value===answer;
+   const pass=selected?.value===answer;
    if(isAnnulled){annulled++;state.annulled++;}
    else{
      valid++;state.valid++;
@@ -115,7 +115,7 @@ function score(form){
    const wrong=item.querySelector('[data-ce-distractors]')?.textContent?.trim()||'';
    const correctRadio=radios.find(r=>r.value===answer);
    const answerText=correctRadio?.closest('label')?.textContent?.trim()||answer.toUpperCase();
-   const selectedText=selected.closest('label')?.textContent?.trim()||selected.value.toUpperCase();
+   const selectedText=isAnnulled?'Dispensada (questão anulada)':(selected.closest('label')?.textContent?.trim()||selected.value.toUpperCase());
    // A legenda original mantém a numeração entre blocos; a lista é o único
    // lugar que apresenta o número, sem repeti-lo no texto do feedback.
    const legendNumber=item.querySelector('legend')?.textContent?.trim().match(/^Questão\s+(\d+)\b/i);
@@ -123,7 +123,7 @@ function score(form){
      status:isAnnulled?'ANULADA':pass?'CORRETA':'INCORRETA',
      result:isAnnulled?'annulled':pass?'correct':'wrong',
      selected:selectedText,answer:isAnnulled?null:answerText,reason,
-     distractors:distractorParagraphs(wrong)});
+     distractors:isAnnulled?[]:distractorParagraphs(wrong)});
  }
  if(!valid){report(form,'Todas as questões foram anuladas; nenhuma sessão válida será criada.',true);return null;}
  return {meta,grouped:[...grouped.values()].filter(x=>x.valid>0),correct,valid,annulled,feedback};
@@ -218,10 +218,10 @@ function showBlock(form,state){
  const group=state.groups[state.index];
  state.submit.hidden=!group;state.submit.disabled=!group;
  if(!group){
-  state.status.textContent='Nenhuma questão inédita neste questionário: os IDs já foram respondidos nesta sequência.';
+  state.status.textContent=state.all.every(x=>x.dataset.annulled==='true')?'Todas as questões estão anuladas; nenhuma avaliação será registrada.':'Nenhuma questão válida inédita neste questionário.';
   queueLink(state.flow,newActions(form));return;
  }
- for(const field of group){form.insertBefore(field,state.submit);field.querySelectorAll('input[type=radio]').forEach(x=>{x.disabled=false;x.checked=false;});}
+ for(const field of group){form.insertBefore(field,state.submit);field.querySelectorAll('input[type=radio]').forEach(x=>{x.disabled=field.dataset.annulled==='true';x.checked=false;});}
  const key=group[0].dataset.ceQuestion.replace(/-q\d+$/,'');
  const label=state.titles?.get(key);
  form.dataset.topic=(label||state.topic).slice(0,100);
@@ -256,6 +256,13 @@ function setupBlocks(form){
   const last=groups.at(-1),prev=last?.[0].dataset.ceQuestion.replace(/-q\d+$/,'');
   if(!last||last.length>=3||(form.matches('.ce-generated-quiz')&&/-q\d+$/.test(field.dataset.ceQuestion)&&key!==prev))groups.push([field]);
   else last.push(field);
+ }
+ // Um bloco exclusivamente anulado não deve bloquear o avanço nem gerar sessão vazia.
+ for(let i=0;i<groups.length;){
+  if(!groups[i].every(x=>x.dataset.annulled==='true')){i++;continue;}
+  if(i>0){groups[i-1].push(...groups[i]);groups.splice(i,1);}
+  else if(groups.length>1){groups[1].unshift(...groups[0]);groups.shift();}
+  else{groups.length=0;break;}
  }
  const status=document.createElement('p');status.className='ce-quiz-block-status';status.tabIndex=-1;status.setAttribute('role','status');form.prepend(status);
  const state={all,groups,index:0,submit,status,flow,topic:form.dataset.topic,titles:null};

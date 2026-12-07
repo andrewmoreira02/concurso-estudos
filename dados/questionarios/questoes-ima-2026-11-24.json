@@ -320,7 +320,7 @@
     {
       "id": "ima-d24-aprofundamento-20261207-2",
       "kind": "autoral",
-      "prompt": "Uma função recursiva chama f(n−1) uma vez até f(0). Sem otimização de cauda, qual alteração mantém o tempo assintótico e reduz o espaço auxiliar?",
+      "prompt": "Item anulado — sem efeito na nota; a versão corrigida aparece adiante. Enunciado original: Uma função recursiva chama f(n−1) uma vez até f(0). Sem otimização de cauda, qual alteração mantém o tempo assintótico e reduz o espaço auxiliar?",
       "options": {
         "a": "Acrescentar outra chamada f(n−1).",
         "b": "Armazenar todas as chamadas em um vetor.",
@@ -329,7 +329,7 @@
         "e": "Substituir caso-base por chamada f(0)."
       },
       "correct": "c",
-      "explanation": "O laço ainda percorre n etapas, sem acumular n quadros de pilha.",
+      "explanation": "Item anulado editorialmente: a recorrência não especificava trabalho constante por chamada nem se o cálculo admite acumulador. A versão v2 explicita as condições. Histórico do ID original preservado.",
       "distractors": {
         "a": "Duplica trabalho.",
         "b": "Ainda usa espaço linear.",
@@ -339,7 +339,8 @@
       "section_ids": [
         "d24-1-3"
       ],
-      "difficulty": "intermediária"
+      "difficulty": "intermediária",
+      "annulled": true
     },
     {
       "id": "ima-d24-aprofundamento-20261207-3",
@@ -383,6 +384,396 @@
         "b": "LSP trata de substituibilidade.",
         "c": "SRP trata de motivos para mudar.",
         "d": "OCP trata de extensão sem alteração do núcleo."
+      },
+      "section_ids": [
+        "d24-2-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-recursao-v2",
+      "kind": "autoral",
+      "prompt": "Para n inteiro não negativo, f(0)=0 e f(n)=n+f(n−1). Considere custo constante por soma e ausência de otimização de cauda. Qual alteração preserva o resultado e a ordem do tempo, reduzindo o espaço auxiliar?",
+      "options": {
+        "a": "Duplicar a chamada recursiva.",
+        "b": "Guardar todos os resultados em vetor.",
+        "c": "Usar laço com um acumulador.",
+        "d": "Ordenar previamente os valores.",
+        "e": "Trocar o caso-base por f(0) recursivo."
+      },
+      "correct": "c",
+      "explanation": "O laço soma 1 a n em Θ(n) tempo e Θ(1) espaço; a recursão original usa Θ(n) de pilha.",
+      "distractors": {
+        "a": "Duplicar chamadas aumenta trabalho e altera o cálculo.",
+        "b": "O vetor mantém espaço linear.",
+        "d": "A ordenação não elimina a pilha.",
+        "e": "O caso-base deixa de terminar."
+      },
+      "section_ids": [
+        "d24-1-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-limites",
+      "kind": "autoral",
+      "prompt": "A busca linear encontra o alvo na primeira posição no melhor caso e percorre n posições no pior. Qual afirmação é correta?",
+      "options": {
+        "a": "Ω significa sempre melhor caso.",
+        "b": "O significa sempre pior caso.",
+        "c": "O pior caso é Θ(n) e o melhor é Θ(1).",
+        "d": "O melhor caso é Θ(n).",
+        "e": "Θ é apenas limite superior."
+      },
+      "correct": "c",
+      "explanation": "O caso determina a função analisada; Θ dá limite ajustado superior e inferior.",
+      "distractors": {
+        "a": "Ω é limite inferior de qualquer função de custo analisada.",
+        "b": "O é limite superior de qualquer função de custo analisada.",
+        "d": "A primeira sondagem tem custo constante.",
+        "e": "Θ combina limites superior e inferior."
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-aninhados",
+      "kind": "autoral",
+      "prompt": "Dois laços aninhados executam n iterações cada; o corpo usa uma operação de custo constante e um acumulador. Qual é o tempo e o espaço auxiliar?",
+      "options": {
+        "a": "Θ(n) e Θ(1).",
+        "b": "Θ(n²) e Θ(1).",
+        "c": "Θ(n²) e Θ(n²).",
+        "d": "Θ(log n) e Θ(n).",
+        "e": "Θ(1) e Θ(1)."
+      },
+      "correct": "b",
+      "explanation": "Cada uma das n iterações externas executa n internas; total n². O estado auxiliar tem tamanho constante.",
+      "distractors": {
+        "a": "Seria adequado a dois laços consecutivos.",
+        "c": "As iterações não exigem guardar n² valores.",
+        "d": "Não há divisão sucessiva nem memória linear.",
+        "e": "O número de operações cresce com n."
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-conjunto",
+      "kind": "autoral",
+      "prompt": "Um sistema precisa armazenar IDs de documentos já processados, sem duplicatas, e seus respectivos estados por ID. Quais abstrações são adequadas?",
+      "options": {
+        "a": "Fila e pilha.",
+        "b": "Lista e fila.",
+        "c": "Conjunto para IDs e mapa para estados.",
+        "d": "Pilha e conjunto.",
+        "e": "Mapa que só admite valores únicos."
+      },
+      "correct": "c",
+      "explanation": "Conjunto representa unicidade; mapa associa chaves únicas a valores, que podem repetir.",
+      "distractors": {
+        "a": "Não impõem unicidade nem recuperação por chave.",
+        "b": "Lista admite repetição e fila define ordem de retirada.",
+        "d": "Pilha não controla unicidade; conjunto não associa estados.",
+        "e": "Mapas não exigem valores únicos."
+      },
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-custos",
+      "kind": "autoral",
+      "prompt": "Em vetor dinâmico e lista simplesmente ligada, sem índice auxiliar, qual afirmação é correta?",
+      "options": {
+        "a": "O acesso posicional da lista é sempre Θ(1).",
+        "b": "Inserir no início de vetor cheio custa Θ(1).",
+        "c": "Inserir após nó já localizado exige Θ(n).",
+        "d": "Acesso por índice em vetor é Θ(1); inserção após nó localizado na lista é Θ(1).",
+        "e": "Anexar a vetor dinâmico sempre custa Θ(n)."
+      },
+      "correct": "d",
+      "explanation": "Vetor permite acesso direto; alterar ponteiros após nó conhecido custa constante. Localizar o nó pode custar linear.",
+      "distractors": {
+        "a": "É necessário percorrer os nós.",
+        "b": "É necessário deslocar elementos e possivelmente realocar.",
+        "c": "Após localizar, basta ajustar ponteiros.",
+        "e": "Anexar é O(1) amortizado."
+      },
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-hash",
+      "kind": "autoral",
+      "prompt": "Qual afirmação distingue tabela hash de árvore balanceada de busca?",
+      "options": {
+        "a": "Hash nunca sofre colisões.",
+        "b": "Hash garante Θ(1) no pior caso em qualquer implementação.",
+        "c": "Árvore balanceada não permite busca por intervalo.",
+        "d": "Hash mantém todas as chaves ordenadas por definição.",
+        "e": "Hash pode sofrer colisões; árvore balanceada oferece busca O(log n) e facilita intervalos."
+      },
+      "correct": "e",
+      "explanation": "Colisões são possíveis e o custo depende da implementação; a árvore de busca balanceada mantém ordem.",
+      "distractors": {
+        "a": "Chaves diferentes podem produzir o mesmo hash.",
+        "b": "O pior caso pode ser linear.",
+        "c": "A ordem facilita intervalos.",
+        "d": "Tabelas hash comuns não mantêm ordenação."
+      },
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-prioridade",
+      "kind": "autoral",
+      "prompt": "Uma fila de prioridade recebe A com prioridade 2, B com prioridade 5 e C com prioridade 1, nessa ordem. A política retira o maior valor primeiro. Qual é a ordem de remoção?",
+      "options": {
+        "a": "A, B, C.",
+        "b": "B, A, C.",
+        "c": "C, A, B.",
+        "d": "C, B, A.",
+        "e": "A, C, B."
+      },
+      "correct": "b",
+      "explanation": "A ordem decrescente das prioridades é 5, 2, 1.",
+      "distractors": {
+        "a": "Seria FIFO.",
+        "c": "Seria prioridade crescente.",
+        "d": "Não respeita a prioridade de A sobre C nem B sobre C.",
+        "e": "B deveria sair primeiro."
+      },
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-abstracao",
+      "kind": "autoral",
+      "prompt": "Uma API oferece calcularTotal() e oculta o algoritmo interno; o modelo Pedido representa apenas características relevantes ao domínio. Quais conceitos são evidenciados?",
+      "options": {
+        "a": "Abstração e encapsulamento.",
+        "b": "Somente herança.",
+        "c": "Somente sobrecarga.",
+        "d": "Generalização obrigatória.",
+        "e": "Composição UML obrigatória."
+      },
+      "correct": "a",
+      "explanation": "Selecionar características relevantes é abstração; esconder detalhes internos por uma interface controlada é encapsulamento.",
+      "distractors": {
+        "b": "Não há relação de subtipo descrita.",
+        "c": "Não há assinaturas diferentes.",
+        "d": "Não há hierarquia obrigatória.",
+        "e": "Não há propriedade todo-parte demonstrada."
+      },
+      "section_ids": [
+        "d24-2-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-agregacao",
+      "kind": "autoral",
+      "prompt": "Uma relação UML todo-parte compartilhada tem losango vazio junto ao todo. Qual alternativa caracteriza a notação?",
+      "options": {
+        "a": "Composição com losango preenchido.",
+        "b": "Generalização com triângulo vazio.",
+        "c": "Dependência com seta tracejada.",
+        "d": "Agregação compartilhada, sem impor destruição da parte.",
+        "e": "Realização com triângulo tracejado."
+      },
+      "correct": "d",
+      "explanation": "Agregação compartilhada usa losango vazio na extremidade do todo; semântica depende do modelo.",
+      "distractors": {
+        "a": "Composição usa losango preenchido.",
+        "b": "Generalização representa especialização.",
+        "c": "Dependência representa uso.",
+        "e": "Realização representa implementação de contrato."
+      },
+      "section_ids": [
+        "d24-2-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-java",
+      "kind": "autoral",
+      "prompt": "Em Java, qual afirmação sobre métodos é correta?",
+      "options": {
+        "a": "Métodos static são sobrescritos por despacho dinâmico.",
+        "b": "Métodos private são herdados normalmente.",
+        "c": "Métodos final podem ser sobrescritos se o retorno não mudar.",
+        "d": "Mudar apenas retorno é sobrecarga válida.",
+        "e": "Métodos static são ocultados, private não são herdados e final não podem ser sobrescritos."
+      },
+      "correct": "e",
+      "explanation": "São as regras de ocultação, herança e sobrescrita em Java.",
+      "distractors": {
+        "a": "Métodos estáticos são ocultados.",
+        "b": "Métodos privados não são herdados.",
+        "c": "final impede sobrescrita.",
+        "d": "Apenas mudar o retorno não distingue assinatura."
+      },
+      "section_ids": [
+        "d24-2-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-srp",
+      "kind": "autoral",
+      "prompt": "Um serviço mistura cálculo de imposto, envio de e-mails e persistência, que mudam por exigências independentes. Qual princípio é diretamente violado?",
+      "options": {
+        "a": "SRP.",
+        "b": "LSP.",
+        "c": "ISP.",
+        "d": "DIP necessariamente.",
+        "e": "OCP exclusivamente."
+      },
+      "correct": "a",
+      "explanation": "Responsabilidades com razões independentes para mudar indicam violação do SRP.",
+      "distractors": {
+        "b": "Não há contrato de subtipo em análise.",
+        "c": "Não foi descrita interface excessiva.",
+        "d": "Não há informação sobre direção das dependências.",
+        "e": "O problema direto é responsabilidade, não extensão."
+      },
+      "section_ids": [
+        "d24-2-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-ocp",
+      "kind": "autoral",
+      "prompt": "Um cálculo de desconto usa estratégias implementando um contrato estável. Novas estratégias podem ser adicionadas sem alterar o cálculo central. Qual princípio é exemplificado diretamente?",
+      "options": {
+        "a": "ISP.",
+        "b": "SRP exclusivamente.",
+        "c": "OCP.",
+        "d": "LSP necessariamente.",
+        "e": "Encapsulamento exclusivamente."
+      },
+      "correct": "c",
+      "explanation": "OCP favorece extensão de comportamento sem modificar código estável.",
+      "distractors": {
+        "a": "Não há cliente obrigado a depender de operações irrelevantes.",
+        "b": "O aspecto descrito é extensão.",
+        "d": "Não basta para demonstrar substituibilidade comportamental.",
+        "e": "O aspecto descrito é abertura a extensão."
+      },
+      "section_ids": [
+        "d24-2-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-circular",
+      "kind": "autoral",
+      "prompt": "Uma fila circular de capacidade 5 está vazia e usa índices de início e fim, com contador para distinguir vazia de cheia. Insere A, B e C; remove dois; insere D, E e F. Qual item sai na próxima remoção?",
+      "options": {
+        "a": "A",
+        "b": "B",
+        "c": "C",
+        "d": "D",
+        "e": "F"
+      },
+      "correct": "c",
+      "explanation": "A e B já foram retirados. A fila lógica é C, D, E, F; o retorno circular dos índices não altera FIFO.",
+      "distractors": {
+        "a": "A já saiu.",
+        "b": "B já saiu.",
+        "d": "D foi inserido depois de C.",
+        "e": "F foi inserido por último."
+      },
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-uml-uso",
+      "kind": "autoral",
+      "prompt": "Em UML, um método de Pedido recebe temporariamente um Gateway como parâmetro; NotificadorEmail implementa uma interface Notificador. Qual combinação de notações representa, respectivamente, dependência e realização?",
+      "options": {
+        "a": "Linha contínua com losango cheio; linha contínua simples.",
+        "b": "Seta tracejada para Gateway; linha tracejada com triângulo vazio para Notificador.",
+        "c": "Linha contínua com losango vazio; seta tracejada para NotificadorEmail.",
+        "d": "Triângulo contínuo para Gateway; losango cheio para Notificador.",
+        "e": "Ambas são composições."
+      },
+      "correct": "b",
+      "explanation": "Dependência indica uso; realização relaciona implementação à interface, com triângulo vazio e linha tracejada.",
+      "distractors": {
+        "a": "Losango preenchido indica composição.",
+        "c": "Losango vazio indica agregação; o sentido da realização está invertido.",
+        "d": "Generalização usa triângulo com linha contínua; composição não representa implementação de interface.",
+        "e": "Nenhuma das relações implica propriedade todo-parte."
+      },
+      "section_ids": [
+        "d24-2-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d24-audit3-rastreio",
+      "kind": "autoral",
+      "prompt": "Considere a função abaixo e a chamada busca([2,4,6,8,10], 7). Quais índices são sondados, em ordem, e qual valor é retornado?",
+      "options": {
+        "a": "2, 3; −1",
+        "b": "2, 4, 3; −1",
+        "c": "2, 3, 4; 4",
+        "d": "0, 1, 2, 3, 4; −1",
+        "e": "2; 7"
+      },
+      "correct": "a",
+      "explanation": "O primeiro meio é índice 2 (valor 6); o intervalo passa a [3,4]. O meio é índice 3 (8), então direita passa a 2. Intervalo vazio; retorna −1.",
+      "distractors": {
+        "b": "O segundo meio é 3, não 4.",
+        "c": "O alvo não existe e a busca termina após sondar 3.",
+        "d": "Isso seria uma varredura linear.",
+        "e": "O primeiro meio não contém o alvo."
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "intermediária",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "def busca(v, x):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = (e + d) // 2\n        if v[m] == x:\n            return m\n        if v[m] < x:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1"
+        }
+      ]
+    },
+    {
+      "id": "ima-d24-audit3-di-dip",
+      "kind": "autoral",
+      "prompt": "Um controlador recebe por construtor uma instância da classe concreta SmtpSender, e seu código depende diretamente desse tipo concreto. O que se pode afirmar?",
+      "options": {
+        "a": "A injeção por construtor garante DIP.",
+        "b": "O controlador necessariamente respeita LSP.",
+        "c": "A injeção por construtor garante OCP em qualquer projeto.",
+        "d": "Há injeção de dependência, mas isso não garante DIP.",
+        "e": "O uso de construtor caracteriza ISP."
+      },
+      "correct": "d",
+      "explanation": "Receber um colaborador externamente é injeção de dependência; DIP requer a direção das dependências orientada para abstrações.",
+      "distractors": {
+        "a": "O tipo concreto continua sendo a dependência.",
+        "b": "Não se descreve contrato entre subtipos.",
+        "c": "A técnica não garante extensão sem modificação.",
+        "e": "ISP trata de operações exigidas dos clientes."
       },
       "section_ids": [
         "d24-2-3"

@@ -21,7 +21,7 @@
       },
       "correct": "c",
       "explanation": "Sem índice ou ordenação, o alvo pode ser o último ou não estar presente: a varredura inspeciona até n posições.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: A ordem logarítmica exige redução sistemática dos candidatos. | B: Uma comparação é melhor caso. | D: Uma varredura não compara todos os pares.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -40,8 +40,8 @@
         "d": "O(n)"
       },
       "correct": "c",
-      "explanation": "A cada passo, a busca binária elimina aproximadamente metade dos candidatos; sua complexidade é logarítmica.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "explanation": "A cada passo, a busca binária elimina aproximadamente metade dos candidatos; sua complexidade é logarítmica. Para 1.024 elementos, a implementação clássica pode sondar 11 posições, não necessariamente 10; Big-O não é contagem exata.",
+      "whyWrong": "A: Não há comparação de todos os pares. | B: O custo aumenta com n. | D: O intervalo é dividido, não reduzido de um em um.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -61,7 +61,7 @@
       },
       "correct": "d",
       "explanation": "Pedido tem uma referência a Pagamento, não é um Pagamento. O vínculo é de uso ou composição, conforme posse do ciclo de vida.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: Sobrescrita é redefinição de método. | B: Generalização é relação é-um. | C: Pedido não é tipo de Pagamento.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {
@@ -81,7 +81,7 @@
       },
       "correct": "b",
       "explanation": "Encapsular é controlar como o estado muda, preservando invariantes; não depende obrigatoriamente de herança.",
-      "whyWrong": "As opções incorretas descrevem outra competência, procedimento ou conceito, ou contrariam as condições do enunciado. Compare-as com a justificativa e com o exemplo da microaula.",
+      "whyWrong": "A: O banco não substitui invariantes do objeto. | C: Herança não protege estado por si. | D: Expor campos permite alteração indevida.",
       "source": "Questão didática autoral, não atribuída à FURB"
     },
     {

@@ -174,7 +174,7 @@
       },
       "correct": "c",
       "explanation": "Na busca linear no pior caso há até n comparações; por isso o crescimento é O(n).",
-      "whyWrong": "O(1) independe de n; O(log n) é típico da busca binária em conjunto ordenado; O(n²) é quadrático.",
+      "whyWrong": "A: O(1) descreve custo constante, não o pior caso da varredura. | B: O(log n) é típico de busca binária em vetor ordenado. | D: O(n²) não é o crescimento ajustado da varredura (embora seja um limite superior assintótico mais frouxo).",
       "source": "Questão autoral; não transcrita de concurso"
     },
     {

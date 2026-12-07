@@ -5403,18 +5403,6 @@
         },
         "takeover_reason": "Confirmação explícita do responsável pelo projeto de que não há agente trabalhando nestas aulas."
       },
-      "ima-2026-11-24": {
-        "execution_id": "audit-20261207-0903-4c71af29",
-        "reserved_at": "2026-12-07T12:03:00Z",
-        "expires_at": "2026-12-07T14:03:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-0903-4c71af29",
-        "reserved_at": "2026-12-07T12:03:00Z",
-        "expires_at": "2026-12-07T14:03:00Z",
-        "status": "reserved"
-      },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
         "reserved_at": "2026-12-07T12:05:00.000Z",
@@ -6031,7 +6019,7 @@
         },
         "correction_20261207_0851": {
           "execution_id": "audit-20261207-0851-72c9ad4f",
-          "status": "correcoes_em_branch_aguardando_integracao",
+          "status": "integrado_aguardando_validacao",
           "branch": "audit/aula-01-20261207-0851",
           "head": "aa53d3d9cf791a3a1b4cd3c70e5a81423d9fd786",
           "base": "5e334b296cddcaa67cf611c0950df5f68f867baa",
@@ -6090,18 +6078,17 @@
             "Funções originais dos geradores reproduziram os HTMLs anteriores byte a byte; novos HTMLs renderizados pelas mesmas funções.",
             "Seis IDs de leitura e 16 IDs anteriores preservados; 32 IDs únicos, distratores individuais completos.",
             "Teste sintético da função de pontuação e persistência em memória: {\"valid\":31,\"correct\":30,\"annulled\":1,\"wrong\":[\"ima-alg-1-1-q1\"],\"save\":true,\"review\":true,\"duplicateRejected\":true,\"feedback\":32,\"idsMatch\":true}",
-            "Removidos da aula os links complementares redundantes; acervo legado preservado."
+            "Removidos da aula os links complementares redundantes; acervo legado preservado.",
+            "Catálogo e agenda atualizados com 32 IDs; seis distratores legados individualizados; teste sintético do motor: anulada sem resposta não penaliza, erro válido isolado, envio incompleto, duplicado e exclusivamente anulado rejeitados."
           ],
           "pending": [
-            "Integração global reservada por outro agente: não alterar catálogo, agenda, dados/concursos.json e banco legado sem reserva.",
-            "Integrar os quatro arquivos sobre HEAD atual, atualizar question_ids em ordem (32 IDs incluindo 1 anulado), contagem do catálogo e agenda; verificar manifesto e todos os vínculos.",
-            "Melhorar whyWrong dos quatro itens legados compartilhados, sem duplicar registros; motor atual exige marcar uma alternativa também no item anulado, corrigir globalmente mediante reserva e testes.",
-            "CI mobile/geradores/navegação, inspeção visual e implantação Pages da versão final pendentes; branch não publicada."
+            "Confirmar CI geradores, navegação e mobile, inspeção visual e deploy Pages da versão integrada."
           ],
           "runs": [
             47814671083,
             47814671210
-          ]
+          ],
+          "integration_execution": "audit-20261207-0903-4c71af29"
         }
       },
       "ima-2026-11-25": {

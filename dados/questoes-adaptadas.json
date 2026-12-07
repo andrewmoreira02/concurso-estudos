@@ -272,7 +272,7 @@
       },
       "correct": "b",
       "explanation": "Polimorfismo permite usar uma referência de interface; a implementação executada depende do objeto concreto em tempo de execução.",
-      "whyWrong": "A chamada não se resolve por ordem alfabética nem ignora o tipo real do objeto."
+      "whyWrong": "A: Ordem alfabética não participa do despacho de métodos. | C: Interfaces podem declarar métodos. | D: O tipo estático controla a assinatura disponível; o objeto concreto determina a implementação de instância. | E: Converter para Object não é necessário e esse tipo não declara area()."
     },
     {
       "id": "furb2023-as-q30-ad-v1",
