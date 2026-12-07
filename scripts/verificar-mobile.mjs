@@ -91,8 +91,23 @@ async function inspectOverflow(page){
 // de locator pode redimensionar temporariamente a viewport móvel para elementos altos,
 // disparando resize dos gráficos de RLM e impedindo a estabilidade da rolagem.
 // Preservar a geometria real e falhar explicitamente se não for possível capturar.
+// No desktop, o screenshot nativo do elemento evita o bloqueio observado no
+// CDP de RLM a 1280 px. Verificar a viewport e as dimensões sem omitir alvos.
+async function captureDesktop(page,el,path){
+ const before=await el.evaluate(n=>({viewport:innerWidth,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height}));
+ const png=await el.screenshot({path,animations:'disabled',timeout:12000});
+ const after=await el.evaluate(n=>({viewport:innerWidth,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height}));
+ if(before.viewport!==1280||after.viewport!==before.viewport||Math.abs(after.width-before.width)>1||Math.abs(after.height-before.height)>1)throw Error('Geometria alterada durante a captura desktop');
+ const width=png.readUInt32BE(16),height=png.readUInt32BE(20);
+ if(Math.abs(width-before.width)>2||Math.abs(height-before.height)>2)throw Error('PNG desktop não corresponde às dimensões do elemento');
+ return {file:path.replace(/^artifacts\//,''),width,height};
+}
+function bounded(promise,label,ms=12000){
+ let timer;
+ return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' excedeu '+ms+'ms')),ms);})]).finally(()=>clearTimeout(timer));
+}
 async function captureComponent(page,session,el,path){
- const rect=await el.evaluate(async n=>{
+ const rect=await bounded(el.evaluate(async n=>{
   n.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
   let prior=null;
   for(let i=0;i<20;i++){
@@ -103,10 +118,10 @@ async function captureComponent(page,session,el,path){
    prior=next;
   }
   throw Error('Componente não estabilizou na viewport original');
- });
+ }),'estabilização do componente');
  const x=Math.floor(rect.x),y=Math.floor(rect.y),w=Math.ceil(rect.x+rect.width)-x,h=Math.ceil(rect.y+rect.height)-y;
  if(x<0||y<0||w<1||h<1||x+w>rect.viewport+3)throw Error('Geometria de captura inválida: '+JSON.stringify(rect));
- const shot=await session.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:true,clip:{x,y,width:w,height:h,scale:1}});
+ const shot=await bounded(session.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:true,clip:{x,y,width:w,height:h,scale:1}}),'captura CDP');
  const png=Buffer.from(shot.data,'base64');
  if(png.length<24||png.readUInt32BE(16)!==w||png.readUInt32BE(20)!==h)throw Error('PNG não corresponde à geometria solicitada: '+w+'×'+h);
  const after=await el.evaluate(n=>{const b=n.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,width:b.width,height:b.height,viewport:innerWidth}});
@@ -241,7 +256,8 @@ try {
             if(!(await el.isVisible()))continue;
             evidence.captureExpected++;
             try{
-              evidence.captures.push(await captureComponent(page,session,el,'artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png'));
+              const output='artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png';
+              evidence.captures.push(width===1280?await captureDesktop(page,el,output):await captureComponent(page,session,el,output));
             }catch(e){
               errors.push(file+' '+width+'px: falha ao capturar elemento '+(i+1)+': '+String(e));
             }
