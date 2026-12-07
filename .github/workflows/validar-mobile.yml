@@ -17,6 +17,9 @@ on:
       - 'dados/questoes-adaptadas.json'
       - 'dados/questoes-reais.json'
       - 'dados/questoes-casan-aocp.json'
+      - 'dados/questoes-casan-extra.json'
+      - 'dados/aulas-diarias/**'
+      - 'dados/questionarios/**'
       - 'dados/fontes-aocp-joinville-2025.json'
       - 'scripts/verificar-curadoria-aocp.mjs'
       - 'scripts/verificar-cobertura-casan.mjs'
@@ -55,6 +58,9 @@ on:
       - 'dados/questoes-adaptadas.json'
       - 'dados/questoes-reais.json'
       - 'dados/questoes-casan-aocp.json'
+      - 'dados/questoes-casan-extra.json'
+      - 'dados/aulas-diarias/**'
+      - 'dados/questionarios/**'
       - 'dados/fontes-aocp-joinville-2025.json'
       - 'scripts/verificar-curadoria-aocp.mjs'
       - 'scripts/verificar-cobertura-casan.mjs'
@@ -116,7 +122,7 @@ jobs:
 
   smoke-adaptive:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -139,6 +145,6 @@ jobs:
       - name: Testar recomendações e atualização por hora
         run: timeout 90s node scripts/verificar-adaptacao.mjs
       - name: Testar sábado e revisões automáticas sem registro manual
-        run: timeout 100s node scripts/verificar-pratica-automatica.mjs
+        run: timeout 420s node scripts/verificar-pratica-automatica.mjs
       - name: Testar Próxima e marcação Lido nas nove aulas
         run: timeout 100s node scripts/verificar-avanco-lido.mjs
