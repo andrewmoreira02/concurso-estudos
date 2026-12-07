@@ -7,7 +7,7 @@
   "topic": "Dedução, regularidades e problemas espaciais e temporais",
   "questions": [
     {
-      "prompt": "Ana antes de Bruno; Carla não é a última, três posições. Quem é necessariamente o último?",
+      "prompt": "Ana, Bruno e Carla ocupam três posições distintas. Ana vem antes de Bruno; Carla não é a última. Quem é necessariamente o último?",
       "options": {
         "a": "Ana",
         "b": "Bruno",
@@ -47,7 +47,7 @@
       "id": "ima-d39-q2"
     },
     {
-      "prompt": "Na sequência 3, 8, 6, 16, 9, 24, 12, o próximo termo é:",
+      "prompt": "Considerando duas subsequências alternadas de progressões aritméticas, na sequência 3, 8, 6, 16, 9, 24, 12, o próximo termo é:",
       "options": {
         "a": "32",
         "b": "15",
@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d39-q4"
+    },
+    {
+      "id": "ima-audit-d39-1-v1",
+      "kind": "autoral",
+      "prompt": "Três tarefas A, B e C ocupam uma posição cada. A antecede B; C não é primeira. Qual conclusão é necessária?",
+      "options": {
+        "a": "A é primeira",
+        "b": "B é segunda",
+        "c": "C é terceira",
+        "d": "B é terceira",
+        "e": "C antecede A"
+      },
+      "correct": "a",
+      "explanation": "As ordens válidas são A-B-C e A-C-B; A é primeira em ambas.",
+      "distractors": {
+        "b": "Só na primeira ordem.",
+        "c": "Só na primeira ordem.",
+        "d": "Só na segunda ordem.",
+        "e": "C não antecede A nas ordens válidas."
+      }
+    },
+    {
+      "id": "ima-audit-d39-2-v1",
+      "kind": "autoral",
+      "prompt": "Se todos os A são B e alguns B são C, o que se pode concluir necessariamente sobre A e C?",
+      "options": {
+        "a": "Todo A é C",
+        "b": "Nenhum A é C",
+        "c": "Não se pode garantir interseção nem exclusão",
+        "d": "Algum A é C",
+        "e": "Todo C é A"
+      },
+      "correct": "c",
+      "explanation": "Os B que são C podem estar dentro ou fora de A.",
+      "distractors": {
+        "a": "A pode conter elementos fora de C.",
+        "b": "A pode conter elementos de C.",
+        "d": "A interseção não é garantida.",
+        "e": "A inclusão inversa não decorre."
+      }
+    },
+    {
+      "id": "ima-audit-d39-3-v1",
+      "kind": "autoral",
+      "prompt": "No ciclo azul, verde, amarelo, vermelho, qual é a cor da posição 27, contando a primeira como 1?",
+      "options": {
+        "a": "Azul",
+        "b": "Verde",
+        "c": "Vermelho",
+        "d": "Amarelo",
+        "e": "Indeterminada"
+      },
+      "correct": "d",
+      "explanation": "(27−1) mod 4 = 2; o terceiro elemento é amarelo.",
+      "distractors": {
+        "a": "Primeiro elemento.",
+        "b": "Segundo elemento.",
+        "c": "Quarto elemento.",
+        "e": "Ciclo e posição determinam a cor."
+      }
+    },
+    {
+      "id": "ima-audit-d39-4-v1",
+      "kind": "autoral",
+      "prompt": "Um veículo percorre 40 km em 1 h e 60 km em 2 h. Qual a velocidade média?",
+      "options": {
+        "a": "50 km/h",
+        "b": "100/3 km/h",
+        "c": "40 km/h",
+        "d": "30 km/h",
+        "e": "100 km/h"
+      },
+      "correct": "b",
+      "explanation": "100 km em 3 h = 100/3 km/h, cerca de 33,33.",
+      "distractors": {
+        "a": "Divide por duas etapas, não pelo tempo.",
+        "c": "Considera apenas a primeira etapa.",
+        "d": "Considera apenas a segunda etapa.",
+        "e": "Ignora o tempo de 3 h."
+      }
     }
   ]
 }

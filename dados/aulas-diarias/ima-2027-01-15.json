@@ -41,6 +41,13 @@
             {
               "type": "warning",
               "text": "Não escolha uma solução possível como se fosse a única."
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação e armadilha de prova",
+              "paragraphs": [
+                "Enumere arranjos sem repetir pessoas: em três posições há 3! = 6 possibilidades antes das restrições. Descarte as incompatíveis; necessidade vale em todas as soluções, possibilidade em pelo menos uma."
+              ]
             }
           ],
           "id": "d39-1-1"
@@ -74,6 +81,13 @@
             {
               "type": "warning",
               "text": "Todo A é B não implica todo B é A."
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação e armadilha de prova",
+              "paragraphs": [
+                "Uma relação pode ser transitiva sem ser simétrica (antes de) ou simétrica sem ser transitiva (ser vizinho de). Se todo A pertence a B, um objeto fora de B não pertence a A."
+              ]
             }
           ],
           "id": "d39-1-2"
@@ -113,6 +127,13 @@
             {
               "type": "warning",
               "text": "Não aplique razão única a termos alternados."
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação e armadilha de prova",
+              "paragraphs": [
+                "Em ciclo de k elementos contado a partir de 1, posição n corresponde ao índice ((n−1) mod k)+1. Exemplo: ciclo A,B,C,D; posição 14 tem resto 1 na divisão de 13 por 4, logo B."
+              ]
             }
           ],
           "id": "d39-2-1"
@@ -146,6 +167,13 @@
             {
               "type": "warning",
               "text": "Não use média aritmética de velocidades para trechos com tempos diferentes sem ponderar."
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação e armadilha de prova",
+              "paragraphs": [
+                "Velocidade média usa distância total/tempo total: dois trechos de 60 km a 30 e 60 km/h levam 2h e 1h; média 120/3=40 km/h. A média simples 45 km/h não serve para distâncias iguais a velocidades distintas."
+              ]
             }
           ],
           "id": "d39-2-2"

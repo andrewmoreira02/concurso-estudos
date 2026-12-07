@@ -85,6 +85,86 @@
       },
       "kind": "autoral",
       "id": "ima-d38-q4"
+    },
+    {
+      "id": "ima-audit-d38-1-v1",
+      "kind": "autoral",
+      "prompt": "Qual expressão é necessariamente verdadeira na lógica clássica?",
+      "options": {
+        "a": "p ∨ ¬p",
+        "b": "p ∧ ¬p",
+        "c": "p ∧ q",
+        "d": "p ↔ q",
+        "e": "p ∨ q"
+      },
+      "correct": "a",
+      "explanation": "p e sua negação têm valores opostos; a disjunção é sempre verdadeira.",
+      "distractors": {
+        "b": "Sempre falsa.",
+        "c": "Pode ser falsa.",
+        "d": "Falsa com valores diferentes.",
+        "e": "Falsa quando ambas são falsas."
+      }
+    },
+    {
+      "id": "ima-audit-d38-2-v1",
+      "kind": "autoral",
+      "prompt": "O relatório é aceito somente se estiver assinado. Com A=aceito e S=assinado, qual formalização?",
+      "options": {
+        "a": "S → A",
+        "b": "A ↔ S",
+        "c": "A → S",
+        "d": "¬A → ¬S",
+        "e": "A ∨ S"
+      },
+      "correct": "c",
+      "explanation": "Aceitação exige assinatura; assinatura não é declarada suficiente.",
+      "distractors": {
+        "a": "Inverte a condição.",
+        "b": "Exige recíproca não informada.",
+        "d": "É a inversa e não equivale.",
+        "e": "Não traduz condição necessária."
+      }
+    },
+    {
+      "id": "ima-audit-d38-3-v1",
+      "kind": "autoral",
+      "prompt": "A negação de 'Se há backup, então há recuperação testada' é:",
+      "options": {
+        "a": "Não há backup e não há recuperação testada",
+        "b": "Se não há backup, não há recuperação testada",
+        "c": "Há backup ou não há recuperação testada",
+        "d": "Há backup e não há recuperação testada",
+        "e": "Não há backup ou há recuperação testada"
+      },
+      "correct": "d",
+      "explanation": "A condicional falha quando antecedente é verdadeiro e consequente falso.",
+      "distractors": {
+        "a": "Antecedente falso não torna a condicional falsa.",
+        "b": "É a inversa.",
+        "c": "Disjunção mais ampla que o caso falso.",
+        "e": "Equivale à condicional original."
+      }
+    },
+    {
+      "id": "ima-audit-d38-4-v1",
+      "kind": "autoral",
+      "prompt": "Dadas p→q, q→r e p como premissas, qual conclusão é obrigatória?",
+      "options": {
+        "a": "¬r",
+        "b": "r",
+        "c": "¬q",
+        "d": "r→¬p",
+        "e": "¬p"
+      },
+      "correct": "b",
+      "explanation": "Por modus ponens, q é verdadeiro; repetindo, r também.",
+      "distractors": {
+        "a": "Contraria r.",
+        "c": "Contraria q.",
+        "d": "Com r e p verdadeiros, a expressão é falsa.",
+        "e": "Contraria p."
+      }
     }
   ]
 }
