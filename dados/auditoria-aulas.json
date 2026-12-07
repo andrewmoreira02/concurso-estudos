@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:25:00Z",
+  "updated_at": "2026-12-07T02:33:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -4855,36 +4855,6 @@
         "expires_at": "2026-12-07T04:21:00.000Z",
         "status": "reserved"
       },
-      "ima-2026-11-24": {
-        "execution_id": "audit-20261207-0220-e62c49af",
-        "reserved_at": "2026-12-07T02:20:30.000Z",
-        "expires_at": "2026-12-07T04:20:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-25": {
-        "execution_id": "audit-20261207-0220-e62c49af",
-        "reserved_at": "2026-12-07T02:20:30.000Z",
-        "expires_at": "2026-12-07T04:20:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-26": {
-        "execution_id": "audit-20261207-0220-e62c49af",
-        "reserved_at": "2026-12-07T02:20:30.000Z",
-        "expires_at": "2026-12-07T04:20:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-27": {
-        "execution_id": "audit-20261207-0220-e62c49af",
-        "reserved_at": "2026-12-07T02:20:30.000Z",
-        "expires_at": "2026-12-07T04:20:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-28": {
-        "execution_id": "audit-20261207-0220-e62c49af",
-        "reserved_at": "2026-12-07T02:20:30.000Z",
-        "expires_at": "2026-12-07T04:20:30.000Z",
-        "status": "reserved"
-      },
       "global:integration": {
         "execution_id": "audit-question-coverage-7b2c11",
         "reserved_at": "2026-12-07T02:27:00Z",
@@ -5355,6 +5325,480 @@
           "Confirmar correspondência com HEAD/Pages e incrementar contador uma única vez após aceite integral."
         ],
         "next_action": "Consultar runs mobile 47728583729 e navegação 47728634099. Se aprovados e evidência da versão publicada compatível, retomar checkpoint sem refazer as questões, conferir versão vigente, efetivar aceite com CAS e liberar reserva. Se falharem, corrigir e revalidar. Não incrementar antes do aceite."
+      },
+      "ima-2026-11-24": {
+        "execution_id": "audit-20261207-0220-e62c49af",
+        "at": "2026-12-07T02:33:00Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 1,
+        "count_after": 1,
+        "questions_before": 8,
+        "questions_published": 10,
+        "new_authoral": 2,
+        "new_adapted": 0,
+        "subsections_reviewed": 6,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Busca binária: 11 sondagens máximas no exemplo; complexidade de acesso e inserção; espaço recursivo; composição, despacho e LSP."
+        ],
+        "gabarito": "CCDBBCADBD",
+        "section_map": {
+          "d24-1-1": [
+            "ima-alg-1-1-q1",
+            "ima-alg-1-1-q2",
+            "ima-alg-audit2-d24-1-v1"
+          ],
+          "d24-1-2": [
+            "ima-alg-d24-12-v1"
+          ],
+          "d24-1-3": [
+            "ima-alg-d24-13-v1"
+          ],
+          "d24-2-1": [
+            "ima-alg-2-1-q1",
+            "ima-alg-2-1-q2"
+          ],
+          "d24-2-2": [
+            "ima-alg-furb23-q26-v2"
+          ],
+          "d24-2-3": [
+            "ima-alg-d24-23-v1",
+            "ima-alg-audit2-d24-2-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_pages": [
+            58,
+            59,
+            60
+          ],
+          "new_errata_found": false
+        },
+        "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
+        "commits": [
+          "84def211b90b49c99e8cd62568f9f1ae5a345161",
+          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+        ],
+        "deployment": {
+          "run_id": 47735736808,
+          "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+          "artifact_id": 16023299816,
+          "html_sha": "91739de77adf583533162464debf344e47c3da89",
+          "quiz_sha": "c3ebf348d2553c9a71ce75f2d06309374b0ed9e3",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47735720645,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": {
+            "questions": 10,
+            "wrong": 4,
+            "correct": 6,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "review_saved": true
+          },
+          "mobile_ci": 47735720635,
+          "navigation_ci": 47735720678,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
+        },
+        "pending": [
+          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
+          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+      },
+      "ima-2026-11-25": {
+        "execution_id": "audit-20261207-0220-e62c49af",
+        "at": "2026-12-07T02:33:00Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 1,
+        "count_after": 1,
+        "questions_before": 8,
+        "questions_published": 10,
+        "new_authoral": 1,
+        "new_adapted": 1,
+        "subsections_reviewed": 6,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Cardinalidade, NULL e 3FN formal, agregação, filtro ON em LEFT JOIN e recuperação WAL. Nova adaptação FURB 2025 Q67, gabarito original D."
+        ],
+        "gabarito": "DBAACBBDCD",
+        "section_map": {
+          "d25-1-1": [
+            "ima-bd-1-1-q1",
+            "ima-bd-1-1-q2"
+          ],
+          "d25-1-2": [
+            "ima-bd-d25-12-v1"
+          ],
+          "d25-1-3": [
+            "ima-bd-furb25-q51-v1"
+          ],
+          "d25-2-1": [
+            "ima-bd-2-1-q1"
+          ],
+          "d25-2-2": [
+            "ima-bd-furb25-q68-v1",
+            "ima-bd-audit2-d25-1-v1"
+          ],
+          "d25-2-3": [
+            "ima-bd-3-1-q1",
+            "ima-bd-3-1-q2",
+            "ima-bd-furb25-q67-audit2-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_pages": [
+            58,
+            59,
+            60
+          ],
+          "new_errata_found": false
+        },
+        "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
+        "commits": [
+          "84def211b90b49c99e8cd62568f9f1ae5a345161",
+          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+        ],
+        "deployment": {
+          "run_id": 47735736808,
+          "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+          "artifact_id": 16023299816,
+          "html_sha": "93e53ec51805af0804ee55fb828ed97e7d0d4ae6",
+          "quiz_sha": "7515ea5d83681f8caf76e8fc2f0a65a4001b64e5",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47735720645,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": {
+            "questions": 10,
+            "wrong": 4,
+            "correct": 6,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "review_saved": true
+          },
+          "mobile_ci": 47735720635,
+          "navigation_ci": 47735720678,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
+        },
+        "pending": [
+          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
+          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+      },
+      "ima-2026-11-26": {
+        "execution_id": "audit-20261207-0220-e62c49af",
+        "at": "2026-12-07T02:33:00Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 1,
+        "count_after": 1,
+        "questions_before": 8,
+        "questions_published": 10,
+        "new_authoral": 2,
+        "new_adapted": 0,
+        "subsections_reviewed": 6,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Ameaças e controles, proteção por contexto, RBAC/ABAC, diferenças entre tokens e validação de perfil. Esclarecidas diferenças entre gabaritos originais e adaptações."
+        ],
+        "gabarito": "DCACCBDCDA",
+        "section_map": {
+          "d26-1-1": [
+            "ima-seg-furb25-q52-v1"
+          ],
+          "d26-1-2": [
+            "ima-seg-1-2-q1",
+            "ima-seg-1-2-q2"
+          ],
+          "d26-1-3": [
+            "ima-seg-d26-13-v1"
+          ],
+          "d26-2-1": [
+            "ima-seg-2-1-q1",
+            "ima-seg-2-1-q2",
+            "ima-seg-audit2-d26-1-v1"
+          ],
+          "d26-2-2": [
+            "ima-seg-furb25-q59-v1",
+            "ima-seg-audit2-d26-2-v1"
+          ],
+          "d26-2-3": [
+            "ima-seg-d26-23-v1",
+            "ima-seg-audit2-d26-2-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_pages": [
+            58,
+            59,
+            60
+          ],
+          "new_errata_found": false
+        },
+        "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
+        "commits": [
+          "56d449eaa4964baaaee90b636c1f9258a4377434",
+          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+        ],
+        "deployment": {
+          "run_id": 47735736808,
+          "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+          "artifact_id": 16023299816,
+          "html_sha": "443a56b89212ea0717e8712c93c3e7391b5a613f",
+          "quiz_sha": "0c0e3ad036580944102930fe4f8c1e8866172300",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47735720645,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": {
+            "questions": 10,
+            "wrong": 4,
+            "correct": 6,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "review_saved": true
+          },
+          "mobile_ci": 47735720635,
+          "navigation_ci": 47735720678,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
+        },
+        "pending": [
+          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
+          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+      },
+      "ima-2026-11-27": {
+        "execution_id": "audit-20261207-0220-e62c49af",
+        "at": "2026-12-07T02:33:00Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 1,
+        "count_after": 1,
+        "questions_before": 9,
+        "questions_published": 11,
+        "new_authoral": 2,
+        "new_adapted": 0,
+        "subsections_reviewed": 6,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Legalidade, criação/autorização de entidades, poder de polícia, motivo/motivação, decadência e delegação/avocação nos termos da Lei 9.784/1999."
+        ],
+        "gabarito": "ABDAABCACCA",
+        "section_map": {
+          "d27-1-1": [
+            "ima-adm-1-1-q1",
+            "ima-adm-1-1-q2"
+          ],
+          "d27-1-2": [
+            "ima-adm-1-2-q1",
+            "ima-adm-1-2-q2"
+          ],
+          "d27-1-3": [
+            "ima-adm-1-3-q1",
+            "ima-adm-1-3-q2"
+          ],
+          "d27-2-1": [
+            "ima-adm-d27-21-v1",
+            "ima-adm-audit2-d27-2-v1"
+          ],
+          "d27-2-2": [
+            "ima-adm-d27-22-v1"
+          ],
+          "d27-2-3": [
+            "ima-adm-d27-23-v1",
+            "ima-adm-audit2-d27-1-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_pages": [
+            58,
+            59,
+            60
+          ],
+          "new_errata_found": false
+        },
+        "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
+        "commits": [
+          "56d449eaa4964baaaee90b636c1f9258a4377434",
+          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+        ],
+        "deployment": {
+          "run_id": 47735736808,
+          "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+          "artifact_id": 16023299816,
+          "html_sha": "28c7f975edd87f4faa723248980278ddd25433d4",
+          "quiz_sha": "934276847828fd6ae5776763563bf748fb667cc4",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47735720645,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": {
+            "questions": 11,
+            "wrong": 4,
+            "correct": 7,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "review_saved": true
+          },
+          "mobile_ci": 47735720635,
+          "navigation_ci": 47735720678,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
+        },
+        "pending": [
+          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
+          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+      },
+      "ima-2026-11-28": {
+        "execution_id": "audit-20261207-0220-e62c49af",
+        "at": "2026-12-07T02:33:00Z",
+        "status": "publicado_aguardando_validacao_mobile",
+        "count_before": 1,
+        "count_after": 1,
+        "questions_before": 10,
+        "questions_published": 12,
+        "new_authoral": 2,
+        "new_adapted": 0,
+        "subsections_reviewed": 6,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": false,
+        "deploy_verified": true,
+        "findings": [
+          "Constituição arts. 24 e 225, atuação urgente e fiscalização comum da LC 140/2011, poluidor, SISNAMA, EIA. Escopo ANA confirmado no Anexo V."
+        ],
+        "gabarito": "CABCDACBCDBC",
+        "section_map": {
+          "d28-1-1": [
+            "ima-la-1-1-q1"
+          ],
+          "d28-1-2": [
+            "ima-la-1-2-q1",
+            "ima-la-1-2-q2",
+            "ima-la-audit2-d28-1-v1"
+          ],
+          "d28-1-3": [
+            "ima-la-1-3-q1",
+            "ima-la-1-3-q2",
+            "ima-la-d28-13-v1",
+            "ima-la-audit2-d28-2-v1"
+          ],
+          "d28-2-1": [
+            "ima-la-2-1-q1",
+            "ima-la-d28-21-v1"
+          ],
+          "d28-2-2": [
+            "ima-la-d28-22-v1"
+          ],
+          "d28-2-3": [
+            "ima-la-d28-23-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "edital_pages": [
+            58,
+            59,
+            60
+          ],
+          "new_errata_found": false
+        },
+        "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
+        "commits": [
+          "fa9ac6ab1bb81ee5f169e2fc2a5f10044eea3549",
+          "db5869bb0468651c42f976e35b5c03218dd19e1f"
+        ],
+        "deployment": {
+          "run_id": 47735736808,
+          "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+          "artifact_id": 16023299816,
+          "html_sha": "b809dfe2b17ca713d66a061a9132745a8b29d10d",
+          "quiz_sha": "09bcc66e1c483580aa669932519e791ad4bbdd59",
+          "artifact_verified": true
+        },
+        "tests": {
+          "generator_ci": 47735720645,
+          "generator_result": "success",
+          "local_structure": "success",
+          "internal_links": "success",
+          "duplicate_ids": 0,
+          "quiz_synthetic": {
+            "questions": 12,
+            "wrong": 4,
+            "correct": 8,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "review_saved": true
+          },
+          "mobile_ci": 47735720635,
+          "navigation_ci": 47735720678,
+          "mobile_status": "in_progress",
+          "navigation_status": "in_progress",
+          "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
+        },
+        "pending": [
+          "Confirmar CI mobile e navegação final e inspecionar capturas dos dez HTMLs.",
+          "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
+        ],
+        "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
       }
     },
     "completed": {
