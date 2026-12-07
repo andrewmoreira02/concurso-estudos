@@ -242,9 +242,11 @@ try{
  await page.waitForSelector('#reviewAutoPractice [data-ce-question]');
  assert(await page.locator('#reviewAutoPractice [data-ce-question="'+wrongDaily[0]+'"]').count()===1,'Revisão não recuperou a questão diária errada');
  assert(!(await inspect()).done[dailyReviewId],'Abrir revisão não pode concluí-la');
+ const reviewQuestions=await page.locator('#reviewAutoPractice [data-ce-question]').evaluateAll(items=>items.map(el=>({id:el.dataset.ceQuestion,distractors:el.querySelectorAll('input[type="radio"]').length-1})));
  await answerQuiz(0);
- assert(await page.locator('[data-ce-feedback] .ce-quiz-feedback-status').count()===1,'Revisão sem feedback estruturado');
- assert(await page.locator('[data-ce-feedback] .ce-quiz-feedback-distractor').count()===Object.keys(expectedDaily.get(wrongDaily[0]).options).length-1,'Revisão concatenou distratores');
+ const reviewFeedback=await page.locator('#reviewAutoPractice [data-ce-feedback] .ce-quiz-feedback-list>li').evaluateAll(items=>items.map(li=>({status:li.querySelector('.ce-quiz-feedback-status')?.textContent,distractors:li.querySelectorAll('.ce-quiz-feedback-distractor').length})));
+ assert(reviewFeedback.length===reviewQuestions.length&&reviewFeedback.every(x=>x.status==='CORRETA'),'Revisão sem feedback estruturado');
+ assert(reviewFeedback.every((x,i)=>x.distractors===reviewQuestions[i].distractors),'Revisão concatenou distratores');
  const reviewedDaily=await inspect();
  assert(reviewedDaily.done[dailyReviewId]===true&&reviewedDaily.logs.some(s=>s.reviewOf===dailyReviewId&&s.exam==='ima'),'Revisão diária não registrada após envio');
  console.log('OK: aula 06, seis subseções, leitura reversível, '+seenDaily.length+' questões em '+block+' blocos, disciplinas separadas e revisão do erro por ID.');
