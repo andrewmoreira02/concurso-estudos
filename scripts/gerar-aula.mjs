@@ -1,3 +1,4 @@
+import {lessonAssetVersion} from "./versao-assets-aula.mjs";
 import {renderBlock} from "./componentes-conteudo.mjs";
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from "node:fs";
 import {resolve,dirname} from "node:path";
@@ -39,8 +40,8 @@ export function renderLesson(d) {
  return `<!doctype html>
 <!-- GERADO POR scripts/gerar-aula.mjs. Edite apenas o JSON de origem. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09121d"><meta name="description" content="${desc}"><title>${title} | Concurso Estudos</title>
-<link rel="stylesheet" href="../assets/new-lesson.css"><link rel="stylesheet" href="../assets/lesson-unified.css"><link rel="stylesheet" href="../assets/componentes-didaticos.css">
-<script src="../assets/curriculum-study.js?v=20261130reading1" defer></script><script src="../assets/new-lesson.js?v=20261130reading1" defer></script><script src="../assets/lesson-unified.js" defer></script><script src="../assets/sync-config.js" defer></script><script src="../assets/sync.js" defer></script><script src="../assets/reader-focus.js" defer></script></head>
+<link rel="stylesheet" href="../assets/new-lesson.css"><link rel="stylesheet" href="../assets/lesson-unified.css?v=${lessonAssetVersion("css")}"><link rel="stylesheet" href="../assets/componentes-didaticos.css">
+<script src="../assets/curriculum-study.js?v=20261130reading1" defer></script><script src="../assets/new-lesson.js?v=20261130reading1" defer></script><script src="../assets/lesson-unified.js?v=${lessonAssetVersion("js")}" defer></script><script src="../assets/sync-config.js" defer></script><script src="../assets/sync.js" defer></script><script src="../assets/reader-focus.js" defer></script></head>
 <body class="ce-lesson-page ce-new" data-ce-lesson="${slug}"><header class="nl-header"><a class="nl-brand" href="../index.html">CE · Concurso Estudos</a><nav aria-label="Navegação do site"><a href="../index.html">Painel</a><a href="../aulas.html">Aulas</a><a href="../planejamento.html">Plano</a><a href="../revisoes.html">Revisões</a><a href="../conta.html">Sincronização</a></nav></header>
 <div class="nl-layout"><aside class="nl-sidebar" aria-label="Índice da aula"><div class="nl-sticky"><span class="nl-side-head">Índice clicável</span><div class="nl-progress"><strong id="nl-count">0 de ${total} subseções</strong><meter id="nl-meter" min="0" max="${total}" value="0" aria-label="Subseções marcadas como Lido"></meter><small id="nl-global-status">Leitura não é avaliação.</small></div><nav>${nav}</nav></div></aside>
 <main class="nl-main"><section class="nl-hero"><span class="nl-eyebrow">${context} · ${subject} · ${esc(d.date.split("-").reverse().join("/"))}</span><h1>${title}</h1><p>${desc}</p></section>

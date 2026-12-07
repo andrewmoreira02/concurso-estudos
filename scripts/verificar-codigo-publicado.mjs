@@ -1,0 +1,37 @@
+import { chromium } from 'playwright-core';
+import { existsSync, readFileSync, mkdirSync } from 'node:fs';
+import { lessonAssetVersion } from './versao-assets-aula.mjs';
+import assert from 'node:assert/strict';
+const base='https://andrewmoreira02.github.io/concurso-estudos/';
+const expected=JSON.parse(readFileSync('dados/aulas-diarias/ima-2026-11-24.json','utf8')).modules.flatMap(m=>m.sections).find(s=>s.id==='d24-1-1').blocks.find(b=>b.type==='code').code;
+const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
+assert(chrome,'Chromium indisponível');
+const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox']});
+mkdirSync('artifacts/codigo-publicado',{recursive:true});
+try{
+ for(const width of [320,390,1280]){
+  const page=await browser.newPage({viewport:{width,height:900}});
+  let last;
+  for(let attempt=0;attempt<12;attempt++){
+   try{
+    const url=base+'aulas/ima-2026-11-24.html?verificacao='+lessonAssetVersion('js')+'#d24-1-1';
+    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
+    assert(response?.ok(),'HTTP '+response?.status());
+    await page.locator('#d24-1-1 pre code[data-ce-syntax="python"] .ce-syntax-keyword').first().waitFor({timeout:5000});
+    const result=await page.locator('#d24-1-1 pre > code').evaluate(el=>{
+      const s=getComputedStyle(el),p=getComputedStyle(el.parentElement);
+      return {text:el.textContent,border:s.borderTopWidth,padding:s.paddingTop,outer:p.borderTopWidth,colors:[...new Set([...el.querySelectorAll('span')].map(x=>getComputedStyle(x).color))],overflow:el.scrollWidth-el.clientWidth,css:document.querySelector('link[href*="lesson-unified.css"]').href,js:document.querySelector('script[src*="lesson-unified.js"]').src};
+    });
+    assert.equal(result.text,expected);
+    assert.equal(result.border,'0px');assert.equal(result.padding,'0px');assert.notEqual(result.outer,'0px');
+    assert(result.colors.length>=4);assert(result.overflow<=3);
+    assert(result.css.endsWith('?v='+lessonAssetVersion('css')));
+    assert(result.js.endsWith('?v='+lessonAssetVersion('js')));
+    await page.locator('#d24-1-1 pre').screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
+    console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
+    last=null;break;
+   }catch(e){last=e;console.log('Tentativa '+(attempt+1)+': '+e.message);if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
+  }
+  await page.close();if(last)throw last;
+ }
+}finally{await browser.close()}
