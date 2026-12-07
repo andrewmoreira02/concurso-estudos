@@ -1,0 +1,22 @@
+/* Diagramas em fluxo vertical, com texto em HTML e conectores SVG à escala legível. */
+.ce-vd-mobile{display:none}
+@media screen and (max-width:650px){
+ .ce-lesson-page svg.ce-mobile-reflow-source[data-ce-reflow="ready"]{display:none!important}
+ .ce-lesson-page svg.ce-mobile-reflow-source~.ce-mobile-diagram-legend{display:none!important}
+ .ce-lesson-page .ce-vd-mobile{display:grid;gap:12px;min-width:0;max-width:100%;margin:12px 0 16px;color:#eef9ff;text-align:left}
+ .ce-lesson-page .ce-vd-group{display:grid;gap:8px;min-width:0;max-width:100%}
+ .ce-lesson-page .ce-vd-group>.ce-vd-group+.ce-vd-group{border-top:1px solid #51768a;padding-top:10px}
+ .ce-lesson-page .ce-vd-node{box-sizing:border-box;min-width:0;max-width:100%;padding:9px 7px;border:1px solid #82c9d1;border-radius:8px;background:#1c4355;color:#f1fbff;text-align:center;font-size:.9rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+ .ce-lesson-page .ce-vd-on{background:#285b51;border-color:#a1eed8}
+ .ce-lesson-page .ce-vd-title,.ce-lesson-page .ce-vd-note{margin:3px 0!important;font-size:.9rem;line-height:1.5;color:#e9f7ff;overflow-wrap:anywhere}
+ .ce-lesson-page .ce-vd-title{color:#aff0e7;font-weight:800}
+ .ce-lesson-page .ce-vd-connector{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:7px;min-width:0;justify-content:center;margin:0 8px}
+ .ce-lesson-page .ce-vd-connector:has(svg:only-child){display:flex}
+ .ce-lesson-page .ce-vd-connector svg{width:32px!important;height:42px!important;min-width:0!important;margin:0!important;flex:none}
+ .ce-lesson-page .ce-vd-edge-label{font-size:.86rem;line-height:1.35;color:#e9f7ff;overflow-wrap:anywhere}
+ .ce-lesson-page .ce-vd-diamond svg{width:120px!important;height:64px!important;margin:0 auto!important}
+ .ce-lesson-page .ce-vd-number-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:5px;min-width:0}
+ .ce-lesson-page .ce-vd-number-row .ce-vd-node{padding:7px 4px}
+ .ce-lesson-page .ce-vd-track{height:12px;background:#0d2336;border:1px solid #6d98a9;border-radius:5px;overflow:hidden}
+ .ce-lesson-page .ce-vd-bar{height:100%;background:#83dcd2}
+}
