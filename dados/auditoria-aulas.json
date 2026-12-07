@@ -5129,38 +5129,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2027-01-16": {
-        "execution_id": "audit-20261207-0221-2c9e6f81",
-        "reserved_at": "2026-12-07T02:21:00.000Z",
-        "expires_at": "2026-12-07T04:21:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-18": {
-        "execution_id": "audit-20261207-0221-2c9e6f81",
-        "reserved_at": "2026-12-07T02:21:00.000Z",
-        "expires_at": "2026-12-07T04:21:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-19": {
-        "execution_id": "audit-20261207-0221-2c9e6f81",
-        "reserved_at": "2026-12-07T02:21:00.000Z",
-        "expires_at": "2026-12-07T04:21:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-20": {
-        "execution_id": "audit-20261207-0221-2c9e6f81",
-        "reserved_at": "2026-12-07T02:21:00.000Z",
-        "expires_at": "2026-12-07T04:21:00.000Z",
-        "status": "reserved"
-      },
-      "revisao-casan-ima": {
-        "execution_id": "audit-20261207-0221-2c9e6f81",
-        "reserved_at": "2026-12-07T02:21:00.000Z",
-        "expires_at": "2026-12-07T04:21:00.000Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-07": {
         "execution_id": "audit-20261206-2319-c53be802",
@@ -5471,8 +5440,8 @@
       },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0114-5ed92b74",
-        "at": "2026-12-07T01:26:00.000Z",
-        "status": "publicado_aguardando_validacao_mobile",
+        "at": "2026-12-07T03:40:00Z",
+        "status": "testes_aprovados_pendente_cobertura_semantica",
         "count_before": 0,
         "count_after": 0,
         "questions_before": 4,
@@ -5515,15 +5484,15 @@
           "quiz_synthetic": "8 respostas; 5 acertos, 3 erros, rejeição de incompleto e duplicata, IDs de erro e revisão persistidos em armazenamento isolado",
           "mobile_ci": 47728583729,
           "navigation_ci": 47728634099,
-          "mobile_status": "in_progress",
-          "navigation_status": "in_progress",
+          "mobile_status": "success",
+          "navigation_status": "success",
           "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR"
         },
         "pending": [
-          "Concluir e inspecionar resultados de auditoria mobile e navegação CI; verificar versão e capturas das duas páginas da aula.",
-          "Confirmar correspondência com HEAD/Pages e incrementar contador uma única vez após aceite integral."
+          "Inspecionar capturas mobile e confirmar cobertura por objetivo avaliável conforme regra atual: faltam itens específicos de direitos sociais e concurso público, entre outros objetivos a conferir.",
+          "Validar catálogo, complementos, testes e deploy antes de incrementar."
         ],
-        "next_action": "Consultar runs mobile 47728583729 e navegação 47728634099. Se aprovados e evidência da versão publicada compatível, retomar checkpoint sem refazer as questões, conferir versão vigente, efetivar aceite com CAS e liberar reserva. Se falharem, corrigir e revalidar. Não incrementar antes do aceite."
+        "next_action": "Retomar cobertura de objetivos da aula 40, sem repetir oito itens existentes. Mobile 47728583729, navegação 47728634099, geradores 47728634067 e Pages 47728685352 confirmados como success; HTML/JSON mantidos no HEAD 03575ea7f2115d2594811caa1c19e7b52a471fe3."
       },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-0220-e62c49af",
@@ -5998,6 +5967,77 @@
           "Confirmar versões vigentes e efetivar contador uma única vez após aceite integral."
         ],
         "next_action": "Retomar checkpoints sem duplicar teoria ou questões. Consultar runs 47735720635 e 47735720678 e artefatos; se aprovados e versões preservadas, completar aceite via CAS, incrementar de 1 para 2 e liberar reserva. Em falha, corrigir e revalidar."
+      },
+      "ima-2027-01-18": {
+        "execution_id": "audit-20261207-0221-2c9e6f81",
+        "at": "2026-12-07T03:40:00Z",
+        "status": "inspecao_preliminar_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
+        "findings": [
+          "Quatro questões autorais existentes; gabaritos C/B/B/D coerentes com o enunciado. Faltam avaliações específicas de impedimento, direitos, motivação, revisão, papéis do PPA/LOA e princípios orçamentários."
+        ],
+        "pending": [
+          "Conferir Lei 9.784/1999, Constituição e Lei 4.320/1964 vigentes; aprofundar teoria e mapear cada objetivo; complementar questões e testar/deploy."
+        ],
+        "questions_reviewed": 4,
+        "lesson_blob": "a8ad06b7ba1e1aeec361709ca3d6a3cd7a9e8e8b",
+        "quiz_blob": "1d34253410286504e9dfbc57f8c39f38d2bce5ef",
+        "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
+      },
+      "ima-2027-01-19": {
+        "execution_id": "audit-20261207-0221-2c9e6f81",
+        "at": "2026-12-07T03:40:00Z",
+        "status": "inspecao_preliminar_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
+        "findings": [
+          "Quatro questões autorais; concentração em instrumentos, CONSEMA e natureza/vinculação do IMA; falta avaliação específica de princípios e diretrizes."
+        ],
+        "pending": [
+          "Conferir redação vigente das leis estaduais 14.675/2009 e 17.354/2017, mapear objetivos e complementar questões; validar geradores, mobile, registro e deploy."
+        ],
+        "questions_reviewed": 4,
+        "lesson_blob": "8e68a1ec0ff8a8a390bea949b8903c107a188ea9",
+        "quiz_blob": "ac582f1d068f0805a9dc4ebbfa280e7d26f409a0",
+        "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
+      },
+      "ima-2027-01-20": {
+        "execution_id": "audit-20261207-0221-2c9e6f81",
+        "at": "2026-12-07T03:40:00Z",
+        "status": "inspecao_preliminar_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
+        "findings": [
+          "Cinco questões autorais; cálculo 240/(25-5)=12 minutos confirmado. Lacunas aparentes em porcentagem, área, distinção de fundos e competências, autenticidade/não repúdio."
+        ],
+        "pending": [
+          "Conferir legislação estadual vigente e todos os objetivos; complementar questionário, sincronizar catálogo e testar/deploy."
+        ],
+        "questions_reviewed": 5,
+        "lesson_blob": "7830bca7e6aa63722c38005b32e18c2412d326b3",
+        "quiz_blob": "5dd3f304ca925f78b13f5109c0f9f3a10136a9dd",
+        "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
+      },
+      "revisao-casan-ima": {
+        "execution_id": "audit-20261207-0221-2c9e6f81",
+        "at": "2026-12-07T03:40:00Z",
+        "status": "inspecao_preliminar_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
+        "findings": [
+          "Material complementar com 19 seções de revisão comentada, sem campo questions no JSON; referências históricas CASAN não comprovam avaliação IMA."
+        ],
+        "pending": [
+          "Conferir conteúdo integral, fontes e referências de prática pertinentes, separar concursos e mapear objetivos; validar renderização e testes antes do aceite."
+        ],
+        "questions_reviewed": 0,
+        "lesson_blob": "bdf4bbdf0c1898ed53b5ee6223bbef7e7e57ac72",
+        "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
       }
     },
     "completed": {
