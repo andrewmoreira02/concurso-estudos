@@ -587,8 +587,7 @@ async function refresh(forceSync=false){
 function init(){
  createPanel();
  void refresh();
- // Recalcula apenas a interface local; não substitui manutenção editorial.
- setInterval(()=>{if(!document.hidden)void refresh();},60*60*1000);
+ // Atualização imediata local ao reabrir a aba; sem fingir manutenção editorial horária no navegador.
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
  addEventListener('concurso:read-change',()=>{void refresh();});
  addEventListener('concurso:progress-change',()=>{void refresh();});
