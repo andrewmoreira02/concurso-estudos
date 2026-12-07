@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:21:30.000Z",
+  "updated_at": "2026-12-07T02:26:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -2042,10 +2042,147 @@
       ]
     },
     "ima-2026-12-23": {
-      "count": 0,
+      "count": 1,
       "initial_order": 21,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-06",
+      "history": [
+        {
+          "execution_id": "audit-20261206-2319-c53be802",
+          "date": "2026-12-07T02:26:00Z",
+          "count_before": 0,
+          "count_after": 1,
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "commits": [
+            "8c6426549a0b4f7cefd247c769f82efe8d662145"
+          ],
+          "runs": [
+            47728389759,
+            47728389681,
+            47728389700,
+            47728685352
+          ],
+          "section_map": {
+            "d21-1-1": [
+              "ima-audit-d21-1-v1",
+              "ima-audit-d21-2-v1"
+            ],
+            "d21-1-2": [
+              "ima-d21-q1",
+              "ima-audit-d21-3-v1"
+            ],
+            "d21-2-1": [
+              "ima-d21-q2",
+              "ima-d21-q3",
+              "ima-audit-d21-4-v1"
+            ],
+            "d21-2-2": [
+              "ima-d21-q4",
+              "ima-audit-d21-5-v1"
+            ]
+          },
+          "questions": 9,
+          "questions_before": 4,
+          "autoral": 9,
+          "adapted": 0,
+          "original": 0,
+          "published_commit": "e506e2704a06d90a3aa8a97e2004d0bd65a6490e",
+          "html_shas": {
+            "lesson": "8de4326eb86dd3ae0aeb696a4764ad49f15081dc",
+            "quiz": "d6984daeea2dd3be087061b9a91d3feed4808f5a"
+          },
+          "mobile": {
+            "artifact_id": 16020562083,
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "pages_tested": 2,
+            "checks": 10,
+            "overflow": 0,
+            "visual_inspection": true
+          },
+          "pages_artifact": 16020309555,
+          "synthetic_quiz": {
+            "questions": 9,
+            "blocks": 3,
+            "wrong": 3,
+            "correct": 6,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "review_recorded": true,
+            "isolated_mock_dom": true
+          },
+          "note": "Retomada: geradores --check locais e CI geradores, mobile e navegação aprovados; dez capturas oficiais inspecionadas, relatório sem overflow e blobs HTML idênticos ao artefato Pages. Quatro arquivos de origem/HTML e cinco dependências conferidos contra HEAD 8b9b26113b95d8e6e85896054cf2edf1450bbd15. Gabaritos e fonte JSON comparados com HTML. Código quiz.js efetivamente executado em DOM e armazenamento sintéticos, inclusive rejeição de envio incompleto/duplicado e registro de revisão. Deploy oficial aprovado no run 47728685352; HTTP direto indisponível no ambiente. Sem dados pessoais. Cobertura semântica integral do edital não certificada.",
+          "prior_checkpoint": {
+            "execution_id": "audit-20261207-0114-c8f2a7d1",
+            "at": "2026-12-07T01:23:30Z",
+            "status": "aguardando_validacao",
+            "commits": [
+              "8c6426549a0b4f7cefd247c769f82efe8d662145"
+            ],
+            "count_before": 0,
+            "count_after": 0,
+            "sections_improved": 4,
+            "questions_before": 4,
+            "questions_after": 9,
+            "added_questions": 5,
+            "autoral": 9,
+            "adapted": 0,
+            "section_map": {
+              "d21-1-1": [
+                "ima-audit-d21-1-v1",
+                "ima-audit-d21-2-v1"
+              ],
+              "d21-1-2": [
+                "ima-d21-q1",
+                "ima-audit-d21-3-v1"
+              ],
+              "d21-2-1": [
+                "ima-d21-q2",
+                "ima-d21-q3",
+                "ima-audit-d21-4-v1"
+              ],
+              "d21-2-2": [
+                "ima-d21-q4",
+                "ima-audit-d21-5-v1"
+              ]
+            },
+            "findings": [
+              "Aprofundados dados, informação, conhecimento e inteligência; internalização SECI; taxonomia, ontologia, metadados e versionamento; responsabilidade e colaboração segura."
+            ],
+            "official_check": {
+              "date": "2026-12-06",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false
+            },
+            "source_search": "Busca de questões FURB de informática e gestão do conhecimento: sem validação conjunta de caderno e gabarito final para itens equivalentes. Cinco novas questões autorais rotuladas.",
+            "verified": [
+              "JSON e HTML exatos abertos",
+              "Blocos originais e fieldsets reproduzidos conforme geradores; IDs antigos preservados",
+              "Publicação via árvore sobre HEAD e ref sem force; catálogo e agenda ajustados; diff limitado a seis arquivos"
+            ],
+            "pending": [
+              "CI mobile 47728389700 e navegação 47728389681 ainda em execução na consulta final",
+              "Conferir artefatos de mobile e Pages do descendente e teste sintético de quiz, registro e revisão"
+            ],
+            "next_action": "Retomar exclusivamente validação da aula 21; CI geradores aprovado e Pages do descendente e506e2704a06d90a3aa8a97e2004d0bd65a6490e aprovado (47728685352); verificar arquivos e artefatos, concluir testes e incrementar uma única vez. Não duplicar as cinco questões.",
+            "runs": [
+              47728389759,
+              47728389681,
+              47728389700,
+              47728685352
+            ]
+          }
+        }
+      ]
     },
     "ima-2026-12-24": {
       "count": 1,
@@ -4688,36 +4825,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "ima-2026-12-23": {
-        "execution_id": "audit-20261206-2319-c53be802",
-        "reserved_at": "2026-12-07T02:19:00.000Z",
-        "expires_at": "2026-12-07T04:19:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-06": {
-        "execution_id": "audit-20261206-2319-c53be802",
-        "reserved_at": "2026-12-07T02:19:00.000Z",
-        "expires_at": "2026-12-07T04:19:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-07": {
-        "execution_id": "audit-20261206-2319-c53be802",
-        "reserved_at": "2026-12-07T02:19:00.000Z",
-        "expires_at": "2026-12-07T04:19:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-08": {
-        "execution_id": "audit-20261206-2319-c53be802",
-        "reserved_at": "2026-12-07T02:19:00.000Z",
-        "expires_at": "2026-12-07T04:19:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-09": {
-        "execution_id": "audit-20261206-2319-c53be802",
-        "reserved_at": "2026-12-07T02:19:00.000Z",
-        "expires_at": "2026-12-07T04:19:00.000Z",
-        "status": "reserved"
-      },
       "ima-2027-01-11": {
         "execution_id": "audit-20261207-0220-7fa8d3c2",
         "reserved_at": "2026-12-07T02:20:00.000Z",
@@ -4786,67 +4893,6 @@
       }
     },
     "checkpoints": {
-      "ima-2026-12-23": {
-        "execution_id": "audit-20261207-0114-c8f2a7d1",
-        "at": "2026-12-07T01:23:30Z",
-        "status": "aguardando_validacao",
-        "commits": [
-          "8c6426549a0b4f7cefd247c769f82efe8d662145"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 4,
-        "questions_before": 4,
-        "questions_after": 9,
-        "added_questions": 5,
-        "autoral": 9,
-        "adapted": 0,
-        "section_map": {
-          "d21-1-1": [
-            "ima-audit-d21-1-v1",
-            "ima-audit-d21-2-v1"
-          ],
-          "d21-1-2": [
-            "ima-d21-q1",
-            "ima-audit-d21-3-v1"
-          ],
-          "d21-2-1": [
-            "ima-d21-q2",
-            "ima-d21-q3",
-            "ima-audit-d21-4-v1"
-          ],
-          "d21-2-2": [
-            "ima-d21-q4",
-            "ima-audit-d21-5-v1"
-          ]
-        },
-        "findings": [
-          "Aprofundados dados, informação, conhecimento e inteligência; internalização SECI; taxonomia, ontologia, metadados e versionamento; responsabilidade e colaboração segura."
-        ],
-        "official_check": {
-          "date": "2026-12-06",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false
-        },
-        "source_search": "Busca de questões FURB de informática e gestão do conhecimento: sem validação conjunta de caderno e gabarito final para itens equivalentes. Cinco novas questões autorais rotuladas.",
-        "verified": [
-          "JSON e HTML exatos abertos",
-          "Blocos originais e fieldsets reproduzidos conforme geradores; IDs antigos preservados",
-          "Publicação via árvore sobre HEAD e ref sem force; catálogo e agenda ajustados; diff limitado a seis arquivos"
-        ],
-        "pending": [
-          "CI mobile 47728389700 e navegação 47728389681 ainda em execução na consulta final",
-          "Conferir artefatos de mobile e Pages do descendente e teste sintético de quiz, registro e revisão"
-        ],
-        "next_action": "Retomar exclusivamente validação da aula 21; CI geradores aprovado e Pages do descendente e506e2704a06d90a3aa8a97e2004d0bd65a6490e aprovado (47728685352); verificar arquivos e artefatos, concluir testes e incrementar uma única vez. Não duplicar as cinco questões.",
-        "runs": [
-          47728389759,
-          47728389681,
-          47728389700,
-          47728685352
-        ]
-      },
       "ima-2027-01-07": {
         "execution_id": "audit-20261206-2319-c53be802",
         "at": "2026-12-07T02:24:00Z",
@@ -4895,11 +4941,11 @@
           "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: cbdacadb",
-          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
+          "CI geradores aprovado no commit da melhoria"
         ],
         "pending": [
-          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
-          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
           "Auditoria semântica integral do edital não certificada"
         ],
         "runs": [
@@ -4957,11 +5003,12 @@
           "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: cbdadbca",
-          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
+          "CI geradores aprovado no commit da melhoria",
+          "Caderno oficial FURB Florianópolis 2025 TI bloco 02, Q55 e Q80 (gabarito A em ambas), páginas 16 e 22 e gabarito final conferidos visualmente; duas adaptações válidas preservadas."
         ],
         "pending": [
-          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
-          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
           "Auditoria semântica integral do edital não certificada"
         ],
         "runs": [
@@ -5019,11 +5066,11 @@
           "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: bcaddacb",
-          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
+          "CI geradores aprovado no commit da melhoria"
         ],
         "pending": [
-          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
-          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
           "Auditoria semântica integral do edital não certificada"
         ],
         "runs": [
@@ -5136,11 +5183,11 @@
           "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
           "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
           "Gabaritos conferidos: acbdabcd",
-          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force"
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
+          "CI geradores aprovado no commit da melhoria"
         ],
         "pending": [
-          "Confirmar workflows de geradores, mobile e navegação, inspeção visual, quiz/registro/revisões sintéticos e implantação Pages",
-          "Aula 33: conferir caderno/gabarito das adaptações anteriores",
+          "CI mobile e navegação ainda em execução na última consulta; conferir artefatos e inspeção visual, quiz/registro/revisões sintéticos e deploy Pages",
           "Auditoria semântica integral do edital não certificada"
         ],
         "runs": [
@@ -9106,6 +9153,142 @@
         "date": "2026-12-07T02:21:30.000Z",
         "count_before": 0,
         "count_after": 1
+      },
+      "audit-20261206-2319-c53be802:ima-2026-12-23": {
+        "execution_id": "audit-20261206-2319-c53be802",
+        "date": "2026-12-07T02:26:00Z",
+        "count_before": 0,
+        "count_after": 1,
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "commits": [
+          "8c6426549a0b4f7cefd247c769f82efe8d662145"
+        ],
+        "runs": [
+          47728389759,
+          47728389681,
+          47728389700,
+          47728685352
+        ],
+        "section_map": {
+          "d21-1-1": [
+            "ima-audit-d21-1-v1",
+            "ima-audit-d21-2-v1"
+          ],
+          "d21-1-2": [
+            "ima-d21-q1",
+            "ima-audit-d21-3-v1"
+          ],
+          "d21-2-1": [
+            "ima-d21-q2",
+            "ima-d21-q3",
+            "ima-audit-d21-4-v1"
+          ],
+          "d21-2-2": [
+            "ima-d21-q4",
+            "ima-audit-d21-5-v1"
+          ]
+        },
+        "questions": 9,
+        "questions_before": 4,
+        "autoral": 9,
+        "adapted": 0,
+        "original": 0,
+        "published_commit": "e506e2704a06d90a3aa8a97e2004d0bd65a6490e",
+        "html_shas": {
+          "lesson": "8de4326eb86dd3ae0aeb696a4764ad49f15081dc",
+          "quiz": "d6984daeea2dd3be087061b9a91d3feed4808f5a"
+        },
+        "mobile": {
+          "artifact_id": 16020562083,
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "pages_tested": 2,
+          "checks": 10,
+          "overflow": 0,
+          "visual_inspection": true
+        },
+        "pages_artifact": 16020309555,
+        "synthetic_quiz": {
+          "questions": 9,
+          "blocks": 3,
+          "wrong": 3,
+          "correct": 6,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "wrong_ids_verified": true,
+          "review_recorded": true,
+          "isolated_mock_dom": true
+        },
+        "note": "Retomada: geradores --check locais e CI geradores, mobile e navegação aprovados; dez capturas oficiais inspecionadas, relatório sem overflow e blobs HTML idênticos ao artefato Pages. Quatro arquivos de origem/HTML e cinco dependências conferidos contra HEAD 8b9b26113b95d8e6e85896054cf2edf1450bbd15. Gabaritos e fonte JSON comparados com HTML. Código quiz.js efetivamente executado em DOM e armazenamento sintéticos, inclusive rejeição de envio incompleto/duplicado e registro de revisão. Deploy oficial aprovado no run 47728685352; HTTP direto indisponível no ambiente. Sem dados pessoais. Cobertura semântica integral do edital não certificada.",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-0114-c8f2a7d1",
+          "at": "2026-12-07T01:23:30Z",
+          "status": "aguardando_validacao",
+          "commits": [
+            "8c6426549a0b4f7cefd247c769f82efe8d662145"
+          ],
+          "count_before": 0,
+          "count_after": 0,
+          "sections_improved": 4,
+          "questions_before": 4,
+          "questions_after": 9,
+          "added_questions": 5,
+          "autoral": 9,
+          "adapted": 0,
+          "section_map": {
+            "d21-1-1": [
+              "ima-audit-d21-1-v1",
+              "ima-audit-d21-2-v1"
+            ],
+            "d21-1-2": [
+              "ima-d21-q1",
+              "ima-audit-d21-3-v1"
+            ],
+            "d21-2-1": [
+              "ima-d21-q2",
+              "ima-d21-q3",
+              "ima-audit-d21-4-v1"
+            ],
+            "d21-2-2": [
+              "ima-d21-q4",
+              "ima-audit-d21-5-v1"
+            ]
+          },
+          "findings": [
+            "Aprofundados dados, informação, conhecimento e inteligência; internalização SECI; taxonomia, ontologia, metadados e versionamento; responsabilidade e colaboração segura."
+          ],
+          "official_check": {
+            "date": "2026-12-06",
+            "url": "https://concursos.furb.br/informacoes/584",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false
+          },
+          "source_search": "Busca de questões FURB de informática e gestão do conhecimento: sem validação conjunta de caderno e gabarito final para itens equivalentes. Cinco novas questões autorais rotuladas.",
+          "verified": [
+            "JSON e HTML exatos abertos",
+            "Blocos originais e fieldsets reproduzidos conforme geradores; IDs antigos preservados",
+            "Publicação via árvore sobre HEAD e ref sem force; catálogo e agenda ajustados; diff limitado a seis arquivos"
+          ],
+          "pending": [
+            "CI mobile 47728389700 e navegação 47728389681 ainda em execução na consulta final",
+            "Conferir artefatos de mobile e Pages do descendente e teste sintético de quiz, registro e revisão"
+          ],
+          "next_action": "Retomar exclusivamente validação da aula 21; CI geradores aprovado e Pages do descendente e506e2704a06d90a3aa8a97e2004d0bd65a6490e aprovado (47728685352); verificar arquivos e artefatos, concluir testes e incrementar uma única vez. Não duplicar as cinco questões.",
+          "runs": [
+            47728389759,
+            47728389681,
+            47728389700,
+            47728685352
+          ]
+        }
       }
     },
     "protocol": "docs/REGRA_AUDITORIA_PARALELA.md"
