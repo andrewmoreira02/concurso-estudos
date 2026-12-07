@@ -160,6 +160,15 @@ try {
           check(width<=650?chart.view<=chart.render+2:chart.view===650,file+' gráfico interativo sem ajuste da escala');
         }
       }
+      if(file==='aulas/rlm.html'&&width>=1280){
+        const geometry=await page.evaluate(()=>{
+          const head=document.querySelector('.topbar'),sidebar=document.querySelector('#sidebar');
+          const h=head.getBoundingClientRect(),a=sidebar.getBoundingClientRect();
+          const controls=[...head.querySelectorAll('a,button,.pill')].filter(el=>el.getBoundingClientRect().width>0).map(el=>el.getBoundingClientRect());
+          return {headerBottom:h.bottom,sidebarTop:a.top,controlsFit:controls.every(r=>r.top>=h.top-1&&r.bottom<=h.bottom+1)};
+        });
+        check(geometry.controlsFit&&geometry.sidebarTop>=geometry.headerBottom-1,'RLM: cabeçalho sobrepõe controles ou índice '+JSON.stringify(geometry));
+      }
       // Fixture sintética: cabeçalhos compostos e rowspan conservam a relação célula/coluna.
       if(filename==='aulas/ima-2026-11-24.html'&&width===320){
         await page.evaluate(()=>{const host=document.createElement('div');host.className='ce-audit-fixture';host.innerHTML='<table><thead><tr><th rowspan="2">Pessoa</th><th colspan="2">Dados</th></tr><tr><th>Nome</th><th>Idade</th></tr></thead><tbody><tr><td rowspan="2">A</td><td>Ana</td><td>20</td></tr><tr><td>Bia</td><td>30</td></tr></tbody></table>';document.querySelector('main').append(host)});

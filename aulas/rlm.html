@@ -237,7 +237,29 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <script src="../assets/lesson-end-reading.js" defer></script>
 <link rel="stylesheet" href="../assets/lesson-unified.css?v=f8dca7dbf438">
 <script src="../assets/lesson-unified.js?v=686f2546a557" defer></script>
-<script src="../assets/quiz.js?v=20261120cobrado" defer></script><script src="../assets/reader-focus.js?v=20261120introfix2" defer></script><link rel="stylesheet" href="../assets/diagramas-mobile.css?v=20261207a"><script src="../assets/diagramas-mobile.js?v=20261207b" defer></script></head>
+<script src="../assets/quiz.js?v=20261120cobrado" defer></script><script src="../assets/reader-focus.js?v=20261120introfix2" defer></script><link rel="stylesheet" href="../assets/diagramas-mobile.css?v=20261207a"><script src="../assets/diagramas-mobile.js?v=20261207b" defer></script><style id="rlm-sticky-offset">
+/* O topo pode quebrar em várias linhas após inserir os controles de sincronização. */
+@media screen and (min-width:951px){
+ body.ce-rlm .topbar{height:auto!important;min-height:70px;flex-wrap:wrap}
+ body.ce-rlm .topbar .topactions{min-width:0;max-width:100%;flex-wrap:wrap}
+ body.ce-rlm #sidebar{top:var(--ce-rlm-top,110px);height:calc(100dvh - var(--ce-rlm-top,110px));max-height:calc(100dvh - var(--ce-rlm-top,110px))}
+ body.ce-rlm :is(.chapter,[data-lesson-step]){scroll-margin-top:calc(var(--ce-rlm-top,110px) + 14px)!important}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const header=document.querySelector('.topbar');
+ if(!header)return;
+ const measure=()=>{
+  const height=Math.ceil(header.getBoundingClientRect().height);
+  const root=document.documentElement,value=height+'px';
+  if(root.style.getPropertyValue('--ce-rlm-top')!==value)root.style.setProperty('--ce-rlm-top',value);
+ };
+ measure();
+ new ResizeObserver(measure).observe(header);
+},{once:true});
+</script>
+</head>
 <body class="ce-lesson-page ce-rlm"><a class="skip-link" href="#m6-s1">Ir direto à aula, subseção 6.1</a>
 <header class="topbar"><a class="brand" href="#inicio"><span class="mark">RLM</span><span>CONCURSOS <span style="color:#0b9287">/</span> RACIOCÍNIO LÓGICO-MATEMÁTICO</span></a><div class="topactions"><a class="tiny-btn" href="../index.html">Painel</a><a class="tiny-btn" href="../aulas.html">Catálogo de aulas</a><span class="pill exam">Material compartilhado entre editais</span><button aria-controls="sidebar" aria-expanded="false" class="tiny-btn mobilemenu" id="mobileMenu">☰ Sumário</button><button class="tiny-btn" id="copyProgress" title="Copiar estado atual para colar no ChatGPT">⧉ Copiar progresso</button><button class="tiny-btn" id="exportProgress" title="Baixar backup JSON do progresso">↓ Backup</button><button class="tiny-btn" id="importProgress" title="Importar progresso de backup">↑ Restaurar</button><input accept="application/json,.json" hidden="" id="importProgressFile" type="file"/><button class="tiny-btn" id="printBtn" title="Imprimir ou salvar como PDF">⎙ Imprimir</button></div></header>
 <div class="layout">
