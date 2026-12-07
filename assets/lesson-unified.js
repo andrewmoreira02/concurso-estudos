@@ -89,7 +89,68 @@ function portugueseHeader(){
 /* Compatibilidade mobile: tabelas extensas viram cartões completos e os rótulos
  * de SVGs continuam legíveis. Não altera o HTML-fonte nem os IDs de leitura.
  * Os elementos originais seguem disponíveis fora do breakpoint mobile. */
+/* Destaque lexical local, sem execução nem HTML injetado. Linguagem desconhecida fica neutra. */
+function codeLanguage(source, hint=""){
+ const aliases={py:"python",python:"python",js:"javascript",jsx:"javascript",javascript:"javascript",ts:"javascript",typescript:"javascript",java:"java",c:"c",cpp:"c",csharp:"c",cs:"c",sql:"sql",postgresql:"sql",mysql:"sql",sh:"shell",bash:"shell",shell:"shell",json:"json"};
+ if(hint)return aliases[hint.toLowerCase()]||"plain";
+ if(/^\s*(?:def\s+\w+\s*\(|from\s+\S+\s+import\s+|import\s+\w+\s*$|(?:elif|except)\b)|\b(?:None|True|False)\b|^\s*(?:for|while|if)\s+[^;\n]+:\s*$/m.test(source))return "python";
+ if(/\b(?:SELECT\b[\s\S]+\bFROM|INSERT\s+INTO|UPDATE\s+\S+\s+SET|CREATE\s+TABLE|DELETE\s+FROM|ALTER\s+TABLE|WITH\s+\w+\s+AS\s*\()/i.test(source))return "sql";
+ if(/\b(?:public\s+(?:class|static|interface)|System\.out|private\s+\w+\s+\w+|import\s+java\.)/.test(source))return "java";
+ if(/^\s*#include\b|\b(?:printf|scanf|malloc)\s*\(|\b(?:int|void|char)\s+\w+\s*\([^)]*\)\s*\{/m.test(source))return "c";
+ if(/\b(?:const|let|var)\s+\w+|\bfunction\s+\w*\s*\(|=>|\bconsole\.log\s*\(/.test(source))return "javascript";
+ if(/^\s*(?:#!.*(?:bash|sh)|(?:sudo\s+)?(?:git|docker|kubectl|chmod|curl|grep|systemctl|ip|ls|cd|npm|pip|apt|ssh)\s+)/m.test(source))return "shell";
+ if(/^\s*[\[{]/.test(source)){try{JSON.parse(source);return "json"}catch{}}
+ return "plain";
+}
+function syntaxTokens(source,lang){
+ const common="if else for while return break continue switch case default try catch finally throw class new this super public private protected static final void int float double char boolean bool long short byte abstract interface extends implements enum import package namespace using struct typedef const let var function async await yield export from in of do delete typeof instanceof with pass assert def elif except raise lambda nonlocal global del is not and or as match";
+ const keywords={
+ python:"False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield",
+ javascript:"break case catch class const continue debugger default delete do else export extends finally for function if import in instanceof let new return super switch this throw try typeof var void while with yield async await of",
+ java:common,c:common,sql:"SELECT FROM WHERE JOIN INNER LEFT RIGHT FULL OUTER CROSS ON AS GROUP BY HAVING ORDER ASC DESC LIMIT OFFSET DISTINCT UNION ALL INTERSECT EXCEPT INSERT INTO VALUES UPDATE SET DELETE CREATE ALTER DROP TABLE VIEW INDEX PRIMARY KEY FOREIGN REFERENCES NOT NULL IS IN BETWEEN LIKE AND OR EXISTS CASE WHEN THEN ELSE END WITH RECURSIVE OVER PARTITION ROWS RANGE BEGIN COMMIT ROLLBACK GRANT REVOKE",
+ shell:"if then elif else fi for while until do done case esac function in export local readonly return exit",json:""
+ };
+ if(lang==="plain"||!Object.hasOwn(keywords,lang))return [{kind:"",value:source}];
+ const key=new Set(keywords[lang].split(" "));
+ const constants=new Set(["True","False","None","true","false","null","NULL","TRUE","FALSE","undefined","NaN","Infinity"]);
+ const comment=lang==="python"||lang==="shell"?String.raw`#[^\r\n]*`:lang==="sql"?String.raw`--[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)`:lang==="json"?"(?!)":String.raw`\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)`;
+ const quotes=lang==="python"?String.raw`"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|`:lang==="javascript"?String.raw`(?:`+"`"+String.raw`(?:\\[\s\S]|[^`+"`"+String.raw`\\])*`+"`"+String.raw`)|`:"";
+ const strings=quotes+(lang==="sql"?String.raw`'(?:''|[^'])*'|"(?:""|[^"])*"`:String.raw`"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'`);
+ const re=new RegExp(String.raw`(?<comment>${comment})|(?<string>${strings})|(?<number>\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\d[\d_]*(?:\.[\d_]*)?(?:[eE][+-]?[\d_]+)?)\b)|(?<name>[\p{L}_$][\p{L}\p{N}_$]*)`,"gu");
+ const tokens=[];let last=0;
+ for(const m of source.matchAll(re)){
+   if(m.index>last)tokens.push({kind:"",value:source.slice(last,m.index)});
+   let kind=m.groups.comment!==undefined?"comment":m.groups.string!==undefined?"string":m.groups.number!==undefined?"number":"variable";
+   if(m.groups.name!==undefined){
+     const name=m[0], normalized=lang==="sql"?name.toUpperCase():name;
+     if(constants.has(name)||lang==="sql"&&constants.has(normalized))kind="number";
+     else if(key.has(normalized))kind="keyword";
+     else if(/^\s*\(/.test(source.slice(m.index+name.length)))kind="function";
+     else if(/^[A-Z][A-Z0-9_]{1,}$/.test(name))kind="number";
+   }
+   tokens.push({kind,value:m[0]});last=m.index+m[0].length;
+ }
+ if(last<source.length)tokens.push({kind:"",value:source.slice(last)});
+ return tokens;
+}
+function highlightLessonCode(root){
+ for(const code of root.querySelectorAll("pre > code:not([data-ce-syntax])")){
+   if(code.children.length||code.closest("[contenteditable],textarea"))continue;
+   const pre=code.parentElement, source=code.textContent;
+   const hint=code.getAttribute("data-language")||pre.getAttribute("data-language")||[...code.classList,...pre.classList].find(v=>v.startsWith("language-"))?.slice(9)||"";
+   const lang=codeLanguage(source,hint);
+   code.dataset.ceSyntax=lang;pre.classList.add("ce-code-block");
+   if(lang==="plain")continue;
+   const fragment=document.createDocumentFragment();
+   for(const token of syntaxTokens(source,lang)){
+     if(!token.kind){fragment.append(document.createTextNode(token.value));continue}
+     const span=document.createElement("span");span.className="ce-syntax-"+token.kind;span.textContent=token.value;fragment.append(span);
+   }
+   code.replaceChildren(fragment);
+ }
+}
 function responsiveLessonContent(root){
+ highlightLessonCode(root);
  for(const table of root.querySelectorAll('table:not([data-ce-mobile-table])')){
    if(table.querySelector('input,select,button,textarea,[contenteditable]'))continue;
    const headings=[...table.querySelectorAll('thead tr:last-child th')].map(el=>el.textContent.trim());

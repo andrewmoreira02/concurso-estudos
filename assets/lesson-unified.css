@@ -508,3 +508,16 @@
  .ce-lesson-page .flowline .arr{align-self:center;white-space:normal;overflow-wrap:anywhere}
  .ce-lesson-page pre code{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word}
 }
+
+/* Blocos de código: uma única moldura, destaque lexical e texto original copiável. */
+.ce-lesson-page main pre.ce-code-block{background:#071727;color:#eeffff;border:1px solid #3c5b70;border-radius:10px;padding:15px 16px;box-sizing:border-box;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font: .93rem/1.65 ui-monospace,Consolas,monospace}
+.ce-lesson-page main pre > code{display:block;background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none;color:inherit;font:inherit;white-space:inherit;overflow-wrap:inherit;word-break:normal}
+.ce-lesson-page pre.ce-code-block code span[class^="ce-syntax-"]{display:inline;background:transparent;border:0;padding:0;margin:0;font:inherit;white-space:inherit;overflow-wrap:inherit}
+.ce-lesson-page .ce-code-block .ce-syntax-keyword{color:#c792ea}
+.ce-lesson-page .ce-code-block .ce-syntax-function{color:#82aaff}
+.ce-lesson-page .ce-code-block .ce-syntax-variable{color:#89ddff}
+.ce-lesson-page .ce-code-block .ce-syntax-number{color:#f78c6c}
+.ce-lesson-page .ce-code-block .ce-syntax-string{color:#c3e88d}
+.ce-lesson-page .ce-code-block .ce-syntax-comment{color:#90a4ae}
+@media(max-width:430px){.ce-lesson-page main pre.ce-code-block{padding:10px 12px}}
+@media print{.ce-lesson-page main pre.ce-code-block{background:white;color:#111}.ce-lesson-page pre.ce-code-block code span[class^="ce-syntax-"]{color:#111}}

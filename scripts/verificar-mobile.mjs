@@ -80,6 +80,17 @@ try {
       if(query)uri.search='?'+query;
       await page.goto(uri.href, {waitUntil: 'domcontentloaded'});
       await page.waitForTimeout(query?550:220);
+      if(filename==='aulas/ima-2026-11-24.html'){
+        const syntax=await page.locator('#d24-1-1 pre > code').evaluate(el=>{
+          const st=getComputedStyle(el), parent=getComputedStyle(el.parentElement);
+          return {text:el.textContent,lang:el.dataset.ceSyntax,border:st.borderTopWidth,padding:st.paddingTop,outer:parent.borderTopWidth,keyword:el.querySelector('.ce-syntax-keyword')?.textContent,fn:el.querySelector('.ce-syntax-function')?.textContent,variable:el.querySelector('.ce-syntax-variable')?.textContent,number:el.querySelector('.ce-syntax-number')?.textContent,colors:[...new Set([...el.querySelectorAll('span')].map(n=>getComputedStyle(n).color))]};
+        });
+        const data=JSON.parse(readFileSync('dados/aulas-diarias/ima-2026-11-24.json','utf8'));
+        const original=data.modules.flatMap(m=>m.sections).find(s=>s.id==='d24-1-1').blocks.find(b=>b.type==='code').code;
+        check(syntax.text===original,'Destaque mudou código original em '+width+'px');
+        check(syntax.lang==='python'&&syntax.border==='0px'&&syntax.padding==='0px'&&syntax.outer!=='0px','Moldura de código inválida em '+width+'px');
+        check(syntax.keyword==='def'&&syntax.fn==='busca_binaria'&&syntax.variable==='v'&&syntax.number==='0'&&syntax.colors.length>=4,'Destaque lexical ausente em '+width+'px');
+      }
       const dims = await inspectOverflow(page);
       results.push({file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims});
 
