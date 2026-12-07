@@ -123,6 +123,17 @@ try {
         check(await page.locator('form[data-ce-quiz],input[data-ce-read]').count()===0,file+' apresentou controles sem unidade');
         if(isLesson)check(!(await page.locator('#microActions').isVisible()),file+' exibiu ações de estudo sem unidade');
       }
+      const diagramCounts={'aulas/administracao-publica-ima.html':2,'aulas/algoritmos-oo.html':3,'aulas/banco-dados.html':2,'aulas/legislacao-ambiental-ima.html':2,'aulas/seguranca.html':2,'aulas/portugues-casan-19-11.html':2,'aulas/engenharia-qualidade.html':5,'aulas/rlm.html':10};
+      if(diagramCounts[file]){
+        const source=page.locator('svg[data-ce-reflow="ready"]'),alt=page.locator('[data-ce-mobile-diagram]');
+        check(await source.count()===diagramCounts[file]&&await alt.count()===diagramCounts[file],file+' mapeamento visual incompleto');
+        const mapped=await page.evaluate(()=>[...document.querySelectorAll('svg[data-ce-reflow="ready"]')].map(s=>({source:getComputedStyle(s).display!=='none',alt:getComputedStyle(s.nextElementSibling?.matches('[data-ce-mobile-diagram]')?s.nextElementSibling:s.parentElement.querySelector('[data-ce-mobile-diagram]')).display!=='none'})));
+        check(mapped.every(x=>x.source===(width>650)&&x.alt===(width<=650)),file+' variante visual incorreta em '+width);
+        if(file==='aulas/rlm.html'){
+          const chart=await page.locator('#interestChart').evaluate(n=>({view:n.viewBox.baseVal.width,render:n.getBoundingClientRect().width}));
+          check(width<=650?chart.view<=chart.render+2:chart.view===650,file+' gráfico interativo sem ajuste da escala');
+        }
+      }
       // Exercitar o índice recolhível em todas as páginas que o utilizam.
       const index=page.locator('.ce-mobile-index-toggle');
       if(await index.count()){
@@ -160,7 +171,7 @@ try {
       const slug=file.replace(/[^a-z0-9-]+/gi,'_');
       if(capture)await page.screenshot({path:'artifacts/mobile/'+width+'-'+slug+'.png',animations:'disabled'});
       if(capture&&(width===320 || width===390 || width===1280)){
-        const visual=page.locator('.ce-visual-example,.ce-visual,.ce-mobile-table-cards,.diagram,.table-scroll,.tablewrap,.table-wrap,.nl-table-wrap,pre,.formula,.ce-formula-card,.ce-fraction-formula');
+        const visual=page.locator('.ce-visual-example,.ce-visual,.ce-vd-mobile,.ce-mobile-table-cards,.diagram,.table-scroll,.tablewrap,.table-wrap,.nl-table-wrap,pre,.formula,.ce-formula-card,.ce-fraction-formula');
         const count=await visual.count();
         for(let i=0;i<count;i++){
           const el=visual.nth(i);
