@@ -53,6 +53,16 @@
               "paragraphs": [
                 "Notícia relata fato; editorial sustenta posição institucional; relatório documenta e interpreta dados; comunicado informa destinatários; manual orienta ações; requerimento solicita providência a autoridade. Gênero é finalidade social, não apenas tipo textual."
               ]
+            },
+            {
+              "type": "example",
+              "situation": "Comunicado: A unidade permanecerá fechada na sexta-feira para manutenção. Os serviços digitais continuarão disponíveis. Solicitações presenciais serão retomadas na segunda-feira.",
+              "steps": [
+                "Identifique finalidade e destinatário: informar usuários sobre alteração temporária do atendimento.",
+                "Separe fatos explícitos: fechamento na sexta, continuidade digital e retomada na segunda.",
+                "Infira somente o que decorre do texto: há canal digital durante o fechamento. Não se pode inferir suspensão de prazos ou interrupção total."
+              ],
+              "conclusion": "Gênero comunicado; finalidade informativa, com interpretação sustentada pelas três frases."
             }
           ]
         },
@@ -83,6 +93,37 @@
             {
               "type": "warning",
               "text": "Teste referência, sentido, contexto e correção gramatical."
+            },
+            {
+              "type": "table",
+              "title": "Teste de pressuposição, inferência e modalidade",
+              "headers": [
+                "Enunciado",
+                "Leitura sustentada",
+                "Limite"
+              ],
+              "rows": [
+                [
+                  "Ana voltou a enviar os relatórios.",
+                  "Enviava antes.",
+                  "Não informa por que interrompeu."
+                ],
+                [
+                  "Ana não voltou a enviar os relatórios.",
+                  "Enviava antes; o retorno não ocorreu.",
+                  "A pressuposição de envio anterior persiste."
+                ],
+                [
+                  "A equipe talvez entregue amanhã.",
+                  "Entrega possível, não garantida.",
+                  "Não concluir prazo obrigatório."
+                ],
+                [
+                  "Que pontualidade! (ao ver alguém atrasado)",
+                  "Ironia, crítica ao atraso.",
+                  "Depende do contexto."
+                ]
+              ]
             }
           ]
         }
@@ -119,6 +160,16 @@
             {
               "type": "warning",
               "text": "Teste referência, sentido, contexto e correção gramatical."
+            },
+            {
+              "type": "example",
+              "situation": "Embora a vistoria tenha terminado, o laudo ainda não foi publicado.",
+              "steps": [
+                "Embora introduz concessão: o fim da vistoria não impediu a permanência da pendência.",
+                "Apesar de a vistoria ter terminado, o laudo ainda não foi publicado conserva concessão e fatos.",
+                "Como a vistoria terminou, o laudo ainda não foi publicado introduz causa não afirmada."
+              ],
+              "conclusion": "A equivalência depende da relação semântica, não só de correção gramatical."
             }
           ]
         },
@@ -149,6 +200,13 @@
             {
               "type": "warning",
               "text": "Teste referência, sentido, contexto e correção gramatical."
+            },
+            {
+              "type": "concept",
+              "title": "Roteiro de revisão de uma reescrita",
+              "paragraphs": [
+                "1. Preserve quem fez ou fará a ação. 2. Compare tempos, negações, condições e quantificadores. 3. Verifique a relação entre orações. 4. Confira os referentes dos pronomes, concordância, regência e pontuação. 5. Ajuste registro e finalidade sem mudar fatos. Em prova, teste cada alternativa contra o original, evitando selecionar a frase apenas por parecer mais formal."
+              ]
             }
           ]
         }
@@ -167,7 +225,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 13 questões",
+      "label": "Questionário diário — 14 questões",
       "href": "questoes-ima-2027-01-25.html"
     }
   ]
