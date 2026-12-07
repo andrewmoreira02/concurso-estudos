@@ -5465,12 +5465,6 @@
         "reserved_at": "2026-12-07T13:09:40Z",
         "expires_at": "2026-12-07T15:09:40Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-mobile-20261207-a93f62c1",
-        "reserved_at": "2026-12-07T13:11:00Z",
-        "expires_at": "2026-12-07T15:11:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8520,6 +8514,23 @@
             "conclusion": "success"
           }
         }
+      },
+      "global:mobile-audit": {
+        "execution_id": "audit-mobile-20261207-a93f62c1",
+        "at": "2026-12-07T13:15:00Z",
+        "status": "publicado_no_repositorio_aguardando_validacao",
+        "commits": [
+          "1ac6ffde0a03872d6417112f4e566e4d188304d0"
+        ],
+        "verified": [
+          "Logs do CI 47825740231: 170 URLs, 850 análises em cinco larguras, 2789 verificações aprovadas na revisão a46f12419c50795f533feeca7ffb15d68fa46593.",
+          "Inventário individual por URL e revisão registrado no documento; nenhuma aula/quiz alterada."
+        ],
+        "pending": [
+          "Concluir CI 47828728710 e 47828728707 em seis larguras, analisar diagnóstico axe, capturas e estados interativos; corrigir falhas confirmadas.",
+          "Validar deploy final e acesso às páginas; não há inspeção visual efetiva nesta sessão."
+        ],
+        "next_action": "Consultar nova execução, revisar evidências por URL, corrigir componentes compartilhados com reserva e fechar issue #2 somente após aceite."
       }
     },
     "completed": {
