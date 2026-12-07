@@ -1786,7 +1786,7 @@
     "structural_commit": "671a5f0bb16cd10d8ffec8d91a05db14b5c7e76e",
     "general_traceability": {
       "date": "2026-12-07",
-      "status": "parcial",
+      "status": "objetivos_delimitados_mapeados_e_complementados",
       "groups_reviewed": 34,
       "links_corrected": [
         "PT-01",
@@ -1811,11 +1811,10 @@
         "AMB-04"
       ],
       "remaining": [
-        "Complementos específicos listados na matriz",
-        "Curadoria e calibração FURB",
-        "Confirmação de CI/deploy da última versão"
+        "Aceite semântico integrado das aulas ainda não registrado",
+        "Validação automatizada e deploy da versão final"
       ],
-      "note": "34 grupos rastreados por objetivos, com teoria e questionários na trilha regular; aceite integral não declarado.",
+      "note": "34 grupos/154 objetivos editoriais com teoria e avaliação regular. Não confundir com certificação exaustiva de todos os itens ou domínio pessoal.",
       "new_daily_lessons": [
         "ima-2027-01-21",
         "ima-2027-01-22",
@@ -1824,11 +1823,21 @@
       ],
       "objectives": 154,
       "objective_status_counts": {
+        "I": 154,
+        "C": 0,
+        "P": 0,
+        "A": 0,
+        "D": 0
+      },
+      "matrix_path": "dados/rastreabilidade-gerais-ima.json",
+      "previous_objective_status_counts": {
         "I": 120,
         "C": 33,
         "P": 1
       },
-      "matrix_path": "dados/rastreabilidade-gerais-ima.json"
+      "corrections_integrated": 34,
+      "reference_head": "451e44fdfed9132e8a23deba2cd8b6a2eae387ee",
+      "curation": "docs/curadoria-furb-gerais-ima.md"
     }
   }
 }

@@ -6947,7 +6947,7 @@
     },
     "general_traceability": {
       "date": "2026-12-07",
-      "status": "parcial",
+      "status": "objetivos_delimitados_mapeados_e_complementados",
       "groups_reviewed": 34,
       "links_corrected": [
         "PT-01",
@@ -6972,11 +6972,10 @@
         "AMB-04"
       ],
       "remaining": [
-        "Complementos específicos listados na matriz",
-        "Curadoria e calibração FURB",
-        "Confirmação de CI/deploy da última versão"
+        "Aceite semântico integrado das aulas ainda não registrado",
+        "Validação automatizada e deploy da versão final"
       ],
-      "note": "34 grupos rastreados por objetivos, com teoria e questionários na trilha regular; aceite integral não declarado.",
+      "note": "34 grupos/154 objetivos editoriais com teoria e avaliação regular. Não confundir com certificação exaustiva de todos os itens ou domínio pessoal.",
       "new_daily_lessons": [
         "ima-2027-01-21",
         "ima-2027-01-22",
@@ -6985,11 +6984,21 @@
       ],
       "objectives": 154,
       "objective_status_counts": {
+        "I": 154,
+        "C": 0,
+        "P": 0,
+        "A": 0,
+        "D": 0
+      },
+      "matrix_path": "dados/rastreabilidade-gerais-ima.json",
+      "previous_objective_status_counts": {
         "I": 120,
         "C": 33,
         "P": 1
       },
-      "matrix_path": "dados/rastreabilidade-gerais-ima.json"
+      "corrections_integrated": 34,
+      "reference_head": "451e44fdfed9132e8a23deba2cd8b6a2eae387ee",
+      "curation": "docs/curadoria-furb-gerais-ima.md"
     }
   },
   "integrated_audit": {
@@ -7297,12 +7306,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "global:integration": {
-        "execution_id": "curriculum-gerais-20261207-1207-71ca",
-        "reserved_at": "2026-12-07T19:32:00Z",
-        "expires_at": "2026-12-07T21:32:00Z",
-        "status": "reserved"
-      },
       "ima-2026-11-27": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "reserved_at": "2026-12-07T19:32:00Z",
@@ -10578,9 +10581,23 @@
       "global:curriculum-gerais": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "status": "partial",
-        "reference_head": "f01e4c484ebc7bf0d360d9c8a27e8f9dbdf67f8e",
-        "updated_at": "2026-12-07T15:07:00Z",
-        "pending": "Completar os objetivos, conteúdos, questões e aceite das disciplinas gerais; sem incremento dos contadores."
+        "reference_head": "451e44fdfed9132e8a23deba2cd8b6a2eae387ee",
+        "updated_at": "2026-12-07T19:32:00Z",
+        "objectives": 154,
+        "previous_counts": {
+          "I": 120,
+          "C": 33,
+          "P": 1
+        },
+        "counts": {
+          "I": 154,
+          "C": 0,
+          "P": 0,
+          "A": 0,
+          "D": 0
+        },
+        "corrections_integrated": 34,
+        "pending": "Testes e deploy da versão; aceite integrado de teoria, todas as questões e mobile por aula, sem incrementar contadores nesta etapa."
       },
       "ima-2027-01-21": {
         "status": "partial",
