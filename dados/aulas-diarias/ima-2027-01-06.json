@@ -60,6 +60,19 @@
                   "text": "MFA resistente a phishing, backups isolados e restauração testada tratam riscos diferentes. Backup não impede exfiltração."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Engenharia social e malware",
+                  "text": "Engenharia social manipula pessoas; phishing é uma modalidade baseada em mensagens ou páginas enganosas. Malware é uma categoria de software malicioso; ransomware é um tipo de malware associado a extorsão, embora extorsão por vazamento também possa ocorrer sem cifragem."
+                },
+                {
+                  "term": "Spoofing e força bruta",
+                  "text": "Spoofing falsifica identidade ou origem, por exemplo endereço de remetente. Força bruta tenta combinações de credenciais; limitação de tentativas, MFA e monitoramento reduzem o risco. Falsificação de identidade e tentativa repetida são fenômenos diferentes."
+                }
+              ]
             }
           ]
         },
@@ -137,6 +150,19 @@
                   "text": "IDS passivo observa e alerta; IPS em linha pode bloquear tráfego. Um falso positivo de IPS pode interromper tráfego legítimo."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "NGFW e WAF",
+                  "text": "NGFW combina filtragem de rede com recursos adicionais, como identificação de aplicações e inspeção conforme configuração. WAF examina tráfego HTTP de aplicações web. São camadas complementares, não substitutos de autorização e código seguro."
+                },
+                {
+                  "term": "SOC e triagem",
+                  "text": "O SOC combina pessoas, processos e ferramentas. Um alerta de SIEM ou IDS não prova incidente; correlacione contexto e evidências. Um falso positivo de IPS pode bloquear uso legítimo, exigindo ajuste de regras."
+                }
+              ]
             }
           ]
         }
@@ -192,6 +218,23 @@
                 {
                   "term": "Aplicação em prova",
                   "text": "RPO e RTO têm referências temporais distintas: ponto recuperável e duração da interrupção. Teste ambos."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Gestão de vulnerabilidades",
+                  "text": "Identifique ativos e vulnerabilidades; priorize considerando exposição, exploração conhecida, impacto e criticidade; aplique correção ou mitigação e verifique novamente. Uma vulnerabilidade não é, por si só, um incidente confirmado."
+                },
+                {
+                  "term": "Resposta e recuperação",
+                  "text": "Com evidência de comprometimento, contenha o incidente, preserve registros e evidências conforme procedimento, remova a causa e recupere com validação. Registre lições aprendidas. O NIST CSF 2.0 integra preparação e melhoria à gestão contínua de riscos."
+                },
+                {
+                  "term": "Continuidade e DRP",
+                  "text": "Continuidade de negócios abrange processos críticos e alternativas para manter ou retomar operação. DRP foca recuperação de infraestrutura e sistemas após desastre. Backup é um recurso do DRP, não um plano completo; restauração testada, responsáveis, prioridades, RPO e RTO são essenciais."
                 }
               ]
             }
@@ -265,6 +308,15 @@
                 {
                   "term": "Aplicação em prova",
                   "text": "Consultas parametrizadas separam valores de instruções SQL; validação e autorização permanecem necessárias."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "DevSecOps e defesa em profundidade",
+                  "text": "Integre segurança a requisitos, revisão, build, testes, implantação e operação. Validação verifica se dados respeitam formato e regras; sanitização transforma ou remove conteúdo inadequado quando apropriado; codificação de saída depende do contexto. Controle de acesso deve ser aplicado no servidor a cada recurso. Segredos devem ficar fora do código e dos logs."
                 }
               ]
             }

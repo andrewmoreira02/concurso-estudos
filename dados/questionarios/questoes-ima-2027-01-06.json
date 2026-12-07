@@ -245,6 +245,186 @@
         "d": "EDR e SIEM são controles operacionais distintos.",
         "e": "A ordem das técnicas está invertida."
       }
+    },
+    {
+      "id": "ima-d31-fechamento-1-v1",
+      "kind": "autoral",
+      "prompt": "Um e-mail falsifica a identidade do remetente. Em outro evento, um sistema recebe tentativas repetidas de combinações de senha. Quais mecanismos predominam, respectivamente?",
+      "options": {
+        "a": "Spoofing e força bruta",
+        "b": "Ransomware e DDoS",
+        "c": "SAST e DAST",
+        "d": "Backup e recuperação",
+        "e": "IDS e SIEM"
+      },
+      "correct": "a",
+      "explanation": "Spoofing falsifica identidade ou origem; força bruta tenta combinações. Limitar tentativas e usar MFA ajuda a reduzir o segundo risco.",
+      "distractors": {
+        "b": "Ransomware é associado à extorsão e DDoS à indisponibilidade.",
+        "c": "São técnicas de análise de software.",
+        "d": "São mecanismos de recuperação, não ataques.",
+        "e": "São controles de detecção e correlação."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-2-v1",
+      "kind": "autoral",
+      "prompt": "Qual relação entre engenharia social, phishing e malware está correta?",
+      "options": {
+        "a": "Toda engenharia social instala malware",
+        "b": "Phishing é uma forma de engenharia social; pode ocorrer sem instalação de malware",
+        "c": "Todo malware é ransomware",
+        "d": "Phishing e malware são sempre sinônimos",
+        "e": "Ransomware exige necessariamente ataque DDoS"
+      },
+      "correct": "b",
+      "explanation": "Phishing manipula usuários por comunicação enganosa; malware é software malicioso. A fraude pode capturar credenciais sem instalar código.",
+      "distractors": {
+        "a": "Manipulação de pessoas não exige instalação.",
+        "c": "Ransomware é uma categoria específica, não todo malware.",
+        "d": "Phishing descreve o vetor social; malware descreve software.",
+        "e": "Extorsão não exige DDoS."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-3-v1",
+      "kind": "autoral",
+      "prompt": "Uma organização precisa filtrar tráfego de rede com reconhecimento de aplicações e, separadamente, inspecionar requisições HTTP de seu portal. Qual combinação melhor atende às funções?",
+      "options": {
+        "a": "Backup e SCA",
+        "b": "SIEM e EDR",
+        "c": "NGFW e WAF",
+        "d": "DNS e NTP",
+        "e": "SAST e DRP"
+      },
+      "correct": "c",
+      "explanation": "NGFW pode combinar filtragem com reconhecimento de aplicações; WAF atua especificamente sobre tráfego de aplicações web.",
+      "distractors": {
+        "a": "Backup recupera dados; SCA avalia componentes.",
+        "b": "SIEM correlaciona eventos; EDR protege endpoints.",
+        "d": "DNS e NTP tratam nomes e tempo.",
+        "e": "SAST analisa código; DRP organiza recuperação."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-4-v1",
+      "kind": "autoral",
+      "prompt": "Um SIEM gera alerta e um IPS pode bloquear o tráfego correspondente. Qual conduta do SOC é tecnicamente adequada?",
+      "options": {
+        "a": "Confirmar incidente apenas porque existe alerta",
+        "b": "Desabilitar permanentemente todas as proteções",
+        "c": "Considerar impossível o falso positivo",
+        "d": "Correlacionar evidências, verificar impacto e ajustar regras quando houver falso positivo",
+        "e": "Apagar registros antes de avaliar"
+      },
+      "correct": "d",
+      "explanation": "O SOC analisa contexto e evidências; alertas não equivalem automaticamente a incidentes. Bloqueios indevidos podem causar indisponibilidade.",
+      "distractors": {
+        "a": "Um alerta é um indício, não confirmação.",
+        "b": "Desabilitar proteções aumenta exposição.",
+        "c": "Controles podem produzir falsos positivos.",
+        "e": "Registros apoiam investigação e rastreabilidade."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-5-v1",
+      "kind": "autoral",
+      "prompt": "Duas vulnerabilidades foram detectadas: uma está exposta à internet, tem exploração conhecida e afeta serviço crítico; a outra está isolada, com impacto limitado. Qual procedimento é mais adequado?",
+      "options": {
+        "a": "Corrigir exclusivamente pela ordem alfabética",
+        "b": "Declarar ambos incidentes confirmados",
+        "c": "Ignorar ambas até ocorrer ataque",
+        "d": "Considerar apenas a data de cadastro",
+        "e": "Priorizar por exposição, possibilidade de exploração e impacto, mitigar e verificar a correção"
+      },
+      "correct": "e",
+      "explanation": "Gestão de vulnerabilidades é orientada pelo risco. A primeira apresenta maior urgência no cenário; após tratamento, reavalie a exposição.",
+      "distractors": {
+        "a": "Ordem alfabética não mede risco.",
+        "b": "Vulnerabilidade não é evidência suficiente de incidente.",
+        "c": "Tratamento preventivo reduz risco.",
+        "d": "Data isolada não captura criticidade."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-6-v1",
+      "kind": "autoral",
+      "prompt": "Após evidência de comprometimento de uma estação, qual sequência exemplifica resposta responsável a incidente?",
+      "options": {
+        "a": "Conter conforme procedimento, preservar evidências, erradicar a causa, recuperar e validar; registrar aprendizados",
+        "b": "Apagar logs e retornar à produção sem análise",
+        "c": "Tratar exclusivamente como atualização de inventário",
+        "d": "Restaurar e ignorar a causa do comprometimento",
+        "e": "Encerrar porque houve alerta"
+      },
+      "correct": "a",
+      "explanation": "Contenção limita impacto; evidências apoiam investigação; erradicação e recuperação validada reduzem recorrência. Aprendizados alimentam melhoria contínua.",
+      "distractors": {
+        "b": "Apagar logs prejudica investigação.",
+        "c": "Inventário é insuficiente para resposta.",
+        "d": "Restaurar sem tratar a causa pode reproduzir o incidente.",
+        "e": "Alerta não resolve o comprometimento."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-7-v1",
+      "kind": "autoral",
+      "prompt": "Após indisponibilidade do datacenter, um órgão precisa manter atendimento prioritário por procedimento alternativo e recuperar seus sistemas. Qual relação é correta?",
+      "options": {
+        "a": "Backup sozinho equivale a todo plano de continuidade",
+        "b": "Continuidade abrange manutenção de processos críticos; DRP organiza a recuperação tecnológica",
+        "c": "DRP dispensa responsabilidades e testes",
+        "d": "RTO indica exclusivamente perda de dados",
+        "e": "Replicação elimina qualquer necessidade de backup"
+      },
+      "correct": "b",
+      "explanation": "Continuidade considera processos e alternativas operacionais; DRP trata recuperação após desastre, com prioridades, responsáveis e metas verificáveis.",
+      "distractors": {
+        "a": "Backup é apenas um recurso do plano.",
+        "c": "Responsabilidades e testes são necessários.",
+        "d": "RTO trata tempo-alvo; RPO trata ponto recuperável.",
+        "e": "Replicação não substitui cópias protegidas."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-8-v1",
+      "kind": "autoral",
+      "prompt": "Uma equipe quer aplicar DevSecOps à criação de uma API. Qual abordagem é adequada?",
+      "options": {
+        "a": "Executar apenas um teste de segurança depois da produção",
+        "b": "Confiar em campos ocultos na interface para autorização",
+        "c": "Integrar análise de riscos, validação de entrada, autorização no servidor, proteção de segredos e testes durante o ciclo",
+        "d": "Guardar segredos no repositório para facilitar auditoria",
+        "e": "Dispensar validação porque usa HTTPS"
+      },
+      "correct": "c",
+      "explanation": "DevSecOps integra segurança ao ciclo inteiro. Validação, autorização, proteção de segredos e testes complementam controles de transporte e ferramentas automatizadas.",
+      "distractors": {
+        "a": "Segurança deve começar nos requisitos e continuar na operação.",
+        "b": "A interface não substitui autorização do servidor.",
+        "d": "Segredos devem ser protegidos e não expostos no código.",
+        "e": "HTTPS protege transporte; não valida dados nem autoriza ações."
+      }
+    },
+    {
+      "id": "ima-d31-fechamento-9-v1",
+      "kind": "autoral",
+      "prompt": "Uma API recebe a idade como entrada e exibe um comentário do usuário em HTML. Qual distinção entre controles está correta?",
+      "options": {
+        "a": "Validação elimina a necessidade de autorização",
+        "b": "Sanitização torna qualquer entrada confiável para qualquer contexto",
+        "c": "HTTPS substitui codificação de saída",
+        "d": "Validação verifica regras de entrada; sanitização transforma conteúdo quando apropriado; codificação de saída é específica ao contexto",
+        "e": "Codificação de saída substitui consultas parametrizadas"
+      },
+      "correct": "d",
+      "explanation": "São medidas diferentes. Valide domínio e formato, sanitize quando o requisito justificar e aplique codificação adequada ao contexto de saída; mantenha parametrização e autorização.",
+      "distractors": {
+        "a": "Autorização deve ser verificada separadamente.",
+        "b": "Nenhuma transformação oferece segurança universal.",
+        "c": "TLS não impede execução de conteúdo inserido em HTML.",
+        "e": "Codificação HTML não é defesa adequada contra injeção SQL."
+      }
     }
   ]
 }
