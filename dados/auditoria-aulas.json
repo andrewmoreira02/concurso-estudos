@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T13:09:40Z",
+  "updated_at": "2026-12-07T13:19:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -5406,36 +5406,6 @@
         "expires_at": "2026-12-07T15:09:00.000Z",
         "status": "reserved"
       },
-      "revisao-casan-ima": {
-        "execution_id": "audit-20261207-1010-8e6d2a4b",
-        "reserved_at": "2026-12-07T13:10:00.000Z",
-        "expires_at": "2026-12-07T15:10:00.000Z",
-        "status": "reserved"
-      },
-      "legislacao-casan": {
-        "execution_id": "audit-20261207-1010-8e6d2a4b",
-        "reserved_at": "2026-12-07T13:10:00.000Z",
-        "expires_at": "2026-12-07T15:10:00.000Z",
-        "status": "reserved"
-      },
-      "legislacao-ambiental-ima": {
-        "execution_id": "audit-20261207-1010-8e6d2a4b",
-        "reserved_at": "2026-12-07T13:10:00.000Z",
-        "expires_at": "2026-12-07T15:10:00.000Z",
-        "status": "reserved"
-      },
-      "administracao-publica-ima": {
-        "execution_id": "audit-20261207-1010-8e6d2a4b",
-        "reserved_at": "2026-12-07T13:10:00.000Z",
-        "expires_at": "2026-12-07T15:10:00.000Z",
-        "status": "reserved"
-      },
-      "rlm": {
-        "execution_id": "audit-20261207-1010-8e6d2a4b",
-        "reserved_at": "2026-12-07T13:10:00.000Z",
-        "expires_at": "2026-12-07T15:10:00.000Z",
-        "status": "reserved"
-      },
       "portugues": {
         "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
         "reserved_at": "2026-12-07T13:09:40Z",
@@ -8418,21 +8388,52 @@
         "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
       },
       "revisao-casan-ima": {
-        "execution_id": "audit-20261207-0221-2c9e6f81",
-        "at": "2026-12-07T03:40:00Z",
-        "status": "inspecao_preliminar_reserva_liberada",
+        "execution_id": "audit-20261207-1010-8e6d2a4b",
+        "at": "2026-12-07T13:19:00Z",
+        "status": "parcial_reserva_liberada",
         "count_before": 0,
         "count_after": 0,
-        "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
+        "reference_head": "e238a106188cda87bfda203536dbbe0b8c760089",
+        "lesson_blob": "c7b9effbd812c20be2110684dba30af750d21b90",
+        "questions_reviewed": 0,
         "findings": [
-          "Material complementar com 19 seções de revisão comentada, sem campo questions no JSON; referências históricas CASAN não comprovam avaliação IMA."
+          "19 revisões comentadas reconstruídas; Q30 e Q42 corrigidas no JSON/HTML: sequência V/F e assertiva IV original não verificáveis; distinção CASAN/IMA e referências complementares."
         ],
         "pending": [
-          "Conferir conteúdo integral, fontes e referências de prática pertinentes, separar concursos e mapear objetivos; validar renderização e testes antes do aceite."
+          "Conferir os 19 enunciados e gabaritos com caderno oficial ainda não obtido, ou classificá-los definitivamente como reconstruções sem gabarito original; auditar cobertura por objetivo e avaliação própria IMA; conferir renderização individual."
         ],
-        "questions_reviewed": 0,
-        "lesson_blob": "bdf4bbdf0c1898ed53b5ee6223bbef7e7e57ac72",
-        "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
+        "commits": [
+          "e238a106188cda87bfda203536dbbe0b8c760089"
+        ],
+        "tests": {
+          "geradores": "success 47829020013",
+          "rlm": "success 47829019944",
+          "codigo_publicado": "success 47829019950",
+          "pages": "success 47829016590",
+          "mobile": "pendente 47829019837",
+          "navegacao": "pendente 47829019793"
+        },
+        "blockers": [
+          "Integração global reservada por outro agente; não alterar banco/matriz compartilhados sem coordenação. Aceite semântico integral e visual/funcional ainda não demonstrado."
+        ],
+        "next_action": "Reservar novamente; retomar pendências específicas sem incrementar contador até aceite integral; conferir CI e deploy do HEAD vigente.",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-0221-2c9e6f81",
+          "at": "2026-12-07T03:40:00Z",
+          "status": "inspecao_preliminar_reserva_liberada",
+          "count_before": 0,
+          "count_after": 0,
+          "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
+          "findings": [
+            "Material complementar com 19 seções de revisão comentada, sem campo questions no JSON; referências históricas CASAN não comprovam avaliação IMA."
+          ],
+          "pending": [
+            "Conferir conteúdo integral, fontes e referências de prática pertinentes, separar concursos e mapear objetivos; validar renderização e testes antes do aceite."
+          ],
+          "questions_reviewed": 0,
+          "lesson_blob": "bdf4bbdf0c1898ed53b5ee6223bbef7e7e57ac72",
+          "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
+        }
       },
       "global:issue-3": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
@@ -8537,6 +8538,130 @@
           "Validar deploy final e acesso às páginas; não há inspeção visual efetiva nesta sessão."
         ],
         "next_action": "Consultar nova execução, revisar evidências por URL, corrigir componentes compartilhados com reserva e fechar issue #2 somente após aceite."
+      },
+      "legislacao-casan": {
+        "execution_id": "audit-20261207-1010-8e6d2a4b",
+        "at": "2026-12-07T13:19:00Z",
+        "status": "parcial_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "e238a106188cda87bfda203536dbbe0b8c760089",
+        "lesson_blob": "ebcb7a314073ef330adfa5235b7f222fcef62971",
+        "questions_reviewed": 6,
+        "findings": [
+          "15 subseções; aviso histórico explícito e links IMA. Seis questões autorais do bloco Legislação e Atualidades revisadas: gabaritos coerentes, todos B e distratores muito fáceis; não avaliam todos os artigos/diplomas históricos."
+        ],
+        "pending": [
+          "Completar confronto literal e histórico com versões oficiais CASAN, ampliar questões por objetivo e corrigir distribuição de respostas na futura versão sem invalidar histórico; validar mobile e fluxo do quiz."
+        ],
+        "commits": [
+          "e238a106188cda87bfda203536dbbe0b8c760089"
+        ],
+        "tests": {
+          "geradores": "success 47829020013",
+          "rlm": "success 47829019944",
+          "codigo_publicado": "success 47829019950",
+          "pages": "success 47829016590",
+          "mobile": "pendente 47829019837",
+          "navegacao": "pendente 47829019793"
+        },
+        "blockers": [
+          "Integração global reservada por outro agente; não alterar banco/matriz compartilhados sem coordenação. Aceite semântico integral e visual/funcional ainda não demonstrado."
+        ],
+        "next_action": "Reservar novamente; retomar pendências específicas sem incrementar contador até aceite integral; conferir CI e deploy do HEAD vigente."
+      },
+      "legislacao-ambiental-ima": {
+        "execution_id": "audit-20261207-1010-8e6d2a4b",
+        "at": "2026-12-07T13:19:00Z",
+        "status": "parcial_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "e238a106188cda87bfda203536dbbe0b8c760089",
+        "lesson_blob": "70f2c89ea7869580a807f802bc0d82f8642a9252",
+        "questions_reviewed": 25,
+        "findings": [
+          "9 subseções; atualizados PNMA art. 2 XI, art. 6 I, Código Estadual art. 1 §2 e art. 2, estrutura do IMA LC 885/2025; vinculados 9 blocos de prática. 25 autorais inspecionadas, 3 adaptadas externas ainda pendentes. Itens genéricos não avaliam todas as atribuições e alterações legais."
+        ],
+        "pending": [
+          "Conferência artigo por artigo, revisão das 3 adaptadas externas, criar questões específicas para alterações e demais objetivos sem avaliação, integração com banco compartilhado após liberação global, testes funcionais e visual."
+        ],
+        "commits": [
+          "e238a106188cda87bfda203536dbbe0b8c760089"
+        ],
+        "tests": {
+          "geradores": "success 47829020013",
+          "rlm": "success 47829019944",
+          "codigo_publicado": "success 47829019950",
+          "pages": "success 47829016590",
+          "mobile": "pendente 47829019837",
+          "navegacao": "pendente 47829019793"
+        },
+        "blockers": [
+          "Integração global reservada por outro agente; não alterar banco/matriz compartilhados sem coordenação. Aceite semântico integral e visual/funcional ainda não demonstrado."
+        ],
+        "next_action": "Reservar novamente; retomar pendências específicas sem incrementar contador até aceite integral; conferir CI e deploy do HEAD vigente."
+      },
+      "administracao-publica-ima": {
+        "execution_id": "audit-20261207-1010-8e6d2a4b",
+        "at": "2026-12-07T13:19:00Z",
+        "status": "parcial_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "e238a106188cda87bfda203536dbbe0b8c760089",
+        "lesson_blob": "a26f74eeb71e1d60adc904456ee2e07287113b88",
+        "questions_reviewed": 23,
+        "findings": [
+          "9 subseções; aprimorados regime jurídico, organização, processo administrativo e prazos. Links para aulas diárias dos conteúdos ausentes e 9 blocos de prática. 23 autorais inspecionadas; 5 adaptadas externas pendentes. Matriz indevida orçamento/LGPD registrada issue #5."
+        ],
+        "pending": [
+          "Revisar 5 adaptadas externas, complementar avaliação de competências e prazos, separar aprofundamentos fora da lista expressa, corrigir matriz/catálogo sob reserva global; testes visuais e funcionais."
+        ],
+        "commits": [
+          "e238a106188cda87bfda203536dbbe0b8c760089"
+        ],
+        "tests": {
+          "geradores": "success 47829020013",
+          "rlm": "success 47829019944",
+          "codigo_publicado": "success 47829019950",
+          "pages": "success 47829016590",
+          "mobile": "pendente 47829019837",
+          "navegacao": "pendente 47829019793"
+        },
+        "blockers": [
+          "Integração global reservada por outro agente; não alterar banco/matriz compartilhados sem coordenação. Aceite semântico integral e visual/funcional ainda não demonstrado."
+        ],
+        "next_action": "Reservar novamente; retomar pendências específicas sem incrementar contador até aceite integral; conferir CI e deploy do HEAD vigente."
+      },
+      "rlm": {
+        "execution_id": "audit-20261207-1010-8e6d2a4b",
+        "at": "2026-12-07T13:19:00Z",
+        "status": "parcial_reserva_liberada",
+        "count_before": 0,
+        "count_after": 0,
+        "reference_head": "e238a106188cda87bfda203536dbbe0b8c760089",
+        "lesson_blob": "a23748bc63a3d3ed11326a1430a2a890df16cc4a",
+        "questions_reviewed": 7,
+        "findings": [
+          "71 subseções em 11 módulos; explicitação do escopo IMA e links para lógica/geometria/avaliação própria. 7 questões CASAN resolvidas (PG 80, probabilidade 3/10, PA 41, percentual -4%, mediana 12, média ponderada 7,33, combinação 20); explicações/distratores coerentes. As 2 adaptadas ainda requerem conferência da fonte original. Venn não comprova lógica proposicional, issue #5."
+        ],
+        "pending": [
+          "Conferir todos os exemplos, fórmulas, diagramas e simuladores das 71 subseções; mapear objetivos avaliáveis, conferir originais AOCP e ampliar banco com prática independente IMA; testes visual e interativo."
+        ],
+        "commits": [
+          "e238a106188cda87bfda203536dbbe0b8c760089"
+        ],
+        "tests": {
+          "geradores": "success 47829020013",
+          "rlm": "success 47829019944",
+          "codigo_publicado": "success 47829019950",
+          "pages": "success 47829016590",
+          "mobile": "pendente 47829019837",
+          "navegacao": "pendente 47829019793"
+        },
+        "blockers": [
+          "Integração global reservada por outro agente; não alterar banco/matriz compartilhados sem coordenação. Aceite semântico integral e visual/funcional ainda não demonstrado."
+        ],
+        "next_action": "Reservar novamente; retomar pendências específicas sem incrementar contador até aceite integral; conferir CI e deploy do HEAD vigente."
       }
     },
     "completed": {
