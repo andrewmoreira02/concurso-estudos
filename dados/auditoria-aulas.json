@@ -7226,14 +7226,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "audit-functional-20261207-c8e1b590",
-        "reserved_at": "2026-12-07T14:03:25.575Z",
-        "expires_at": "2026-12-07T16:03:25.575Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-1009-f47c9b62",
@@ -10026,93 +10019,6 @@
           "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
         }
       },
-      "global:issue-3": {
-        "execution_id": "audit-20261207-0905-b8e1a9d2",
-        "at": "2026-12-07T12:36:30Z",
-        "status": "regressao_aprovada_aceite_final_pendente",
-        "prior_checkpoint": {
-          "execution_id": "audit-20261207-0843-9e5c21f4",
-          "at": "2026-12-07T11:46:00Z",
-          "status": "publicado_no_repositorio_aguardando_validacao",
-          "commits": [
-            "69b685cb977996403ae666b42b3b5f3b0174ef47",
-            "2f51761409c3180292c36065fbe314b7393dea9c"
-          ],
-          "verified": [
-            "Atualização atômica sem force sobre HEAD; alteração exclusiva de assets/quiz.js e teste de prática automática; preservação de score, persistência e navegação."
-          ],
-          "pending": [
-            "Confirmar CI corrigido; verificar bancos legados com explicações sem rótulos (não inventar correspondência); concluir aceite e fechar issue somente após verificação."
-          ],
-          "next_action": "Consultar run 47814938317 e cobertura dos questionários legados. Confirmar publicação e fechar Issue #3 somente após aceite.",
-          "tests": {
-            "initial_generator": {
-              "id": 47813203469,
-              "conclusion": "success"
-            },
-            "initial_mobile": {
-              "id": 47813203466,
-              "conclusion": "success"
-            },
-            "initial_navigation": {
-              "id": 47813203468,
-              "conclusion": "failure",
-              "cause": "Teste novo assumia revisão com apenas uma questão, mas pickFor inclui até quatro; teste corrigido."
-            },
-            "corrected_generator": {
-              "id": 47814938333,
-              "status": "completed",
-              "conclusion": "success"
-            },
-            "corrected_navigation": {
-              "id": 47814938317,
-              "status": "in_progress",
-              "conclusion": null
-            },
-            "pages": {
-              "id": 47814936780,
-              "status": "completed",
-              "conclusion": "success"
-            }
-          }
-        },
-        "commits": [
-          "d83bb8b239d6f574261311c1b9fdee5cdcbee322",
-          "284d5a3d5177972b2dd453363455aedea8e15416",
-          "801ff8da172e286a51a39b3f24c10ef36e814907",
-          "8b7cab1b6557974d18b97e46b1d53f8cf60cf40d",
-          "43ea81ab3e4db0701450c0078a7ceb9a74979081",
-          "594c4a3be79fbd5f413a5299a3ea4729c45dcaa5",
-          "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
-        ],
-        "verified": [
-          "Teste corrigido do motor original aprovado (47814938317).",
-          "142 questões legadas receberam justificativas específicas; 148 questões nos cinco bancos têm distratores rotulados.",
-          "39 cartões contextuais receberam justificativas (25 reutilizadas de itens idênticos e 14 novas). Simulado IMA específico usa as justificativas, e correção sem registro as exibe.",
-          "Pages da implementação contextual aprovado 47821372046; geradores do teste final aprovados 47821612627."
-        ],
-        "pending": [
-          "Conferir aceite visual e escopo final, incluindo versão mais recente; encerrar issue somente após aceite."
-        ],
-        "next_action": "Encerrar issue #3 apenas após aceite final.",
-        "tests": {
-          "directed_regression": {
-            "id": 47824694178,
-            "status": "completed",
-            "conclusion": "success"
-          },
-          "pages": {
-            "id": 47821372046,
-            "status": "completed",
-            "conclusion": "success"
-          },
-          "generator": {
-            "id": 47821612627,
-            "status": "completed",
-            "conclusion": "success"
-          }
-        }
-      },
       "global:mobile-audit": {
         "execution_id": "audit-mobile-20261207-a93f62c1",
         "at": "2026-12-07T13:15:00Z",
@@ -10373,6 +10279,33 @@
           "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
         ],
         "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+      },
+      "global:functional-audit": {
+        "execution_id": "audit-functional-20261207-c8e1b590",
+        "at": "2026-12-07T14:24:43.542Z",
+        "status": "correcoes_publicadas_testes_dirigidos_aprovados_ci_global_pendente",
+        "commits": [
+          "b0b2462931f39892a64c8615a7c8a6cbd1bd1596",
+          "d59bf875288bb79d32b8d67e643dce859215d802",
+          "1ba6dcedfa294dc1bf44545616406bdccf723bb7",
+          "c754c68200f9030d70edaf2220418fc93fba5e1c",
+          "dba2dc7dc52bc083eff5495cead5507bc039f588",
+          "53264c0bfc7d78fc82459b6312950549f95a9b53"
+        ],
+        "verified": [
+          "Issue #3 fechada após aceite integral do motor de quiz (84 URLs, 740 ocorrências, 243 blocos, seis larguras).",
+          "Backup v1–v8, agenda, classificação e filtro de concurso aprovados no Chromium: 47840611656.",
+          "Geradores e testes sintéticos de anulação, reservas, backup, planejamento e fontes: 47840611215.",
+          "Pages: 47840608505 concluído com sucesso.",
+          "Monitor: 47840611280 aprovado; FURB consultada, AOCP HTTP 403."
+        ],
+        "pending": [
+          "Conferir conclusões dos runs globais 47840611373, 47840610826 e 47840610809 e corrigir qualquer regressão confirmada.",
+          "Histórico detalhado da automação nativa horária indisponível; rotina configurada para monitoramento, não manutenção editorial geral.",
+          "AOCP respondeu HTTP 403; não inferir atualização oficial.",
+          "Sincronização remota e conversão de Markdown privado não autorizadas/implementadas; desenho de importação local documentado."
+        ],
+        "next_action": "Confirmar testes globais da versão indicada; reservar global antes de eventuais correções. Manter issue #1 como backlog dos limites externos e novos editais. Nenhum contador de aula alterado."
       }
     },
     "completed": {
@@ -16741,6 +16674,118 @@
         }
       }
     },
-    "protocol": "docs/REGRA_AUDITORIA_PARALELA.md"
+    "protocol": "docs/REGRA_AUDITORIA_PARALELA.md",
+    "global_acceptance": {
+      "global:issue-3": {
+        "execution_id": "audit-functional-20261207-c8e1b590",
+        "date": "2026-12-07",
+        "status": "concluida",
+        "previous_checkpoint": {
+          "execution_id": "audit-20261207-0905-b8e1a9d2",
+          "at": "2026-12-07T12:36:30Z",
+          "status": "regressao_aprovada_aceite_final_pendente",
+          "prior_checkpoint": {
+            "execution_id": "audit-20261207-0843-9e5c21f4",
+            "at": "2026-12-07T11:46:00Z",
+            "status": "publicado_no_repositorio_aguardando_validacao",
+            "commits": [
+              "69b685cb977996403ae666b42b3b5f3b0174ef47",
+              "2f51761409c3180292c36065fbe314b7393dea9c"
+            ],
+            "verified": [
+              "Atualização atômica sem force sobre HEAD; alteração exclusiva de assets/quiz.js e teste de prática automática; preservação de score, persistência e navegação."
+            ],
+            "pending": [
+              "Confirmar CI corrigido; verificar bancos legados com explicações sem rótulos (não inventar correspondência); concluir aceite e fechar issue somente após verificação."
+            ],
+            "next_action": "Consultar run 47814938317 e cobertura dos questionários legados. Confirmar publicação e fechar Issue #3 somente após aceite.",
+            "tests": {
+              "initial_generator": {
+                "id": 47813203469,
+                "conclusion": "success"
+              },
+              "initial_mobile": {
+                "id": 47813203466,
+                "conclusion": "success"
+              },
+              "initial_navigation": {
+                "id": 47813203468,
+                "conclusion": "failure",
+                "cause": "Teste novo assumia revisão com apenas uma questão, mas pickFor inclui até quatro; teste corrigido."
+              },
+              "corrected_generator": {
+                "id": 47814938333,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              "corrected_navigation": {
+                "id": 47814938317,
+                "status": "in_progress",
+                "conclusion": null
+              },
+              "pages": {
+                "id": 47814936780,
+                "status": "completed",
+                "conclusion": "success"
+              }
+            }
+          },
+          "commits": [
+            "d83bb8b239d6f574261311c1b9fdee5cdcbee322",
+            "284d5a3d5177972b2dd453363455aedea8e15416",
+            "801ff8da172e286a51a39b3f24c10ef36e814907",
+            "8b7cab1b6557974d18b97e46b1d53f8cf60cf40d",
+            "43ea81ab3e4db0701450c0078a7ceb9a74979081",
+            "594c4a3be79fbd5f413a5299a3ea4729c45dcaa5",
+            "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+          ],
+          "verified": [
+            "Teste corrigido do motor original aprovado (47814938317).",
+            "142 questões legadas receberam justificativas específicas; 148 questões nos cinco bancos têm distratores rotulados.",
+            "39 cartões contextuais receberam justificativas (25 reutilizadas de itens idênticos e 14 novas). Simulado IMA específico usa as justificativas, e correção sem registro as exibe.",
+            "Pages da implementação contextual aprovado 47821372046; geradores do teste final aprovados 47821612627."
+          ],
+          "pending": [
+            "Conferir aceite visual e escopo final, incluindo versão mais recente; encerrar issue somente após aceite."
+          ],
+          "next_action": "Encerrar issue #3 apenas após aceite final.",
+          "tests": {
+            "directed_regression": {
+              "id": 47824694178,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            "pages": {
+              "id": 47821372046,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            "generator": {
+              "id": 47821612627,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          }
+        },
+        "commit": "c754c68200f9030d70edaf2220418fc93fba5e1c",
+        "issue": 3,
+        "issue_state": "closed",
+        "tests": [
+          47838283458,
+          47838949349,
+          47840003496,
+          47840611656,
+          47840611215
+        ],
+        "deploy": 47840608505,
+        "urls": 84,
+        "question_occurrences": 740,
+        "blocks": 243,
+        "viewport_checks": 1458,
+        "visual": "84 capturas de feedback em 320px comparadas; recortes inspecionados; seis larguras verificadas automaticamente em todos os blocos",
+        "lesson_counters_changed": false,
+        "pending": []
+      }
+    }
   }
 }
