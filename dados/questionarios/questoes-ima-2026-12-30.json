@@ -24,7 +24,10 @@
         "e": "Não define modalidade."
       },
       "kind": "autoral",
-      "id": "ima-d26-q1"
+      "id": "ima-d26-q1",
+      "section_ids": [
+        "d26-1-1"
+      ]
     },
     {
       "prompt": "Quando não é possível acesso imediato pela LAI, qual prazo inicial geral e prorrogação justificada?",
@@ -44,7 +47,10 @@
         "e": "Não é regra."
       },
       "kind": "autoral",
-      "id": "ima-d26-q2"
+      "id": "ima-d26-q2",
+      "section_ids": [
+        "d26-1-2"
+      ]
     },
     {
       "prompt": "Tratamento de dados pelo Poder Público exige qual orientação?",
@@ -64,7 +70,10 @@
         "e": "Não é exigência geral."
       },
       "kind": "autoral",
-      "id": "ima-d26-q3"
+      "id": "ima-d26-q3",
+      "section_ids": [
+        "d26-2-1"
+      ]
     },
     {
       "prompt": "Um documento contém parte acessível e parte legalmente restrita. Qual medida é adequada?",
@@ -84,7 +93,10 @@
         "d": "Motivação não é exigida."
       },
       "kind": "autoral",
-      "id": "ima-d26-q4"
+      "id": "ima-d26-q4",
+      "section_ids": [
+        "d26-1-2"
+      ]
     },
     {
       "id": "ima-d26-integrada-1-v1",
@@ -104,7 +116,10 @@
         "c": "A segunda depende de pedido.",
         "d": "A ordem está invertida.",
         "e": "A LAI prevê acesso administrativo."
-      }
+      },
+      "section_ids": [
+        "d26-1-1"
+      ]
     },
     {
       "id": "ima-d26-integrada-2-v1",
@@ -124,7 +139,10 @@
         "b": "É grau ultrassecreto.",
         "c": "É grau secreto.",
         "e": "É prazo de atendimento, não de classificação."
-      }
+      },
+      "section_ids": [
+        "d26-1-2"
+      ]
     },
     {
       "id": "ima-d26-integrada-3-v1",
@@ -144,7 +162,10 @@
         "b": "Não delimita dados coletados.",
         "d": "Presunção não legitima excesso.",
         "e": "Continuidade não dispensa minimização."
-      }
+      },
+      "section_ids": [
+        "d26-2-1"
+      ]
     },
     {
       "id": "ima-d26-integrada-4-v1",
@@ -164,7 +185,10 @@
         "c": "Direito de acesso não implica acesso a terceiros.",
         "d": "Pedido individual não revoga lei.",
         "e": "Auditoria lícita pode continuar."
-      }
+      },
+      "section_ids": [
+        "d26-2-2"
+      ]
     },
     {
       "id": "ima-audit-d26-2-v1",
@@ -184,7 +208,10 @@
         "c": "É o prazo inicial de atendimento quando acesso imediato não é possível.",
         "d": "Não é prazo recursal legal.",
         "e": "Não corresponde ao procedimento."
-      }
+      },
+      "section_ids": [
+        "d26-1-2"
+      ]
     },
     {
       "id": "ima-audit-d26-4-v1",
@@ -204,6 +231,201 @@
         "b": "Consentimento genérico não satisfaz requisitos.",
         "d": "Outros atributos podem permitir reidentificação.",
         "e": "Dados sensíveis exigem proteção específica."
+      },
+      "section_ids": [
+        "d26-2-2"
+      ]
+    },
+    {
+      "id": "ima-gerais-d26-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um órgão divulga gastos, apresenta justificativas e submete decisões a controle que pode responsabilizar agentes. Qual conceito é mais abrangente?",
+      "options": {
+        "a": "Accountability",
+        "b": "Sigilo como regra",
+        "c": "Descentralização administrativa",
+        "d": "Autorização orçamentária isolada",
+        "e": "Privatização"
+      },
+      "correct": "a",
+      "explanation": "Combina transparência, explicação e responsabilização.",
+      "distractors": {
+        "b": "Publicidade é regra.",
+        "c": "Não é repartição de competências.",
+        "d": "Orçamento não abrange todo controle.",
+        "e": "Não transfere atividade ao setor privado."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Associe os prazos máximos iniciais de classificação ultrassecreta, secreta e reservada.",
+      "options": {
+        "a": "100, 25 e 15 anos",
+        "b": "25, 15 e 5 anos",
+        "c": "30, 20 e 10 anos",
+        "d": "15, 25 e 5 anos",
+        "e": "5, 15 e 25 anos"
+      },
+      "correct": "b",
+      "explanation": "Art. 24 da LAI distingue os três graus.",
+      "distractors": {
+        "a": "100 anos é regime de informação pessoal, não grau.",
+        "c": "Prazos não correspondem.",
+        "d": "Inverte ultrassecreto e secreto.",
+        "e": "Inverte extremos."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Pedido de acesso contém informação pública e trecho pessoal protegido. O cidadão não explica por que deseja acesso. Qual conduta?",
+      "options": {
+        "a": "Negar integralmente por falta de motivo.",
+        "b": "Publicar todos os dados pessoais automaticamente.",
+        "c": "Não exigir motivação; fornecer parte acessível, ocultando o trecho protegido conforme lei.",
+        "d": "Exigir interesse econômico comprovado.",
+        "e": "Classificar todo documento como ultrassecreto por até 100 anos."
+      },
+      "correct": "c",
+      "explanation": "LAI veda exigência de motivo e prevê acesso parcial.",
+      "distractors": {
+        "a": "Falta de motivo não autoriza negativa.",
+        "b": "Proteção de dados permanece.",
+        "d": "Não é requisito geral.",
+        "e": "Informação pessoal não é grau ultrassecreto."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma base contém endereços antigos que prejudicam atendimento. Qual princípio e direito são diretamente pertinentes?",
+      "options": {
+        "a": "Segurança e portabilidade obrigatória imediata",
+        "b": "Finalidade e eliminação de toda base legal",
+        "c": "Não discriminação e sigilo absoluto",
+        "d": "Qualidade dos dados e correção de informação inexata",
+        "e": "Consentimento e publicação irrestrita"
+      },
+      "correct": "d",
+      "explanation": "Qualidade exige exatidão e atualização; titular pode corrigir.",
+      "distractors": {
+        "a": "Segurança não é o núcleo do erro cadastral.",
+        "b": "Não implica eliminar dados necessários.",
+        "c": "Não exige sigilo total.",
+        "e": "Publicação irrestrita é inadequada."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-15-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Autarquia trata dados necessários ao cumprimento de obrigação legal e execução de competência pública. Qual conclusão?",
+      "options": {
+        "a": "Consentimento é sempre único fundamento.",
+        "b": "Dados sensíveis seguem exatamente as mesmas hipóteses de todo dado comum.",
+        "c": "A Administração está fora da LGPD.",
+        "d": "É lícito coletar todo dado disponível.",
+        "e": "Identificar base legal adequada e finalidade pública; consentimento não é requisito universal."
+      },
+      "correct": "e",
+      "explanation": "Base legal deve ser adequada, com arts. 7º/11 e 23 conforme caso.",
+      "distractors": {
+        "a": "Há múltiplas bases.",
+        "b": "Art. 11 tem disciplina específica.",
+        "c": "Lei alcança poder público.",
+        "d": "Necessidade limita coleta."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-16-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Titular é afetado por decisão tomada unicamente por tratamento automatizado de seus dados. Qual direito do art. 20 é pertinente?",
+      "options": {
+        "a": "Solicitar revisão da decisão e informações claras sobre critérios, nos limites legais.",
+        "b": "Exigir aprovação automática de sua solicitação.",
+        "c": "Eliminar todos os registros independentemente de guarda legal.",
+        "d": "Impedir toda automação no órgão.",
+        "e": "Publicar dados de terceiros para auditar."
+      },
+      "correct": "a",
+      "explanation": "A LGPD prevê revisão e informação, não resultado garantido.",
+      "distractors": {
+        "b": "Revisão não implica deferimento.",
+        "c": "Guarda legal pode justificar retenção.",
+        "d": "Automação não é proibida universalmente.",
+        "e": "Direitos de terceiros permanecem."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-17-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Empresa contratada processa dados seguindo instruções da autarquia, que define finalidades. Qual associação?",
+      "options": {
+        "a": "Ambas necessariamente titulares.",
+        "b": "Autarquia controladora; empresa operadora, conforme fatos.",
+        "c": "Empresa controladora só por ter servidores.",
+        "d": "Autarquia operadora, titular controlador.",
+        "e": "Encarregado substitui automaticamente controlador."
+      },
+      "correct": "b",
+      "explanation": "O controlador decide finalidades; operador executa em seu nome.",
+      "distractors": {
+        "a": "Titular é pessoa natural a que dados se referem.",
+        "c": "Infraestrutura não determina controle.",
+        "d": "Inverte papéis.",
+        "e": "Encarregado tem função distinta."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-18-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Incidente pode acarretar risco ou dano relevante aos titulares. Qual dever do controlador?",
+      "options": {
+        "a": "Ocultar o incidente para preservar imagem.",
+        "b": "Comunicar somente se houver condenação judicial.",
+        "c": "Avaliar, conter e comunicar à autoridade nacional e aos titulares conforme art. 48 e regulamentação.",
+        "d": "Publicar toda base vazada.",
+        "e": "Excluir logs imediatamente."
+      },
+      "correct": "c",
+      "explanation": "Art. 48 disciplina comunicação de incidente relevante.",
+      "distractors": {
+        "a": "Ocultação é inadequada.",
+        "b": "Não exige sentença prévia.",
+        "d": "Agravaria exposição.",
+        "e": "Logs ajudam investigação e prestação de contas."
       }
     }
   ]
