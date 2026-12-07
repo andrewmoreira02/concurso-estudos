@@ -109,6 +109,23 @@ try {
         check(syntax.lang==='python'&&syntax.border==='0px'&&syntax.padding==='0px'&&syntax.outer!=='0px','Moldura de código inválida em '+width+'px');
         check(syntax.keyword==='def'&&syntax.fn==='busca_binaria'&&syntax.variable==='v'&&syntax.number==='0'&&syntax.colors.length>=4,'Destaque lexical ausente em '+width+'px');
       }
+      // Exercitar o índice recolhível em todas as páginas que o utilizam.
+      const index=page.locator('.ce-mobile-index-toggle');
+      if(await index.count()){
+        const nav=page.locator('.nl-sidebar .nl-sticky nav');
+        if(width<=768){
+          check(await index.isVisible()&&await index.getAttribute('aria-expanded')==='false'&&!(await nav.isVisible()),file+' índice mobile não recolheu em '+width);
+          await index.click();
+          check(await index.getAttribute('aria-expanded')==='true'&&await nav.isVisible(),file+' índice mobile não abriu em '+width);
+          const expanded=await inspectOverflow(page);
+          for(const bad of [...expanded.internals,...expanded.outside])errors.push(file+' '+width+'px: índice aberto '+JSON.stringify(bad));
+          await index.click();
+          check(await index.getAttribute('aria-expanded')==='false'&&!(await nav.isVisible()),file+' índice mobile não fechou em '+width);
+          await page.evaluate(()=>scrollTo(0,0));
+        }else{
+          check(!(await index.isVisible())&&await nav.isVisible(),file+' índice desktop indisponível');
+        }
+      }
       const dims = await inspectOverflow(page);
       let accessibility=null;
       if(axePath&&(width===320||width===1280)){
@@ -117,6 +134,10 @@ try {
           const report=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
           return {violations:report.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:report.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))};
         });
+      }
+      if(accessibility){
+        for(const v of accessibility.violations)errors.push(file+' '+width+'px: acessibilidade '+v.id+' ('+v.nodes.length+' ocorrências) '+JSON.stringify(v.nodes.slice(0,3)));
+        console.log('AXE '+width+'px '+file+' · violações='+accessibility.violations.length+' · análise manual='+accessibility.incomplete.length);
       }
       results.push({file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims,accessibility});
 
@@ -192,7 +213,7 @@ try {
     }
     await page.close();
   }
-  writeFileSync('artifacts/auditoria-mobile.json',JSON.stringify({generatedAt:new Date().toISOString(),revision,widths,pages:pages.length,assertions,errors,accessibilityMode:'diagnóstico, não certificação WCAG',results},null,2));
+  writeFileSync('artifacts/auditoria-mobile.json',JSON.stringify({generatedAt:new Date().toISOString(),revision,widths,pages:pages.length,assertions,errors,accessibilityMode:'violações automatizadas bloqueiam; revisão manual obrigatória',results},null,2));
   if(errors.length)throw new Error(errors.length+' problemas de responsividade/funcionais; veja artifacts/auditoria-mobile.json. Primeiros: '+errors.slice(0,10).join(' | '));
   console.log('SUCESSO: '+assertions+' verificações e '+results.length+' análises internas em '+pages.length+' páginas/variantes.');
 } finally { await browser.close(); }

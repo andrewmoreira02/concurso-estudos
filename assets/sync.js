@@ -305,7 +305,7 @@ function installInlineStatus(){
  indicator.id='syncInlineStatus';
  indicator.className='tiny-btn';
  indicator.href='../conta.html';
- indicator.setAttribute('role','status');
+ indicator.setAttribute('aria-live','polite');
  indicator.textContent=pair?'Sincronização conectada':'Vincular sincronização';
  area.append(indicator);
  addEventListener('concurso:sync-status',e=>{

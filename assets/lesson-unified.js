@@ -208,8 +208,29 @@ function initResponsiveContent(main){
  observer.observe(main,{childList:true,subtree:true});
 }
 
+// No celular, o índice deve estar disponível sem ocupar toda a primeira tela.
+function installMobileIndex(){
+ const nav=document.querySelector('.nl-sidebar .nl-sticky nav');
+ if(!nav||nav.previousElementSibling?.classList.contains('ce-mobile-index-toggle'))return;
+ if(!nav.id)nav.id='ce-mobile-lesson-index';
+ const toggle=document.createElement('button');
+ toggle.type='button';toggle.className='ce-mobile-index-toggle';
+ toggle.setAttribute('aria-controls',nav.id);
+ nav.before(toggle);
+ const mobile=matchMedia('(max-width:950px)');
+ function draw(open){
+  nav.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.textContent=open?'Recolher índice':'Abrir índice';
+ }
+ function resize(){draw(!mobile.matches);}
+ toggle.addEventListener('click',()=>draw(nav.hidden));
+ // O índice é independente das marcações de leitura e de sua navegação.
+ mobile.addEventListener('change',resize);resize();
+}
 function init(){
  if(!isLesson())return;
+ installMobileIndex();
  const main=document.querySelector('main');if(!main)return;
  initResponsiveContent(main);
  if(main.querySelector('#ferramentas-da-aula'))return;
@@ -221,7 +242,7 @@ function init(){
  else compactNew(main,tools);
  if(!tools.children.length)tools.closest('details')?.remove();
  const summary=main.querySelector('#ferramentas-da-aula summary');
- if(summary)summary.setAttribute('aria-label','Mostrar ou ocultar as opções de leitura e backup');
+ // O nome acessível do summary é seu texto visível; o elemento nativo informa o estado aberto/fechado.
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
