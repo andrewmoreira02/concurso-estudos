@@ -427,6 +427,114 @@
         "d": "Agravaria exposição.",
         "e": "Logs ajudam investigação e prestação de contas."
       }
+    },
+    {
+      "id": "ima-gerais-d26-19-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-126"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Titular solicita eliminar dado mantido para cumprimento de obrigação legal de guarda. Qual resposta é compatível com a LGPD?",
+      "options": {
+        "a": "Eliminar sempre e imediatamente todos os registros.",
+        "b": "Negar qualquer informação sobre tratamento.",
+        "c": "Examinar o pedido e informar a base legal de conservação, pois a eliminação não é irrestrita.",
+        "d": "Condicionar o exercício do direito à publicação de seus dados.",
+        "e": "Afirmar que só existe direito de correção."
+      },
+      "correct": "c",
+      "explanation": "Os arts. 16 e 18 admitem conservação em hipóteses legais, sem suprimir os demais direitos.",
+      "distractors": {
+        "a": "Ignora obrigação legal de conservação.",
+        "b": "Transparência e acesso permanecem aplicáveis.",
+        "d": "Exposição pública não é requisito.",
+        "e": "O art. 18 prevê múltiplos direitos."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-20-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-126"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "A portabilidade prevista no art. 18 da LGPD deve observar:",
+      "options": {
+        "a": "Publicação integral dos dados na internet.",
+        "b": "Requisição expressa, regulamentação da autoridade nacional e segredos comercial e industrial.",
+        "c": "Envio obrigatório dos dados de todos os demais usuários.",
+        "d": "Dispensa de solicitação do titular em todos os casos.",
+        "e": "Proibição absoluta de transferência a outro fornecedor."
+      },
+      "correct": "b",
+      "explanation": "O inciso V define portabilidade mediante requisição expressa, nos limites legais.",
+      "distractors": {
+        "a": "Portabilidade não é divulgação pública.",
+        "c": "O direito se refere aos dados do titular.",
+        "d": "A lei prevê requisição expressa.",
+        "e": "É justamente um direito de transferência nos termos regulamentares."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-21-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-129"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma autarquia pretende tratar biometria vinculada ao usuário apenas com base em legítimo interesse genérico. Qual análise?",
+      "options": {
+        "a": "Biometria vinculada a pessoa natural é dado sensível e exige hipótese do art. 11; legítimo interesse genérico não basta.",
+        "b": "Biometria nunca é dado pessoal.",
+        "c": "Qualquer interesse administrativo substitui o art. 11.",
+        "d": "Todo dado sensível exige sempre consentimento, sem exceções.",
+        "e": "O art. 11 só se aplica a empresas privadas."
+      },
+      "correct": "a",
+      "explanation": "O tratamento de dados sensíveis segue regime próprio; devem ser demonstradas indispensabilidade e hipótese legal pertinente.",
+      "distractors": {
+        "b": "É expressamente dado sensível quando vinculado a pessoa natural.",
+        "c": "O rol do art. 11 precisa ser observado.",
+        "d": "Há hipóteses legais sem consentimento.",
+        "e": "A lei também disciplina o setor público."
+      }
+    },
+    {
+      "id": "ima-gerais-d26-22-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-129"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual hipótese pode justificar tratamento de dado sensível sem consentimento quando indispensável, nos termos do art. 11?",
+      "options": {
+        "a": "Mera curiosidade do servidor.",
+        "b": "Cumprimento de obrigação legal ou regulatória pelo controlador.",
+        "c": "Publicidade comercial irrestrita baseada em interesse genérico.",
+        "d": "Coleção preventiva de todos os dados disponíveis sem finalidade.",
+        "e": "Preferência pessoal da autoridade."
+      },
+      "correct": "b",
+      "explanation": "Art. 11 II a prevê obrigação legal ou regulatória, com indispensabilidade.",
+      "distractors": {
+        "a": "Curiosidade não é base legal.",
+        "c": "A hipótese não consta desse rol e há restrições específicas.",
+        "d": "Contraria necessidade e finalidade.",
+        "e": "Preferência não é fundamento legal."
+      }
     }
   ]
 }
