@@ -395,7 +395,7 @@
             },
             {
               "type": "code",
-              "code": "def soma_iterativa(n):\n    if n < 0:\n        raise ValueError('n deve ser não negativo')\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n\nassert soma_iterativa(4) == 10"
+              "code": "def soma_iterativa(n):\n    if not isinstance(n, int) or n < 0:\n        raise ValueError('n deve ser inteiro não negativo')\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n\nassert soma_iterativa(4) == 10"
             },
             {
               "type": "code",
@@ -865,7 +865,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 27 questões válidas (autorais e adaptadas; 1 item anulado preservado)",
+      "label": "Questionário diário — 31 questões válidas (autorais e adaptadas; 1 item anulado preservado)",
       "href": "questoes-ima-2026-11-24.html"
     }
   ],
