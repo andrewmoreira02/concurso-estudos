@@ -160,6 +160,15 @@
                   "text": "Dado que tenho acesso à unidade responsável, quando informo um protocolo existente, então vejo sua situação atual. Para protocolo de outra unidade sem autorização, o acesso deve ser negado. São condições observáveis para testar a história."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Diagramas UML",
+                  "text": "Casos de uso representam objetivos e interações de atores com o sistema; atividades representam fluxo de ações e decisões. Classes descrevem estrutura, sequência mensagens ordenadas, estados transições."
+                }
+              ]
             }
           ]
         }
@@ -290,6 +299,15 @@
                   "text": "Integração frequente a uma branch principal, com branches muito curtas quando usadas. CI e feature flags ajudam a integrar mudanças pequenas sem expor recursos incompletos. Não exige implantar todo commit automaticamente."
                 }
               ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Operações Git",
+                  "text": "add prepara alterações; commit registra revisão local; fetch obtém objetos e referências remotas; push envia alterações; merge integra históricos e pode exigir resolução de conflitos."
+                }
+              ]
             }
           ]
         }
@@ -324,7 +342,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 28 questões autorais",
+      "label": "Questionário diário — 36 questões autorais",
       "href": "questoes-ima-2027-01-07.html"
     }
   ]

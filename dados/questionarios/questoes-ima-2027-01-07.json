@@ -649,6 +649,174 @@
       "section_ids": [
         "d32-2-2"
       ]
+    },
+    {
+      "id": "ima-d32-fechamento-29-v1",
+      "kind": "autoral",
+      "prompt": "Qual sequência de símbolos BPMN representa início, tarefa, evento intermediário e fim?",
+      "options": {
+        "a": "Círculo fino, retângulo arredondado, círculo de borda dupla, círculo grosso",
+        "b": "Losango, círculo grosso, retângulo, círculo fino",
+        "c": "Círculo grosso, losango, círculo fino, retângulo",
+        "d": "Retângulo, círculo fino, losango, círculo duplo"
+      },
+      "correct": "a",
+      "explanation": "Eventos distinguem-se pelo contorno; tarefa é retângulo arredondado.",
+      "distractors": {
+        "b": "Losango é gateway.",
+        "c": "Inverte início e fim e confunde tarefa com gateway.",
+        "d": "Atividade e gateway não são eventos."
+      },
+      "section_ids": [
+        "d32-1-1"
+      ]
+    },
+    {
+      "id": "ima-d32-fechamento-30-v1",
+      "kind": "autoral",
+      "prompt": "Uma tarefa possui documento associado e encaminha token à próxima tarefa do mesmo processo. Quais conexões?",
+      "options": {
+        "a": "Mensagem e associação",
+        "b": "Associação e sequência",
+        "c": "Sequência e mensagem",
+        "d": "Mensagem e sequência"
+      },
+      "correct": "b",
+      "explanation": "Associação liga informação; sequência controla fluxo interno.",
+      "distractors": {
+        "a": "Mensagem não representa vínculo com artefato.",
+        "c": "Sequência não vincula artefato; mensagem não conduz token interno.",
+        "d": "Mensagem conecta participantes distintos."
+      },
+      "section_ids": [
+        "d32-1-1"
+      ]
+    },
+    {
+      "id": "ima-d32-fechamento-31-v1",
+      "kind": "autoral",
+      "prompt": "Qual associação entre objetivo e diagrama UML está correta?",
+      "options": {
+        "a": "Classes: ordem temporal; sequência: atributos estáticos",
+        "b": "Casos de uso: estados internos; atividades: cardinalidade de classes",
+        "c": "Classes: estrutura; sequência: mensagens ordenadas; casos de uso: interação ator-sistema; atividades: fluxo de ações",
+        "d": "Estados: estrutura de tabelas; sequência: objetivo do ator"
+      },
+      "correct": "c",
+      "explanation": "Classes modelam estrutura; sequência, interações; casos de uso, objetivos observáveis; atividades, fluxo comportamental.",
+      "distractors": {
+        "a": "Troca estrutura e interação.",
+        "b": "Casos de uso não descrevem estados internos e atividades não são diagrama estrutural.",
+        "d": "Estados modelam transições; sequência modela interações."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-fechamento-32-v1",
+      "kind": "autoral",
+      "prompt": "Qual distribuição de responsabilidades é coerente com arquitetura em camadas?",
+      "options": {
+        "a": "Apresentação contém todas as regras e acessa diretamente tabelas",
+        "b": "Persistência renderiza HTML e decide todas as regras",
+        "c": "Domínio depende obrigatoriamente de framework HTTP",
+        "d": "Apresentação trata interação; aplicação/domínio executa regras; persistência trata acesso a dados"
+      },
+      "correct": "d",
+      "explanation": "Separação de responsabilidades reduz acoplamento e facilita testes.",
+      "distractors": {
+        "a": "Mistura interface, regras e dados.",
+        "b": "Persistência não deve assumir apresentação.",
+        "c": "Dependência obrigatória de HTTP compromete independência do domínio."
+      },
+      "section_ids": [
+        "d32-2-1"
+      ]
+    },
+    {
+      "id": "ima-d32-fechamento-33-v1",
+      "kind": "autoral",
+      "prompt": "Uma licença conserva seu identificador quando muda o status; um intervalo de datas é definido por seus valores. Qual classificação DDD?",
+      "options": {
+        "a": "Licença é entidade; intervalo é objeto de valor; linguagem ubíqua alinha vocabulário",
+        "b": "Ambos são entidades; linguagem ubíqua é linguagem de programação",
+        "c": "Ambos são objetos de valor; identidade não importa",
+        "d": "Licença é objeto de valor; cada termo precisa ser microsserviço"
+      },
+      "correct": "a",
+      "explanation": "Entidade possui identidade; objeto de valor é definido pelos atributos; linguagem ubíqua é vocabulário compartilhado.",
+      "distractors": {
+        "b": "Objeto de valor não exige identidade; linguagem ubíqua não é linguagem de programação.",
+        "c": "Licença conserva identidade mesmo com mudanças.",
+        "d": "DDD não exige microsserviço por termo."
+      },
+      "section_ids": [
+        "d32-2-1"
+      ]
+    },
+    {
+      "id": "ima-d32-fechamento-34-v1",
+      "kind": "autoral",
+      "prompt": "Qual alternativa diferencia abordagem ágil, verificação e validação de requisitos?",
+      "options": {
+        "a": "Ágil elimina documentação; validação verifica ortografia",
+        "b": "Ágil incorpora feedback; verificação examina conformidade e qualidade; validação confirma necessidades",
+        "c": "Cascata e ágil são idênticos; validar é testar carga",
+        "d": "Verificar e validar só ocorrem depois da implantação"
+      },
+      "correct": "b",
+      "explanation": "Feedback frequente não elimina documentação útil; verificação e validação têm objetivos distintos.",
+      "distractors": {
+        "a": "Ágil não elimina documentação; validação não se limita à forma.",
+        "c": "Métodos diferem; validação não é teste de carga.",
+        "d": "Podem ocorrer desde o levantamento de requisitos."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-fechamento-35-v1",
+      "kind": "autoral",
+      "prompt": "Na história 'Como analista, quero consultar o protocolo para orientar o cidadão', identifique ator, necessidade e valor.",
+      "options": {
+        "a": "Protocolo; analista; sistema",
+        "b": "Cidadão; orientar cidadão; protocolo",
+        "c": "Analista; consultar protocolo; orientar cidadão",
+        "d": "A história substitui critérios de aceitação e testes"
+      },
+      "correct": "c",
+      "explanation": "História explicita quem, o quê e por quê; critérios de aceitação são condições observáveis separadas.",
+      "distractors": {
+        "a": "Inverte ator e objeto.",
+        "b": "Cidadão é beneficiário, não ator declarado.",
+        "d": "Histórias não dispensam critérios e testes."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-fechamento-36-v1",
+      "kind": "autoral",
+      "prompt": "Qual operação Git grava uma revisão no histórico local e qual integra históricos de branches?",
+      "options": {
+        "a": "Push e clone",
+        "b": "Fetch e status",
+        "c": "Branch e add",
+        "d": "Commit e merge"
+      },
+      "correct": "d",
+      "explanation": "Commit registra revisão local; merge integra históricos e pode exigir resolução de conflitos.",
+      "distractors": {
+        "a": "Push envia referências; clone copia repositório.",
+        "b": "Fetch busca referências; status informa estado de trabalho.",
+        "c": "Branch gerencia referências; add prepara alterações."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
     }
   ]
 }
