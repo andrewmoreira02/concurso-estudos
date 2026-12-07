@@ -3831,10 +3831,230 @@
       ]
     },
     "ima-2027-01-06": {
-      "count": 0,
+      "count": 1,
       "initial_order": 31,
-      "last_audit": null,
-      "history": []
+      "last_audit": "2026-12-07",
+      "history": [
+        {
+          "execution_id": "audit-20261207-0824-2bd9ef71",
+          "at": "2026-12-07T11:28:24.043Z",
+          "status": "concluida",
+          "commits": [
+            "522b9cb5a3edddd9396533370f06ce9a7394309d",
+            "0113829d36d5d9b769cf4d558c643d1f35f79bb0",
+            "d6594eef47eb84d4042b0bb86484820f020b2105"
+          ],
+          "count_before": 0,
+          "count_after": 1,
+          "sections_improved": 4,
+          "questions_before": 4,
+          "questions_after": 21,
+          "added_questions": 17,
+          "autoral": 21,
+          "adapted": 0,
+          "section_map": {
+            "d31-1-1": [
+              "ima-d31-audit-1-v1",
+              "ima-d31-objetivo-1-v1",
+              "ima-d31-fechamento-1-v1",
+              "ima-d31-fechamento-2-v1"
+            ],
+            "d31-1-2": [
+              "ima-d31-q1",
+              "ima-d31-audit-2-v1",
+              "ima-d31-objetivo-2-v1",
+              "ima-d31-fechamento-3-v1",
+              "ima-d31-fechamento-4-v1"
+            ],
+            "d31-2-1": [
+              "ima-d31-q2",
+              "ima-d31-q4",
+              "ima-d31-audit-3-v1",
+              "ima-d31-objetivo-3-v1",
+              "ima-d31-fechamento-5-v1",
+              "ima-d31-fechamento-6-v1",
+              "ima-d31-fechamento-7-v1"
+            ],
+            "d31-2-2": [
+              "ima-d31-q3",
+              "ima-d31-audit-4-v1",
+              "ima-d31-objetivo-4-v1",
+              "ima-d31-fechamento-8-v1",
+              "ima-d31-fechamento-9-v1"
+            ]
+          },
+          "findings": [
+            "Falta questão específica sobre ameaças/ransomware; diferenciar IDS passivo de IPS em linha e reforçar RPO/RTO e consultas parametrizadas.",
+            "A,C,B,D"
+          ],
+          "official_check": {
+            "date": "2026-12-07",
+            "url": "https://concursos.furb.br/informacoes/584/",
+            "latest_errata": "01 — 12/11/2026",
+            "new_errata_found": false,
+            "edital_page": 60
+          },
+          "source_search": "Portal FURB 373 (Brusque 2024) e 511 (Analista de Sistemas 2026) consultados; cadernos ZIP inacessíveis via web, gabarito 2024 aberto, novos itens autorais sem atribuição à banca. NIST SP 800-61r3 consultado.",
+          "verified": [
+            "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
+            "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
+            "Gabaritos conferidos: acbdabcd",
+            "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
+            "CI geradores aprovado no commit da melhoria",
+            "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0",
+            "21 questões: 12 anteriores intactas, 9 novas autorais; 18 objetivos avaliáveis agrupados; quatro subseções ampliadas; HTML reproduzido a partir do gerador original; agenda, catálogo e IDs sincronizados; commit main confirmado.",
+            "Node --check da aula e quiz e verificar-catalogo-questoes.mjs aprovados no artefato implantado (43 aulas e 397 questões no snapshot).",
+            "Artefato Pages 16056290395 conferido com SHA dos blobs publicados e versões atuais; quiz e motor idênticos.",
+            "Chromium offline com HTML e CSS implantados e scripts locais, armazenamento simulado sem rede: 7 blocos, 21 IDs únicos, registro de erros, correção, navegação entre blocos; Lido reversível e Próxima marca origem; cinco larguras sem scroll lateral. Inspeção das capturas direcionadas.",
+            "Testes adicionais isolados do motor: envio incompleto/duplicado rejeitado, revisão registrada e eventos emitidos. Sem dados reais."
+          ],
+          "runs": [
+            47734995255,
+            47734995144,
+            47734995118,
+            47736493603,
+            47736493702,
+            47736493758,
+            47810361906,
+            47810361871,
+            47810361857,
+            47810441771
+          ],
+          "objective_map": {
+            "engenharia social e phishing": [
+              "ima-d31-objetivo-1-v1",
+              "ima-d31-fechamento-2-v1"
+            ],
+            "malware e ransomware": [
+              "ima-d31-audit-1-v1",
+              "ima-d31-fechamento-2-v1"
+            ],
+            "DDoS": [
+              "ima-d31-objetivo-1-v1"
+            ],
+            "spoofing e força bruta": [
+              "ima-d31-fechamento-1-v1"
+            ],
+            "NGFW e WAF": [
+              "ima-d31-fechamento-3-v1"
+            ],
+            "IDS e IPS": [
+              "ima-d31-audit-2-v1",
+              "ima-d31-fechamento-4-v1"
+            ],
+            "SIEM e EDR": [
+              "ima-d31-q1",
+              "ima-d31-objetivo-2-v1"
+            ],
+            "SOC, alerta, triagem e falso positivo": [
+              "ima-d31-fechamento-4-v1"
+            ],
+            "gestão de vulnerabilidades": [
+              "ima-d31-fechamento-5-v1"
+            ],
+            "resposta a incidentes": [
+              "ima-d31-fechamento-6-v1"
+            ],
+            "backup 3-2-1 e restauração": [
+              "ima-d31-objetivo-3-v1",
+              "ima-d31-audit-1-v1"
+            ],
+            "RPO e RTO": [
+              "ima-d31-q2",
+              "ima-d31-audit-3-v1"
+            ],
+            "continuidade e DRP": [
+              "ima-d31-fechamento-7-v1"
+            ],
+            "Zero Trust": [
+              "ima-d31-q4"
+            ],
+            "SAST, DAST e SCA": [
+              "ima-d31-q3",
+              "ima-d31-objetivo-4-v1"
+            ],
+            "DevSecOps, autorização e segredos": [
+              "ima-d31-fechamento-8-v1"
+            ],
+            "parametrização de SQL": [
+              "ima-d31-audit-4-v1"
+            ],
+            "validação, sanitização e codificação de saída": [
+              "ima-d31-fechamento-9-v1"
+            ]
+          },
+          "prior_execution_id": "audit-20261206-2319-c53be802",
+          "theory_verified": true,
+          "questions_verified": true,
+          "tests_verified": true,
+          "deploy_verified": true,
+          "questions": 21,
+          "original": 0,
+          "deploy_commit": "6ee6f550b63a9256dbe983b9cc6b9c0e6fdc422d",
+          "deploy_artifact": 16056290395,
+          "html_shas": {
+            "lesson": "d46b0e4fb9f519d517dc74b4df52891851a0bc2a",
+            "quiz": "f075fa5625a1a017d546114134f539b27cb765b8"
+          },
+          "synthetic_quiz": {
+            "questions": 21,
+            "blocks": 7,
+            "valid": 21,
+            "correct": 14,
+            "wrong": 7,
+            "incomplete_rejected": true,
+            "duplicate_rejected": true,
+            "wrong_ids_verified": true,
+            "review_saved": true,
+            "isolated_mock_dom": true,
+            "chromium_dom": true
+          },
+          "mobile": {
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "pages_tested": 2,
+            "quiz_blocks_tested": 7,
+            "overflow": 0,
+            "visual_inspection": true,
+            "offline_artifact": true,
+            "read_toggle_reversible": true,
+            "next_marks_source_only": true
+          },
+          "global_ci": [
+            {
+              "id": 47810361906,
+              "status": "completed",
+              "conclusion": "success",
+              "sha": "d6594eef47eb84d4042b0bb86484820f020b2105"
+            },
+            {
+              "id": 47810361871,
+              "status": "completed",
+              "conclusion": "success",
+              "sha": "d6594eef47eb84d4042b0bb86484820f020b2105"
+            },
+            {
+              "id": 47810361857,
+              "status": "completed",
+              "conclusion": "success",
+              "sha": "d6594eef47eb84d4042b0bb86484820f020b2105"
+            },
+            {
+              "id": 47810441771,
+              "status": "completed",
+              "conclusion": "success",
+              "sha": "6ee6f550b63a9256dbe983b9cc6b9c0e6fdc422d"
+            }
+          ],
+          "note": "Aceite direcionado da versão publicada comprovado; CI geradores e Pages aprovados. Workflows globais mobile/navegação da nova versão ainda em execução na consulta (monitorar regressões); versão anterior aprovada. HTTP direto e navegação localhost bloqueados no ambiente; teste direcionado offline em Chromium, sem rede. Capturas apontam numeração duplicada e apresentação compacta dos distratores no componente global; melhoria visual separada, não afeta correção/registro. Cobertura de 18 grupos de objetivos da aula verificada, não certifica edital global.",
+          "date": "2026-12-07T11:36:00.400Z"
+        }
+      ]
     },
     "ima-2027-01-07": {
       "count": 0,
@@ -5148,12 +5368,6 @@
         "expires_at": "2026-12-07T13:24:36.583Z",
         "status": "reserved"
       },
-      "ima-2027-01-06": {
-        "execution_id": "audit-20261207-0824-2bd9ef71",
-        "reserved_at": "2026-12-07T11:24:54.910Z",
-        "expires_at": "2026-12-07T13:24:54.910Z",
-        "status": "reserved"
-      },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-1127-c47d3e9b",
         "reserved_at": "2026-12-07T11:28:00Z",
@@ -5422,152 +5636,6 @@
           "GraphQL mutation e subscription": "ima-d34-objetivo-3-v1",
           "evento versus comando": "ima-d34-objetivo-4-v1"
         }
-      },
-      "ima-2027-01-06": {
-        "execution_id": "audit-20261207-0824-2bd9ef71",
-        "at": "2026-12-07T11:28:24.043Z",
-        "status": "aguardando_validacao_final",
-        "commits": [
-          "522b9cb5a3edddd9396533370f06ce9a7394309d",
-          "0113829d36d5d9b769cf4d558c643d1f35f79bb0",
-          "d6594eef47eb84d4042b0bb86484820f020b2105"
-        ],
-        "count_before": 0,
-        "count_after": 0,
-        "sections_improved": 4,
-        "questions_before": 4,
-        "questions_after": 21,
-        "added_questions": 17,
-        "autoral": 21,
-        "adapted": 0,
-        "section_map": {
-          "d31-1-1": [
-            "ima-d31-audit-1-v1",
-            "ima-d31-objetivo-1-v1",
-            "ima-d31-fechamento-1-v1",
-            "ima-d31-fechamento-2-v1"
-          ],
-          "d31-1-2": [
-            "ima-d31-q1",
-            "ima-d31-audit-2-v1",
-            "ima-d31-objetivo-2-v1",
-            "ima-d31-fechamento-3-v1",
-            "ima-d31-fechamento-4-v1"
-          ],
-          "d31-2-1": [
-            "ima-d31-q2",
-            "ima-d31-q4",
-            "ima-d31-audit-3-v1",
-            "ima-d31-objetivo-3-v1",
-            "ima-d31-fechamento-5-v1",
-            "ima-d31-fechamento-6-v1",
-            "ima-d31-fechamento-7-v1"
-          ],
-          "d31-2-2": [
-            "ima-d31-q3",
-            "ima-d31-audit-4-v1",
-            "ima-d31-objetivo-4-v1",
-            "ima-d31-fechamento-8-v1",
-            "ima-d31-fechamento-9-v1"
-          ]
-        },
-        "findings": [
-          "Falta questão específica sobre ameaças/ransomware; diferenciar IDS passivo de IPS em linha e reforçar RPO/RTO e consultas parametrizadas.",
-          "A,C,B,D"
-        ],
-        "official_check": {
-          "date": "2026-12-07",
-          "url": "https://concursos.furb.br/informacoes/584/",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false,
-          "edital_page": 60
-        },
-        "source_search": "Portal FURB 373 (Brusque 2024) e 511 (Analista de Sistemas 2026) consultados; cadernos ZIP inacessíveis via web, gabarito 2024 aberto, novos itens autorais sem atribuição à banca. NIST SP 800-61r3 consultado.",
-        "verified": [
-          "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
-          "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
-          "Gabaritos conferidos: acbdabcd",
-          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
-          "CI geradores aprovado no commit da melhoria",
-          "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0",
-          "21 questões: 12 anteriores intactas, 9 novas autorais; 18 objetivos avaliáveis agrupados; quatro subseções ampliadas; HTML reproduzido a partir do gerador original; agenda, catálogo e IDs sincronizados; commit main confirmado."
-        ],
-        "pending": [
-          "Verificar workflows e Pages do commit final; testar correção e persistência sintética com os 21 itens, confirmar inspeção visual da versão publicada."
-        ],
-        "runs": [
-          47734995255,
-          47734995144,
-          47734995118,
-          47736493603,
-          47736493702,
-          47736493758
-        ],
-        "next_action": "Concluir apenas a validação do conteúdo já publicado; não duplicar questões ou incrementar antes do aceite.",
-        "objective_map": {
-          "engenharia social e phishing": [
-            "ima-d31-objetivo-1-v1",
-            "ima-d31-fechamento-2-v1"
-          ],
-          "malware e ransomware": [
-            "ima-d31-audit-1-v1",
-            "ima-d31-fechamento-2-v1"
-          ],
-          "DDoS": [
-            "ima-d31-objetivo-1-v1"
-          ],
-          "spoofing e força bruta": [
-            "ima-d31-fechamento-1-v1"
-          ],
-          "NGFW e WAF": [
-            "ima-d31-fechamento-3-v1"
-          ],
-          "IDS e IPS": [
-            "ima-d31-audit-2-v1",
-            "ima-d31-fechamento-4-v1"
-          ],
-          "SIEM e EDR": [
-            "ima-d31-q1",
-            "ima-d31-objetivo-2-v1"
-          ],
-          "SOC, alerta, triagem e falso positivo": [
-            "ima-d31-fechamento-4-v1"
-          ],
-          "gestão de vulnerabilidades": [
-            "ima-d31-fechamento-5-v1"
-          ],
-          "resposta a incidentes": [
-            "ima-d31-fechamento-6-v1"
-          ],
-          "backup 3-2-1 e restauração": [
-            "ima-d31-objetivo-3-v1",
-            "ima-d31-audit-1-v1"
-          ],
-          "RPO e RTO": [
-            "ima-d31-q2",
-            "ima-d31-audit-3-v1"
-          ],
-          "continuidade e DRP": [
-            "ima-d31-fechamento-7-v1"
-          ],
-          "Zero Trust": [
-            "ima-d31-q4"
-          ],
-          "SAST, DAST e SCA": [
-            "ima-d31-q3",
-            "ima-d31-objetivo-4-v1"
-          ],
-          "DevSecOps, autorização e segredos": [
-            "ima-d31-fechamento-8-v1"
-          ],
-          "parametrização de SQL": [
-            "ima-d31-audit-4-v1"
-          ],
-          "validação, sanitização e codificação de saída": [
-            "ima-d31-fechamento-9-v1"
-          ]
-        },
-        "prior_execution_id": "audit-20261206-2319-c53be802"
       },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0114-5ed92b74",
@@ -10580,6 +10648,225 @@
           ]
         },
         "note": "Retomada concluída: geradores, navegação e auditoria mobile aprovados. Artefato publicado comparado com relatório oficial e HEAD: dois HTMLs e dez dependências idênticos. Duas capturas de 320px inspecionadas. Nove questões em três blocos; testes sintéticos de correção e persistência anteriores preservados. Sem teste em dispositivo físico; sem progresso pessoal alterado."
+      },
+      "audit-20261207-0824-2bd9ef71:ima-2027-01-06": {
+        "execution_id": "audit-20261207-0824-2bd9ef71",
+        "at": "2026-12-07T11:28:24.043Z",
+        "status": "concluida",
+        "commits": [
+          "522b9cb5a3edddd9396533370f06ce9a7394309d",
+          "0113829d36d5d9b769cf4d558c643d1f35f79bb0",
+          "d6594eef47eb84d4042b0bb86484820f020b2105"
+        ],
+        "count_before": 0,
+        "count_after": 1,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 21,
+        "added_questions": 17,
+        "autoral": 21,
+        "adapted": 0,
+        "section_map": {
+          "d31-1-1": [
+            "ima-d31-audit-1-v1",
+            "ima-d31-objetivo-1-v1",
+            "ima-d31-fechamento-1-v1",
+            "ima-d31-fechamento-2-v1"
+          ],
+          "d31-1-2": [
+            "ima-d31-q1",
+            "ima-d31-audit-2-v1",
+            "ima-d31-objetivo-2-v1",
+            "ima-d31-fechamento-3-v1",
+            "ima-d31-fechamento-4-v1"
+          ],
+          "d31-2-1": [
+            "ima-d31-q2",
+            "ima-d31-q4",
+            "ima-d31-audit-3-v1",
+            "ima-d31-objetivo-3-v1",
+            "ima-d31-fechamento-5-v1",
+            "ima-d31-fechamento-6-v1",
+            "ima-d31-fechamento-7-v1"
+          ],
+          "d31-2-2": [
+            "ima-d31-q3",
+            "ima-d31-audit-4-v1",
+            "ima-d31-objetivo-4-v1",
+            "ima-d31-fechamento-8-v1",
+            "ima-d31-fechamento-9-v1"
+          ]
+        },
+        "findings": [
+          "Falta questão específica sobre ameaças/ransomware; diferenciar IDS passivo de IPS em linha e reforçar RPO/RTO e consultas parametrizadas.",
+          "A,C,B,D"
+        ],
+        "official_check": {
+          "date": "2026-12-07",
+          "url": "https://concursos.furb.br/informacoes/584/",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false,
+          "edital_page": 60
+        },
+        "source_search": "Portal FURB 373 (Brusque 2024) e 511 (Analista de Sistemas 2026) consultados; cadernos ZIP inacessíveis via web, gabarito 2024 aberto, novos itens autorais sem atribuição à banca. NIST SP 800-61r3 consultado.",
+        "verified": [
+          "HTML e JSON exatos abertos; geradores reproduziram versões anteriores byte a byte",
+          "Quatro subseções ampliadas; 4 novas questões autorais com explicação e distratores; IDs anteriores preservados",
+          "Gabaritos conferidos: acbdabcd",
+          "Catálogo e agenda atualizados; publicação de código via árvore sobre HEAD e ref sem force",
+          "CI geradores aprovado no commit da melhoria",
+          "Complementação de objetivos avaliáveis, 4 questões autorais novas, gerador original reproduzido antes da edição, IDs anteriores preservados, catálogo/agenda sincronizados; CI geradores e catálogo aprovado no commit 0113829d36d5d9b769cf4d558c643d1f35f79bb0",
+          "21 questões: 12 anteriores intactas, 9 novas autorais; 18 objetivos avaliáveis agrupados; quatro subseções ampliadas; HTML reproduzido a partir do gerador original; agenda, catálogo e IDs sincronizados; commit main confirmado.",
+          "Node --check da aula e quiz e verificar-catalogo-questoes.mjs aprovados no artefato implantado (43 aulas e 397 questões no snapshot).",
+          "Artefato Pages 16056290395 conferido com SHA dos blobs publicados e versões atuais; quiz e motor idênticos.",
+          "Chromium offline com HTML e CSS implantados e scripts locais, armazenamento simulado sem rede: 7 blocos, 21 IDs únicos, registro de erros, correção, navegação entre blocos; Lido reversível e Próxima marca origem; cinco larguras sem scroll lateral. Inspeção das capturas direcionadas.",
+          "Testes adicionais isolados do motor: envio incompleto/duplicado rejeitado, revisão registrada e eventos emitidos. Sem dados reais."
+        ],
+        "runs": [
+          47734995255,
+          47734995144,
+          47734995118,
+          47736493603,
+          47736493702,
+          47736493758,
+          47810361906,
+          47810361871,
+          47810361857,
+          47810441771
+        ],
+        "objective_map": {
+          "engenharia social e phishing": [
+            "ima-d31-objetivo-1-v1",
+            "ima-d31-fechamento-2-v1"
+          ],
+          "malware e ransomware": [
+            "ima-d31-audit-1-v1",
+            "ima-d31-fechamento-2-v1"
+          ],
+          "DDoS": [
+            "ima-d31-objetivo-1-v1"
+          ],
+          "spoofing e força bruta": [
+            "ima-d31-fechamento-1-v1"
+          ],
+          "NGFW e WAF": [
+            "ima-d31-fechamento-3-v1"
+          ],
+          "IDS e IPS": [
+            "ima-d31-audit-2-v1",
+            "ima-d31-fechamento-4-v1"
+          ],
+          "SIEM e EDR": [
+            "ima-d31-q1",
+            "ima-d31-objetivo-2-v1"
+          ],
+          "SOC, alerta, triagem e falso positivo": [
+            "ima-d31-fechamento-4-v1"
+          ],
+          "gestão de vulnerabilidades": [
+            "ima-d31-fechamento-5-v1"
+          ],
+          "resposta a incidentes": [
+            "ima-d31-fechamento-6-v1"
+          ],
+          "backup 3-2-1 e restauração": [
+            "ima-d31-objetivo-3-v1",
+            "ima-d31-audit-1-v1"
+          ],
+          "RPO e RTO": [
+            "ima-d31-q2",
+            "ima-d31-audit-3-v1"
+          ],
+          "continuidade e DRP": [
+            "ima-d31-fechamento-7-v1"
+          ],
+          "Zero Trust": [
+            "ima-d31-q4"
+          ],
+          "SAST, DAST e SCA": [
+            "ima-d31-q3",
+            "ima-d31-objetivo-4-v1"
+          ],
+          "DevSecOps, autorização e segredos": [
+            "ima-d31-fechamento-8-v1"
+          ],
+          "parametrização de SQL": [
+            "ima-d31-audit-4-v1"
+          ],
+          "validação, sanitização e codificação de saída": [
+            "ima-d31-fechamento-9-v1"
+          ]
+        },
+        "prior_execution_id": "audit-20261206-2319-c53be802",
+        "theory_verified": true,
+        "questions_verified": true,
+        "tests_verified": true,
+        "deploy_verified": true,
+        "questions": 21,
+        "original": 0,
+        "deploy_commit": "6ee6f550b63a9256dbe983b9cc6b9c0e6fdc422d",
+        "deploy_artifact": 16056290395,
+        "html_shas": {
+          "lesson": "d46b0e4fb9f519d517dc74b4df52891851a0bc2a",
+          "quiz": "f075fa5625a1a017d546114134f539b27cb765b8"
+        },
+        "synthetic_quiz": {
+          "questions": 21,
+          "blocks": 7,
+          "valid": 21,
+          "correct": 14,
+          "wrong": 7,
+          "incomplete_rejected": true,
+          "duplicate_rejected": true,
+          "wrong_ids_verified": true,
+          "review_saved": true,
+          "isolated_mock_dom": true,
+          "chromium_dom": true
+        },
+        "mobile": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768
+          ],
+          "pages_tested": 2,
+          "quiz_blocks_tested": 7,
+          "overflow": 0,
+          "visual_inspection": true,
+          "offline_artifact": true,
+          "read_toggle_reversible": true,
+          "next_marks_source_only": true
+        },
+        "global_ci": [
+          {
+            "id": 47810361906,
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "d6594eef47eb84d4042b0bb86484820f020b2105"
+          },
+          {
+            "id": 47810361871,
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "d6594eef47eb84d4042b0bb86484820f020b2105"
+          },
+          {
+            "id": 47810361857,
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "d6594eef47eb84d4042b0bb86484820f020b2105"
+          },
+          {
+            "id": 47810441771,
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "6ee6f550b63a9256dbe983b9cc6b9c0e6fdc422d"
+          }
+        ],
+        "note": "Aceite direcionado da versão publicada comprovado; CI geradores e Pages aprovados. Workflows globais mobile/navegação da nova versão ainda em execução na consulta (monitorar regressões); versão anterior aprovada. HTTP direto e navegação localhost bloqueados no ambiente; teste direcionado offline em Chromium, sem rede. Capturas apontam numeração duplicada e apresentação compacta dos distratores no componente global; melhoria visual separada, não afeta correção/registro. Cobertura de 18 grupos de objetivos da aula verificada, não certifica edital global.",
+        "date": "2026-12-07T11:36:00.400Z"
       }
     },
     "protocol": "docs/REGRA_AUDITORIA_PARALELA.md"
