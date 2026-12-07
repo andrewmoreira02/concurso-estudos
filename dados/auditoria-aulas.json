@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T12:02:00Z",
+  "updated_at": "2026-12-07T12:05:00.000Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -5365,22 +5365,43 @@
     "lease_minutes": 120,
     "leases": {
       "ima-2027-01-07": {
-        "execution_id": "audit-20261207-0824-f2a93c8d",
-        "reserved_at": "2026-12-07T11:24:36.583Z",
-        "expires_at": "2026-12-07T13:24:36.583Z",
-        "status": "reserved"
+        "execution_id": "audit-20261207-0905-b8e1a9d2",
+        "reserved_at": "2026-12-07T12:05:00.000Z",
+        "expires_at": "2026-12-07T14:05:00.000Z",
+        "status": "reserved",
+        "previous_lease": {
+          "execution_id": "audit-20261207-0824-f2a93c8d",
+          "reserved_at": "2026-12-07T11:24:36.583Z",
+          "expires_at": "2026-12-07T13:24:36.583Z",
+          "status": "reserved"
+        },
+        "takeover_reason": "Confirmação explícita do responsável pelo projeto de que não há agente trabalhando nestas aulas."
       },
       "ima-2027-01-08": {
-        "execution_id": "audit-20261207-0824-f2a93c8d",
-        "reserved_at": "2026-12-07T11:24:36.583Z",
-        "expires_at": "2026-12-07T13:24:36.583Z",
-        "status": "reserved"
+        "execution_id": "audit-20261207-0905-b8e1a9d2",
+        "reserved_at": "2026-12-07T12:05:00.000Z",
+        "expires_at": "2026-12-07T14:05:00.000Z",
+        "status": "reserved",
+        "previous_lease": {
+          "execution_id": "audit-20261207-0824-f2a93c8d",
+          "reserved_at": "2026-12-07T11:24:36.583Z",
+          "expires_at": "2026-12-07T13:24:36.583Z",
+          "status": "reserved"
+        },
+        "takeover_reason": "Confirmação explícita do responsável pelo projeto de que não há agente trabalhando nestas aulas."
       },
       "ima-2027-01-09": {
-        "execution_id": "audit-20261207-0824-f2a93c8d",
-        "reserved_at": "2026-12-07T11:24:36.583Z",
-        "expires_at": "2026-12-07T13:24:36.583Z",
-        "status": "reserved"
+        "execution_id": "audit-20261207-0905-b8e1a9d2",
+        "reserved_at": "2026-12-07T12:05:00.000Z",
+        "expires_at": "2026-12-07T14:05:00.000Z",
+        "status": "reserved",
+        "previous_lease": {
+          "execution_id": "audit-20261207-0824-f2a93c8d",
+          "reserved_at": "2026-12-07T11:24:36.583Z",
+          "expires_at": "2026-12-07T13:24:36.583Z",
+          "status": "reserved"
+        },
+        "takeover_reason": "Confirmação explícita do responsável pelo projeto de que não há agente trabalhando nestas aulas."
       },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-0903-4c71af29",
@@ -5392,6 +5413,30 @@
         "execution_id": "audit-20261207-0903-4c71af29",
         "reserved_at": "2026-12-07T12:03:00Z",
         "expires_at": "2026-12-07T14:03:00Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-16": {
+        "execution_id": "audit-20261207-0905-b8e1a9d2",
+        "reserved_at": "2026-12-07T12:05:00.000Z",
+        "expires_at": "2026-12-07T14:05:00.000Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-18": {
+        "execution_id": "audit-20261207-0905-b8e1a9d2",
+        "reserved_at": "2026-12-07T12:05:00.000Z",
+        "expires_at": "2026-12-07T14:05:00.000Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-19": {
+        "execution_id": "audit-20261207-0905-b8e1a9d2",
+        "reserved_at": "2026-12-07T12:05:00.000Z",
+        "expires_at": "2026-12-07T14:05:00.000Z",
+        "status": "reserved"
+      },
+      "ima-2027-01-20": {
+        "execution_id": "audit-20261207-0905-b8e1a9d2",
+        "reserved_at": "2026-12-07T12:05:00.000Z",
+        "expires_at": "2026-12-07T14:05:00.000Z",
         "status": "reserved"
       }
     },
