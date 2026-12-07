@@ -85,6 +85,17 @@
               "paragraphs": [
                 "Distinguir limite assintótico e contagem exata: em 1.024 elementos, a busca binária clássica pode fazer 11 sondagens no pior caso, embora log₂(1.024)=10. Em vetor, acesso pelo índice custa O(1); em lista ligada, chegar ao meio pode custar O(n)."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Tempo e espaço auxiliar",
+              "paragraphs": [
+                "Big-O é limite superior assintótico; Ω é limite inferior; Θ é limite ajustado pelos dois lados. Dois laços consecutivos com n iterações custam Θ(n); dois laços aninhados com n iterações cada custam Θ(n²). Declare melhor, médio ou pior caso. Busca binária iterativa usa espaço auxiliar O(1), enquanto a recursiva usual usa O(log n). Ordenar antes de uma única busca pode custar mais que varrer o vetor."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "def busca_binaria(v, alvo):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = e + (d - e) // 2\n        if v[m] == alvo:\n            return m\n        if v[m] < alvo:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1\n\nassert busca_binaria([3,7,11,15,19,24,28,31],24) == 5\nassert busca_binaria([],24) == -1"
             }
           ],
           "legacy_source": {
@@ -191,6 +202,13 @@
               "paragraphs": [
                 "Em vetor dinâmico, inserir ao fim costuma custar O(1) amortizado; realocações isoladas custam O(n). Em lista ligada, inserir depois de nó já localizado pode custar O(1); localizar o nó pode custar O(n)."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Custo por operação",
+              "paragraphs": [
+                "Vetor: acesso posicional O(1), inserção no meio O(n). Lista ligada: acesso posicional O(n), inserção após nó já localizado O(1). Fila circular evita deslocar todos os itens a cada retirada. Fila de prioridade remove pela prioridade, não necessariamente pela chegada; árvores balanceadas permitem consultas por intervalo, ao contrário de tabelas hash comuns."
+              ]
             }
           ],
           "legacy_source": {
@@ -249,6 +267,17 @@
               "paragraphs": [
                 "A recursão linear que reduz n em uma unidade faz n+1 chamadas incluindo o caso-base n=0; sua pilha costuma crescer O(n). Uma implementação iterativa equivalente pode usar O(1) espaço auxiliar. Não suponha otimização de cauda."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Recursão e domínio",
+              "paragraphs": [
+                "Para somar de 1 a n, restrinja n a inteiro não negativo. A função recursiva faz n+1 chamadas; uma solução iterativa com acumulador usa espaço auxiliar O(1). Ambas percorrem n valores; a fórmula n(n+1)/2 evita percorrê-los sob aritmética de custo constante."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "def soma_iterativa(n):\n    if n < 0:\n        raise ValueError('n deve ser não negativo')\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n\nassert soma_iterativa(4) == 10"
             }
           ],
           "legacy_source": {
@@ -299,7 +328,7 @@
             },
             {
               "type": "tip",
-              "text": "Herança: 'é um'; associação: 'usa ou mantém vínculo'; composição UML: todo-parte com propriedade forte; encapsulamento: preserva regras de estado."
+              "text": "Herança: é um; associação: vínculo ou colaboração; composição: todo-parte com propriedade forte; encapsulamento: preserva invariantes."
             },
             {
               "type": "warning",
@@ -330,6 +359,13 @@
               "title": "Aprofundamento para a prova",
               "paragraphs": [
                 "Encapsulamento é mais que campos privados: um método setter sem validação pode permitir estado inválido. Composição UML exige propriedade forte; possuir uma referência não basta para concluir composição."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Abstração e relações UML",
+              "paragraphs": [
+                "Abstração seleciona características relevantes e omite detalhes desnecessários. Encapsulamento controla acesso e protege invariantes. Associação é vínculo estrutural; agregação compartilhada usa losango vazio junto ao todo e tem semântica fraca, dependente do modelo; composição usa losango preenchido junto ao todo, com propriedade forte e parte vinculada a no máximo um composto por vez. A destruição do composto destrói suas partes enquanto vinculadas. Dependência é uso, sem implicar propriedade. Pedido contém ItemPedido por composição, consulta Cliente por associação e usa um gateway por dependência."
               ]
             }
           ],
@@ -388,6 +424,17 @@
               "paragraphs": [
                 "Em Java, com métodos f(Object) e f(String), uma variável Object x = \"a\" seleciona f(Object) por sobrecarga. Se o método escolhido estiver sobrescrito no tipo concreto do receptor, a implementação é determinada em execução."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Regras de despacho em Java",
+              "paragraphs": [
+                "Sobrecarga usa assinaturas aplicáveis e tipos estáticos; sobrescrita de métodos de instância permite despacho dinâmico. Métodos static são ocultados, não sobrescritos polimorficamente; private não são herdados; final não podem ser sobrescritos."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "class Demo {\n    static class Animal { String falar() { return \"?\"; } }\n    static class Cao extends Animal {\n        @Override String falar() { return \"au\"; }\n    }\n    static String f(Object x) { return \"Object\"; }\n    static String f(String x) { return \"String\"; }\n    public static void main(String[] args) {\n        Animal a = new Cao();\n        Object x = \"texto\";\n        System.out.println(a.falar()); // au\n        System.out.println(f(x)); // Object\n    }\n}"
             }
           ],
           "legacy_source": {
@@ -474,6 +521,13 @@
               "paragraphs": [
                 "DIP não se confunde com injeção de dependência: DIP orienta dependências para abstrações; injeção é uma técnica de fornecer colaboradores. LSP exige preservar o contrato observável, inclusive pré e pós-condições."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Diagnóstico SOLID",
+              "paragraphs": [
+                "SRP separa responsabilidades que mudam por razões distintas; OCP incorpora novas estratégias sem reescrever regras estáveis; LSP preserva contratos de comportamento; ISP evita impor operações não utilizadas aos clientes; DIP orienta dependências para abstrações. Injeção de dependência é técnica, não sinônimo de DIP."
+              ]
             }
           ],
           "legacy_source": {
@@ -509,7 +563,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 12 questões (autorais e adaptadas)",
+      "label": "Questionário diário — 16 questões (autorais e adaptadas)",
       "href": "questoes-ima-2026-11-24.html"
     },
     {

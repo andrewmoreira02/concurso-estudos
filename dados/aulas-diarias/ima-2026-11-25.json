@@ -68,6 +68,17 @@
               "paragraphs": [
                 "Cardinalidade mínima e máxima são distintas: 0..N significa que um cliente pode ter nenhum ou muitos pedidos; a FK NOT NULL no pedido exige um cliente para cada pedido. UNIQUE na FK restringiria a relação a no máximo um pedido por cliente."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Três níveis da modelagem",
+              "paragraphs": [
+                "Conceitual: entidades e relações do negócio, independente do SGBD. Lógico: tabelas, chaves e dependências. Físico: tipos concretos, índices e organização de armazenamento."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "CREATE TABLE cliente (id integer PRIMARY KEY, nome text NOT NULL);\nCREATE TABLE pedido (\n  id integer PRIMARY KEY,\n  cliente_id integer NOT NULL REFERENCES cliente(id),\n  status text NOT NULL\n);"
             }
           ],
           "legacy_source": {
@@ -126,6 +137,13 @@
               "paragraphs": [
                 "Em SQL, UNKNOWN não passa no WHERE, mas uma restrição CHECK aceita UNKNOWN em SGBDs usuais. Exemplo: CHECK (saldo >= 0) não impede saldo NULL; para obrigar preenchimento, combine NOT NULL. Uma PK composta torna não nulos todos os componentes."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Integridade e ações referenciais",
+              "paragraphs": [
+                "Entidade: PK única e não nula. Referencial: FK não nula deve apontar para chave existente. Domínio: tipo e CHECK limitam valores. ON DELETE CASCADE exclui dependentes; SET NULL exige coluna que aceite NULL; RESTRICT/NO ACTION impedem remoção incompatível conforme suas regras de verificação. Em PostgreSQL UNIQUE normalmente admite múltiplos NULL; UNIQUE NULLS NOT DISTINCT permite tratá-los como iguais."
+              ]
             }
           ],
           "legacy_source": {
@@ -153,7 +171,7 @@
               "type": "example",
               "situation": "Normalizar uma tabela de itens de pedidos com chave composta.",
               "steps": [
-                "Considere PedidoItem(pedido_id, produto_id, nome_produto, quantidade, nome_cliente), com chave (pedido_id, produto_id).",
+                "Considere PedidoItem(pedido_id, produto_id, cliente_id, nome_produto, quantidade, nome_cliente), com chave (pedido_id, produto_id).",
                 "nome_produto depende apenas de produto_id, logo causa dependência parcial: crie tabela Produto.",
                 "nome_cliente depende de cliente_id associado ao pedido, não de cada item: crie Cliente e guarde a referência em Pedido.",
                 "O modelo resultante Cliente, Pedido, Produto e ItemPedido reduz atualização duplicada. Alterar o nome de um produto requer mudar uma linha em Produto."
@@ -205,6 +223,13 @@
               "title": "Aprofundamento para a prova",
               "paragraphs": [
                 "3FN, formalmente: para toda dependência funcional não trivial X→A, X é superchave ou A é atributo primo (pertence a alguma chave candidata). O caso típico de prova é pedido→cliente→nome_cliente; separar Cliente reduz dependência transitiva."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Dependências funcionais explícitas",
+              "paragraphs": [
+                "Em R(pedido_id, produto_id, cliente_id, nome_cliente, nome_produto, quantidade), chave candidata (pedido_id, produto_id), suponha: pedido_id → cliente_id; cliente_id → nome_cliente; produto_id → nome_produto; (pedido_id, produto_id) → quantidade. As dependências de parte da chave violam 2FN. Na tabela Pedido(pedido_id, cliente_id, nome_cliente), pedido_id → cliente_id → nome_cliente viola 3FN. Decomponha em Cliente(cliente_id,nome_cliente), Pedido(pedido_id,cliente_id), Produto(produto_id,nome_produto) e ItemPedido(pedido_id,produto_id,quantidade). A junção pelas chaves reconstitui os dados sob essas hipóteses."
               ]
             }
           ],
@@ -293,6 +318,17 @@
               "paragraphs": [
                 "COUNT(*) inclui linhas com valores nulos, COUNT(coluna) exclui nulos, COUNT(DISTINCT coluna) conta valores distintos não nulos. WHERE filtra antes de agregar; HAVING pode usar agregações. Não presuma ordem sem ORDER BY."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Consulta SQL completa",
+              "paragraphs": [
+                "O WHERE seleciona linhas do cliente 7; HAVING seleciona grupos que contêm ao menos duas ordens. A ordenação não altera quais grupos são selecionados."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "SELECT status, COUNT(*) AS total\nFROM pedido\nWHERE cliente_id = 7\nGROUP BY status\nHAVING COUNT(*) >= 2\nORDER BY total DESC, status;"
             }
           ],
           "legacy_source": {
@@ -424,6 +460,17 @@
               "paragraphs": [
                 "LEFT JOIN preserva linhas sem correspondência, mas uma condição sobre a tabela direita em WHERE pode eliminá-las. Para manter clientes sem pedidos aprovados, coloque o filtro de status na condição ON da junção."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "JOIN com contagem de linhas reais",
+              "paragraphs": [
+                "Para listar clientes sem pedido aprovado, filtre o status em ON. COUNT(p.id) conta apenas pedidos correspondentes pois p.id é chave primária não nula."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "SELECT c.id, c.nome, COUNT(p.id) AS aprovados\nFROM cliente AS c\nLEFT JOIN pedido AS p\n  ON p.cliente_id = c.id AND p.status = 'aprovado'\nGROUP BY c.id, c.nome\nORDER BY c.id;"
             }
           ],
           "legacy_source": {
@@ -504,6 +551,43 @@
               "paragraphs": [
                 "Durabilidade: em SGBDs com WAL, registros de alteração são persistidos antes das páginas de dados correspondentes; recuperação refaz alterações confirmadas conforme a configuração de persistência. Isolamento trata visibilidade e concorrência, não substitui mecanismos de recuperação."
               ]
+            },
+            {
+              "type": "table",
+              "title": "Anomalias de concorrência",
+              "headers": [
+                "Anomalia",
+                "Situação"
+              ],
+              "rows": [
+                [
+                  "Leitura suja",
+                  "T2 lê alteração ainda não confirmada por T1."
+                ],
+                [
+                  "Leitura não repetível",
+                  "T2 relê a mesma linha e encontra alteração confirmada por T1."
+                ],
+                [
+                  "Fantasma",
+                  "T2 repete consulta por condição e muda o conjunto de linhas."
+                ],
+                [
+                  "Atualização perdida",
+                  "Duas transações calculam a partir do mesmo valor e uma sobrescreve a alteração da outra."
+                ]
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Isolamento e transferência",
+              "paragraphs": [
+                "Em PostgreSQL, READ COMMITTED impede leitura suja; REPEATABLE READ evita também leituras não repetíveis e fantasmas nessa implementação; SERIALIZABLE protege contra anomalias de serialização e pode exigir nova tentativa. Um débito deve ser condicionado à disponibilidade do saldo; a aplicação deve verificar se exatamente uma linha foi alterada e abortar em caso contrário, antes de creditar."
+              ]
+            },
+            {
+              "type": "code",
+              "code": "BEGIN;\nUPDATE conta SET saldo = saldo - 30\nWHERE id = 1 AND saldo >= 30;\n-- Se nenhuma linha foi alterada, ROLLBACK e interromper.\nUPDATE conta SET saldo = saldo + 30 WHERE id = 2;\n-- Se o destino não existe, ROLLBACK e interromper.\nCOMMIT;"
             }
           ],
           "legacy_source": {
@@ -539,7 +623,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 12 questões (autorais e adaptadas)",
+      "label": "Questionário diário — 16 questões (autorais e adaptadas)",
       "href": "questoes-ima-2026-11-25.html"
     },
     {
