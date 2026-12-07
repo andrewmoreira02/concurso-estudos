@@ -124,7 +124,7 @@ async function load(){
  config=calendar;return bank;
 }
 function questionElement(q,index){
- const f=el('fieldset');f.dataset.ceQuestion=q.id;f.dataset.correct=q.correct;f.dataset.ceSubject=q.subject;
+ const f=el('fieldset');f.dataset.ceQuestion=q.id;f.dataset.correct=q.correct;f.dataset.ceSubject=q.subject;if(q.annulled===true)f.dataset.annulled='true';
  const adapted=q.kind==='adaptada';
  const legend=el('legend','Questão '+(index+1)+' · '+(subjects[q.subject]||q.subject)+' — '+q.prompt);
  f.append(legend);
@@ -150,11 +150,11 @@ function questionElement(q,index){
  }else f.append(el('p','Questão autoral de reserva, com enunciado e alternativas completos.'));
  for(const k of q.generated?Object.keys(q.options).sort():adapted?['a','b','c','d','e']:['a','b','c','d']){
    const label=el('label');
-   const input=document.createElement('input');input.type='radio';input.name=q.id;input.value=k;input.required=true;
+   const input=document.createElement('input');input.type='radio';input.name=q.id;input.value=k;input.required=q.annulled!==true;input.disabled=q.annulled===true;
    label.append(input,el('span',k.toUpperCase()+'. '+q.options[k]));f.append(label);
  }
  const note=el('p',q.explanation);note.hidden=true;note.dataset.ceExplanation='';f.append(note);
- const wrong=el('p','Alternativas incorretas: '+q.whyWrong);
+ const wrong=el('p','Alternativas incorretas: '+(q.whyWrong||''));
  wrong.hidden=true;wrong.dataset.ceDistractors='';f.append(wrong);
  return f;
 }
@@ -281,7 +281,7 @@ function logs(){
  const v=parse(LOG_KEY,[]);
  return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&/^session-\d+-[a-z0-9]+$/.test(x.id||'')&&
  typeof x.exam==='string'&&subjects[x.subject]&&typeof x.topic==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')&&
- Number.isInteger(x.valid)&&x.valid>=1&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<=x.valid):[];
+ Number.isInteger(x.valid)&&x.valid>=0&&(x.valid>0||x.annulled>0)&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<=x.valid):[];
 }
 function getTasks(){
  const intervals=Array.isArray(config?.review_policy?.interval_days)?config.review_policy.interval_days:[1,3,7];
@@ -289,7 +289,7 @@ function getTasks(){
  const tasks=[];
  for(const s of logs()){
    if(s.valid<=s.correct)continue;
-   for(const days of intervals){
+   for(const days of new Set(intervals)){
      if(!Number.isInteger(days)||days<1||days>90)continue;
      const iso=addDays(s.date,days),id=s.id+'-'+days;
      tasks.push({id,date:iso,offset:days,session:s,finished:done[id]===true});
@@ -345,7 +345,7 @@ function renderTasks(){
  }
  for(const task of tasks.slice(0,120)){
    const card=el('article','', 'ce-auto-review-item');
-   const headline=el('h3',task.session.topic);card.append(headline);
+   const headline=el('h3',(config.exams?.[task.session.exam]?.name||task.session.exam)+' · '+task.session.topic);card.append(headline);
    const state=task.finished?'Realizada com novo quiz':task.date<today()?'Vencida':task.date===today()?'Revisar hoje':'Prevista';
    card.append(el('p',state+' · '+task.date.split('-').reverse().join('/')+' · '+task.offset+' dia(s) após '+task.session.date.split('-').reverse().join('/')+' · '+(task.session.valid-task.session.correct)+' erro(s) no registro original.'));
    if(!task.finished){

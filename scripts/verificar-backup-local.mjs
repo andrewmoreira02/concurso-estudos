@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const s=readFileSync(new URL('../assets/site.js',import.meta.url),'utf8');
+const raw=s.slice(s.indexOf('  function validSession('),s.indexOf('  const PORTUGUESE_KEY'))+s.slice(s.indexOf('  function extraLocalValid('),s.indexOf('  function backup()'))+';({validateNewData,validateExtraLocal,applyStorageTransaction})';
+const {validateNewData,validateExtraLocal,applyStorageTransaction}=runInNewContext(raw,{});
+const item={id:'session-12345-abcdef',exam:'ima',subject:'ti',topic:'Sintético',date:'2026-12-07',valid:2,correct:1,annulled:0,kind:'nao-classificado',source:'Teste'};
+const ann={...item,id:'session-12346-abcdef',subject:'rlm',valid:0,correct:0,annulled:1};
+for(const days of [1,3,5,7,90])assert.doesNotThrow(()=>validateNewData({planDone:{},available:[],questionLogs:[item,ann],reviewDone:{[item.id+'-'+days]:true}}));
+assert.throws(()=>validateNewData({planDone:{},available:[],questionLogs:[item],reviewDone:{[item.id+'-91']:true}}));
+assert.doesNotThrow(()=>validateExtraLocal({'ce_next_read_v1:aula-sintetica':'false','ce_available_minutes_v1':120,'ce_curriculum_pace_reading_observations_v2:ima':{signature:'synthetic',observations:[{date:'2026-12-07',count:15}]}}));
+assert.throws(()=>validateExtraLocal({'ce_private_sync_pair_v1':'forbidden'}));
+const map=new Map([['a','original']]);const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>{if(k==='fail')throw Error('synthetic quota');map.set(k,v);},removeItem:k=>map.delete(k)};
+assert.throws(()=>applyStorageTransaction(new Map([['a','changed'],['b','new'],['fail','x']]),storage));assert.equal(map.get('a'),'original');assert.equal(map.has('b'),false);applyStorageTransaction(new Map([['a','new']]),storage);assert.equal(map.get('a'),'new');console.log('Backup: anulação, intervalos 1–90, extensões permitidas e rollback sintético aprovados.');

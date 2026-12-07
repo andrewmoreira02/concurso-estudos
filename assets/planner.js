@@ -33,7 +33,7 @@ function validLog(x){
  (typeof x.exam==='string'&&/^[a-z][a-z0-9_-]{1,39}$/.test(x.exam))&&SUBJECTS[x.subject]&&
  typeof x.topic==='string'&&x.topic.trim().length>=2&&x.topic.length<=100&&
  DATE_RE.test(x.date)&&!Number.isNaN(utcDate(x.date).getTime())&&x.date<=TODAY&&
- Number.isInteger(x.valid)&&x.valid>=1&&x.valid<=500&&
+ Number.isInteger(x.valid)&&x.valid>=0&&x.valid<=500&&(x.valid>0||x.annulled>0)&&
  Number.isInteger(x.correct)&&x.correct>=0&&x.correct<=x.valid&&
  Number.isInteger(x.annulled)&&x.annulled>=0&&x.annulled<=500;
 }
@@ -126,6 +126,14 @@ function initPlanning(){
    attach(label,elem('span',{},name),checkbox);choices.append(label);
  });
  $('availabilityText').textContent=available.size?available.size+' dia(s) selecionado(s), registro local.':'Nenhum dia selecionado. Os dias de IMA são sugestões, não compromisso confirmado.';
+ const budgetLabel=elem('label',{},'Minutos disponíveis por dia selecionado (opcional): ');
+ const budget=elem('input',{type:'number',min:'15',max:'720',step:'15','aria-label':'Minutos disponíveis por dia'});
+ const savedBudget=read('ce_available_minutes_v1',null);if(Number.isInteger(savedBudget))budget.value=String(savedBudget);
+ budgetLabel.append(budget);choices.parentElement.append(budgetLabel);
+ const capacity=elem('p',{class:'note-small','role':'status'});choices.parentElement.append(capacity);
+ const reviewPanel=elem('section',{class:'panel','aria-label':'Revisões prioritárias na semana'});
+ reviewPanel.append(elem('h2',{},'Revisões prioritárias'));$('weekDays').parentElement.append(reviewPanel);
+ budget.addEventListener('change',()=>{const v=Number(budget.value);if(budget.value===''||!Number.isInteger(v)||v<15||v>720){if(budget.value!==''){capacity.textContent='Informe de 15 a 720 minutos.';return;}write('ce_available_minutes_v1',null);}else if(!write('ce_available_minutes_v1',v)){capacity.textContent='Falha ao salvar disponibilidade.';return;}render();});
  let week=weekStart(TODAY);
  const calendarDates=[...Object.keys(CONFIG.calendar.special),...CONFIG.calendar.cycles.flatMap(c=>[c.from,c.through])].sort();
  const firstScheduled=calendarDates[0],lastScheduled=calendarDates[calendarDates.length-1];
@@ -166,13 +174,21 @@ function initPlanning(){
       area.append(card);
    }
    $('activityCount').textContent=checked+'/'+total;
+   const minutes=read('ce_available_minutes_v1',null);capacity.textContent=Number.isInteger(minutes)?'Capacidade semanal informada: '+(minutes*available.size)+' min em '+available.size+' dia(s). Agenda é sugestão, não registro de estudo.':'Informe os minutos para comparar esforço e capacidade.';
+   reviewPanel.replaceChildren(elem('h2',{},'Revisões prioritárias'));
+   const exam=priorityFor(TODAY).exam;
+   const pending=reviewTasks().filter(t=>!t.done&&(!exam||t.session.exam===exam)&&t.date<=isoAdd(week,6)).sort((a,b)=>a.date.localeCompare(b.date)||b.errors-a.errors);
+   if(!pending.length)reviewPanel.append(elem('p',{class:'note-small'},'Nenhuma revisão pendente para este período.'));
+   else{const list=elem('ul',{});for(const t of pending){const row=elem('li',{},(t.date<TODAY?'Vencida · ':t.date===TODAY?'Hoje · ':'Prevista · ')+localDateLabel(t.date)+' · '+t.session.topic+' · '+t.errors+' erro(s)');list.append(row);}reviewPanel.append(list,link('Responder e concluir revisões','revisoes.html'));}
+
  }
  $('weekPrev').addEventListener('click',()=>{week=isoAdd(week,-7);render();});
  $('weekNext').addEventListener('click',()=>{week=isoAdd(week,7);render();});
  $('weekToday').addEventListener('click',()=>{week=weekStart(TODAY);render();});
  $('plannerStorage').textContent='✓ Marcações salvas somente neste navegador, quando permitido.';
  render();
- addEventListener('storage',e=>{if(Object.values(KEY).includes(e.key))render();});
+ addEventListener('storage',e=>{if(Object.values(KEY).includes(e.key)||e.key==='ce_available_minutes_v1')render();});
+ addEventListener('concurso:progress-change',render);
 }
 function stepsCount(key,max){
  if(key==='concurso_rlm_steps_v1'){

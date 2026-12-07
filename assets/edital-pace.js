@@ -93,7 +93,7 @@ function render(){
  if(!totalDays)detailPara("Previsão indisponível até configurar dias de estudo.");
  else{
  const remaining=availableBetween(date,dateAdd(target,1),days);
- if(remaining)detailPara("Ritmo necessário: "+((stats.total-stats.confirmed)/remaining).toFixed(2).replace(".",",")+" minutos de teoria estimada por dia disponível (aproximação).");
+ if(remaining){const needed=(stats.total-stats.confirmed)/remaining;detailPara("Ritmo necessário: "+needed.toFixed(2).replace(".",",")+" minutos de teoria estimada por dia disponível (aproximação).");const budget=read('ce_available_minutes_v1',null);if(Number.isInteger(budget)&&budget>=15&&budget<=720)detailPara(needed>budget?'Atenção: o esforço teórico estimado excede a capacidade diária informada; replaneje a meta ou a disponibilidade.':'O esforço teórico estimado cabe na capacidade informada; reserve tempo adicional para questões e revisões.');}
  else if(stats.confirmed<stats.total)detailPara("Prazo teórico esgotado ou sem dias disponíveis; replanejar.");
  const key="ce_curriculum_pace_reading_observations_v2:"+exam;
  const unitSignature=[...curriculum.units.values()].map(u=>[u.id,u.minutes,u.group]).sort((a,b)=>a[0].localeCompare(b[0]));

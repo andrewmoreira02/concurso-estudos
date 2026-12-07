@@ -119,14 +119,14 @@ function score(form){
    // A legenda original mantém a numeração entre blocos; a lista é o único
    // lugar que apresenta o número, sem repeti-lo no texto do feedback.
    const legendNumber=item.querySelector('legend')?.textContent?.trim().match(/^Questão\s+(\d+)\b/i);
-   feedback.push({number:legendNumber?Number(legendNumber[1]):idx+1,
+   feedback.push({id,number:legendNumber?Number(legendNumber[1]):idx+1,
      status:isAnnulled?'ANULADA':pass?'CORRETA':'INCORRETA',
      result:isAnnulled?'annulled':pass?'correct':'wrong',
      selected:selectedText,answer:isAnnulled?null:answerText,reason,
      distractors:isAnnulled?[]:distractorParagraphs(wrong)});
  }
  if(!valid){report(form,'Todas as questões foram anuladas; nenhuma sessão válida será criada.',true);return null;}
- return {meta,grouped:[...grouped.values()].filter(x=>x.valid>0),correct,valid,annulled,feedback};
+ return {meta,grouped:[...grouped.values()],correct,valid,annulled,feedback};
 }
 function persist(assessment,form){
  const existing=safeLogs();
@@ -134,7 +134,7 @@ function persist(assessment,form){
  const sessions=assessment.grouped.map((g,i)=>({
    id:'session-'+(now+i)+'-'+Math.random().toString(36).slice(2,8),
    date:DATE(),exam:assessment.meta.exam,subject:g.subject,
-   topic:assessment.meta.subject==='mixed'?assessment.meta.topic+' — '+SUBJECT_LABEL[g.subject]:assessment.meta.topic,
+   topic:assessment.meta.subject==='mixed'?(assessment.meta.topic+' — '+SUBJECT_LABEL[g.subject]).slice(0,100):assessment.meta.topic,
    valid:g.valid,correct:g.correct,annulled:g.annulled,kind:'nao-classificado',
    source:(form.dataset.source||'Questões autorais — material do site').slice(0,240),
    questionIds:g.questionIds,wrongQuestionIds:g.wrongQuestionIds,
@@ -157,6 +157,34 @@ function persist(assessment,form){
  form.dataset.ceSubmitted='true';
  return {ok:true,review:reviewSaved,sessions};
 }
+// Classificação é declaração voluntária por questão; nunca inferida do gabarito.
+function classifyError(sessionId,questionId,kind){
+ const allowed=['nao-classificado','conceitual','atencao','interpretacao','digitacao','outro'];
+ if(!allowed.includes(kind))return false;
+ const logs=safeLogs(),session=logs.find(s=>s.id===sessionId);
+ if(!session?.wrongQuestionIds?.includes(questionId))return false;
+ const previous=session.errorKinds&&typeof session.errorKinds==='object'&&!Array.isArray(session.errorKinds)?session.errorKinds:{};
+ session.errorKinds={...previous};
+ if(kind==='nao-classificado')delete session.errorKinds[questionId];else session.errorKinds[questionId]=kind;
+ try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));}catch{return false;}
+ dispatchEvent(new CustomEvent('concurso:progress-change'));return true;
+}
+function attachErrorClassification(form,details,sessions){
+ const items=form.querySelectorAll('[data-ce-feedback] .ce-quiz-feedback-list>li');
+ const options=[['nao-classificado','Não classificado'],['conceitual','Conceitual'],['atencao','Atenção'],['interpretacao','Interpretação'],['digitacao','Digitação'],['outro','Outro']];
+ details.forEach((d,i)=>{
+  if(d.result!=='wrong'||!items[i])return;
+  const session=sessions.find(s=>s.wrongQuestionIds.includes(d.id));if(!session)return;
+  const label=document.createElement('label');label.className='ce-quiz-error-classification';
+  label.style.cssText='display:block;margin-top:.5rem;max-width:100%;overflow-wrap:anywhere';
+  label.append(document.createTextNode('Tipo de erro (opcional): '));
+  const select=document.createElement('select');select.style.maxWidth='100%';
+  for(const [value,title] of options){const option=document.createElement('option');option.value=value;option.textContent=title;select.append(option);}
+  const status=document.createElement('span');status.setAttribute('role','status');
+  select.addEventListener('change',()=>{if(classifyError(session.id,d.id,select.value)){status.textContent=' Classificação salva.';}else{select.value=safeLogs().find(s=>s.id===session.id)?.errorKinds?.[d.id]||'nao-classificado';status.textContent=' Não foi possível salvar.';}});
+  label.append(select,status);items[i].append(label);
+ });
+}
 function recordQuiz(form){
  const assessment=score(form);
  if(!assessment)return false;
@@ -167,6 +195,7 @@ function recordQuiz(form){
    :head+'Falha ao salvar no navegador. Este resultado NÃO foi sincronizado; faça backup do seu progresso.';
  report(form,message,!saved.ok||!saved.review,assessment.feedback);
  if(saved.ok){
+   attachErrorClassification(form,assessment.feedback,saved.sessions);
    // A sincronização Supabase é chamada pelos eventos, sem transmitir dados ao GitHub.
    dispatchEvent(new CustomEvent('ce:practice-recorded',{detail:{
      exam:assessment.meta.exam,topic:assessment.meta.topic,reviewId:form.dataset.reviewId||null,

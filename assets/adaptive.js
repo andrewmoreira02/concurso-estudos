@@ -124,7 +124,7 @@ function getSessionLogs(){
  if(!Array.isArray(data))return [];
  return data.filter(x=>isRecord(x)&&typeof x.id==='string'&&/^session-\d+-[a-z0-9]+$/.test(x.id)&&
  typeof x.exam==='string'&&typeof x.topic==='string'&&x.topic.length>=2&&x.topic.length<=100&&
- /^\d{4}-\d{2}-\d{2}$/.test(x.date||'')&&Number.isInteger(x.valid)&&x.valid>=1&&
+ /^\d{4}-\d{2}-\d{2}$/.test(x.date||'')&&Number.isInteger(x.valid)&&x.valid>=0&&(x.valid>0||x.annulled>0)&&
  Number.isInteger(x.correct)&&x.correct>=0&&x.correct<=x.valid);
 }
 function nextDue(exam,today){
@@ -135,7 +135,7 @@ function nextDue(exam,today){
  for(const s of getSessionLogs()){
    if(exam&&s.exam!==exam)continue;
    if(s.correct>=s.valid)continue;
-   for(const offset of intervals){
+   for(const offset of new Set(intervals)){
      if(!Number.isInteger(offset)||offset<1||offset>90)continue;
      const date=new Date(s.date+'T12:00:00Z');
      if(!Number.isFinite(date.valueOf()))continue;
@@ -578,7 +578,8 @@ async function refresh(forceSync=false){
 function init(){
  createPanel();
  void refresh();
- // Atualização imediata local ao reabrir a aba; sem fingir manutenção editorial horária no navegador.
+ // Recalcula apenas a interface local; não substitui manutenção editorial.
+ setInterval(()=>{if(!document.hidden)void refresh();},60*60*1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
  addEventListener('concurso:read-change',()=>{void refresh();});
  addEventListener('concurso:progress-change',()=>{void refresh();});

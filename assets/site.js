@@ -156,7 +156,7 @@
       ['ti','portugues','rlm','legislacao','adm','atualidades'].includes(x.subject) &&
       typeof x.topic==='string' && x.topic.length>=2 && x.topic.length<=100 &&
       typeof x.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
-      Number.isInteger(x.valid) && x.valid>=1 && x.valid<=500 &&
+      Number.isInteger(x.valid) && x.valid>=0 && x.valid<=500 && (x.valid>0||x.annulled>0) &&
       Number.isInteger(x.correct) && x.correct>=0 && x.correct<=x.valid &&
       Number.isInteger(x.annulled) && x.annulled>=0 && x.annulled<=500 &&
       typeof x.kind==='string' && x.kind.length<=40 &&
@@ -175,8 +175,8 @@
     if(ids.size!==questionLogs.length)throw Error('IDs duplicados de questões');
     if(!reviewDone||typeof reviewDone!=='object'||Array.isArray(reviewDone)||
       !Object.entries(reviewDone).every(([k,v])=>{
-        const parts=k.match(/^(session-\d+-[a-z0-9]+)-(1|3|7)$/);
-        return parts && ids.has(parts[1]) && typeof v==='boolean';
+        const parts=k.match(/^(session-\d+-[a-z0-9]+)-([1-9]\d?)$/);
+        return parts && Number(parts[2])<=90 && ids.has(parts[1]) && typeof v==='boolean';
       }))throw Error('Fila de revisões inválida');
     return value;
   }
@@ -208,8 +208,31 @@
   }
   function cleanStudy(doc){
     if(!doc||doc.version!==1||!doc.confirmed||typeof doc.confirmed!=='object'||Array.isArray(doc.confirmed)||Object.keys(doc.confirmed).length>350)throw Error('Confirmações de estudo inválidas');
-    if(!Object.entries(doc.confirmed).every(([id,yes])=>/^(?:casan|ima):[a-z][a-z0-9-]{2,40}:(?:[1-9]|1\d|20)$/.test(id)&&typeof yes==='boolean'))throw Error('Módulos confirmados inválidos');
+    if(!Object.entries(doc.confirmed).every(([id,yes])=>/^[a-z][a-z0-9_-]{1,39}:[a-z][a-z0-9-]{2,40}:(?:[1-9]|1\d|20)$/.test(id)&&typeof yes==='boolean'))throw Error('Módulos confirmados inválidos');
     return {version:1,confirmed:{...doc.confirmed}};
+  }
+  // Extensão v8 preserva preferências de leitura e série de ritmo sem guardar credenciais.
+  function extraLocalValid(key,value){
+    if(/^ce_next_read_v1:[a-z][a-z0-9-]{2,40}$/.test(key))return value==='true'||value==='false';
+    if(key==='ce_available_minutes_v1')return Number.isInteger(value)&&value>=15&&value<=720;
+    if(/^ce_curriculum_pace_reading_observations_v2:[a-z][a-z0-9_-]{1,39}$/.test(key)){
+      return value&&typeof value.signature==='string'&&value.signature.length<=100000&&Array.isArray(value.observations)&&value.observations.length<=90&&value.observations.every(o=>o&&/^\d{4}-\d{2}-\d{2}$/.test(o.date)&&Number.isInteger(o.count)&&o.count>=0);
+    }
+    return false;
+  }
+  function readExtraLocal(){
+    const out={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k)continue;const raw=localStorage.getItem(k),v=k.startsWith('ce_next_read_v1:')?raw:safeParse(raw);if(extraLocalValid(k,v))out[k]=v;}return out;
+  }
+  function validateExtraLocal(value){
+    if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length>500||!Object.entries(value).every(([k,v])=>extraLocalValid(k,v)))throw Error('Preferências ou histórico local inválidos');
+    return value;
+  }
+  // localStorage não possui transações: restaura valores prévios se uma gravação falhar.
+  function applyStorageTransaction(writes,storage=localStorage){
+    const before=new Map();for(const k of writes.keys())before.set(k,storage.getItem(k));
+    const applied=[];
+    try{for(const [k,v] of writes){storage.setItem(k,v);applied.push(k);}}
+    catch(e){let rollback=true;for(const k of applied.reverse()){try{const old=before.get(k);if(old===null)storage.removeItem(k);else storage.setItem(k,old);}catch{rollback=false;}}throw Error(rollback?'gravação falhou; valores anteriores restaurados':'gravação e recuperação parcial falharam; preserve o backup e tente novamente');}
   }
   function backup() {
     const planDone=localJSON('ce_plan_done_v1',{});
@@ -220,7 +243,8 @@
     try{studyConfirmed=cleanStudy(localJSON('ce_study_confirmed_v1',studyConfirmed));}catch{}
     return {
       format:'concurso-estudos-progress',
-      version:7,
+      version:8,
+      extraLocal:readExtraLocal(),
       savedAt:new Date().toISOString(),
       rlm:{readSubsections:readSteps(),readModules:readModules()},
       engenharia:{readSubsections:readEngineeringSteps(),readChapters:readEngineeringChapters()},
@@ -267,10 +291,10 @@
         if (file.size>2097152) throw Error('arquivo acima de 2 MB');
         const data=safeParse(await file.text());
         if (!data || typeof data !== 'object') throw Error('JSON inválido');
-        let steps, modules, engSteps=null, engChapters=null, newSiteData=null, portugueseDoc=null, extraLessons=null, registered=null, studyConfirmed=null;
-        if(data.format==='concurso-estudos-progress' && [1,2,3,4,5,6,7].includes(data.version) && data.rlm && Array.isArray(data.rlm.readSubsections) && Array.isArray(data.rlm.readModules)){
+        let steps, modules, engSteps=null, engChapters=null, newSiteData=null, portugueseDoc=null, extraLessons=null, registered=null, studyConfirmed=null, extraLocal=null;
+        if(data.format==='concurso-estudos-progress' && [1,2,3,4,5,6,7,8].includes(data.version) && data.rlm && Array.isArray(data.rlm.readSubsections) && Array.isArray(data.rlm.readModules)){
           steps=data.rlm.readSubsections;modules=data.rlm.readModules;
-          if([2,3,4,5,6,7].includes(data.version)){
+          if([2,3,4,5,6,7,8].includes(data.version)){
             if(!data.engenharia || !Array.isArray(data.engenharia.readSubsections) || !Array.isArray(data.engenharia.readChapters))throw Error('Backup de Engenharia incompleto');
             engSteps=data.engenharia.readSubsections;engChapters=data.engenharia.readChapters;
             if(data.version>=3)newSiteData=validateNewData(data.site);
@@ -292,6 +316,7 @@
               registered=data.registration.ima;
             }
             if(data.version>=7)studyConfirmed=cleanStudy(data.studyConfirmed);
+            if(data.version>=8)extraLocal=validateExtraLocal(data.extraLocal);
           }
         } else if(['rlm-shared-progress','casan-rlm-progress'].includes(data.format) && Array.isArray(data.markedAsStudied)){
           steps=readSteps(); modules=[...new Set([...readModules(),...data.markedAsStudied])];
@@ -311,31 +336,34 @@
           ? new Set([...document.querySelectorAll('[data-lesson-step]')].map(n=>n.getAttribute('data-lesson-step'))) : null;
         if(validSteps && !steps.every(x=>validSteps.has(x))) throw Error('subseção não presente nesta aula');
         if(!confirm('Restaurar o backup e substituir o progresso atual deste navegador?'))return;
-        if(!storeSteps(steps)) throw Error('armazenamento indisponível');
-        try {
-          localStorage.setItem(MODULE_KEY,JSON.stringify([...new Set(modules)]));
+        const writes=new Map(),codes=cleanSteps(steps),previousRlm=safeParse(localStorage.getItem(NEW_STEP_KEY))||{};
+        writes.set(STEP_KEY,JSON.stringify(codes));
+        writes.set(NEW_STEP_KEY,JSON.stringify({...previousRlm,format:'concursos-rlm-leitura',version:3,documentId:'rlm-aula-completa-17nov',readSections:codes.map(code=>{const [m,n]=code.split('.');return 'm'+Number(m)+'-s'+Number(n);}),legacyModules:[...new Set(modules)],preferences:previousRlm.preferences||{markOnNext:false},lastSection:previousRlm.lastSection||'m6-s1',savedAt:new Date().toISOString(),interpretation:'Lido registra leitura declarada, não domínio.'}));
+        writes.set(LEGACY_MODULE_KEY,JSON.stringify([...new Set(modules)]));
+          writes.set(MODULE_KEY,JSON.stringify([...new Set(modules)]));
           if(engSteps!==null){
-            localStorage.setItem('concurso_eng_qualidade_steps_v1',JSON.stringify([...new Set(engSteps)]));
-            localStorage.setItem('casan1811_checked',JSON.stringify(Object.fromEntries(engChapters.map(k=>[k,true]))));
+            writes.set('concurso_eng_qualidade_steps_v1',JSON.stringify([...new Set(engSteps)]));
+            writes.set('casan1811_checked',JSON.stringify(Object.fromEntries(engChapters.map(k=>[k,true]))));
           }
           if(portugueseDoc){
             const {settings,...readOnly}=portugueseDoc;
-            localStorage.setItem(PORTUGUESE_KEY,JSON.stringify(readOnly));
-            if(settings)localStorage.setItem(PORTUGUESE_KEY+':settings',JSON.stringify(settings));
+            writes.set(PORTUGUESE_KEY,JSON.stringify(readOnly));
+            if(settings)writes.set(PORTUGUESE_KEY+':settings',JSON.stringify(settings));
           }
           if(extraLessons)for(const [slug,read] of Object.entries(extraLessons)){
             const key='ce_lesson_read_v1:'+slug,previous=safeParse(localStorage.getItem(key))||{};
-            localStorage.setItem(key,JSON.stringify({...previous,version:1,lesson:slug,read}));
+            writes.set(key,JSON.stringify({...previous,version:1,lesson:slug,read}));
           }
-          if(typeof registered==='boolean')localStorage.setItem('ce_registration_v1',JSON.stringify({ima:registered}));
-          if(studyConfirmed)localStorage.setItem('ce_study_confirmed_v1',JSON.stringify(studyConfirmed));
+          if(typeof registered==='boolean')writes.set('ce_registration_v1',JSON.stringify({ima:registered}));
+          if(studyConfirmed)writes.set('ce_study_confirmed_v1',JSON.stringify(studyConfirmed));
           if(newSiteData){
-            localStorage.setItem('ce_plan_done_v1',JSON.stringify(newSiteData.planDone));
-            localStorage.setItem('ce_available_days_v1',JSON.stringify(newSiteData.available));
-            localStorage.setItem('ce_question_logs_v1',JSON.stringify(newSiteData.questionLogs));
-            localStorage.setItem('ce_review_done_v1',JSON.stringify(newSiteData.reviewDone));
+            writes.set('ce_plan_done_v1',JSON.stringify(newSiteData.planDone));
+            writes.set('ce_available_days_v1',JSON.stringify(newSiteData.available));
+            writes.set('ce_question_logs_v1',JSON.stringify(newSiteData.questionLogs));
+            writes.set('ce_review_done_v1',JSON.stringify(newSiteData.reviewDone));
           }
-        } catch {throw Error('não foi possível salvar progresso');}
+        if(extraLocal)for(const [k,v] of Object.entries(extraLocal))writes.set(k,k.startsWith('ce_next_read_v1:')?v:JSON.stringify(v));
+        applyStorageTransaction(writes);
         setStatus('✓ Progresso restaurado. Atualizando…');
         location.reload();
       } catch(e) {setStatus('⚠ Não foi possível restaurar: '+e.message,true);}
