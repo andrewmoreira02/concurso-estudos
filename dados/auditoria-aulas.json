@@ -5363,7 +5363,14 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "global:integration": {
+        "execution_id": "syntax-test-retry-20261207-7c9f",
+        "reserved_at": "2026-12-07T12:51:22.496Z",
+        "expires_at": "2026-12-07T14:51:22.496Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-07": {
         "execution_id": "audit-20261207-0905-b8e1a9d2",
