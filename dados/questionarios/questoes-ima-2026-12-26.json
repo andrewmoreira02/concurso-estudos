@@ -24,7 +24,10 @@
         "e": "0,25h."
       },
       "kind": "autoral",
-      "id": "ima-d23-q1"
+      "id": "ima-d23-q1",
+      "section_ids": [
+        "d23-1-1"
+      ]
     },
     {
       "prompt": "3,2 hectares correspondem a quantos m²?",
@@ -44,7 +47,10 @@
         "e": "Escala inversa."
       },
       "kind": "autoral",
-      "id": "ima-d23-q2"
+      "id": "ima-d23-q2",
+      "section_ids": [
+        "d23-1-2"
+      ]
     },
     {
       "prompt": "Um reservatório de 1,5 m³ contém quantos litros?",
@@ -64,7 +70,10 @@
         "e": "Conversão invertida."
       },
       "kind": "autoral",
-      "id": "ima-d23-q3"
+      "id": "ima-d23-q3",
+      "section_ids": [
+        "d23-1-2"
+      ]
     },
     {
       "prompt": "Um triângulo tem base 12 m e altura perpendicular 5 m. Qual área?",
@@ -84,7 +93,10 @@
         "d": "Duplica produto."
       },
       "kind": "autoral",
-      "id": "ima-d23-q4"
+      "id": "ima-d23-q4",
+      "section_ids": [
+        "d23-2-2"
+      ]
     },
     {
       "id": "ima-audit-d23-1-v1",
@@ -104,7 +116,10 @@
         "b": "Não corresponde a 900/180.",
         "d": "18 é o valor em km/h.",
         "e": "300 está em m/min."
-      }
+      },
+      "section_ids": [
+        "d23-1-1"
+      ]
     },
     {
       "id": "ima-audit-d23-2-v1",
@@ -124,7 +139,10 @@
         "c": "Não corresponde ao volume.",
         "d": "Fator 100 incorreto.",
         "e": "É o volume em cm³, não em L."
-      }
+      },
+      "section_ids": [
+        "d23-1-2"
+      ]
     },
     {
       "id": "ima-audit-d23-3-v1",
@@ -144,7 +162,10 @@
         "b": "Fator incorreto.",
         "c": "Não usa o tempo informado.",
         "e": "Erro de conversão L/m³."
-      }
+      },
+      "section_ids": [
+        "d23-2-1"
+      ]
     },
     {
       "id": "ima-audit-d23-4-v1",
@@ -164,6 +185,153 @@
         "c": "Soma dimensões reais.",
         "d": "Não resulta de Pitágoras: os lados reais são 6 m e 8 m, e a área é 48 m².",
         "e": "Converte centímetros incorretamente."
+      },
+      "section_ids": [
+        "d23-2-2"
+      ]
+    },
+    {
+      "id": "ima-gerais-d23-9-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d23-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma tubulação tem 1,8 km e será ampliada em 750 m. Comprimento total em metros?",
+      "options": {
+        "a": "8250",
+        "b": "180750",
+        "c": "1875",
+        "d": "2550",
+        "e": "1800"
+      },
+      "correct": "d",
+      "explanation": "1800+750=2550.",
+      "distractors": {
+        "a": "Converteu 1,8 km incorretamente.",
+        "b": "Concatenou números.",
+        "c": "Tratou 750 como 75.",
+        "e": "Ignorou ampliação."
+      }
+    },
+    {
+      "id": "ima-gerais-d23-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d23-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma tarefa dura 1h35min e outra 2h50min. Duração total?",
+      "options": {
+        "a": "3h85min",
+        "b": "4h15min",
+        "c": "3h25min",
+        "d": "4h35min",
+        "e": "4h25min"
+      },
+      "correct": "e",
+      "explanation": "95+170=265 min=4h25min.",
+      "distractors": {
+        "a": "Não normalizou minutos.",
+        "b": "Erro na soma.",
+        "c": "Omitiu uma hora.",
+        "d": "Erro de 10 min."
+      }
+    },
+    {
+      "id": "ima-gerais-d23-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d23-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Converta 0,35 m² em cm².",
+      "options": {
+        "a": "3500",
+        "b": "35",
+        "c": "350",
+        "d": "35000",
+        "e": "0,0035"
+      },
+      "correct": "a",
+      "explanation": "Multiplique por 100²=10000.",
+      "distractors": {
+        "b": "Fator linear.",
+        "c": "Fator incorreto.",
+        "d": "Um zero a mais.",
+        "e": "Inverte escala."
+      }
+    },
+    {
+      "id": "ima-gerais-d23-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d23-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma caixa de 40 cm×30 cm×25 cm comporta quantos litros?",
+      "options": {
+        "a": "300",
+        "b": "30",
+        "c": "3",
+        "d": "30000",
+        "e": "95"
+      },
+      "correct": "b",
+      "explanation": "30000 cm³=30 L.",
+      "distractors": {
+        "a": "Conversão incorreta.",
+        "c": "Perde fator 10.",
+        "d": "Valor em cm³, não L.",
+        "e": "Soma dimensões."
+      }
+    },
+    {
+      "id": "ima-gerais-d23-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d23-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Círculo de raio 4 cm. Área e comprimento da circunferência?",
+      "options": {
+        "a": "8π cm² e 16π cm",
+        "b": "4π cm² e 8π cm",
+        "c": "16π cm² e 8π cm",
+        "d": "16π cm² e 16π cm",
+        "e": "8π cm² e 8π cm"
+      },
+      "correct": "c",
+      "explanation": "Área π×16; circunferência 2π×4.",
+      "distractors": {
+        "a": "Inverte fórmulas.",
+        "b": "Não eleva raio.",
+        "d": "Perímetro incorreto.",
+        "e": "Área incorreta."
+      }
+    },
+    {
+      "id": "ima-gerais-d23-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d23-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Cilindro de raio 3 m e altura 2 m. Volume?",
+      "options": {
+        "a": "6π m³",
+        "b": "12π m³",
+        "c": "9π m³",
+        "d": "18π m³",
+        "e": "36π m³"
+      },
+      "correct": "d",
+      "explanation": "π×3²×2=18π.",
+      "distractors": {
+        "a": "Não eleva raio.",
+        "b": "Usa cálculo de área lateral.",
+        "c": "Ignora altura.",
+        "e": "Duplica altura ou área."
       }
     }
   ]

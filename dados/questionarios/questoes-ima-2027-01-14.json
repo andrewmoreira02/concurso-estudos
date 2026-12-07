@@ -24,7 +24,10 @@
         "e": "Conjunção falsa."
       },
       "kind": "autoral",
-      "id": "ima-d38-q1"
+      "id": "ima-d38-q1",
+      "section_ids": [
+        "d38-1-1"
+      ]
     },
     {
       "prompt": "Qual caso torna p→q falsa?",
@@ -44,7 +47,10 @@
         "e": "Há uma única linha falsa."
       },
       "kind": "autoral",
-      "id": "ima-d38-q2"
+      "id": "ima-d38-q2",
+      "section_ids": [
+        "d38-1-2"
+      ]
     },
     {
       "prompt": "Negação de 'todos os documentos foram revisados':",
@@ -64,7 +70,10 @@
         "e": "Muda o predicado."
       },
       "kind": "autoral",
-      "id": "ima-d38-q3"
+      "id": "ima-d38-q3",
+      "section_ids": [
+        "d38-2-1"
+      ]
     },
     {
       "prompt": "De p→q e ¬q, conclui-se:",
@@ -84,7 +93,10 @@
         "d": "Inclui q."
       },
       "kind": "autoral",
-      "id": "ima-d38-q4"
+      "id": "ima-d38-q4",
+      "section_ids": [
+        "d38-2-2"
+      ]
     },
     {
       "id": "ima-audit-d38-1-v1",
@@ -104,7 +116,10 @@
         "c": "Pode ser falsa.",
         "d": "Falsa com valores diferentes.",
         "e": "Falsa quando ambas são falsas."
-      }
+      },
+      "section_ids": [
+        "d38-1-1"
+      ]
     },
     {
       "id": "ima-audit-d38-2-v1",
@@ -124,7 +139,10 @@
         "b": "Exige recíproca não informada.",
         "d": "É a inversa e não equivale.",
         "e": "Não traduz condição necessária."
-      }
+      },
+      "section_ids": [
+        "d38-1-2"
+      ]
     },
     {
       "id": "ima-audit-d38-3-v1",
@@ -144,7 +162,10 @@
         "b": "É a inversa.",
         "c": "Disjunção mais ampla que o caso falso.",
         "e": "Equivale à condicional original."
-      }
+      },
+      "section_ids": [
+        "d38-2-1"
+      ]
     },
     {
       "id": "ima-audit-d38-4-v1",
@@ -164,6 +185,225 @@
         "c": "Contraria q.",
         "d": "Com r e p verdadeiros, a expressão é falsa.",
         "e": "Contraria p."
+      },
+      "section_ids": [
+        "d38-2-2"
+      ]
+    },
+    {
+      "id": "ima-gerais-d38-9-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual enunciado é proposição determinada da lógica clássica?",
+      "options": {
+        "a": "Feche a porta!",
+        "b": "Qual é o prazo?",
+        "c": "x+2=5, sem atribuir x.",
+        "d": "7 é número par.",
+        "e": "Que alegria!"
+      },
+      "correct": "d",
+      "explanation": "É declarativa e falsa, mas possui valor lógico.",
+      "distractors": {
+        "a": "Ordem.",
+        "b": "Pergunta.",
+        "c": "Sentença aberta.",
+        "e": "Exclamação sem proposição definida."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Com p=V e q=V, os valores de p∨q, p⊕q e p↔q são:",
+      "options": {
+        "a": "F,V,V",
+        "b": "V,V,F",
+        "c": "F,F,V",
+        "d": "V,F,F",
+        "e": "V,F,V"
+      },
+      "correct": "e",
+      "explanation": "Inclusiva aceita ambos; exclusiva não; bicondicional aceita iguais.",
+      "distractors": {
+        "a": "Inclusiva é V.",
+        "b": "Exclusiva F e bicondicional V.",
+        "c": "Inclusiva é V.",
+        "d": "Bicondicional V."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Quantas linhas tem tabela-verdade com 3 proposições independentes?",
+      "options": {
+        "a": "8",
+        "b": "6",
+        "c": "9",
+        "d": "4",
+        "e": "16"
+      },
+      "correct": "a",
+      "explanation": "2³=8.",
+      "distractors": {
+        "b": "Multiplica 3 por 2.",
+        "c": "Eleva 3 ao quadrado.",
+        "d": "Apenas 2 proposições.",
+        "e": "Apenas 4 proposições."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "'O acesso é permitido se, e somente se, houver credencial válida.' A relação é:",
+      "options": {
+        "a": "Credencial é suficiente, mas não necessária.",
+        "b": "Credencial é necessária e suficiente para permissão, no modelo declarado.",
+        "c": "Credencial é necessária, mas não suficiente.",
+        "d": "Permissão implica credencial inválida.",
+        "e": "Não há relação lógica."
+      },
+      "correct": "b",
+      "explanation": "A bicondicional reúne ambas implicações.",
+      "distractors": {
+        "a": "Omite uma direção.",
+        "c": "Omite a outra direção.",
+        "d": "Inverte validade.",
+        "e": "Há equivalência explícita."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual é equivalente a ¬(p∨q)?",
+      "options": {
+        "a": "¬p∨¬q",
+        "b": "p∧q",
+        "c": "¬p∧¬q",
+        "d": "p∨¬q",
+        "e": "¬(p∧q)"
+      },
+      "correct": "c",
+      "explanation": "De Morgan troca disjunção por conjunção e nega ambos.",
+      "distractors": {
+        "a": "É negação de conjunção.",
+        "b": "Não nega termos.",
+        "d": "Nega só um.",
+        "e": "Outra relação."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual é equivalente a p→q?",
+      "options": {
+        "a": "p∧¬q",
+        "b": "q→p",
+        "c": "¬p∧q",
+        "d": "¬p∨q",
+        "e": "p∨q"
+      },
+      "correct": "d",
+      "explanation": "Condicional falsa só em p=V,q=F.",
+      "distractors": {
+        "a": "É a negação da condicional.",
+        "b": "Recíproca não equivalente.",
+        "c": "Verdade em condição restrita.",
+        "e": "Falsa em F,F, quando condicional é V."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-15-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Negação de 'Algum relatório foi aprovado':",
+      "options": {
+        "a": "Algum relatório não foi aprovado.",
+        "b": "Todos foram aprovados.",
+        "c": "Exatamente um foi aprovado.",
+        "d": "Nem todos foram aprovados.",
+        "e": "Nenhum relatório foi aprovado."
+      },
+      "correct": "e",
+      "explanation": "Negação do existencial é ausência de qualquer caso.",
+      "distractors": {
+        "a": "Pode coexistir com aprovação.",
+        "b": "Pode satisfazer original.",
+        "c": "Satisfaz original.",
+        "d": "Também pode coexistir."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-16-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "De p→q e q, concluir p é:",
+      "options": {
+        "a": "Inválido; p=F e q=V é contraexemplo.",
+        "b": "Modus ponens válido.",
+        "c": "Modus tollens válido.",
+        "d": "Silogismo disjuntivo válido.",
+        "e": "Válido porque a implicação é reversível."
+      },
+      "correct": "a",
+      "explanation": "Premissas verdadeiras com conclusão falsa invalidam argumento.",
+      "distractors": {
+        "b": "Falta p como premissa.",
+        "c": "Exigiria ¬q.",
+        "d": "Não há disjunção.",
+        "e": "Recíproca não garantida."
+      }
+    },
+    {
+      "id": "ima-gerais-d38-17-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d38-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "De p∨q e ¬p, qual conclusão é necessária?",
+      "options": {
+        "a": "¬q",
+        "b": "q",
+        "c": "p",
+        "d": "p∧q",
+        "e": "Não se pode concluir q"
+      },
+      "correct": "b",
+      "explanation": "Silogismo disjuntivo: se p é falsa, q deve ser verdadeira.",
+      "distractors": {
+        "a": "Tornaria ambas falsas.",
+        "c": "Contradiz premissa.",
+        "d": "Contradiz ¬p.",
+        "e": "q é necessária."
       }
     }
   ]

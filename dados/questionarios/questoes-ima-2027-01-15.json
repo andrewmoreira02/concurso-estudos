@@ -24,7 +24,10 @@
         "e": "Bruno é determinado."
       },
       "kind": "autoral",
-      "id": "ima-d39-q1"
+      "id": "ima-d39-q1",
+      "section_ids": [
+        "d39-1-1"
+      ]
     },
     {
       "prompt": "Todo A é B; nenhum B é C. Logo:",
@@ -44,7 +47,10 @@
         "e": "Não há equivalência."
       },
       "kind": "autoral",
-      "id": "ima-d39-q2"
+      "id": "ima-d39-q2",
+      "section_ids": [
+        "d39-1-2"
+      ]
     },
     {
       "prompt": "Considerando duas subsequências alternadas de progressões aritméticas, na sequência 3, 8, 6, 16, 9, 24, 12, o próximo termo é:",
@@ -64,7 +70,10 @@
         "e": "Não segue a regra."
       },
       "kind": "autoral",
-      "id": "ima-d39-q3"
+      "id": "ima-d39-q3",
+      "section_ids": [
+        "d39-2-1"
+      ]
     },
     {
       "prompt": "Entre 23h40 e 00h15 do dia seguinte decorrem:",
@@ -84,7 +93,10 @@
         "d": "Ignora a primeira parcela."
       },
       "kind": "autoral",
-      "id": "ima-d39-q4"
+      "id": "ima-d39-q4",
+      "section_ids": [
+        "d39-2-2"
+      ]
     },
     {
       "id": "ima-audit-d39-1-v1",
@@ -104,7 +116,10 @@
         "c": "Só na primeira ordem.",
         "d": "Só na segunda ordem.",
         "e": "C não antecede A nas ordens válidas."
-      }
+      },
+      "section_ids": [
+        "d39-1-1"
+      ]
     },
     {
       "id": "ima-audit-d39-2-v1",
@@ -124,7 +139,10 @@
         "b": "A pode conter elementos de C.",
         "d": "A interseção não é garantida.",
         "e": "A inclusão inversa não decorre."
-      }
+      },
+      "section_ids": [
+        "d39-1-2"
+      ]
     },
     {
       "id": "ima-audit-d39-3-v1",
@@ -144,7 +162,10 @@
         "b": "Segundo elemento.",
         "c": "Quarto elemento.",
         "e": "Ciclo e posição determinam a cor."
-      }
+      },
+      "section_ids": [
+        "d39-2-1"
+      ]
     },
     {
       "id": "ima-audit-d39-4-v1",
@@ -164,6 +185,153 @@
         "c": "Considera apenas a primeira etapa.",
         "d": "Considera apenas a segunda etapa.",
         "e": "Ignora o tempo de 3 h."
+      },
+      "section_ids": [
+        "d39-2-2"
+      ]
+    },
+    {
+      "id": "ima-gerais-d39-9-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d39-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Quatro atividades A,B,C,D ocorrem em posições distintas. A imediatamente antes de B; D é última; C não é primeira. Qual ordem?",
+      "options": {
+        "a": "C,A,B,D",
+        "b": "A,C,B,D",
+        "c": "B,A,C,D",
+        "d": "A,B,C,D",
+        "e": "A,B,D,C"
+      },
+      "correct": "d",
+      "explanation": "O bloco AB deve ocupar 1–2, pois C não pode ser primeira e D é última.",
+      "distractors": {
+        "a": "C primeira proibida.",
+        "b": "AB não adjacentes.",
+        "c": "A após B.",
+        "e": "D não é última."
+      }
+    },
+    {
+      "id": "ima-gerais-d39-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d39-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "A={triângulos}; B={polígonos}; C={círculos}. Qual classificação é correta?",
+      "options": {
+        "a": "B é subconjunto próprio de A.",
+        "b": "Todo polígono é triângulo.",
+        "c": "C é subconjunto de A.",
+        "d": "A e B são conjuntos disjuntos.",
+        "e": "A é subconjunto de B; C não pertence à classe dos polígonos."
+      },
+      "correct": "e",
+      "explanation": "Triângulos são polígonos e círculos não são polígonos.",
+      "distractors": {
+        "a": "Inverte inclusão.",
+        "b": "Há quadriláteros e outros.",
+        "c": "Círculos não são triângulos.",
+        "d": "A está contido em B."
+      }
+    },
+    {
+      "id": "ima-gerais-d39-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d39-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "A relação 'é irmão ou irmã de', considerando pessoas distintas da mesma família com os mesmos pais, é:",
+      "options": {
+        "a": "Simétrica; não reflexiva; não necessariamente transitiva no conjunto com exclusão de identidade.",
+        "b": "Reflexiva e assimétrica.",
+        "c": "Assimétrica e reflexiva.",
+        "d": "Sempre reflexiva e transitiva.",
+        "e": "Não pode ser simétrica."
+      },
+      "correct": "a",
+      "explanation": "A é irmão de B implica B de A; ninguém é irmão de si; A-B-A não implica A-A.",
+      "distractors": {
+        "b": "Não reflexiva nem assimétrica.",
+        "c": "É simétrica.",
+        "d": "A exclusão de identidade impede reflexividade.",
+        "e": "Vale nos dois sentidos."
+      }
+    },
+    {
+      "id": "ima-gerais-d39-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d39-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma rotina se repete a cada 4 dias e outra a cada 6. Se coincidem hoje, quando voltarão a coincidir pela primeira vez?",
+      "options": {
+        "a": "10 dias",
+        "b": "12 dias",
+        "c": "24 dias",
+        "d": "2 dias",
+        "e": "6 dias"
+      },
+      "correct": "b",
+      "explanation": "MMC(4,6)=12.",
+      "distractors": {
+        "a": "Somou períodos.",
+        "c": "Coincide, mas não é primeira.",
+        "d": "MDC, não MMC.",
+        "e": "Só uma rotina completa ciclo."
+      }
+    },
+    {
+      "id": "ima-gerais-d39-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d39-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Setas apontam norte, leste, sul, oeste e repetem. Posição 18 (primeira=norte)?",
+      "options": {
+        "a": "Norte",
+        "b": "Sul",
+        "c": "Leste",
+        "d": "Oeste",
+        "e": "Nordeste"
+      },
+      "correct": "c",
+      "explanation": "18≡2 módulo 4, segunda posição.",
+      "distractors": {
+        "a": "Primeira posição.",
+        "b": "Terceira posição.",
+        "d": "Quarta posição.",
+        "e": "Não faz parte do ciclo."
+      }
+    },
+    {
+      "id": "ima-gerais-d39-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d39-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Pessoa caminha 6 m a leste, 8 m ao norte e 6 m a oeste. Distância percorrida e deslocamento direto?",
+      "options": {
+        "a": "8 m e 20 m",
+        "b": "14 m e 14 m",
+        "c": "20 m e 10 m",
+        "d": "20 m e 8 m",
+        "e": "0 m e 8 m"
+      },
+      "correct": "d",
+      "explanation": "Percurso 6+8+6=20; componentes horizontais cancelam.",
+      "distractors": {
+        "a": "Inverte grandezas.",
+        "b": "Ignora retorno.",
+        "c": "Pitágoras desnecessário após cancelamento.",
+        "e": "Percurso não é zero."
       }
     }
   ]
