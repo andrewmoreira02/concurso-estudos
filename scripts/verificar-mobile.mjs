@@ -85,6 +85,32 @@ async function inspectOverflow(page){
   return {viewport:max,htmlWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,internals:failures,outside};
  });
 }
+// Captura por coordenadas de documento, sem redimensionar a viewport. O screenshot
+// de locator pode redimensionar temporariamente a viewport móvel para elementos altos,
+// disparando resize dos gráficos de RLM e impedindo a estabilidade da rolagem.
+// Preservar a geometria real e falhar explicitamente se não for possível capturar.
+async function captureComponent(page,session,el,path){
+ const rect=await el.evaluate(async n=>{
+  n.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  let prior=null;
+  for(let i=0;i<20;i++){
+   await new Promise(requestAnimationFrame);
+   const b=n.getBoundingClientRect();
+   const next={x:b.left+scrollX,y:b.top+scrollY,width:b.width,height:b.height,viewport:innerWidth};
+   if(prior&&Object.keys(next).every(k=>Math.abs(next[k]-prior[k])<.5))return next;
+   prior=next;
+  }
+  throw Error('Componente não estabilizou na viewport original');
+ });
+ const x=Math.floor(rect.x),y=Math.floor(rect.y),w=Math.ceil(rect.x+rect.width)-x,h=Math.ceil(rect.y+rect.height)-y;
+ if(x<0||y<0||w<1||h<1||x+w>rect.viewport+3)throw Error('Geometria de captura inválida: '+JSON.stringify(rect));
+ const shot=await session.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:true,clip:{x,y,width:w,height:h,scale:1}});
+ const png=Buffer.from(shot.data,'base64');
+ if(png.length<24||png.readUInt32BE(16)!==w||png.readUInt32BE(20)!==h)throw Error('PNG não corresponde à geometria solicitada: '+w+'×'+h);
+ const after=await el.evaluate(n=>{const b=n.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,width:b.width,height:b.height,viewport:innerWidth}});
+ if(Object.keys(rect).some(k=>Math.abs(rect[k]-after[k])>1))throw Error('Geometria alterada durante a captura');
+ writeFileSync(path,png);
+}
 let assertions = 0;
 function check(ok, message) { assertions++; if (!ok) errors.push(message); }
 try {
@@ -176,21 +202,29 @@ try {
       }
       results.push({file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims,accessibility});
 
-      // Capturas para conferência humana de conteúdo: cabeçalho em cinco larguras,
-      // tabelas/diagramas/código em 320 e 390 px. Não equivalem à inspeção feita.
+      // Capturas de página nas seis larguras; componentes em 320/390/1280.
+      // Não equivalem à inspeção manual. A navegação e axe são testados antes destas mudanças temporárias.
       const slug=file.replace(/[^a-z0-9-]+/gi,'_');
       if(capture)await page.screenshot({path:'artifacts/mobile/'+width+'-'+slug+'.png',animations:'disabled'});
       if(capture&&(width===320 || width===390 || width===1280)){
         const visual=page.locator('.ce-visual-example,.ce-visual,.ce-vd-mobile,.ce-mobile-table-cards,.diagram,.table-scroll,.tablewrap,.table-wrap,.nl-table-wrap,pre,.formula,.ce-formula-card,.ce-fraction-formula');
-        const count=await visual.count();
-        for(let i=0;i<count;i++){
-          const el=visual.nth(i);
-          if(!(await el.isVisible()))continue;
-          try{
-            await el.screenshot({path:'artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png',animations:'disabled'});
-          }catch(e){
-            errors.push(file+' '+width+'px: falha ao capturar elemento '+(i+1)+': '+String(e));
+        const handles=await visual.elementHandles();
+        const session=await page.context().newCDPSession(page);
+        const captureStyle=await page.addStyleTag({content:'html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}'});
+        try{
+          for(let i=0;i<handles.length;i++){
+            const el=handles[i];
+            if(!(await el.isVisible()))continue;
+            try{
+              await captureComponent(page,session,el,'artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png');
+            }catch(e){
+              errors.push(file+' '+width+'px: falha ao capturar elemento '+(i+1)+': '+String(e));
+            }
           }
+        }finally{
+          await captureStyle.evaluate(n=>n.remove());
+          await session.detach();
+          await Promise.all(handles.map(el=>el.dispose()));
         }
       }
 
