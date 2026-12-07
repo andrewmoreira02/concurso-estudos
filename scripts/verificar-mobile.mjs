@@ -84,6 +84,13 @@ async function inspectOverflow(page){
    if(st.display==='none'||st.visibility==='hidden'||rect.width<4||rect.height<4)continue;
    if(rect.left<-3||rect.right>max+3)outside.push({element:el.tagName.toLowerCase(),id:el.id,left:Math.round(rect.left),right:Math.round(rect.right),excerpt:(el.textContent||el.getAttribute('aria-label')||'').trim().slice(0,110)});
   }
+  // Texto SVG pode extrapolar o viewBox mesmo que a caixa externa caiba na tela.
+  for(const el of document.querySelectorAll('svg text')){
+   if(el.closest('[hidden]')||getComputedStyle(el).visibility==='hidden')continue;
+   const r=el.getBoundingClientRect(),s=el.ownerSVGElement?.getBoundingClientRect();
+   if(!s||!r.width||!r.height||!s.width||!s.height)continue;
+   if(r.left<s.left-1.5||r.right>s.right+1.5||r.top<s.top-1.5||r.bottom>s.bottom+1.5)outside.push({element:'svg text',svg:el.ownerSVGElement.id||el.ownerSVGElement.getAttribute('aria-label'),excerpt:el.textContent.trim().slice(0,110),reason:'rótulo fora do SVG',margin:[r.left-s.left,s.right-r.right,r.top-s.top,s.bottom-r.bottom]});
+  }
   return {viewport:max,htmlWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,internals:failures,outside};
  });
 }
@@ -208,6 +215,26 @@ let assertions = 0;
 function check(ok, message) { assertions++; if (!ok) errors.push(message); }
 try {
   for (const width of widths) {
+    // SVGs externos não expõem os nós de texto quando carregados como <img>.
+    // Renderizar localmente todos os arquivos do diretório didático, sem rede.
+    const svgPage=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+    try{
+      const folder='assets/diagramas';
+      for(const path of readdirSync(folder).filter(n=>n.endsWith('.svg')).sort()){
+        const raw=readFileSync(folder+'/'+path,'utf8').replace(/^\s*<\?xml[^?]*\?>/,'');
+        const available=Math.min(650,Math.max(200,width-120));
+        await svgPage.setContent('<!doctype html><html><head><style>html,body{margin:0;background:#102536}svg{display:block;width:'+available+'px;height:auto}</style></head><body>'+raw+'</body></html>');
+        const labels=await svgPage.evaluate(()=>{
+          const svg=document.querySelector('svg'),outer=svg.getBoundingClientRect();
+          return [...svg.querySelectorAll('text')].map(n=>{const r=n.getBoundingClientRect(),b=n.getBBox();return {text:n.textContent,x:b.x,right:b.x+b.width,inside:r.left>=outer.left-1.5&&r.right<=outer.right+1.5&&r.top>=outer.top-1.5&&r.bottom<=outer.bottom+1.5}});
+        });
+        check(labels.every(n=>n.inside),path+' rótulo fora do SVG em '+width+'px: '+JSON.stringify(labels.filter(n=>!n.inside)));
+        if(path==='casan-revisao-bpmn.svg'){
+          const valid=labels.find(n=>n.text==='válido'),invalid=labels.find(n=>n.text==='inválido');
+          check(!!valid&&!!invalid&&valid.x>79&&invalid.right<240,path+' rótulos sobrepostos aos fluxos de sequência');
+        }
+      }
+    }finally{await svgPage.close();}
     const page = await browser.newPage({
       viewport: { width, height: width>=1280?900:780 }, isMobile: width<1280, hasTouch: width<1280,
       deviceScaleFactor: 1,
