@@ -254,6 +254,54 @@
         "url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/ecb6e0a4-b549-4d1b-9bea-14df88669bbb.pdf",
         "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/411/anexos/81fb4b0d-d304-4a9a-b168-f8ada8d361c5.pdf"
       }
+    },
+    {
+      "id": "ima-d25-revisao-20261207-1",
+      "kind": "autoral",
+      "prompt": "Uma coluna saldo admite NULL e tem apenas CHECK (saldo >= 0). Em SQL padrão, qual afirmação é correta?",
+      "options": {
+        "a": "NULL viola necessariamente CHECK.",
+        "b": "CHECK substitui toda FK.",
+        "c": "Saldo negativo é permitido.",
+        "d": "NULL pode ser aceito: o predicado resulta UNKNOWN.",
+        "e": "A coluna passa a ser chave primária."
+      },
+      "correct": "d",
+      "explanation": "CHECK rejeita FALSE, mas UNKNOWN não viola a restrição. Acrescente NOT NULL se o preenchimento for obrigatório.",
+      "distractors": {
+        "a": "UNKNOWN não equivale a FALSE.",
+        "b": "CHECK e FK têm funções diferentes.",
+        "c": "Saldo negativo torna o predicado falso.",
+        "e": "PK exige declaração e unicidade."
+      },
+      "section_ids": [
+        "d25-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d25-revisao-20261207-2",
+      "kind": "autoral",
+      "prompt": "Uma tabela contém três linhas com x: 8, NULL e 8. Quais são COUNT(*), COUNT(x) e COUNT(DISTINCT x), respectivamente?",
+      "options": {
+        "a": "3, 2, 1.",
+        "b": "3, 3, 2.",
+        "c": "2, 2, 2.",
+        "d": "3, 2, 2.",
+        "e": "1, 1, 1."
+      },
+      "correct": "a",
+      "explanation": "COUNT(*) inclui três linhas, COUNT(x) inclui os dois valores não nulos e COUNT(DISTINCT x) conta um valor distinto.",
+      "distractors": {
+        "b": "COUNT(x) exclui NULL.",
+        "c": "COUNT(*) inclui a linha nula.",
+        "d": "Dois valores 8 são um valor distinto.",
+        "e": "Nem todas as contagens são de distintos."
+      },
+      "section_ids": [
+        "d25-2-1"
+      ],
+      "difficulty": "intermediária"
     }
   ]
 }

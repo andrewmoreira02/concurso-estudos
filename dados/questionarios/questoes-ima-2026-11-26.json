@@ -247,6 +247,54 @@
         "d": "Codificação não autentica token.",
         "e": "TLS não substitui a validação de audiência."
       }
+    },
+    {
+      "id": "ima-d26-revisao-20261207-1",
+      "kind": "autoral",
+      "prompt": "Uma aplicação utiliza cookie de sessão HttpOnly e Secure. Qual afirmação é correta?",
+      "options": {
+        "a": "HttpOnly impede envio do cookie.",
+        "b": "Secure impede todo CSRF.",
+        "c": "HttpOnly restringe leitura por scripts; Secure restringe envio a canal seguro, sem substituir defesa CSRF.",
+        "d": "Ambos criptografam o cookie.",
+        "e": "Ambos dispensam autorização."
+      },
+      "correct": "c",
+      "explanation": "HttpOnly restringe acesso por JavaScript; Secure restringe envio a canal seguro. CSRF exige medidas próprias, como token e SameSite.",
+      "distractors": {
+        "a": "O navegador continua enviando o cookie quando aplicável.",
+        "b": "HTTPS não comprova intenção.",
+        "d": "Atributos não criptografam o valor.",
+        "e": "Autorização por recurso continua necessária."
+      },
+      "section_ids": [
+        "d26-1-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d26-revisao-20261207-2",
+      "kind": "autoral",
+      "prompt": "Uma falha permite alteração indevida de dados de uma licença, sem divulgação ou interrupção do serviço. Qual propriedade da segurança é diretamente afetada?",
+      "options": {
+        "a": "Disponibilidade.",
+        "b": "Integridade.",
+        "c": "Confidencialidade.",
+        "d": "Compressão.",
+        "e": "Replicação."
+      },
+      "correct": "b",
+      "explanation": "Integridade protege correção e evita alterações indevidas.",
+      "distractors": {
+        "a": "O serviço continua disponível.",
+        "c": "Não houve divulgação descrita.",
+        "d": "Não é propriedade da tríade CIA.",
+        "e": "É uma técnica, não a propriedade diretamente afetada."
+      },
+      "section_ids": [
+        "d26-1-1"
+      ],
+      "difficulty": "intermediária"
     }
   ]
 }
