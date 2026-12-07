@@ -252,7 +252,10 @@
         "c": "Permanece competência suplementar nos limites constitucionais.",
         "d": "A incompatibilidade tem efeito constitucional.",
         "e": "Não há transferência automática de competência."
-      }
+      },
+      "section_ids": [
+        "d28-1-2"
+      ]
     },
     {
       "id": "ima-la-audit2-d28-2-v1",
@@ -272,7 +275,10 @@
         "b": "Cooperação não transfere automaticamente competência.",
         "d": "A medida não autoriza revogar licença de outro ente indistintamente.",
         "e": "A fiscalização comum não é eliminada."
-      }
+      },
+      "section_ids": [
+        "d28-1-3"
+      ]
     },
     {
       "id": "ima-d28-revisao-20261207-1",
@@ -321,6 +327,136 @@
         "d28-1-1"
       ],
       "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d28-aprofundamento-20261207-1",
+      "kind": "autoral",
+      "prompt": "Uma atividade será desenvolvida conjuntamente em Santa Catarina e Paraná, sem incidir exceção legal específica. Pela LC 140/2011, quem tem atribuição originária para licenciar?",
+      "options": {
+        "a": "Os dois estados, cada um emitindo sua licença.",
+        "b": "União, conforme art. 7º, XIV, e.",
+        "c": "Município de maior população.",
+        "d": "Estado onde fica a sede da empresa.",
+        "e": "CONAMA diretamente."
+      },
+      "correct": "b",
+      "explanation": "Localização ou desenvolvimento em dois ou mais estados é hipótese federal expressa.",
+      "distractors": {
+        "a": "A lei prevê ente único.",
+        "c": "População não define esse caso.",
+        "d": "Sede da empresa não resolve competência.",
+        "e": "CONAMA exerce funções normativas e deliberativas."
+      },
+      "section_ids": [
+        "d28-1-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d28-aprofundamento-20261207-2",
+      "kind": "autoral",
+      "prompt": "Uma atividade está em APA instituída pela União. Qual afirmação é correta sobre a competência licenciadora na LC 140/2011?",
+      "options": {
+        "a": "É sempre da União pelo ato de criação da APA.",
+        "b": "É sempre municipal.",
+        "c": "Deve-se aplicar os demais critérios indicados no art. 12, sem atribuição federal automática pela criação da APA.",
+        "d": "Exige licenças simultâneas de todos os entes.",
+        "e": "APA dispensa licenciamento em qualquer caso."
+      },
+      "correct": "c",
+      "explanation": "A lei excetua APAs do critério baseado no ente instituidor e remete às hipóteses do art. 12.",
+      "distractors": {
+        "a": "A exceção afasta essa presunção.",
+        "b": "Não há competência municipal automática.",
+        "d": "Licenciamento é atribuído a um ente.",
+        "e": "APA não é dispensa universal."
+      },
+      "section_ids": [
+        "d28-1-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d28-aprofundamento-20261207-3",
+      "kind": "autoral",
+      "prompt": "Associe a PNMA: I. Educação ambiental e participação comunitária. II. Definição de áreas prioritárias de ação governamental. III. Licenciamento e revisão de atividades poluidoras. Qual sequência de categorias está correta?",
+      "options": {
+        "a": "Objetivo, instrumento, princípio.",
+        "b": "Instrumento, princípio, objetivo.",
+        "c": "Princípio, instrumento, objetivo.",
+        "d": "Princípio, objetivo, instrumento.",
+        "e": "Objetivo, princípio, instrumento."
+      },
+      "correct": "d",
+      "explanation": "I é princípio do art. 2º, X; II é objetivo do art. 4º, II; III é instrumento do art. 9º, IV.",
+      "distractors": {
+        "a": "I não é classificado dessa forma.",
+        "b": "I não é instrumento e II não é princípio.",
+        "c": "II é objetivo e III instrumento.",
+        "e": "I é princípio e II objetivo."
+      },
+      "section_ids": [
+        "d28-2-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d28-aprofundamento-20261207-4",
+      "kind": "autoral",
+      "prompt": "Segundo os arts. 6º e 8º da Lei 6.938/1981, qual afirmação distingue corretamente a atuação do CONAMA e dos órgãos executores?",
+      "options": {
+        "a": "CONAMA é o órgão central executor de todas as licenças.",
+        "b": "CONAMA é órgão seccional estadual.",
+        "c": "IBAMA é órgão superior de assessoramento à Presidência.",
+        "d": "CONAMA e IBAMA formam uma hierarquia sobre todos os municípios.",
+        "e": "CONAMA delibera sobre normas e critérios dentro de sua competência; IBAMA e ICMBio exercem atribuições executoras federais."
+      },
+      "correct": "e",
+      "explanation": "CONAMA é consultivo e deliberativo; IBAMA e ICMBio são executores federais. A atribuição licenciadora depende da LC 140.",
+      "distractors": {
+        "a": "CONAMA não licencia universalmente.",
+        "b": "Não é órgão estadual.",
+        "c": "O órgão superior é o Conselho de Governo.",
+        "d": "O SISNAMA não estabelece essa hierarquia geral."
+      },
+      "section_ids": [
+        "d28-2-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d28-aprofundamento-20261207-5",
+      "kind": "adaptada",
+      "prompt": "Sobre os mecanismos da PNMA, julgue: I. A educação ambiental é princípio legal. II. Áreas prioritárias de ação governamental integram os objetivos. III. Padrões de qualidade e licenciamento integram os instrumentos. Quais afirmações são corretas?",
+      "options": {
+        "a": "I, II e III.",
+        "b": "I apenas.",
+        "c": "II apenas.",
+        "d": "II e III apenas.",
+        "e": "I e III apenas."
+      },
+      "correct": "a",
+      "explanation": "Os três itens correspondem aos arts. 2º, 4º e 9º da Lei 6.938/1981. A questão original 38 teve gabarito E; a adaptação possui gabarito próprio.",
+      "distractors": {
+        "b": "II e III também são corretas.",
+        "c": "I e III também são corretas.",
+        "d": "I também é correta.",
+        "e": "II também é correta."
+      },
+      "section_ids": [
+        "d28-2-3"
+      ],
+      "difficulty": "intermediária",
+      "source": {
+        "bank": "FURB",
+        "organ": "Câmara Municipal de Brusque",
+        "role": "Procurador",
+        "year": 2024,
+        "question": "Questão 38",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/124047/furb-2024-camara-de-brusque-sc-procurador-prova.pdf",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/373/anexos/f3871563-0a6f-4ae1-a3a9-73d697aea768.pdf",
+        "original_correct": "E"
+      }
     }
   ]
 }

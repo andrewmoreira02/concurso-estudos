@@ -228,7 +228,10 @@
         "b": "Competência não exclusiva pode ser delegada nos limites legais.",
         "d": "Instrução não exclusiva não integra necessariamente a vedação.",
         "e": "A lei admite delegação parcial nos requisitos do art. 12."
-      }
+      },
+      "section_ids": [
+        "d27-2-3"
+      ]
     },
     {
       "id": "ima-adm-audit2-d27-2-v1",
@@ -248,7 +251,10 @@
         "c": "Presunção é relativa; imperatividade não comprova fatos.",
         "d": "Ilegalidade enseja controle de legalidade, não simples revogação.",
         "e": "Publicação não sana automaticamente vício."
-      }
+      },
+      "section_ids": [
+        "d27-2-1"
+      ]
     },
     {
       "id": "ima-d27-revisao-20261207-1",
@@ -295,6 +301,136 @@
       },
       "section_ids": [
         "d27-1-3"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d27-aprofundamento-20261207-1",
+      "kind": "adaptada",
+      "prompt": "Um órgão precisa fornecer ao requerente seus próprios dados em um processo que contém também dados pessoais protegidos de terceiros. Qual conduta concilia transparência e proteção de dados, respeitadas as bases legais?",
+      "options": {
+        "a": "Fornecer os dados do requerente e ocultar as informações protegidas de terceiros quando cabível.",
+        "b": "Negar todo acesso porque existem dados de terceiros.",
+        "c": "Divulgar todo o processo sem análise porque publicidade é absoluta.",
+        "d": "Exigir consentimento de todos os participantes mesmo quando houver outra base legal.",
+        "e": "Entregar apenas certidão genérica, ignorando o direito de acesso."
+      },
+      "correct": "a",
+      "explanation": "Publicidade e acesso a informações convivem com proteção de dados pessoais. A questão original 59 teve gabarito A; esta é uma adaptação contextualizada.",
+      "distractors": {
+        "b": "É possível dar acesso parcial.",
+        "c": "Publicidade não é absoluta.",
+        "d": "Consentimento não é a única base legal.",
+        "e": "Certidão genérica não necessariamente atende ao pedido."
+      },
+      "section_ids": [
+        "d27-1-1"
+      ],
+      "difficulty": "intermediária",
+      "source": {
+        "bank": "FURB",
+        "organ": "Câmara Municipal de Brusque",
+        "role": "Analista de Tecnologia da Informação",
+        "year": 2024,
+        "question": "Questão 59",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/124054/furb-2024-camara-de-brusque-sc-analista-de-tecnologia-da-informacao-prova.pdf#page=17",
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/373/anexos/f3871563-0a6f-4ae1-a3a9-73d697aea768.pdf",
+        "original_correct": "A"
+      }
+    },
+    {
+      "id": "ima-d27-aprofundamento-20261207-2",
+      "kind": "autoral",
+      "prompt": "Uma autoridade aplica multa administrativa regularmente e pretende retirar dinheiro da conta do multado diretamente, sem via de cobrança legal. Qual atributo não autoriza por si essa medida?",
+      "options": {
+        "a": "Tipicidade",
+        "b": "Autoexecutoriedade",
+        "c": "Publicidade",
+        "d": "Desconcentração",
+        "e": "Presunção de inocência"
+      },
+      "correct": "b",
+      "explanation": "Autoexecutoriedade permite execução direta nas hipóteses admitidas, mas não autoriza cobrança forçada indiscriminada.",
+      "distractors": {
+        "a": "Tipicidade é adequação à figura legal.",
+        "c": "Publicidade trata de transparência.",
+        "d": "Desconcentração é organização de competências.",
+        "e": "Presunção de inocência não é o atributo examinado."
+      },
+      "section_ids": [
+        "d27-2-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d27-aprofundamento-20261207-3",
+      "kind": "autoral",
+      "prompt": "Uma autorização válida é retirada porque o beneficiário deixou de cumprir condição necessária à sua manutenção. Qual modalidade de extinção descreve o caso?",
+      "options": {
+        "a": "Revogação",
+        "b": "Caducidade",
+        "c": "Cassação",
+        "d": "Convalidação",
+        "e": "Anulação por vício originário necessariamente"
+      },
+      "correct": "c",
+      "explanation": "Cassação decorre do descumprimento superveniente de condição pelo beneficiário.",
+      "distractors": {
+        "a": "Revogação é decisão de mérito sobre ato válido.",
+        "b": "Caducidade decorre de norma superveniente.",
+        "d": "Convalidação sana vício.",
+        "e": "O caso não pressupõe vício originário."
+      },
+      "section_ids": [
+        "d27-2-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d27-aprofundamento-20261207-4",
+      "kind": "autoral",
+      "prompt": "Na Administração federal, um ato favorável de efeitos não contínuos foi praticado há seis anos, sem má-fé comprovada nem medida administrativa de impugnação no prazo. Segundo o art. 54 da Lei 9.784/1999, qual regra incide?",
+      "options": {
+        "a": "Revogação obrigatória por ilegalidade.",
+        "b": "Imprescritibilidade de toda anulação.",
+        "c": "Prazo de cinco anos contado sempre da descoberta.",
+        "d": "Decadência do direito administrativo de anular nas condições apresentadas.",
+        "e": "Convalidação judicial automática."
+      },
+      "correct": "d",
+      "explanation": "O art. 54 prevê cinco anos desde o ato favorável, salvo comprovada má-fé, respeitadas as regras legais.",
+      "distractors": {
+        "a": "Revogação não é anulação.",
+        "b": "A lei prevê decadência.",
+        "c": "Não é contagem geral a partir da descoberta.",
+        "e": "Decadência não é convalidação."
+      },
+      "section_ids": [
+        "d27-2-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d27-aprofundamento-20261207-5",
+      "kind": "autoral",
+      "prompt": "Em processo regido pela Lei 9.784/1999, o servidor responsável possui interesse direto no resultado. Qual providência é adequada?",
+      "options": {
+        "a": "Pode atuar se publicar a decisão.",
+        "b": "É mera suspeição sem necessidade de comunicação.",
+        "c": "Basta delegar a decisão final e conduzir toda a instrução.",
+        "d": "Somente se afasta mediante ordem judicial.",
+        "e": "Deve comunicar o impedimento à autoridade competente e abster-se de atuar."
+      },
+      "correct": "e",
+      "explanation": "Interesse direto ou indireto configura impedimento (arts. 18 e 19); a omissão em comunicar é falta grave.",
+      "distractors": {
+        "a": "Publicidade não sana impedimento.",
+        "b": "Não é mera suspeição.",
+        "c": "Não pode continuar atuando por conveniência.",
+        "d": "Não exige ordem judicial."
+      },
+      "section_ids": [
+        "d27-2-3"
       ],
       "difficulty": "intermediária"
     }

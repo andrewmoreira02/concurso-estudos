@@ -79,6 +79,13 @@
               "paragraphs": [
                 "Uma modelagem útil registra ativo, fluxo, fronteira, ameaça, impacto e controle. Exemplo: alteração não autorizada de licença ameaça integridade; indisponibilidade da API afeta disponibilidade; exposição de dados afeta confidencialidade. Transforme cada ameaça relevante em um requisito verificável."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Modelar e testar ameaças",
+              "paragraphs": [
+                "Use confidencialidade para exposição indevida, integridade para alteração não autorizada e disponibilidade para interrupção. STRIDE é um roteiro: falsificação de identidade, adulteração, repúdio, divulgação, negação de serviço e elevação de privilégio. Documente ativos, fronteiras e controles; confirme com testes negativos."
+              ]
             }
           ],
           "legacy_source": {
@@ -152,6 +159,39 @@
               "paragraphs": [
                 "Parametrização protege valores, não permite parametrizar livremente nomes de colunas ou operadores; para ordenação dinâmica, selecione identificadores de uma lista permitida. Para XSS em conteúdo textual, use APIs de texto; para HTML autorizado, use sanitizador apropriado. Validar entrada não dispensa proteção de saída."
               ]
+            },
+            {
+              "type": "table",
+              "title": "Tipos de XSS",
+              "headers": [
+                "Tipo",
+                "Como ocorre",
+                "Controle principal"
+              ],
+              "rows": [
+                [
+                  "Refletido",
+                  "Entrada retorna na resposta sem codificação.",
+                  "Codificação contextual."
+                ],
+                [
+                  "Armazenado",
+                  "Conteúdo persistido é exibido depois.",
+                  "Codificação na saída; sanitização se HTML for permitido."
+                ],
+                [
+                  "Baseado em DOM",
+                  "Código cliente injeta dado não confiável em destino perigoso.",
+                  "APIs seguras e validação de destinos."
+                ]
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Defesa em profundidade",
+              "paragraphs": [
+                "Validação restringe formato, tamanho e faixa; não substitui parametrização SQL nem codificação contextual. Sanitização remove construções não autorizadas do HTML quando é necessário aceitar marcação; não crie sanitizador próprio por simples troca de caracteres. CSP é camada adicional. OWASP Top 10:2025 classifica controle de acesso quebrado em A01 e injeção, incluindo SQLi/XSS, em A05. Memorize sempre a edição."
+              ]
             }
           ],
           "legacy_source": {
@@ -206,6 +246,13 @@
               "paragraphs": [
                 "HttpOnly não impede CSRF, pois o navegador continua enviando cookies. SameSite=Lax não protege toda situação; operações que alteram estado não devem usar GET. A origem confiável e o token antifalsificação precisam ser verificados pelo servidor quando aplicáveis."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Atributos de cookies",
+              "paragraphs": [
+                "SameSite=Strict restringe envio entre sites; Lax admite certos envios em navegação de nível superior com métodos seguros; None exige Secure nos navegadores modernos. Secure limita envio a HTTPS; HttpOnly dificulta leitura por scripts. Nenhum desses atributos isoladamente comprova a intenção do usuário. Token antifalsificação imprevisível deve ser validado no servidor e vinculado ao contexto; XSS na origem pode comprometer essa proteção."
+              ]
             }
           ],
           "legacy_source": {
@@ -251,7 +298,7 @@
             },
             {
               "type": "warning",
-              "text": "Não confunda 401 (não autenticado/credencial inadequada) com 403 (autenticado, mas sem permissão)."
+              "text": "401 indica ausência de credenciais de autenticação válidas; 403 indica recusa do servidor, inclusive por permissão insuficiente, e não pressupõe necessariamente autenticação prévia."
             },
             {
               "type": "example",
@@ -268,6 +315,13 @@
               "title": "Aprofundamento para a prova",
               "paragraphs": [
                 "RBAC atribui permissões por papel; ABAC avalia atributos do sujeito, do recurso e do contexto. Um fiscal pode ter papel de leitura, mas a política também deve restringir processos a sua unidade autorizada. A decisão é do servidor, não do botão oculto no cliente."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Semântica HTTP segundo RFC 9110",
+              "paragraphs": [
+                "401 indica ausência de credenciais de autenticação válidas e exige desafio WWW-Authenticate. 403 indica que o servidor compreendeu o pedido, mas recusa atendê-lo; pode ocorrer por credenciais insuficientes ou outros motivos e não pressupõe autenticação prévia. 404 pode ser escolhido para ocultar a existência de um recurso proibido."
               ]
             }
           ],
@@ -349,6 +403,39 @@
               "paragraphs": [
                 "Distinga access token (acesso autorizado a recursos), ID token OIDC (declarações sobre autenticação para o cliente) e refresh token (obtenção de novo access token). PKCE liga a troca do código à instância que iniciou o fluxo; não transforma um ID token em credencial de API."
               ]
+            },
+            {
+              "type": "table",
+              "title": "OAuth 2.0: fluxos e finalidade",
+              "headers": [
+                "Fluxo",
+                "Uso"
+              ],
+              "rows": [
+                [
+                  "Authorization Code + PKCE",
+                  "Acesso delegado com redirecionamento e proteção da troca do código."
+                ],
+                [
+                  "Client Credentials",
+                  "Cliente confidencial atua em seu nome ou segundo autorização previamente estabelecida."
+                ],
+                [
+                  "Refresh token",
+                  "Obter outro access token, quando permitido."
+                ],
+                [
+                  "Implicit / password grant",
+                  "Implícito é desaconselhado; password grant não deve ser usado segundo RFC 9700."
+                ]
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Identidade e delegação",
+              "paragraphs": [
+                "PKCE não autentica o usuário. OIDC acrescenta identidade e validações próprias do ID token, como emissor, audiência e nonce quando aplicável. O access token deve ser destinado ao servidor de recursos correto."
+              ]
             }
           ],
           "legacy_source": {
@@ -409,6 +496,13 @@
               "paragraphs": [
                 "A validação começa por regras locais confiáveis de algoritmo, chave e emissor, não por escolher o algoritmo indicado por um token não confiável. Confira audiência, tempo e tipo conforme perfil. Um JWT assinado não é prova de que qualquer operação esteja autorizada."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "JWT por perfil",
+              "paragraphs": [
+                "JWS utiliza assinatura digital ou MAC; JWE usa criptografia autenticada. A API verifica assinatura/MAC, chave confiável, algoritmo previamente permitido, emissor, audiência, expiração e demais regras do perfil. Decodificar não equivale a validar. Token expirado deve ser recusado conforme política, ainda que sua assinatura seja válida; autorização por objeto é verificada separadamente."
+              ]
             }
           ],
           "legacy_source": {
@@ -452,11 +546,19 @@
     {
       "label": "RFC 8725 — boas práticas JWT",
       "url": "https://www.rfc-editor.org/rfc/rfc8725"
+    },
+    {
+      "label": "RFC 9110 — semântica HTTP (401/403/404)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    {
+      "label": "OWASP Top 10:2025",
+      "url": "https://top10.owasp.org/2025/pt-BR/"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário — 12 questões (autorais e adaptadas)",
+      "label": "Questionário diário — 16 questões (autorais e adaptadas)",
       "href": "questoes-ima-2026-11-26.html"
     },
     {

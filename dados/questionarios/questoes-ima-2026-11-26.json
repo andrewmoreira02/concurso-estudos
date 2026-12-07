@@ -226,7 +226,10 @@
         "b": "Interface não é fronteira de segurança.",
         "c": "Conhecer identificador não confere permissão.",
         "e": "Dados declarados pelo cliente não bastam."
-      }
+      },
+      "section_ids": [
+        "d26-2-1"
+      ]
     },
     {
       "id": "ima-seg-audit2-d26-2-v1",
@@ -246,7 +249,10 @@
         "c": "Refresh token não é credencial genérica de recurso.",
         "d": "Codificação não autentica token.",
         "e": "TLS não substitui a validação de audiência."
-      }
+      },
+      "section_ids": [
+        "d26-2-2"
+      ]
     },
     {
       "id": "ima-d26-revisao-20261207-1",
@@ -293,6 +299,102 @@
       },
       "section_ids": [
         "d26-1-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d26-aprofundamento-20261207-1",
+      "kind": "autoral",
+      "prompt": "Uma aplicação guarda comentários no banco e os exibe como HTML sem tratamento em acessos posteriores. Qual classificação e defesa são adequadas?",
+      "options": {
+        "a": "XSS armazenado; codificação contextual ao exibir e sanitização quando HTML for permitido.",
+        "b": "XSS refletido; token CSRF como defesa exclusiva.",
+        "c": "SQL Injection; HttpOnly como defesa principal.",
+        "d": "XSS baseado em DOM necessariamente; índice no banco.",
+        "e": "CSRF; parametrizar apenas o comando INSERT."
+      },
+      "correct": "a",
+      "explanation": "O conteúdo persistido é entregue depois a outros acessos; o canal é XSS armazenado.",
+      "distractors": {
+        "b": "Refletido não exige persistência; token CSRF não é defesa de saída.",
+        "c": "HttpOnly não parametriza SQL.",
+        "d": "Persistência não prova que a origem do problema seja código DOM.",
+        "e": "INSERT parametrizado não codifica HTML."
+      },
+      "section_ids": [
+        "d26-1-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d26-aprofundamento-20261207-2",
+      "kind": "autoral",
+      "prompt": "Uma API recusa uma solicitação por política de acesso mesmo sem o usuário ter apresentado credenciais. Qual afirmação é compatível com a RFC 9110?",
+      "options": {
+        "a": "403 implica obrigatoriamente sessão válida.",
+        "b": "403 expressa recusa do servidor e não prova autenticação prévia.",
+        "c": "401 e 403 são intercambiáveis sem condições.",
+        "d": "403 obriga fornecer um token válido na resposta.",
+        "e": "404 nunca pode ocultar recurso proibido."
+      },
+      "correct": "b",
+      "explanation": "403 expressa recusa; credenciais insuficientes são um dos possíveis motivos, não condição universal.",
+      "distractors": {
+        "a": "A RFC não impõe sessão válida.",
+        "c": "401 indica ausência de credenciais válidas.",
+        "d": "403 não exige fornecer token.",
+        "e": "A RFC permite usar 404 para ocultar recurso."
+      },
+      "section_ids": [
+        "d26-2-1"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d26-aprofundamento-20261207-3",
+      "kind": "autoral",
+      "prompt": "Um serviço de processamento em segundo plano, sem usuário interativo, precisa acessar API em seu próprio nome. Qual concessão OAuth é mais apropriada?",
+      "options": {
+        "a": "Implicit",
+        "b": "Authorization Code sem redirecionamento de usuário necessariamente",
+        "c": "Client Credentials, se cliente confidencial e autorizado",
+        "d": "Password grant com senha de usuário compartilhada",
+        "e": "ID token usado diretamente como access token"
+      },
+      "correct": "c",
+      "explanation": "Client Credentials destina-se à atuação do cliente confidencial, não à autenticação de usuário final.",
+      "distractors": {
+        "a": "Implícito é desaconselhado.",
+        "b": "Authorization Code representa outro cenário.",
+        "d": "Password grant não deve ser usado.",
+        "e": "ID token não é autorização genérica da API."
+      },
+      "section_ids": [
+        "d26-2-2"
+      ],
+      "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d26-aprofundamento-20261207-4",
+      "kind": "autoral",
+      "prompt": "Um JWT compacto possui três partes, é assinado, tem audiência correta, mas está expirado conforme a política da API. Qual conclusão é correta?",
+      "options": {
+        "a": "É JWE e sempre confidencial.",
+        "b": "É válido porque a audiência está correta.",
+        "c": "Pode ser aceito após editar exp no payload.",
+        "d": "Assinatura não substitui a validação temporal; deve ser rejeitado.",
+        "e": "É suficiente substituir a assinatura por hash público."
+      },
+      "correct": "d",
+      "explanation": "JWS assinado não garante sigilo nem elimina a verificação de exp.",
+      "distractors": {
+        "a": "JWE compacto possui cinco partes.",
+        "b": "Audiência é apenas uma condição.",
+        "c": "Editar o payload invalida a proteção.",
+        "e": "Hash público não autentica origem."
+      },
+      "section_ids": [
+        "d26-2-3"
       ],
       "difficulty": "intermediária"
     }
