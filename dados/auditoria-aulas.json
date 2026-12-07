@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T11:43:00.000Z",
+  "updated_at": "2026-12-07T11:46:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -5369,12 +5369,6 @@
         "expires_at": "2026-12-07T13:24:36.583Z",
         "status": "reserved"
       },
-      "global:integration": {
-        "execution_id": "audit-20261207-0843-9e5c21f4",
-        "reserved_at": "2026-12-07T11:43:00.000Z",
-        "expires_at": "2026-12-07T13:43:00.000Z",
-        "status": "reserved"
-      },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-0845-6af3e8b1",
         "reserved_at": "2026-12-07T11:45:00Z",
@@ -6700,6 +6694,21 @@
         "questions_reviewed": 0,
         "lesson_blob": "bdf4bbdf0c1898ed53b5ee6223bbef7e7e57ac72",
         "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
+      },
+      "global:issue-3": {
+        "execution_id": "audit-20261207-0843-9e5c21f4",
+        "at": "2026-12-07T11:46:00Z",
+        "status": "publicado_no_repositorio_aguardando_validacao",
+        "commits": [
+          "69b685cb977996403ae666b42b3b5f3b0174ef47"
+        ],
+        "verified": [
+          "Atualização atômica sem force sobre HEAD; alteração exclusiva de assets/quiz.js e teste de prática automática; preservação de score, persistência e navegação."
+        ],
+        "pending": [
+          "Confirmar execução dos testes de regressão, mobile, geradores e deploy Pages; confirmar revisões comentadas legadas e explicações sem rótulo individual; não fechar Issue #3 antes de aceite."
+        ],
+        "next_action": "Consultar runs do commit, corrigir regressões se houver, verificar publicação e fechar issue apenas após aceite."
       }
     },
     "completed": {
