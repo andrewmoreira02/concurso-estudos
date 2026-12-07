@@ -27,6 +27,8 @@ const htmls=[...htmlFiles('.'),...htmlFiles('aulas',true)];
 const micros = JSON.parse(readFileSync('dados/microaulas-ima.json','utf8')).units || [];
 const pages = [...new Set([
  ...htmls,
+ 'aulas/microaula-ima.html?u=__invalida__',
+ 'aulas/questoes-micro-ima.html?u=__invalida__',
  ...micros.flatMap(unit=>[
   'aulas/microaula-ima.html?u='+encodeURIComponent(unit.id),
   'aulas/questoes-micro-ima.html?u='+encodeURIComponent(unit.id)
@@ -109,6 +111,18 @@ try {
         check(syntax.lang==='python'&&syntax.border==='0px'&&syntax.padding==='0px'&&syntax.outer!=='0px','Moldura de código inválida em '+width+'px');
         check(syntax.keyword==='def'&&syntax.fn==='busca_binaria'&&syntax.variable==='v'&&syntax.number==='0'&&syntax.colors.length>=4,'Destaque lexical ausente em '+width+'px');
       }
+      // Estado vazio e parâmetro inválido: nunca deixar carregamento infinito ou ações de estudo falsas.
+      if((filename==='aulas/microaula-ima.html'||filename==='aulas/questoes-micro-ima.html')&&(!query||query==='u=__invalida__')){
+        const isLesson=filename==='aulas/microaula-ima.html';
+        const status=page.locator(isLesson?'#microCount':'#practiceCount');
+        const stage=page.locator(isLesson?'#microRoot':'[data-ce-practice="ima-micro"]');
+        const expected=!query?'Nenhuma unidade selecionada':isLesson?'Unidade indisponível':'Questões indisponíveis';
+        await page.waitForFunction(({id,expected})=>document.getElementById(id)?.textContent===expected,{id:isLesson?'microCount':'practiceCount',expected},{timeout:10000});
+        check((await status.textContent())===expected,file+' estado vazio incorreto');
+        check(await stage.locator('a[href="../aulas.html#ima-microtrilha"]').count()===1,file+' sem retorno ao catálogo');
+        check(await page.locator('form[data-ce-quiz],input[data-ce-read]').count()===0,file+' apresentou controles sem unidade');
+        if(isLesson)check(!(await page.locator('#microActions').isVisible()),file+' exibiu ações de estudo sem unidade');
+      }
       // Exercitar o índice recolhível em todas as páginas que o utilizam.
       const index=page.locator('.ce-mobile-index-toggle');
       if(await index.count()){
@@ -132,7 +146,7 @@ try {
         await page.addScriptTag({path:axePath});
         accessibility=await page.evaluate(async()=>{
           const report=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
-          return {violations:report.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:report.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))};
+          return {violations:report.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:report.incomplete.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length,details:v.nodes.map(n=>({target:n.target,summary:n.failureSummary,checks:[...n.any,...n.all,...n.none].map(c=>({id:c.id,message:c.message,data:c.data}))}))}))};
         });
       }
       if(accessibility){

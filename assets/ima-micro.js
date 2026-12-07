@@ -31,7 +31,17 @@ function mark(value){
    dispatchEvent(new CustomEvent('concurso:read-change'));draw();return true;
  }catch(e){text('microState','Não foi possível guardar Lido neste navegador; verifique o armazenamento e faça backup do progresso.');return false;}
 }
+function showUnavailable(message,empty=false){
+ unit=null;check=null;
+ text('microCount',empty?'Nenhuma unidade selecionada':'Unidade indisponível');
+ text('microState',message);text('microTitle',empty?'Escolha uma microaula':'Microaula indisponível');
+ text('microOrdinal', 'Selecione uma unidade no catálogo para continuar.');
+ root.replaceChildren();const p=document.createElement('p');p.textContent=message+' Nenhum progresso foi alterado.';
+ const a=document.createElement('a');a.href='../aulas.html#ima-microtrilha';a.textContent='Escolher microaula no catálogo';root.append(p,a);
+ for(const id of ['microMarkGo','microPrevious','microFollowing','microNext','microSource','microActions']){const n=$(id);if(n)n.hidden=true;}
+}
 async function init(){
+ if(!qid){showUnavailable('Selecione uma microaula no catálogo.',true);return;}
  try{
   const response=await fetch('../dados/microaulas-ima.json',{cache:'no-store'});
   if(!response.ok)throw Error('Catálogo de unidades indisponível');
@@ -67,7 +77,7 @@ async function init(){
   addEventListener('storage',e=>{if(e.key===key(unit.source.lesson))draw();});
   addEventListener('concurso:sync-status',e=>{if(e.detail?.message?.startsWith('Sincronizado'))draw();});
   draw();
- }catch(e){root.replaceChildren();const p=document.createElement('p');p.textContent='Não foi possível abrir a microaula: '+e.message+'. Nenhum progresso foi alterado.';root.append(p);$('microMarkGo').hidden=true;}
+ }catch(e){showUnavailable('Não foi possível abrir a microaula: '+e.message+'.');}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
