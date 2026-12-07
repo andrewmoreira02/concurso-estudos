@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-21",
+  "date": "2027-01-21",
+  "title": "Aula 44 — RLM: inteiros, racionais, potência e razão",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Raciocínio Lógico-Matemático",
+  "description": "Núcleo regular de estudo: teoria, exemplos resolvidos e recuperação ativa. Questões autorais separadas; publicação não comprova estudo.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "d44-m1",
+      "title": "Fundamentos e aplicações",
+      "sections": [
+        {
+          "id": "d44-1-1",
+          "title": "Inteiros e decimais",
+          "curriculum": {
+            "group": "RLM-02",
+            "id": "gerais-d44-1-1",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Inteiros incluem negativos, zero e positivos; racionais são números representáveis por a/b, b≠0, inclusive decimais finitos e dízimas periódicas. Na reta −7 fica à esquerda de −3. Para somar sinais iguais, some módulos mantendo o sinal; sinais diferentes, subtraia módulos e conserve o sinal do maior. Subtrair equivale a somar o oposto.",
+                "Multiplicação e divisão: sinais iguais dão positivo, diferentes negativo. Divisão por zero não existe. Resolva parênteses, potências, multiplicações/divisões da esquerda para a direita, depois somas/subtrações. Em decimais alinhe vírgulas para somar; multiplique como inteiros contando casas; na divisão desloque a vírgula nos dois termos igualmente."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Saldo −18 recebe 25, paga 12 e é dividido por 5.",
+              "steps": [
+                "−18+25−12=−5.",
+                "−5/5=−1."
+              ],
+              "conclusion": "O resultado é −1 por centro."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        },
+        {
+          "id": "d44-1-2",
+          "title": "Frações e operações",
+          "curriculum": {
+            "group": "RLM-02",
+            "id": "gerais-d44-1-2",
+            "minutes": 30
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Frações equivalentes têm o mesmo quociente; multiplique ou divida numerador e denominador pelo mesmo número não nulo. Some e subtraia usando denominador comum (MMC); multiplique numeradores e denominadores; divida multiplicando pela inversa da segunda fração não nula. Compare por denominador comum ou produto cruzado com denominadores positivos.",
+                "Decimal finito vira fração sobre potência de dez, simplificada. Fração de quantidade é multiplicação; fração do restante exige atualizar a base."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "150 L: consomem-se 2/5 e depois 1/3 do restante.",
+              "steps": [
+                "150×2/5=60; restam 90.",
+                "90/3=30; restam 60."
+              ],
+              "conclusion": "Restam 60 L (2/5 do total)."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d44-m2",
+      "title": "Aplicações e resolução",
+      "sections": [
+        {
+          "id": "d44-2-1",
+          "title": "Potenciação",
+          "curriculum": {
+            "group": "RLM-02",
+            "id": "gerais-d44-2-1",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "aⁿ multiplica n fatores iguais para n positivo; a⁰=1 e a⁻ⁿ=1/aⁿ quando a≠0. Produtos de mesma base somam expoentes, quocientes subtraem, potência de potência multiplica. Potência de produto distribui-se aos fatores, mas não sobre soma.",
+                "Base negativa entre parênteses: expoente par gera positivo, ímpar negativo. −2²=−(2²), ao passo que (−2)²=4. Eleve numerador e denominador de fração."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Calcular (−2/3)²×(−2/3)⁻¹.",
+              "steps": [
+                "Somar expoentes 2−1=1.",
+                "Elevar a base a 1."
+              ],
+              "conclusion": "Resultado −2/3."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        },
+        {
+          "id": "d44-2-2",
+          "title": "Razão e proporção",
+          "curriculum": {
+            "group": "RLM-03",
+            "id": "gerais-d44-2-2",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Razão a:b=a/b; proporção a/b=c/d implica ad=bc, denominadores não nulos. Compare taxas com unidades iguais. Direta: y/x constante; inversa: xy constante. y=x+5 é crescente, mas não proporcional.",
+                "A razão pode comparar grandezas de natureza diferente, como km/h. Confira qual grandeza aumenta e qual diminui antes de fazer produto cruzado."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Equipe A entrega 24 relatórios em 3h e B, 35 em 5h.",
+              "steps": [
+                "A: 8/h; B: 7/h.",
+                "Compare taxas, não totais."
+              ],
+              "conclusion": "A produz um relatório/h a mais."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FURB — edital IMA 001/2026",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "DOE SC — Anexo V",
+      "url": "https://portal.doe.sea.sc.gov.br/repositorio/2026/20261104/Materias/1240488/1240488_final.html"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — 12 questões autorais",
+      "href": "questoes-ima-2027-01-21.html"
+    }
+  ]
+}

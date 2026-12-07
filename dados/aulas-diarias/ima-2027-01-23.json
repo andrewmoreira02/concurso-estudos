@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "ima-2027-01-23",
+  "date": "2027-01-23",
+  "title": "Aula 46 — RLM: contagem, análise combinatória e probabilidade",
+  "contest": "IMA-SC 2027 · Analista de Informática",
+  "subject": "Raciocínio Lógico-Matemático",
+  "description": "Núcleo regular de estudo: teoria, exemplos resolvidos e recuperação ativa. Questões autorais separadas; publicação não comprova estudo.",
+  "curriculum_exam": "ima",
+  "modules": [
+    {
+      "id": "d46-m1",
+      "title": "Fundamentos e aplicações",
+      "sections": [
+        {
+          "id": "d46-1-1",
+          "title": "Princípios de contagem",
+          "curriculum": {
+            "group": "RLM-04",
+            "id": "gerais-d46-1-1",
+            "minutes": 25
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Princípio aditivo: somar casos mutuamente exclusivos; multiplicativo: multiplicar possibilidades de etapas. Se dependem de escolhas anteriores, conte casos ou faça árvore. Sem repetição, opções diminuem; com repetição, permanecem. Em números primeiro algarismo não pode ser zero; em códigos pode quando permitido."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Números de 3 algarismos distintos usando 0,1,2,3,4.",
+              "steps": [
+                "Centena 4 opções; dezena 4; unidade 3.",
+                "4×4×3=48."
+              ],
+              "conclusion": "Códigos permitiriam zero inicial."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        },
+        {
+          "id": "d46-1-2",
+          "title": "Arranjos, permutações e combinações",
+          "curriculum": {
+            "group": "RLM-04",
+            "id": "gerais-d46-1-2",
+            "minutes": 35
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "n!=produto de 1 a n, 0!=1. Permutação simples n!; arranjo de p elementos distintos com ordem n!/(n−p)!; combinação sem ordem n!/[p!(n−p)!]. Permutação com elementos repetidos: divida pelos fatoriais das multiplicidades. Cargos distintos exigem ordem; comissão sem cargos não. Para adjacência trate elementos como bloco e conte ordens internas."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "7 pessoas disputam dois cargos ou formam comissão de duas.",
+              "steps": [
+                "Cargos 7×6=42.",
+                "Comissão 42/2!=21."
+              ],
+              "conclusion": "Trocar ordem muda cargos, não comissão."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d46-m2",
+      "title": "Aplicações e resolução",
+      "sections": [
+        {
+          "id": "d46-2-1",
+          "title": "Probabilidade de eventos",
+          "curriculum": {
+            "group": "RLM-04",
+            "id": "gerais-d46-2-1",
+            "minutes": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "Em espaço finito equiprovável P(A)=|A|/|Ω|; fora dele contagem simples não basta. Complemento 1−P(A). União P(A)+P(B)−P(A∩B). Incompatíveis têm interseção vazia; independentes satisfazem P(A∩B)=P(A)P(B). Para pelo menos um sucesso use complemento de nenhum quando conveniente."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Dado honesto: par ou maior que 4.",
+              "steps": [
+                "A={2,4,6}, B={5,6}.",
+                "União tem 4 resultados."
+              ],
+              "conclusion": "P=4/6=2/3."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        },
+        {
+          "id": "d46-2-2",
+          "title": "Condicional e reposição",
+          "curriculum": {
+            "group": "RLM-04",
+            "id": "gerais-d46-2-2",
+            "minutes": 15
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "paragraphs": [
+                "P(A|B)=P(A∩B)/P(B) para P(B)>0. P(A∩B)=P(B)P(A|B). Com reposição e sorteios independentes a composição se mantém; sem reposição recalcule. Eventos incompatíveis com probabilidades positivas não são independentes."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Urna com 5 verdes e 3 azuis: duas verdes sem reposição.",
+              "steps": [
+                "5/8×4/7=5/14.",
+                "Com reposição seria 25/64."
+              ],
+              "conclusion": "Sem reposição muda o denominador."
+            },
+            {
+              "type": "warning",
+              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FURB — edital IMA 001/2026",
+      "url": "https://concursos.furb.br/informacoes/584/"
+    },
+    {
+      "label": "DOE SC — Anexo V",
+      "url": "https://portal.doe.sea.sc.gov.br/repositorio/2026/20261104/Materias/1240488/1240488_final.html"
+    }
+  ],
+  "questions": [
+    {
+      "label": "Questionário diário — 9 questões autorais",
+      "href": "questoes-ima-2027-01-23.html"
+    }
+  ]
+}
