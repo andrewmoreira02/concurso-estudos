@@ -151,31 +151,50 @@ function highlightLessonCode(root){
 }
 function responsiveLessonContent(root){
  highlightLessonCode(root);
+ // Expand header/body cell spans into a column matrix before generating labeled cards.
+ function grid(rows){
+   const out=[];
+   rows.forEach((tr,r)=>{
+     const row=out[r]??(out[r]=[]);let col=0;
+     for(const cell of tr.cells){
+       while(row[col])col++;
+       const width=Math.max(1,cell.colSpan),height=cell.rowSpan===0?rows.length-r:Math.max(1,cell.rowSpan);
+       for(let y=r;y<Math.min(rows.length,r+height);y++){
+         const target=out[y]??(out[y]=[]);
+         for(let x=col;x<col+width;x++)target[x]=cell;
+       }
+       col+=width;
+     }
+   });
+   return out;
+ }
  for(const table of root.querySelectorAll('table:not([data-ce-mobile-table])')){
-   if(table.querySelector('input,select,button,textarea,[contenteditable]'))continue;
-   const headings=[...table.querySelectorAll('thead tr:last-child th')].map(el=>el.textContent.trim());
-   const trs=[...table.querySelectorAll('tbody tr')];
-   if(!trs.length || !headings.length)continue;
+   // Preserve interactive tables and local anchors instead of cloning their state/IDs.
+   if(table.querySelector('input,select,button,textarea,[contenteditable],[id]'))continue;
+   const head=grid(Array.from(table.tHead?.rows||[]));
+   const bodies=[...Array.from(table.tBodies),...(table.tFoot?[table.tFoot]:[])];
+   const trs=bodies.flatMap(body=>grid(Array.from(body.rows)));
+   if(!trs.length||!head.length)continue;
+   const n=Math.max(0,...head.map(row=>row.length),...trs.map(row=>row.length));
+   const headings=Array.from({length:n},(_,i)=>[...new Set(head.map(row=>row[i]?.textContent.trim()).filter(Boolean))].join(' / ')||'Coluna '+(i+1));
    const cards=document.createElement('div');
-   cards.className='ce-mobile-table-cards';
-   const caption=table.querySelector('caption')?.textContent.trim() || table.getAttribute('aria-label') || 'Tabela comparativa';
-   cards.setAttribute('aria-label', 'Leitura vertical: '+caption);
-   for(const tr of trs){
-     const cells=[...tr.children].filter(el=>/^(TD|TH)$/.test(el.tagName));
-     if(!cells.length)continue;
-     const item=document.createElement('section'); item.className='ce-mobile-table-card';
+   cards.className='ce-mobile-table-cards';cards.setAttribute('role','group');
+   const caption=table.querySelector('caption')?.textContent.trim()||table.getAttribute('aria-label')||'Tabela comparativa';
+   cards.setAttribute('aria-label','Leitura vertical: '+caption);
+   for(const row of trs){
+     const item=document.createElement('section');item.className='ce-mobile-table-card';
      const dl=document.createElement('dl');
-     cells.forEach((cell,i)=>{
-       const dt=document.createElement('dt');dt.textContent=headings[i] || 'Coluna '+(i+1);
-       const dd=document.createElement('dd');
-       for(const child of cell.childNodes)dd.appendChild(child.cloneNode(true));
-       dl.append(dt,dd);
-     });
-     item.append(dl);cards.append(item);
+     for(let i=0;i<row.length;){
+       const cell=row[i];if(!cell){i++;continue;}
+       let end=i+1;while(row[end]===cell)end++;
+       const dt=document.createElement('dt');dt.textContent=[...new Set(headings.slice(i,end))].join(' · ');
+       const dd=document.createElement('dd');for(const child of cell.childNodes)dd.appendChild(child.cloneNode(true));
+       dl.append(dt,dd);i=end;
+     }
+     if(dl.children.length){item.append(dl);cards.append(item);}
    }
    if(!cards.children.length)continue;
-   table.dataset.ceMobileTable='ready';
-   table.insertAdjacentElement('afterend',cards);
+   table.dataset.ceMobileTable='ready';table.insertAdjacentElement('afterend',cards);
  }
  for(const svg of root.querySelectorAll('.ce-visual-example svg, .diagram svg')){
    if(svg.dataset.ceMobileLegend)continue;

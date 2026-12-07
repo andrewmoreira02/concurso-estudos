@@ -743,3 +743,146 @@ Não marcar verificado integralmente até examinar a nova execução, capturas d
 - `assets/sync.js`: `6732d85b0ea9c149eca7649e8a445da1e2d3148f`
 
 O JSON do artefato inclui as dependências diretas por combinação; qualquer mudança posterior em HTML, CSS/JS ou dados relevantes invalida a evidência aplicável. Não confundir este aceite técnico com auditoria curricular.
+
+
+## 07/12/2026 — retomada de aceite visual e acessibilidade
+
+- Base verificada: revisão `9b651db70b934374395fc8567dfc005cb21f9002`, [CI 47879608465](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47879608465) e [ZIP 16087623831](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47879608465/artifacts/16087623831) efetivamente extraído: **180 URLs, 1.080 combinações, 4.862 verificações, zero erros, zero violações automatizadas**. Os quatro estados vazio/inválido de microaula e questionário possuem agora retorno explícito ao catálogo, sem falsa indicação de carregamento ou ações de estudo. Os 399 resultados de regras inconclusivas incluíam 348 entradas de contraste (2.840 nós), 49 de ARIA (325 nós) e 2 de nome de rótulo (2 nós). Foram detalhados os seletores no JSON. Nenhum dado pessoal foi utilizado.
+- Capturas da revisão `7c18aab9c376d1898081fc98b54dfc42b072e7b2` (ZIP 16076158998) permitiram identificar rótulos muito pequenos em diagramas SVG legados, especialmente UML/DER. Foram implementadas 28 alternativas verticais explícitas com conectores e rótulos legíveis, preservando figuras originais no desktop, mais ajuste geométrico de quatro gráficos interativos RLM em `5d66a032d4c09b8452e60025f185dc7067076d29` e `d0d4b626ce66fb8a33665616331be5a6b5e70d78`; Pages dessa segunda revisão aprovado (47881489873), geradores, RLM, quizzes e código publicado aprovados. Testes incluem quantidade e visibilidade das variantes e estados vazios.
+- Nova revisão de contraste e ARIA: semântica de grupos em filtros, cartões responsivos, exemplos, fórmulas e outros agrupamentos legados, rótulo visível do botão de tema, eliminação de rótulos ARIA redundantes das 71 etapas RLM, fundos sólidos de contraste auditável e conversão de tabelas com cabeçalhos múltiplos, rowspan/colspan, rodapés e proteção de IDs/controles. Todas as referências versionadas dos assets alterados foram renovadas. Fixture sintética incluída no CI.
+- Capturas em escala integral de todos os estados ainda não inspecionadas; os alertas de contraste por imagem, sobreposição e conteúdo não textual ainda exigem avaliação manual. Tentativa de Chromium local com pacote público do Pages bloqueada por política do ambiente (ERR_BLOCKED_BY_ADMINISTRATOR), não conta como teste. Não concluir a issue #2 nem incrementar contadores de aula sem evidência integral. Nenhum registro pessoal foi modificado.
+
+### Inventário de HTMLs após alterações compartilhadas — aguardando CI da nova revisão
+
+A tabela abaixo identifica o blob final de cada HTML; comparar também as dependências e os dados dinâmicos. A árvore de código contém assets `lesson-unified.js=686f2546a557a0fa04eba3eb5fd32264ae87ad86`, `lesson-unified.css=f8dca7dbf4382514e1435f798d8721db2e0178ef`, `site.css=340de94845d3a6ba94adc5dbe804832137ef65c1`.
+
+| Arquivo | SHA HTML | Estado |
+|---|---|---|
+| `aulas.html` | `67ea45ecb1eebc97eaa34e8794b1e9c4216e4f09` | corrigido, aguardando teste |
+| `aulas/administracao-publica-ima.html` | `c05f6997e3b5671400e9355f2a8d767e913f9bba` | corrigido, aguardando teste |
+| `aulas/algoritmos-oo.html` | `7f5af39ef65c5e6022bb352cc5f759ce1844785b` | corrigido, aguardando teste |
+| `aulas/banco-dados.html` | `a7b77dd04dff9d75353bfc23f9defda3fccf9459` | corrigido, aguardando teste |
+| `aulas/engenharia-qualidade.html` | `4cc0326f6707ba81b3162564ac456f3db8fba2a7` | corrigido, aguardando teste |
+| `aulas/ima-2026-11-24.html` | `2a2a355f317811af01f9a72c72cbf9cd2381135a` | corrigido, aguardando teste |
+| `aulas/ima-2026-11-25.html` | `1642b65582ad3eae8fba71c1626bddc89302947f` | corrigido, aguardando teste |
+| `aulas/ima-2026-11-26.html` | `1a43d9825858db8df5563c2359ab4492d12aefbd` | corrigido, aguardando teste |
+| `aulas/ima-2026-11-27.html` | `59cccff69fbbd18c7e49ec89a4787974f3f7042c` | corrigido, aguardando teste |
+| `aulas/ima-2026-11-28.html` | `da9f615cc1176fe10edbe2a3907bffa8eff210a1` | corrigido, aguardando teste |
+| `aulas/ima-2026-11-29.html` | `9b1ae169168eb35ce12841da46a2cb0dd7d39ea9` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-07.html` | `9de05e96eba69eeab7b2610f31bd1af92c0a42d1` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-08.html` | `42b61af336707bf62517f00cd54b55f98da7cb9d` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-09.html` | `e87a68c9310552e3595605c2564a27bcf32c7431` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-10.html` | `404f7c21de764ffabb77d5d61aa13b91569ed70f` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-11.html` | `5f56cb80a55a786f499823a0ee20498c75b2775d` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-12.html` | `9d43130ba4ac7c6cb67be6e9f2f5af41f20f86b5` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-14.html` | `a46e9c69e4af7d3b355cd92b1d9207320f00c064` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-15.html` | `6c1806be3d1b8f7244666336a8d6a7db600da8c4` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-16.html` | `6116aa974d0eed798f6b605d654d86eb07de498f` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-17.html` | `1da06a4a62583ca8e4383417c272f26ca58c7e0b` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-18.html` | `4dc71cfa18cd9596e700236ca746c5081cc0df38` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-19.html` | `fcb540ff2526959eb909c72451f85b120ea8fe13` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-21.html` | `d4a06ab4350a80bed583b6020173505f5d1a106c` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-22.html` | `339641332e5ce7283df1b9237234dcf357c37b47` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-23.html` | `76d5c07b585166baee5a46131db61501b651ab6c` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-24.html` | `19f75256a029e49b217561aa83a980151af0d53a` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-26.html` | `6ca631ef601fff88ccc95af2e43fdfac724c49de` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-28.html` | `bb4732130e4c00d03695912ad08fbd69d96e5835` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-29.html` | `7fe9d314e6dacf1a84b4ef89cabc491bccd42399` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-30.html` | `d4bae9e8e3a7b05fd83c1b9bbecb223879c9c6c8` | corrigido, aguardando teste |
+| `aulas/ima-2026-12-31.html` | `d01c8e828e1ed1fb01ac4882011b9de3bbd9e8bb` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-02.html` | `53bd9aa3315da903f99749d12f3589adb0270eef` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-04.html` | `18a4307681aa8c7faf0a5e9f1811496186ed5437` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-05.html` | `3908ab24bca3ec013ab37bd8f3b717690a4f2b8d` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-06.html` | `f0698e641525384df87b3700bd79ca9d5556b39e` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-07.html` | `91b410736744df8a06ac945c963676ce70d10a3b` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-08.html` | `266669703580639e443397a55464f60ec0692100` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-09.html` | `baf1950d9a94b7a96027328e1fa9c3f269dacb5f` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-11.html` | `3e4826d65efbb7f200a83c3c4c0b85aa1ce5e68e` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-12.html` | `c0827887fc81a788f348b7a9d7772fc4b61cfabb` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-13.html` | `518fda482ac5309ae901c896b15a070aed3cb1bc` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-14.html` | `2477a69209f4c401820d6ef9c2e1f80a37cc2583` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-15.html` | `b269a497893c716e03bd5e9a266461a24ed28335` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-16.html` | `edac8e62a536c739c8b521d0c4814b82272cdfe0` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-18.html` | `d5625b9b49adf5fd49d3ace69a313ffa31405ffc` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-19.html` | `673cccf084b5274ed4b978f1252d9daad1a0c080` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-20.html` | `1ede5b609a864fa4b6d68234b06ee3ff5e649657` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-21.html` | `d586278eaba8293eac558b321703aa81e66b3050` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-22.html` | `e2c062b212dcfdabc9c46a0dcef4aa3beb58206f` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-23.html` | `ddd112f678b04dc4e3b39ea6541ae65c747a2f41` | corrigido, aguardando teste |
+| `aulas/ima-2027-01-25.html` | `a335a736ef7f40286eff2fe139cc56897c49e997` | corrigido, aguardando teste |
+| `aulas/legislacao-ambiental-ima.html` | `664ddec3033368a1b64f50c6130abd181e1f40d1` | corrigido, aguardando teste |
+| `aulas/legislacao-casan-20-11.html` | `7d135867282c86dde97a1835b53f873b36cc0da0` | corrigido, aguardando teste |
+| `aulas/microaula-ima.html` | `3b7c7c3b399ec4d5a7725becac69bae631a00651` | corrigido, aguardando teste |
+| `aulas/portugues-casan-19-11.html` | `1619e23368c7f69403aba600e92b4e0a66a2492d` | corrigido, aguardando teste |
+| `aulas/questoes-algoritmos-casan.html` | `bcec64ea0af594801d235486083de725a3c9c2f9` | corrigido, aguardando teste |
+| `aulas/questoes-banco-dados-casan.html` | `a24cc925ed69e897c7d07b2f88c6619958aacd4e` | corrigido, aguardando teste |
+| `aulas/questoes-casan-21-11.html` | `077cb8d2e5591cc92ec09d85c66c7bed6e5fe646` | corrigido, aguardando teste |
+| `aulas/questoes-engenharia-casan.html` | `5dd7f2270a66d2f7edfe1dcd4d36dca2a439b772` | corrigido, aguardando teste |
+| `aulas/questoes-extra-fundamentos-casan.html` | `1e7fc4dd6d8bf9a0e330d0ea726484f2b834e7fc` | corrigido, aguardando teste |
+| `aulas/questoes-extra-lacunas-casan.html` | `4978e16963c0053ee5a24f41defaacb72d534129` | corrigido, aguardando teste |
+| `aulas/questoes-extra-processos-casan.html` | `4d6ccd0e77a8d2d8ce32b8cad7a28c47adedf322` | corrigido, aguardando teste |
+| `aulas/questoes-extra-revisao-casan.html` | `f97b1f8ed97f4e09001fc1e0a47c3554368df6d0` | corrigido, aguardando teste |
+| `aulas/questoes-extra-web-legado-casan.html` | `41ebcfdee8ea6eb09f8fd948c54ccf0efad1688b` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-11-24.html` | `cd26f72b3e8f67bb8eaf9b9536b128ff860251e2` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-11-25.html` | `bbbb7ffc0052f299ea7114830a2293184b6739d6` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-11-26.html` | `8dcebc9387cdb871966225e7f1c7ba5bd9e4cd60` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-11-27.html` | `d11936571b6f07c22e5dcd87f53d114f776d21ab` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-11-28.html` | `eb160d3893225326ce714920645197f4426b068c` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-11-29.html` | `dd55d70aeb053398bac019cf4c68fc2b3835f166` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-07.html` | `f372446e007778278bf8fc1883562d8ead701abf` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-08.html` | `8bf48b2495035c792045e73c02f7a6ff298ee02e` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-09.html` | `d9246c387339259d265378b5b1460d23c8297039` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-10.html` | `3f37f818c429542d3b2ada837e57ecbefa7e8f41` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-11.html` | `c65d20826ad27615fb44327b347f608b1fd70ca2` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-12.html` | `c330dd2990328bd31826343d330e22e75cb72b51` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-14.html` | `b61dfc3c6811b760b429e024917ba0f91c454301` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-15.html` | `58e9479faf9eeea7ac2124ae514504cc15a2ffb2` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-16.html` | `d38c5e1c25b41c00940e2c110f0ae1243745a8d8` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-17.html` | `72e7d026d47ccdfc2529a51198b4dae335a361fc` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-18.html` | `281df6faf452cd36a082a682995a5e5ff58837d6` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-19.html` | `21549f91ad8635d8ad0bec4d220a486bda68a104` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-21.html` | `6a0866590e43b5d299620e4e31a8c0fdf7444317` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-22.html` | `f0373245c3ec34b16068685a2c0d6e77a84538a9` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-23.html` | `57f525a499ad5b90495c2e61e1a4e39ae4a331d9` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-24.html` | `953e7c4a50e7920da4c3a4cc35d946b0bf34184d` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-26.html` | `6b04917af8ea05128ed74310b21fc7731145ba65` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-28.html` | `75a533b8e4478fa8986a7fc2d9eb50cbcf35dea7` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-29.html` | `d604669425ad92ec9760e55127005983461109ef` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-30.html` | `d4af968d64cfb70c814d9e326cd28d5d2bb8cbac` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2026-12-31.html` | `e6c33f973cead4625b7bf61079fbcef723be8e70` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-02.html` | `054d0ffaff952b078e119c2187943ecd45ea0c29` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-04.html` | `59d7c8ee2dd53997800218749cee0a3097eae082` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-05.html` | `347e6579bf45699e892403bad651fa67f3bf944f` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-06.html` | `349d549bd57637ff23bf475efad0fb4619cfb225` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-07.html` | `4f7a6bfbffd15dac3f92872eb2b8006dfaf3cc41` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-08.html` | `4bd35ed0f14fcafff09a0cc4c2f5cb32783b02a2` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-09.html` | `da14616c35ce93e81eda345a1c333c61cb2600d7` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-11.html` | `75d205d1facbb9949ddf269d9996c6348c66b156` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-12.html` | `9d0e2aace0d872dc03bdd14118443b3396da5397` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-13.html` | `f2cabe8f0b418d7276d4426d54485db560b0fd7d` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-14.html` | `7d591e1ae3a07b4c7e525d69789eeadc223c2bb8` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-15.html` | `c0e04fbe7e93eaf15c2dcdfc0a2a222c90ac0cb0` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-16.html` | `b7fe5b797c7d315166fa7726688d85c423d0ad22` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-18.html` | `a143213a53702c8bdeb78c72bdda5b75fbe7ea56` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-19.html` | `f76d706954df57011362e481ff45a6e32711db5e` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-20.html` | `b384f28f60a6170f7daa7ce1cfaf38f823be2b03` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-21.html` | `0dfcaaf0467f9535deecca58a54e063a08150320` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-22.html` | `8107413dbdb60e5e6ef7cbd5bed536b044a9bc16` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-23.html` | `a2c0251020d8829508a57590404bfe95a5ba53ac` | corrigido, aguardando teste |
+| `aulas/questoes-ima-2027-01-25.html` | `5d1c9c63c4c55d59eaeb7731b42c0eb7a0827feb` | corrigido, aguardando teste |
+| `aulas/questoes-ima-especificas.html` | `495d70f75e66e1a9163b599c8b3b6de9c169e85e` | corrigido, aguardando teste |
+| `aulas/questoes-ima.html` | `98aa9290876f760b862af636c31f69985503aba8` | corrigido, aguardando teste |
+| `aulas/questoes-legislacao-atualidades-casan.html` | `78e183bc6af1479058846d38d383d333b7870bac` | corrigido, aguardando teste |
+| `aulas/questoes-micro-ima.html` | `6092e7a5a48b644cb951ff861c5558b8a4730f38` | corrigido, aguardando teste |
+| `aulas/questoes-portugues-casan.html` | `3a08a86493daa53582382e8480ba3d47b4654db4` | corrigido, aguardando teste |
+| `aulas/questoes-rlm-casan.html` | `22f0dbf13dbfcdbf903afac09b387bdc0be10ee7` | corrigido, aguardando teste |
+| `aulas/questoes-seguranca-casan.html` | `0bcccef78851491a5f341a8503e61a36177e9c96` | corrigido, aguardando teste |
+| `aulas/revisao-casan-ima.html` | `bc2c33563a1feabf6008da484e0bd038626243aa` | corrigido, aguardando teste |
+| `aulas/rlm.html` | `aacb4e01a1a18c06c9cfd1b78b5569b811074c46` | corrigido, aguardando teste |
+| `aulas/seguranca.html` | `eed4044b3f61c2817f0a95a193846ce65252ed60` | corrigido, aguardando teste |
+| `conta.html` | `a6c72be88416067c3a9da90e1f8e74b3d543dc6b` | corrigido, aguardando teste |
+| `index.html` | `05fafae19042b1f902e5cd1c9ad77e34b844579c` | corrigido, aguardando teste |
+| `planejamento.html` | `56cd4a1a9c4840e836be83f61e1d30233f327f55` | corrigido, aguardando teste |
+| `progresso.html` | `ec7aa2337549b9e85ae1fc2a45355658b2a53dee` | corrigido, aguardando teste |
+| `revisao-casan-ima.html` | `c4b63d968cd3e21e5b48d1a0442eebf717b16595` | corrigido, aguardando teste |
+| `revisoes.html` | `64501ba58a43800bb801e21ffbe565469004a5bb` | corrigido, aguardando teste |

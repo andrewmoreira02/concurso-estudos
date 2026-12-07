@@ -134,6 +134,16 @@ try {
           check(width<=650?chart.view<=chart.render+2:chart.view===650,file+' gráfico interativo sem ajuste da escala');
         }
       }
+      // Fixture sintética: cabeçalhos compostos e rowspan conservam a relação célula/coluna.
+      if(filename==='aulas/ima-2026-11-24.html'&&width===320){
+        await page.evaluate(()=>{const host=document.createElement('div');host.className='ce-audit-fixture';host.innerHTML='<table><thead><tr><th rowspan="2">Pessoa</th><th colspan="2">Dados</th></tr><tr><th>Nome</th><th>Idade</th></tr></thead><tbody><tr><td rowspan="2">A</td><td>Ana</td><td>20</td></tr><tr><td>Bia</td><td>30</td></tr></tbody></table>';document.querySelector('main').append(host)});
+        const cards=page.locator('.ce-audit-fixture .ce-mobile-table-cards');
+        await cards.waitFor({state:'visible'});
+        check(await cards.getAttribute('role')==='group','Tabela mobile sem semântica de grupo');
+        const texts=await cards.locator('section').allTextContents();
+        check(texts.length===2&&texts[0].includes('PessoaA')&&texts[1].includes('PessoaA')&&texts[0].includes('Dados / NomeAna')&&texts[1].includes('Dados / Idade30'),'Tabela com rowspan/colspan perdeu associação entre dados e cabeçalhos');
+        await page.locator('.ce-audit-fixture').evaluate(n=>n.remove());
+      }
       // Exercitar o índice recolhível em todas as páginas que o utilizam.
       const index=page.locator('.ce-mobile-index-toggle');
       if(await index.count()){
