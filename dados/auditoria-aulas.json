@@ -4783,12 +4783,6 @@
         "reserved_at": "2026-12-07T02:20:30.000Z",
         "expires_at": "2026-12-07T04:20:30.000Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-0220-7fa8d3c2",
-        "reserved_at": "2026-12-07T02:21:30.000Z",
-        "expires_at": "2026-12-07T04:21:30.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -5040,26 +5034,59 @@
         "next_action": "Retomar validação do conteúdo já enviado; não duplicar questões nem incrementar sem aceite."
       },
       "ima-2027-01-11": {
-        "execution_id": "audit-20261206-2215-b3e72c9f",
-        "at": "2026-12-07T01:20:00Z",
-        "status": "analise_realizada",
+        "execution_id": "audit-20261207-0220-7fa8d3c2",
+        "at": "2026-12-07T02:22:30Z",
+        "status": "aguardando_validacao",
+        "commits": [
+          "6e0f771524ff99cc389627e62c8a86c4d66dd57d"
+        ],
         "count_before": 0,
         "count_after": 0,
+        "sections_improved": 4,
+        "questions_before": 4,
+        "questions_after": 9,
+        "added_questions": 5,
+        "autoral": 9,
+        "adapted": 0,
+        "section_map": {
+          "d35-1-1": [
+            "ima-d35-q1",
+            "ima-audit-d35-1-v1"
+          ],
+          "d35-1-2": [
+            "ima-audit-d35-2-v1"
+          ],
+          "d35-2-1": [
+            "ima-d35-q2",
+            "ima-audit-d35-3-v1"
+          ],
+          "d35-2-2": [
+            "ima-d35-q3",
+            "ima-d35-q4",
+            "ima-audit-d35-4-v1",
+            "ima-audit-d35-5-v1"
+          ]
+        },
         "findings": [
-          "Falta questão de escopo/prazo/custo; reforçar CIs, Sprint Review e Lei de Little com fronteiras coerentes.",
-          "A,D,B,C"
+          "ITIL 4: ativos vs CI, catálogo e disponibilidade/continuidade; restrição tripla e caminho crítico; Sprint Review vs Retrospective; Lei de Little, Work Item Age e SLE com fronteiras explícitas."
         ],
+        "official_check": {
+          "date": "2026-12-06",
+          "url": "https://concursos.furb.br/informacoes/584",
+          "latest_errata": "01 — 12/11/2026",
+          "new_errata_found": false,
+          "edital_page": 60
+        },
+        "source_search": "Edital e errata oficiais, Scrum Guide 2020 e Kanban Guide maio 2025 conferidos. Portal FURB TA 002/2026 consultado; ZIP oficial indisponível à ferramenta web, não comprovada equivalência de novos itens com caderno e gabarito. Cinco questões autorais identificadas.",
         "verified": [
-          "HTML e JSON de aula e questionário abertos",
-          "Anexo V página 60 e portal oficial consultados; errata 01 de 12/11/2026, sem nova errata localizada",
-          "Quatro questões existentes identificadas; proposta de quatro novas autorais por aula elaborada"
+          "JSON/HTML exatos abertos; blocos e questões anteriores reproduzidos conforme geradores, IDs preservados",
+          "Diff de seis arquivos e ref sem force confirmados; catálogo e agenda sincronizados"
         ],
         "pending": [
-          "Aplicar melhorias nas fontes, regenerar HTML e sincronizar catálogo/agenda",
-          "Conferir fontes de questões adaptadas e gabaritos oficiais",
-          "Testes integrados, visual mobile e deploy"
+          "CI de geradores, mobile, navegação; teste sintético e inspeção de capturas",
+          "Confirmar Pages e correspondência de versões"
         ],
-        "next_action": "Retomar melhorias por seção e questão sem incrementar contador. Integração global estava reservada por outra execução; tentativa de preparar commit candidato atingiu limite de chamadas. Confirmar HEAD e reservar integração antes de publicar."
+        "next_action": "Conferir CI, artefatos e quiz sintético, confirmar deploy, concluir idempotentemente. Não duplicar as cinco questões."
       },
       "ima-2027-01-06": {
         "execution_id": "audit-20261206-2319-c53be802",
