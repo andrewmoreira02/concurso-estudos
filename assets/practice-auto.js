@@ -193,7 +193,7 @@ function imaSpecificItems(availableQuestions=bank?.questions||[]){
     options:Object.fromEntries(row.options.map((t,i)=>['abcde'[i],t])),
     correct:'abcde'[row.answer],
     explanation:row.explain,
-    whyWrong:'Confira os distratores com os fundamentos da resolução; a letra original do caderno ('+row.origKey+') é independente do gabarito desta adaptação.',
+    whyWrong:row.whyWrong,
     source:{
       bank:'FURB',year:source.year,role:source.exam,question_number:row.n,
       paper_url:source.pdf,answer_key_url:source.key,

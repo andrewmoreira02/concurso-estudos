@@ -76,7 +76,8 @@ function makeCard(slug,item,source,index,total){
  }
  question.append(options);
  const explanation=el('span','',item.explain);explanation.dataset.ceExplanation='';explanation.hidden=true;
- question.append(explanation);form.append(question);
+ question.append(explanation);
+ const wrong=el('span','',item.whyWrong);wrong.dataset.ceDistractors='';wrong.hidden=true;question.append(wrong);form.append(question);
  const actions=el('div','ce-cobranca-actions');
  const reveal=el('button','ce-cobranca-reveal','Conferir sem registrar');reveal.type='button';reveal.disabled=true;
  const submit=el('button','ce-cobranca-submit','Enviar resultado e gerar revisão se errar');submit.type='submit';submit.disabled=true;
@@ -85,6 +86,7 @@ function makeCard(slug,item,source,index,total){
  const correct='ABCDE'[item.answer];
  solution.append(el('p','ce-cobranca-correct','Resposta da adaptação: '+correct));
  solution.append(el('p','',item.explain));
+ for(const reason of item.whyWrong.split(' | '))solution.append(el('p','ce-cobranca-distractor',reason));
  solution.append(el('p','ce-cobranca-comparison','Gabarito FINAL da questão original '+item.n+': '+item.origKey+'. Não use a letra da prova histórica para corrigir o exercício adaptado.'));
  const feedback=el('p','ce-cobranca-feedback','');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
  reveal.addEventListener('click',()=>{
