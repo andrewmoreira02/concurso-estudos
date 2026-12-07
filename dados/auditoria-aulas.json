@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T01:23:00.000Z",
+  "updated_at": "2026-12-07T01:23:30Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -4142,12 +4142,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "ima-2026-12-23": {
-        "execution_id": "audit-20261207-0114-c8f2a7d1",
-        "reserved_at": "2026-12-07T01:14:00.000Z",
-        "expires_at": "2026-12-07T03:14:00.000Z",
-        "status": "reserved"
-      },
       "ima-2027-01-12": {
         "execution_id": "audit-20261207-0114-5ed92b74",
         "reserved_at": "2026-12-07T01:14:30.000Z",
@@ -4182,7 +4176,7 @@
     "checkpoints": {
       "ima-2026-12-23": {
         "execution_id": "audit-20261207-0114-c8f2a7d1",
-        "at": "2026-12-07T01:19:00Z",
+        "at": "2026-12-07T01:23:30Z",
         "status": "aguardando_validacao",
         "commits": [
           "8c6426549a0b4f7cefd247c769f82efe8d662145"
@@ -4230,10 +4224,16 @@
           "Publicação via árvore sobre HEAD e ref sem force; catálogo e agenda ajustados; diff limitado a seis arquivos"
         ],
         "pending": [
-          "CI geradores, mobile e navegação; teste direcionado de quiz/registro/revisões",
-          "Confirmar Pages em commit ou descendente"
+          "CI mobile 47728389700 e navegação 47728389681 ainda em execução na consulta final",
+          "Conferir artefatos de mobile e Pages do descendente e teste sintético de quiz, registro e revisão"
         ],
-        "next_action": "Conferir CI e artefatos; testar quiz e leitura; confirmar deploy e fechar idempotentemente. Não duplicar as cinco questões."
+        "next_action": "Retomar exclusivamente validação da aula 21; CI geradores aprovado e Pages do descendente e506e2704a06d90a3aa8a97e2004d0bd65a6490e aprovado (47728685352); verificar arquivos e artefatos, concluir testes e incrementar uma única vez. Não duplicar as cinco questões.",
+        "runs": [
+          47728389759,
+          47728389681,
+          47728389700,
+          47728685352
+        ]
       },
       "ima-2027-01-07": {
         "execution_id": "audit-20261206-2215-b3e72c9f",
