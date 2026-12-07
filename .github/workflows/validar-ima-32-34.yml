@@ -1,0 +1,35 @@
+name: Regressão dirigida IMA 32–34
+on:
+  push:
+    paths:
+      - 'aulas/ima-2027-01-0[789].html'
+      - 'aulas/questoes-ima-2027-01-0[789].html'
+      - 'dados/aulas-diarias/ima-2027-01-0[789].json'
+      - 'dados/questionarios/questoes-ima-2027-01-0[789].json'
+      - 'assets/**'
+      - 'scripts/verificar-ima-32-34.mjs'
+      - '.github/workflows/validar-ima-32-34.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright-core@1.55.1
+      - run: node scripts/verificar-questoes-pontuais.mjs
+      - run: node scripts/verificar-catalogo-questoes.mjs
+      - run: node scripts/verificar-quiz-anulacao.mjs
+      - run: node scripts/verificar-ima-32-34.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ima-32-34-visual
+          path: artifacts/ima-32-34/
+          if-no-files-found: warn
+          retention-days: 14

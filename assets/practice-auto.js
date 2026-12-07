@@ -489,7 +489,7 @@ async function init(){
  const practice=document.querySelector('[data-ce-practice]');
  const reviews=document.getElementById('reviewAutoList');
  if(!practice&&!reviews)return;
- try{await load();if(practice)await renderPractice();if(reviews){await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){await loadDailyPool();renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
+ try{await load();if(practice)await renderPractice();if(reviews){await loadDailyPool();await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
  catch(error){
    const stage=practice||reviews;
    stage?.replaceChildren(el('p','Não foi possível carregar as questões: '+error.message+'. O progresso salvo não foi alterado.'));
