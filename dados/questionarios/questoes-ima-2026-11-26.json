@@ -110,7 +110,7 @@
         "e": "I, II e III."
       },
       "correct": "c",
-      "explanation": "I e III: identificar ameaças cedo orienta controles e mudanças arquiteturais exigem reavaliação. II é falsa: modelagem não substitui testes.",
+      "explanation": "I e III: identificar ameaças cedo orienta controles e mudanças arquiteturais exigem reavaliação. II é falsa: modelagem não substitui testes. A questão original nº 52 da FURB tem gabarito E; esta adaptação reorganiza as assertivas e tem gabarito C.",
       "distractors": {
         "a": "III também é correta.",
         "b": "II é falsa.",
@@ -167,7 +167,7 @@
         "e": "Gateway de cache."
       },
       "correct": "d",
-      "explanation": "O servidor de autorização emite o código e verifica a correspondência entre verifier e challenge antes de emitir tokens.",
+      "explanation": "O servidor de autorização emite o código e verifica a correspondência entre verifier e challenge antes de emitir tokens. Na questão original nº 59, a alternativa E identificava o servidor de autorização; nesta adaptação, é D.",
       "distractors": {
         "a": "O servidor de recursos protege a API.",
         "b": "O cliente gera verifier e solicita tokens, não os emite.",
@@ -206,6 +206,46 @@
         "b": "Autenticação não dispensa validações do token.",
         "d": "Alterar o payload compromete a assinatura e a política.",
         "e": "TLS protege transporte, não corrige audiência."
+      }
+    },
+    {
+      "id": "ima-seg-audit2-d26-1-v1",
+      "kind": "autoral",
+      "prompt": "Uma API admite fiscais e gestores. Um fiscal só pode consultar processos de sua unidade. Qual política implementa a restrição de modo adequado?",
+      "options": {
+        "a": "Verificar apenas se o JWT tem assinatura válida.",
+        "b": "Ocultar no navegador os processos de outras unidades.",
+        "c": "Autorizar qualquer fiscal que conheça o identificador.",
+        "d": "Verificar papel e atributos da unidade e do processo no servidor, a cada acesso.",
+        "e": "Confiar no identificador da unidade enviado pelo cliente."
+      },
+      "correct": "d",
+      "explanation": "A autorização combina papel (RBAC) e atributos (ABAC), com verificação do recurso efetivo em cada solicitação.",
+      "distractors": {
+        "a": "Assinatura não substitui autorização.",
+        "b": "Interface não é fronteira de segurança.",
+        "c": "Conhecer identificador não confere permissão.",
+        "e": "Dados declarados pelo cliente não bastam."
+      }
+    },
+    {
+      "id": "ima-seg-audit2-d26-2-v1",
+      "kind": "autoral",
+      "prompt": "Um cliente OIDC recebeu um ID token e um access token destinado à API de processos. Qual conduta é correta?",
+      "options": {
+        "a": "Apresentar o access token à API, que valida seu perfil e a autorização solicitada.",
+        "b": "Usar o ID token como access token em qualquer API.",
+        "c": "Usar o refresh token como credencial de leitura da API.",
+        "d": "Considerar qualquer JWT válido por estar codificado em Base64URL.",
+        "e": "Dispensar a verificação de audiência se houver TLS."
+      },
+      "correct": "a",
+      "explanation": "O access token é destinado ao recurso; o ID token tem finalidade de autenticação no cliente OIDC e o refresh token é apresentado ao servidor de autorização conforme o fluxo.",
+      "distractors": {
+        "b": "Tipos de token têm finalidades distintas.",
+        "c": "Refresh token não é credencial genérica de recurso.",
+        "d": "Codificação não autentica token.",
+        "e": "TLS não substitui a validação de audiência."
       }
     }
   ]

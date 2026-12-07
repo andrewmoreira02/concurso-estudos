@@ -72,6 +72,13 @@
               "explanation": [
                 "Cada camada precisa de controles próprios."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Uma modelagem útil registra ativo, fluxo, fronteira, ameaça, impacto e controle. Exemplo: alteração não autorizada de licença ameaça integridade; indisponibilidade da API afeta disponibilidade; exposição de dados afeta confidencialidade. Transforme cada ameaça relevante em um requisito verificável."
+              ]
             }
           ],
           "legacy_source": {
@@ -138,6 +145,13 @@
                   "Token, SameSite e validação contextual"
                 ]
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Parametrização protege valores, não permite parametrizar livremente nomes de colunas ou operadores; para ordenação dinâmica, selecione identificadores de uma lista permitida. Para XSS em conteúdo textual, use APIs de texto; para HTML autorizado, use sanitizador apropriado. Validar entrada não dispensa proteção de saída."
+              ]
             }
           ],
           "legacy_source": {
@@ -184,6 +198,13 @@
               "type": "text",
               "paragraphs": [
                 "CSRF explora credenciais enviadas automaticamente; XSS executa conteúdo na origem. SameSite reduz alguns casos de CSRF, mas não é defesa universal. GET não deve alterar estado."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "HttpOnly não impede CSRF, pois o navegador continua enviando cookies. SameSite=Lax não protege toda situação; operações que alteram estado não devem usar GET. A origem confiável e o token antifalsificação precisam ser verificados pelo servidor quando aplicáveis."
               ]
             }
           ],
@@ -241,6 +262,13 @@
                 "Negar quando a política não permitir."
               ],
               "conclusion": "Login válido não autoriza todo objeto."
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "RBAC atribui permissões por papel; ABAC avalia atributos do sujeito, do recurso e do contexto. Um fiscal pode ter papel de leitura, mas a política também deve restringir processos a sua unidade autorizada. A decisão é do servidor, não do botão oculto no cliente."
+              ]
             }
           ],
           "legacy_source": {
@@ -314,6 +342,13 @@
               "explanation": [
                 "PKCE vincula a troca a quem iniciou o fluxo; OAuth delega autorização, OIDC acrescenta identidade."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "Distinga access token (acesso autorizado a recursos), ID token OIDC (declarações sobre autenticação para o cliente) e refresh token (obtenção de novo access token). PKCE liga a troca do código à instância que iniciou o fluxo; não transforma um ID token em credencial de API."
+              ]
             }
           ],
           "legacy_source": {
@@ -366,6 +401,13 @@
               "type": "text",
               "paragraphs": [
                 "Fechamento: reconstrua os conceitos e os exemplos de memória, confira as lacunas e abra as questões separadas. Extensão opcional: aprofundar dificuldades, sem preencher tempo artificialmente."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Aprofundamento para a prova",
+              "paragraphs": [
+                "A validação começa por regras locais confiáveis de algoritmo, chave e emissor, não por escolher o algoritmo indicado por um token não confiável. Confira audiência, tempo e tipo conforme perfil. Um JWT assinado não é prova de que qualquer operação esteja autorizada."
               ]
             }
           ],
