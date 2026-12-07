@@ -158,7 +158,7 @@ function questionElement(q,index){
  wrong.hidden=true;wrong.dataset.ceDistractors='';f.append(wrong);
  return f;
 }
-function buildForm(items,exam,topic,source,reviewId=null){
+function buildForm(items,exam,topic,source,reviewId=null,startIndex=0){
  const form=el('form','', 'ce-practice-form');
  form.dataset.ceQuiz='';
  form.dataset.exam=exam;
@@ -166,7 +166,7 @@ function buildForm(items,exam,topic,source,reviewId=null){
  form.dataset.topic=topic.slice(0,100);
  form.dataset.source=source.slice(0,240);
  if(reviewId)form.dataset.reviewId=reviewId;
- for(const [i,q] of items.entries())form.append(questionElement(q,i));
+ for(const [i,q] of items.entries())form.append(questionElement(q,i+startIndex));
  const button=el('button',reviewId?'Enviar respostas da revisão':'Enviar todas as respostas e corrigir');
  button.type='submit';form.append(button);
  const feedback=el('div');feedback.dataset.ceFeedback='';feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');form.append(feedback);
@@ -214,7 +214,7 @@ async function renderPractice(){
  const stage=document.querySelector('[data-ce-practice]');
  if(!stage)return;
  const type=stage.dataset.cePractice;
- let items=[],topic='',label='',exam='casan';
+ let items=[],topic='',label='',exam='casan',startIndex=0;
  if(type==='saturday'){
    exam='casan';
    // 13 adaptações de itens AOCP 2025 + 2 autorais em áreas não cobertas nesta prova de TI.
@@ -263,7 +263,7 @@ async function renderPractice(){
    const to=toRaw===null?items.length:Number(toRaw);
    if(!Number.isSafeInteger(from)||!Number.isSafeInteger(to)||from<1||to<from||to>items.length)
     throw Error('Faixa de questões inválida. Este conjunto contém '+items.length+' itens.');
-   items=items.slice(from-1,to);
+   startIndex=from-1;items=items.slice(startIndex,to);
   }
  }
  if(items.length<1)throw Error('Questões insuficientes para montar o treino.');
@@ -273,7 +273,7 @@ async function renderPractice(){
   ?items.length+' questão(ões) CASAN: '+nAdapted+' adaptação(ões) de itens AOCP 2025 (Joinville, Analista de TI)'+(nAuthor?' e '+nAuthor+' autoral(is) complementar(es)':'')+'.'
   :items.length+' questões: '+nAdapted+' adaptação(ões) com referência FURB '+(['ima-especificas','ima-micro'].includes(type)?'2023/2024/2025':'2023')+(nAuthor?' e '+nAuthor+' autoral(is) de reserva':'')+'.';
  stage.replaceChildren(el('p',label+' Leia e responda todas as questões diretamente aqui. A banca, o ano e a questão histórica de referência aparecem em cada exercício; a correção utiliza o gabarito desta adaptação.'),
-   buildForm(items,exam,topic,exam==='casan'?'Questões CASAN, adaptações AOCP verificadas ou autorais complementares, gabaritos próprios':['ima-especificas','ima-micro'].includes(type)?'Exercícios FURB identificados e questões autorais da trilha IMA, com gabaritos próprios e correção automática':'Adaptações de temas FURB 2023 com gabaritos próprios; reserva autoral identificada.'));
+   buildForm(items,exam,topic,exam==='casan'?'Questões CASAN, adaptações AOCP verificadas ou autorais complementares, gabaritos próprios':['ima-especificas','ima-micro'].includes(type)?'Exercícios FURB identificados e questões autorais da trilha IMA, com gabaritos próprios e correção automática':'Adaptações de temas FURB 2023 com gabaritos próprios; reserva autoral identificada.',null,startIndex));
  const count=document.getElementById('practiceCount');
  if(count)count.textContent=items.length+' questões';
 }
