@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T13:49:21.397Z",
+  "updated_at": "2026-12-07T13:49:58.677Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -5381,12 +5381,6 @@
         "reserved_at": "2026-12-07T13:30:14.106Z",
         "expires_at": "2026-12-07T15:30:14.106Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-1030-61c8f2a9",
-        "reserved_at": "2026-12-07T13:49:21.397Z",
-        "expires_at": "2026-12-07T15:49:21.397Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -5935,23 +5929,25 @@
           }
         },
         "pending": [
-          "Confirmar regressão e deploy após 86abb09; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
+          "Confirmar regressão e deploy após 4c58bdf; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
         ],
-        "next_action": "Conferir testes do commit 86abb09, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
+        "next_action": "Conferir testes do commit 4c58bdf, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
         "resume_execution": {
           "execution_id": "audit-20261207-1030-61c8f2a9",
           "at": "2026-12-07T13:36:05.624Z",
           "commits": [
             "277cb63aef14c9e5136d7287ffc983c24d4b61e4",
             "fac5d3b81d5d32733979505f8c61dba554c07091",
-            "86abb09aa94310490c978243ff2fe7bd84426e5a"
+            "86abb09aa94310490c978243ff2fe7bd84426e5a",
+            "4c58bdfbaa696956f9771fec5f0c6abc832f0667"
           ],
           "corrections": [
             "CSS de ferramentas de leitura/backup com trilha de grade flexível, largura de input file, quebra de texto/código e diagramas",
             "Teste CASAN/IMA verifica separação de provas/metadados/avaliação e referências explícitas válidas, sem proibir continuidade teórica",
             "Carregamento do banco diário antes de exibir fila de revisão",
             "Regressão dirigida permanente de três aulas em seis larguras",
-            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping."
+            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping.",
+            "Preservar ocultação contextual da barra fixa no material legado de Português; especificidade CSS sem !important no display."
           ],
           "runs": [
             47832136905,
@@ -6480,23 +6476,25 @@
           }
         },
         "pending": [
-          "Confirmar regressão e deploy após 86abb09; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
+          "Confirmar regressão e deploy após 4c58bdf; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
         ],
-        "next_action": "Conferir testes do commit 86abb09, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
+        "next_action": "Conferir testes do commit 4c58bdf, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
         "resume_execution": {
           "execution_id": "audit-20261207-1030-61c8f2a9",
           "at": "2026-12-07T13:36:05.624Z",
           "commits": [
             "277cb63aef14c9e5136d7287ffc983c24d4b61e4",
             "fac5d3b81d5d32733979505f8c61dba554c07091",
-            "86abb09aa94310490c978243ff2fe7bd84426e5a"
+            "86abb09aa94310490c978243ff2fe7bd84426e5a",
+            "4c58bdfbaa696956f9771fec5f0c6abc832f0667"
           ],
           "corrections": [
             "CSS de ferramentas de leitura/backup com trilha de grade flexível, largura de input file, quebra de texto/código e diagramas",
             "Teste CASAN/IMA verifica separação de provas/metadados/avaliação e referências explícitas válidas, sem proibir continuidade teórica",
             "Carregamento do banco diário antes de exibir fila de revisão",
             "Regressão dirigida permanente de três aulas em seis larguras",
-            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping."
+            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping.",
+            "Preservar ocultação contextual da barra fixa no material legado de Português; especificidade CSS sem !important no display."
           ],
           "runs": [
             47832136905,
@@ -7022,23 +7020,25 @@
           }
         },
         "pending": [
-          "Confirmar regressão e deploy após 86abb09; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
+          "Confirmar regressão e deploy após 4c58bdf; conferir visual da barra e relatório axe; registrar aceite idempotente após validação."
         ],
-        "next_action": "Conferir testes do commit 86abb09, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
+        "next_action": "Conferir testes do commit 4c58bdf, evidências de acessibilidade e capturas corrigidas; não repetir alterações já publicadas.",
         "resume_execution": {
           "execution_id": "audit-20261207-1030-61c8f2a9",
           "at": "2026-12-07T13:36:05.624Z",
           "commits": [
             "277cb63aef14c9e5136d7287ffc983c24d4b61e4",
             "fac5d3b81d5d32733979505f8c61dba554c07091",
-            "86abb09aa94310490c978243ff2fe7bd84426e5a"
+            "86abb09aa94310490c978243ff2fe7bd84426e5a",
+            "4c58bdfbaa696956f9771fec5f0c6abc832f0667"
           ],
           "corrections": [
             "CSS de ferramentas de leitura/backup com trilha de grade flexível, largura de input file, quebra de texto/código e diagramas",
             "Teste CASAN/IMA verifica separação de provas/metadados/avaliação e referências explícitas válidas, sem proibir continuidade teórica",
             "Carregamento do banco diário antes de exibir fila de revisão",
             "Regressão dirigida permanente de três aulas em seis larguras",
-            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping."
+            "Ajuste da barra fixa (rótulo integral em 320 px), nome acessível dos botões dos módulos, regressão axe e detecção de clipping.",
+            "Preservar ocultação contextual da barra fixa no material legado de Português; especificidade CSS sem !important no display."
           ],
           "runs": [
             47832136905,
