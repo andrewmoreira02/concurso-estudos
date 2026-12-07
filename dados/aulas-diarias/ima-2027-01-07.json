@@ -138,6 +138,28 @@
               "paragraphs": [
                 "Diagrama UML de classes representa tipos e relações; sequência mostra mensagens ordenadas entre participantes da interação; estados descrevem transições de uma entidade. BPMN enfatiza processo de negócio, incluindo tarefas humanas, eventos e comunicação entre participantes."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Complemento do edital: ciclo de vida, requisitos e histórias de usuário",
+              "paragraphs": [
+                {
+                  "term": "Ciclo de vida",
+                  "text": "Planejamento, requisitos, projeto, implementação, testes, entrega, operação e evolução. Cascata enfatiza etapas sequenciais e entregáveis; desenvolvimento iterativo revisita a solução; incremental entrega partes utilizáveis. Ágil favorece feedback e adaptação, sem dispensar planejamento, documentação útil ou testes."
+                },
+                {
+                  "term": "Elicitação, especificação, validação",
+                  "text": "Elicitar descobre necessidades por entrevistas, observação, oficinas e protótipos. Especificar registra requisitos claros, verificáveis e rastreáveis. Validar confirma se atendem às necessidades dos interessados; verificar examina conformidade e qualidade da especificação."
+                },
+                {
+                  "term": "História de usuário",
+                  "text": "Como analista ambiental, quero consultar o andamento da licença para orientar o cidadão. Ator, necessidade e valor ajudam a comunicar intenção; não constituem especificação completa."
+                },
+                {
+                  "term": "Critérios de aceitação",
+                  "text": "Dado que tenho acesso à unidade responsável, quando informo um protocolo existente, então vejo sua situação atual. Para protocolo de outra unidade sem autorização, o acesso deve ser negado. São condições observáveis para testar a história."
+                }
+              ]
             }
           ]
         }
@@ -242,6 +264,32 @@
               "paragraphs": [
                 "Timeout limita espera; retry com backoff e jitter evita rajadas sincronizadas e deve considerar idempotência. Circuit breaker interrompe chamadas durante falhas recorrentes e permite tentativas controladas de recuperação. Microsserviços procuram autonomia de implantação e evolução; SOA abrange serviços interoperáveis sem impor tamanho, implantação ou banco físico específicos."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Complemento do edital: testes e versionamento",
+              "paragraphs": [
+                {
+                  "term": "Unitário, integração e funcional",
+                  "text": "Unitário exercita unidade isolada; integração verifica colaboração de componentes; funcional verifica comportamento exigido. As classificações podem coexistir."
+                },
+                {
+                  "term": "Carga e estresse",
+                  "text": "Carga mede desempenho sob volume esperado ou planejado; estresse ultrapassa condições normais para observar saturação, degradação e recuperação. Exemplo: 200 usuários simultâneos previstos = carga; aumentar até saturar = estresse."
+                },
+                {
+                  "term": "TDD e BDD",
+                  "text": "TDD: teste inicialmente falha (vermelho), implementar o mínimo para passar (verde), refatorar preservando comportamento. BDD aproxima negócio e equipe por exemplos de comportamento, frequentemente Dado–Quando–Então. Não substituem todos os demais testes."
+                },
+                {
+                  "term": "Gitflow clássico",
+                  "text": "main representa versões publicadas; develop integra o desenvolvimento; feature desenvolve funcionalidade, release prepara versão, hotfix corrige produção. Git registra versões e permite ramificar e integrar históricos."
+                },
+                {
+                  "term": "Trunk-Based Development",
+                  "text": "Integração frequente a uma branch principal, com branches muito curtas quando usadas. CI e feature flags ajudam a integrar mudanças pequenas sem expor recursos incompletos. Não exige implantar todo commit automaticamente."
+                }
+              ]
             }
           ]
         }
@@ -264,11 +312,19 @@
     {
       "label": "Microsoft — arquitetura",
       "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+    },
+    {
+      "label": "Git — documentação oficial",
+      "url": "https://git-scm.com/doc"
+    },
+    {
+      "label": "DORA — Trunk-based development",
+      "url": "https://dora.dev/capabilities/trunk-based-development/"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário — 20 questões autorais",
+      "label": "Questionário diário — 28 questões autorais",
       "href": "questoes-ima-2027-01-07.html"
     }
   ]

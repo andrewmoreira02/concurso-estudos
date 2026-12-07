@@ -465,6 +465,190 @@
       "section_ids": [
         "d32-2-2"
       ]
+    },
+    {
+      "id": "ima-d32-edital-21-v1",
+      "kind": "autoral",
+      "prompt": "Uma equipe entrega consulta de protocolo, recebe feedback e depois entrega notificações, revisando requisitos a cada ciclo. Qual estratégia?",
+      "options": {
+        "a": "Cascata sem retorno",
+        "b": "Desenvolvimento iterativo e incremental",
+        "c": "Ausência de planejamento",
+        "d": "Manutenção exclusivamente corretiva",
+        "e": "Integração de banco"
+      },
+      "correct": "b",
+      "explanation": "A equipe revisita decisões e entrega partes utilizáveis: iteração e incremento.",
+      "distractors": {
+        "a": "Cascata sequencial não descreve os retornos.",
+        "c": "Planejamento adaptativo continua necessário.",
+        "d": "Há evolução de funcionalidades.",
+        "e": "Integração de dados não define o ciclo de vida."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-edital-22-v1",
+      "kind": "autoral",
+      "prompt": "Qual sequência distingue elicitação, especificação e validação de requisitos?",
+      "options": {
+        "a": "Entrevistar usuários; registrar requisitos verificáveis; confirmar adequação às necessidades",
+        "b": "Publicar código; apagar documentos; ignorar feedback",
+        "c": "Escrever SQL; testar carga; publicar versão",
+        "d": "Validar sem conhecer necessidades; codificar; entrevistar",
+        "e": "Criar branches; mesclar; implantar"
+      },
+      "correct": "a",
+      "explanation": "Elicitação descobre necessidades; especificação as registra; validação confirma adequação. Podem ocorrer iterativamente.",
+      "distractors": {
+        "b": "Ignorar feedback prejudica validação.",
+        "c": "SQL e teste de carga não são as três atividades.",
+        "d": "Validação pressupõe conhecer necessidades.",
+        "e": "São ações de versionamento e entrega."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-edital-23-v1",
+      "kind": "autoral",
+      "prompt": "Qual critério de aceitação torna verificável a história de acompanhar um protocolo próprio?",
+      "options": {
+        "a": "Interface perfeita",
+        "b": "Sistema moderno",
+        "c": "Dado protocolo próprio existente, quando o cidadão autenticado consulta seu número, então vê a situação atual",
+        "d": "Equipe gosta da solução",
+        "e": "Banco moderno sem resultado especificado"
+      },
+      "correct": "c",
+      "explanation": "Há condição, ação e resultado observável, permitindo verificar comportamento.",
+      "distractors": {
+        "a": "Perfeição é vaga.",
+        "b": "Modernidade é vaga.",
+        "d": "Preferência da equipe não valida necessidade.",
+        "e": "Tecnologia não especifica resultado."
+      },
+      "section_ids": [
+        "d32-1-2"
+      ]
+    },
+    {
+      "id": "ima-d32-edital-24-v1",
+      "kind": "autoral",
+      "prompt": "Serviço recebe 200 usuários simultâneos previstos no requisito; depois aumenta-se o volume até saturação para avaliar recuperação. Quais testes?",
+      "options": {
+        "a": "Unitário e funcional obrigatoriamente",
+        "b": "Integração e aceitação exclusivamente",
+        "c": "Regressão e sintaxe",
+        "d": "Carga e estresse",
+        "e": "TDD e BDD"
+      },
+      "correct": "d",
+      "explanation": "Carga avalia volume esperado; estresse ultrapassa condições normais para observar limites.",
+      "distractors": {
+        "a": "Nível e objetivo não definem intensidade.",
+        "b": "São classificações diferentes.",
+        "c": "Regressão e sintaxe não medem saturação.",
+        "e": "São abordagens de desenvolvimento e comportamento."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
+    },
+    {
+      "id": "ima-d32-edital-25-v1",
+      "kind": "autoral",
+      "prompt": "Um teste isola cálculo de prazo, outro verifica interação API-banco e o terceiro confirma comportamento de consulta previsto. Qual associação?",
+      "options": {
+        "a": "Unitário; integração; funcional",
+        "b": "Estresse; carga; compilação",
+        "c": "Funcional; unitário; estresse",
+        "d": "BDD; deploy; versionamento",
+        "e": "Somente carga"
+      },
+      "correct": "a",
+      "explanation": "O primeiro isola unidade, o segundo exercita colaboração e o terceiro verifica requisito de comportamento.",
+      "distractors": {
+        "b": "Não há volume ou saturação indicados.",
+        "c": "Interação real com banco não é necessariamente unitária.",
+        "d": "Mistura atividades distintas.",
+        "e": "Não há volume explícito."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
+    },
+    {
+      "id": "ima-d32-edital-26-v1",
+      "kind": "autoral",
+      "prompt": "Qual descrição correta de TDD e BDD?",
+      "options": {
+        "a": "TDD implementa tudo primeiro e proíbe refatorar",
+        "b": "BDD exige teste manual",
+        "c": "TDD usa vermelho–verde–refatorar; BDD utiliza exemplos compartilhados de comportamento",
+        "d": "BDD substitui testes de segurança",
+        "e": "São fluxos de branches"
+      },
+      "correct": "c",
+      "explanation": "TDD dirige implementação por testes; BDD estabelece entendimento compartilhado de comportamento.",
+      "distractors": {
+        "a": "TDD começa com teste falhando.",
+        "b": "BDD admite automação.",
+        "d": "Testes de segurança continuam pertinentes.",
+        "e": "Não são modelos de versionamento."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
+    },
+    {
+      "id": "ima-d32-edital-27-v1",
+      "kind": "autoral",
+      "prompt": "Equipe usa main para versões publicadas, develop para integração, release para preparar versões e hotfix para corrigir produção. Qual fluxo clássico?",
+      "options": {
+        "a": "Trunk-Based com uma branch longa",
+        "b": "Gitflow",
+        "c": "Gateway BPMN",
+        "d": "TDD",
+        "e": "Git sem branches"
+      },
+      "correct": "b",
+      "explanation": "Gitflow clássico separa main, develop e branches auxiliares.",
+      "distractors": {
+        "a": "Trunk-Based não pressupõe develop duradoura.",
+        "c": "BPMN modela processos.",
+        "d": "TDD guia desenvolvimento por testes.",
+        "e": "O cenário utiliza branches."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
+    },
+    {
+      "id": "ima-d32-edital-28-v1",
+      "kind": "autoral",
+      "prompt": "Equipe deseja integrar pequenas mudanças frequentemente, evitando branches de semanas e preservando recursos incompletos fora da visão dos usuários. Qual prática?",
+      "options": {
+        "a": "Gitflow com feature longa obrigatória",
+        "b": "Eliminar testes de integração",
+        "c": "Merge trimestral",
+        "d": "Branch por usuário",
+        "e": "Trunk-Based Development com CI e feature flags quando apropriado"
+      },
+      "correct": "e",
+      "explanation": "Integração frequente ao trunk e branches curtas reduzem divergência; flags controlam exposição.",
+      "distractors": {
+        "a": "Branches longas não atendem ao objetivo.",
+        "b": "Testes ajudam a integrar com segurança.",
+        "c": "Merge tardio aumenta divergência.",
+        "d": "Branches por usuário não solucionam integração."
+      },
+      "section_ids": [
+        "d32-2-2"
+      ]
     }
   ]
 }
