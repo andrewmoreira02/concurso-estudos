@@ -140,6 +140,24 @@ function bounded(promise,label,ms=12000){
  let timer;
  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' excedeu '+ms+'ms')),ms);})]).finally(()=>clearTimeout(timer));
 }
+// A captura inicial é a interface real, com barras fixas. Para fotos isoladas
+// de componentes, impedir que navegação externa esconda partes do alvo.
+// Nunca alterar estilos do componente ou de seus ancestrais/descendentes.
+async function captureIsolated(page,el,callback){
+ await bounded(el.evaluate(n=>{
+  if(window.__ceCaptureExternalOverlays)throw Error('Overlays de captura anterior não restaurados');
+  const overlays=[...document.body.querySelectorAll('*')].filter(v=>!n.contains(v)&&!v.contains(n)&&['fixed','sticky'].includes(getComputedStyle(v).position));
+  window.__ceCaptureExternalOverlays=overlays.map(node=>({node,value:node.style.getPropertyValue('visibility'),priority:node.style.getPropertyPriority('visibility')}));
+  for(const v of overlays)v.style.setProperty('visibility','hidden','important');
+ }),'isolar somente navegação externa');
+ try{return {...await callback(),overlaysIsolated:true};}
+ finally{
+  await bounded(page.evaluate(()=>{
+   for(const {node,value,priority} of window.__ceCaptureExternalOverlays||[]){if(value)node.style.setProperty('visibility',value,priority);else node.style.removeProperty('visibility');}
+   delete window.__ceCaptureExternalOverlays;
+  }),'restaurar navegação externa');
+ }
+}
 async function captureComponent(page,session,el,path){
  const rect=await bounded(el.evaluate(async n=>{
   n.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
@@ -379,7 +397,9 @@ try {
             evidence.captureExpected++;
             try{
               const output='artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png';
-              evidence.captures.push(width===1280?await captureDesktop(page,session,el,output):filename==='aulas/rlm.html'?await captureViewportTiles(page,el,output):await captureComponent(page,session,el,output));
+              evidence.captures.push(width!==1280&&filename==='aulas/rlm.html'
+                ?{...await captureViewportTiles(page,el,output),overlaysIsolated:true}
+                :await captureIsolated(page,el,()=>width===1280?captureDesktop(page,session,el,output):captureComponent(page,session,el,output)));
             }catch(e){
               errors.push(file+' '+width+'px: falha ao capturar elemento '+(i+1)+': '+String(e));
             }
