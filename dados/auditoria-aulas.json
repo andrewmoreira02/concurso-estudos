@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:26:00Z",
+  "updated_at": "2026-12-07T02:25:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -4825,12 +4825,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "ima-2027-01-11": {
-        "execution_id": "audit-20261207-0220-7fa8d3c2",
-        "reserved_at": "2026-12-07T02:20:00.000Z",
-        "expires_at": "2026-12-07T04:20:00.000Z",
-        "status": "reserved"
-      },
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-0221-2c9e6f81",
         "reserved_at": "2026-12-07T02:21:00.000Z",
@@ -5088,7 +5082,7 @@
       },
       "ima-2027-01-11": {
         "execution_id": "audit-20261207-0220-7fa8d3c2",
-        "at": "2026-12-07T02:22:30Z",
+        "at": "2026-12-07T02:25:00Z",
         "status": "aguardando_validacao",
         "commits": [
           "6e0f771524ff99cc389627e62c8a86c4d66dd57d"
@@ -5136,10 +5130,113 @@
           "Diff de seis arquivos e ref sem force confirmados; catálogo e agenda sincronizados"
         ],
         "pending": [
-          "CI de geradores, mobile, navegação; teste sintético e inspeção de capturas",
-          "Confirmar Pages e correspondência de versões"
+          "Concluir CI mobile e navegação; conferir artefato oficial e hashes da versão",
+          "Confirmar deploy Pages de descendente e integridade dos HTMLs e dependências"
         ],
-        "next_action": "Conferir CI, artefatos e quiz sintético, confirmar deploy, concluir idempotentemente. Não duplicar as cinco questões."
+        "next_action": "Retomar apenas validação da aula 35. Geradores aprovados, estrutura HTML/JSON, teste estático em cinco larguras e teste sintético do motor real aprovados; não duplicar questões. Confirmar CI dinâmico, capturas oficiais e deploy antes de incrementar.",
+        "runs": [
+          47735461646,
+          47735461662,
+          47735461761
+        ],
+        "html_shas": {
+          "lesson": "56817f4b53f62985b39f7249870c67a60f60d82f",
+          "quiz": "e8bad87bafc5ecc5b06bfbe7e93d804e59f97c36"
+        },
+        "tests": {
+          "generator_result": "success",
+          "generator_ci": 47735461761,
+          "mobile_ci": 47735461646,
+          "navigation_ci": 47735461662,
+          "latest_runs": [
+            {
+              "id": 47735461646,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47735461662,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47735461761,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "static_chromium": {
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768
+            ],
+            "checks": 10,
+            "overflow": 0,
+            "inline_css": true,
+            "scripts_disabled": true
+          },
+          "synthetic_quiz": {
+            "questions": 9,
+            "blocks": 3,
+            "correct": 6,
+            "wrong": 3,
+            "incompleteRejected": true,
+            "duplicateRejected": true,
+            "reviewPersistence": true,
+            "storage": "isolated",
+            "realQuizCode": true
+          },
+          "build_artifact": 16023029063,
+          "build_artifact_verified": true
+        },
+        "latest_deploy_observations": [
+          {
+            "sha": "193be5e455adb04c93ae879c382abb2be6640007",
+            "runs": [
+              {
+                "id": 47735851835,
+                "status": "in_progress",
+                "conclusion": null
+              }
+            ]
+          },
+          {
+            "sha": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+            "runs": [
+              {
+                "id": 47735736808,
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "sha": "db5869bb0468651c42f976e35b5c03218dd19e1f",
+            "runs": [
+              {
+                "id": 47735719997,
+                "status": "completed",
+                "conclusion": "cancelled"
+              }
+            ]
+          },
+          {
+            "sha": "f30b481e7b9b65aa00319cfb1d6348fb2cea8e62",
+            "runs": [
+              {
+                "id": 47735679950,
+                "status": "completed",
+                "conclusion": "cancelled"
+              }
+            ]
+          }
+        ]
       },
       "ima-2027-01-06": {
         "execution_id": "audit-20261206-2319-c53be802",
