@@ -93,14 +93,41 @@ async function inspectOverflow(page){
 // Preservar a geometria real e falhar explicitamente se não for possível capturar.
 // No desktop, o screenshot nativo do elemento evita o bloqueio observado no
 // CDP de RLM a 1280 px. Verificar a viewport e as dimensões sem omitir alvos.
-async function captureDesktop(page,el,path){
- const before=await el.evaluate(n=>({viewport:innerWidth,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height}));
- const png=await el.screenshot({path,animations:'disabled',timeout:12000});
- const after=await el.evaluate(n=>({viewport:innerWidth,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height}));
- if(before.viewport!==1280||after.viewport!==before.viewport||Math.abs(after.width-before.width)>1||Math.abs(after.height-before.height)>1)throw Error('Geometria alterada durante a captura desktop');
- const width=png.readUInt32BE(16),height=png.readUInt32BE(20);
- if(Math.abs(width-before.width)>2||Math.abs(height-before.height)>2)throw Error('PNG desktop não corresponde às dimensões do elemento');
- return {file:path.replace(/^artifacts\//,''),width,height};
+async function desktopRect(el,scroll=false){
+ return bounded(el.evaluate(async (n,shouldScroll)=>{
+  if(shouldScroll)n.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  await document.fonts.ready;
+  let prior=null,stable=0;
+  for(let i=0;i<40;i++){
+   await new Promise(requestAnimationFrame);
+   const b=n.getBoundingClientRect();
+   const next={x:b.left+scrollX,y:b.top+scrollY,width:b.width,height:b.height,viewport:innerWidth};
+   stable=prior&&Object.keys(next).every(k=>Math.abs(next[k]-prior[k])<.5)?stable+1:0;
+   if(stable>=3)return next;
+   prior=next;
+  }
+  throw Error('Componente desktop não estabilizou');
+ },scroll),'estabilização desktop');
+}
+async function captureDesktop(page,session,el,path){
+ const failures=[];
+ // O próprio screenshot pode provocar resize/relayout. Repetir após
+ // estabilização e usar CDP como alternativa, sem aceitar PNG cortado.
+ for(let attempt=0;attempt<2;attempt++){
+  try{
+   const before=await desktopRect(el,true);
+   const png=await el.screenshot({animations:'disabled',timeout:12000});
+   const after=await desktopRect(el);
+   if(before.viewport!==1280||after.viewport!==1280||Object.keys(before).some(k=>Math.abs(after[k]-before[k])>1))throw Error('Geometria alterada durante a captura desktop: '+JSON.stringify({before,after}));
+   if(png.length<24)throw Error('PNG desktop inválido');
+   const width=png.readUInt32BE(16),height=png.readUInt32BE(20);
+   if(Math.abs(width-before.width)>2||Math.abs(height-before.height)>2)throw Error('PNG desktop não corresponde às dimensões do elemento');
+   writeFileSync(path,png);
+   return {file:path.replace(/^artifacts\//,''),width,height};
+  }catch(e){failures.push(String(e));}
+ }
+ try{return await captureComponent(page,session,el,path);}
+ catch(e){throw Error('Métodos de captura desktop falharam: '+[...failures,String(e)].join(' | '));}
 }
 function bounded(promise,label,ms=12000){
  let timer;
@@ -257,7 +284,7 @@ try {
             evidence.captureExpected++;
             try{
               const output='artifacts/mobile/'+width+'-'+slug+'-conteudo-'+(i+1)+'.png';
-              evidence.captures.push(width===1280?await captureDesktop(page,el,output):await captureComponent(page,session,el,output));
+              evidence.captures.push(width===1280?await captureDesktop(page,session,el,output):await captureComponent(page,session,el,output));
             }catch(e){
               errors.push(file+' '+width+'px: falha ao capturar elemento '+(i+1)+': '+String(e));
             }
