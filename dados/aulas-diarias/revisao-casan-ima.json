@@ -5,7 +5,7 @@
   "title": "Revisão dirigida CASAN → IMA — questões comentadas",
   "contest": "CASAN 2026 · AOCP · Cargo 404 · Prova 03",
   "subject": "Português e Tecnologia da Informação",
-  "description": "19 questões selecionadas na revisão anterior por relação com o edital IMA. Leia a questão reconstruída, a letra registrada, a teoria, o exemplo e as armadilhas. O caderno original e o gabarito oficial não puderam ser recuperados nesta edição; enunciados e explicações são reconstruções didáticas, não transcrições, e as letras são as da revisão anterior, ainda sujeitas à conferência e recursos. A leitura não registra avaliação.",
+  "description": "19 questões selecionadas na revisão anterior por relação com o edital IMA. Leia a questão reconstruída, a letra registrada, a teoria, o exemplo e as armadilhas. O caderno original e o gabarito oficial não puderam ser recuperados nesta edição; enunciados e explicações são reconstruções didáticas, não transcrições, e as letras são as da revisão anterior, ainda sujeitas à conferência e recursos. A leitura não registra avaliação. Para o IMA, aproveite os conceitos previstos no Anexo V e faça questionários próprios do IMA. Nenhuma letra histórica ou diagnóstico CASAN equivale a avaliação FURB. SOAP e Heroku são referências complementares, não exigências nominais do edital IMA.",
   "modules": [
     {
       "id": "rev-mod-1",
@@ -318,7 +318,7 @@
               "steps": [
                 "Uma API REST pode expor GET /clientes/42; um serviço gRPC pode declarar rpc BuscarCliente; Protobuf define a mensagem Cliente, não a arquitetura do sistema."
               ],
-              "conclusion": "A sequência é V–F–F–F: REST é estilo arquitetural; SOAP é protocolo de mensagens; gRPC é framework de RPC; Protobuf serializa mensagens; microsserviços buscam baixo acoplamento."
+              "conclusion": "REST é estilo arquitetural; SOAP é protocolo de mensagens; gRPC é framework de RPC; Protobuf serializa mensagens; microsserviços buscam baixo acoplamento. V–F–F–F é apenas registro histórico, não gabarito verificável sem as assertivas originais."
             },
             {
               "type": "warning",
@@ -1165,7 +1165,7 @@
               "steps": [
                 "Uma obrigação legal de guarda pode impedir exclusão imediata. Já conservar dados identificados indefinidamente por mera conveniência não se enquadra automaticamente nas exceções."
               ],
-              "conclusion": "O art. 16 admite conservação para cumprimento de obrigação legal/regulatória, estudo por órgão de pesquisa com anonimização quando possível e transferência a terceiro conforme a lei. A hipótese IV da questão não integra esse rol."
+              "conclusion": "O art. 16 admite quatro finalidades de conservação: obrigação legal ou regulatória; estudo por órgão de pesquisa, com anonimização sempre que possível; transferência a terceiro conforme a LGPD; e uso exclusivo do controlador, sem acesso por terceiro e com dados anonimizados. Não é possível decidir se a assertiva IV original era verdadeira sem seu texto."
             },
             {
               "type": "warning",
