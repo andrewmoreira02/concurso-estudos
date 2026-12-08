@@ -7509,30 +7509,6 @@
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
       },
-      "ima-2027-01-16": {
-        "execution_id": "audit-20261207-2338-c6d31b9e",
-        "reserved_at": "2026-12-08T02:38:30Z",
-        "expires_at": "2026-12-08T04:38:30Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-18": {
-        "execution_id": "audit-20261207-2338-c6d31b9e",
-        "reserved_at": "2026-12-08T02:38:30Z",
-        "expires_at": "2026-12-08T04:38:30Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-19": {
-        "execution_id": "audit-20261207-2338-c6d31b9e",
-        "reserved_at": "2026-12-08T02:38:30Z",
-        "expires_at": "2026-12-08T04:38:30Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-20": {
-        "execution_id": "audit-20261207-2338-c6d31b9e",
-        "reserved_at": "2026-12-08T02:38:30Z",
-        "expires_at": "2026-12-08T04:38:30Z",
-        "status": "reserved"
-      },
       "global:integration": {
         "execution_id": "audit-ti13-20261207-2346-91b2",
         "reserved_at": "2026-12-08T02:46:00Z",
@@ -7572,10 +7548,10 @@
     },
     "checkpoints": {
       "ima-2027-01-16": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "at": "2026-12-08T02:28:30Z",
+        "execution_id": "audit-20261207-2338-c6d31b9e",
+        "at": "2026-12-08T02:52:43.944Z",
         "status": "pending",
-        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
+        "prior_execution_id": "audit-20261207-2328-a71fc9d2",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -8348,9 +8324,9 @@
         "count_before": 0,
         "count_after": 0,
         "questions_before": 49,
-        "questions_after": 49,
-        "added_questions": 0,
-        "autoral": 49,
+        "questions_after": 50,
+        "added_questions": 1,
+        "autoral": 50,
         "adapted": 0,
         "sections_improved": 4,
         "section_map": {
@@ -8376,7 +8352,8 @@
             "ima-d40-aceite-27-v1",
             "ima-d40-aceite-28-v1",
             "ima-d40-final-43-v1",
-            "ima-d40-final-44-v1"
+            "ima-d40-final-44-v1",
+            "ima-d40-igualdade-50-v1"
           ],
           "d40-2-1": [
             "ima-d40-q3",
@@ -8523,10 +8500,16 @@
           ],
           "acumulação e mandato eletivo": [
             "ima-d40-final-49-v1"
+          ],
+          "igualdade constitucional (CF art. 5 caput/I e art. 3 III/IV)": [
+            "ima-d40-igualdade-50-v1"
           ]
         },
         "commits": [
-          "9dc76471376aeee3c694bb0cec960d237d345e89"
+          "9dc76471376aeee3c694bb0cec960d237d345e89",
+          "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+          "a19498796d3f48244cb3371585402dd32de7511d",
+          "d6af7be193fb65ac8c17c3d00405d3cb307e5feb"
         ],
         "official_check": {
           "date": "2026-12-07",
@@ -8595,14 +8578,112 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
-          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
-          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
+          "d40-1-2: avaliar explicitamente a EC 142/2026 (XLVI-A, LXXX e LXXXI) e distinguir desapropriação/função social; conferir alcance literal vigente.",
+          "d40-2-2: avaliar EC 140/2026 §5º-A e EC 142/2026 §7º do art. 40; autorização de subsidiárias/participação (art. 37 XX) e perda de cargo por excesso de despesa (art. 169 §4º) não são testadas diretamente.",
+          "d40-1-2: igualdade corrigida, não repetir.",
+          "Confirmar referência normativa de cada objetivo e distrator, incluindo errata integral; fechar matriz atômica sem duplicar questões.",
+          "Inspecionar versão atual em todos os estados, subseções, blocos de quiz e feedback nas seis larguras; validar Lido, navegação, persistência, revisões e acessibilidade manual. Testes de geradores, quizzes e backup/planejamento no commit d6af7be passaram; não repetir os mesmos testes sem mudança de dependências.",
+          "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite."
         ],
-        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
+        "next_action": "Retomar somente IDs deste lote após nova reserva CAS. Tratar lacunas específicas listadas, adquirir global:integration quando livre para alterações de catálogo/agenda, validar resultados do CI e evidência visual/deploy. Não repetir correção da igualdade. Incrementar exatamente uma vez somente com todos os critérios comprovados.",
         "questions_explanations_improved": 2,
         "distractor_explanations_improved": 5,
         "audit_current": {
+          "execution_id": "audit-20261207-2338-c6d31b9e",
+          "checkpoint_base": "audit-20261207-2328-a71fc9d2",
+          "counter_delta": 0,
+          "questions_reviewed": 50,
+          "subsections_read": 4,
+          "review_scope": "Leitura de enunciados, alternativas, gabaritos, explicações, distratores e blocos teóricos; verificações estruturais JSON/HTML, conferência normativa pontual e exemplos/cálculos. Não equivale a certificação exaustiva de cada referência ou cobertura de todos os objetivos.",
+          "semantic_acceptance": false,
+          "visual_acceptance": false,
+          "pages_current_confirmed": false,
+          "prior_runs": {
+            "generator": {
+              "id": 47972205555,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47972205441,
+              "conclusion": "success",
+              "artifact": 16127529161
+            },
+            "navigation": {
+              "id": 47972205568,
+              "conclusion": "failure",
+              "jobs": [
+                147160794590,
+                147160794805
+              ]
+            },
+            "mobile": {
+              "id": 47972205543,
+              "revision": "a19498796d3f48244cb3371585402dd32de7511d",
+              "artifacts": {
+                "320": 16127399651,
+                "360": 16129365576,
+                "390": 16128701941,
+                "430": 16128841519,
+                "768": 16129176009,
+                "1280": 16128123399
+              },
+              "visual_review": "Inspecionadas capturas do viewport inicial das oito páginas do lote nas seis larguras (48); sem falha visual evidente nessas imagens; não toda a extensão nem estados interativos. Aula 40 ainda com 49 questões nesse snapshot."
+            }
+          },
+          "current_commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+          "current_runs": {
+            "generators": {
+              "id": 47973144738,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47973144688,
+              "conclusion": "success",
+              "artifact": 16129895021
+            },
+            "code": {
+              "id": 47973144690,
+              "conclusion": "success",
+              "scope": "teste de código; Pages atual não confirmado"
+            },
+            "backup_planning": {
+              "id": 47973144747,
+              "conclusion": "success"
+            },
+            "navigation": {
+              "id": 47973144727,
+              "status": "in_progress_at_observation"
+            },
+            "mobile": {
+              "id": 47973144677,
+              "status": "in_progress_or_queued_at_observation"
+            }
+          },
+          "shared_regression": {
+            "prior_run": 47972486675,
+            "notes": "verificar-cobrado-prova.mjs:46 tenta clicar radio desabilitado ti-bigo-08; verificar-microaulas-ima.mjs:60 divergência 2 != 3 no run 47972205568; versão posterior do teste microaulas já considera expectedAnnulled, não comprovado novo aceite. Não editar superfícies globais/legadas sem lease; global:integration atualmente reservado por outro agente."
+          },
+          "official_check": "Portal FURB, Anexo V pp. 58–60, última Errata 01 12/11/2026 listada; fontes federais e ALESC consultadas pontualmente. Biblioteca privada consultada parcialmente; estado/plano e regras integrais ainda requerem leitura.",
+          "pending_objectives": [
+            "d40-1-2: avaliar explicitamente a EC 142/2026 (XLVI-A, LXXX e LXXXI) e distinguir desapropriação/função social; conferir alcance literal vigente.",
+            "d40-2-2: avaliar EC 140/2026 §5º-A e EC 142/2026 §7º do art. 40; autorização de subsidiárias/participação (art. 37 XX) e perda de cargo por excesso de despesa (art. 169 §4º) não são testadas diretamente.",
+            "d40-1-2: igualdade corrigida, não repetir."
+          ]
+        },
+        "followup_igualdade": {
+          "execution_id": "audit-20261207-2338-c6d31b9e",
+          "commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+          "count_before": 49,
+          "count_after": 50,
+          "question_id": "ima-d40-igualdade-50-v1",
+          "section_id": "d40-1-2",
+          "source": "CF art. 5º caput e I; art. 3º III e IV; texto consolidado Planalto consultado 07/12/2026",
+          "status": "integrado_ci_geradores_quiz_backup_aprovado_visual_deploy_pendente",
+          "baseline_fieldsets_reproduced": 49,
+          "previous_ids_preserved": true,
+          "catalog_agenda_updated": true
+        },
+        "prior_audit_current": {
           "notes": "EC 140/141/142 de 2026: três parágrafos, fontes oficiais e questão ima-d40-complemento-21-v1, gabarito d preservado; commit 99126bf464f199fa1a724e3982c7d4daad2bdcbd.",
           "questions_before": 49,
           "questions_after": 49,
@@ -8631,19 +8712,6 @@
           "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
           "shared_integration_lease": "Outro agente; não modificado",
           "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
-        },
-        "followup_igualdade": {
-          "execution_id": "audit-20261207-2338-c6d31b9e",
-          "commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
-          "count_before": 49,
-          "count_after": 50,
-          "question_id": "ima-d40-igualdade-50-v1",
-          "section_id": "d40-1-2",
-          "source": "CF art. 5º caput e I; art. 3º III e IV; texto consolidado Planalto consultado 07/12/2026",
-          "status": "integrado_aguardando_ci",
-          "baseline_fieldsets_reproduced": 49,
-          "previous_ids_preserved": true,
-          "catalog_agenda_updated": true
         }
       },
       "ima-2026-11-24": {
@@ -9766,10 +9834,10 @@
         }
       },
       "ima-2027-01-18": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "at": "2026-12-08T02:28:30Z",
+        "execution_id": "audit-20261207-2338-c6d31b9e",
+        "at": "2026-12-08T02:52:43.944Z",
         "status": "pending",
-        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
+        "prior_execution_id": "audit-20261207-2328-a71fc9d2",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -10626,7 +10694,9 @@
           ]
         },
         "commits": [
-          "9dc76471376aeee3c694bb0cec960d237d345e89"
+          "9dc76471376aeee3c694bb0cec960d237d345e89",
+          "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+          "a19498796d3f48244cb3371585402dd32de7511d"
         ],
         "official_check": {
           "date": "2026-12-07",
@@ -10695,14 +10765,99 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
-          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
-          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
+          "d41-1-1: avaliar início de ofício/a pedido e distinguir escopo federal e remissão estadual apenas a princípios.",
+          "d41-1-2: legitimados recursais art. 58, consulta/audiência arts. 31–32, hipóteses de não conhecimento art. 63, iniciativa e limites da prova/recusa motivada; verificar lacunas por objetivo e evitar duplicação.",
+          "d41-2-2: não afetação de impostos com exceções, unidade/totalidade e publicidade; verificar distinções ainda não diretamente avaliadas.",
+          "Confirmar referência normativa de cada objetivo e distrator, incluindo errata integral; fechar matriz atômica sem duplicar questões.",
+          "Inspecionar versão atual em todos os estados, subseções, blocos de quiz e feedback nas seis larguras; validar Lido, navegação, persistência, revisões e acessibilidade manual. Testes de geradores, quizzes e backup/planejamento no commit d6af7be passaram; não repetir os mesmos testes sem mudança de dependências.",
+          "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite."
         ],
-        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
+        "next_action": "Retomar somente IDs deste lote após nova reserva CAS. Tratar lacunas específicas listadas, adquirir global:integration quando livre para alterações de catálogo/agenda, validar resultados do CI e evidência visual/deploy. Não repetir correção da igualdade. Incrementar exatamente uma vez somente com todos os critérios comprovados.",
         "questions_explanations_improved": 7,
         "distractor_explanations_improved": 20,
         "audit_current": {
+          "execution_id": "audit-20261207-2338-c6d31b9e",
+          "checkpoint_base": "audit-20261207-2328-a71fc9d2",
+          "counter_delta": 0,
+          "questions_reviewed": 42,
+          "subsections_read": 4,
+          "review_scope": "Leitura de enunciados, alternativas, gabaritos, explicações, distratores e blocos teóricos; verificações estruturais JSON/HTML, conferência normativa pontual e exemplos/cálculos. Não equivale a certificação exaustiva de cada referência ou cobertura de todos os objetivos.",
+          "semantic_acceptance": false,
+          "visual_acceptance": false,
+          "pages_current_confirmed": false,
+          "prior_runs": {
+            "generator": {
+              "id": 47972205555,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47972205441,
+              "conclusion": "success",
+              "artifact": 16127529161
+            },
+            "navigation": {
+              "id": 47972205568,
+              "conclusion": "failure",
+              "jobs": [
+                147160794590,
+                147160794805
+              ]
+            },
+            "mobile": {
+              "id": 47972205543,
+              "revision": "a19498796d3f48244cb3371585402dd32de7511d",
+              "artifacts": {
+                "320": 16127399651,
+                "360": 16129365576,
+                "390": 16128701941,
+                "430": 16128841519,
+                "768": 16129176009,
+                "1280": 16128123399
+              },
+              "visual_review": "Inspecionadas capturas do viewport inicial das oito páginas do lote nas seis larguras (48); sem falha visual evidente nessas imagens; não toda a extensão nem estados interativos. Aula 40 ainda com 49 questões nesse snapshot."
+            }
+          },
+          "current_commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+          "current_runs": {
+            "generators": {
+              "id": 47973144738,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47973144688,
+              "conclusion": "success",
+              "artifact": 16129895021
+            },
+            "code": {
+              "id": 47973144690,
+              "conclusion": "success",
+              "scope": "teste de código; Pages atual não confirmado"
+            },
+            "backup_planning": {
+              "id": 47973144747,
+              "conclusion": "success"
+            },
+            "navigation": {
+              "id": 47973144727,
+              "status": "in_progress_at_observation"
+            },
+            "mobile": {
+              "id": 47973144677,
+              "status": "in_progress_or_queued_at_observation"
+            }
+          },
+          "shared_regression": {
+            "prior_run": 47972486675,
+            "notes": "verificar-cobrado-prova.mjs:46 tenta clicar radio desabilitado ti-bigo-08; verificar-microaulas-ima.mjs:60 divergência 2 != 3 no run 47972205568; versão posterior do teste microaulas já considera expectedAnnulled, não comprovado novo aceite. Não editar superfícies globais/legadas sem lease; global:integration atualmente reservado por outro agente."
+          },
+          "official_check": "Portal FURB, Anexo V pp. 58–60, última Errata 01 12/11/2026 listada; fontes federais e ALESC consultadas pontualmente. Biblioteca privada consultada parcialmente; estado/plano e regras integrais ainda requerem leitura.",
+          "pending_objectives": [
+            "d41-1-1: avaliar início de ofício/a pedido e distinguir escopo federal e remissão estadual apenas a princípios.",
+            "d41-1-2: legitimados recursais art. 58, consulta/audiência arts. 31–32, hipóteses de não conhecimento art. 63, iniciativa e limites da prova/recusa motivada; verificar lacunas por objetivo e evitar duplicação.",
+            "d41-2-2: não afetação de impostos com exceções, unidade/totalidade e publicidade; verificar distinções ainda não diretamente avaliadas."
+          ]
+        },
+        "prior_audit_current": {
           "notes": "Âmbito federal da Lei 9.784/1999 e remissão estadual a princípios no art. 1º §2º da Lei 14.675/2009; teoria e fonte; commit a19498796d3f48244cb3371585402dd32de7511d.",
           "questions_before": 42,
           "questions_after": 42,
@@ -10734,10 +10889,10 @@
         }
       },
       "ima-2027-01-19": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "at": "2026-12-08T02:28:30Z",
+        "execution_id": "audit-20261207-2338-c6d31b9e",
+        "at": "2026-12-08T02:52:43.944Z",
         "status": "pending",
-        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
+        "prior_execution_id": "audit-20261207-2328-a71fc9d2",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -11524,7 +11679,9 @@
           ]
         },
         "commits": [
-          "9dc76471376aeee3c694bb0cec960d237d345e89"
+          "9dc76471376aeee3c694bb0cec960d237d345e89",
+          "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+          "a19498796d3f48244cb3371585402dd32de7511d"
         ],
         "official_check": {
           "date": "2026-12-07",
@@ -11593,14 +11750,97 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
-          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
-          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
+          "d42-2-2: LC 140/2011, arts. 13 e 17 §3º: licenciamento por único ente, manifestação não vinculante, fiscalização comum e prevalência do auto do licenciador — questão atual 11 avalia apenas repartição genérica.",
+          "d42-2-1: avaliar atribuições específicas art. 12 XV–XVII e revogação art. 13 III; conferir cobertura real das competências e estrutura literal art. 3º versus decreto.",
+          "Confirmar referência normativa de cada objetivo e distrator, incluindo errata integral; fechar matriz atômica sem duplicar questões.",
+          "Inspecionar versão atual em todos os estados, subseções, blocos de quiz e feedback nas seis larguras; validar Lido, navegação, persistência, revisões e acessibilidade manual. Testes de geradores, quizzes e backup/planejamento no commit d6af7be passaram; não repetir os mesmos testes sem mudança de dependências.",
+          "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite."
         ],
-        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
+        "next_action": "Retomar somente IDs deste lote após nova reserva CAS. Tratar lacunas específicas listadas, adquirir global:integration quando livre para alterações de catálogo/agenda, validar resultados do CI e evidência visual/deploy. Não repetir correção da igualdade. Incrementar exatamente uma vez somente com todos os critérios comprovados.",
         "questions_explanations_improved": 5,
         "distractor_explanations_improved": 16,
         "audit_current": {
+          "execution_id": "audit-20261207-2338-c6d31b9e",
+          "checkpoint_base": "audit-20261207-2328-a71fc9d2",
+          "counter_delta": 0,
+          "questions_reviewed": 35,
+          "subsections_read": 4,
+          "review_scope": "Leitura de enunciados, alternativas, gabaritos, explicações, distratores e blocos teóricos; verificações estruturais JSON/HTML, conferência normativa pontual e exemplos/cálculos. Não equivale a certificação exaustiva de cada referência ou cobertura de todos os objetivos.",
+          "semantic_acceptance": false,
+          "visual_acceptance": false,
+          "pages_current_confirmed": false,
+          "prior_runs": {
+            "generator": {
+              "id": 47972205555,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47972205441,
+              "conclusion": "success",
+              "artifact": 16127529161
+            },
+            "navigation": {
+              "id": 47972205568,
+              "conclusion": "failure",
+              "jobs": [
+                147160794590,
+                147160794805
+              ]
+            },
+            "mobile": {
+              "id": 47972205543,
+              "revision": "a19498796d3f48244cb3371585402dd32de7511d",
+              "artifacts": {
+                "320": 16127399651,
+                "360": 16129365576,
+                "390": 16128701941,
+                "430": 16128841519,
+                "768": 16129176009,
+                "1280": 16128123399
+              },
+              "visual_review": "Inspecionadas capturas do viewport inicial das oito páginas do lote nas seis larguras (48); sem falha visual evidente nessas imagens; não toda a extensão nem estados interativos. Aula 40 ainda com 49 questões nesse snapshot."
+            }
+          },
+          "current_commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+          "current_runs": {
+            "generators": {
+              "id": 47973144738,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47973144688,
+              "conclusion": "success",
+              "artifact": 16129895021
+            },
+            "code": {
+              "id": 47973144690,
+              "conclusion": "success",
+              "scope": "teste de código; Pages atual não confirmado"
+            },
+            "backup_planning": {
+              "id": 47973144747,
+              "conclusion": "success"
+            },
+            "navigation": {
+              "id": 47973144727,
+              "status": "in_progress_at_observation"
+            },
+            "mobile": {
+              "id": 47973144677,
+              "status": "in_progress_or_queued_at_observation"
+            }
+          },
+          "shared_regression": {
+            "prior_run": 47972486675,
+            "notes": "verificar-cobrado-prova.mjs:46 tenta clicar radio desabilitado ti-bigo-08; verificar-microaulas-ima.mjs:60 divergência 2 != 3 no run 47972205568; versão posterior do teste microaulas já considera expectedAnnulled, não comprovado novo aceite. Não editar superfícies globais/legadas sem lease; global:integration atualmente reservado por outro agente."
+          },
+          "official_check": "Portal FURB, Anexo V pp. 58–60, última Errata 01 12/11/2026 listada; fontes federais e ALESC consultadas pontualmente. Biblioteca privada consultada parcialmente; estado/plano e regras integrais ainda requerem leitura.",
+          "pending_objectives": [
+            "d42-2-2: LC 140/2011, arts. 13 e 17 §3º: licenciamento por único ente, manifestação não vinculante, fiscalização comum e prevalência do auto do licenciador — questão atual 11 avalia apenas repartição genérica.",
+            "d42-2-1: avaliar atribuições específicas art. 12 XV–XVII e revogação art. 13 III; conferir cobertura real das competências e estrutura literal art. 3º versus decreto."
+          ]
+        },
+        "prior_audit_current": {
           "notes": "LC 140/2011, arts. 7–9, 13 e 17: distinção competência de licenciamento e fiscalização comum; teoria e fonte; commit a19498796d3f48244cb3371585402dd32de7511d.",
           "questions_before": 35,
           "questions_after": 35,
@@ -11632,10 +11872,10 @@
         }
       },
       "ima-2027-01-20": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "at": "2026-12-08T02:28:30Z",
+        "execution_id": "audit-20261207-2338-c6d31b9e",
+        "at": "2026-12-08T02:52:43.944Z",
         "status": "pending",
-        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
+        "prior_execution_id": "audit-20261207-2328-a71fc9d2",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -12490,7 +12730,9 @@
           ]
         },
         "commits": [
-          "9dc76471376aeee3c694bb0cec960d237d345e89"
+          "9dc76471376aeee3c694bb0cec960d237d345e89",
+          "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+          "a19498796d3f48244cb3371585402dd32de7511d"
         ],
         "official_check": {
           "date": "2026-12-07",
@@ -12559,14 +12801,99 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
-          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
-          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
+          "d43-1-1 e d43-1-2: questões e cálculos conferidos; sem nova correção comprovada; conferir cobertura de hipóteses taxa negativa e fatores de MFA.",
+          "d43-2-1: verificar aplicação da literalidade da composição/regra histórica de presidência sem inferir estrutura atual; confrontar cada inciso citado com ALESC.",
+          "d43-2-2: avaliar sigla literal FCDA no art. 27 versus FCAD, se objetivo pedagógico explícito; verificar cobertura das demais destinações e fontes sem duplicar questões.",
+          "Confirmar referência normativa de cada objetivo e distrator, incluindo errata integral; fechar matriz atômica sem duplicar questões.",
+          "Inspecionar versão atual em todos os estados, subseções, blocos de quiz e feedback nas seis larguras; validar Lido, navegação, persistência, revisões e acessibilidade manual. Testes de geradores, quizzes e backup/planejamento no commit d6af7be passaram; não repetir os mesmos testes sem mudança de dependências.",
+          "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite."
         ],
-        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
+        "next_action": "Retomar somente IDs deste lote após nova reserva CAS. Tratar lacunas específicas listadas, adquirir global:integration quando livre para alterações de catálogo/agenda, validar resultados do CI e evidência visual/deploy. Não repetir correção da igualdade. Incrementar exatamente uma vez somente com todos os critérios comprovados.",
         "questions_explanations_improved": 7,
         "distractor_explanations_improved": 22,
         "audit_current": {
+          "execution_id": "audit-20261207-2338-c6d31b9e",
+          "checkpoint_base": "audit-20261207-2328-a71fc9d2",
+          "counter_delta": 0,
+          "questions_reviewed": 37,
+          "subsections_read": 4,
+          "review_scope": "Leitura de enunciados, alternativas, gabaritos, explicações, distratores e blocos teóricos; verificações estruturais JSON/HTML, conferência normativa pontual e exemplos/cálculos. Não equivale a certificação exaustiva de cada referência ou cobertura de todos os objetivos.",
+          "semantic_acceptance": false,
+          "visual_acceptance": false,
+          "pages_current_confirmed": false,
+          "prior_runs": {
+            "generator": {
+              "id": 47972205555,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47972205441,
+              "conclusion": "success",
+              "artifact": 16127529161
+            },
+            "navigation": {
+              "id": 47972205568,
+              "conclusion": "failure",
+              "jobs": [
+                147160794590,
+                147160794805
+              ]
+            },
+            "mobile": {
+              "id": 47972205543,
+              "revision": "a19498796d3f48244cb3371585402dd32de7511d",
+              "artifacts": {
+                "320": 16127399651,
+                "360": 16129365576,
+                "390": 16128701941,
+                "430": 16128841519,
+                "768": 16129176009,
+                "1280": 16128123399
+              },
+              "visual_review": "Inspecionadas capturas do viewport inicial das oito páginas do lote nas seis larguras (48); sem falha visual evidente nessas imagens; não toda a extensão nem estados interativos. Aula 40 ainda com 49 questões nesse snapshot."
+            }
+          },
+          "current_commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+          "current_runs": {
+            "generators": {
+              "id": 47973144738,
+              "conclusion": "success"
+            },
+            "quiz": {
+              "id": 47973144688,
+              "conclusion": "success",
+              "artifact": 16129895021
+            },
+            "code": {
+              "id": 47973144690,
+              "conclusion": "success",
+              "scope": "teste de código; Pages atual não confirmado"
+            },
+            "backup_planning": {
+              "id": 47973144747,
+              "conclusion": "success"
+            },
+            "navigation": {
+              "id": 47973144727,
+              "status": "in_progress_at_observation"
+            },
+            "mobile": {
+              "id": 47973144677,
+              "status": "in_progress_or_queued_at_observation"
+            }
+          },
+          "shared_regression": {
+            "prior_run": 47972486675,
+            "notes": "verificar-cobrado-prova.mjs:46 tenta clicar radio desabilitado ti-bigo-08; verificar-microaulas-ima.mjs:60 divergência 2 != 3 no run 47972205568; versão posterior do teste microaulas já considera expectedAnnulled, não comprovado novo aceite. Não editar superfícies globais/legadas sem lease; global:integration atualmente reservado por outro agente."
+          },
+          "official_check": "Portal FURB, Anexo V pp. 58–60, última Errata 01 12/11/2026 listada; fontes federais e ALESC consultadas pontualmente. Biblioteca privada consultada parcialmente; estado/plano e regras integrais ainda requerem leitura.",
+          "pending_objectives": [
+            "d43-1-1 e d43-1-2: questões e cálculos conferidos; sem nova correção comprovada; conferir cobertura de hipóteses taxa negativa e fatores de MFA.",
+            "d43-2-1: verificar aplicação da literalidade da composição/regra histórica de presidência sem inferir estrutura atual; confrontar cada inciso citado com ALESC.",
+            "d43-2-2: avaliar sigla literal FCDA no art. 27 versus FCAD, se objetivo pedagógico explícito; verificar cobertura das demais destinações e fontes sem duplicar questões."
+          ]
+        },
+        "prior_audit_current": {
           "notes": "Questão ima-d43-q1 reformulada para evitar ambiguidade entre propriedade e mecanismo de assinatura; explicação e distrator d, gabarito c mantido; commit a19498796d3f48244cb3371585402dd32de7511d.",
           "questions_before": 37,
           "questions_after": 37,
