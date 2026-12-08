@@ -192,10 +192,12 @@
     renderizar();
     if ("IntersectionObserver" in window) {
       const observador = new IntersectionObserver(entradas => {
-        visivel = entradas.some(entrada => entrada.isIntersecting);
+        visivel = entradas.some(entrada => entrada.isIntersecting && entrada.intersectionRatio >= .1);
+        demonstracao.dataset.demoInView = String(visivel);
         programar();
-      }, {threshold: 0});
-      observador.observe(demonstracao);
+      }, {threshold: [0, .1]});
+      // Estar com o fim do cartão visível não significa estar vendo o código.
+      observador.observe(codigo?.parentElement || demonstracao);
     } else {
       pausado = true; visivel = true; renderizar();
     }

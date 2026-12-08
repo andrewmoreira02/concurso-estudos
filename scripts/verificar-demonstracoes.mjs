@@ -19,7 +19,8 @@ try {
   const progresso = demonstracao.locator('[data-demo-progress]');
   const etapas = demonstracao.locator('.ce-demo-steps > li');
   const total = await etapas.count();
-  await demonstracao.scrollIntoViewIfNeeded();
+  await demonstracao.locator(':scope > pre').evaluate(elemento=>elemento.scrollIntoView({block:'center',behavior:'instant'}));
+  await demonstracao.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached'});
   await pagina.waitForFunction(elemento => elemento.textContent.startsWith('Etapa 2 '), await progresso.elementHandle(), {timeout: 12000});
   await demonstracao.locator('[data-demo-action="pause"]').click();
   const estado = await progresso.textContent();
@@ -87,23 +88,28 @@ try {
   const todas=auto.locator('[data-ce-debugger]');
   const primeira=todas.first();
   const estadoAuto=primeira.locator('[data-demo-progress]');
-  await primeira.locator('h4').scrollIntoViewIfNeeded();
+  async function mostrarCodigo(exemplo){
+    await exemplo.locator(':scope > pre').evaluate(elemento=>elemento.scrollIntoView({block:'center',behavior:'instant'}));
+    // IntersectionObserver é assíncrono; só avançar o relógio após a observação.
+    await exemplo.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached',timeout:10000});
+  }
+  await mostrarCodigo(primeira);
   await auto.clock.runFor(10000);
   assert.doesNotMatch(await estadoAuto.textContent(), /^Etapa 1 /);
-  await auto.evaluate(()=>window.scrollTo(0,0));
-  await auto.clock.runFor(250);
+  await auto.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await primeira.locator(':scope[data-demo-in-view="false"]').waitFor({state:'attached',timeout:10000});
   const fora=await estadoAuto.textContent();
   await auto.clock.runFor(10000);
   assert.equal(await estadoAuto.textContent(),fora,'Reprodução deve pausar fora da área visível');
-  await primeira.locator('h4').scrollIntoViewIfNeeded();
+  await mostrarCodigo(primeira);
   await auto.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});
   const oculta=await estadoAuto.textContent();
   await auto.clock.runFor(10000);
   assert.equal(await estadoAuto.textContent(),oculta,'Reprodução deve pausar na aba oculta');
   await auto.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
   for(const exemplo of await todas.all()){
-    await exemplo.locator('h4').scrollIntoViewIfNeeded();
     await exemplo.locator('[data-demo-speed]').selectOption('2');
+    await mostrarCodigo(exemplo);
     await exemplo.locator('[data-demo-action="restart"]').evaluate(botao=>botao.click());
     const etapas=await exemplo.locator('.ce-demo-steps > li').count();
     await auto.clock.runFor(etapas*4500+1000);
@@ -128,7 +134,7 @@ try {
     const texto = await codigo.textContent();
     await alternar.click();
     assert.equal(await alternar.getAttribute('aria-expanded'),'true');
-    assert.equal(await codigo.locator('.ce-debug-code-line:visible').count(),await codigo.locator('.ce-debug-code-line').count());
+    assert.ok(await codigo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.every(linha=>getComputedStyle(linha).display!=='none')));
     assert.equal(await codigo.textContent(),texto);
   }
   const paineis = reduzida.locator('[data-ce-debugger] > pre');
