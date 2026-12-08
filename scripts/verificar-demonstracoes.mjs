@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const chrome = process.env.CHROME_BIN || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
+if (!chrome) throw Error('Chromium/Chrome não encontrado');
+const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox','--allow-file-access-from-files','--disable-dev-shm-usage'] });
+const url = pathToFileURL(resolve('aulas/ima-2026-11-24.html')).href;
+try {
+  const pagina = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'no-preference' });
+  await pagina.goto(url);
+  assert.equal(await pagina.locator('[data-ce-demo]').count(), 5);
+  const demonstracao = pagina.locator('[data-ce-demo]').first();
+  const progresso = demonstracao.locator('[data-demo-progress]');
+  const etapas = demonstracao.locator('.ce-demo-steps > li');
+  const total = await etapas.count();
+  await demonstracao.scrollIntoViewIfNeeded();
+  await pagina.waitForFunction(elemento => elemento.textContent.startsWith('Etapa 2 '), await progresso.elementHandle(), {timeout: 12000});
+  await demonstracao.locator('[data-demo-action="pause"]').click();
+  const estado = await progresso.textContent();
+  await pagina.waitForTimeout(9500);
+  assert.equal(await progresso.textContent(), estado, 'Pausa deve impedir avanço');
+  await demonstracao.locator('[data-demo-action="previous"]').click();
+  assert.match(await progresso.textContent(), /^Etapa 1 /);
+  await demonstracao.locator('[data-demo-action="restart"]').click();
+  await pagina.waitForFunction(({elemento, total}) => elemento.textContent === 'Etapa ' + total + ' de ' + total, {elemento: await progresso.elementHandle(), total}, {timeout: total * 10000});
+  assert.match(await etapas.last().textContent(), /resultado = 5/);
+  assert.equal(await demonstracao.locator('.ce-demo-steps > li:not([hidden])').count(), 1);
+  assert.equal(await demonstracao.locator('[data-demo-action="next"]').isDisabled(), true);
+  assert.equal(await demonstracao.evaluate(elemento => elemento.scrollWidth <= elemento.clientWidth + 2), true);
+  await pagina.close();
+
+  const reduzida = await browser.newPage({ viewport: { width: 320, height: 720 }, reducedMotion: 'reduce' });
+  await reduzida.goto(url);
+  const exemplo = reduzida.locator('[data-ce-demo]').first();
+  await exemplo.scrollIntoViewIfNeeded();
+  assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(), 'Reproduzir');
+  await reduzida.waitForTimeout(9500);
+  assert.match(await exemplo.locator('[data-demo-progress]').textContent(), /^Etapa 1 /);
+  await exemplo.locator('[data-demo-action="next"]').click();
+  assert.match(await exemplo.locator('[data-demo-progress]').textContent(), /^Etapa 2 /);
+  await reduzida.close();
+
+  const estatico = await browser.newPage({ javaScriptEnabled: false });
+  await estatico.goto(url);
+  const fallback = estatico.locator('[data-ce-demo]').first();
+  assert.equal(await fallback.locator('.ce-demo-steps > li:not([hidden])').count(), total);
+  assert.equal(await fallback.locator('.ce-demo-controls').isVisible(), false);
+  await estatico.close();
+  console.log('Demonstrações: reprodução automática, saída, pausa, reinício, acessibilidade e fallback aprovados.');
+} finally {
+  await browser.close();
+}
