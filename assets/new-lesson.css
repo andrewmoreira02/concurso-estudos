@@ -41,4 +41,4 @@ a{color:#9fe7f1}button,input,select{font:inherit}button,select,input{accent-colo
 }
 
 /* Títulos longos no viewport mínimo: preservar palavras e tamanho legível. */
-@media(max-width:440px){.nl-hero h1{font-size:clamp(1.35rem,5.5vw,1.8rem);overflow-wrap:normal;word-break:normal}}
+@media(max-width:440px){ .ce-lesson-page.ce-new .nl-hero h1{font-size:clamp(1.35rem,5.5vw,1.8rem)!important;overflow-wrap:anywhere;word-break:normal}}

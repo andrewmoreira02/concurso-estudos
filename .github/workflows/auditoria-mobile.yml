@@ -57,6 +57,8 @@ jobs:
           BROWSER="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -print -quit)"
           test -n "$BROWSER" || { echo "Navegador nao encontrado"; exit 1; }
           echo "CHROME_BIN=$BROWSER" >> "$GITHUB_ENV"
+      - name: Validar captura real de requisições Playwright
+        run: node scripts/testar-auditoria-mobile-dependencias.mjs --browser
       - name: Auditar todos os HTMLs e variantes IMA na largura selecionada
         env:
           CE_AUDIT_AXE: '1'

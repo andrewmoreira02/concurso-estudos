@@ -8,10 +8,10 @@ import {inventory,staticGraph,observeRequests,evidenceFor,validateEvidence,valid
 const root=mkdtempSync(resolve(tmpdir(),'ce-deps-'));
 try{
  for(const d of ['assets','dados','aulas'])mkdirSync(resolve(root,d));
- const files={'aulas/teste.html':'<link href="../assets/main.css?v=1" rel="stylesheet"><script type="module" src="../assets/main.js"></script><img src="../assets/figure.svg">',
+ const files={'aulas/teste.html':'<!doctype html><link href="../assets/main.css?v=1" rel="stylesheet"><script type="module" src="../assets/main.js"></script><p style="font-family:x">Fixture</p><img src="../assets/figure.svg">',
  'assets/main.css':'@import "theme.css";','assets/theme.css':'@font-face{font-family:x;src:url(font.woff2)}',
- 'assets/font.woff2':'synthetic font','assets/main.js':'import("./dynamic.js");fetch("../dados/data.json");',
- 'assets/dynamic.js':'export const x=1;','dados/data.json':'{"x":1}','assets/figure.svg':'<svg/>','assets/conditional.js':'export const y=1'};
+ 'assets/font.woff2':'synthetic font','assets/main.js':'Promise.all([import("./dynamic.js"),fetch("../dados/data.json").then(r=>r.json())]).then(()=>window.ready=true);',
+ 'assets/dynamic.js':'export const x=1;','dados/data.json':'{"x":1}','assets/figure.svg':'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="20" height="20"/></svg>','assets/conditional.js':'export const y=1'};
  for(const [p,s] of Object.entries(files))writeFileSync(resolve(root,p),s);
  const names=Object.keys(files),manifest=inventory(root,names),entry='aulas/teste.html';
  const graph=staticGraph(root,entry,manifest);
@@ -33,5 +33,23 @@ try{
   writeFileSync(resolve(root,p),files[p]);
  }
  assert.throws(()=>validateEvidence(root,entry,manifest,{...evidence,missing:['assets/absent.js']},320),/incompleta/);
+ if(process.argv.includes('--browser')){
+  const {chromium}=await import('playwright-core');
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--allow-file-access-from-files']});
+  try{
+   const page=await browser.newPage({viewport:{width:320,height:780}});
+   const tracer=observeRequests(page,root,entry,manifest,320);
+   await page.goto(pathToFileURL(resolve(root,entry)).href);
+   await page.waitForFunction(()=>window.ready===true);
+   await page.evaluate(()=>document.fonts.ready.then(()=>true));
+   tracer.state('interactive');
+   await page.evaluate(()=>import('../assets/conditional.js'));
+   const observed=tracer.stop();
+   for(const p of names)assert(observed.edges.some(x=>x.to===p),'Requisição Playwright ausente: '+p);
+   assert(observed.edges.some(x=>x.to==='assets/conditional.js'&&x.state==='interactive'));
+   validateEvidence(root,entry,manifest,evidenceFor(root,entry,manifest,observed),320);
+   console.log('SUCESSO: requisições reais Playwright, CSS, fonte, SVG, JSON e import dinâmico.');
+  }finally{await browser.close();}
+ }
  console.log('SUCESSO: dependências indiretas, runtime, privacidade e invalidação sem alterar HTML.');
 }finally{rmSync(root,{recursive:true,force:true});}

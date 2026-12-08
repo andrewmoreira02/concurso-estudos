@@ -40,7 +40,7 @@ try{
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]').length),details.logs,
     s.id+' envio incompleto criou sessão');
    const items=form.locator('[data-ce-question]');
-   let annulled=0;const subjects=new Set();
+   let annulled=0;
    for(let i=0;i<3;i++){
     const field=items.nth(i);
     const correct=await field.getAttribute('data-correct');
@@ -49,7 +49,6 @@ try{
     const disabled=await radios.evaluateAll(nodes=>nodes.every(n=>n.disabled));
     assert.equal(disabled,cancelled,s.id+' estado de alternativas anuladas');
     assert.equal(cancelled, (await field.getAttribute('data-ce-question'))==='ti-bigo-08',s.id+' anulação esperada na fixture');
-    subjects.add(await field.getAttribute('data-ce-subject'));
     if(cancelled){annulled++;assert.equal(await radios.evaluateAll(nodes=>nodes.filter(n=>n.checked).length),0);continue;}
     await field.locator('input[type="radio"][value="'+correct+'"]').check();
    }
