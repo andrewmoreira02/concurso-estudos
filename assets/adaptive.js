@@ -242,8 +242,7 @@ function model(){
  const hasUnansweredValid=l=>l.question_ids.some(id=>!attempted.has(id)&&!(l.annulled_question_ids||[]).includes(id));
  const availableQuestionSets=exam==='casan'?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:exam==='ima'?new Set(dailyQuestionSets.filter(hasUnansweredValid).map(l=>l.question_href)).size:0;
  const topicMap={'engenharia':'engenharia','banco-dados':'banco-dados','seguranca':'seguranca',
-  'algoritmos-oo':'algoritmos','portugues':'portugues','rlm':'rlm',
-  'legislacao-casan':'legislacao-atualidades'};
+  'algoritmos-oo':'algoritmos','portugues':'portugues','rlm':'rlm'};
  const eligible=lessons.filter(l=>l.weight>0&&l.studiedCount>0&&topicMap[l.id])
   .sort((a,b)=>b.weight-a.weight||b.studiedCount-a.studiedCount);
  let nextBlock=null;

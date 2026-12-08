@@ -8,7 +8,7 @@ const lease = (run,now,minutes) => ({execution_id:run,reserved_at:new Date(now).
 export function reserve(s,{run,orderedIds,mode='manual',now=Date.now()}) {
   validNow(now); assert(typeof run==='string' && run.length>=16,'Unique opaque run ID required');
   assert(['manual','hourly'].includes(mode)); const n=mode==='manual'?5:1;
-  const out=structuredClone(s),p=state(out); const rank=new Map(orderedIds.map((id,i)=>[id,i]));
+  const out=structuredClone(s),p=state(out); const rank=new Map(orderedIds.map((id,i)=>[id,i]).filter(([id])=>out.lessons[id]?.status!=='arquivado'));
   const pending=new Set([...Object.keys(p.checkpoints),...(out.integrated_audit?.corrective_queue??[]).filter(x=>x.status!=='concluida').map(x=>x.id),...(out.integrated_audit?.checkpoint?.id?[out.integrated_audit.checkpoint.id]:[])]);
   const existing=Object.entries(p.leases).filter(([id,l])=>rank.has(id)&&live(l,now)&&l.execution_id===run).map(([id])=>id);
   if(existing.length) return {state:out,ids:existing};
@@ -37,7 +37,7 @@ export function checkpoint(s,{run,id,evidence,now=Date.now()}) {
 export function complete(s,{run,id,evidence,now=Date.now()}) {
   const out=structuredClone(s),p=state(out),key=run+':'+id;if(p.completed[key])return out;
   owner(p,id,run,now);assert(evidence?.theory_verified===true&&evidence?.questions_verified===true&&evidence?.tests_verified===true&&evidence?.deploy_verified===true&&evidence?.commits?.length,'Evidence of integrated acceptance required');
-  const l=out.lessons[id];assert(l&&Number.isInteger(l.count)&&l.count>=0);
+  const l=out.lessons[id];assert(l&&l.status!=='arquivado'&&Number.isInteger(l.count)&&l.count>=0);
   const corrective=(out.integrated_audit?.corrective_queue??[]).find(x=>x.id===id&&x.status!=='concluida');
   const before=l.count;if(!corrective)l.count++;else corrective.status='concluida';
   const event={...evidence,execution_id:run,date:new Date(now).toISOString(),count_before:before,count_after:l.count};

@@ -404,14 +404,6 @@ try {
 
       for(const bad of dims.internals)errors.push(file+' '+width+'px: overflow interno '+JSON.stringify(bad));
       for(const bad of dims.outside)errors.push(file+' '+width+'px: conteúdo fora da viewport '+JSON.stringify(bad));
-      if(capture&&filename==='aulas/legislacao-casan-20-11.html' && (width===320||width===390)){
-        evidence.captureExpected++;
-        const filename='mobile/legislacao-1-1-'+width+'.png';
-        const png=await page.locator('#leg-1-1 .ce-visual-example').screenshot({
-          path:'artifacts/'+filename,animations:'disabled'
-        });
-        evidence.captures.push({file:filename,width:png.readUInt32BE(16),height:png.readUInt32BE(20)});
-      }
       if(capture)check(evidence.captures.length===evidence.captureExpected,file+' '+width+'px: evidência visual incompleta');
       check(dims.viewport === width, file + ' viewport inesperado: ' + JSON.stringify(dims));
       check(dims.htmlWidth <= width + 2, file + ' possui rolagem horizontal geral em ' + width + 'px: ' + JSON.stringify(dims));
@@ -440,8 +432,8 @@ try {
         check(await menu.getAttribute('aria-expanded') === 'true', 'Português índice não abriu');
         await page.evaluate(() => document.dispatchEvent(new MouseEvent('click', {bubbles:true})));
         check(await menu.getAttribute('aria-expanded') === 'false', 'Português índice não fechou ao tocar fora');
-      } else if (width<=430 && ['aulas/banco-dados.html','aulas/seguranca.html','aulas/algoritmos-oo.html','aulas/administracao-publica-ima.html','aulas/legislacao-ambiental-ima.html','aulas/legislacao-casan-20-11.html'].includes(file)) {
-        const expected = file.includes('legislacao-casan') ? 15 : 9;
+      } else if (width<=430 && ['aulas/banco-dados.html','aulas/seguranca.html','aulas/algoritmos-oo.html','aulas/administracao-publica-ima.html','aulas/legislacao-ambiental-ima.html'].includes(file)) {
+        const expected = 9;
         check(await page.locator('article.nl-section').count() === expected, file+' perdeu subseções');
         check(await page.locator('input[data-ce-read]').count() === expected, file+' perdeu controles Lido');
         check(await page.locator('article.nl-section .nl-end-read input[data-ce-read]').count() === expected, file+' Lido saiu do final');

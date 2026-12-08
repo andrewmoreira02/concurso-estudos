@@ -14,3 +14,5 @@ const p=checkpoint(d,{run:runA,id:ids[1],evidence:{pending:['CI'],next_action:'c
 const next=reserve(p,{run:'execution-delta-04',orderedIds:ids,now});assert.equal(next.ids[0],ids[1]);
 const g=reserveGlobal(next.state,{run:runA,now});assert.throws(()=>reserveGlobal(g,{run:runB,now}));assert(!releaseGlobal(g,{run:runA,now}).parallel_audit.leases['global:integration']);
 console.log('OK: lotes sem sobreposição, retomada, expiracao, fencing local, lock global e incremento idempotente');
+
+const archived=structuredClone(s);archived.lessons[ids[0]].status='arquivado';const active=reserve(archived,{run:runA,orderedIds:ids,now});assert.deepEqual(active.ids,ids.slice(1,6));assert.equal(active.state.lessons[ids[0]].count,0);assert(!active.state.parallel_audit.leases[ids[0]]);

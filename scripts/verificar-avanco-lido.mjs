@@ -65,7 +65,7 @@ async function one(path,kind){
    const pref=page.locator('#ce-next-reading-preference input');
    check(await pref.count()===1,'Preferência de avanço deve estar nas ferramentas finais');
    check(await pref.isChecked(),'Avanço deve começar ligado');
-   const expected=kind==='legislacao-casan'?15:9;
+   const expected=9;
    check(await page.locator('.ce-step-next').count()===expected,'Cada uma das '+expected+' subseções deve ter navegação');
    check(await page.locator('[data-ce-module-count]').count()===expected/3,'Contadores de módulo indisponíveis');
    await section.locator('a.ce-step-next').click();
@@ -93,8 +93,8 @@ async function one(path,kind){
    pt:{last:'pt19-2-4',first:'pt19-3-1',module:'m3',native:'#next-section'}
   };
   const b=boundaries[kind]||{
-   last:(kind==='legislacao-casan'?'leg':kind==='banco-dados'?'bd':kind==='seguranca'?'seg':kind==='algoritmos-oo'?'alg':kind==='administracao-publica-ima'?'adm':'la')+'-1-3',
-   first:(kind==='legislacao-casan'?'leg':kind==='banco-dados'?'bd':kind==='seguranca'?'seg':kind==='algoritmos-oo'?'alg':kind==='administracao-publica-ima'?'adm':'la')+'-2-1',
+   last:(kind==='banco-dados'?'bd':kind==='seguranca'?'seg':kind==='algoritmos-oo'?'alg':kind==='administracao-publica-ima'?'adm':'la')+'-1-3',
+   first:(kind==='banco-dados'?'bd':kind==='seguranca'?'seg':kind==='algoritmos-oo'?'alg':kind==='administracao-publica-ima'?'adm':'la')+'-2-1',
    module:'cap-2',
    native:''
   };
@@ -144,8 +144,7 @@ try{
  await one('aulas/rlm.html','rlm');
  await one('aulas/portugues-casan-19-11.html','pt');
  for(const slug of ['banco-dados','seguranca','algoritmos-oo','administracao-publica-ima','legislacao-ambiental-ima'])await one('aulas/'+slug+'.html',slug);
- await one('aulas/legislacao-casan-20-11.html','legislacao-casan');
- console.log('SUCESSO: nove aulas com Próxima => Lido e sem progresso presumido ao abrir.');
+ console.log('SUCESSO: oito aulas com Próxima => Lido e sem progresso presumido ao abrir.');
 }catch(e){failed=true;console.error(e);}
 finally{await browser.close();server.closeAllConnections?.();await new Promise(done=>server.close(done));}
 if(failed)process.exitCode=1;

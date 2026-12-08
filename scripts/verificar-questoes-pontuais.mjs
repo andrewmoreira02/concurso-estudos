@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
 const casanLessons=['rlm.html','engenharia-qualidade.html','portugues-casan-19-11.html',
- 'banco-dados.html','seguranca.html','algoritmos-oo.html','legislacao-casan-20-11.html'];
+ 'banco-dados.html','seguranca.html','algoritmos-oo.html'];
 const imaLessons=['administracao-publica-ima.html','legislacao-ambiental-ima.html'];
 for(const name of [...casanLessons,...imaLessons]){
  const html=read('aulas/'+name);
@@ -84,3 +84,7 @@ console.log('SUCESSO: '+data.sets.length+' páginas separadas CASAN, '+used.size
 for(const p of ['assets/cobertura-casan.js','dados/cobertura-casan.json','scripts/verificar-cobertura-casan.mjs'])assert(!existsSync(p),'Matriz exclusiva CASAN ainda publicada: '+p);
 const activeCfg=JSON.parse(read('dados/concursos.json'));
 for(const date of ['2026-11-18','2026-11-19','2026-11-20','2026-11-21'])assert(!activeCfg.calendar.special[date],'Agenda encerrada ainda presente: '+date);
+
+assert(!existsSync('aulas/legislacao-casan-20-11.html'),'Aula exclusiva CASAN ainda presente');
+assert(!activeCfg.adaptive_study.lessons.some(l=>l.id==='legislacao-casan'),'Aula retirada reapareceu no plano');
+const ledger=JSON.parse(read('dados/auditoria-aulas.json'));assert.equal(ledger.lessons['legislacao-casan'].status,'arquivado');
