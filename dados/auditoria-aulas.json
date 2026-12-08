@@ -7509,12 +7509,6 @@
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
       },
-      "global:integration": {
-        "execution_id": "audit-ti13-20261207-2346-91b2",
-        "reserved_at": "2026-12-08T02:46:00Z",
-        "expires_at": "2026-12-08T04:46:00Z",
-        "status": "reserved"
-      },
       "ima-2027-01-22": {
         "execution_id": "audit-20261207-2349-a45a47-3e21",
         "reserved_at": "2026-12-08T02:49:30Z",
@@ -14728,7 +14722,11 @@
         "pending": [
           "CI, deploy, validação independente de toda a aula e curadoria FURB."
         ],
-        "next_action": "Conferir o commit integrado e validar aceite semântico."
+        "next_action": "Conferir o commit integrado e validar aceite semântico.",
+        "published_commit": "4ec511754d363e58329b6d9bad7b9a317c5a5545",
+        "commits": [
+          "4ec511754d363e58329b6d9bad7b9a317c5a5545"
+        ]
       },
       "ima-2027-01-04": {
         "status": "partial",
@@ -14756,7 +14754,11 @@
         "pending": [
           "CI, deploy, validação independente de toda a aula e curadoria FURB."
         ],
-        "next_action": "Conferir o commit integrado e validar aceite semântico."
+        "next_action": "Conferir o commit integrado e validar aceite semântico.",
+        "published_commit": "4ec511754d363e58329b6d9bad7b9a317c5a5545",
+        "commits": [
+          "4ec511754d363e58329b6d9bad7b9a317c5a5545"
+        ]
       },
       "ima-2026-12-16": {
         "status": "partial",
@@ -14784,7 +14786,11 @@
         "pending": [
           "CI, deploy, validação independente da aula e curadoria FURB."
         ],
-        "next_action": "Validar commit integrado e concluir aceite semântico."
+        "next_action": "Validar commit integrado e concluir aceite semântico.",
+        "published_commit": "14d457f8968ae4ac8fc5049979395361af408a60",
+        "commits": [
+          "14d457f8968ae4ac8fc5049979395361af408a60"
+        ]
       },
       "ima-2026-12-07": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
@@ -14828,7 +14834,11 @@
         "pending": [
           "CI, deploy, validação independente da aula e curadoria FURB."
         ],
-        "next_action": "Validar commit integrado e concluir aceite semântico."
+        "next_action": "Validar commit integrado e concluir aceite semântico.",
+        "published_commit": "14d457f8968ae4ac8fc5049979395361af408a60",
+        "commits": [
+          "14d457f8968ae4ac8fc5049979395361af408a60"
+        ]
       },
       "ima-2026-12-09": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
@@ -15018,8 +15028,10 @@
         ],
         "next_action": "Validar commit integrado e concluir aceite semântico.",
         "commits": [
-          "7e1ec52f9585b37b028a472e641b0ce373fb6021"
-        ]
+          "7e1ec52f9585b37b028a472e641b0ce373fb6021",
+          "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
+        ],
+        "published_commit": "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
       },
       "ima-2026-12-23": {
         "status": "partial",
@@ -15049,8 +15061,10 @@
         ],
         "next_action": "Validar commit integrado e concluir aceite semântico.",
         "commits": [
-          "5b09bf82249a310327714c6102d54e035d59663d"
-        ]
+          "5b09bf82249a310327714c6102d54e035d59663d",
+          "0547da8f09cf1e67effea9debda32b0bfc773d25"
+        ],
+        "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25"
       },
       "ima-2026-12-31": {
         "status": "partial",
@@ -15080,8 +15094,10 @@
         ],
         "next_action": "Validar commit integrado e concluir aceite semântico.",
         "commits": [
-          "7e1ec52f9585b37b028a472e641b0ce373fb6021"
-        ]
+          "7e1ec52f9585b37b028a472e641b0ce373fb6021",
+          "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
+        ],
+        "published_commit": "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
       },
       "ima-2027-01-05": {
         "execution_id": "audit-ti-20261207-2304-e2b7d5",
@@ -15127,8 +15143,10 @@
         ],
         "next_action": "Validar commit integrado e concluir aceite semântico.",
         "commits": [
-          "5b09bf82249a310327714c6102d54e035d59663d"
-        ]
+          "5b09bf82249a310327714c6102d54e035d59663d",
+          "0547da8f09cf1e67effea9debda32b0bfc773d25"
+        ],
+        "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25"
       },
       "global:casan-removal": {
         "execution_id": "audit-casan-20261207-2322-rlm-52f8",
@@ -15340,6 +15358,27 @@
           "Concluir auditoria semântica de revisão compartilhada, RLM, administração e ambiental; remover legislação exclusiva do catálogo/auditoria ativa sem incremento; validar seis larguras, referências, geradores, persistência, publicação e Biblioteca."
         ],
         "next_action": "Reservar novamente global e IDs pertinentes; retomar issue #8 a partir de 79d4749ee03234b867d770938551053b7f9ad5d5, sem repetir desacoplamento."
+      },
+      "global:ti-literal": {
+        "status": "partial",
+        "execution_id": "audit-ti13-20261207-2346-91b2",
+        "reference_head": "f46e4ab62d70e2d74369edd502221d3b22434577",
+        "prior_checkpoint": null,
+        "commits": [
+          "4ec511754d363e58329b6d9bad7b9a317c5a5545",
+          "14d457f8968ae4ac8fc5049979395361af408a60",
+          "9c5b9845e4f8210423f1253fc0717a2d3f550b66",
+          "0547da8f09cf1e67effea9debda32b0bfc773d25"
+        ],
+        "verified": [
+          "12 novas questões autorais com distratores individuais, oito aulas, 13 objetivos antes parciais agora com evidências candidatas; 353 candidatos, zero parciais na classificação da matriz.",
+          "IDs anteriores, pesos e contadores preservados; HTMLs, question_ids, agenda e catálogo sincronizados.",
+          "G-047 vinculado à questão existente sem duplicação."
+        ],
+        "pending": [
+          "CI e deploy do HEAD integrado; aceite independente e integral dos 353 objetivos, alternativas e fontes, calibragem FURB, cobertura semântica false."
+        ],
+        "next_action": "Validar CI, deploy e a evidência semântica individual de cada objetivo; não encerrar issue 7 nem incrementar contadores antes do aceite."
       }
     },
     "completed": {
