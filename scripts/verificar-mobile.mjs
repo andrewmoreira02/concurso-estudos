@@ -4,10 +4,11 @@ import { chromium } from 'playwright-core';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { blobSha, inventory, observeRequests, evidenceFor, dependencyVersion } from './auditoria-mobile-dependencias.mjs';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const root=process.cwd(), publicManifest=inventory(root);
 const axePath=process.env.CE_AUDIT_AXE==='1'?createRequire(import.meta.url).resolve('axe-core/axe.min.js'):null;
 
 const chrome = process.env.CHROME_BIN || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
@@ -41,19 +42,6 @@ const capture=process.env.CE_MOBILE_CAPTURE!=='0';
 const errors=[];
 const results=[];
 mkdirSync('artifacts/mobile',{recursive:true});
-function blobSha(filename){
- const data=readFileSync(filename);
- return createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');
-}
-function dependencies(filename){
- const src=readFileSync(filename,'utf8');
- const refs=[...src.matchAll(/<(?:link|script)\b[^>]*(?:href|src)=["']([^"']+)["']/g)].map(m=>m[1].split('?')[0]);
- const dir=filename.includes('/')?filename.slice(0,filename.lastIndexOf('/')+1):'';
- return [...new Set(refs)].filter(v=>!v.startsWith('http')&&!v.startsWith('//')).map(v=>{
-  const resolved=resolve(dir,v);
-  return existsSync(resolved)?{file:v,sha:blobSha(resolved)}:{file:v,missing:true};
- });
-}
 async function inspectOverflow(page){
  return page.evaluate(()=>{
   const max=window.innerWidth;
@@ -261,6 +249,7 @@ try {
       const [filename,query] = file.split('?');
       const uri = pathToFileURL(resolve(filename));
       if(query)uri.search='?'+query;
+      const trace=observeRequests(page,root,filename,publicManifest,width);
       await page.goto(uri.href, {waitUntil: 'domcontentloaded'});
       await page.waitForTimeout(query?550:220);
       await page.evaluate(()=>document.fonts.ready.then(()=>true));
@@ -287,6 +276,7 @@ try {
         check(await page.locator('form[data-ce-quiz],input[data-ce-read]').count()===0,file+' apresentou controles sem unidade');
         if(isLesson)check(!(await page.locator('#microActions').isVisible()),file+' exibiu ações de estudo sem unidade');
       }
+      trace.state('interactive');
       const diagramCounts={'aulas/administracao-publica-ima.html':2,'aulas/algoritmos-oo.html':3,'aulas/banco-dados.html':2,'aulas/legislacao-ambiental-ima.html':2,'aulas/seguranca.html':2,'aulas/portugues-casan-19-11.html':2,'aulas/engenharia-qualidade.html':5,'aulas/rlm.html':10};
       if(diagramCounts[file]){
         const source=page.locator('svg[data-ce-reflow="ready"]'),alt=page.locator('[data-ce-mobile-diagram]');
@@ -374,10 +364,11 @@ try {
         for(const v of accessibility.violations)errors.push(file+' '+width+'px: acessibilidade '+v.id+' ('+v.nodes.length+' ocorrências) '+JSON.stringify(v.nodes.slice(0,3)));
         console.log('AXE '+width+'px '+file+' · violações='+accessibility.violations.length+' · análise manual='+accessibility.incomplete.length);
       }
-      const evidence={file,width,htmlSha:blobSha(filename),dependencies:dependencies(filename),...dims,accessibility,captures:[],captureExpected:0};results.push(evidence);
+      const evidence={file,width,htmlSha:blobSha(filename),dependencies:null,...dims,accessibility,captures:[],captureExpected:0};results.push(evidence);
 
       // Capturas de página nas seis larguras; componentes em 320/390/1280.
       // Não equivalem à inspeção manual. A navegação e axe são testados antes destas mudanças temporárias.
+      trace.state('capture');
       const slug=file.replace(/[^a-z0-9-]+/gi,'_');
       if(capture){
         const file='mobile/'+width+'-'+slug+'.png';
@@ -425,6 +416,7 @@ try {
       check(dims.viewport === width, file + ' viewport inesperado: ' + JSON.stringify(dims));
       check(dims.htmlWidth <= width + 2, file + ' possui rolagem horizontal geral em ' + width + 'px: ' + JSON.stringify(dims));
       check(dims.bodyWidth <= width + 2, file + ' body ultrapassa ' + width + 'px: ' + JSON.stringify(dims));
+      trace.state('navigation');
       if (width<=430 && file === 'aulas/rlm.html') {
         check(await page.locator('[data-lesson-step]').count() === 71, 'RLM perdeu 71 subseções');
         const menu = page.locator('#mobileMenu');
@@ -465,11 +457,28 @@ try {
         const height = await first.evaluate(el => el.getBoundingClientRect().height);
         check(height >= 43, 'Navegação principal com alvo de toque insuficiente');
       }
+      if(/^aulas\/questoes-complementar-/.test(filename)){
+        const title=await page.locator('.nl-hero h1').evaluate(el=>{
+          const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+          let node;while(node=walker.nextNode()){
+            const start=node.textContent.indexOf('complementares');
+            if(start<0)continue;
+            const rows=[];for(let i=0;i<'complementares'.length;i++){
+              const range=document.createRange();range.setStart(node,start+i);range.setEnd(node,start+i+1);
+              rows.push(Math.round(range.getBoundingClientRect().top));
+            }
+            return {whole:new Set(rows).size===1,overflow:el.scrollWidth>el.clientWidth+1};
+          }return {whole:false,overflow:true};
+        });
+        check(title.whole&&!title.overflow,file+' palavra complementares quebrada em '+width+'px');
+      }
+      evidence.dependencies=evidenceFor(root,filename,publicManifest,trace.stop());
+      check(evidence.dependencies.missing.length===0,file+' dependências locais ausentes do manifesto: '+evidence.dependencies.missing.join(', '));
       console.log((dims.internals.length||dims.outside.length?'FALHA ':'AUDITADO ')+width+'px '+file+' · internos='+dims.internals.length+' · fora='+dims.outside.length);
     }
     await page.close();
   }
-  writeFileSync('artifacts/auditoria-mobile.json',JSON.stringify({generatedAt:new Date().toISOString(),revision,widths,pages:pages.length,assertions,errors,accessibilityMode:'violações automatizadas bloqueiam; revisão manual obrigatória',results},null,2));
+  writeFileSync('artifacts/auditoria-mobile.json',JSON.stringify({generatedAt:new Date().toISOString(),revision,widths,pages:pages.length,assertions,errors,dependencyVersion,publicManifest,accessibilityMode:'violações automatizadas bloqueiam; revisão manual obrigatória',results},null,2));
   if(errors.length)throw new Error(errors.length+' problemas de responsividade/funcionais; veja artifacts/auditoria-mobile.json. Primeiros: '+errors.slice(0,10).join(' | '));
   console.log('SUCESSO: '+assertions+' verificações e '+results.length+' análises internas em '+pages.length+' páginas/variantes.');
 } finally { await browser.close(); }

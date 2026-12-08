@@ -38,27 +38,33 @@ try{
  assert.equal(await page.locator('#microNext').isVisible(),false,'Lido não pode ser irreversível');
  await page.locator('#microMarkGo').click();
  await page.waitForURL(/questoes-micro-ima\.html\?u=ima-alg-1-1/,{timeout:15000});
- try{await page.waitForFunction(()=>document.querySelectorAll('[data-ce-practice="ima-micro"] fieldset[data-ce-question]').length===3,undefined,{timeout:9000});}
+ try{await page.waitForFunction(expected=>document.querySelectorAll('[data-ce-practice="ima-micro"] fieldset[data-ce-question]').length===expected,first.question_ids.length,{timeout:9000});}
  catch(error){
    const stage=await page.locator('[data-ce-practice="ima-micro"]').textContent().catch(()=>'(raiz ausente)');
    console.error('DIAGNÓSTICO IMA: ',stage,'; erros JS:',errors);
    throw error;
  }
  assert.equal(await page.locator('[data-ce-practice="ima-micro"] form').getAttribute('data-exam'),'ima');
- const q=await page.locator('[data-ce-practice="ima-micro"] fieldset[data-ce-question]').count();
- assert.equal(q,3);
+ const items=page.locator('[data-ce-practice="ima-micro"] fieldset[data-ce-question]');
+ assert.deepEqual(await items.evaluateAll(nodes=>nodes.map(n=>n.dataset.ceQuestion)),first.question_ids);
+ assert.equal(await items.count(),first.question_ids.length);
+ const expectedAnnulled=first.question_ids.includes('ti-bigo-08')?1:0;
+ const expectedValid=first.question_ids.length-expectedAnnulled;
  const quizWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
  assert(quizWidth<=393,'Quiz transborda 390px: '+quizWidth);
- await page.evaluate(()=>{
-  for(const field of document.querySelectorAll('[data-ce-practice="ima-micro"] [data-ce-question]')){
-   field.querySelector('input[type="radio"][value="'+field.dataset.correct+'"]').checked=true;
-  }
- });
+ for(const field of await items.all()){
+  const id=await field.getAttribute('data-ce-question'),cancelled=await field.getAttribute('data-annulled')==='true';
+  const radios=field.locator('input[type="radio"]');
+  assert.equal(cancelled,id==='ti-bigo-08','Anulação divergente da fixture');
+  assert.equal(await radios.evaluateAll(nodes=>nodes.every(n=>n.disabled)),cancelled);
+  if(cancelled){assert.equal(await radios.evaluateAll(nodes=>nodes.filter(n=>n.checked).length),0);continue;}
+  await field.locator('input[type="radio"][value="'+await field.getAttribute('data-correct')+'"]').check();
+ }
  await page.locator('[data-ce-practice="ima-micro"] form button[type="submit"]').click();
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]').length>0,{timeout:8000});
  const logs=await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]'));
- assert.equal(logs.length,1);assert.equal(logs[0].exam,'ima');assert.equal(logs[0].valid,3);assert.equal(logs[0].correct,3);
+ assert.equal(logs.length,1);assert.equal(logs[0].exam,'ima');assert.equal(logs[0].valid,expectedValid);assert.equal(logs[0].correct,expectedValid);assert.equal(logs[0].annulled,expectedAnnulled);assert.deepEqual(logs[0].questionIds,first.question_ids);
  await page.waitForFunction(()=>document.querySelector('#imaNextLink')?.getAttribute('href')?.includes('u=ima-alg-2-1'),{timeout:5000});
  assert.deepEqual(errors,[],'Erros JS: '+errors.join(' | '));
- console.log('SUCESSO: microaula IMA única, Lido reversível, questões específicas, 3/3 enviado, próximo texto e layout mobile.');
+ console.log('SUCESSO: microaula IMA única, Lido reversível, questões específicas, sessão válida e anulações verificadas, próximo texto e layout mobile.');
 }finally{await context.close();await browser.close();}

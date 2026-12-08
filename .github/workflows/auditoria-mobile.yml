@@ -10,6 +10,8 @@ on:
       - "dados/**"
       - "!dados/auditoria-aulas.json"
       - "scripts/verificar-mobile.mjs"
+      - "scripts/auditoria-mobile-dependencias.mjs"
+      - "scripts/testar-auditoria-mobile-dependencias.mjs"
       - "scripts/consolidar-auditoria-mobile.mjs"
       - ".github/workflows/auditoria-mobile.yml"
   pull_request:
@@ -20,6 +22,8 @@ on:
       - "dados/**"
       - "!dados/auditoria-aulas.json"
       - "scripts/verificar-mobile.mjs"
+      - "scripts/auditoria-mobile-dependencias.mjs"
+      - "scripts/testar-auditoria-mobile-dependencias.mjs"
       - "scripts/consolidar-auditoria-mobile.mjs"
       - ".github/workflows/auditoria-mobile.yml"
   workflow_dispatch:
@@ -42,6 +46,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Regressão de dependências e invalidação de evidência
+        run: node scripts/testar-auditoria-mobile-dependencias.mjs
       - name: Instalar ferramentas de navegador
         run: |
           npm install --no-save playwright-core playwright axe-core pngjs@7.0.0

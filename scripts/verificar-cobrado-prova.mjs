@@ -40,10 +40,18 @@ try{
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]').length),details.logs,
     s.id+' envio incompleto criou sessão');
    const items=form.locator('[data-ce-question]');
+   let annulled=0;const subjects=new Set();
    for(let i=0;i<3;i++){
     const field=items.nth(i);
     const correct=await field.getAttribute('data-correct');
-    await field.locator('input[type="radio"][value="'+correct+'"]').check({force:true});
+    const radios=field.locator('input[type="radio"]');
+    const cancelled=await field.getAttribute('data-annulled')==='true';
+    const disabled=await radios.evaluateAll(nodes=>nodes.every(n=>n.disabled));
+    assert.equal(disabled,cancelled,s.id+' estado de alternativas anuladas');
+    assert.equal(cancelled, (await field.getAttribute('data-ce-question'))==='ti-bigo-08',s.id+' anulação esperada na fixture');
+    subjects.add(await field.getAttribute('data-ce-subject'));
+    if(cancelled){annulled++;assert.equal(await radios.evaluateAll(nodes=>nodes.filter(n=>n.checked).length),0);continue;}
+    await field.locator('input[type="radio"][value="'+correct+'"]').check();
    }
    await form.locator('button[type="submit"]').click();
    await page.waitForFunction(n=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]').length>n,details.logs,{timeout:5000});
@@ -55,8 +63,8 @@ try{
    const groupCount=await page.evaluate(()=>new Set([...document.querySelectorAll('[data-ce-practice="topic"] [data-ce-question]')].map(el=>el.dataset.ceSubject)).size);
    const recent=after.logs.slice(-groupCount);
    assert(after.logs.length===details.logs+groupCount,s.id+' envio deve gravar uma sessão por disciplina');
-   assert(recent.every(log=>log.exam==='casan')&&recent.reduce((n,x)=>n+x.valid,0)===3&&
-     recent.reduce((n,x)=>n+x.correct,0)===3,
+   assert(recent.every(log=>log.exam==='casan')&&recent.reduce((n,x)=>n+x.valid,0)===3-annulled&&
+     recent.reduce((n,x)=>n+x.correct,0)===3-annulled&&recent.reduce((n,x)=>n+x.annulled,0)===annulled,
     s.id+' correção/registro por disciplina incorretos');
    count++;
    console.log('OK '+width+'px '+s.id+' · só 1–3 e correção após envio');
