@@ -7405,12 +7405,6 @@
         "expires_at": "2026-12-08T03:45:00Z",
         "status": "reserved"
       },
-      "ima-2027-01-21": {
-        "execution_id": "audit-44-20261207-2247-3f7a",
-        "reserved_at": "2026-12-08T01:47:00Z",
-        "expires_at": "2026-12-08T03:47:00Z",
-        "status": "reserved"
-      },
       "ima-2027-01-08": {
         "execution_id": "audit-20261207-2246-ti33-34-7d90",
         "reserved_at": "2026-12-08T01:47:09.046Z",
@@ -10970,19 +10964,35 @@
       },
       "ima-2027-01-21": {
         "status": "partial",
-        "execution_id": "curriculum-gerais-20261207-1207-71ca",
-        "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
-        "updated_at": "2026-12-07T15:07:00Z",
-        "expired_lease_reconciliation": {
-          "lease": {
-            "execution_id": "curriculum-gerais-20261207-1207-71ca",
-            "reserved_at": "2026-12-07T19:32:00Z",
-            "expires_at": "2026-12-07T21:32:00Z",
-            "status": "reserved"
-          },
-          "at": "2026-12-08T00:57:00Z",
-          "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
-          "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        "execution_id": "audit-44-20261207-2247-3f7a",
+        "reference_head": "79a38eb770f6fb2ea52fbdb598f59f6ecbe1c4d8",
+        "verified": [
+          "14 questões resolvidas; gabaritos A B C D E A B C D E A B D A conferidos.",
+          "Questão 13: fonte FURB 2023 Q10 não corresponde ao enunciado; reclassificada como autoral, sem mudança de ID, resposta ou número.",
+          "Teoria: regra de sinais com zero, saldo repartido e exemplo de dízima periódica/subtração decimal corrigidos.",
+          "Renderers oficiais executados em JavaScript; reproduziram exatamente os HTMLs anteriores antes de gerar os novos."
+        ],
+        "pending": [
+          "Adicionar avaliação efetiva de ordem/módulo, divisão por zero, comparação/multiplicação de frações, propriedades da potência e proporcionalidade inversa/aplicações de razões; coordenar global:integration para catálogo, agenda e matriz.",
+          "Curadoria de questões FURB realmente correspondentes ao enunciado; não usar Q10 como fonte da questão 13.",
+          "Confirmar CI 47966128070, 47966128005, 47966128156, deploy e mobile após complementação; não incrementar antes do aceite."
+        ],
+        "prior_checkpoint": {
+          "status": "partial",
+          "execution_id": "curriculum-gerais-20261207-1207-71ca",
+          "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
+          "updated_at": "2026-12-07T15:07:00Z",
+          "expired_lease_reconciliation": {
+            "lease": {
+              "execution_id": "curriculum-gerais-20261207-1207-71ca",
+              "reserved_at": "2026-12-07T19:32:00Z",
+              "expires_at": "2026-12-07T21:32:00Z",
+              "status": "reserved"
+            },
+            "at": "2026-12-08T00:57:00Z",
+            "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
+            "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+          }
         }
       },
       "ima-2027-01-22": {
@@ -11330,14 +11340,15 @@
       },
       "global:importer-parser": {
         "execution_id": "audit-import-fence-20261207-2241-3f7a",
-        "status": "correcao_parser_regressao_ci_pendente",
+        "status": "correcao_parser_ci_aprovado",
         "reference_head": "1c56caee30aa6a1102926e709d81c3fcb0075a9c",
         "implementation_commit": "7c898b4881d76e032f744150fff3d147181b5383",
         "verified": [
-          "Três cenários sintéticos de filtragem executados em JavaScript."
+          "Três cenários sintéticos de filtragem executados em JavaScript.",
+          "Workflow 47965286056 concluído com sucesso; teste scripts/importar-historico-privado.mjs --test aprovado."
         ],
         "pending": [
-          "Consultar CI de geradores/importador e deploy; não afirmar migração real."
+          "Nenhuma migração real executada; verificar eventual integração editorial e demais itens da issue #1."
         ],
         "real_migration": false
       }
