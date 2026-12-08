@@ -7484,36 +7484,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "portugues": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "reserved_at": "2026-12-08T11:41:57.444Z",
-        "expires_at": "2026-12-08T13:41:57.444Z",
-        "status": "reserved"
-      },
-      "engenharia": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "reserved_at": "2026-12-08T11:41:57.444Z",
-        "expires_at": "2026-12-08T13:41:57.444Z",
-        "status": "reserved"
-      },
-      "banco-dados": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "reserved_at": "2026-12-08T11:41:57.444Z",
-        "expires_at": "2026-12-08T13:41:57.444Z",
-        "status": "reserved"
-      },
-      "seguranca": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "reserved_at": "2026-12-08T11:41:57.444Z",
-        "expires_at": "2026-12-08T13:41:57.444Z",
-        "status": "reserved"
-      },
-      "algoritmos-oo": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "reserved_at": "2026-12-08T11:41:57.444Z",
-        "expires_at": "2026-12-08T13:41:57.444Z",
-        "status": "reserved"
-      },
       "revisao-casan-ima": {
         "execution_id": "mel-legacy-20261208-0052-c9b1",
         "reserved_at": "2026-12-08T03:52:27.398Z",
@@ -7536,18 +7506,6 @@
         "execution_id": "mel-legacy-20261208-0052-c9b1",
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "global:casan-removal": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "reserved_at": "2026-12-08T11:41:57.444Z",
-        "expires_at": "2026-12-08T13:41:57.444Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "reserved_at": "2026-12-08T11:43:55.515Z",
-        "expires_at": "2026-12-08T13:43:55.515Z",
         "status": "reserved"
       }
     },
@@ -16177,18 +16135,23 @@
         "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25"
       },
       "global:casan-removal": {
-        "execution_id": "curadoria-casan-20261208-0052-5b8a",
-        "at": "2026-12-08T03:56:48.218Z",
-        "status": "curadoria_parcial_45_itens_documentada",
-        "reference_head": "45144a9ebaf30178c16fc3a02ecc4eff78d74616",
+        "execution_id": "casan-links-20261208-1140-b3c7",
+        "at": "2026-12-08T11:46:58.766Z",
+        "status": "atalhos_compartilhados_integrados_validacao_pendente",
+        "reference_head": "3e33740764d3d33b532f4fe22d2d97abd1364f8d",
         "commits": [
-          "45144a9ebaf30178c16fc3a02ecc4eff78d74616"
+          "45144a9ebaf30178c16fc3a02ecc4eff78d74616",
+          "cfe446f61fd5c87c2d940305f09d05ab50554b82",
+          "3e33740764d3d33b532f4fe22d2d97abd1364f8d"
         ],
         "verified": [
           "Confronto do edital consolidado IMA Anexo V p.58–60 e errata 01; portal oficial consultado.",
           "45 IDs e respostas próprias triados: 13 adaptações AOCP iniciais, 13 adaptações AOCP extras, 12 autorais extras, 7 itens do banco geral; 26 adaptações vinculadas aos números e gabarito do caderno tipo 01 de Joinville 2025, sem transpor letras para adaptação.",
           "137 itens de cinco bancos complementares contabilizados; comparações selecionadas e matriz identificam candidatos a substituir; não certificada equivalência semântica de todos os candidatos.",
-          "Itens inelegíveis, ambiguidades, duplicidades e complementos separados; manter históricos e IDs."
+          "Itens inelegíveis, ambiguidades, duplicidades e complementos separados; manter históricos e IDs.",
+          "Cinco materiais compartilhados sem atalho exclusivo CASAN, cada um com um link ao questionário complementar IMA; 191 atributos id preservados em comparação estrutural. RLM já sem links exclusivos.",
+          "Sete itens do banco misto decididos individualmente com enunciados, gabarito, distratores e substitutos IMA quando pertinentes, documentação atualizada com fontes oficiais LGPD/ALESC. Não duplicar.",
+          "Teste de links locais e comparação byte a byte de onze HTMLs públicos adicionado ao workflow de verificação já existente."
         ],
         "sources": [
           "https://concursos.furb.br/informacoes/584",
@@ -16518,271 +16481,409 @@
           "MEL-REG-QUIZ tratada por execução distinta; preservar ti-bigo-08 e sua substituta versionada."
         ],
         "pending": [
-          "Conferir integralmente os enunciados/distratores/explicações dos candidatos a substituição e lacunas remanescentes com objetivos literais e fontes; validar LGPD e ambiental em fonte oficial.",
-          "Integrar decisões aceitas em docs/CURADORIA_CASAN_IMA.md e fontes de questionários, adequar referências de navegação, remover da oferta ativa os bancos CASAN só depois de resolver dependências e manter IDs/histórico. Executar CI e verificar deploy.",
-          "Não incrementar contador de auditoria nem remover MEL-CASAN-CURADORIA até aceite integral."
+          "Confirmar CI e publicação da alteração dos cinco atalhos, inclusive teste --published dos 11 HTMLs.",
+          "Concluir revisão independente dos 38 itens exclusivos AOCP/extra e candidatos de substituição; conferir literalidade, fontes e lacunas restantes.",
+          "Retirar fisicamente os bancos e páginas exclusivamente CASAN após migrar/remover dependências de frontend, geradores, testes, workflows e recomendações; preservar histórico/backup e IDs. Aceite dos nove materiais e cobertura aplicável continuam separados."
         ],
-        "next_action": "Retomar a tabela curadoria (45 IDs) deste checkpoint, primeiro validar candidatos e reservas; adquirir global:integration e reservar materiais afetados antes de publicar alteração atômica; verificar testes e implantação.",
+        "next_action": "Consultar workflows de 3e337407 e confirmar resultado dos novos testes; retomar os 38 itens e inventariar dependências dos arquivos históricos. Não repetir a troca dos cinco atalhos se os testes passarem.",
         "prior_checkpoint": {
-          "execution_id": "audit-20261208-0017-casan-6b12",
-          "at": "2026-12-08T03:35:08Z",
-          "status": "retirada_parcial_integrada_curadoria_e_aceite_pendentes",
-          "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9",
+          "execution_id": "curadoria-casan-20261208-0052-5b8a",
+          "at": "2026-12-08T03:56:48.218Z",
+          "status": "curadoria_parcial_45_itens_documentada",
+          "reference_head": "45144a9ebaf30178c16fc3a02ecc4eff78d74616",
           "commits": [
-            "42a2e08be87cbf37db373c468ccfc6b967dce00d",
-            "960e670c6c6f8ce237d8d4a188d16abae8155a36",
-            "084fc9e160f4970a6484d1a6a74f7e12c448e696",
-            "9f9de570bacb29a596565d00ccb72ec37bf186e8",
-            "4f19591a69c9d7ec0ea734622ad0d837083717ff",
-            "8e51ed88cfdb6656c171d536883ed9d8e717bfe9"
+            "45144a9ebaf30178c16fc3a02ecc4eff78d74616"
           ],
           "verified": [
-            "Filtros, seletores, novas práticas e revisões CASAN desativados; calendário de 18–21/11 removido. Histórico privado preservado.",
-            "Remoção física de aula de legislação exclusiva e três arquivos da matriz; registro arquivado com contador 0. 56 ativos: 39 aceitos, 17 pendentes; 57 registros históricos.",
-            "19 conceitos confrontados com cópia tipo 01 e tabela de respostas, tipo 03 e definitividade não certificados. JSON e HTML preservam IDs. Triagem preliminar dos 45 itens em docs/CURADORIA_CASAN_IMA.md.",
-            "Edital FURB 584 e errata 1 conferidos; cobertura estrutural 66/66 grupos não equivale a aceite semântico."
+            "Confronto do edital consolidado IMA Anexo V p.58–60 e errata 01; portal oficial consultado.",
+            "45 IDs e respostas próprias triados: 13 adaptações AOCP iniciais, 13 adaptações AOCP extras, 12 autorais extras, 7 itens do banco geral; 26 adaptações vinculadas aos números e gabarito do caderno tipo 01 de Joinville 2025, sem transpor letras para adaptação.",
+            "137 itens de cinco bancos complementares contabilizados; comparações selecionadas e matriz identificam candidatos a substituir; não certificada equivalência semântica de todos os candidatos.",
+            "Itens inelegíveis, ambiguidades, duplicidades e complementos separados; manter históricos e IDs."
+          ],
+          "sources": [
+            "https://concursos.furb.br/informacoes/584",
+            "https://arquivos.qconcursos.com/prova/arquivo_prova/149463/instituto-aocp-2025-prefeitura-de-joinville-sc-analista-de-tecnologia-da-informacao-prova.pdf",
+            "https://arquivos.qconcursos.com/prova/arquivo_gabarito/149463/instituto-aocp-2025-prefeitura-de-joinville-sc-analista-de-tecnologia-da-informacao-gabarito.pdf"
+          ],
+          "source_note": "Prova e gabarito AOCP tipo 01 inspecionados em espelho Qconcursos; gabarito datado de 23/12/2025, não afirmar acesso ao site original nem ao tipo 03.",
+          "snapshot": [
+            {
+              "path": "dados/questoes-casan-aocp.json",
+              "sha": "72179b97d1ad0dd26b1580faefae90d005e6bb73"
+            },
+            {
+              "path": "dados/questoes-casan-extra.json",
+              "sha": "5265875409bfb590ff6b54ac8749de57a22814f9"
+            },
+            {
+              "path": "dados/questoes.json",
+              "sha": "0f7ba92c9aed072c1bf4d21d12259d9a34288911"
+            },
+            {
+              "path": "dados/rastreabilidade-ti-literal.json",
+              "sha": "70330b2a2cfa14f5b4b144d94c4f71cfeb4ccb36"
+            },
+            {
+              "path": "dados/rastreabilidade-gerais-ima.json",
+              "sha": "bcbd3725ad86aa81351b1a0d890c50e7c7a9704f"
+            },
+            {
+              "path": "dados/questionarios/questoes-complementar-engenharia.json",
+              "sha": "9f2f2acbb67fd70ed25acc1d3bd2a63d3fb61130"
+            },
+            {
+              "path": "dados/questionarios/questoes-complementar-portugues.json",
+              "sha": "c53556cc5e9a7ab3b8cd9ad01490e50a47dd9c2f"
+            },
+            {
+              "path": "dados/questionarios/questoes-complementar-banco-dados.json",
+              "sha": "61ac7fdec387c0c82369da050370741069b9417a"
+            },
+            {
+              "path": "dados/questionarios/questoes-complementar-seguranca.json",
+              "sha": "361177e80bb032a0d1f675912cf1bf78693d929e"
+            },
+            {
+              "path": "dados/questionarios/questoes-complementar-algoritmos-oo.json",
+              "sha": "5ee2e65ca19661a97198d0a757ee520926c12b91"
+            }
+          ],
+          "curadoria": [
+            {
+              "id": "aocp2025-joinville-q32-ad-v1",
+              "answer": "c",
+              "decision": "preservar_se_distinta",
+              "reason": "Storytelling em elicitação TI-LIT-144; comparar ima-d32-edital-22-v1; origem confirmada, não importar se competência já coberta."
+            },
+            {
+              "id": "aocp2025-joinville-q33-ad-v1",
+              "answer": "e",
+              "decision": "substituir_candidato",
+              "reason": "Builder TI-LIT-332; ima-d32-gof-2-v1."
+            },
+            {
+              "id": "aocp2025-joinville-q31-ad-v1",
+              "answer": "c",
+              "decision": "preservar_se_distinta",
+              "reason": "Entidade fraca TI-LIT-115; verificar se ima-bd-1-1-q1/q2 avaliam dependência de chave, não somente cardinalidade."
+            },
+            {
+              "id": "aocp2025-joinville-q40-ad-v1",
+              "answer": "b",
+              "decision": "substituir",
+              "reason": "3FN, duplicidade conceitual próxima de ima-comp-bd-06-v1; TI-LIT-118."
+            },
+            {
+              "id": "aocp2025-joinville-q20-ad-v1",
+              "answer": "a",
+              "decision": "substituir",
+              "reason": "Phishing; ima-comp-seg-19-v1 e TI-LIT-078, ima-d31-objetivo-1-v1."
+            },
+            {
+              "id": "aocp2025-joinville-q48-ad-v1",
+              "answer": "c",
+              "decision": "substituir",
+              "reason": "DSA assinatura, não cifra; ima-comp-seg-03-v1 e ima-comp-seg-19-v1; evitar recomendar geração DSA nova; TI-LIT-056/062."
+            },
+            {
+              "id": "aocp2025-joinville-q34-ad-v1",
+              "answer": "d",
+              "decision": "complementar_se_distinta",
+              "reason": "Theta(n²) correto na adaptação; original confunde notações e casos; não importar gabarito original como resposta da adaptação; complexidade como complemento, verificar 18 itens de algoritmos."
+            },
+            {
+              "id": "aocp2025-joinville-q42-ad-v1",
+              "answer": "a",
+              "decision": "substituir",
+              "reason": "Pilha LIFO; ima-comp-alg-03-v1 cobre comportamento."
+            },
+            {
+              "id": "aocp2025-joinville-q2-ad-v1",
+              "answer": "a",
+              "decision": "substituir_candidato",
+              "reason": "Pronome relativo sujeito; G-020/022; comparar função sintática efetiva dos itens."
+            },
+            {
+              "id": "aocp2025-joinville-q4-ad-v1",
+              "answer": "c",
+              "decision": "adaptar_ou_substituir",
+              "reason": "Enquanto pode indicar simultaneidade ou contraste; frase não garante oposição; usar contexto antitético inequívoco ou ima-comp-pt-12-v1; G-026."
+            },
+            {
+              "id": "aocp2025-joinville-q3-ad-v1",
+              "answer": "b",
+              "decision": "substituir_candidato",
+              "reason": "Próclise por palavra negativa; G-030; melhorar clareza da justificativa A se reutilizada."
+            },
+            {
+              "id": "aocp2025-joinville-q6-ad-v1",
+              "answer": "b",
+              "decision": "substituir_candidato",
+              "reason": "Média ponderada 110/15=7,333...; G-072."
+            },
+            {
+              "id": "aocp2025-joinville-q8-ad-v1",
+              "answer": "d",
+              "decision": "substituir_candidato",
+              "reason": "Combinação =20; G-057."
+            },
+            {
+              "id": "aocp2025-joinville-q35-extra-v1",
+              "answer": "c",
+              "decision": "retirar_do_ativo",
+              "reason": "Cassandra não é produto nomeado; focar Redis/MongoDB e modelos NoSQL TI-LIT-138/139/140; complemento somente se lacuna justificada."
+            },
+            {
+              "id": "aocp2025-joinville-q36-extra-v1",
+              "answer": "c",
+              "decision": "substituir_candidato",
+              "reason": "Eventos Scrum TI-LIT-312; ima-d35-ti-scrum-events-v1/ima-d35-ti-scrum-four-events-v1; ima-comp-eng-47-v1 parcial."
+            },
+            {
+              "id": "aocp2025-joinville-q37-extra-v1",
+              "answer": "b",
+              "decision": "substituir_candidato",
+              "reason": "Resolução DNS TI-LIT-029; ima-d07-ti-dns-role-v1."
+            },
+            {
+              "id": "aocp2025-joinville-q38-extra-v1",
+              "answer": "d",
+              "decision": "substituir_candidato",
+              "reason": "Camada aplicação HTTP e DNS no TCP/IP; TI-LIT-026; ima-audit-07-1-v1/2-v1."
+            },
+            {
+              "id": "aocp2025-joinville-q39-extra-v1",
+              "answer": "a",
+              "decision": "retirar_do_ativo",
+              "reason": "DBSCAN não previsto nominalmente no Anexo V; não ampliar IA generativa para clustering sem justificativa."
+            },
+            {
+              "id": "aocp2025-joinville-q41-extra-v1",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "OutSystems/Mendix não previstos nominalmente; low-code não é objetivo literal."
+            },
+            {
+              "id": "aocp2025-joinville-q43-extra-v1",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "Slice OLAP não explicitado; preservar modelagem dimensional e BI TI-LIT-257/260/261, sem importar item isolado."
+            },
+            {
+              "id": "aocp2025-joinville-q44-extra-v1",
+              "answer": "a",
+              "decision": "preservar_se_distinta",
+              "reason": "ITIL4 quatro dimensões e sete princípios; TI-LIT-099/100; verificar avaliação dos princípios além de dimensões."
+            },
+            {
+              "id": "aocp2025-joinville-q45-extra-v1",
+              "answer": "c",
+              "decision": "preservar_se_distinta",
+              "reason": "Pool e lane BPMN TI-LIT-149; verificar se avaliação existente contempla participantes/raias."
+            },
+            {
+              "id": "aocp2025-joinville-q46-extra-v1",
+              "answer": "c",
+              "decision": "preservar_se_distinta",
+              "reason": "Git fetch sem merge TI-LIT-174; confrontar ima-d32-fechamento-36-v1."
+            },
+            {
+              "id": "aocp2025-joinville-q47-extra-v1",
+              "answer": "d",
+              "decision": "preservar_se_distinta",
+              "reason": "tr é linha de tabela HTML TI-LIT-177; verificar se itens atuais avaliam tabela além de formulários."
+            },
+            {
+              "id": "aocp2025-joinville-q49-extra-v1",
+              "answer": "b",
+              "decision": "adaptar_ou_substituir",
+              "reason": "Sniffer; priorizar ferramentas e filtros explicitados TI-LIT-047/048; ima-d15-ti-capture-v1."
+            },
+            {
+              "id": "aocp2025-joinville-q50-extra-v1",
+              "answer": "c",
+              "decision": "preservar_se_distinta",
+              "reason": "LGPD proteção da vida como base legal; TI-LIT-232; confrontar itens sobre bases legais; conferir art.7 VII vigente antes de integrar."
+            },
+            {
+              "id": "casan-extra-delphi-eventos-v1",
+              "answer": "a",
+              "decision": "retirar_do_ativo",
+              "reason": "Delphi VCL não previsto."
+            },
+            {
+              "id": "casan-extra-delphi-dataset-v1",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "Delphi TDataSet não previsto."
+            },
+            {
+              "id": "casan-extra-apf-ali-aie-v1",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "IFPUG não previsto nominalmente."
+            },
+            {
+              "id": "casan-extra-so-paginacao-v1",
+              "answer": "a",
+              "decision": "substituir_candidato",
+              "reason": "Page fault, TI-LIT-004/007; ima-d28-ti-memoria-v1; pode envolver disco, não necessariamente."
+            },
+            {
+              "id": "casan-extra-soap-wsdl-v1",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "SOAP/WSDL não explicitados; manter SOA como objetivo e contexto, não importar item isolado."
+            },
+            {
+              "id": "casan-extra-graphql-campos-v1",
+              "answer": "a",
+              "decision": "substituir_candidato",
+              "reason": "GraphQL TI-LIT-163; ima-d34-q2/ima-d34-audit-2-v1/ima-d34-complemento-15-v1."
+            },
+            {
+              "id": "casan-extra-plsql-trigger-v1",
+              "answer": "b",
+              "decision": "adaptar_ou_substituir",
+              "reason": "Triggers PostgreSQL/MySQL TI-LIT-129, não Oracle/PLSQL; ima-d33-objetivo-4-v1; retirar detalhe mutating table."
+            },
+            {
+              "id": "casan-extra-orm-nmais1-v1",
+              "answer": "b",
+              "decision": "substituir_candidato",
+              "reason": "1+50=51 consultas no cenário descrito; TI-LIT-189/206; ima-d13-q2 e ima-d11-ti-relation-v1; explicitar suposição sem cache."
+            },
+            {
+              "id": "casan-extra-k8s-deployment-v1",
+              "answer": "b",
+              "decision": "preservar_se_distinta",
+              "reason": "Deployment TI-LIT-025; confrontar ima-d29-q4 e cobertura de réplicas/rolling update."
+            },
+            {
+              "id": "casan-extra-rlm-arranjo-v1",
+              "answer": "c",
+              "decision": "substituir_candidato",
+              "reason": "5×4=20; G-057."
+            },
+            {
+              "id": "casan-extra-pt-concessiva-v1",
+              "answer": "b",
+              "decision": "substituir",
+              "reason": "Concessão; ima-comp-pt-10-v1, G-013/026."
+            },
+            {
+              "id": "casan-extra-atu-clima-v1",
+              "answer": "c",
+              "decision": "retirar_do_ativo",
+              "reason": "Adaptação/mitigação climática genérica sem objetivo literal específico."
+            },
+            {
+              "id": "leg-integridade-01",
+              "answer": "b",
+              "decision": "adaptar_ou_substituir",
+              "reason": "Contexto administração pública G-116; ima-d24-q2/ima-audit-d24-2-v1/ima-gerais-d24-10-v1."
+            },
+            {
+              "id": "leg-normas-02",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "Regra corporativa hipotética sem fundamento editalício próprio."
+            },
+            {
+              "id": "leg-direito-03",
+              "answer": "b",
+              "decision": "adaptar_ou_substituir",
+              "reason": "Privacidade hipotética; preferir LGPD administração pública G-127, TI-LIT-230/232."
+            },
+            {
+              "id": "atu-sustentabilidade-01",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "Política hídrica e saneamento genéricos sem objetivo literal correspondente."
+            },
+            {
+              "id": "atu-desenvolvimento-02",
+              "answer": "b",
+              "decision": "adaptar_ou_substituir",
+              "reason": "Vincular desenvolvimento sustentável à norma ambiental prevista, verificar dispositivos oficiais e matriz antes de integrar."
+            },
+            {
+              "id": "atu-governanca-03",
+              "answer": "b",
+              "decision": "retirar_do_ativo",
+              "reason": "Indicador de saneamento/potabilidade fora do foco literal."
+            },
+            {
+              "id": "ti-bigo-08-v2",
+              "answer": "c",
+              "decision": "preservar_regressao_P0",
+              "reason": "Questão correta Θ(n), substitui ti-bigo-08 anulada; agente P0 independente. ima-comp-alg-01-v1 é equivalente conceitual; não criar terceira cópia."
+            }
           ],
           "tests": [
-            "9f9de57: 47979002459 questionários, 47979002453 mobile, 47979002435 backup, 47979002471 código publicado, 47979002515 geradores — sucesso; 47979002444 navegação e 47979002473 regressão ainda em execução na consulta.",
-            "4f19591: 47979837136 geradores e 47979837072 código publicado — sucesso; demais em execução na consulta.",
-            "8e51ed8: 47979975682, 47979975680, 47979975681, 47979975689 ainda sem conclusão na consulta."
+            "45 IDs distintos encontrados no snapshot dos três bancos; nenhuma alteração funcional executada nesta etapa."
           ],
           "blockers": [
-            "Cinco materiais sob reservas concorrentes: portugues, engenharia, banco-dados, seguranca, algoritmos-oo; ainda têm links a páginas antigas. Não sobrescrever nem apagar dependências.",
-            "Aceite semântico de RLM, administração, ambiental, revisão dirigida e demais materiais pendente; validação visual individual e Pages no HEAD final não comprovados."
+            "global:integration reservado por outro agente; aulas relacionadas têm reservas concorrentes e/ou vencidas ainda não reconciliadas. Não modificar fontes em disputa.",
+            "MEL-REG-QUIZ tratada por execução distinta; preservar ti-bigo-08 e sua substituta versionada."
           ],
           "pending": [
-            "Após reservas concorrentes liberadas, substituir links ativos pelos questionários IMA; confrontar 45 itens com 137 já integrados, validar fontes/distratores, adaptar pertinentes sem duplicar, remover bancos e páginas exclusivamente CASAN, ajustar geradores/testes/manifestos e testar ausência física.",
-            "Concluir objetivos literais, validar leis e erratas, questionários de RLM, administração, ambiental, revisão dirigida e os cinco materiais, sem incrementar contador antes do aceite integral.",
-            "Concluir CI e verificar Pages no commit efetivo; atualizar documentação e Biblioteca privada; só então encerrar #8."
+            "Conferir integralmente os enunciados/distratores/explicações dos candidatos a substituição e lacunas remanescentes com objetivos literais e fontes; validar LGPD e ambiental em fonte oficial.",
+            "Integrar decisões aceitas em docs/CURADORIA_CASAN_IMA.md e fontes de questionários, adequar referências de navegação, remover da oferta ativa os bancos CASAN só depois de resolver dependências e manter IDs/histórico. Executar CI e verificar deploy.",
+            "Não incrementar contador de auditoria nem remover MEL-CASAN-CURADORIA até aceite integral."
           ],
-          "next_action": "Retomar a partir de 8e51ed8 e do commit deste checkpoint; obter reservas por CAS antes de editar; usar docs/CURADORIA_CASAN_IMA.md, preservar 137 questões anteriores e IDs; verificar workflows mais recentes e corrigir falhas.",
+          "next_action": "Retomar a tabela curadoria (45 IDs) deste checkpoint, primeiro validar candidatos e reservas; adquirir global:integration e reservar materiais afetados antes de publicar alteração atômica; verificar testes e implantação.",
           "prior_checkpoint": {
-            "execution_id": "audit-casan-ui-20261207-2359-3e21",
-            "at": "2026-12-08T03:00:30Z",
-            "status": "atalhos_retirados_curadoria_e_remocao_pendentes",
-            "reference_head": "79d4749ee03234b867d770938551053b7f9ad5d5",
+            "execution_id": "audit-20261208-0017-casan-6b12",
+            "at": "2026-12-08T03:35:08Z",
+            "status": "retirada_parcial_integrada_curadoria_e_aceite_pendentes",
+            "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9",
             "commits": [
-              "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-              "218793310c91cca6ab8327673f6ca774a6048b30",
-              "ef601a79c581116ff83a779c9ca044cebe96165c",
-              "79d4749ee03234b867d770938551053b7f9ad5d5",
-              "ebff33a3065d303a9fd5634d819241f8d76a9472"
+              "42a2e08be87cbf37db373c468ccfc6b967dce00d",
+              "960e670c6c6f8ce237d8d4a188d16abae8155a36",
+              "084fc9e160f4970a6484d1a6a74f7e12c448e696",
+              "9f9de570bacb29a596565d00ccb72ec37bf186e8",
+              "4f19591a69c9d7ec0ea734622ad0d837083717ff",
+              "8e51ed88cfdb6656c171d536883ed9d8e717bfe9"
             ],
             "verified": [
-              "practice-auto.js: bancos AOCP, blocos e extra carregados apenas ao abrir prática ou revisão explicitamente CASAN. IMA não os requisita; fallback histórico não modifica registros.",
-              "adaptive.js: consulta blocos CASAN somente se janela de prioridade realmente CASAN. Testes de navegador adicionados para bloquear os três arquivos (HTTP 404) e exigir zero requisições IMA em questionários, revisões e recomendações.",
-              "Integração por HEAD/pai e atualização de ref sem force, preservando alterações concorrentes.",
-              "Removidos do index, catálogo, planejamento e revisões: card exclusivo de legislação, 13 atalhos de bancos antigos, seções de prática e matriz CASAN, carregamento da cobertura CASAN e link ao simulado antigo. Todos os hrefs IMA anteriores, inclusive complementares, preservados exatamente. Arquivos antigos e registros de histórico permanecem intactos."
+              "Filtros, seletores, novas práticas e revisões CASAN desativados; calendário de 18–21/11 removido. Histórico privado preservado.",
+              "Remoção física de aula de legislação exclusiva e três arquivos da matriz; registro arquivado com contador 0. 56 ativos: 39 aceitos, 17 pendentes; 57 registros históricos.",
+              "19 conceitos confrontados com cópia tipo 01 e tabela de respostas, tipo 03 e definitividade não certificados. JSON e HTML preservam IDs. Triagem preliminar dos 45 itens em docs/CURADORIA_CASAN_IMA.md.",
+              "Edital FURB 584 e errata 1 conferidos; cobertura estrutural 66/66 grupos não equivale a aceite semântico."
             ],
             "tests": [
-              {
-                "id": 47971244303,
-                "name": "Regressão dirigida IMA 32–34",
-                "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47971244254,
-                "name": "Validar navegação e leitura mobile",
-                "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47971244243,
-                "name": "Validar geradores didáticos",
-                "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47971244242,
-                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-                "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47971244208,
-                "name": "Backup, migrações e planejamento no navegador",
-                "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47971243275,
-                "name": "pages build and deployment",
-                "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47971004060,
-                "name": "Aceite funcional integral dos questionários",
-                "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47971004047,
-                "name": "Regressão dirigida IMA 32–34",
-                "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47971004041,
-                "name": "Validar geradores didáticos",
-                "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47971003998,
-                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-                "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47971003968,
-                "name": "Validar navegação e leitura mobile",
-                "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47971003943,
-                "name": "Backup, migrações e planejamento no navegador",
-                "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47971003201,
-                "name": "pages build and deployment",
-                "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "status": "completed",
-                "conclusion": "cancelled"
-              },
-              {
-                "id": 47970593443,
-                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-                "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47970593281,
-                "name": "Aceite funcional integral dos questionários",
-                "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47970593148,
-                "name": "Validar geradores didáticos",
-                "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47970593132,
-                "name": "Verificar código no site publicado",
-                "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47970593079,
-                "name": "Validar navegação e leitura mobile",
-                "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47970592338,
-                "name": "pages build and deployment",
-                "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
-                "status": "completed",
-                "conclusion": "cancelled"
-              },
-              {
-                "id": 47970382970,
-                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-                "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47970382744,
-                "name": "Aceite funcional integral dos questionários",
-                "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-                "status": "completed",
-                "conclusion": "failure"
-              },
-              {
-                "id": 47970382683,
-                "name": "Validar conteúdo didático RLM",
-                "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47970382656,
-                "name": "Verificar código no site publicado",
-                "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47970382641,
-                "name": "Validar navegação e leitura mobile",
-                "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-                "status": "in_progress",
-                "conclusion": null
-              },
-              {
-                "id": 47970382617,
-                "name": "Validar geradores didáticos",
-                "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-                "status": "completed",
-                "conclusion": "success"
-              },
-              {
-                "id": 47970381466,
-                "name": "pages build and deployment",
-                "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
-                "status": "completed",
-                "conclusion": "cancelled"
-              }
+              "9f9de57: 47979002459 questionários, 47979002453 mobile, 47979002435 backup, 47979002471 código publicado, 47979002515 geradores — sucesso; 47979002444 navegação e 47979002473 regressão ainda em execução na consulta.",
+              "4f19591: 47979837136 geradores e 47979837072 código publicado — sucesso; demais em execução na consulta.",
+              "8e51ed8: 47979975682, 47979975680, 47979975681, 47979975689 ainda sem conclusão na consulta."
             ],
             "blockers": [
-              "Cinco materiais compartilhados (portugues, engenharia, banco-dados, seguranca, algoritmos-oo) ainda reservados por outro agente; não remover páginas/bancos referenciados antes da triagem e adaptação.",
-              "Workflows finais em execução ou fila; publicação definitiva não verificada."
+              "Cinco materiais sob reservas concorrentes: portugues, engenharia, banco-dados, seguranca, algoritmos-oo; ainda têm links a páginas antigas. Não sobrescrever nem apagar dependências.",
+              "Aceite semântico de RLM, administração, ambiental, revisão dirigida e demais materiais pendente; validação visual individual e Pages no HEAD final não comprovados."
             ],
             "pending": [
-              "Triar os 45 itens exclusivos e preservar os pertinentes ao IMA antes de retirar bancos e páginas públicas; cinco materiais compartilhados reservados por outra execução.",
-              "Retirar filtro CASAN inclusive recriação dinâmica; adaptar catálogo/agenda/configuração/registro de auditoria sem eliminar histórico; remover legislação exclusiva e dependências restantes. Conferir testes e deploy da versão de retirada."
+              "Após reservas concorrentes liberadas, substituir links ativos pelos questionários IMA; confrontar 45 itens com 137 já integrados, validar fontes/distratores, adaptar pertinentes sem duplicar, remover bancos e páginas exclusivamente CASAN, ajustar geradores/testes/manifestos e testar ausência física.",
+              "Concluir objetivos literais, validar leis e erratas, questionários de RLM, administração, ambiental, revisão dirigida e os cinco materiais, sem incrementar contador antes do aceite integral.",
+              "Concluir CI e verificar Pages no commit efetivo; atualizar documentação e Biblioteca privada; só então encerrar #8."
             ],
-            "next_action": "Retomar issue #8 a partir de ebff33a; não recriar atalhos; concluir curadoria dos materiais livres e remoção de ativos exclusivos, preservando IDs e registros históricos.",
+            "next_action": "Retomar a partir de 8e51ed8 e do commit deste checkpoint; obter reservas por CAS antes de editar; usar docs/CURADORIA_CASAN_IMA.md, preservar 137 questões anteriores e IDs; verificar workflows mais recentes e corrigir falhas.",
             "prior_checkpoint": {
-              "execution_id": "audit-casan-20261207-2322-rlm-52f8",
-              "at": "2026-12-08T02:30:16Z",
-              "status": "desacoplamento_integrado_remocao_pendente",
+              "execution_id": "audit-casan-ui-20261207-2359-3e21",
+              "at": "2026-12-08T03:00:30Z",
+              "status": "atalhos_retirados_curadoria_e_remocao_pendentes",
               "reference_head": "79d4749ee03234b867d770938551053b7f9ad5d5",
               "commits": [
                 "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
                 "218793310c91cca6ab8327673f6ca774a6048b30",
                 "ef601a79c581116ff83a779c9ca044cebe96165c",
-                "79d4749ee03234b867d770938551053b7f9ad5d5"
+                "79d4749ee03234b867d770938551053b7f9ad5d5",
+                "ebff33a3065d303a9fd5634d819241f8d76a9472"
               ],
               "verified": [
                 "practice-auto.js: bancos AOCP, blocos e extra carregados apenas ao abrir prática ou revisão explicitamente CASAN. IMA não os requisita; fallback histórico não modifica registros.",
                 "adaptive.js: consulta blocos CASAN somente se janela de prioridade realmente CASAN. Testes de navegador adicionados para bloquear os três arquivos (HTTP 404) e exigir zero requisições IMA em questionários, revisões e recomendações.",
-                "Integração por HEAD/pai e atualização de ref sem force, preservando alterações concorrentes."
+                "Integração por HEAD/pai e atualização de ref sem force, preservando alterações concorrentes.",
+                "Removidos do index, catálogo, planejamento e revisões: card exclusivo de legislação, 13 atalhos de bancos antigos, seções de prática e matriz CASAN, carregamento da cobertura CASAN e link ao simulado antigo. Todos os hrefs IMA anteriores, inclusive complementares, preservados exatamente. Arquivos antigos e registros de histórico permanecem intactos."
               ],
               "tests": [
                 {
@@ -16973,11 +17074,221 @@
                 "Workflows finais em execução ou fila; publicação definitiva não verificada."
               ],
               "pending": [
-                "Conferir runs 47971004060, 47971003968 e 47971244254 e Pages da versão mais recente, reparar eventuais falhas. Run 47970382744 falhou por ID duplicado ima-aud-11-2-v1 na aula de 11/12; JSON atual sem duplicatas e run posterior 47970593281 passou.",
-                "Após liberação das reservas, curar 45 questões marcadas exclusivamente CASAN, preservar as pertinentes e retirar exclusividades, remover cards, filtros, calendário, políticas, matrizes, cobertura, bancos, páginas, recomendações, revisões ativas, scripts e workflows exclusivos; manter dados de backup e sessões históricas, adaptar testes.",
-                "Concluir auditoria semântica de revisão compartilhada, RLM, administração e ambiental; remover legislação exclusiva do catálogo/auditoria ativa sem incremento; validar seis larguras, referências, geradores, persistência, publicação e Biblioteca."
+                "Triar os 45 itens exclusivos e preservar os pertinentes ao IMA antes de retirar bancos e páginas públicas; cinco materiais compartilhados reservados por outra execução.",
+                "Retirar filtro CASAN inclusive recriação dinâmica; adaptar catálogo/agenda/configuração/registro de auditoria sem eliminar histórico; remover legislação exclusiva e dependências restantes. Conferir testes e deploy da versão de retirada."
               ],
-              "next_action": "Reservar novamente global e IDs pertinentes; retomar issue #8 a partir de 79d4749ee03234b867d770938551053b7f9ad5d5, sem repetir desacoplamento."
+              "next_action": "Retomar issue #8 a partir de ebff33a; não recriar atalhos; concluir curadoria dos materiais livres e remoção de ativos exclusivos, preservando IDs e registros históricos.",
+              "prior_checkpoint": {
+                "execution_id": "audit-casan-20261207-2322-rlm-52f8",
+                "at": "2026-12-08T02:30:16Z",
+                "status": "desacoplamento_integrado_remocao_pendente",
+                "reference_head": "79d4749ee03234b867d770938551053b7f9ad5d5",
+                "commits": [
+                  "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                  "218793310c91cca6ab8327673f6ca774a6048b30",
+                  "ef601a79c581116ff83a779c9ca044cebe96165c",
+                  "79d4749ee03234b867d770938551053b7f9ad5d5"
+                ],
+                "verified": [
+                  "practice-auto.js: bancos AOCP, blocos e extra carregados apenas ao abrir prática ou revisão explicitamente CASAN. IMA não os requisita; fallback histórico não modifica registros.",
+                  "adaptive.js: consulta blocos CASAN somente se janela de prioridade realmente CASAN. Testes de navegador adicionados para bloquear os três arquivos (HTTP 404) e exigir zero requisições IMA em questionários, revisões e recomendações.",
+                  "Integração por HEAD/pai e atualização de ref sem force, preservando alterações concorrentes."
+                ],
+                "tests": [
+                  {
+                    "id": 47971244303,
+                    "name": "Regressão dirigida IMA 32–34",
+                    "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971244254,
+                    "name": "Validar navegação e leitura mobile",
+                    "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
+                    "status": "queued",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971244243,
+                    "name": "Validar geradores didáticos",
+                    "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47971244242,
+                    "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                    "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
+                    "status": "queued",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971244208,
+                    "name": "Backup, migrações e planejamento no navegador",
+                    "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971243275,
+                    "name": "pages build and deployment",
+                    "sha": "79d4749ee03234b867d770938551053b7f9ad5d5",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971004060,
+                    "name": "Aceite funcional integral dos questionários",
+                    "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971004047,
+                    "name": "Regressão dirigida IMA 32–34",
+                    "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971004041,
+                    "name": "Validar geradores didáticos",
+                    "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47971003998,
+                    "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                    "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
+                    "status": "queued",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971003968,
+                    "name": "Validar navegação e leitura mobile",
+                    "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47971003943,
+                    "name": "Backup, migrações e planejamento no navegador",
+                    "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47971003201,
+                    "name": "pages build and deployment",
+                    "sha": "ef601a79c581116ff83a779c9ca044cebe96165c",
+                    "status": "completed",
+                    "conclusion": "cancelled"
+                  },
+                  {
+                    "id": 47970593443,
+                    "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                    "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
+                    "status": "queued",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47970593281,
+                    "name": "Aceite funcional integral dos questionários",
+                    "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47970593148,
+                    "name": "Validar geradores didáticos",
+                    "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47970593132,
+                    "name": "Verificar código no site publicado",
+                    "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47970593079,
+                    "name": "Validar navegação e leitura mobile",
+                    "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47970592338,
+                    "name": "pages build and deployment",
+                    "sha": "218793310c91cca6ab8327673f6ca774a6048b30",
+                    "status": "completed",
+                    "conclusion": "cancelled"
+                  },
+                  {
+                    "id": 47970382970,
+                    "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                    "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                    "status": "queued",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47970382744,
+                    "name": "Aceite funcional integral dos questionários",
+                    "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                    "status": "completed",
+                    "conclusion": "failure"
+                  },
+                  {
+                    "id": 47970382683,
+                    "name": "Validar conteúdo didático RLM",
+                    "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47970382656,
+                    "name": "Verificar código no site publicado",
+                    "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47970382641,
+                    "name": "Validar navegação e leitura mobile",
+                    "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                    "status": "in_progress",
+                    "conclusion": null
+                  },
+                  {
+                    "id": 47970382617,
+                    "name": "Validar geradores didáticos",
+                    "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 47970381466,
+                    "name": "pages build and deployment",
+                    "sha": "8dc7068ae7a1a9572c2121bfe3dd49d09a0d7d32",
+                    "status": "completed",
+                    "conclusion": "cancelled"
+                  }
+                ],
+                "blockers": [
+                  "Cinco materiais compartilhados (portugues, engenharia, banco-dados, seguranca, algoritmos-oo) ainda reservados por outro agente; não remover páginas/bancos referenciados antes da triagem e adaptação.",
+                  "Workflows finais em execução ou fila; publicação definitiva não verificada."
+                ],
+                "pending": [
+                  "Conferir runs 47971004060, 47971003968 e 47971244254 e Pages da versão mais recente, reparar eventuais falhas. Run 47970382744 falhou por ID duplicado ima-aud-11-2-v1 na aula de 11/12; JSON atual sem duplicatas e run posterior 47970593281 passou.",
+                  "Após liberação das reservas, curar 45 questões marcadas exclusivamente CASAN, preservar as pertinentes e retirar exclusividades, remover cards, filtros, calendário, políticas, matrizes, cobertura, bancos, páginas, recomendações, revisões ativas, scripts e workflows exclusivos; manter dados de backup e sessões históricas, adaptar testes.",
+                  "Concluir auditoria semântica de revisão compartilhada, RLM, administração e ambiental; remover legislação exclusiva do catálogo/auditoria ativa sem incremento; validar seis larguras, referências, geradores, persistência, publicação e Biblioteca."
+                ],
+                "next_action": "Reservar novamente global e IDs pertinentes; retomar issue #8 a partir de 79d4749ee03234b867d770938551053b7f9ad5d5, sem repetir desacoplamento."
+              }
             }
           }
         }
