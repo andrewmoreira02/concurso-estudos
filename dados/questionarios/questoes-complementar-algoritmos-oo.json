@@ -20,16 +20,16 @@
       "prompt": "Busca linear faz exatamente n inspeções no pior caso. Qual limite assintótico justo?",
       "options": {
         "a": "Θ(n)",
-        "b": "Θ(log n)",
-        "c": "Θ(n²)",
-        "d": "Θ(1)"
+        "b": "Θ(n²)",
+        "c": "Θ(1)",
+        "d": "Θ(log n)"
       },
       "correct": "a",
       "explanation": "Crescimento linear; Θ descreve limite superior e inferior da mesma ordem.",
       "distractors": {
-        "b": "Não há divisão sucessiva.",
-        "c": "n² é limite superior frouxo, não Θ.",
-        "d": "Custo cresce com n."
+        "b": "n² é limite superior frouxo, não Θ.",
+        "c": "Custo cresce com n.",
+        "d": "Não há divisão sucessiva."
       }
     },
     {
@@ -44,17 +44,42 @@
       "difficulty": "intermediária",
       "prompt": "Vetor [2,5,9,12,18,24,30,41], índices 0..7, meio=floor((i+j)/2). Quantas inspeções para localizar 30?",
       "options": {
-        "a": "4",
+        "a": "1",
         "b": "3",
-        "c": "1",
-        "d": "2"
+        "c": "2",
+        "d": "4"
       },
       "correct": "b",
       "explanation": "Meios 3 (12), 5 (24), 6 (30).",
       "distractors": {
-        "a": "Terceiro já encontra alvo.",
-        "c": "Primeiro meio vale 12.",
-        "d": "Segundo meio vale 24."
+        "a": "Primeiro meio vale 12.",
+        "c": "Segundo meio vale 24.",
+        "d": "Terceiro já encontra alvo."
+      }
+    },
+    {
+      "id": "ima-comp-alg-17-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-1"
+      ],
+      "objectives": [
+        "custo de acesso e espaço auxiliar"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em lista encadeada simples sem acesso aleatório, reduzir intervalo pela metade garante tempo Θ(log n) para busca?",
+      "options": {
+        "a": "Não; localizar o meio pode custar tempo proporcional ao trecho; contar inspeções não basta.",
+        "b": "Não; busca binária nunca funciona em dados ordenados.",
+        "c": "Sim; espaço auxiliar sempre é Θ(n).",
+        "d": "Sim; toda coleção ordenada permite acesso Θ(1) por índice."
+      },
+      "correct": "a",
+      "explanation": "Busca binária tem custo logarítmico de inspeções em vetor com acesso constante, não garantia de tempo em qualquer representação.",
+      "distractors": {
+        "b": "Busca binária é apropriada em vetor ordenado.",
+        "c": "Espaço não resolve o custo de localização do meio.",
+        "d": "Lista encadeada não oferece acesso aleatório constante."
       }
     },
     {
@@ -69,16 +94,16 @@
       "difficulty": "intermediária",
       "prompt": "Pilha e fila vazias recebem A,B,C; cada uma remove item, recebe D e remove outro. Quais pares removidos?",
       "options": {
-        "a": "Pilha C,B; fila A,D",
+        "a": "Pilha C,D; fila A,B",
         "b": "Pilha D,C; fila B,A",
-        "c": "Pilha C,D; fila A,B",
+        "c": "Pilha C,B; fila A,D",
         "d": "Pilha A,B; fila C,D"
       },
-      "correct": "c",
+      "correct": "a",
       "explanation": "Pilha retira topo C e depois D; fila retira A e B pela chegada.",
       "distractors": {
-        "a": "D é novo topo; B precede D na fila.",
         "b": "D não existe na primeira remoção.",
+        "c": "D é novo topo; B precede D na fila.",
         "d": "Inverte LIFO e FIFO."
       }
     },
@@ -94,17 +119,17 @@
       "difficulty": "intermediária",
       "prompt": "Evitar IDs duplicados e consultar status por ID exige, conceitualmente:",
       "options": {
-        "a": "Fila para unicidade e pilha para mapear",
-        "b": "Lista sempre sem repetição",
-        "c": "Hash garante O(1) em todo pior caso",
+        "a": "Lista sempre sem repetição",
+        "b": "Hash garante O(1) em todo pior caso",
+        "c": "Fila para unicidade e pilha para mapear",
         "d": "Conjunto para IDs vistos e mapa para ID→status"
       },
       "correct": "d",
       "explanation": "Conjunto trata pertinência; mapa associa chaves a valores.",
       "distractors": {
-        "a": "Fila e pilha definem ordem, não unicidade ou chave.",
-        "b": "Lista pode admitir repetição.",
-        "c": "Colisões e implementação alteram custo."
+        "a": "Lista pode admitir repetição.",
+        "b": "Colisões e implementação alteram custo.",
+        "c": "Fila e pilha definem ordem, não unicidade ou chave."
       }
     },
     {
@@ -119,17 +144,17 @@
       "difficulty": "intermediária",
       "prompt": "f(n)=0 se n=0; senão n+f(n−1), n inteiro não negativo. Qual resultado de f(4) e custo de pilha comum?",
       "options": {
-        "a": "10; Θ(n)",
-        "b": "4; Θ(1) sempre",
-        "c": "24; Θ(log n)",
-        "d": "10; Θ(1) necessariamente"
+        "a": "24; Θ(log n)",
+        "b": "10; Θ(1) necessariamente",
+        "c": "10; Θ(n)",
+        "d": "4; Θ(1) sempre"
       },
-      "correct": "a",
+      "correct": "c",
       "explanation": "4+3+2+1+0=10; profundidade cresce com n.",
       "distractors": {
-        "b": "A função soma, não retorna n.",
-        "c": "24 seria fatorial.",
-        "d": "Chamadas recursivas usuais consomem pilha."
+        "a": "24 seria fatorial.",
+        "b": "Chamadas recursivas usuais consomem pilha.",
+        "d": "A função soma, não retorna n."
       }
     },
     {
@@ -146,15 +171,15 @@
       "options": {
         "a": "Termina por usar inteiro",
         "b": "Afasta-se de zero, podendo estourar pilha",
-        "c": "Chega a zero em uma chamada",
-        "d": "Calcula fatorial"
+        "c": "Calcula fatorial",
+        "d": "Chega a zero em uma chamada"
       },
       "correct": "b",
       "explanation": "Sequência -1,-2,... não alcança zero.",
       "distractors": {
         "a": "Inteiro não garante progresso.",
-        "c": "-2 não é zero.",
-        "d": "Regra não é fatorial."
+        "c": "Regra não é fatorial.",
+        "d": "-2 não é zero."
       }
     },
     {
@@ -169,17 +194,17 @@
       "difficulty": "intermediária",
       "prompt": "Ordem só pode ser encerrada após laudo aprovado. Qual desenho protege melhor regra?",
       "options": {
-        "a": "Subclasse sempre ignora condição",
-        "b": "Controlador altera campo diretamente",
-        "c": "Estado privado e método encerrar que valida condição",
-        "d": "Campo público status sem validação"
+        "a": "Campo público status sem validação",
+        "b": "Estado privado e método encerrar que valida condição",
+        "c": "Subclasse sempre ignora condição",
+        "d": "Controlador altera campo diretamente"
       },
-      "correct": "c",
+      "correct": "b",
       "explanation": "Encapsulamento controla mudança preservando invariante.",
       "distractors": {
-        "a": "Subtipo não deve quebrar contrato.",
-        "b": "Alteração direta não centraliza validação.",
-        "d": "Campo público permite burlar regra."
+        "a": "Campo público permite burlar regra.",
+        "c": "Subtipo não deve quebrar contrato.",
+        "d": "Alteração direta não centraliza validação."
       }
     },
     {
@@ -194,17 +219,17 @@
       "difficulty": "intermediária",
       "prompt": "Item pertence exclusivamente a Pedido e tem ciclo de vida dependente. EmailNotifier implementa interface Notificador. Quais relações?",
       "options": {
-        "a": "Generalização e agregação",
+        "a": "Composição e realização",
         "b": "Dependência e composição",
         "c": "Realização e generalização",
-        "d": "Composição e realização"
+        "d": "Generalização e agregação"
       },
-      "correct": "d",
+      "correct": "a",
       "explanation": "Composição indica posse forte; realização vincula implementação ao contrato.",
       "distractors": {
-        "a": "Item não é subtipo; interface não é agregação.",
         "b": "Dependência simples não expressa posse forte.",
-        "c": "Item/Pedido não é realização."
+        "c": "Item/Pedido não é realização.",
+        "d": "Item não é subtipo; interface não é agregação."
       }
     },
     {
@@ -219,17 +244,17 @@
       "difficulty": "intermediária",
       "prompt": "A tem f(int); B estende A, sobrescreve f(int) e declara f(String). A x=new B(); x.f(1) usa:",
       "options": {
-        "a": "Despacho dinâmico para B.f(int); f(String) é sobrecarga",
-        "b": "Sobrecarga escolhe f(String) em execução",
-        "c": "A.f(int) sempre pelo tipo estático",
-        "d": "Só mudar retorno é sobrecarga válida"
+        "a": "Só mudar retorno é sobrecarga válida",
+        "b": "A.f(int) sempre pelo tipo estático",
+        "c": "Sobrecarga escolhe f(String) em execução",
+        "d": "Despacho dinâmico para B.f(int); f(String) é sobrecarga"
       },
-      "correct": "a",
+      "correct": "d",
       "explanation": "Assinatura int escolhida estaticamente; implementação B despachada dinamicamente.",
       "distractors": {
-        "b": "int não seleciona String.",
-        "c": "Sobrescrita usa despacho dinâmico.",
-        "d": "Retorno sozinho não distingue sobrecarga Java."
+        "a": "Retorno sozinho não distingue sobrecarga Java.",
+        "b": "Sobrescrita usa despacho dinâmico.",
+        "c": "int não seleciona String."
       }
     },
     {
@@ -245,15 +270,15 @@
       "prompt": "Cliente que só consulta é obrigado a implementar métodos de exclusão de interface enorme. Qual princípio diretamente violado?",
       "options": {
         "a": "DIP necessariamente",
-        "b": "ISP",
-        "c": "LSP necessariamente",
+        "b": "LSP necessariamente",
+        "c": "ISP",
         "d": "OCP necessariamente"
       },
-      "correct": "b",
+      "correct": "c",
       "explanation": "ISP evita impor operações que cliente não usa.",
       "distractors": {
         "a": "DIP trata direção de dependências.",
-        "c": "LSP trata substituibilidade.",
+        "b": "LSP trata substituibilidade.",
         "d": "OCP trata extensão e alteração."
       }
     },
@@ -269,17 +294,17 @@
       "difficulty": "intermediária",
       "prompt": "Serviço recebe interface PoliticaPrioridade; nova política entra sem mudar serviço. Quais princípios diretamente ilustrados?",
       "options": {
-        "a": "Só SRP necessariamente",
-        "b": "ISP e herança múltipla obrigatória",
-        "c": "DIP e OCP",
-        "d": "Só LSP necessariamente"
+        "a": "Só LSP necessariamente",
+        "b": "DIP e OCP",
+        "c": "Só SRP necessariamente",
+        "d": "ISP e herança múltipla obrigatória"
       },
-      "correct": "c",
+      "correct": "b",
       "explanation": "Depende de abstração e é extensível sem mudar núcleo.",
       "distractors": {
-        "a": "SRP não é foco.",
-        "b": "Não exige herança múltipla.",
-        "d": "Contrato de substituição não foi demonstrado."
+        "a": "Contrato de substituição não foi demonstrado.",
+        "c": "SRP não é foco.",
+        "d": "Não exige herança múltipla."
       }
     },
     {
@@ -296,15 +321,40 @@
       "options": {
         "a": "Aplica automaticamente ISP",
         "b": "OCP elimina risco",
-        "c": "Sempre válido porque compila",
-        "d": "Fortalece pré-condição e viola LSP"
+        "c": "Fortalece pré-condição e viola LSP",
+        "d": "Sempre válido porque compila"
       },
-      "correct": "d",
+      "correct": "c",
       "explanation": "Subtipo deve respeitar contrato esperado pelo consumidor.",
       "distractors": {
         "a": "ISP não justifica mudar contrato.",
         "b": "Extensão não dispensa substituição.",
-        "c": "Compilação não prova LSP."
+        "d": "Compilação não prova LSP."
+      }
+    },
+    {
+      "id": "ima-comp-alg-18-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-2-3"
+      ],
+      "objectives": [
+        "SRP"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma classe calcula multas, gera PDF e envia e-mail, com mudanças independentes em cada política. Qual princípio recomenda separar responsabilidades?",
+      "options": {
+        "a": "Observer",
+        "b": "ISP exclusivamente",
+        "c": "LSP",
+        "d": "SRP"
+      },
+      "correct": "d",
+      "explanation": "Responsabilidade única agrupa mudanças relacionadas, evitando responsabilidades independentes numa classe.",
+      "distractors": {
+        "a": "Observer é padrão de notificação.",
+        "b": "ISP trata contratos dos clientes, não diretamente a mistura descrita.",
+        "c": "LSP trata substituibilidade."
       }
     },
     {
@@ -319,17 +369,17 @@
       "difficulty": "intermediária",
       "prompt": "Alternar algoritmo, notificar assinantes e permitir a subclasses escolher produto a instanciar. Qual sequência?",
       "options": {
-        "a": "Strategy, Observer, Factory Method",
-        "b": "Observer, Strategy, Adapter",
-        "c": "Factory Method, Builder, Observer",
-        "d": "Adapter, Singleton, Strategy"
+        "a": "Factory Method, Builder, Observer",
+        "b": "Adapter, Singleton, Strategy",
+        "c": "Strategy, Observer, Factory Method",
+        "d": "Observer, Strategy, Adapter"
       },
-      "correct": "a",
+      "correct": "c",
       "explanation": "Strategy troca comportamento; Observer notifica; Factory Method delega criação.",
       "distractors": {
-        "b": "Primeiros invertidos e Adapter adapta interface.",
-        "c": "Propósitos não correspondem.",
-        "d": "Ordem não corresponde."
+        "a": "Propósitos não correspondem.",
+        "b": "Ordem não corresponde.",
+        "d": "Primeiros invertidos e Adapter adapta interface."
       }
     },
     {
@@ -346,15 +396,15 @@
       "options": {
         "a": "Eliminar modelo e usar apenas controlador",
         "b": "Centralizar regra em domínio/serviço testável coordenado pelo controlador",
-        "c": "Colocar regra em CSS",
-        "d": "Mover regra para outra tela sem abstração"
+        "c": "Mover regra para outra tela sem abstração",
+        "d": "Colocar regra em CSS"
       },
       "correct": "b",
       "explanation": "Separação de regra e interface permite reuso e testes.",
       "distractors": {
         "a": "Controller não deve concentrar toda lógica.",
-        "c": "CSS não implementa domínio.",
-        "d": "Dependência e duplicação continuam."
+        "c": "Dependência e duplicação continuam.",
+        "d": "CSS não implementa domínio."
       }
     },
     {
@@ -369,17 +419,17 @@
       "difficulty": "intermediária",
       "prompt": "Teste injeta implementação que devolve valor fixo sem verificar chamadas. Qual double descreve comportamento?",
       "options": {
-        "a": "Teste ponta a ponta",
-        "b": "Banco de produção",
-        "c": "Stub",
-        "d": "Mock de interação obrigatoriamente"
+        "a": "Banco de produção",
+        "b": "Mock de interação obrigatoriamente",
+        "c": "Teste ponta a ponta",
+        "d": "Stub"
       },
-      "correct": "c",
+      "correct": "d",
       "explanation": "Stub fornece resposta configurada.",
       "distractors": {
-        "a": "E2E exercita fluxo completo.",
-        "b": "Banco real não é double.",
-        "d": "Mock verifica expectativas de interação."
+        "a": "Banco real não é double.",
+        "b": "Mock verifica expectativas de interação.",
+        "c": "E2E exercita fluxo completo."
       }
     },
     {
@@ -394,18 +444,20 @@
       "difficulty": "intermediária",
       "prompt": "Idade válida entre 18 e 65 inclusive. Qual conjunto cobre limites e vizinhos imediatos?",
       "options": {
-        "a": "18,65",
+        "a": "17,18,19,64,65,66",
         "b": "0,30,100",
         "c": "19,64",
-        "d": "17,18,19,64,65,66"
+        "d": "18,65"
       },
-      "correct": "d",
+      "correct": "a",
       "explanation": "Valores imediatamente fora, no limite e dentro testam fronteiras.",
       "distractors": {
-        "a": "Não cobre vizinhos.",
         "b": "Não testa limites exatos.",
-        "c": "Não inclui limites nem valores inválidos próximos."
+        "c": "Não inclui limites nem valores inválidos próximos.",
+        "d": "Não cobre vizinhos."
       }
     }
-  ]
+  ],
+  "source_policy": "Itens autorais de recuperação focal; adaptações FURB verificadas permanecem nos questionários diários e bancos originais, sem duplicar IDs ou atribuir autoria à banca.",
+  "question_scope": "ima-complementar"
 }

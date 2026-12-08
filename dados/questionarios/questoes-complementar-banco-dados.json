@@ -19,17 +19,17 @@
       "difficulty": "intermediária",
       "prompt": "Cada vistoria pertence a um único imóvel; um imóvel pode ter nenhuma ou várias vistorias. Qual modelagem lógica corresponde?",
       "options": {
-        "a": "FK não nula e não necessariamente única em Vistoria",
+        "a": "FK de Vistoria em Imóvel",
         "b": "FK única em Vistoria",
-        "c": "FK de Vistoria em Imóvel",
-        "d": "Lista de vistorias em uma coluna de Imóvel"
+        "c": "Lista de vistorias em uma coluna de Imóvel",
+        "d": "FK não nula e não necessariamente única em Vistoria"
       },
-      "correct": "a",
+      "correct": "d",
       "explanation": "A FK no lado N permite várias vistorias por imóvel e exige referência existente.",
       "distractors": {
+        "a": "Uma FK por imóvel não representa todas as vistorias.",
         "b": "Unicidade limitaria a uma vistoria por imóvel.",
-        "c": "Uma FK por imóvel não representa todas as vistorias.",
-        "d": "Uma lista viola a atomicidade no modelo proposto."
+        "c": "Uma lista viola a atomicidade no modelo proposto."
       }
     },
     {
@@ -44,17 +44,42 @@
       "difficulty": "intermediária",
       "prompt": "Item de laudo só é identificado por (laudo_id, ordem_item). Para relacionar laudos a vários responsáveis e vice-versa, qual solução?",
       "options": {
-        "a": "Toda entidade com FK é fraca; JSON obrigatório",
-        "b": "Item dependente de identificação; tabela associativa para N:N",
-        "c": "Item forte; FK única no laudo",
-        "d": "Item sem atributos; relacionamento 1:1"
+        "a": "Item forte; FK única no laudo",
+        "b": "Toda entidade com FK é fraca; JSON obrigatório",
+        "c": "Item sem atributos; relacionamento 1:1",
+        "d": "Item dependente de identificação; tabela associativa para N:N"
       },
-      "correct": "b",
+      "correct": "d",
       "explanation": "A identificação depende do laudo e de discriminador local; a associação representa pares.",
       "distractors": {
-        "a": "FK não implica fraqueza; JSON não é exigido.",
-        "c": "Chave dependente não é independente.",
-        "d": "Entidade fraca pode ter atributos e N:N não é 1:1."
+        "a": "Chave dependente não é independente.",
+        "b": "FK não implica fraqueza; JSON não é exigido.",
+        "c": "Entidade fraca pode ter atributos e N:N não é 1:1."
+      }
+    },
+    {
+      "id": "ima-comp-bd-18-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "bd-1-1"
+      ],
+      "objectives": [
+        "níveis conceitual lógico físico"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Projeto passa de entidades e relacionamentos a tabelas/chaves e depois escolhe índices, tipos e organização do SGBD. Quais níveis?",
+      "options": {
+        "a": "Conceitual, lógico e físico.",
+        "b": "Lógico, físico e conceitual.",
+        "c": "Físico, conceitual e lógico.",
+        "d": "Apenas três níveis físicos."
+      },
+      "correct": "a",
+      "explanation": "O conceitual expressa domínio; o lógico mapeia relações; o físico implementa detalhes do SGBD.",
+      "distractors": {
+        "b": "Ordem incorreta.",
+        "c": "Ordem invertida.",
+        "d": "São abstrações distintas."
       }
     },
     {
@@ -69,17 +94,17 @@
       "difficulty": "intermediária",
       "prompt": "Uma coluna nota INTEGER permite NULL e tem CHECK (nota >= 0). A inserção de NULL é, quanto ao CHECK padrão SQL:",
       "options": {
-        "a": "Convertida em zero",
-        "b": "Transformada em chave primária",
+        "a": "Transformada em chave primária",
+        "b": "Sempre rejeitada",
         "c": "Aceitável, pois UNKNOWN não equivale a FALSE",
-        "d": "Sempre rejeitada"
+        "d": "Convertida em zero"
       },
       "correct": "c",
       "explanation": "CHECK rejeita falso; desconhecido pode passar. NOT NULL é distinto.",
       "distractors": {
-        "a": "Não há conversão prescrita.",
-        "b": "CHECK não cria chave.",
-        "d": "CHECK não torna obrigatória a coluna."
+        "a": "CHECK não cria chave.",
+        "b": "CHECK não torna obrigatória a coluna.",
+        "d": "Não há conversão prescrita."
       }
     },
     {
@@ -94,17 +119,17 @@
       "difficulty": "intermediária",
       "prompt": "Pedido(cliente_id REFERENCES Cliente(id)) sem NOT NULL. Como localizar pedidos sem cliente atribuído?",
       "options": {
-        "a": "WHERE cliente_id = NULL",
-        "b": "WHERE cliente_id <> NULL",
-        "c": "WHERE cliente_id = 0",
-        "d": "WHERE cliente_id IS NULL"
+        "a": "WHERE cliente_id = 0",
+        "b": "WHERE cliente_id IS NULL",
+        "c": "WHERE cliente_id = NULL",
+        "d": "WHERE cliente_id <> NULL"
       },
-      "correct": "d",
+      "correct": "b",
       "explanation": "IS NULL testa ausência de valor; a FK pode permitir nulos.",
       "distractors": {
-        "a": "Igualdade com NULL dá UNKNOWN.",
-        "b": "Desigualdade com NULL dá UNKNOWN.",
-        "c": "Zero é valor distinto."
+        "a": "Zero é valor distinto.",
+        "c": "Igualdade com NULL dá UNKNOWN.",
+        "d": "Desigualdade com NULL dá UNKNOWN."
       }
     },
     {
@@ -120,16 +145,16 @@
       "prompt": "Inscricao(curso_id, aluno_id, nome_curso, nota), chave composta pelos IDs, tem curso_id → nome_curso. Qual decomposição remove a dependência parcial?",
       "options": {
         "a": "Curso(curso_id,nome_curso) e Inscricao(curso_id,aluno_id,nota)",
-        "b": "Separar nota só por aluno_id",
-        "c": "Remover curso_id da chave sem outra restrição",
-        "d": "Repetir nome_curso em cada inscrição"
+        "b": "Repetir nome_curso em cada inscrição",
+        "c": "Separar nota só por aluno_id",
+        "d": "Remover curso_id da chave sem outra restrição"
       },
       "correct": "a",
       "explanation": "Nome do curso depende de parte da chave; separá-lo remove a dependência parcial.",
       "distractors": {
-        "b": "A nota depende da inscrição.",
-        "c": "A chave deixaria de distinguir cursos.",
-        "d": "Repetição mantém anomalia."
+        "b": "Repetição mantém anomalia.",
+        "c": "A nota depende da inscrição.",
+        "d": "A chave deixaria de distinguir cursos."
       }
     },
     {
@@ -144,17 +169,17 @@
       "difficulty": "intermediária",
       "prompt": "Servidor(id, unidade_id, unidade_nome) tem id → unidade_id → unidade_nome; unidade_id não é superchave e unidade_nome não é primo. Qual diagnóstico?",
       "options": {
-        "a": "Basta indexar unidade_nome",
-        "b": "Viola 3FN; separar Unidade",
-        "c": "Está em 3FN por ter chave simples",
-        "d": "Viola somente 1FN"
+        "a": "Viola 3FN; separar Unidade",
+        "b": "Basta indexar unidade_nome",
+        "c": "Viola somente 1FN",
+        "d": "Está em 3FN por ter chave simples"
       },
-      "correct": "b",
+      "correct": "a",
       "explanation": "Dependência não trivial de determinante não superchave para atributo não primo viola 3FN.",
       "distractors": {
-        "a": "Índice não altera dependências.",
-        "c": "Chave simples não impede dependência transitiva.",
-        "d": "Os valores podem ser atômicos."
+        "b": "Índice não altera dependências.",
+        "c": "Os valores podem ser atômicos.",
+        "d": "Chave simples não impede dependência transitiva."
       }
     },
     {
@@ -169,17 +194,17 @@
       "difficulty": "intermediária",
       "prompt": "Dados: status A,A,F,F,F e valores 10,NULL,20,30,NULL. SELECT status, COUNT(valor) FROM t GROUP BY status HAVING COUNT(valor)>=2 retorna:",
       "options": {
-        "a": "F,3",
-        "b": "A,1 e F,2",
-        "c": "F,2",
-        "d": "A,2 e F,3"
+        "a": "A,1 e F,2",
+        "b": "F,2",
+        "c": "A,2 e F,3",
+        "d": "F,3"
       },
-      "correct": "c",
+      "correct": "b",
       "explanation": "COUNT(valor) ignora NULL; A tem 1 e F tem 2; HAVING exclui A.",
       "distractors": {
-        "a": "F tem NULL.",
-        "b": "A não satisfaz HAVING.",
-        "d": "São contagens de linhas."
+        "a": "A não satisfaz HAVING.",
+        "c": "São contagens de linhas.",
+        "d": "F tem NULL."
       }
     },
     {
@@ -194,17 +219,17 @@
       "difficulty": "intermediária",
       "prompt": "Excluir ordens canceladas antes de contar por cliente e manter grupos com mais de cinco ordens exige:",
       "options": {
-        "a": "HAVING status <> 'cancelada' sem agrupar status",
-        "b": "WHERE COUNT(*) > 5",
+        "a": "WHERE COUNT(*) > 5",
+        "b": "WHERE status <> 'cancelada' e HAVING COUNT(*) > 5",
         "c": "ORDER BY COUNT(*) > 5 para excluir grupos",
-        "d": "WHERE status <> 'cancelada' e HAVING COUNT(*) > 5"
+        "d": "HAVING status <> 'cancelada' sem agrupar status"
       },
-      "correct": "d",
+      "correct": "b",
       "explanation": "WHERE filtra linhas; HAVING filtra agregados.",
       "distractors": {
-        "a": "Filtro de linha deve preceder agrupamento.",
-        "b": "Agregado não é permitido nesse WHERE.",
-        "c": "ORDER BY ordena, não exclui."
+        "a": "Agregado não é permitido nesse WHERE.",
+        "c": "ORDER BY ordena, não exclui.",
+        "d": "Filtro de linha deve preceder agrupamento."
       }
     },
     {
@@ -221,15 +246,15 @@
       "options": {
         "a": "Duas linhas, ambas com colunas de OS nulas",
         "b": "Nenhuma linha",
-        "c": "A com OS fechada, B com NULL",
-        "d": "Somente B com NULL"
+        "c": "Somente B com NULL",
+        "d": "A com OS fechada, B com NULL"
       },
       "correct": "a",
       "explanation": "Nenhuma OS atende ON; LEFT JOIN preserva ambos.",
       "distractors": {
         "b": "Não se trata de filtro WHERE posterior.",
-        "c": "A OS fechada não atende ON.",
-        "d": "A também é preservado."
+        "c": "A também é preservado.",
+        "d": "A OS fechada não atende ON."
       }
     },
     {
@@ -245,15 +270,15 @@
       "prompt": "Cliente A tem três pedidos; B tem zero. Após LEFT JOIN e agrupamento por cliente, qual par COUNT(*),COUNT(pedido.id) para B?",
       "options": {
         "a": "3,0",
-        "b": "1,0",
-        "c": "0,0",
+        "b": "0,0",
+        "c": "1,0",
         "d": "1,1"
       },
-      "correct": "b",
+      "correct": "c",
       "explanation": "A linha estendida por NULL conta em COUNT(*), mas id nulo não conta em COUNT(id).",
       "distractors": {
         "a": "Pedidos de A não pertencem a B.",
-        "c": "LEFT preserva uma linha.",
+        "b": "LEFT preserva uma linha.",
         "d": "COUNT(id) exclui NULL."
       }
     },
@@ -269,16 +294,16 @@
       "difficulty": "intermediária",
       "prompt": "Com ids 1,2,3, o filtro WHERE id NOT IN (1,NULL) seleciona:",
       "options": {
-        "a": "Só 1",
-        "b": "Erro de sintaxe obrigatório",
-        "c": "Nenhum cliente",
+        "a": "Nenhum cliente",
+        "b": "Só 1",
+        "c": "Erro de sintaxe obrigatório",
         "d": "2 e 3"
       },
-      "correct": "c",
+      "correct": "a",
       "explanation": "1 resulta falso; 2 e 3 resultam UNKNOWN; WHERE não seleciona desconhecido.",
       "distractors": {
-        "a": "1 está na lista.",
-        "b": "A sintaxe é válida.",
+        "b": "1 está na lista.",
+        "c": "A sintaxe é válida.",
         "d": "NULL impede concluir ausência por NOT IN."
       }
     },
@@ -295,16 +320,16 @@
       "prompt": "Como localizar imóveis sem vistoria correspondente mesmo se vistoria.imovel_id contiver NULL?",
       "options": {
         "a": "i.id NOT IN (SELECT imovel_id FROM vistoria)",
-        "b": "EXISTS (SELECT 1 FROM vistoria)",
-        "c": "i.id = NULL",
-        "d": "NOT EXISTS (SELECT 1 FROM vistoria v WHERE v.imovel_id=i.id)"
+        "b": "i.id = NULL",
+        "c": "NOT EXISTS (SELECT 1 FROM vistoria v WHERE v.imovel_id=i.id)",
+        "d": "EXISTS (SELECT 1 FROM vistoria)"
       },
-      "correct": "d",
+      "correct": "c",
       "explanation": "A subconsulta correlaciona por imóvel; NULL não forma igualdade verdadeira.",
       "distractors": {
         "a": "NULL pode tornar NOT IN desconhecido.",
-        "b": "EXISTS não correlacionado testa a tabela inteira.",
-        "c": "= NULL não testa ausência."
+        "b": "= NULL não testa ausência.",
+        "d": "EXISTS não correlacionado testa a tabela inteira."
       }
     },
     {
@@ -319,17 +344,17 @@
       "difficulty": "intermediária",
       "prompt": "Em transferência, débito ocorreu e crédito falhou antes de COMMIT. Qual ação restaura o estado transacional?",
       "options": {
-        "a": "ROLLBACK, preservando atomicidade",
-        "b": "COMMIT, preservando isolamento",
-        "c": "Criar índice",
-        "d": "Executar SELECT"
+        "a": "Executar SELECT",
+        "b": "Criar índice",
+        "c": "COMMIT, preservando isolamento",
+        "d": "ROLLBACK, preservando atomicidade"
       },
-      "correct": "a",
+      "correct": "d",
       "explanation": "ROLLBACK desfaz alterações não confirmadas.",
       "distractors": {
-        "b": "COMMIT não desfaz o débito.",
-        "c": "Índice não corrige falha transacional.",
-        "d": "SELECT não desfaz alterações."
+        "a": "SELECT não desfaz alterações.",
+        "b": "Índice não corrige falha transacional.",
+        "c": "COMMIT não desfaz o débito."
       }
     },
     {
@@ -344,17 +369,42 @@
       "difficulty": "intermediária",
       "prompt": "T1 lê saldo, T2 modifica e confirma, T1 relê a mesma linha e vê outro saldo. Qual fenômeno?",
       "options": {
-        "a": "Deadlock necessariamente",
-        "b": "Leitura não repetível",
-        "c": "Leitura suja",
-        "d": "Violação de durabilidade"
+        "a": "Leitura suja",
+        "b": "Violação de durabilidade",
+        "c": "Deadlock necessariamente",
+        "d": "Leitura não repetível"
       },
-      "correct": "b",
+      "correct": "d",
       "explanation": "T1 observa valor confirmado diferente na segunda leitura.",
       "distractors": {
-        "a": "Não há espera circular descrita.",
-        "c": "Leitura suja envolve dado não confirmado.",
-        "d": "Durabilidade trata sobrevivência do commit."
+        "a": "Leitura suja envolve dado não confirmado.",
+        "b": "Durabilidade trata sobrevivência do commit.",
+        "c": "Não há espera circular descrita."
+      }
+    },
+    {
+      "id": "ima-comp-bd-19-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "bd-3-1"
+      ],
+      "objectives": [
+        "consistência e durabilidade"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma transação confirmada respeita restrições e seu resultado sobrevive a falha conforme garantia do SGBD. Quais propriedades?",
+      "options": {
+        "a": "Atomicidade e isolamento apenas.",
+        "b": "Consistência e durabilidade.",
+        "c": "Durabilidade e atomicidade apenas.",
+        "d": "Isolamento e normalização."
+      },
+      "correct": "b",
+      "explanation": "Respeitar invariantes é consistência; preservar commit é durabilidade.",
+      "distractors": {
+        "a": "Não nomeia as propriedades descritas.",
+        "c": "Atomicidade trata tudo ou nada.",
+        "d": "Normalização é modelagem; isolamento trata concorrência."
       }
     },
     {
@@ -369,17 +419,17 @@
       "difficulty": "intermediária",
       "prompt": "Consulta lê 90% de uma tabela de um milhão de linhas. Por que o otimizador pode preferir varredura sequencial?",
       "options": {
-        "a": "Índice sempre reduz custo de escrita",
-        "b": "Índice garante ordenação sem ORDER BY",
-        "c": "Muitos acessos via índice podem custar mais que ler páginas sequencialmente",
-        "d": "Índices nunca funcionam em tabelas grandes"
+        "a": "Índices nunca funcionam em tabelas grandes",
+        "b": "Muitos acessos via índice podem custar mais que ler páginas sequencialmente",
+        "c": "Índice sempre reduz custo de escrita",
+        "d": "Índice garante ordenação sem ORDER BY"
       },
-      "correct": "c",
+      "correct": "b",
       "explanation": "Seletividade, I/O e estimativas influenciam o custo.",
       "distractors": {
-        "a": "Manutenção adiciona custo de escrita.",
-        "b": "Sem ORDER BY não há ordem garantida.",
-        "d": "Tamanho não invalida índice."
+        "a": "Tamanho não invalida índice.",
+        "c": "Manutenção adiciona custo de escrita.",
+        "d": "Sem ORDER BY não há ordem garantida."
       }
     },
     {
@@ -394,17 +444,17 @@
       "difficulty": "intermediária",
       "prompt": "Para buscar um intervalo de datas, qual estrutura usual é apropriada?",
       "options": {
-        "a": "Índice hash garante intervalos ordenados",
-        "b": "Chave estrangeira obrigatória",
-        "c": "Criptografia substitui índice",
-        "d": "Índice B-tree na data"
+        "a": "Criptografia substitui índice",
+        "b": "Índice hash garante intervalos ordenados",
+        "c": "Índice B-tree na data",
+        "d": "Chave estrangeira obrigatória"
       },
-      "correct": "d",
+      "correct": "c",
       "explanation": "B-tree preserva ordenação útil para faixas.",
       "distractors": {
-        "a": "Hash favorece igualdade, sem garantir ordem.",
-        "b": "FK não é requisito da consulta.",
-        "c": "Cifra não substitui organização de acesso."
+        "a": "Cifra não substitui organização de acesso.",
+        "b": "Hash favorece igualdade, sem garantir ordem.",
+        "d": "FK não é requisito da consulta."
       }
     },
     {
@@ -419,18 +469,20 @@
       "difficulty": "intermediária",
       "prompt": "API recebe nome do usuário e coluna de ordenação. Qual abordagem reduz SQL Injection?",
       "options": {
-        "a": "Parâmetro para nome e lista permitida de colunas ORDER BY",
+        "a": "Parametrizar nome e aceitar qualquer trecho SQL para ordenação",
         "b": "Concatenar ambos após retirar espaços",
-        "c": "Usar apenas HTTPS",
-        "d": "Parametrizar nome e aceitar qualquer trecho SQL para ordenação"
+        "c": "Parâmetro para nome e lista permitida de colunas ORDER BY",
+        "d": "Usar apenas HTTPS"
       },
-      "correct": "a",
+      "correct": "c",
       "explanation": "Parâmetros separam valores de comandos; identificadores dinâmicos exigem seleção controlada.",
       "distractors": {
+        "a": "Trechos SQL livres ainda são perigosos.",
         "b": "Retirar espaços não protege a estrutura.",
-        "c": "TLS protege transporte.",
-        "d": "Trechos SQL livres ainda são perigosos."
+        "d": "TLS protege transporte."
       }
     }
-  ]
+  ],
+  "source_policy": "Itens autorais de recuperação focal; adaptações FURB verificadas permanecem nos questionários diários e bancos originais, sem duplicar IDs ou atribuir autoria à banca.",
+  "question_scope": "ima-complementar"
 }
