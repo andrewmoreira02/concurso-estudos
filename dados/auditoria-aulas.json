@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T22:52:54.224Z",
+  "updated_at": "2026-12-08T22:58:12.372Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7511,6 +7511,12 @@
       "ima-2027-01-16": {
         "execution_id": "mel-a40-20261208-1954-6a8e",
         "reserved_at": "2026-12-08T22:53:28.328Z",
+        "expires_at": "2026-12-09T00:53:28.328Z",
+        "status": "reserved"
+      },
+      "global:integration": {
+        "execution_id": "mel-a40-20261208-1954-6a8e",
+        "reserved_at": "2026-12-08T22:58:12.372Z",
         "expires_at": "2026-12-09T00:53:28.328Z",
         "status": "reserved"
       }
