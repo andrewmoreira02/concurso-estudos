@@ -74,3 +74,7 @@ Toda alteração em lesson-unified.css/js exige referências versionadas por has
 
 ## 08/12/2026 — Aulas sem recados de planejamento
 Não inserir sugestões de duração, orientações genéricas de estudo/recuperação, motivação ou disponibilidade nas descrições, cabeçalhos e subseções. O catálogo resume assuntos; tempo e estratégia ficam no planejamento. Preservar `curriculum.minutes`, IDs, exercícios, macetes didáticos, exemplos e controles de leitura. Revisar fontes e HTML antes de publicar.
+
+
+### Proteção contra recados editoriais em novos materiais
+O teste `scripts/verificar-gerador-aulas.mjs` enumera dinamicamente `dados/aulas-diarias/*.json` e verifica descrições, trechos e cartões contra recados de planejamento em `scripts/limpeza-editorial.mjs`. As exceções temporárias são exclusivamente os IDs existentes ainda aguardando limpeza. Nunca inserir IDs novos nessa lista. Remover a exceção de um material no mesmo commit de sua limpeza; o teste de publicação usa a mesma lista dinâmica. Quando a migração terminar, esvaziar a lista; manter a verificação automática. Minutos curriculares internos e conteúdo didático sobre planejamento não são proibidos.

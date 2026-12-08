@@ -2,6 +2,7 @@ import { chromium } from 'playwright-core';
 import { existsSync, readFileSync, mkdirSync } from 'node:fs';
 import { lessonAssetVersion } from './versao-assets-aula.mjs';
 import assert from 'node:assert/strict';
+import {editorialSlugs,editorialBodyPattern} from './limpeza-editorial.mjs';
 const base='https://andrewmoreira02.github.io/concurso-estudos/';
 const expected=JSON.parse(readFileSync('dados/aulas-diarias/ima-2026-11-24.json','utf8')).modules.flatMap(m=>m.sections).find(s=>s.id==='d24-1-1').blocks.find(b=>b.type==='code').code;
 const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
@@ -39,8 +40,8 @@ try{
 }finally{await browser.close()}
 
 // O Pages precisa servir exatamente os HTMLs do lote editorial limpo, não apenas a aula de código.
-const editorialSlugs=['ima-2026-11-24','ima-2026-11-25','ima-2026-11-26','ima-2026-11-27','ima-2026-11-28','ima-2026-11-29','ima-2026-12-07','ima-2026-12-08','ima-2026-12-09','ima-2026-12-10','ima-2026-12-11'];
-for(const path of [...editorialSlugs.map(slug=>'aulas/'+slug+'.html'),'aulas.html']){
+
+for(const path of [...editorialSlugs().map(slug=>'aulas/'+slug+'.html'),'aulas.html']){
  const expectedHtml=readFileSync(path,'utf8');
  let error;
  for(let attempt=0;attempt<12;attempt++){
@@ -49,7 +50,7 @@ for(const path of [...editorialSlugs.map(slug=>'aulas/'+slug+'.html'),'aulas.htm
    assert(response.ok,'HTTP '+response.status+' em '+path);
    const actual=await response.text();
    assert.equal(actual,expectedHtml,'Versão publicada diverge: '+path);
-   if(path!=='aulas.html')assert.doesNotMatch(actual,/Núcleo sugerido: 55 minutos|Ajuste ao tempo disponível|concentre-se nas lacunas/i,path);
+   if(path!=='aulas.html')assert.doesNotMatch(actual,editorialBodyPattern,path);
    console.log('Limpeza editorial publicada, HTML idêntico: '+path);
    error=null;break;
   }catch(e){error=e;console.log('Editorial '+path+' tentativa '+(attempt+1)+': '+String(e.message).slice(0,180));if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
