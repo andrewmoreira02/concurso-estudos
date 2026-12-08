@@ -28,9 +28,21 @@ function inspectCasanStatus(html){
  if(unique.length!==1)return {status:'inconclusivo',reason:'Avisos conflitantes na listagem CASAN; conferir diretamente.'};
  return {...candidates[0],reason:'Aviso oficial de publicação; não verifica conteúdo, versão do documento, respostas ou desempenho.'};
 }
-async function fetchHtml(url){
- const r=await fetch(url,{signal:AbortSignal.timeout(15000),headers:{'user-agent':'ConcursoEstudos/1.0 (consulta de publicações oficiais)'}});
- if(!r.ok)throw Error('HTTP '+r.status);return r.text();
+async function fetchHtml(url,request=fetch,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
+ const attempts=[];
+ for(let i=0;i<3;i++){
+  try{
+   const r=await request(url,{signal:AbortSignal.timeout(15000),headers:{'user-agent':'ConcursoEstudos/1.0 (consulta de publicações oficiais)','accept':'text/html,application/xhtml+xml'}});
+   if(!r.ok){const e=Error('HTTP '+r.status);e.status=r.status;throw e;}
+   return await r.text();
+  }catch(e){
+   attempts.push(String(e.message));
+   // Proibição/ausência não é falha transitória; não tentar contornar controles.
+   if(e.status && ![408,429,500,502,503,504].includes(e.status))break;
+   if(i<2)await pause(500*(2**i));
+  }
+ }
+ throw Error('Consulta inconclusiva: '+attempts.join(' / '));
 }
 async function inspectSource(source){
  let primary;
@@ -55,6 +67,10 @@ if(process.argv.includes('--test')){
  assert.equal(inspectCasanStatus(tecnico+'Publicado o Gabarito Definitivo. '+superior+'Breve publicação.').status,'inconclusivo');
  assert.equal(inspectCasanStatus(superior+'Em análise. TJ/PA - Publicado o Gabarito Definitivo.').status,'inconclusivo');
  assert.equal(inspectCasanStatus(superior+'Publicado o Gabarito Definitivo. '+superior+'Divulgados o Gabarito Preliminar e o Caderno de Questões.').status,'inconclusivo');
+ let calls=0;const noop=async()=>{};
+ assert.equal(await fetchHtml('https://example.invalid',async()=>{calls++;if(calls===1)throw Error('timeout sintético');return {ok:true,text:async()=> 'ok'};},noop),'ok');assert.equal(calls,2);
+ calls=0;await assert.rejects(fetchHtml('https://example.invalid',async()=>{calls++;return {ok:false,status:403};},noop),/403/);assert.equal(calls,1);
+ calls=0;await assert.rejects(fetchHtml('https://example.invalid',async()=>{calls++;return {ok:false,status:503};},noop),/503/);assert.equal(calls,3);
  console.log('Monitor de fontes: retificações, aviso CASAN superior, isolamento entre concursos e resposta inconclusiva aprovados.');
 }else{
  const rows=await Promise.all(manifest.sources.map(inspectSource));

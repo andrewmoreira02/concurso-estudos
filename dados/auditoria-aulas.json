@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T00:59:00Z",
+  "updated_at": "2026-12-08T01:01:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7314,14 +7314,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "functional-local-20261208-0059",
-        "reserved_at": "2026-12-08T00:59:00Z",
-        "expires_at": "2026-12-08T02:59:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -11017,6 +11010,17 @@
         ],
         "pending": [],
         "note": "Nenhum aceite pedagógico nem incremento; proprietário informou ausência de agentes concorrentes."
+      },
+      "global:local-maintenance": {
+        "execution_id": "functional-local-20261208-0059",
+        "at": "2026-12-08T01:01:00Z",
+        "status": "melhorias_locais_integradas_ci_pendente",
+        "pending": [
+          "Confirmar CI e Pages desta alteração",
+          "Verificar primeira execução editorial real da automação",
+          "Adaptar históricos narrativos apenas mediante mapeamento revisado; não converter resultados agregados automaticamente"
+        ],
+        "next_action": "Conferir testes, publicação e continuidade pedagógica issue #7."
       }
     },
     "completed": {
