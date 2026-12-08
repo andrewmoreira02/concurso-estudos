@@ -60,6 +60,13 @@
                   "text": "Entrega contínua mantém artefato pronto para produção, inclusive com aprovação humana. Implantação contínua promove automaticamente mudanças que atendem aos critérios."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "CAMS e resultados de entrega",
+              "paragraphs": [
+                "Cultura promove responsabilidade compartilhada; automação reduz trabalho repetitivo e erros; medição usa indicadores de fluxo e estabilidade; compartilhamento dissemina aprendizados. CI integra pequenas mudanças e testa; continuous delivery mantém versão implantável, com possível aprovação; continuous deployment promove automaticamente alterações aprovadas pelos controles."
+              ]
             }
           ]
         },
@@ -135,6 +142,13 @@
                   "term": "Caminho crítico",
                   "text": "Jobs independentes podem executar em paralelo; filas, aprovações e disponibilidade de runners aumentam o tempo real."
                 }
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Leitura de pipelines YAML",
+              "paragraphs": [
+                "GitHub Actions: workflows possuem on, jobs, runs-on, steps e needs; GitLab CI/CD: jobs, stages e needs organizam execução. Runners executam tarefas; segredos devem ser injetados por mecanismo autorizado. Artefato versionado produzido no build deve ser o mesmo testado e promovido. Jobs independentes podem executar em paralelo; dependências limitam a sequência."
               ]
             }
           ]
@@ -265,6 +279,13 @@
                   "text": "Compare taxas e latência entre versões. Blue-Green alterna ambientes; Canary limita exposição inicial. Retornar tráfego não desfaz migrações ou escritas no banco."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Ambientes, Blue-Green e Canary",
+              "paragraphs": [
+                "Desenvolvimento permite alterações frequentes; homologação valida versão e configuração representativas sem usar dados reais indevidos; produção serve usuários reais com controles e monitoramento. Promova artefato verificado, não recompile silenciosamente. Blue-Green alterna tráfego entre dois ambientes; Canary expõe parcela limitada e expande após métricas. Rollback de aplicação não garante reversão de dados; planeje compatibilidade e migrações."
+              ]
             }
           ]
         }
@@ -295,7 +316,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — questões autorais complementares",
+      "label": "Questionário diário — 14 itens",
       "href": "questoes-ima-2026-12-31.html"
     }
   ]

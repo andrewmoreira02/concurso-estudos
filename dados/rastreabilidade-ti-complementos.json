@@ -10,7 +10,8 @@
     "branch_commits": [
       "d5eecff3bd82ed17e474d1577e47077b98a23d13",
       "2bdd13d68b5cf9406c576f13d3dfc3e3d7b5af42",
-      "ab4346082ab1027206ea5dffc7048e61585856c7"
+      "ab4346082ab1027206ea5dffc7048e61585856c7",
+      "4e0fa64f9bd0a9ed463937478aa498bf23b4e917"
     ]
   },
   "summary": [
@@ -103,6 +104,36 @@
       "old": 9,
       "new": 13,
       "added": 4
+    },
+    {
+      "id": "ima-2026-12-19",
+      "old": 9,
+      "new": 14,
+      "added": 5
+    },
+    {
+      "id": "ima-2026-12-21",
+      "old": 8,
+      "new": 13,
+      "added": 5
+    },
+    {
+      "id": "ima-2026-12-22",
+      "old": 8,
+      "new": 12,
+      "added": 4
+    },
+    {
+      "id": "ima-2026-12-23",
+      "old": 9,
+      "new": 16,
+      "added": 7
+    },
+    {
+      "id": "ima-2026-12-31",
+      "old": 8,
+      "new": 14,
+      "added": 6
     }
   ],
   "objectives": [
@@ -1629,6 +1660,384 @@
       "question_href": "aulas/questoes-ima-2026-12-18.html",
       "answer": "Agrupar, deduplicar, silenciar e encaminhar alertas conforme configuração.",
       "evidence": "Recebe alertas e gerencia notificações; regras podem ser avaliadas no Prometheus.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d18-ti-layout-v1",
+      "objective": "Uma barra distribui controles em um eixo; uma galeria precisa coordenar linhas e colunas. Quais modelos CSS são candidatos naturais?",
+      "lesson_id": "ima-2026-12-19",
+      "anchors": [
+        "aulas/ima-2026-12-19.html#d18-1-2"
+      ],
+      "question_id": "ima-d18-ti-layout-v1",
+      "question_href": "aulas/questoes-ima-2026-12-19.html",
+      "answer": "Flexbox e Grid.",
+      "evidence": "Flexbox prioriza um eixo, Grid controla duas dimensões.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d18-ti-js-scope-v1",
+      "objective": "Considere const a={n:1}; a.n=2;. Qual afirmação é correta?",
+      "lesson_id": "ima-2026-12-19",
+      "anchors": [
+        "aulas/ima-2026-12-19.html#d18-2-1"
+      ],
+      "question_id": "ima-d18-ti-js-scope-v1",
+      "question_href": "aulas/questoes-ima-2026-12-19.html",
+      "answer": "A alteração da propriedade é permitida; const impede reatribuir a variável.",
+      "evidence": "const protege o vínculo, não congela o objeto.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d18-ti-dom-event-v1",
+      "objective": "Um formulário deve impedir envio padrão para validar dados e não precisa interromper a propagação do evento. Qual chamada é apropriada?",
+      "lesson_id": "ima-2026-12-19",
+      "anchors": [
+        "aulas/ima-2026-12-19.html#d18-2-1"
+      ],
+      "question_id": "ima-d18-ti-dom-event-v1",
+      "question_href": "aulas/questoes-ima-2026-12-19.html",
+      "answer": "event.preventDefault(), se o evento for cancelável.",
+      "evidence": "Cancela comportamento padrão; stopPropagation tem outro efeito.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d18-ti-event-loop-v1",
+      "objective": "Qual ordem usual dos logs em console.log('A'); Promise.resolve().then(()=>console.log('B')); console.log('C');?",
+      "lesson_id": "ima-2026-12-19",
+      "anchors": [
+        "aulas/ima-2026-12-19.html#d18-2-1"
+      ],
+      "question_id": "ima-d18-ti-event-loop-v1",
+      "question_href": "aulas/questoes-ima-2026-12-19.html",
+      "answer": "A, C, B.",
+      "evidence": "Código síncrono termina antes da reação de Promise em microtarefa.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d18-ti-spa-route-v1",
+      "objective": "Uma SPA funciona ao clicar na rota /licencas/42, mas abrir a mesma URL diretamente retorna 404 do servidor. Qual ajuste é pertinente?",
+      "lesson_id": "ima-2026-12-19",
+      "anchors": [
+        "aulas/ima-2026-12-19.html#d18-2-2"
+      ],
+      "question_id": "ima-d18-ti-spa-route-v1",
+      "question_href": "aulas/questoes-ima-2026-12-19.html",
+      "answer": "Configurar fallback para rotas válidas da aplicação e manter tratamento separado das APIs.",
+      "evidence": "O servidor deve entregar documento da SPA para navegação válida; o roteador cliente interpreta URL.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d19-ti-bi-analytics-v1",
+      "objective": "Um painel acompanha indicadores mensais e uma análise investiga fatores associados a atrasos, comparando cenários. Qual relação é adequada?",
+      "lesson_id": "ima-2026-12-21",
+      "anchors": [
+        "aulas/ima-2026-12-21.html#d19-1-1"
+      ],
+      "question_id": "ima-d19-ti-bi-analytics-v1",
+      "question_href": "aulas/questoes-ima-2026-12-21.html",
+      "answer": "BI apoia acompanhamento e decisão; Analytics explora padrões e hipóteses, podendo complementar BI.",
+      "evidence": "Ambos usam dados para decisão; as fronteiras variam e não são exclusivas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d19-ti-star-snowflake-v1",
+      "objective": "Um modelo tem fato ligado diretamente a Município, Data e Situação. Outro normaliza Município em Município e Região ligados entre si. Qual classificação?",
+      "lesson_id": "ima-2026-12-21",
+      "anchors": [
+        "aulas/ima-2026-12-21.html#d19-2-1"
+      ],
+      "question_id": "ima-d19-ti-star-snowflake-v1",
+      "question_href": "aulas/questoes-ima-2026-12-21.html",
+      "answer": "Estrela no primeiro; snowflake no segundo.",
+      "evidence": "Snowflake normaliza hierarquias dimensionais; estrela tende a dimensões desnormalizadas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d19-ti-lineage-v1",
+      "objective": "Um indicador muda após alteração da regra de deduplicação. Qual recurso identifica fonte, transformação e tabelas que alimentam o indicador?",
+      "lesson_id": "ima-2026-12-21",
+      "anchors": [
+        "aulas/ima-2026-12-21.html#d19-2-2"
+      ],
+      "question_id": "ima-d19-ti-lineage-v1",
+      "question_href": "aulas/questoes-ima-2026-12-21.html",
+      "answer": "Linhagem de dados.",
+      "evidence": "Linhagem permite rastrear dependências e impacto de alterações.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d19-ti-viz-v1",
+      "objective": "Um analista deseja mostrar evolução mensal de vistorias e depois comparar totais por município em um período. Quais gráficos são candidatos naturais?",
+      "lesson_id": "ima-2026-12-21",
+      "anchors": [
+        "aulas/ima-2026-12-21.html#d19-2-2"
+      ],
+      "question_id": "ima-d19-ti-viz-v1",
+      "question_href": "aulas/questoes-ima-2026-12-21.html",
+      "answer": "Linha para evolução e barras para categorias.",
+      "evidence": "O tempo tem ordem; barras facilitam comparação categórica.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d19-ti-governance-v1",
+      "objective": "Uma equipe precisa definir quem responde pela qualidade de um conjunto analítico, quem pode acessar e como controlar alterações. Qual conjunto é pertinente?",
+      "lesson_id": "ima-2026-12-21",
+      "anchors": [
+        "aulas/ima-2026-12-21.html#d19-2-2"
+      ],
+      "question_id": "ima-d19-ti-governance-v1",
+      "question_href": "aulas/questoes-ima-2026-12-21.html",
+      "answer": "Governança de dados com responsáveis, políticas de acesso, qualidade e catálogo.",
+      "evidence": "Governança define responsabilidades e controles; catálogo descreve ativos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d20-ti-lakehouse-v1",
+      "objective": "Um órgão quer guardar arquivos brutos variados e consultar tabelas analíticas sobre armazenamento aberto com atualizações consistentes. Qual arquitetura combina esses requisitos?",
+      "lesson_id": "ima-2026-12-22",
+      "anchors": [
+        "aulas/ima-2026-12-22.html#d20-1-1"
+      ],
+      "question_id": "ima-d20-ti-lakehouse-v1",
+      "question_href": "aulas/questoes-ima-2026-12-22.html",
+      "answer": "Lakehouse, usando camada de gerenciamento de tabelas apropriada.",
+      "evidence": "Combina características de lake e recursos de tabela/consulta analítica.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d20-ti-batch-stream-v1",
+      "objective": "Relatório diário consolida registros do dia anterior; monitor operacional precisa reagir continuamente a eventos novos. Quais abordagens são adequadas?",
+      "lesson_id": "ima-2026-12-22",
+      "anchors": [
+        "aulas/ima-2026-12-22.html#d20-2-2"
+      ],
+      "question_id": "ima-d20-ti-batch-stream-v1",
+      "question_href": "aulas/questoes-ima-2026-12-22.html",
+      "answer": "Batch e streaming, respectivamente.",
+      "evidence": "Batch usa conjuntos delimitados; streaming processa fluxo contínuo ou microbatches.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d20-ti-spark-kafka-v1",
+      "objective": "Qual distinção entre Spark, Kafka e Airflow é correta?",
+      "lesson_id": "ima-2026-12-22",
+      "anchors": [
+        "aulas/ima-2026-12-22.html#d20-2-2"
+      ],
+      "question_id": "ima-d20-ti-spark-kafka-v1",
+      "question_href": "aulas/questoes-ima-2026-12-22.html",
+      "answer": "Spark processa dados distribuídos; Kafka distribui/retém eventos; Airflow orquestra tarefas.",
+      "evidence": "São responsabilidades complementares.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d20-ti-spark-watermark-v1",
+      "objective": "Eventos chegam fora de ordem em agregação streaming por horário do evento. Qual recurso ajuda a limitar estado e tratar atrasos conforme política?",
+      "lesson_id": "ima-2026-12-22",
+      "anchors": [
+        "aulas/ima-2026-12-22.html#d20-2-2"
+      ],
+      "question_id": "ima-d20-ti-spark-watermark-v1",
+      "question_href": "aulas/questoes-ima-2026-12-22.html",
+      "answer": "Watermark, associado à janela e à estratégia de atraso.",
+      "evidence": "Watermark fornece limite temporal para processamento e estado conforme implementação/configuração.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d21-ti-seci-social-v1",
+      "objective": "Um técnico aprende procedimento observando e praticando ao lado de colega experiente, antes de qualquer formalização escrita. Qual conversão SECI?",
+      "lesson_id": "ima-2026-12-23",
+      "anchors": [
+        "aulas/ima-2026-12-23.html#d21-1-2"
+      ],
+      "question_id": "ima-d21-ti-seci-social-v1",
+      "question_href": "aulas/questoes-ima-2026-12-23.html",
+      "answer": "Socialização (tácito → tácito).",
+      "evidence": "Aprendizagem por experiência compartilhada transfere conhecimento tácito.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d21-ti-seci-combine-v1",
+      "objective": "Uma equipe integra manuais existentes em guia consolidado e classificado. Qual conversão predomina?",
+      "lesson_id": "ima-2026-12-23",
+      "anchors": [
+        "aulas/ima-2026-12-23.html#d21-1-2"
+      ],
+      "question_id": "ima-d21-ti-seci-combine-v1",
+      "question_href": "aulas/questoes-ima-2026-12-23.html",
+      "answer": "Combinação (explícito → explícito).",
+      "evidence": "Documentos explícitos são reorganizados em novo conhecimento explícito.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d21-ti-knowledge-cycle-v1",
+      "objective": "Equipe identifica solução, documenta com metadados, disponibiliza aos colegas e verifica eficácia em atendimento. Qual sequência?",
+      "lesson_id": "ima-2026-12-23",
+      "anchors": [
+        "aulas/ima-2026-12-23.html#d21-2-1"
+      ],
+      "question_id": "ima-d21-ti-knowledge-cycle-v1",
+      "question_href": "aulas/questoes-ima-2026-12-23.html",
+      "answer": "Criação, organização, compartilhamento e aplicação, com feedback.",
+      "evidence": "O ciclo transforma descoberta em prática reutilizável e revisável.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d21-ti-collaboration-v1",
+      "objective": "Qual combinação atende acesso interno a serviços, edição colaborativa de procedimentos e preservação de versões aprovadas?",
+      "lesson_id": "ima-2026-12-23",
+      "anchors": [
+        "aulas/ima-2026-12-23.html#d21-2-1"
+      ],
+      "question_id": "ima-d21-ti-collaboration-v1",
+      "question_href": "aulas/questoes-ima-2026-12-23.html",
+      "answer": "Portal/intranet, wiki e repositório digital.",
+      "evidence": "Portal agrega acesso; intranet restringe ambiente; wiki apoia edição; repositório preserva objetos/versionamento.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d21-ti-community-v1",
+      "objective": "Analistas de áreas diferentes se reúnem regularmente para compartilhar experiências e melhorar procedimentos de um domínio comum. Qual mecanismo?",
+      "lesson_id": "ima-2026-12-23",
+      "anchors": [
+        "aulas/ima-2026-12-23.html#d21-2-1"
+      ],
+      "question_id": "ima-d21-ti-community-v1",
+      "question_href": "aulas/questoes-ima-2026-12-23.html",
+      "answer": "Comunidade de prática.",
+      "evidence": "Aprendizagem social contínua baseada em domínio comum caracteriza comunidade de prática.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d21-ti-conflict-v1",
+      "objective": "Duas equipes discordam sobre prioridade de incidente. Qual conduta profissional favorece resolução?",
+      "lesson_id": "ima-2026-12-23",
+      "anchors": [
+        "aulas/ima-2026-12-23.html#d21-2-2"
+      ],
+      "question_id": "ima-d21-ti-conflict-v1",
+      "question_href": "aulas/questoes-ima-2026-12-23.html",
+      "answer": "Ouvir argumentos, verificar evidências e impacto institucional, combinar responsabilidades e registrar decisão.",
+      "evidence": "Comunicação objetiva e cooperação orientada ao interesse público reduzem conflito improdutivo.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d21-ti-ethics-v1",
+      "objective": "Um conhecido pede prioridade em processo sem fundamento funcional. Qual conduta é coerente com ética no serviço público?",
+      "lesson_id": "ima-2026-12-23",
+      "anchors": [
+        "aulas/ima-2026-12-23.html#d21-2-2"
+      ],
+      "question_id": "ima-d21-ti-ethics-v1",
+      "question_href": "aulas/questoes-ima-2026-12-23.html",
+      "answer": "Aplicar critérios impessoais, recusar favorecimento e utilizar canais formais conforme o caso.",
+      "evidence": "Interesse pessoal não deve determinar tratamento privilegiado.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d27-ti-cams-v1",
+      "objective": "Qual associação CAMS é correta?",
+      "lesson_id": "ima-2026-12-31",
+      "anchors": [
+        "aulas/ima-2026-12-31.html#d27-1-1"
+      ],
+      "question_id": "ima-d27-ti-cams-v1",
+      "question_href": "aulas/questoes-ima-2026-12-31.html",
+      "answer": "Culture: colaboração; Automation: automatizar; Measurement: medir; Sharing: compartilhar conhecimento.",
+      "evidence": "As quatro dimensões se complementam para entrega confiável.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d27-ti-github-actions-v1",
+      "objective": "Em workflow GitHub Actions, job deploy possui needs: test. Qual efeito típico?",
+      "lesson_id": "ima-2026-12-31",
+      "anchors": [
+        "aulas/ima-2026-12-31.html#d27-1-2"
+      ],
+      "question_id": "ima-d27-ti-github-actions-v1",
+      "question_href": "aulas/questoes-ima-2026-12-31.html",
+      "answer": "Deploy depende da conclusão bem-sucedida de test, ressalvadas condições configuradas.",
+      "evidence": "needs declara dependência entre jobs.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d27-ti-gitlab-v1",
+      "objective": "Em GitLab CI/CD, jobs de build e test estão em stages diferentes; um job posterior usa needs. Qual afirmação é adequada?",
+      "lesson_id": "ima-2026-12-31",
+      "anchors": [
+        "aulas/ima-2026-12-31.html#d27-1-2"
+      ],
+      "question_id": "ima-d27-ti-gitlab-v1",
+      "question_href": "aulas/questoes-ima-2026-12-31.html",
+      "answer": "Stages e needs organizam ordem/dependências; runners executam jobs.",
+      "evidence": "A configuração permite pipeline e dependências explícitas, inclusive paralelismo conforme desenho.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d27-ti-environments-v1",
+      "objective": "Uma versão é aprovada em homologação. Qual prática reduz risco de promover código diferente em produção?",
+      "lesson_id": "ima-2026-12-31",
+      "anchors": [
+        "aulas/ima-2026-12-31.html#d27-2-2"
+      ],
+      "question_id": "ima-d27-ti-environments-v1",
+      "question_href": "aulas/questoes-ima-2026-12-31.html",
+      "answer": "Promover o mesmo artefato versionado, com configuração e segredos específicos de produção.",
+      "evidence": "Reprodutibilidade e segregação de ambientes favorecem controle de mudanças.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d27-ti-bluegreen-v1",
+      "objective": "Uma equipe mantém dois ambientes equivalentes; prepara nova versão no inativo e muda o tráfego de uma vez após validação. Qual estratégia?",
+      "lesson_id": "ima-2026-12-31",
+      "anchors": [
+        "aulas/ima-2026-12-31.html#d27-2-2"
+      ],
+      "question_id": "ima-d27-ti-bluegreen-v1",
+      "question_href": "aulas/questoes-ima-2026-12-31.html",
+      "answer": "Blue-Green.",
+      "evidence": "Alterna o ambiente ativo; rollback pode ser rápido se dados e compatibilidade permitirem.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d27-ti-terraform-v1",
+      "objective": "Uma configuração Terraform diverge do recurso real após alteração manual. Qual ação é coerente?",
+      "lesson_id": "ima-2026-12-31",
+      "anchors": [
+        "aulas/ima-2026-12-31.html#d27-2-1"
+      ],
+      "question_id": "ima-d27-ti-terraform-v1",
+      "question_href": "aulas/questoes-ima-2026-12-31.html",
+      "answer": "Revisar drift e terraform plan antes de aplicar mudança aprovada.",
+      "evidence": "State vincula recursos; plan mostra diferenças e alterações propostas.",
       "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
       "origin": "autoral"
     }

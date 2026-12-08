@@ -165,6 +165,150 @@
         "c": "4% é taxa canary.",
         "e": "26 é soma de erros."
       }
+    },
+    {
+      "id": "ima-d27-ti-cams-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação CAMS é correta?",
+      "options": {
+        "a": "Culture é apenas instalar ferramentas.",
+        "b": "Measurement significa ocultar falhas.",
+        "c": "Automation elimina toda revisão de risco.",
+        "d": "Culture: colaboração; Automation: automatizar; Measurement: medir; Sharing: compartilhar conhecimento.",
+        "e": "Sharing consiste em restringir lições a uma pessoa."
+      },
+      "correct": "d",
+      "explanation": "As quatro dimensões se complementam para entrega confiável.",
+      "distractors": {
+        "a": "Cultura exige comportamento organizacional.",
+        "b": "Medição deve orientar melhoria.",
+        "c": "Controles continuam necessários.",
+        "e": "Contraria compartilhamento."
+      }
+    },
+    {
+      "id": "ima-d27-ti-github-actions-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em workflow GitHub Actions, job deploy possui needs: test. Qual efeito típico?",
+      "options": {
+        "a": "Deploy sempre roda antes dos testes.",
+        "b": "needs instala dependências Maven.",
+        "c": "Todos os jobs necessariamente rodam em sequência declarada.",
+        "d": "Runner é o artefato final do build.",
+        "e": "Deploy depende da conclusão bem-sucedida de test, ressalvadas condições configuradas."
+      },
+      "correct": "e",
+      "explanation": "needs declara dependência entre jobs.",
+      "distractors": {
+        "a": "Ordem inversa.",
+        "b": "É configuração de jobs.",
+        "c": "Independentes podem rodar em paralelo.",
+        "d": "Runner executa tarefas."
+      }
+    },
+    {
+      "id": "ima-d27-ti-gitlab-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em GitLab CI/CD, jobs de build e test estão em stages diferentes; um job posterior usa needs. Qual afirmação é adequada?",
+      "options": {
+        "a": "Stages e needs organizam ordem/dependências; runners executam jobs.",
+        "b": "GitLab não suporta execução de testes automatizados.",
+        "c": "Stages são bancos de dados.",
+        "d": "Runner é obrigatório compartilhar segredos em logs.",
+        "e": "GitLab CI e GitHub Actions são formatos YAML idênticos em todos os detalhes."
+      },
+      "correct": "a",
+      "explanation": "A configuração permite pipeline e dependências explícitas, inclusive paralelismo conforme desenho.",
+      "distractors": {
+        "b": "Suporta jobs de testes.",
+        "c": "São agrupamentos de execução.",
+        "d": "Segredos devem ser protegidos.",
+        "e": "Sintaxe e recursos diferem."
+      }
+    },
+    {
+      "id": "ima-d27-ti-environments-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma versão é aprovada em homologação. Qual prática reduz risco de promover código diferente em produção?",
+      "options": {
+        "a": "Recompilar de branch móvel após aprovação sem verificar versão.",
+        "b": "Promover o mesmo artefato versionado, com configuração e segredos específicos de produção.",
+        "c": "Usar dados sensíveis de produção em todo teste sem controle.",
+        "d": "Compartilhar todas as credenciais entre ambientes.",
+        "e": "Dispensar monitoramento de produção."
+      },
+      "correct": "b",
+      "explanation": "Reprodutibilidade e segregação de ambientes favorecem controle de mudanças.",
+      "distractors": {
+        "a": "Pode promover outro conteúdo.",
+        "c": "Expõe dados.",
+        "d": "Viola segregação e menor privilégio.",
+        "e": "A aprovação não elimina risco operacional."
+      }
+    },
+    {
+      "id": "ima-d27-ti-bluegreen-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe mantém dois ambientes equivalentes; prepara nova versão no inativo e muda o tráfego de uma vez após validação. Qual estratégia?",
+      "options": {
+        "a": "Canary necessariamente.",
+        "b": "TDD.",
+        "c": "Blue-Green.",
+        "d": "Ansible é o nome da estratégia.",
+        "e": "Rollback de banco é garantido por Blue-Green."
+      },
+      "correct": "c",
+      "explanation": "Alterna o ambiente ativo; rollback pode ser rápido se dados e compatibilidade permitirem.",
+      "distractors": {
+        "a": "Canary costuma expor parcela gradual.",
+        "b": "Método de desenvolvimento orientado a testes.",
+        "d": "Ferramenta de configuração.",
+        "e": "Efeitos de migração podem exigir plano próprio."
+      }
+    },
+    {
+      "id": "ima-d27-ti-terraform-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma configuração Terraform diverge do recurso real após alteração manual. Qual ação é coerente?",
+      "options": {
+        "a": "Excluir state automaticamente em qualquer caso.",
+        "b": "Publicar state com segredos.",
+        "c": "Ansible torna todo shell command idempotente.",
+        "d": "Revisar drift e terraform plan antes de aplicar mudança aprovada.",
+        "e": "terraform init implanta toda infraestrutura necessariamente."
+      },
+      "correct": "d",
+      "explanation": "State vincula recursos; plan mostra diferenças e alterações propostas.",
+      "distractors": {
+        "a": "Pode perder vínculo e causar alterações perigosas.",
+        "b": "Viola segurança.",
+        "c": "Depende da ação e condições.",
+        "e": "Prepara backend e dependências."
+      }
     }
   ]
 }

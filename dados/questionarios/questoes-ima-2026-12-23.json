@@ -185,6 +185,174 @@
       },
       "kind": "autoral",
       "id": "ima-audit-d21-5-v1"
+    },
+    {
+      "id": "ima-d21-ti-seci-social-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d21-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um técnico aprende procedimento observando e praticando ao lado de colega experiente, antes de qualquer formalização escrita. Qual conversão SECI?",
+      "options": {
+        "a": "Externalização.",
+        "b": "Combinação.",
+        "c": "Internalização.",
+        "d": "Indexação.",
+        "e": "Socialização (tácito → tácito)."
+      },
+      "correct": "e",
+      "explanation": "Aprendizagem por experiência compartilhada transfere conhecimento tácito.",
+      "distractors": {
+        "a": "Exigiria explicitação em modelo/documento.",
+        "b": "Integra conhecimento explícito.",
+        "c": "Parte de conhecimento explícito incorporado à prática.",
+        "d": "Organiza recuperação de recursos, não conversão SECI."
+      }
+    },
+    {
+      "id": "ima-d21-ti-seci-combine-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d21-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe integra manuais existentes em guia consolidado e classificado. Qual conversão predomina?",
+      "options": {
+        "a": "Combinação (explícito → explícito).",
+        "b": "Socialização.",
+        "c": "Externalização.",
+        "d": "Internalização.",
+        "e": "MFA."
+      },
+      "correct": "a",
+      "explanation": "Documentos explícitos são reorganizados em novo conhecimento explícito.",
+      "distractors": {
+        "b": "Transferência tácita por experiência.",
+        "c": "Parte de saber tácito.",
+        "d": "Incorporação prática de conhecimento explícito.",
+        "e": "Autenticação, não modelo SECI."
+      }
+    },
+    {
+      "id": "ima-d21-ti-knowledge-cycle-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d21-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Equipe identifica solução, documenta com metadados, disponibiliza aos colegas e verifica eficácia em atendimento. Qual sequência?",
+      "options": {
+        "a": "Compartilhamento, aplicação, eliminação, segredo.",
+        "b": "Criação, organização, compartilhamento e aplicação, com feedback.",
+        "c": "Somente armazenamento de documentos.",
+        "d": "Apenas taxonomia e criptografia.",
+        "e": "Aplicação antes de toda criação necessariamente."
+      },
+      "correct": "b",
+      "explanation": "O ciclo transforma descoberta em prática reutilizável e revisável.",
+      "distractors": {
+        "a": "Não representa o ciclo descrito.",
+        "c": "Ignora aplicação e feedback.",
+        "d": "São recursos, não etapas do ciclo.",
+        "e": "O ciclo pode iterar, mas o caso descreve outra ordem."
+      }
+    },
+    {
+      "id": "ima-d21-ti-collaboration-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d21-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual combinação atende acesso interno a serviços, edição colaborativa de procedimentos e preservação de versões aprovadas?",
+      "options": {
+        "a": "Somente e-mail pessoal sem trilha.",
+        "b": "Wiki implica conteúdo sempre correto.",
+        "c": "Portal/intranet, wiki e repositório digital.",
+        "d": "Repositório digital não admite metadados.",
+        "e": "Intranet é necessariamente pública na Internet."
+      },
+      "correct": "c",
+      "explanation": "Portal agrega acesso; intranet restringe ambiente; wiki apoia edição; repositório preserva objetos/versionamento.",
+      "distractors": {
+        "a": "Não oferece governança e versão adequadas.",
+        "b": "Precisa revisão e responsabilidade.",
+        "d": "Metadados são essenciais.",
+        "e": "Tem acesso restrito à organização."
+      }
+    },
+    {
+      "id": "ima-d21-ti-community-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d21-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Analistas de áreas diferentes se reúnem regularmente para compartilhar experiências e melhorar procedimentos de um domínio comum. Qual mecanismo?",
+      "options": {
+        "a": "Apenas catálogo de serviços.",
+        "b": "Somente armazenamento de backup.",
+        "c": "Hierarquia formal de chefias obrigatoriamente.",
+        "d": "Comunidade de prática.",
+        "e": "Índice de busca."
+      },
+      "correct": "d",
+      "explanation": "Aprendizagem social contínua baseada em domínio comum caracteriza comunidade de prática.",
+      "distractors": {
+        "a": "Catálogo descreve ofertas.",
+        "b": "Não representa interação.",
+        "c": "Comunidade pode atravessar áreas e hierarquias.",
+        "e": "Melhora localização, mas não aprendizagem social."
+      }
+    },
+    {
+      "id": "ima-d21-ti-conflict-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d21-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Duas equipes discordam sobre prioridade de incidente. Qual conduta profissional favorece resolução?",
+      "options": {
+        "a": "Atacar competência pessoal dos colegas.",
+        "b": "Ocultar informação para vencer discussão.",
+        "c": "Compartilhar credenciais para acelerar qualquer intervenção.",
+        "d": "Adotar prioridade do colega mais próximo sem critérios.",
+        "e": "Ouvir argumentos, verificar evidências e impacto institucional, combinar responsabilidades e registrar decisão."
+      },
+      "correct": "e",
+      "explanation": "Comunicação objetiva e cooperação orientada ao interesse público reduzem conflito improdutivo.",
+      "distractors": {
+        "a": "Não resolve fatos e prejudica relação.",
+        "b": "Viola transparência e cooperação.",
+        "c": "Compromete segurança e rastreabilidade.",
+        "d": "Viola impessoalidade."
+      }
+    },
+    {
+      "id": "ima-d21-ti-ethics-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d21-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um conhecido pede prioridade em processo sem fundamento funcional. Qual conduta é coerente com ética no serviço público?",
+      "options": {
+        "a": "Aplicar critérios impessoais, recusar favorecimento e utilizar canais formais conforme o caso.",
+        "b": "Conceder prioridade por amizade.",
+        "c": "Apagar registros da solicitação.",
+        "d": "Divulgar dados restritos do requerente para constrangê-lo.",
+        "e": "Delegar informalmente para ocultar responsabilidade."
+      },
+      "correct": "a",
+      "explanation": "Interesse pessoal não deve determinar tratamento privilegiado.",
+      "distractors": {
+        "b": "Viola impessoalidade.",
+        "c": "Prejudica transparência.",
+        "d": "Viola confidencialidade e respeito.",
+        "e": "Não resolve conflito ético."
+      }
     }
   ]
 }
