@@ -1,4 +1,4 @@
-import {lessonAssetVersion} from "./versao-assets-aula.mjs";
+import {lessonAssetVersion,demoAssetVersion} from "./versao-assets-aula.mjs";
 import {renderBlocks} from "./componentes-conteudo.mjs";
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from "node:fs";
 import {resolve,dirname} from "node:path";
@@ -35,7 +35,7 @@ export function renderLesson(d) {
  }).join("\n");
  return `<section class="nl-chapter" id="${mid}"><header><span class="nl-eyebrow">Módulo ${i+1} de ${modules.length}</span><h2>${mt}</h2></header>${subsections}</section>`;
  }).join("\n");
- const demoAssets=modules.some(module=>module.sections.some(section=>section.blocks.some(block=>block.type==="demo")))?"<link rel=\"stylesheet\" href=\"../assets/demonstracoes.css\"><script src=\"../assets/demonstracoes.js\" defer></script>":"";
+ const demoAssets=modules.some(module=>module.sections.some(section=>section.blocks.some(block=>block.type==="demo")))?`<link rel="stylesheet" href="../assets/demonstracoes.css?v=${demoAssetVersion("css")}"><script src="../assets/demonstracoes.js?v=${demoAssetVersion("js")}" defer></script>`:"";
  const sources=list(d.sources,"sources").map(x=>`<li><a href="${sourceUrl(x.url)}">${str(x.label,"fonte")}</a></li>`).join("");
  const questions=d.questions?.length?`<section class="nl-chapter" id="questoes"><h2>Questões sugeridas</h2><p>Pratique em uma página separada, quando for oportuno.</p><ul>${d.questions.map(q=>`<li><a href="${quizUrl(q.href)}">${str(q.label,"questões")}</a></li>`).join("")}</ul></section>`:"";
  return `<!doctype html>

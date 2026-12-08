@@ -8,7 +8,7 @@
 .ce-demo-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
 .ce-demo-controls button { min-height: 44px; max-width: 100%; flex: 1 1 7rem; padding: .5rem; border: 1px solid #578098; border-radius: 8px; color: #e8f5ff; background: #132b3b; font: inherit; cursor: pointer; }
 .ce-demo-controls button:disabled { opacity: .55; cursor: default; }
-.ce-demo-controls button:focus-visible { outline: 3px solid #7bd9e5; outline-offset: 2px; }
+.ce-demo-controls button:focus-visible, .ce-demo[data-ce-debugger] > pre:focus-visible { outline: 3px solid #7bd9e5; outline-offset: 2px; }
 .ce-demo-status:empty { display: none; }
 
 /* Numeração não altera o texto copiável. */

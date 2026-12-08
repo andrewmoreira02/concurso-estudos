@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core';
 import { existsSync, readFileSync, mkdirSync } from 'node:fs';
-import { lessonAssetVersion } from './versao-assets-aula.mjs';
+import { lessonAssetVersion, demoAssetVersion } from './versao-assets-aula.mjs';
 import assert from 'node:assert/strict';
 import {editorialSlugs,editorialBodyPattern} from './limpeza-editorial.mjs';
 const base='https://andrewmoreira02.github.io/concurso-estudos/';
@@ -23,6 +23,9 @@ try{
     await page.locator('#d24-1-1 pre code[data-ce-syntax="python"] .ce-syntax-keyword').first().waitFor({timeout:5000});
     await page.locator('.ce-debug-code-line.ce-debug-active').first().waitFor({timeout:5000});
     assert.equal(await page.locator('[data-ce-debugger]').count(),15,'Quantidade de depuradores no site');
+    assert.equal(await page.locator('link[href*="demonstracoes.css"]').getAttribute('href'),'../assets/demonstracoes.css?v='+demoAssetVersion('css'));
+    assert.equal(await page.locator('script[src*="demonstracoes.js"]').getAttribute('src'),'../assets/demonstracoes.js?v='+demoAssetVersion('js'));
+    assert.equal(await page.locator('[data-ce-debugger] > pre[tabindex="0"]').count(),15,'Foco dos painéis na publicação');
     assert.ok(await page.locator('.ce-debug-cell').count()>0,'Visualização do vetor indisponível');
     const result=await page.locator('#d24-1-1 [data-ce-debugger] > pre > code').first().evaluate(el=>{
       const s=getComputedStyle(el),p=getComputedStyle(el.parentElement);
@@ -72,7 +75,7 @@ for(const path of ['assets/demonstracoes.js','assets/demonstracoes.css']){
  let error;
  for(let attempt=0;attempt<12;attempt++){
   try{
-   const response=await fetch(base+path+'?verificacao='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   const response=await fetch(base+path+'?v='+demoAssetVersion(path.endsWith('.js')?'js':'css'),{cache:'no-store',signal:AbortSignal.timeout(20000)});
    assert(response.ok,'HTTP '+response.status+' em '+path);
    assert.equal(await response.text(),expectedAsset,'Asset publicado diverge: '+path);
    console.log('Asset publicado idêntico: '+path);

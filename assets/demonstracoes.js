@@ -17,7 +17,8 @@
       }
       return dados;
     }
-    let vetorFixo=null,limites=null;
+    let vetorFixo=null,limites=null,conjuntoFixo=null,mapaFixo=null,baldesFixos=null,baldeSelecionado=null;
+    const colecoesFixas=new Map();
     for(const [indice,etapa] of etapas.entries()){
       const estado=estados[indice], anterior=indice?campos(estados[indice-1]):new Map();
       const atual=campos(estado);
@@ -48,10 +49,35 @@
       for(const [chave,rotulo] of [["lista","Lista"],["pilha","Pilha — base → topo"],["fila","Fila — frente → fim"]]){
         const padrao=new RegExp("^"+chave+"\\s*(?:=|:)\\s*\\[([^\\[\\]]*)\\]","m");
         const match=estado.match(padrao);
-        if(match)colecoes.push([rotulo,match[1].split(",").map(valor=>valor.trim()).filter(Boolean),null,null]);
+        if(match)colecoesFixas.set(chave,match[1].split(",").map(valor=>valor.trim()).filter(Boolean));
+        if(colecoesFixas.has(chave))colecoes.push([rotulo,colecoesFixas.get(chave),null,null]);
       }
-      for(const [rotulo,valores,centro,intervalo] of colecoes){
-        const grupo=document.createElement("div");grupo.className="ce-debug-collection";
+      // Conjuntos não têm posições; mapas exibem chaves; o modelo hash tem baldes indexados.
+      // São projeções dos estados declarados, sem executar ou avaliar código.
+      const conjunto=estado.match(/^conjunto contém ([^\n]+)$/m);
+      if(conjunto)conjuntoFixo=conjunto[1].split(/,\s*|\s+e\s+/).map(valor=>valor.trim()).filter(Boolean);
+      if(conjuntoFixo)colecoes.push(["Conjunto — sem ordem garantida",conjuntoFixo,null,null,conjuntoFixo.map(()=>null),"conjunto"]);
+      const mapa=estado.match(/^mapa\s*=\s*\{([^\n]*)\}$/m);
+      if(mapa){
+        const pares=mapa[1].trim()?mapa[1].split(/,\s*/).map(par=>par.match(/^'([^']+)':\s*(-?\d+(?:\.\d+)?)$/)):[];
+        if(pares.every(Boolean))mapaFixo=pares.map(par=>[par[1],par[2]]);
+      }
+      if(mapaFixo)colecoes.push(["Mapa — chave → valor",mapaFixo.map(par=>par[1]),null,null,mapaFixo.map(par=>"Chave: "+par[0]),"mapa"]);
+      const baldes=estado.match(/^baldes\s*=\s*(\[[^\n]+\])$/m);
+      if(baldes){
+        try{
+          const tabela=JSON.parse(baldes[1]);
+          if(Array.isArray(tabela)&&tabela.every(balde=>Array.isArray(balde)&&balde.every(chave=>Number.isFinite(chave))))baldesFixos=tabela;
+        }catch{/* O estado textual continua disponível se a forma não for suportada. */}
+      }
+      if(baldesFixos){
+        if(/^chave\s*=|^alvo\s*=/m.test(estado))baldeSelecionado=null;
+        const indice=estado.match(/%\s*\d+\s*=\s*(\d+)/);
+        if(indice)baldeSelecionado=Number(indice[1]);
+        colecoes.push(["Tabela hash — encadeamento por balde",baldesFixos.map(balde=>balde.length?balde.join(" → "):"Vazio"),baldeSelecionado,null,baldesFixos.map((_,posicao)=>"Balde "+posicao),"hash"]);
+      }
+      for(const [rotulo,valores,centro,intervalo,rotulos,tipo] of colecoes){
+        const grupo=document.createElement("div");grupo.className="ce-debug-collection";if(tipo)grupo.dataset.debugCollection=tipo;
         const titulo=document.createElement("div");titulo.className="ce-debug-collection-label";titulo.textContent=rotulo;grupo.append(titulo);
         const celulas=document.createElement("div");celulas.className="ce-debug-cells";
         if(!valores.length){const vazio=document.createElement("span");vazio.textContent="Vazia";celulas.append(vazio);}
@@ -61,10 +87,11 @@
           const selecionado=posicao===centro;
           celula.classList.toggle("ce-debug-discarded",Boolean(descartado));
           celula.classList.toggle("ce-debug-selected",selecionado);
-          celula.setAttribute("aria-label","Índice "+posicao+", valor "+valor+(descartado?", fora do intervalo":"")+(selecionado?", posição selecionada":""));
-          const numero=document.createElement("small");numero.textContent=String(posicao);
+          const rotuloCelula=rotulos?rotulos[posicao]:"Índice "+posicao;
+          celula.setAttribute("aria-label",(rotuloCelula?rotuloCelula+", ":"")+"valor "+valor+(descartado?", fora do intervalo":"")+(selecionado?", posição selecionada":""));
+          if(rotuloCelula!==null){const numero=document.createElement("small");numero.textContent=rotulos?rotuloCelula:String(posicao);celula.append(numero);}
           const conteudo=document.createElement("span");conteudo.textContent=valor;
-          celula.append(numero,conteudo);celulas.append(celula);
+          celula.append(conteudo);celulas.append(celula);
         });
         grupo.append(celulas);visual.append(grupo);
       }

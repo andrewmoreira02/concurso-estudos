@@ -41,6 +41,16 @@ try {
   assert.equal(await demonstracao.locator('[data-demo-action="next"]').isDisabled(), true);
   assert.equal(await demonstracao.evaluate(elemento => elemento.scrollWidth <= elemento.clientWidth + 2), true);
 
+  // Os estados de conjuntos, mapas e hash têm representação visual com semântica distinta.
+  const conjunto = pagina.locator('[data-debug-collection="conjunto"]').first();
+  assert.equal(await conjunto.locator('.ce-debug-cell').count(), 3);
+  assert.equal(await conjunto.locator('.ce-debug-cell small').count(), 0);
+  const mapas = pagina.locator('[data-debug-collection="mapa"]');
+  assert.ok(await mapas.filter({hasText:'Chave: Bia'}).count()>0);
+  assert.ok(await mapas.filter({hasText:'Chave: Ana'}).count()>0);
+  const hash = pagina.locator('[data-debug-collection="hash"]').filter({hasText:'2 → 5 → 8'}).first();
+  assert.equal(await hash.locator('.ce-debug-cell').count(),3);
+  assert.match(await hash.locator('.ce-debug-cell').nth(2).textContent(),/Balde 2.*2 → 5 → 8/s);
   // Verificar o mapeamento de todas as etapas de todos os depuradores.
   const depuradores=pagina.locator('[data-ce-debugger]');
   for(let numero=0;numero<await depuradores.count();numero++){
