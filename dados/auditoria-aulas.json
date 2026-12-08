@@ -7314,14 +7314,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "reconcile-7dec-catalog-53be",
-        "reserved_at": "2026-12-08T01:38:28.044Z",
-        "expires_at": "2026-12-08T03:38:28.044Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -7826,7 +7819,12 @@
           "before": 37,
           "after": 42,
           "status": "integrado_aceite_pendente",
-          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy ainda pendentes."
+          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy ainda pendentes.",
+          "catalog_fix": {
+            "from": 37,
+            "to": 42,
+            "status": "corrigido_aguardando_ci"
+          }
         }
       },
       "ima-2026-11-24": {
@@ -9357,7 +9355,12 @@
           "before": 31,
           "after": 37,
           "status": "integrado_aceite_pendente",
-          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes."
+          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes.",
+          "catalog_fix": {
+            "from": 31,
+            "to": 37,
+            "status": "corrigido_aguardando_ci"
+          }
         }
       },
       "ima-2027-01-19": {
@@ -9787,7 +9790,12 @@
           "before": 27,
           "after": 30,
           "status": "integrado_aceite_pendente",
-          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes."
+          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes.",
+          "catalog_fix": {
+            "from": 27,
+            "to": 30,
+            "status": "corrigido_aguardando_ci"
+          }
         }
       },
       "ima-2027-01-20": {
@@ -10245,7 +10253,12 @@
           "before": 27,
           "after": 32,
           "status": "integrado_aceite_pendente",
-          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes."
+          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes.",
+          "catalog_fix": {
+            "from": 27,
+            "to": 32,
+            "status": "corrigido_aguardando_ci"
+          }
         }
       },
       "revisao-casan-ima": {
