@@ -15,10 +15,10 @@ const empty=structuredClone(d);empty.modules[0].sections[0].blocks=[];assert.thr
 console.log("Validação estrutural do gerador aprovada; não substitui teste de navegador.");
 
 // Lote editorial já limpo: não permitir reintrodução de recados de planejamento.
-for (const slug of ["ima-2026-11-24","ima-2026-11-25","ima-2026-11-26","ima-2026-11-27","ima-2026-11-28","ima-2026-11-29"]) {
+for (const slug of ["ima-2026-11-24","ima-2026-11-25","ima-2026-11-26","ima-2026-11-27","ima-2026-11-28","ima-2026-11-29","ima-2026-12-07","ima-2026-12-08","ima-2026-12-09","ima-2026-12-10","ima-2026-12-11"]) {
  const source=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/"+slug+".json",import.meta.url),"utf8"));
  const rendered=renderLesson(source);
- assert.doesNotMatch(source.description,/núcleo sugerido|aula diária de \d+ minutos|tempo disponível|leitura não comprova estudo/i,slug);
+ assert.doesNotMatch(source.description,/núcleo sugerido|aula diária de \d+ minutos|tempo disponível|ajuste conforme disponibilidade|leitura não comprova estudo/i,slug);
  assert.doesNotMatch(rendered,/Núcleo sugerido: 55 minutos|Ajuste ao tempo disponível|concentre-se nas lacunas/i,slug);
  assert.equal((rendered.match(/data-ce-read=/g)||[]).length,source.modules.reduce((n,m)=>n+m.sections.length,0),slug);
  const catalog=readFileSync(new URL("../aulas.html",import.meta.url),"utf8");

@@ -7507,48 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-12-07": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "reserved_at": "2026-12-08T17:54:34.000Z",
-        "expires_at": "2026-12-08T19:54:34.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-08": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "reserved_at": "2026-12-08T17:54:34.000Z",
-        "expires_at": "2026-12-08T19:54:34.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-09": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "reserved_at": "2026-12-08T17:54:34.000Z",
-        "expires_at": "2026-12-08T19:54:34.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-10": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "reserved_at": "2026-12-08T17:54:34.000Z",
-        "expires_at": "2026-12-08T19:54:34.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-11": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "reserved_at": "2026-12-08T17:54:34.000Z",
-        "expires_at": "2026-12-08T19:54:34.000Z",
-        "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "reserved_at": "2026-12-08T17:54:34.000Z",
-        "expires_at": "2026-12-08T19:54:34.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "reserved_at": "2026-12-08T17:54:34.000Z",
-        "expires_at": "2026-12-08T19:54:34.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -19896,24 +19854,104 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "at": "2026-12-08T17:43:00Z",
+        "execution_id": "mel-editorial-20261208-1754-c21f",
+        "at": "2026-12-08T17:54:34.000Z",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "55f9631a6a6fee31539459166d113182b477c601",
+        "reference_head": "03b8b5d3af23c0728b61e88cddd1935d55a0b668",
         "prior_checkpoint": {
-          "execution_id": "editorial-cleanup-20261208-1137-6f28",
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "at": "2026-12-08T17:43:00Z",
           "status": "implementado_aguardando_validacao",
-          "reference_head": "7846e94ae57ca92e0c9eb6b1146cb180d4ea9c62",
+          "reference_head": "55f9631a6a6fee31539459166d113182b477c601",
+          "prior_checkpoint": {
+            "execution_id": "editorial-cleanup-20261208-1137-6f28",
+            "status": "implementado_aguardando_validacao",
+            "reference_head": "7846e94ae57ca92e0c9eb6b1146cb180d4ea9c62",
+            "materials": [
+              "ima-2026-11-24"
+            ],
+            "verified": [
+              "Removido bloco exato; descrição temática; IDs de leitura preservados; catálogo coerente."
+            ],
+            "pending": [
+              "CI, Pages, demais aulas e teste preventivo."
+            ],
+            "next_action": "MEL-LIMPEZA-EDITORIAL"
+          },
           "materials": [
-            "ima-2026-11-24"
+            "ima-2026-11-24",
+            "ima-2026-11-25",
+            "ima-2026-11-26",
+            "ima-2026-11-27",
+            "ima-2026-11-28",
+            "ima-2026-11-29"
           ],
           "verified": [
-            "Removido bloco exato; descrição temática; IDs de leitura preservados; catálogo coerente."
+            "Remoção exata de recados em quatro subseções; descrições temáticas em cinco JSONs, HTMLs e catálogo; 30 IDs de leitura preservados; teste preventivo para aulas 01–06.",
+            "CI de geradores e --check aprovado; backup e Pages aprovados. HTTP direto via consulta externa indisponível; workflow público geral passou. Necessária comparação explícita dos seis HTMLs e catálogo com produção."
           ],
           "pending": [
-            "CI, Pages, demais aulas e teste preventivo."
+            "Confirmar teste publicado específico 01–06 (novo teste no workflow existente), inspecionar estado relevante; continuar a partir da aula 07, microaulas, legados, modelos e geradores."
           ],
-          "next_action": "MEL-LIMPEZA-EDITORIAL"
+          "next_action": "Consultar teste publicado da limpeza editorial; não repetir a implementação 02–06; selecionar próximo lote.",
+          "changes": [
+            {
+              "id": "ima-2026-11-25",
+              "removed": 1,
+              "read_ids": 6,
+              "catalogHits": 0
+            },
+            {
+              "id": "ima-2026-11-26",
+              "removed": 1,
+              "read_ids": 6,
+              "catalogHits": 0
+            },
+            {
+              "id": "ima-2026-11-27",
+              "removed": 1,
+              "read_ids": 6,
+              "catalogHits": 0
+            },
+            {
+              "id": "ima-2026-11-28",
+              "removed": 1,
+              "read_ids": 6,
+              "catalogHits": 0
+            },
+            {
+              "id": "ima-2026-11-29",
+              "removed": 0,
+              "read_ids": 6,
+              "catalogHits": 0
+            }
+          ],
+          "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "tests": [
+            {
+              "id": 48122265384,
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "teste preventivo 01–06 e --check de todos os HTMLs"
+            },
+            {
+              "id": 48122265495,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48122264975,
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "deploy"
+            },
+            {
+              "id": 48122265449,
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "testes públicos existentes, não comparação direta das cinco novas aulas"
+            }
+          ]
         },
         "materials": [
           "ima-2026-11-24",
@@ -19921,74 +19959,63 @@
           "ima-2026-11-26",
           "ima-2026-11-27",
           "ima-2026-11-28",
-          "ima-2026-11-29"
+          "ima-2026-11-29",
+          "ima-2026-12-07",
+          "ima-2026-12-08",
+          "ima-2026-12-09",
+          "ima-2026-12-10",
+          "ima-2026-12-11"
         ],
-        "verified": [
-          "Remoção exata de recados em quatro subseções; descrições temáticas em cinco JSONs, HTMLs e catálogo; 30 IDs de leitura preservados; teste preventivo para aulas 01–06.",
-          "CI de geradores e --check aprovado; backup e Pages aprovados. HTTP direto via consulta externa indisponível; workflow público geral passou. Necessária comparação explícita dos seis HTMLs e catálogo com produção."
-        ],
-        "pending": [
-          "Confirmar teste publicado específico 01–06 (novo teste no workflow existente), inspecionar estado relevante; continuar a partir da aula 07, microaulas, legados, modelos e geradores."
-        ],
-        "next_action": "Consultar teste publicado da limpeza editorial; não repetir a implementação 02–06; selecionar próximo lote.",
+        "previous_batch_acceptance": {
+          "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "verification_commit": "ba9c086df2ae665d5e20e3a9a4eaa3875d52f38c",
+          "tests": [
+            48122265384,
+            48122265495,
+            48122264975,
+            48122265457,
+            48122265493,
+            48122996035,
+            48122995732,
+            48122993013
+          ],
+          "scope": "01–06: --check, backup, quiz, seis larguras automatizadas, HTMLs e catálogo idênticos no Pages; inspeção visual individual não certificada."
+        },
         "changes": [
           {
-            "id": "ima-2026-11-25",
-            "removed": 1,
+            "id": "ima-2026-12-07",
             "read_ids": 6,
-            "catalogHits": 0
+            "description": "Endereçamento IPv4, CIDR, sub-redes, rotas, NAT, DNS e DHCP."
           },
           {
-            "id": "ima-2026-11-26",
-            "removed": 1,
-            "read_ids": 6,
-            "catalogHits": 0
+            "id": "ima-2026-12-08",
+            "read_ids": 4,
+            "description": "Serviço e valor, sistema e cadeia de valor, práticas de gestão, SLA e melhoria contínua."
           },
           {
-            "id": "ima-2026-11-27",
-            "removed": 1,
-            "read_ids": 6,
-            "catalogHits": 0
+            "id": "ima-2026-12-09",
+            "read_ids": 4,
+            "description": "Tipos e coleções Java, generics, lambdas, Streams, threads e concorrência."
           },
           {
-            "id": "ima-2026-11-28",
-            "removed": 1,
-            "read_ids": 6,
-            "catalogHits": 0
+            "id": "ima-2026-12-10",
+            "read_ids": 4,
+            "description": "Tipos e estruturas Python, funções, escopo, iteradores, geradores, decoradores e exceções."
           },
           {
-            "id": "ima-2026-11-29",
-            "removed": 0,
-            "read_ids": 6,
-            "catalogHits": 0
+            "id": "ima-2026-12-11",
+            "read_ids": 4,
+            "description": "PHP 8+, MVC, rotas, middleware, Blade, Eloquent, transações e testes."
           }
         ],
-        "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
-        "tests": [
-          {
-            "id": 48122265384,
-            "status": "completed",
-            "conclusion": "success",
-            "scope": "teste preventivo 01–06 e --check de todos os HTMLs"
-          },
-          {
-            "id": 48122265495,
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 48122264975,
-            "status": "completed",
-            "conclusion": "success",
-            "scope": "deploy"
-          },
-          {
-            "id": 48122265449,
-            "status": "completed",
-            "conclusion": "success",
-            "scope": "testes públicos existentes, não comparação direta das cinco novas aulas"
-          }
-        ]
+        "verified": [
+          "Reconciliado aceite de publicação das aulas 01–06; run 48122995732 concluído com sucesso.",
+          "Aulas 07–11: descrição temática no JSON, HTML e catálogo; nenhuma alteração no corpo didático ou pesos; 22 IDs Lido preservados. Testes preventivo e público estendidos a 11 aulas."
+        ],
+        "pending": [
+          "Verificar --check, gerador, Pages e teste publicado do lote 07–11; inspecionar visualmente estados pertinentes; continuar a partir da aula 12, microaulas, legados, modelos e geradores."
+        ],
+        "next_action": "Consultar runs do commit desta integração; registrar evidências; continuar MEL-LIMPEZA-EDITORIAL a partir da aula 12."
       }
     },
     "completed": {

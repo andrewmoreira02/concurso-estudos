@@ -39,7 +39,7 @@ try{
 }finally{await browser.close()}
 
 // O Pages precisa servir exatamente os HTMLs do lote editorial limpo, não apenas a aula de código.
-const editorialSlugs=['ima-2026-11-24','ima-2026-11-25','ima-2026-11-26','ima-2026-11-27','ima-2026-11-28','ima-2026-11-29'];
+const editorialSlugs=['ima-2026-11-24','ima-2026-11-25','ima-2026-11-26','ima-2026-11-27','ima-2026-11-28','ima-2026-11-29','ima-2026-12-07','ima-2026-12-08','ima-2026-12-09','ima-2026-12-10','ima-2026-12-11'];
 for(const path of [...editorialSlugs.map(slug=>'aulas/'+slug+'.html'),'aulas.html']){
  const expectedHtml=readFileSync(path,'utf8');
  let error;

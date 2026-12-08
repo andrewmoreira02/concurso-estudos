@@ -729,3 +729,5 @@ O estado parcial anterior está superado pela seção final de [CURADORIA_CASAN_
 - Limpeza editorial do lote 02–06: recados removidos, descrições temáticas e IDs de leitura preservados; aceite do lote depende de CI e publicação. Não é estudo nem incremento de auditoria.
 
 - Reconciliação histórica dos checkpoints ativos: resultados antigos de CI registrados por commit no campo ci_reconciliacao_20261208; falhas históricas de microaula (2 em vez de 3), origem/resposta em cobrado-prova e duplicidade ima-d32-q4 não são tratadas como aprovação, mas regressões equivalentes atuais passaram. Aceite semântico/visual separado. Teste público específico para HTMLs 01–06 e catálogo integrado ao workflow existente; consultar resultado antes de aceitar o lote.
+
+- 08/12/2026: publicação das aulas 01–06 confirmada pelo teste de igualdade dos HTMLs e catálogo (48122995732); limpeza editorial ampliada às aulas 07–11, com 22 IDs Lido e pesos preservados, sem modificar teoria ou questões. Testes preventivo e de igualdade no Pages ampliados; confirmar CI da nova integração. Nenhum contador pedagógico incrementado.
