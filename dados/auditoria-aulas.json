@@ -7537,24 +7537,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:quiz-regression": {
-        "execution_id": "quiz-fix-20261208-1126-4c9b7e",
-        "reserved_at": "2026-12-08T11:26:53.660Z",
-        "expires_at": "2026-12-08T13:26:53.660Z",
-        "status": "reserved"
-      },
-      "ima-alg-1-1": {
-        "execution_id": "quiz-fix-20261208-1126-4c9b7e",
-        "reserved_at": "2026-12-08T11:26:53.660Z",
-        "expires_at": "2026-12-08T13:26:53.660Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "quiz-fix-20261208-1126-4c9b7e",
-        "reserved_at": "2026-12-08T11:26:53.660Z",
-        "expires_at": "2026-12-08T13:26:53.660Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -17026,40 +17008,62 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:quiz-regression": {
-        "execution_id": "quiz-regression-20261208-0050-8c29",
-        "at": "2026-12-08T03:54:25.060Z",
-        "status": "correcao_integrada_fixture_negativa_pendente",
-        "commit": "5efd688eb437cd876647e44fe38bd0f1164604b1",
+        "execution_id": "quiz-fix-20261208-1126-4c9b7e",
+        "at": "2026-12-08T11:27:51.326Z",
+        "status": "fixture_corrigida_integrada_ci_pendente",
+        "commit": "8194f992bec46995b9ddcd11ef3dd287cefeedcb",
+        "prior_checkpoint": {
+          "execution_id": "quiz-regression-20261208-0050-8c29",
+          "at": "2026-12-08T03:54:25.060Z",
+          "status": "correcao_integrada_fixture_negativa_pendente",
+          "commit": "5efd688eb437cd876647e44fe38bd0f1164604b1",
+          "verified": [
+            "Questão original ti-bigo-08 permanece anulada; substituta ti-bigo-08-v2 com Θ(n) e elegibilidade CASAN/IMA; três IDs únicos na microaula ima-alg-1-1.",
+            "Validação de catálogo rejeita anuladas, inexistentes ou inelegíveis; regressão positiva explícita de três acertos e três negativas adicionadas."
+          ],
+          "pending": [
+            "Corrigir scripts/verificar-microaulas-ima.mjs: substituir __questao_inelegivel__ por fixture-questao-inelegivel (também __questao_inexistente__ por fixture-questao-inexistente); manter assert de rejeição e reexecutar. Confirmar CI, cobrado-prova, Pages e site servido.",
+            "Integração ocupada por mel-audit-20261208-0052-4a7e9c; não alterar escopo alheio."
+          ],
+          "next_action": "Reservar global:quiz-regression, ima-alg-1-1 e global:integration via CAS, corrigir dois IDs sintéticos e publicar com fencing. Conferir testes e deploy antes de remover MEL-REG-QUIZ.",
+          "tests": [
+            {
+              "id": 47982222472,
+              "conclusion": "success"
+            },
+            {
+              "id": 47982222497,
+              "conclusion": "success"
+            },
+            {
+              "id": 47982222455,
+              "job": 147194011737,
+              "step": "Testar microaula IMA",
+              "conclusion": "failure",
+              "error": "page.waitForFunction timeout em verificar-microaulas-ima.mjs:92; fixture inelegível usa underscores, rejeitada antecipadamente pelo regex de validQuestion."
+            },
+            {
+              "id": 47982255551,
+              "conclusion": "cancelled"
+            }
+          ]
+        },
         "verified": [
-          "Questão original ti-bigo-08 permanece anulada; substituta ti-bigo-08-v2 com Θ(n) e elegibilidade CASAN/IMA; três IDs únicos na microaula ima-alg-1-1.",
-          "Validação de catálogo rejeita anuladas, inexistentes ou inelegíveis; regressão positiva explícita de três acertos e três negativas adicionadas."
+          "IDs sintéticos fixture-questao-inexistente e fixture-questao-inelegivel compatíveis com regex de validQuestion; condição do stub atualizada conjuntamente.",
+          "Mantidos assert de rejeição de anulada/inexistente/inelegível, ausência de sessão e três acertos positivos; somente arquivo de teste alterado.",
+          "Commit integrado sem force push; releitura de main confirma os três usos corrigidos."
         ],
-        "pending": [
-          "Corrigir scripts/verificar-microaulas-ima.mjs: substituir __questao_inelegivel__ por fixture-questao-inelegivel (também __questao_inexistente__ por fixture-questao-inexistente); manter assert de rejeição e reexecutar. Confirmar CI, cobrado-prova, Pages e site servido.",
-          "Integração ocupada por mel-audit-20261208-0052-4a7e9c; não alterar escopo alheio."
-        ],
-        "next_action": "Reservar global:quiz-regression, ima-alg-1-1 e global:integration via CAS, corrigir dois IDs sintéticos e publicar com fencing. Conferir testes e deploy antes de remover MEL-REG-QUIZ.",
         "tests": [
           {
-            "id": 47982222472,
-            "conclusion": "success"
-          },
-          {
-            "id": 47982222497,
-            "conclusion": "success"
-          },
-          {
-            "id": 47982222455,
-            "job": 147194011737,
-            "step": "Testar microaula IMA",
-            "conclusion": "failure",
-            "error": "page.waitForFunction timeout em verificar-microaulas-ima.mjs:92; fixture inelegível usa underscores, rejeitada antecipadamente pelo regex de validQuestion."
-          },
-          {
-            "id": 47982255551,
-            "conclusion": "cancelled"
+            "id": 48049944185,
+            "status": "queued",
+            "conclusion": null
           }
-        ]
+        ],
+        "pending": [
+          "Confirmar resultado do run 48049944185, inclusive teste de microaula e cobrado-prova; confirmar versão servida/Pages ou equivalência de conteúdo já publicado. Se falhar, corrigir causa sem enfraquecer assert."
+        ],
+        "next_action": "Consultar run 48049944185 e evidência do deploy da implementação 5efd688; reservar novamente se correção adicional necessária. Remover MEL-REG-QUIZ somente após aceite."
       }
     },
     "completed": {
