@@ -8920,7 +8920,23 @@
         "pending": [
           "CI, deploy e inspeção visual da versão corrigida; validação integral independente do restante dos objetivos e gabarito oficial da adaptação."
         ],
-        "next_action": "Conferir CI e deploy; validar todos os objetivos e fonte de gabarito; concluir o aceite corretivo sem duplicar contador."
+        "next_action": "Conferir CI e deploy; validar todos os objetivos e fonte de gabarito; concluir o aceite corretivo sem duplicar contador.",
+        "published_commit": "b532121dee2246b27d56e18cb75b52941665c4a6",
+        "ci_observation": {
+          "passed": [
+            47972486536,
+            47972486368,
+            47972486466
+          ],
+          "pending": [
+            47972486675,
+            47972486570
+          ],
+          "scope": "push do commit indicado; não constitui aceite final"
+        },
+        "commits": [
+          "b532121dee2246b27d56e18cb75b52941665c4a6"
+        ]
       },
       "ima-2026-11-25": {
         "execution_id": "audit-ti-20261207-2304-e2b7d5",
@@ -13547,13 +13563,41 @@
           "Renderizadores oficiais reproduziram byte a byte os dois HTMLs anteriores e regeneraram ambos."
         ],
         "pending": [
-          "CI e deploy da revisão atual, validação visual e aceite semântico independente da matriz literal; curadoria FURB."
+          "CI e deploy da revisão atual, validação visual e aceite semântico independente da matriz literal; curadoria FURB.",
+          "Conferir G-047: conversão decimal em fração coberta por questão existente em d44-1-2, vínculo cruzado ainda requer validação e reserva global."
         ],
         "next_action": "Conferir workflows do commit desta revisão; conferir vínculo de todos os objetivos e aceitar apenas com evidência completa.",
         "commits": [
           "54efe9aab3b0fa855631939adea90f096a9052a7",
-          "c56903c8c864ab02a913a0356d455cee661c9c6d"
-        ]
+          "c56903c8c864ab02a913a0356d455cee661c9c6d",
+          "6284c128f238196239ae124fbbc06d614f458d9d"
+        ],
+        "published_commit": "6284c128f238196239ae124fbbc06d614f458d9d",
+        "ci_observation": {
+          "passed": [
+            47973041374
+          ],
+          "pending": [
+            47973041419,
+            47973041307,
+            47973041383,
+            47973041338
+          ],
+          "scope": "push do commit indicado; não constitui aceite final"
+        },
+        "integration_ci": {
+          "commit": "54efe9aab3b0fa855631939adea90f096a9052a7",
+          "passed": [
+            47972136773,
+            47972136723,
+            47972136810,
+            47972136809
+          ],
+          "pending": [
+            47972136731,
+            47972136719
+          ]
+        }
       },
       "ima-2027-01-22": {
         "status": "partial",
@@ -13587,8 +13631,22 @@
         "next_action": "Conferir workflows do commit desta revisão; conferir vínculo de todos os objetivos e aceitar apenas com evidência completa.",
         "commits": [
           "54efe9aab3b0fa855631939adea90f096a9052a7",
-          "c56903c8c864ab02a913a0356d455cee661c9c6d"
-        ]
+          "c56903c8c864ab02a913a0356d455cee661c9c6d",
+          "6284c128f238196239ae124fbbc06d614f458d9d"
+        ],
+        "published_commit": "6284c128f238196239ae124fbbc06d614f458d9d",
+        "ci_observation": {
+          "passed": [
+            47973041374
+          ],
+          "pending": [
+            47973041419,
+            47973041307,
+            47973041383,
+            47973041338
+          ],
+          "scope": "push do commit indicado; não constitui aceite final"
+        }
       },
       "ima-2027-01-23": {
         "status": "partial",
@@ -13622,8 +13680,21 @@
         ],
         "next_action": "Conferir workflows do commit da revisão e completar aceite independente; não incrementar contador enquanto houver pendências.",
         "commits": [
-          "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384"
-        ]
+          "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384",
+          "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a"
+        ],
+        "published_commit": "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a",
+        "ci_observation": {
+          "passed": [],
+          "pending": [
+            47973215419,
+            47973215298,
+            47973215264,
+            47973215023,
+            47973215096
+          ],
+          "scope": "push do commit indicado; não constitui aceite final"
+        }
       },
       "ima-2027-01-25": {
         "status": "partial",
@@ -13657,8 +13728,21 @@
         ],
         "next_action": "Conferir workflows do commit da revisão e completar aceite independente; não incrementar contador enquanto houver pendências.",
         "commits": [
-          "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384"
-        ]
+          "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384",
+          "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a"
+        ],
+        "published_commit": "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a",
+        "ci_observation": {
+          "passed": [],
+          "pending": [
+            47973215419,
+            47973215298,
+            47973215264,
+            47973215023,
+            47973215096
+          ],
+          "scope": "push do commit indicado; não constitui aceite final"
+        }
       },
       "ima-2026-12-24": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
