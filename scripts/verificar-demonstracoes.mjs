@@ -21,8 +21,21 @@ try {
   const total = await etapas.count();
   await demonstracao.locator(':scope > pre').evaluate(elemento=>elemento.scrollIntoView({block:'center',behavior:'instant'}));
   await demonstracao.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached'});
+  assert.equal(await demonstracao.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
+  await pagina.waitForTimeout(9500);
+  assert.match(await progresso.textContent(),/^Etapa 1 /,'Não iniciar ao entrar na área visível');
+  const dica=demonstracao.locator('.ce-demo-steps > li:not([hidden]) [data-demo-tip]');
+  assert.ok(await dica.isVisible());
+  await demonstracao.locator('[data-demo-tip-toggle]').click();
+  assert.equal(await dica.isVisible(),false);
+  assert.ok(await demonstracao.locator('.ce-demo-steps > li:not([hidden]) .ce-demo-explanation').isVisible());
+  await demonstracao.locator('[data-demo-tip-toggle]').click();
+  assert.ok(await dica.isVisible());
+  await demonstracao.locator(':scope > pre').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await demonstracao.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached'});
+  await demonstracao.locator('[data-demo-action="pause"]').evaluate(b=>b.click());
   await pagina.waitForFunction(elemento => elemento.textContent.startsWith('Etapa 2 '), await progresso.elementHandle(), {timeout: 12000});
-  await demonstracao.locator('[data-demo-action="pause"]').click();
+  await demonstracao.locator('[data-demo-action="pause"]').evaluate(b=>{if(b.textContent==='Pausar')b.click();});
   const estado = await progresso.textContent();
   await pagina.waitForTimeout(9500);
   assert.equal(await progresso.textContent(), estado, 'Pausa deve impedir avanço');
@@ -33,6 +46,11 @@ try {
   assert.match(await progresso.textContent(), new RegExp('^Etapa ' + total + ' '));
   await demonstracao.locator('[data-demo-speed]').selectOption('2');
   await demonstracao.locator('[data-demo-action="restart"]').click();
+  assert.match(await progresso.textContent(),/^Etapa 1 /);
+  assert.equal(await demonstracao.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
+  await demonstracao.locator(':scope > pre').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await demonstracao.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached'});
+  await demonstracao.locator('[data-demo-action="pause"]').evaluate(b=>b.click());
   await pagina.waitForFunction(({elemento, total}) => elemento.textContent === 'Etapa ' + total + ' de ' + total, {elemento: await progresso.elementHandle(), total}, {timeout: total * 10000});
   assert.match(await etapas.last().textContent(), /resultado = 5/);
   assert.ok(await demonstracao.locator('.ce-debug-cell').count() > 0);
@@ -79,7 +97,7 @@ try {
 
   await pagina.close();
 
-  // Reprodução automática das quinze sequências com relógio controlado, sem esperar
+  // Reprodução sob comando das quinze sequências com relógio controlado, sem esperar
   // minutos reais de animação. A pausa por aba oculta é testada com evento simulado.
   const auto = await browser.newPage({viewport:{width:385,height:780},deviceScaleFactor:3,isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
   await auto.clock.install();
@@ -94,26 +112,34 @@ try {
     await exemplo.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached',timeout:10000});
   }
   await mostrarCodigo(primeira);
-  await auto.clock.runFor(10000);
+  await auto.clock.fastForward(10000);
+  assert.match(await estadoAuto.textContent(), /^Etapa 1 /);
+  await primeira.locator('[data-demo-action="pause"]').evaluate(b=>b.click());
+  await auto.clock.fastForward(10000);
   assert.doesNotMatch(await estadoAuto.textContent(), /^Etapa 1 /);
   await auto.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
   await primeira.locator(':scope[data-demo-in-view="false"]').waitFor({state:'attached',timeout:10000});
   const fora=await estadoAuto.textContent();
-  await auto.clock.runFor(10000);
+  await auto.clock.fastForward(10000);
   assert.equal(await estadoAuto.textContent(),fora,'Reprodução deve pausar fora da área visível');
   await mostrarCodigo(primeira);
+  await auto.clock.fastForward(10000);
+  assert.equal(await estadoAuto.textContent(),fora,'Retorno à tela não reinicia');
+  await primeira.locator('[data-demo-action="pause"]').evaluate(b=>b.click());
   await auto.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});
   const oculta=await estadoAuto.textContent();
-  await auto.clock.runFor(10000);
+  await auto.clock.fastForward(10000);
   assert.equal(await estadoAuto.textContent(),oculta,'Reprodução deve pausar na aba oculta');
   await auto.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
   for(const exemplo of await todas.all()){
     await exemplo.locator('[data-demo-speed]').selectOption('2');
     await mostrarCodigo(exemplo);
     await exemplo.locator('[data-demo-action="restart"]').evaluate(botao=>botao.click());
+    assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
+    await exemplo.locator('[data-demo-action="pause"]').evaluate(botao=>botao.click());
     const etapas=await exemplo.locator('.ce-demo-steps > li').count();
-    await auto.clock.runFor(etapas*4500+1000);
-    assert.equal(await exemplo.locator('[data-demo-progress]').textContent(),'Etapa '+etapas+' de '+etapas,'Reprodução automática completa');
+    for(let passo=1;passo<etapas;passo++)await auto.clock.fastForward(5000);
+    assert.equal(await exemplo.locator('[data-demo-progress]').textContent(),'Etapa '+etapas+' de '+etapas,'Reprodução sob comando completa');
   }
   await auto.close();
 
@@ -161,7 +187,7 @@ try {
   assert.equal(await fallback.locator('.ce-demo-steps > li:not([hidden])').count(), total);
   assert.equal(await fallback.locator('.ce-demo-controls').isVisible(), false);
   await estatico.close();
-  console.log('Demonstrações: reprodução automática, saída, pausa, reinício, acessibilidade e fallback aprovados.');
+  console.log('Demonstrações: início pausado, reprodução sob comando, dicas, saída, pausa, reinício, acessibilidade e fallback aprovados.');
 } finally {
   await browser.close();
 }

@@ -137,7 +137,8 @@
                   "line": 16,
                   "title": "Criar vetor",
                   "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]",
-                  "explanation": "A entrada está ordenada."
+                  "explanation": "A entrada está ordenada.",
+                  "tip": "Pré-condição de prova: a busca binária exige dados ordenados. Ordenar tem custo próprio."
                 },
                 {
                   "line": 17,
@@ -155,7 +156,8 @@
                   "line": 3,
                   "title": "Inicializar direita",
                   "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7\nsondagens = 0",
-                  "explanation": "Último índice: tamanho menos um."
+                  "explanation": "Último índice: tamanho menos um.",
+                  "tip": "Limites inclusivos: o último índice é 7, não 8."
                 },
                 {
                   "line": 5,
@@ -167,7 +169,8 @@
                   "line": 6,
                   "title": "Calcular meio",
                   "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7\nmeio = 3 | vetor[meio] = 15\nsondagens = 0\n(0 + 7) // 2 = 3",
-                  "explanation": "Divisão inteira calcula a posição central."
+                  "explanation": "Divisão inteira calcula a posição central.",
+                  "tip": "A divisão inteira transforma 3,5 em 3."
                 },
                 {
                   "line": 7,
@@ -185,7 +188,8 @@
                   "line": 10,
                   "title": "Atualizar esquerda",
                   "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 4 | direita = 7\nmeio = 3 | vetor[meio] = 15\nsondagens = 1\ndescartados: índices 0 a 3",
-                  "explanation": "O novo intervalo inclusivo é [4, 7]."
+                  "explanation": "O novo intervalo inclusivo é [4, 7].",
+                  "tip": "Use meio + 1: o índice central já foi examinado. Mantê-lo pode impedir o término."
                 },
                 {
                   "line": 5,
@@ -209,7 +213,8 @@
                   "line": 8,
                   "title": "Retornar índice",
                   "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 4 | direita = 7\nmeio = 5 | vetor[meio] = 24\nsondagens = 2\nretorno = 5",
-                  "explanation": "A função termina."
+                  "explanation": "A função termina.",
+                  "tip": "Índice 5 significa sexto elemento."
                 },
                 {
                   "line": 17,
@@ -221,7 +226,8 @@
                   "line": 18,
                   "title": "Imprimir saída",
                   "state": "resultado = 5\nsaída: 5\nbusca binária: 2 sondagens\nbusca linear: 6 sondagens",
-                  "explanation": "A busca linear examinaria seis posições."
+                  "explanation": "A busca linear examinaria seis posições.",
+                  "tip": "Duas sondagens neste exemplo; o pior caso com oito elementos chega a quatro."
                 }
               ],
               "integrate_code": true
@@ -250,7 +256,8 @@
                   "line": 7,
                   "title": "Criar vetor",
                   "state": "vetor = [15, 7, 24]",
-                  "explanation": "A busca linear não exige ordenação."
+                  "explanation": "A busca linear não exige ordenação.",
+                  "tip": "A busca linear funciona com dados desordenados, ao contrário da binária."
                 },
                 {
                   "line": 8,
@@ -262,7 +269,8 @@
                   "line": 2,
                   "title": "Selecionar elemento",
                   "state": "alvo = 24\nindice = 0\nelemento = 15\nsondagens = 1",
-                  "explanation": "enumerate fornece o índice e o elemento."
+                  "explanation": "enumerate fornece o índice e o elemento.",
+                  "tip": "enumerate produz pares (índice, elemento); dispensa contador manual."
                 },
                 {
                   "line": 3,
@@ -292,7 +300,8 @@
                   "line": 3,
                   "title": "Comparar",
                   "state": "alvo = 24\nindice = 2\nelemento = 24\nsondagens = 3\n24 == 24 → verdadeiro",
-                  "explanation": "Encontrou o alvo."
+                  "explanation": "Encontrou o alvo.",
+                  "tip": "Se houver repetidos, retornar imediatamente encontra a primeira ocorrência."
                 },
                 {
                   "line": 4,
@@ -352,13 +361,15 @@
                   "line": 5,
                   "title": "Retornar ausência",
                   "state": "retorno = -1",
-                  "explanation": "Todos os elementos foram examinados."
+                  "explanation": "Todos os elementos foram examinados.",
+                  "tip": "Só retorne -1 depois do laço: uma comparação falsa não prova ausência."
                 },
                 {
                   "line": 9,
                   "title": "Imprimir retorno",
                   "state": "saída acumulada:\n2\n-1",
-                  "explanation": "O valor -1 sinaliza ausência; foram três sondagens."
+                  "explanation": "O valor -1 sinaliza ausência; foram três sondagens.",
+                  "tip": "Melhor caso: uma sondagem. Pior caso: n. Espaço auxiliar constante."
                 }
               ],
               "integrate_code": true
@@ -376,7 +387,8 @@
                   "line": 16,
                   "title": "Criar vetor",
                   "state": "vetor = [3, 7, 11]",
-                  "explanation": "A entrada está ordenada."
+                  "explanation": "A entrada está ordenada.",
+                  "tip": "Mesmo ordenado, o vetor pode não conter o alvo."
                 },
                 {
                   "line": 17,
@@ -406,7 +418,8 @@
                   "line": 6,
                   "title": "Calcular posição central",
                   "state": "alvo = 8\nesquerda = 0 | direita = 2\nmeio = 1 | vetor[meio] = 7",
-                  "explanation": "A divisão inteira seleciona o meio."
+                  "explanation": "A divisão inteira seleciona o meio.",
+                  "tip": "O meio é um índice; 7 é o elemento nessa posição."
                 },
                 {
                   "line": 7,
@@ -430,7 +443,8 @@
                   "line": 5,
                   "title": "Testar intervalo",
                   "state": "alvo = 8\nesquerda = 2 | direita = 2\n2 <= 2 → verdadeiro",
-                  "explanation": "Ainda há candidatos."
+                  "explanation": "Ainda há candidatos.",
+                  "tip": "Com limites iguais ainda existe um candidato. Usar < em vez de <= perderia essa posição."
                 },
                 {
                   "line": 6,
@@ -454,13 +468,15 @@
                   "line": 12,
                   "title": "Atualizar direita",
                   "state": "esquerda = 2 | direita = 1",
-                  "explanation": "Exclui a posição central e as posteriores."
+                  "explanation": "Exclui a posição central e as posteriores.",
+                  "tip": "Subtrair um evita examinar novamente a posição central."
                 },
                 {
                   "line": 5,
                   "title": "Testar intervalo vazio",
                   "state": "esquerda = 2 | direita = 1\n2 <= 1 → falso",
-                  "explanation": "Não restam candidatos."
+                  "explanation": "Não restam candidatos.",
+                  "tip": "Esquerda maior que direita: intervalo vazio, não acesse o vetor."
                 },
                 {
                   "line": 14,
@@ -478,7 +494,8 @@
                   "line": 18,
                   "title": "Imprimir resultado",
                   "state": "saída: -1\nsondagens = 2",
-                  "explanation": "O alvo não existe no vetor."
+                  "explanation": "O alvo não existe no vetor.",
+                  "tip": "A ausência também pode ser detectada em tempo logarítmico."
                 }
               ],
               "integrate_code": true
@@ -555,7 +572,8 @@
                   "line": 1,
                   "title": "Importar deque",
                   "state": "deque disponível",
-                  "explanation": "Permite retirada eficiente da frente."
+                  "explanation": "Permite retirada eficiente da frente.",
+                  "tip": "deque permite retirar da frente em tempo constante; retirar lista[0] exige deslocamentos."
                 },
                 {
                   "line": 2,
@@ -579,13 +597,15 @@
                   "line": 5,
                   "title": "Inserir na pilha",
                   "state": "pilha = [A]\nfila = []",
-                  "explanation": "append insere no topo."
+                  "explanation": "append insere no topo.",
+                  "tip": "Pilha: último a entrar, primeiro a sair (LIFO)."
                 },
                 {
                   "line": 6,
                   "title": "Inserir na fila",
                   "state": "pilha = [A]\nfila = [A]",
-                  "explanation": "append insere no fim."
+                  "explanation": "append insere no fim.",
+                  "tip": "Fila: primeiro a entrar, primeiro a sair (FIFO)."
                 },
                 {
                   "line": 4,
@@ -633,7 +653,8 @@
                   "line": 8,
                   "title": "Retirar topo",
                   "state": "pilha = [A,B]\nsaída:\npilha: C",
-                  "explanation": "pop retira o último inserido."
+                  "explanation": "pop retira o último inserido.",
+                  "tip": "C sai antes de A na pilha, embora A tenha chegado primeiro."
                 },
                 {
                   "line": 7,
@@ -675,7 +696,8 @@
                   "line": 10,
                   "title": "Retirar frente",
                   "state": "fila = [B,C]\nsaída:\npilha: C\npilha: B\npilha: A\nfila: A",
-                  "explanation": "popleft retira o primeiro inserido."
+                  "explanation": "popleft retira o primeiro inserido.",
+                  "tip": "Na fila, A sai primeiro; depois B e C."
                 },
                 {
                   "line": 9,
@@ -705,7 +727,8 @@
                   "line": 9,
                   "title": "Encerrar fila",
                   "state": "fila = []\ncondição → falsa\nsaída completa:\npilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
-                  "explanation": "As saídas demonstram LIFO e FIFO."
+                  "explanation": "As saídas demonstram LIFO e FIFO.",
+                  "tip": "A mesma sequência de entradas gera saídas distintas conforme a estrutura."
                 }
               ],
               "integrate_code": true
@@ -862,7 +885,8 @@
                   "line": 1,
                   "title": "Criar lista",
                   "state": "lista = [3, 1, 3]",
-                  "explanation": "Listas admitem repetição e preservam a ordem."
+                  "explanation": "Listas admitem repetição e preservam a ordem.",
+                  "tip": "Uma lista aceita valores repetidos, mas um conjunto não."
                 },
                 {
                   "line": 2,
@@ -874,13 +898,15 @@
                   "line": 3,
                   "title": "Remover ocorrência",
                   "state": "lista = [1, 3, 2]",
-                  "explanation": "remove exclui a primeira ocorrência do valor 3."
+                  "explanation": "remove exclui a primeira ocorrência do valor 3.",
+                  "tip": "remove recebe um valor; pop recebe um índice."
                 },
                 {
                   "line": 4,
                   "title": "Ordenar",
                   "state": "lista = [1, 2, 3]",
-                  "explanation": "sort altera a própria lista."
+                  "explanation": "sort altera a própria lista.",
+                  "tip": "sort modifica a lista e retorna None; sorted produz uma nova lista."
                 },
                 {
                   "line": 5,
@@ -898,7 +924,8 @@
                   "line": 7,
                   "title": "Tentar inserir duplicata",
                   "state": "conjunto contém 1, 2 e 3",
-                  "explanation": "O elemento 3 já existe e não é duplicado."
+                  "explanation": "O elemento 3 já existe e não é duplicado.",
+                  "tip": "Adicionar valor já presente não aumenta o tamanho do conjunto."
                 },
                 {
                   "line": 8,
@@ -916,7 +943,8 @@
                   "line": 10,
                   "title": "Atualizar chave existente",
                   "state": "mapa = {'Ana': 12}",
-                  "explanation": "A atribuição substitui o valor anterior da mesma chave."
+                  "explanation": "A atribuição substitui o valor anterior da mesma chave.",
+                  "tip": "Uma chave existente recebe novo valor; não cria uma segunda entrada."
                 },
                 {
                   "line": 11,
@@ -928,7 +956,8 @@
                   "line": 12,
                   "title": "Consultar valores",
                   "state": "saída: 12 12",
-                  "explanation": "O acesso usa as chaves, não uma posição."
+                  "explanation": "O acesso usa as chaves, não uma posição.",
+                  "tip": "A unicidade vale para as chaves, não para os valores."
                 },
                 {
                   "line": 13,
@@ -940,7 +969,8 @@
                   "line": 14,
                   "title": "Imprimir mapa",
                   "state": "saída: {'Ana': 12}",
-                  "explanation": "A chave Bia não existe mais."
+                  "explanation": "A chave Bia não existe mais.",
+                  "tip": "A exclusão remove o par inteiro, não somente o valor."
                 }
               ],
               "integrate_code": true
@@ -958,7 +988,8 @@
                   "line": 1,
                   "title": "Inicializar baldes",
                   "state": "baldes = [[], [], []]",
-                  "explanation": "Cada índice representa uma posição da tabela."
+                  "explanation": "Cada índice representa uma posição da tabela.",
+                  "tip": "O índice do balde organiza candidatos, não identifica sozinho uma chave."
                 },
                 {
                   "line": 2,
@@ -988,13 +1019,15 @@
                   "line": 3,
                   "title": "Calcular índice",
                   "state": "5 % 3 = 2",
-                  "explanation": "Colisão: 2 e 5 têm o mesmo índice."
+                  "explanation": "Colisão: 2 e 5 têm o mesmo índice.",
+                  "tip": "Colisão não significa que 2 e 5 sejam a mesma chave."
                 },
                 {
                   "line": 4,
                   "title": "Encadear",
                   "state": "baldes = [[], [], [2, 5]]",
-                  "explanation": "O encadeamento preserva ambas."
+                  "explanation": "O encadeamento preserva ambas.",
+                  "tip": "Encadeamento guarda ambas as chaves no mesmo balde."
                 },
                 {
                   "line": 2,
@@ -1018,7 +1051,8 @@
                   "line": 5,
                   "title": "Imprimir tabela",
                   "state": "saída: [[], [], [2, 5, 8]]",
-                  "explanation": "Modelo simplificado de tabela hash, não a implementação interna de dict."
+                  "explanation": "Modelo simplificado de tabela hash, não a implementação interna de dict.",
+                  "tip": "Este modelo didático não reproduz exatamente a implementação de dict."
                 },
                 {
                   "line": 6,
@@ -1030,13 +1064,15 @@
                   "line": 7,
                   "title": "Selecionar balde",
                   "state": "indice = 5 % 3 = 2",
-                  "explanation": "O hash escolhe onde procurar, não garante igualdade."
+                  "explanation": "O hash escolhe onde procurar, não garante igualdade.",
+                  "tip": "Calcular o hash localiza candidatos; ainda é preciso verificar igualdade."
                 },
                 {
                   "line": 8,
                   "title": "Comparar e imprimir",
                   "state": "2 != 5; 5 == 5\nsaída: True",
-                  "explanation": "A busca no balde encontra a chave. Muitas colisões degradam o desempenho."
+                  "explanation": "A busca no balde encontra a chave. Muitas colisões degradam o desempenho.",
+                  "tip": "Muitas colisões podem degradar a busca para O(n)."
                 }
               ],
               "integrate_code": true
@@ -1119,7 +1155,8 @@
                   "line": 9,
                   "title": "Chamar função",
                   "state": "numero = 4",
-                  "explanation": "A função recebe quatro."
+                  "explanation": "A função recebe quatro.",
+                  "tip": "A função calcula a soma de 1 até o argumento, inclusive."
                 },
                 {
                   "line": 2,
@@ -1131,19 +1168,22 @@
                   "line": 4,
                   "title": "Inicializar total",
                   "state": "numero = 4\ntotal = 0",
-                  "explanation": "O acumulador começa em zero."
+                  "explanation": "O acumulador começa em zero.",
+                  "tip": "Zero é o elemento neutro da adição."
                 },
                 {
                   "line": 5,
                   "title": "Selecionar valor",
                   "state": "valor = 1\ntotal = 0",
-                  "explanation": "O laço obtém o próximo valor."
+                  "explanation": "O laço obtém o próximo valor.",
+                  "tip": "range(1, numero + 1) inclui numero porque o limite superior é exclusivo."
                 },
                 {
                   "line": 6,
                   "title": "Somar",
                   "state": "valor = 1\ntotal = 0 + 1 = 1",
-                  "explanation": "O acumulador é atualizado."
+                  "explanation": "O acumulador é atualizado.",
+                  "tip": "O novo total usa o valor antigo antes de receber a soma."
                 },
                 {
                   "line": 5,
@@ -1179,7 +1219,8 @@
                   "line": 6,
                   "title": "Somar",
                   "state": "valor = 4\ntotal = 6 + 4 = 10",
-                  "explanation": "O acumulador é atualizado."
+                  "explanation": "O acumulador é atualizado.",
+                  "tip": "O acumulador contém a soma de todos os valores já visitados."
                 },
                 {
                   "line": 5,
@@ -1197,7 +1238,8 @@
                   "line": 9,
                   "title": "Imprimir",
                   "state": "saída: 10",
-                  "explanation": "O valor retornado é impresso."
+                  "explanation": "O valor retornado é impresso.",
+                  "tip": "Tempo O(n), espaço auxiliar O(1) para esta versão."
                 }
               ],
               "integrate_code": true
@@ -1215,7 +1257,8 @@
                   "line": 8,
                   "title": "Chamar função",
                   "state": "numero = 4",
-                  "explanation": "A chamada externa inicia a recursão."
+                  "explanation": "A chamada externa inicia a recursão.",
+                  "tip": "Recursão divide o trabalho em chamadas menores da própria função."
                 },
                 {
                   "line": 2,
@@ -1227,13 +1270,15 @@
                   "line": 4,
                   "title": "Testar caso-base",
                   "state": "numero = 4\npilha: [4]\nnumero == 0 → falso",
-                  "explanation": "Somente zero é o caso-base."
+                  "explanation": "Somente zero é o caso-base.",
+                  "tip": "Caso-base encerra a expansão recursiva."
                 },
                 {
                   "line": 6,
                   "title": "Chamar função novamente",
                   "state": "numero = 4\npilha: [4]\naguarda soma_recursiva(3)",
-                  "explanation": "O quadro atual fica suspenso."
+                  "explanation": "O quadro atual fica suspenso.",
+                  "tip": "Cada chamada tem seu próprio argumento e aguarda a seguinte."
                 },
                 {
                   "line": 2,
@@ -1263,7 +1308,8 @@
                   "line": 4,
                   "title": "Testar caso-base",
                   "state": "numero = 2\npilha: [4,3,2]\nnumero == 0 → falso",
-                  "explanation": "Somente zero é o caso-base."
+                  "explanation": "Somente zero é o caso-base.",
+                  "tip": "Sem reduzir o argumento em direção a zero, a recursão não termina normalmente."
                 },
                 {
                   "line": 6,
@@ -1299,7 +1345,8 @@
                   "line": 4,
                   "title": "Testar caso-base",
                   "state": "numero = 0\npilha: [4,3,2,1,0]\nnumero == 0 → verdadeiro",
-                  "explanation": "Somente zero é o caso-base."
+                  "explanation": "Somente zero é o caso-base.",
+                  "tip": "Ao alcançar zero, começa a fase de retorno."
                 },
                 {
                   "line": 5,
@@ -1311,7 +1358,8 @@
                   "line": 6,
                   "title": "Retornar chamada 1",
                   "state": "retorno = 1 + 0 = 1\npilha: [4,3,2]",
-                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido."
+                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido.",
+                  "tip": "Os quadros são liberados na ordem inversa à criação."
                 },
                 {
                   "line": 6,
@@ -1365,7 +1413,8 @@
                   "line": 9,
                   "title": "Imprimir saídas",
                   "state": "saída:\n10\n0",
-                  "explanation": "O programa imprime os dois resultados."
+                  "explanation": "O programa imprime os dois resultados.",
+                  "tip": "A versão recursiva usa O(n) de pilha; a iterativa, O(1) de espaço auxiliar."
                 }
               ],
               "integrate_code": true
@@ -1575,13 +1624,15 @@
                   "line": 15,
                   "title": "Criar pedido especial",
                   "state": "pedido: tipo declarado Pedido\ntipo real: PedidoEspecial",
-                  "explanation": "O subtipo herda operações de Pedido."
+                  "explanation": "O subtipo herda operações de Pedido.",
+                  "tip": "Uma referência do tipo-base pode apontar para uma instância de subtipo."
                 },
                 {
                   "line": 3,
                   "title": "Criar parte",
                   "state": "item: novo Item\npreco = 10",
-                  "explanation": "Pedido cria uma parte própria e mantém referência privada final. O modelo expressa composição; final por si só não prova ciclo de vida UML."
+                  "explanation": "Pedido cria uma parte própria e mantém referência privada final. O modelo expressa composição; final por si só não prova ciclo de vida UML.",
+                  "tip": "Composição modela todo-parte; final impede reatribuir a referência, não torna o objeto imutável."
                 },
                 {
                   "line": 4,
@@ -1599,7 +1650,8 @@
                   "line": 6,
                   "title": "Validar e alterar",
                   "state": "3 > 0 → verdadeiro\nquantidade = 3",
-                  "explanation": "O método preserva a quantidade não negativa."
+                  "explanation": "O método preserva a quantidade não negativa.",
+                  "tip": "O método público pode impor uma regra de validade."
                 },
                 {
                   "line": 17,
@@ -1611,13 +1663,15 @@
                   "line": 6,
                   "title": "Rejeitar alteração",
                   "state": "-1 > 0 → falso\nquantidade = 3",
-                  "explanation": "Encapsulamento protege a invariante, não apenas a visibilidade."
+                  "explanation": "Encapsulamento protege a invariante, não apenas a visibilidade.",
+                  "tip": "private sozinho não garante invariantes; é necessária validação."
                 },
                 {
                   "line": 18,
                   "title": "Invocar total",
                   "state": "tipo real: PedidoEspecial",
-                  "explanation": "O método sobrescrito é selecionado dinamicamente."
+                  "explanation": "O método sobrescrito é selecionado dinamicamente.",
+                  "tip": "A sobrescrita depende do tipo real do objeto."
                 },
                 {
                   "line": 12,
@@ -1641,7 +1695,8 @@
                   "line": 18,
                   "title": "Imprimir",
                   "state": "saída: 28",
-                  "explanation": "Estado final: quantidade 3; valor inválido ignorado."
+                  "explanation": "Estado final: quantidade 3; valor inválido ignorado.",
+                  "tip": "O total 28 decorre de 3 × 10 − 2; o valor inválido foi ignorado."
                 }
               ],
               "integrate_code": true
@@ -1762,7 +1817,8 @@
                   "line": 20,
                   "title": "Criar objeto",
                   "state": "animal: tipo estático Animal\ntipo dinâmico Cao",
-                  "explanation": "A referência aponta para a subclasse."
+                  "explanation": "A referência aponta para a subclasse.",
+                  "tip": "Tipo estático: Animal. Tipo dinâmico: Cao."
                 },
                 {
                   "line": 21,
@@ -1774,7 +1830,8 @@
                   "line": 22,
                   "title": "Chamar falar",
                   "state": "animal.falar() → despacho dinâmico",
-                  "explanation": "O tipo real seleciona a implementação."
+                  "explanation": "O tipo real seleciona a implementação.",
+                  "tip": "Sobrescrita escolhe a implementação de instância em tempo de execução."
                 },
                 {
                   "line": 8,
@@ -1792,19 +1849,22 @@
                   "line": 23,
                   "title": "Chamar identificarTipo",
                   "state": "assinatura: identificarTipo(Object)\nargumento estático: Object",
-                  "explanation": "A assinatura é selecionada em compilação."
+                  "explanation": "A assinatura é selecionada em compilação.",
+                  "tip": "Sobrecarga seleciona assinatura pelos tipos conhecidos em compilação."
                 },
                 {
                   "line": 12,
                   "title": "Executar método escolhido",
                   "state": "retorno = \"Object\"",
-                  "explanation": "O tipo real não modifica a seleção de sobrecarga."
+                  "explanation": "O tipo real não modifica a seleção de sobrecarga.",
+                  "tip": "O conteúdo é String, mas a referência Object seleciona identificarTipo(Object)."
                 },
                 {
                   "line": 23,
                   "title": "Imprimir saída",
                   "state": "saída:\nau\nObject",
-                  "explanation": "Segunda linha."
+                  "explanation": "Segunda linha.",
+                  "tip": "Não confunda despacho dinâmico com resolução de sobrecarga."
                 }
               ],
               "integrate_code": true
@@ -1961,13 +2021,15 @@
                   "line": 3,
                   "title": "Antes: chamar operação dupla",
                   "state": "preco = 10 | quantidade = 3",
-                  "explanation": "A função mistura cálculo e apresentação."
+                  "explanation": "A função mistura cálculo e apresentação.",
+                  "tip": "SRP: responsabilidade única significa um motivo de mudança, não um único método."
                 },
                 {
                   "line": 2,
                   "title": "Calcular e formatar",
                   "state": "retorno = 'Total: 30'",
-                  "explanation": "Alterar regra comercial ou formato exige revisar a mesma função."
+                  "explanation": "Alterar regra comercial ou formato exige revisar a mesma função.",
+                  "tip": "Regras comerciais e apresentação podem mudar por razões diferentes."
                 },
                 {
                   "line": 3,
@@ -1985,7 +2047,8 @@
                   "line": 6,
                   "title": "Retornar cálculo",
                   "state": "retorno = 30",
-                  "explanation": "A função retorna número, sem impor formato."
+                  "explanation": "A função retorna número, sem impor formato.",
+                  "tip": "O retorno numérico pode servir a diferentes interfaces."
                 },
                 {
                   "line": 9,
@@ -2003,13 +2066,15 @@
                   "line": 8,
                   "title": "Formatar",
                   "state": "retorno = 'Total: 30'",
-                  "explanation": "A apresentação não recalcula a regra."
+                  "explanation": "A apresentação não recalcula a regra.",
+                  "tip": "A apresentação usa o resultado pronto."
                 },
                 {
                   "line": 10,
                   "title": "Imprimir depois",
                   "state": "saída: Total: 30",
-                  "explanation": "Mesmo resultado; duas responsabilidades separadas."
+                  "explanation": "Mesmo resultado; duas responsabilidades separadas.",
+                  "tip": "Mesma saída, arquitetura distinta: o ganho está no isolamento de mudanças."
                 }
               ],
               "integrate_code": true
@@ -2027,13 +2092,15 @@
                   "line": 5,
                   "title": "Antes: chamar regra central",
                   "state": "tipo = 'normal' | valor = 20",
-                  "explanation": "O núcleo conhece cada tipo de frete."
+                  "explanation": "O núcleo conhece cada tipo de frete.",
+                  "tip": "OCP: aberto para extensão, fechado para modificações relativas às variações previstas."
                 },
                 {
                   "line": 2,
                   "title": "Selecionar condição",
                   "state": "tipo == 'normal' → verdadeiro\nretorno = 25",
-                  "explanation": "Uma modalidade nova exige editar o núcleo."
+                  "explanation": "Uma modalidade nova exige editar o núcleo.",
+                  "tip": "Cada novo tipo exige editar a cadeia de condições."
                 },
                 {
                   "line": 5,
@@ -2051,7 +2118,8 @@
                   "line": 8,
                   "title": "Delegar",
                   "state": "estrategia(20)",
-                  "explanation": "O núcleo está fechado para essa modificação."
+                  "explanation": "O núcleo está fechado para essa modificação.",
+                  "tip": "Delegar para estratégia separa o núcleo da modalidade."
                 },
                 {
                   "line": 9,
@@ -2069,7 +2137,8 @@
                   "line": 12,
                   "title": "Adicionar retirada",
                   "state": "estrategia = retirada",
-                  "explanation": "Nova modalidade é uma função adicional."
+                  "explanation": "Nova modalidade é uma função adicional.",
+                  "tip": "A nova estratégia mantém o contrato: recebe valor e retorna frete."
                 },
                 {
                   "line": 8,
@@ -2087,7 +2156,8 @@
                   "line": 12,
                   "title": "Imprimir",
                   "state": "saída: 20",
-                  "explanation": "Extensão sem alterar o núcleo."
+                  "explanation": "Extensão sem alterar o núcleo.",
+                  "tip": "OCP não proíbe qualquer mudança; evita alterar o núcleo para extensões previstas."
                 }
               ],
               "integrate_code": true
@@ -2105,7 +2175,8 @@
                   "line": 6,
                   "title": "Definir contrato do exemplo",
                   "state": "sacar(10) deve devolver 10",
-                  "explanation": "Contrato simplificado: saque de valor positivo retorna o valor."
+                  "explanation": "Contrato simplificado: saque de valor positivo retorna o valor.",
+                  "tip": "LSP exige preservar as garantias comportamentais assumidas pelo cliente."
                 },
                 {
                   "line": 5,
@@ -2129,13 +2200,15 @@
                   "line": 8,
                   "title": "Substituir por subtipo",
                   "state": "conta = ContaBloqueada",
-                  "explanation": "O cliente não deveria precisar conhecer a classe concreta."
+                  "explanation": "O cliente não deveria precisar conhecer a classe concreta.",
+                  "tip": "Herança sintática não demonstra substituição correta."
                 },
                 {
                   "line": 4,
                   "title": "Executar sobrescrita",
                   "state": "ValueError('bloqueada')",
-                  "explanation": "O subtipo viola a garantia explícita deste contrato."
+                  "explanation": "O subtipo viola a garantia explícita deste contrato.",
+                  "tip": "A conta bloqueada viola o contrato simplificado deste exemplo."
                 },
                 {
                   "line": 9,
@@ -2153,7 +2226,8 @@
                   "line": 12,
                   "title": "Cumprir contrato",
                   "state": "retorno = 10",
-                  "explanation": "O retorno continua válido."
+                  "explanation": "O retorno continua válido.",
+                  "tip": "O subtipo compatível mantém as garantias do tipo-base."
                 },
                 {
                   "line": 15,
@@ -2171,7 +2245,8 @@
                   "line": 16,
                   "title": "Imprimir consulta",
                   "state": "saída: 100",
-                  "explanation": "Modelagem evita prometer operação indisponível."
+                  "explanation": "Modelagem evita prometer operação indisponível.",
+                  "tip": "Separar contratos evita obrigar uma conta de consulta a oferecer saque."
                 }
               ],
               "integrate_code": true
@@ -2189,7 +2264,8 @@
                   "line": 4,
                   "title": "Antes: criar dispositivo",
                   "state": "dispositivo = Multifuncional",
-                  "explanation": "A interface mistura impressão e digitalização."
+                  "explanation": "A interface mistura impressão e digitalização.",
+                  "tip": "ISP: clientes não devem depender de operações que não utilizam."
                 },
                 {
                   "line": 5,
@@ -2207,7 +2283,8 @@
                   "line": 6,
                   "title": "Solicitar digitalização",
                   "state": "NotImplementedError",
-                  "explanation": "O dispositivo não possui scanner, embora anuncie a operação."
+                  "explanation": "O dispositivo não possui scanner, embora anuncie a operação.",
+                  "tip": "Um método que sempre falha denuncia contrato inadequado para este cliente."
                 },
                 {
                   "line": 7,
@@ -2219,7 +2296,8 @@
                   "line": 14,
                   "title": "Depois: fornecer impressora",
                   "state": "impressora = Impressora",
-                  "explanation": "O consumidor de impressão só depende da capacidade que usa."
+                  "explanation": "O consumidor de impressão só depende da capacidade que usa.",
+                  "tip": "Interfaces por capacidade reduzem dependências desnecessárias."
                 },
                 {
                   "line": 13,
@@ -2243,7 +2321,8 @@
                   "line": 15,
                   "title": "Usar capacidade separada",
                   "state": "Scanner().digitalizar()",
-                  "explanation": "Quem precisa digitalizar usa outro contrato."
+                  "explanation": "Quem precisa digitalizar usa outro contrato.",
+                  "tip": "Um cliente de digitalização pode usar seu próprio contrato."
                 },
                 {
                   "line": 12,
@@ -2255,7 +2334,8 @@
                   "line": 15,
                   "title": "Exibir resultado",
                   "state": "saída: digitalizado",
-                  "explanation": "As capacidades podem ser combinadas quando necessárias."
+                  "explanation": "As capacidades podem ser combinadas quando necessárias.",
+                  "tip": "ISP não exige uma interface por método: agrupe operações coesas."
                 }
               ],
               "integrate_code": true
@@ -2273,13 +2353,15 @@
                   "line": 5,
                   "title": "Antes: chamar política",
                   "state": "mensagem = 'feito'",
-                  "explanation": "A política precisa enviar uma notificação."
+                  "explanation": "A política precisa enviar uma notificação.",
+                  "tip": "DIP: políticas de alto nível e detalhes dependem de abstrações adequadas."
                 },
                 {
                   "line": 4,
                   "title": "Criar detalhe concreto",
                   "state": "Email().enviar('feito')",
-                  "explanation": "A política depende diretamente da implementação Email."
+                  "explanation": "A política depende diretamente da implementação Email.",
+                  "tip": "Instanciar Email diretamente acopla a política ao detalhe."
                 },
                 {
                   "line": 2,
@@ -2297,13 +2379,15 @@
                   "line": 14,
                   "title": "Depois: fornecer colaborador",
                   "state": "notificador = Email()\ncontrato = Notificador",
-                  "explanation": "O Protocol expressa a abstração de envio para tipagem estrutural."
+                  "explanation": "O Protocol expressa a abstração de envio para tipagem estrutural.",
+                  "tip": "Protocol expressa um contrato estrutural em Python."
                 },
                 {
                   "line": 13,
                   "title": "Delegar ao contrato",
                   "state": "notificador.enviar('feito')",
-                  "explanation": "A política não instancia um detalhe."
+                  "explanation": "A política não instancia um detalhe.",
+                  "tip": "O colaborador chega de fora; a política usa a operação contratada."
                 },
                 {
                   "line": 2,
@@ -2321,7 +2405,8 @@
                   "line": 15,
                   "title": "Fornecer outra implementação",
                   "state": "notificador = Mensagem()",
-                  "explanation": "A injeção é a técnica usada para fornecer o colaborador."
+                  "explanation": "A injeção é a técnica usada para fornecer o colaborador.",
+                  "tip": "Injeção fornece o objeto; DIP orienta a direção das dependências."
                 },
                 {
                   "line": 13,
@@ -2339,7 +2424,8 @@
                   "line": 15,
                   "title": "Imprimir",
                   "state": "saída: mensagem: feito",
-                  "explanation": "DIP orienta dependências; injeção de dependência apenas fornece o objeto."
+                  "explanation": "DIP orienta dependências; injeção de dependência apenas fornece o objeto.",
+                  "tip": "Trocar o canal sem editar a política mostra o benefício da inversão."
                 }
               ],
               "integrate_code": true

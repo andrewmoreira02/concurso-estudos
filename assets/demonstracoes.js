@@ -1,4 +1,4 @@
-/* Demonstrações didáticas: reprodução automática somente enquanto visíveis.
+/* Demonstrações didáticas: reprodução iniciada exclusivamente pelo estudante, somente enquanto visíveis.
  * Não executa código do estudante nem altera progresso. */
 (() => {
   "use strict";
@@ -102,7 +102,17 @@
     const progresso = demonstracao.querySelector("[data-demo-progress]");
     const status = demonstracao.querySelector("[data-demo-status]");
     const botaoPausa = controles.querySelector('[data-demo-action="pause"]');
-    let etapaAtual = 0, visivel = false, pausado = movimentoReduzido.matches, temporizador = null, velocidade = 1;
+    let etapaAtual = 0, visivel = false, pausado = true, temporizador = null, velocidade = 1;
+    const alternarDicas = demonstracao.querySelector("[data-demo-tip-toggle]");
+    if (alternarDicas) {
+      alternarDicas.hidden = false;
+      alternarDicas.addEventListener("click", () => {
+        const mostrar = alternarDicas.getAttribute("aria-pressed") !== "true";
+        alternarDicas.setAttribute("aria-pressed", String(mostrar));
+        alternarDicas.textContent = mostrar ? "Ocultar dicas" : "Mostrar dicas";
+        demonstracao.querySelectorAll("[data-demo-tip]").forEach(dica => { dica.hidden = !mostrar; });
+      });
+    }
     const codigo = demonstracao.querySelector(":scope > pre > code");
     let linhas = [];
     const telaPequena = window.matchMedia("(max-width: 600px)");
@@ -154,7 +164,7 @@
         pausado = true;
         etapaAtual = Math.max(0, Math.min(etapas.length - 1, etapaAtual + (acao === "next" ? 1 : -1)));
       } else if (acao === "pause") pausado = !pausado;
-      else if (acao === "restart") { etapaAtual = 0; pausado = movimentoReduzido.matches; }
+      else if (acao === "restart") { etapaAtual = 0; pausado = true; }
       else if (acao === "finish") { etapaAtual = etapas.length - 1; pausado = true; }
       renderizar(); anunciar(); programar();
     });
@@ -163,7 +173,9 @@
     renderizar();
     if ("IntersectionObserver" in window) {
       const observador = new IntersectionObserver(entradas => {
+        const estavaVisivel = visivel;
         visivel = entradas.some(entrada => entrada.isIntersecting && entrada.intersectionRatio >= .1);
+        if (estavaVisivel && !visivel) { pausado = true; renderizar(); }
         demonstracao.dataset.demoInView = String(visivel);
         programar();
       }, {threshold: [0, .1]});
@@ -172,7 +184,7 @@
     } else {
       pausado = true; visivel = true; renderizar();
     }
-    document.addEventListener("visibilitychange", programar);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { pausado = true; renderizar(); } programar(); });
     movimentoReduzido.addEventListener?.("change", evento => {
       if (evento.matches) { pausado = true; renderizar(); programar(); }
     });

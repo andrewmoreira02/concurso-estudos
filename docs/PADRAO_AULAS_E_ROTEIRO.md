@@ -139,3 +139,10 @@ O hero de aula usa o fundo sólido #12344a, texto branco, borda #527b88 e raio d
 
 ### Regressão visual complementar (07/12/2026)
 Verificar limites reais de cada texto SVG, inclusive em imagens externas, e estados extremos de simuladores; avaliar contraste inconclusivo com evidência individual, sem desativar o axe. Capturas de página preservam toda a interface; somente recortes de componentes podem isolar overlays externos temporariamente, restaurando-os ao final. Não confundir recorte isolado com a interface publicada, nem resultado automatizado com certificação WCAG.
+
+
+## Reprodução de exemplos e dicas contextuais
+
+**Reprodução e dicas — padrão obrigatório:** todas as demonstrações começam pausadas, inclusive ao reiniciar; só Reproduzir inicia a sequência, mesmo após rolagem/retorno à aba. Sair da região de execução ou ocultar a aba pausa sem retomada automática. Próxima/Anterior e Resultado final não iniciam reprodução. Cada etapa possui explicação obrigatória (`explanation`) e pode conter dica complementar específica (`tip`, texto não vazio); incluir dicas nos pontos conceituais, cálculos, erros comuns e conclusão. Exibir dicas em fluxo normal, sem sobrepor código nem exigir hover; botão Mostrar/Ocultar dicas acessível, sem ocultar explicação e sem alterar progresso. O gerador escapa todo texto. Fallback sem JavaScript mostra roteiro e dicas. Proibido criar motores exclusivos por aula; comportamento central em `assets/demonstracoes.js`, estilo em `assets/demonstracoes.css`, contrato em `scripts/componentes-conteudo.mjs`. Toda aula nova usa esse padrão. Regerar e testar materiais derivados após alteração comum.
+
+Aplicar também a qualquer novo simulador com sequência temporal; fornecer comando explícito e não iniciar/reiniciar automaticamente. Preservar programa completo e largura mobile do padrão diário.

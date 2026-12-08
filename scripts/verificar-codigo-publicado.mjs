@@ -57,7 +57,8 @@ try{
         assert.ok(await demo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.length>1&&linhas.every(linha=>getComputedStyle(linha).display!=='none')));
       }
       await demo.locator('[data-demo-action="restart"]').click();
-      await demo.locator('[data-demo-action="pause"]').click();
+      assert.equal(await demo.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
+      assert.ok(await demo.locator('[data-demo-tip]').count()>0,'Dicas específicas ausentes');
       if(poco||width===1280){
         await demo.screenshot({path:nome+'-inicio.png',scale:'css'});
         const quantidade=await demo.locator('.ce-demo-steps > li').count();

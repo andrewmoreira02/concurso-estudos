@@ -87,3 +87,9 @@
   .ce-demo[data-ce-debugger] .ce-debug-cells { gap: .25rem; }
   .ce-demo[data-ce-debugger] .ce-debug-cell { min-width: 1.7rem; padding: .15rem .3rem; gap: .05rem; font-size: .85rem; }
 }
+
+/* Dicas em fluxo normal: sem sobreposição, sem depender de hover. */
+.ce-demo .ce-demo-tip-toggle { margin: .35rem 0 0; min-height: 44px; padding: .3rem .55rem; color: #c5ebf4; background: transparent; border: 1px solid #578098; border-radius: 7px; font: inherit; font-size: .88rem; cursor: pointer; }
+.ce-demo .ce-demo-tip-toggle:focus-visible { outline: 3px solid #7bd9e5; outline-offset: 2px; }
+.ce-lesson-page .ce-demo .ce-demo-tip { color: #f9e6b7; border-inline-start: 3px solid #d6ae63; padding: .25rem .55rem; margin: .35rem 0; background: #29251e; font-size: .9rem; line-height: 1.5; }
+.ce-demo .ce-demo-tip strong { color: #ffe1a0; }
