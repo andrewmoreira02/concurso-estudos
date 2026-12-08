@@ -70,7 +70,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#imaNextLink')?.getAttribute('href')?.includes('u=ima-alg-2-1'),{timeout:5000});
  assert.deepEqual(errors,[],'Erros JS: '+errors.join(' | '));
  // Regressões negativas: substituir somente a primeira referência na resposta simulada do catálogo.
- for(const invalidId of ['ti-bigo-08','__questao_inexistente__','__questao_inelegivel__']){
+ for(const invalidId of ['ti-bigo-08','fixture-questao-inexistente','fixture-questao-inelegivel']){
   const negative=await browser.newContext({viewport:{width:390,height:850},isMobile:true,hasTouch:true});
   try{
    await negative.addInitScript(id=>{const original=window.fetch.bind(window);window.fetch=async(input,init)=>{
@@ -80,7 +80,7 @@ try{
      const data=await response.json();data.units[0].question_ids[0]=id;
      return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json'}});
     }
-    if(id==='__questao_inelegivel__'&&url.endsWith('dados/questoes.json')){
+    if(id==='fixture-questao-inelegivel'&&url.endsWith('dados/questoes.json')){
      const data=await response.json(),q=data.questions.find(q=>q.id==='ti-bigo-08-v2');
      data.questions.push({...q,id,exams:['casan']});
      return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json'}});
