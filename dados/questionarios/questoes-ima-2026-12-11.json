@@ -149,6 +149,150 @@
         "d": "Não verifica execução integrada."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d11-ti-php-oo-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d11-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Duas classes PHP geram formatos diferentes e ambas implementam Exportador. Um consumidor depende desse contrato. Qual interpretação?",
+      "options": {
+        "a": "Trait é obrigatória para toda interface.",
+        "b": "implements cria múltipla herança de classes.",
+        "c": "Interface executa toda implementação concreta por definição.",
+        "d": "Polimorfismo por interface; o consumidor pode usar implementações diferentes.",
+        "e": "private torna método acessível a qualquer consumidor."
+      },
+      "correct": "d",
+      "explanation": "A interface permite dependência do contrato e substituição de implementações compatíveis.",
+      "distractors": {
+        "a": "Traits são mecanismo distinto de reuso.",
+        "b": "PHP permite uma classe-base, várias interfaces.",
+        "c": "Define contrato.",
+        "e": "Restringe acesso à classe."
+      }
+    },
+    {
+      "id": "ima-d11-ti-blade-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d11-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um template Blade deve exibir texto enviado pelo cidadão em contexto HTML, sem interpretá-lo como marcação. Qual escolha usual?",
+      "options": {
+        "a": "Usar {!! $texto !!} indiscriminadamente.",
+        "b": "Desativar escaping global.",
+        "c": "Executar o texto como PHP.",
+        "d": "Autenticar o usuário e dispensar escaping.",
+        "e": "Usar {{ $texto }} e aplicar tratamento adequado ao contexto."
+      },
+      "correct": "e",
+      "explanation": "Blade escapa a saída nessa sintaxe; outros contextos exigem controles próprios.",
+      "distractors": {
+        "a": "Produz saída não escapada.",
+        "b": "Aumenta exposição a XSS.",
+        "c": "Interpretação indevida de entrada.",
+        "d": "Autenticação não impede conteúdo malicioso."
+      }
+    },
+    {
+      "id": "ima-d11-ti-migration-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d11-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma migration Laravel já foi criada e precisa ser aplicada ao banco de teste configurado. Qual comando?",
+      "options": {
+        "a": "php artisan migrate.",
+        "b": "composer update.",
+        "c": "php artisan make:migration.",
+        "d": "php artisan make:model.",
+        "e": "docker push."
+      },
+      "correct": "a",
+      "explanation": "migrate executa migrations pendentes; use ambiente correto.",
+      "distractors": {
+        "b": "Resolve dependências.",
+        "c": "Cria arquivo, não aplica automaticamente.",
+        "d": "Cria classe de modelo.",
+        "e": "Publica imagem."
+      }
+    },
+    {
+      "id": "ima-d11-ti-relation-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d11-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma licença tem vários itens; cada item pertence a uma licença. Qual associação Eloquent é coerente?",
+      "options": {
+        "a": "Licenca belongsTo cada item.",
+        "b": "Licenca hasMany Itens; Item belongsTo Licenca.",
+        "c": "Ambas necessariamente hasOne.",
+        "d": "Eager loading transforma 1:N em 1:1.",
+        "e": "Migration substitui a definição da relação no modelo."
+      },
+      "correct": "b",
+      "explanation": "hasMany representa coleção; belongsTo é relação inversa.",
+      "distractors": {
+        "a": "Inverte a cardinalidade.",
+        "c": "Não representa coleção.",
+        "d": "Não muda cardinalidade.",
+        "e": "Esquema e relação ORM são complementares."
+      }
+    },
+    {
+      "id": "ima-d11-ti-pest-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d11-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual distinção entre PHPUnit e Pest é correta?",
+      "options": {
+        "a": "Pest é ORM do Laravel.",
+        "b": "PHPUnit é gerenciador de dependências.",
+        "c": "PHPUnit oferece framework de testes e asserções; Pest fornece sintaxe sobre PHPUnit.",
+        "d": "Pest substitui toda necessidade de testes de integração.",
+        "e": "PHPUnit só testa código em produção."
+      },
+      "correct": "c",
+      "explanation": "Pest utiliza PHPUnit como base e oferece uma forma expressiva de escrever testes.",
+      "distractors": {
+        "a": "ORM é Eloquent.",
+        "b": "Composer tem essa função.",
+        "d": "Sintaxe não elimina tipos de teste.",
+        "e": "Deve usar ambientes isolados."
+      }
+    },
+    {
+      "id": "ima-d11-ti-assertions-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d11-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em PHPUnit, assertSame(5, '5') deve passar?",
+      "options": {
+        "a": "Sim, sempre compara apenas texto.",
+        "b": "Sim, assertSame equivale a == em PHP.",
+        "c": "Não é possível testar valores escalares.",
+        "d": "Não; assertSame exige mesmo tipo e valor.",
+        "e": "Depende apenas do Composer lockfile."
+      },
+      "correct": "d",
+      "explanation": "Inteiro e string têm tipos distintos, mesmo se comparáveis por coerção.",
+      "distractors": {
+        "a": "assertSame é estrita.",
+        "b": "Compara identidade/igualdade estrita conforme tipo.",
+        "c": "É possível.",
+        "e": "Não é sua finalidade."
+      }
     }
   ]
 }

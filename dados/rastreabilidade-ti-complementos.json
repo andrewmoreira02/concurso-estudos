@@ -6,7 +6,11 @@
     "official": "https://concursos.furb.br/informacoes/584",
     "reference": "Anexo V, página 60; Errata 01",
     "issue": "https://github.com/andrewmoreira02/concurso-estudos/issues/7",
-    "branch_commit": "d5eecff3bd82ed17e474d1577e47077b98a23d13"
+    "branch_commit": "d5eecff3bd82ed17e474d1577e47077b98a23d13",
+    "branch_commits": [
+      "d5eecff3bd82ed17e474d1577e47077b98a23d13",
+      "2bdd13d68b5cf9406c576f13d3dfc3e3d7b5af42"
+    ]
   },
   "summary": [
     {
@@ -38,6 +42,36 @@
       "old": 8,
       "new": 15,
       "added": 7
+    },
+    {
+      "id": "ima-2026-12-07",
+      "old": 12,
+      "new": 19,
+      "added": 7
+    },
+    {
+      "id": "ima-2026-12-08",
+      "old": 8,
+      "new": 16,
+      "added": 8
+    },
+    {
+      "id": "ima-2026-12-09",
+      "old": 8,
+      "new": 13,
+      "added": 5
+    },
+    {
+      "id": "ima-2026-12-10",
+      "old": 8,
+      "new": 13,
+      "added": 5
+    },
+    {
+      "id": "ima-2026-12-11",
+      "old": 8,
+      "new": 14,
+      "added": 6
     }
   ],
   "objectives": [
@@ -766,6 +800,440 @@
       "question_href": "aulas/questoes-ima-2026-12-16.html",
       "answer": "tcpdump usa filtro de captura BPF; Wireshark pode aplicar filtro de exibição com sintaxe própria.",
       "evidence": "O primeiro seleciona antes de gravar; o segundo seleciona dados já capturados.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d07-ti-routing-v1",
+      "objective": "Qual associação é correta entre OSPF, RIP e rota estática?",
+      "lesson_id": "ima-2026-12-07",
+      "anchors": [
+        "aulas/ima-2026-12-07.html#d07-2-1"
+      ],
+      "question_id": "ima-d07-ti-routing-v1",
+      "question_href": "aulas/questoes-ima-2026-12-07.html",
+      "answer": "OSPF usa estado de enlace; RIP, vetor de distância; rota estática é configurada.",
+      "evidence": "OSPF dissemina informações de estado de enlace; RIP usa distância por saltos; estática não depende de aprendizado dinâmico.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d07-ti-dns-records-v1",
+      "objective": "Um domínio precisa indicar servidor de correio e endereço IPv6 de seu portal. Quais tipos DNS atendem, respectivamente?",
+      "lesson_id": "ima-2026-12-07",
+      "anchors": [
+        "aulas/ima-2026-12-07.html#d07-2-3"
+      ],
+      "question_id": "ima-d07-ti-dns-records-v1",
+      "question_href": "aulas/questoes-ima-2026-12-07.html",
+      "answer": "MX e AAAA.",
+      "evidence": "MX identifica servidor de correio; AAAA representa endereço IPv6.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d07-ti-dns-role-v1",
+      "objective": "Um cliente pede resolução a um servidor que consulta outros servidores e guarda a resposta. Outro responde pelos registros da própria zona. Quais papéis?",
+      "lesson_id": "ima-2026-12-07",
+      "anchors": [
+        "aulas/ima-2026-12-07.html#d07-2-3"
+      ],
+      "question_id": "ima-d07-ti-dns-role-v1",
+      "question_href": "aulas/questoes-ima-2026-12-07.html",
+      "answer": "Resolvedor recursivo e servidor autoritativo.",
+      "evidence": "O primeiro busca e mantém cache; o segundo responde com autoridade pela zona.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d07-ti-dhcp-dora-v1",
+      "objective": "Qual sequência representa a concessão inicial típica de DHCPv4?",
+      "lesson_id": "ima-2026-12-07",
+      "anchors": [
+        "aulas/ima-2026-12-07.html#d07-2-3"
+      ],
+      "question_id": "ima-d07-ti-dhcp-dora-v1",
+      "question_href": "aulas/questoes-ima-2026-12-07.html",
+      "answer": "Discover, Offer, Request, ACK.",
+      "evidence": "Cliente descobre, servidor oferece, cliente solicita e servidor confirma.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d07-ti-dhcp-relay-v1",
+      "objective": "Servidor DHCP está em outra sub-rede e o roteador não encaminha broadcast DHCP diretamente. Qual recurso permite obter concessões do servidor remoto?",
+      "lesson_id": "ima-2026-12-07",
+      "anchors": [
+        "aulas/ima-2026-12-07.html#d07-2-3"
+      ],
+      "question_id": "ima-d07-ti-dhcp-relay-v1",
+      "question_href": "aulas/questoes-ima-2026-12-07.html",
+      "answer": "DHCP relay.",
+      "evidence": "O relay encaminha mensagens DHCP entre redes conforme configuração.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d07-ti-ipv6-v1",
+      "objective": "Qual afirmação sobre IPv6 é correta?",
+      "lesson_id": "ima-2026-12-07",
+      "anchors": [
+        "aulas/ima-2026-12-07.html#d07-1-2"
+      ],
+      "question_id": "ima-d07-ti-ipv6-v1",
+      "question_href": "aulas/questoes-ima-2026-12-07.html",
+      "answer": "Usa 128 bits; Neighbor Discovery utiliza ICMPv6 e não há broadcast IPv6.",
+      "evidence": "IPv6 usa endereçamento de 128 bits e descoberta de vizinhos por ICMPv6.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d07-ti-udp-v1",
+      "objective": "Uma aplicação transmite datagramas e implementa retransmissão própria, sem exigir fluxo ordenado do transporte. Qual escolha e motivo são coerentes?",
+      "lesson_id": "ima-2026-12-07",
+      "anchors": [
+        "aulas/ima-2026-12-07.html#d07-1-1"
+      ],
+      "question_id": "ima-d07-ti-udp-v1",
+      "question_href": "aulas/questoes-ima-2026-12-07.html",
+      "answer": "UDP; não garante entrega ou ordem, mas preserva datagramas.",
+      "evidence": "A aplicação pode acrescentar confiabilidade ao UDP.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-governance-v1",
+      "objective": "O órgão prioriza redução do prazo de análise ambiental. Qual indicador avalia mais diretamente alinhamento estratégico de TI?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-1-2"
+      ],
+      "question_id": "ima-d08-ti-governance-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "Prazo de ponta a ponta, associado à qualidade e aos riscos do serviço.",
+      "evidence": "Alinhamento conecta recursos e serviços ao objetivo institucional; quantidade de servidores é meio.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-svs-v1",
+      "objective": "Qual conjunto corresponde aos cinco componentes do Service Value System do ITIL 4?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-1-2"
+      ],
+      "question_id": "ima-d08-ti-svs-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "Princípios orientadores, governança, cadeia de valor, práticas e melhoria contínua.",
+      "evidence": "São os cinco componentes do SVS; dimensões são perspectivas transversais.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-dimensions-v1",
+      "objective": "Qual associação identifica corretamente as quatro dimensões do ITIL 4?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-1-2"
+      ],
+      "question_id": "ima-d08-ti-dimensions-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "Organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos.",
+      "evidence": "As quatro perspectivas devem ser consideradas no desenho e gestão de serviços.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-valuechain-v1",
+      "objective": "Uma equipe combina Engajar, Desenhar e Transicionar, Obter/Construir e Entregar/Suportar para atender demanda. Qual afirmação é correta?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-1-2"
+      ],
+      "question_id": "ima-d08-ti-valuechain-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "É um fluxo de valor possível; as atividades podem ser combinadas e repetidas.",
+      "evidence": "A cadeia não é uma sequência fixa para todos os serviços.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-change-v1",
+      "objective": "Atualização repetitiva, documentada, de baixo risco e pré-autorizada é classificada como qual mudança?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-2-2"
+      ],
+      "question_id": "ima-d08-ti-change-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "Mudança padrão.",
+      "evidence": "Mudanças padrão usam procedimento e autorização prévia; normais exigem avaliação apropriada.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-emergency-v1",
+      "objective": "Uma vulnerabilidade crítica exige correção imediata. A equipe deve usar qual tratamento?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-2-2"
+      ],
+      "question_id": "ima-d08-ti-emergency-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "Mudança emergencial, com avaliação e autorização aceleradas, registro e revisão.",
+      "evidence": "Urgência altera o processo, mas não elimina controle de risco.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-ola-v1",
+      "objective": "Cliente e provedor acordam meta de disponibilidade; equipes internas acordam prazo de encaminhamento para sustentar a meta. Quais instrumentos?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-2-2"
+      ],
+      "question_id": "ima-d08-ti-ola-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "SLA e OLA, respectivamente.",
+      "evidence": "SLA é acordo de nível com cliente; OLA apoia operação interna.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d08-ti-desk-v1",
+      "objective": "Usuário solicita acesso padrão e comunica falha de login. Qual função do Service Desk?",
+      "lesson_id": "ima-2026-12-08",
+      "anchors": [
+        "aulas/ima-2026-12-08.html#d08-2-1"
+      ],
+      "question_id": "ima-d08-ti-desk-v1",
+      "question_href": "aulas/questoes-ima-2026-12-08.html",
+      "answer": "Registrar, comunicar, atender ou encaminhar a requisição e o incidente.",
+      "evidence": "É ponto de contato; pode escalonar para especialistas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d09-ti-checked-v1",
+      "objective": "Um método usa operação que declara IOException e não a captura. O que precisa fazer para compilar, em situação comum?",
+      "lesson_id": "ima-2026-12-09",
+      "anchors": [
+        "aulas/ima-2026-12-09.html#d09-1-1"
+      ],
+      "question_id": "ima-d09-ti-checked-v1",
+      "question_href": "aulas/questoes-ima-2026-12-09.html",
+      "answer": "Declarar a exceção compatível em throws ou capturá-la.",
+      "evidence": "IOException é checked exception; compilador exige tratamento ou propagação declarada.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d09-ti-j11-v1",
+      "objective": "Em Java 11, qual resultado de \"   \".isBlank() e \"ab\".repeat(3), respectivamente?",
+      "lesson_id": "ima-2026-12-09",
+      "anchors": [
+        "aulas/ima-2026-12-09.html#d09-1-1"
+      ],
+      "question_id": "ima-d09-ti-j11-v1",
+      "question_href": "aulas/questoes-ima-2026-12-09.html",
+      "answer": "true e \"ababab\".",
+      "evidence": "isBlank verifica vazio ou espaços em branco; repeat concatena três repetições.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d09-ti-collection-v1",
+      "objective": "Qual opção representa adequadamente lista, conjunto e mapa no Java?",
+      "lesson_id": "ima-2026-12-09",
+      "anchors": [
+        "aulas/ima-2026-12-09.html#d09-1-2"
+      ],
+      "question_id": "ima-d09-ti-collection-v1",
+      "question_href": "aulas/questoes-ima-2026-12-09.html",
+      "answer": "List preserva sequência; Set evita duplicatas; Map relaciona chaves a valores.",
+      "evidence": "Cada abstração tem contrato próprio; implementação determina detalhes de ordem e custo.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d09-ti-executor-v1",
+      "objective": "Um ExecutorService recebe tarefa por submit; o chamador precisa obter seu resultado. Qual afirmação é correta?",
+      "lesson_id": "ima-2026-12-09",
+      "anchors": [
+        "aulas/ima-2026-12-09.html#d09-2-2"
+      ],
+      "question_id": "ima-d09-ti-executor-v1",
+      "question_href": "aulas/questoes-ima-2026-12-09.html",
+      "answer": "Future.get pode bloquear e propagar ExecutionException; shutdown impede novas submissões.",
+      "evidence": "submit fornece Future; shutdown ordenado permite concluir tarefas aceitas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d09-ti-stream-v1",
+      "objective": "Uma Stream possui filter e map, mas nenhuma operação terminal é chamada. Qual comportamento é esperado?",
+      "lesson_id": "ima-2026-12-09",
+      "anchors": [
+        "aulas/ima-2026-12-09.html#d09-2-1"
+      ],
+      "question_id": "ima-d09-ti-stream-v1",
+      "question_href": "aulas/questoes-ima-2026-12-09.html",
+      "answer": "Operações intermediárias são preguiçosas; o processamento normalmente não ocorre.",
+      "evidence": "Streams executam pipeline quando terminal solicita resultados.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d10-ti-classstate-v1",
+      "objective": "Uma classe declara itens=[] no corpo da classe. Duas instâncias não redefinem itens; a.itens.append(1) é executado. O que b.itens contém?",
+      "lesson_id": "ima-2026-12-10",
+      "anchors": [
+        "aulas/ima-2026-12-10.html#d10-1-1"
+      ],
+      "question_id": "ima-d10-ti-classstate-v1",
+      "question_href": "aulas/questoes-ima-2026-12-10.html",
+      "answer": "[1], pois ambas acessam a lista de classe compartilhada.",
+      "evidence": "append altera o objeto compartilhado; para estado separado, inicialize self.itens em __init__.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d10-ti-duck-v1",
+      "objective": "Função chama exportador.gerar(dados) e aceita objetos de classes diferentes que implementam o método, sem exigir herança comum. Qual conceito?",
+      "lesson_id": "ima-2026-12-10",
+      "anchors": [
+        "aulas/ima-2026-12-10.html#d10-1-1"
+      ],
+      "question_id": "ima-d10-ti-duck-v1",
+      "question_href": "aulas/questoes-ima-2026-12-10.html",
+      "answer": "Duck typing.",
+      "evidence": "Compatibilidade decorre de comportamento oferecido.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d10-ti-python-structures-v1",
+      "objective": "Qual escolha atende armazenamento de identificadores únicos e mapeamento de identificadores para estados, respectivamente?",
+      "lesson_id": "ima-2026-12-10",
+      "anchors": [
+        "aulas/ima-2026-12-10.html#d10-1-1"
+      ],
+      "question_id": "ima-d10-ti-python-structures-v1",
+      "question_href": "aulas/questoes-ima-2026-12-10.html",
+      "answer": "set e dict.",
+      "evidence": "set mantém membros distintos; dict associa chaves hashable a valores.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d10-ti-closure-v1",
+      "objective": "As funções f são criadas com lambda: i dentro de um laço de i=0 a 2 no mesmo escopo; chamadas apenas após o laço. Qual comportamento típico?",
+      "lesson_id": "ima-2026-12-10",
+      "anchors": [
+        "aulas/ima-2026-12-10.html#d10-2-2"
+      ],
+      "question_id": "ima-d10-ti-closure-v1",
+      "question_href": "aulas/questoes-ima-2026-12-10.html",
+      "answer": "Leem o vínculo final de i, resultando em 2; parâmetro padrão pode capturar cada valor.",
+      "evidence": "Closures capturam vínculos; lambda i=i: i avalia o padrão na criação.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d10-ti-comprehension-v1",
+      "objective": "Qual lista resulta de [n*n for n in range(5) if n%2==0]?",
+      "lesson_id": "ima-2026-12-10",
+      "anchors": [
+        "aulas/ima-2026-12-10.html#d10-1-2"
+      ],
+      "question_id": "ima-d10-ti-comprehension-v1",
+      "question_href": "aulas/questoes-ima-2026-12-10.html",
+      "answer": "[0, 4, 16].",
+      "evidence": "range(5) produz 0 a 4; filtro mantém 0,2,4 e expressão calcula quadrados.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d11-ti-php-oo-v1",
+      "objective": "Duas classes PHP geram formatos diferentes e ambas implementam Exportador. Um consumidor depende desse contrato. Qual interpretação?",
+      "lesson_id": "ima-2026-12-11",
+      "anchors": [
+        "aulas/ima-2026-12-11.html#d11-1-1"
+      ],
+      "question_id": "ima-d11-ti-php-oo-v1",
+      "question_href": "aulas/questoes-ima-2026-12-11.html",
+      "answer": "Polimorfismo por interface; o consumidor pode usar implementações diferentes.",
+      "evidence": "A interface permite dependência do contrato e substituição de implementações compatíveis.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d11-ti-blade-v1",
+      "objective": "Um template Blade deve exibir texto enviado pelo cidadão em contexto HTML, sem interpretá-lo como marcação. Qual escolha usual?",
+      "lesson_id": "ima-2026-12-11",
+      "anchors": [
+        "aulas/ima-2026-12-11.html#d11-1-2"
+      ],
+      "question_id": "ima-d11-ti-blade-v1",
+      "question_href": "aulas/questoes-ima-2026-12-11.html",
+      "answer": "Usar {{ $texto }} e aplicar tratamento adequado ao contexto.",
+      "evidence": "Blade escapa a saída nessa sintaxe; outros contextos exigem controles próprios.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d11-ti-migration-v1",
+      "objective": "Uma migration Laravel já foi criada e precisa ser aplicada ao banco de teste configurado. Qual comando?",
+      "lesson_id": "ima-2026-12-11",
+      "anchors": [
+        "aulas/ima-2026-12-11.html#d11-2-1"
+      ],
+      "question_id": "ima-d11-ti-migration-v1",
+      "question_href": "aulas/questoes-ima-2026-12-11.html",
+      "answer": "php artisan migrate.",
+      "evidence": "migrate executa migrations pendentes; use ambiente correto.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d11-ti-relation-v1",
+      "objective": "Uma licença tem vários itens; cada item pertence a uma licença. Qual associação Eloquent é coerente?",
+      "lesson_id": "ima-2026-12-11",
+      "anchors": [
+        "aulas/ima-2026-12-11.html#d11-2-1"
+      ],
+      "question_id": "ima-d11-ti-relation-v1",
+      "question_href": "aulas/questoes-ima-2026-12-11.html",
+      "answer": "Licenca hasMany Itens; Item belongsTo Licenca.",
+      "evidence": "hasMany representa coleção; belongsTo é relação inversa.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d11-ti-pest-v1",
+      "objective": "Qual distinção entre PHPUnit e Pest é correta?",
+      "lesson_id": "ima-2026-12-11",
+      "anchors": [
+        "aulas/ima-2026-12-11.html#d11-2-2"
+      ],
+      "question_id": "ima-d11-ti-pest-v1",
+      "question_href": "aulas/questoes-ima-2026-12-11.html",
+      "answer": "PHPUnit oferece framework de testes e asserções; Pest fornece sintaxe sobre PHPUnit.",
+      "evidence": "Pest utiliza PHPUnit como base e oferece uma forma expressiva de escrever testes.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d11-ti-assertions-v1",
+      "objective": "Em PHPUnit, assertSame(5, '5') deve passar?",
+      "lesson_id": "ima-2026-12-11",
+      "anchors": [
+        "aulas/ima-2026-12-11.html#d11-2-2"
+      ],
+      "question_id": "ima-d11-ti-assertions-v1",
+      "question_href": "aulas/questoes-ima-2026-12-11.html",
+      "answer": "Não; assertSame exige mesmo tipo e valor.",
+      "evidence": "Inteiro e string têm tipos distintos, mesmo se comparáveis por coerção.",
       "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
       "origin": "autoral"
     }

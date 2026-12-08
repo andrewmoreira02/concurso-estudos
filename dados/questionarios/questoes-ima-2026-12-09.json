@@ -181,6 +181,126 @@
         "c": "Volatile facilita visibilidade.",
         "d": "Atrasar não garante atomicidade."
       }
+    },
+    {
+      "id": "ima-d09-ti-checked-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um método usa operação que declara IOException e não a captura. O que precisa fazer para compilar, em situação comum?",
+      "options": {
+        "a": "Ignorar porque toda exceção é unchecked.",
+        "b": "Usar volatile para a exceção.",
+        "c": "Converter a referência para Object.",
+        "d": "Declarar a exceção compatível em throws ou capturá-la.",
+        "e": "Declarar método synchronized."
+      },
+      "correct": "d",
+      "explanation": "IOException é checked exception; compilador exige tratamento ou propagação declarada.",
+      "distractors": {
+        "a": "IOException é verificada.",
+        "b": "Volatile trata visibilidade.",
+        "c": "Não resolve regra de exceções.",
+        "e": "Não altera verificação de exceções."
+      }
+    },
+    {
+      "id": "ima-d09-ti-j11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em Java 11, qual resultado de \"   \".isBlank() e \"ab\".repeat(3), respectivamente?",
+      "options": {
+        "a": "false e \"ab3\".",
+        "b": "true e \"aaa\".",
+        "c": "false e \"ababab\".",
+        "d": "Erro porque ambos surgiram no Java 17.",
+        "e": "true e \"ababab\"."
+      },
+      "correct": "e",
+      "explanation": "isBlank verifica vazio ou espaços em branco; repeat concatena três repetições.",
+      "distractors": {
+        "a": "isBlank é true e repeat repete o conteúdo.",
+        "b": "A string inteira é repetida.",
+        "c": "Espaços são considerados blank.",
+        "d": "As APIs estão presentes no Java 11."
+      }
+    },
+    {
+      "id": "ima-d09-ti-collection-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual opção representa adequadamente lista, conjunto e mapa no Java?",
+      "options": {
+        "a": "List preserva sequência; Set evita duplicatas; Map relaciona chaves a valores.",
+        "b": "HashSet garante ordem de inserção.",
+        "c": "Map aceita chaves duplicadas sem substituir ou distinguir valores.",
+        "d": "List.of aceita null e add livremente.",
+        "e": "List<String> é subtipo de List<Object>."
+      },
+      "correct": "a",
+      "explanation": "Cada abstração tem contrato próprio; implementação determina detalhes de ordem e custo.",
+      "distractors": {
+        "b": "HashSet não garante ordem.",
+        "c": "Cada chave associa-se a um valor.",
+        "d": "Rejeita null e alterações estruturais.",
+        "e": "Generics são invariantes."
+      }
+    },
+    {
+      "id": "ima-d09-ti-executor-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um ExecutorService recebe tarefa por submit; o chamador precisa obter seu resultado. Qual afirmação é correta?",
+      "options": {
+        "a": "get nunca bloqueia.",
+        "b": "Future.get pode bloquear e propagar ExecutionException; shutdown impede novas submissões.",
+        "c": "shutdown interrompe imediatamente todas as tarefas sem exceção.",
+        "d": "volatile garante que toda tarefa execute atomicamente.",
+        "e": "ExecutorService só executa uma tarefa em qualquer configuração."
+      },
+      "correct": "b",
+      "explanation": "submit fornece Future; shutdown ordenado permite concluir tarefas aceitas.",
+      "distractors": {
+        "a": "Pode esperar conclusão.",
+        "c": "Não equivale a shutdownNow.",
+        "d": "Volatile não garante atomicidade composta.",
+        "e": "Depende do executor e da capacidade."
+      }
+    },
+    {
+      "id": "ima-d09-ti-stream-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d09-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma Stream possui filter e map, mas nenhuma operação terminal é chamada. Qual comportamento é esperado?",
+      "options": {
+        "a": "filter materializa sempre toda lista.",
+        "b": "map altera necessariamente coleção original.",
+        "c": "Operações intermediárias são preguiçosas; o processamento normalmente não ocorre.",
+        "d": "Stream pode ser reutilizada indefinidamente após terminal.",
+        "e": "parallelStream sempre é mais rápida."
+      },
+      "correct": "c",
+      "explanation": "Streams executam pipeline quando terminal solicita resultados.",
+      "distractors": {
+        "a": "É operação intermediária.",
+        "b": "Transforma elementos do fluxo.",
+        "d": "Stream consumida não é reutilizável.",
+        "e": "Depende de carga, overhead e operações."
+      }
     }
   ]
 }

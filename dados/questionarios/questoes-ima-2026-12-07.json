@@ -269,6 +269,174 @@
         "c": "Não é teste de resolução.",
         "d": "Concessão não é resolução."
       }
+    },
+    {
+      "id": "ima-d07-ti-routing-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação é correta entre OSPF, RIP e rota estática?",
+      "options": {
+        "a": "OSPF usa somente contagem de saltos.",
+        "b": "RIP usa banco de estado de enlace.",
+        "c": "OSPF usa estado de enlace; RIP, vetor de distância; rota estática é configurada.",
+        "d": "Rota estática é aprendida por OSPF.",
+        "e": "A métrica sempre vence prefixo mais longo."
+      },
+      "correct": "c",
+      "explanation": "OSPF dissemina informações de estado de enlace; RIP usa distância por saltos; estática não depende de aprendizado dinâmico.",
+      "distractors": {
+        "a": "Essa é a métrica do RIP.",
+        "b": "RIP é vetor de distância.",
+        "d": "É configurada administrativamente.",
+        "e": "Prefixo mais específico prevalece no encaminhamento."
+      }
+    },
+    {
+      "id": "ima-d07-ti-dns-records-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um domínio precisa indicar servidor de correio e endereço IPv6 de seu portal. Quais tipos DNS atendem, respectivamente?",
+      "options": {
+        "a": "A e PTR.",
+        "b": "CNAME e A.",
+        "c": "PTR e MX.",
+        "d": "MX e AAAA.",
+        "e": "AAAA e MX."
+      },
+      "correct": "d",
+      "explanation": "MX identifica servidor de correio; AAAA representa endereço IPv6.",
+      "distractors": {
+        "a": "A é IPv4; PTR consulta reversa.",
+        "b": "CNAME é alias; A é IPv4.",
+        "c": "PTR é reverso; MX correio.",
+        "e": "A ordem está invertida."
+      }
+    },
+    {
+      "id": "ima-d07-ti-dns-role-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um cliente pede resolução a um servidor que consulta outros servidores e guarda a resposta. Outro responde pelos registros da própria zona. Quais papéis?",
+      "options": {
+        "a": "Dois relays DHCP.",
+        "b": "Servidor autoritativo e resolvedor recursivo.",
+        "c": "Proxy reverso e firewall.",
+        "d": "Gateway e switch.",
+        "e": "Resolvedor recursivo e servidor autoritativo."
+      },
+      "correct": "e",
+      "explanation": "O primeiro busca e mantém cache; o segundo responde com autoridade pela zona.",
+      "distractors": {
+        "a": "DHCP distribui configuração IP.",
+        "b": "A ordem é inversa.",
+        "c": "São papéis de tráfego e filtragem.",
+        "d": "São componentes de encaminhamento."
+      }
+    },
+    {
+      "id": "ima-d07-ti-dhcp-dora-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual sequência representa a concessão inicial típica de DHCPv4?",
+      "options": {
+        "a": "Discover, Offer, Request, ACK.",
+        "b": "Offer, ACK, Discover, Request.",
+        "c": "Request, Offer, ACK, Discover.",
+        "d": "SYN, SYN-ACK, ACK, Discover.",
+        "e": "Query, Reply, PTR, MX."
+      },
+      "correct": "a",
+      "explanation": "Cliente descobre, servidor oferece, cliente solicita e servidor confirma.",
+      "distractors": {
+        "b": "Confirmação não precede descoberta.",
+        "c": "Não corresponde ao fluxo inicial.",
+        "d": "Os três primeiros são handshake TCP.",
+        "e": "São termos ligados a DNS."
+      }
+    },
+    {
+      "id": "ima-d07-ti-dhcp-relay-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Servidor DHCP está em outra sub-rede e o roteador não encaminha broadcast DHCP diretamente. Qual recurso permite obter concessões do servidor remoto?",
+      "options": {
+        "a": "DNS CNAME.",
+        "b": "DHCP relay.",
+        "c": "ARP remoto global.",
+        "d": "NTP.",
+        "e": "TLS sem configuração de rede."
+      },
+      "correct": "b",
+      "explanation": "O relay encaminha mensagens DHCP entre redes conforme configuração.",
+      "distractors": {
+        "a": "Alias DNS não transporta DHCP.",
+        "c": "ARP opera no enlace local.",
+        "d": "Sincroniza tempo.",
+        "e": "Não viabiliza o encaminhamento DHCP."
+      }
+    },
+    {
+      "id": "ima-d07-ti-ipv6-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação sobre IPv6 é correta?",
+      "options": {
+        "a": "Tem 32 bits e utiliza ARP.",
+        "b": "O prefixo /64 contém 64 endereços totais.",
+        "c": "Usa 128 bits; Neighbor Discovery utiliza ICMPv6 e não há broadcast IPv6.",
+        "d": "Sempre exige PAT.",
+        "e": "Pode usar :: diversas vezes no mesmo endereço."
+      },
+      "correct": "c",
+      "explanation": "IPv6 usa endereçamento de 128 bits e descoberta de vizinhos por ICMPv6.",
+      "distractors": {
+        "a": "Caracteriza IPv4.",
+        "b": "Restam 64 bits, não 64 endereços.",
+        "d": "Não depende de PAT para resolver escassez de IPv4.",
+        "e": "Compressão :: só pode ocorrer uma vez."
+      }
+    },
+    {
+      "id": "ima-d07-ti-udp-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d07-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma aplicação transmite datagramas e implementa retransmissão própria, sem exigir fluxo ordenado do transporte. Qual escolha e motivo são coerentes?",
+      "options": {
+        "a": "TCP; preserva fronteiras de mensagens.",
+        "b": "UDP; sempre retransmite perdas.",
+        "c": "IP; garante entrega fim a fim.",
+        "d": "UDP; não garante entrega ou ordem, mas preserva datagramas.",
+        "e": "ARP; oferece controle de congestionamento."
+      },
+      "correct": "d",
+      "explanation": "A aplicação pode acrescentar confiabilidade ao UDP.",
+      "distractors": {
+        "a": "TCP entrega fluxo de bytes.",
+        "b": "UDP não oferece retransmissão própria.",
+        "c": "IP fornece encaminhamento de melhor esforço.",
+        "e": "ARP resolve endereço de enlace."
+      }
     }
   ]
 }

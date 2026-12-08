@@ -61,6 +61,13 @@
               "paragraphs": [
                 "Optional<T> representa presença ou ausência de valor. Optional.ofNullable(null) produz Optional.empty; Optional.of(null) lança NullPointerException. orElse devolve alternativa se vazio; não torna o objeto interno imutável."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Java 11: API e tratamento de exceções",
+              "paragraphs": [
+                "Java 11 introduziu String.isBlank(), strip(), lines() e repeat(), além do HttpClient padronizado. var para inferência de tipo local foi introduzido no Java 10; Java 11 permite var em parâmetros de lambda sob restrições. Não confunda inferência estática com tipagem dinâmica. Exceção verificada (como IOException) deve ser capturada ou declarada; RuntimeException não exige isso. try-with-resources fecha recursos AutoCloseable em ordem inversa da declaração."
+              ]
             }
           ],
           "id": "d09-1-1"
@@ -257,7 +264,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 8 questões autorais",
+      "label": "Questionário diário — 13 itens",
       "href": "questoes-ima-2026-12-09.html"
     }
   ]

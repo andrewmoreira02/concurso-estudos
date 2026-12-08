@@ -97,6 +97,13 @@
               "paragraphs": [
                 "Cópia superficial cria um novo contêiner, mas mantém referências aos elementos. Exemplo: a=[[1]]; b=a.copy(); b[0].append(2) também modifica a[0]. copy.deepcopy copia recursivamente conforme protocolo dos objetos. Uma tupla só é hashable quando todos seus elementos são hashable."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Estado de classe e de instância",
+              "paragraphs": [
+                "Atributos mutáveis definidos no corpo de classe são compartilhados enquanto a busca não encontra atributo de instância. Inicialize estado individual em __init__. Herança permite sobrescrita; super() segue MRO, não significa simplesmente 'pai textual' em toda herança múltipla. Duck typing aceita objetos pelo comportamento; composição permite combinar colaboradores sem exigir herança."
+              ]
             }
           ],
           "id": "d10-1-1"
@@ -286,7 +293,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 8 questões autorais",
+      "label": "Questionário diário — 13 itens",
       "href": "questoes-ima-2026-12-10.html"
     }
   ]
