@@ -10,3 +10,10 @@
 .ce-demo-controls button:disabled { opacity: .55; cursor: default; }
 .ce-demo-controls button:focus-visible { outline: 3px solid #7bd9e5; outline-offset: 2px; }
 .ce-demo-status:empty { display: none; }
+
+/* Numeração não altera o texto copiável. */
+.ce-debug-code-line::before { content: attr(data-line); display: inline-block; min-width: 2.2ch; margin-inline-end: .65ch; text-align: end; color: #a5b7c8; user-select: none; }
+.ce-debug-code-line.ce-debug-active { background: #263f59; outline: 1px solid #86e2f2; border-radius: 2px; }
+.ce-debug-code-line.ce-debug-active::before { color: #fce58b; font-weight: bold; }
+.ce-debug-line-label { display: inline-block; margin-inline-start: .6rem; color: #a5f3fc; }
+.ce-demo-controls select { color: #e8f5ff; background: #132b3b; border: 1px solid #578098; padding: .5rem; min-height: 44px; border-radius: 8px; }

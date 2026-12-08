@@ -12,6 +12,9 @@ try {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'no-preference' });
   await pagina.goto(url);
   assert.equal(await pagina.locator('[data-ce-demo]').count(), 5);
+  assert.equal(await pagina.locator('[data-ce-debugger]').count(), 5);
+  await pagina.locator('.ce-debug-code-line.ce-debug-active').first().waitFor();
+  assert.equal(await pagina.locator('[data-ce-debugger]').first().locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '16');
   const demonstracao = pagina.locator('[data-ce-demo]').first();
   const progresso = demonstracao.locator('[data-demo-progress]');
   const etapas = demonstracao.locator('.ce-demo-steps > li');
@@ -24,6 +27,10 @@ try {
   assert.equal(await progresso.textContent(), estado, 'Pausa deve impedir avanço');
   await demonstracao.locator('[data-demo-action="previous"]').click();
   assert.match(await progresso.textContent(), /^Etapa 1 /);
+  await demonstracao.locator('[data-demo-action="finish"]').click();
+  assert.equal(await demonstracao.locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '18');
+  assert.match(await progresso.textContent(), new RegExp('^Etapa ' + total + ' '));
+  await demonstracao.locator('[data-demo-speed]').selectOption('2');
   await demonstracao.locator('[data-demo-action="restart"]').click();
   await pagina.waitForFunction(({elemento, total}) => elemento.textContent === 'Etapa ' + total + ' de ' + total, {elemento: await progresso.elementHandle(), total}, {timeout: total * 10000});
   assert.match(await etapas.last().textContent(), /resultado = 5/);

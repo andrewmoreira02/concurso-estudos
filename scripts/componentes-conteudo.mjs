@@ -5,10 +5,11 @@ import {VISUAL_TYPES,renderVisual} from "./componentes-visuais.mjs";
  const list=(v,k)=>Array.isArray(v)&&v.length?v:fail("Lista vazia: "+k);
  const paragraphs=v=>list(v,"parágrafos").map(x=>typeof x==="string"?`<p>${str(x,"parágrafo")}</p>`:x&&typeof x==="object"&&!Array.isArray(x)?`<p><strong>${str(x.term,"termo")}:</strong> ${str(x.text,"explicação")}</p>`:fail("Parágrafo inválido")).join("");
  const items=(v,ordered=false)=>`<${ordered?"ol":"ul"}>${list(v,"itens").map(x=>`<li>${str(x,"item")}</li>`).join("")}</${ordered?"ol":"ul"}>`;
-function renderDemo(b){
+function renderDemo(b,code){
  const safe=value=>{if(typeof value!=="string"||!value.trim())throw Error("Texto de demonstração obrigatório");return esc(value)};
  if(!Array.isArray(b.steps)||b.steps.length<2||b.steps.length>30)throw Error("Demonstração exige 2–30 etapas");
- return `<section class="ce-demo" data-ce-demo aria-label="${safe(b.title)}"><h4>${safe(b.title)}</h4><p>${safe(b.description)}</p><p class="ce-demo-progress" data-demo-progress hidden></p><ol class="ce-demo-steps">${b.steps.map(step=>`<li><strong>${safe(step.title)}</strong><pre class="ce-demo-state">${safe(step.state)}</pre><p>${safe(step.explanation)}</p></li>`).join("")}</ol><div class="ce-demo-controls" hidden><button type="button" data-demo-action="previous">Anterior</button><button type="button" data-demo-action="pause">Pausar</button><button type="button" data-demo-action="next">Próxima</button><button type="button" data-demo-action="restart">Reiniciar</button></div><p class="ce-demo-status" data-demo-status role="status" hidden></p></section>`;
+ if(code&&b.steps.some(step=>!Number.isInteger(step.line)||!code.code.split("\n")[step.line-1]?.trim()))throw Error("Linha de depuração inválida");
+ return `<section class="ce-demo" data-ce-demo${code?' data-ce-debugger':''} aria-label="${safe(b.title)}"><h4>${safe(b.title)}</h4><p>${safe(b.description)}</p><p class="ce-demo-progress" data-demo-progress hidden></p>${code?renderBlock(code):""}<ol class="ce-demo-steps">${b.steps.map(step=>`<li${code?` data-demo-line="${step.line}"`:''}><strong>${safe(step.title)}</strong>${code?`<span class="ce-debug-line-label">Linha ${step.line}</span>`:''}<pre class="ce-demo-state">${safe(step.state)}</pre><p>${safe(step.explanation)}</p></li>`).join("")}</ol><div class="ce-demo-controls" hidden><button type="button" data-demo-action="previous">Anterior</button><button type="button" data-demo-action="pause">Pausar</button><button type="button" data-demo-action="next">Próxima</button><button type="button" data-demo-action="restart">Reiniciar</button>${code?'<button type="button" data-demo-action="finish">Resultado final</button><label>Velocidade <select data-demo-speed><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="2">Rápida</option></select></label>':''}</div><p class="ce-demo-status" data-demo-status role="status" hidden></p></section>`;
 }
 export function renderBlock(b,n=""){
  if(VISUAL_TYPES.has(b.type))return renderVisual(b);
@@ -26,4 +27,12 @@ export function renderBlock(b,n=""){
 
  default:fail("Tipo de bloco desconhecido: "+b.type);
  }
+}
+
+export function renderBlocks(blocks,n=""){
+ return blocks.map((block,index)=>{
+  if(block.type==="code"&&blocks[index+1]?.type==="demo"&&blocks[index+1].integrate_code===true)return "";
+  if(block.type==="demo"&&block.integrate_code===true){const code=blocks[index-1];if(code?.type!=="code")throw Error("Depurador exige código imediatamente anterior");return renderDemo(block,code);}
+  return renderBlock(block,n);
+ }).join("");
 }

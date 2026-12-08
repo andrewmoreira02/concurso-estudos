@@ -24,7 +24,7 @@ Campos: schema_version=1, id, date (AAAA-MM-DD), title, contest, subject (uma ou
 | formula | title, expression, legend[{symbol,meaning}], explanation | cálculo violeta com justificativa |
 | table | title, headers[], rows[][] | comparação; usar cabeçalhos simples, conversão mobile pelo CSS/JS comum |
 | code | code | código com quebra de linha |
-| demo | title, description, steps[{title,state,explanation}] | demonstração automática com roteiro estático acessível |
+| demo | title, description, steps[{title,state,explanation}] | demonstração automática com roteiro estático acessível; opcionalmente integrate_code=true e steps[].line para integrar o bloco code imediatamente anterior, com numeração, linha ativa, velocidade e resultado final |
 | diagram | file, alt, caption, explanation[] | SVG local em assets/diagramas/, com alternativa textual completa |
 
 Usar componentes conforme pertinência, não encher aula de cartões repetitivos. Diagramas UML/BPMN precisam mostrar notação real e legível, não mera descrição. SVG deve ser criado como conteúdo e revisado em mobile. Simuladores específicos que não existem nos componentes compartilhados exigem extensão reutilizável revisada, não scripts ad hoc em cada aula. O gerador escapa textos e não aceita HTML arbitrário.

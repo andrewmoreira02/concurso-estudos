@@ -1,5 +1,5 @@
 import {lessonAssetVersion} from "./versao-assets-aula.mjs";
-import {renderBlock} from "./componentes-conteudo.mjs";
+import {renderBlocks} from "./componentes-conteudo.mjs";
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from "node:fs";
 import {resolve,dirname} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -31,7 +31,7 @@ export function renderLesson(d) {
  if(tracked){const u=s.curriculum;if(!u||!/^[A-Z]+-[A-Z0-9]+$/.test(u.group||"")||!/^[a-z][a-z0-9-]{2,35}$/.test(u.id||"")||!Number.isInteger(u.minutes)||u.minutes<=0)fail("Unidade curricular inválida: "+sid);}
  const content=list(s.blocks,"blocks");
  if(!content.some(b=>b.type==="text"||b.type==="concept"))fail("Subseção sem teoria: "+sid);
- return `<article class="nl-section" id="${sid}" data-ce-topic><h3>${n} · ${st}</h3>${content.map(b=>renderBlock(b,n)).join("")}<div class="nl-end-read"><label><input type="checkbox" data-ce-read="${sid}" aria-label="Marcar ${n} como Lido"> Marcar ${n} como Lido</label></div></article>`;
+ return `<article class="nl-section" id="${sid}" data-ce-topic><h3>${n} · ${st}</h3>${renderBlocks(content,n)}<div class="nl-end-read"><label><input type="checkbox" data-ce-read="${sid}" aria-label="Marcar ${n} como Lido"> Marcar ${n} como Lido</label></div></article>`;
  }).join("\n");
  return `<section class="nl-chapter" id="${mid}"><header><span class="nl-eyebrow">Módulo ${i+1} de ${modules.length}</span><h2>${mt}</h2></header>${subsections}</section>`;
  }).join("\n");
