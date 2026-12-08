@@ -30,7 +30,7 @@ try{
     assert(result.colors.length>=4);assert(result.overflow<=3);
     assert(result.css.endsWith('?v='+lessonAssetVersion('css')), 'CSS publicado ainda não corresponde: '+result.css);
     assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
-    await page.locator('#d24-1-1 pre').screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
+    await page.locator('#d24-1-1 pre:has(> code)').screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
     last=null;break;
    }catch(e){last=e;console.log('Tentativa '+(attempt+1)+': '+e.message);if(attempt<11)await new Promise(r=>setTimeout(r,10000));}

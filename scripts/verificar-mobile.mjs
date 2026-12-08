@@ -262,7 +262,7 @@ try {
         const original=data.modules.flatMap(m=>m.sections).find(s=>s.id==='d24-1-1').blocks.find(b=>b.type==='code').code;
         check(syntax.text===original,'Destaque mudou código original em '+width+'px');
         check(syntax.lang==='python'&&syntax.border==='0px'&&syntax.padding==='0px'&&syntax.outer!=='0px','Moldura de código inválida em '+width+'px');
-        check(syntax.keyword==='def'&&syntax.fn==='busca_binaria'&&syntax.variable==='v'&&syntax.number==='0'&&syntax.colors.length>=4,'Destaque lexical ausente em '+width+'px');
+        check(syntax.keyword==='def'&&syntax.fn==='busca_binaria'&&syntax.variable==='vetor'&&syntax.number==='0'&&syntax.colors.length>=4,'Destaque lexical ausente em '+width+'px');
       }
       // Estado vazio e parâmetro inválido: nunca deixar carregamento infinito ou ações de estudo falsas.
       if((filename==='aulas/microaula-ima.html'||filename==='aulas/questoes-micro-ima.html')&&(!query||query==='u=__invalida__')){
