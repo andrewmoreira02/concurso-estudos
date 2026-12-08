@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T03:00:30Z",
+  "updated_at": "2026-12-08T03:04:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7508,18 +7508,6 @@
         "reserved_at": "2026-12-08T01:43:00Z",
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
-      },
-      "ima-2027-01-19": {
-        "execution_id": "audit-20261208-0002-a42-3e21",
-        "reserved_at": "2026-12-08T03:02:00Z",
-        "expires_at": "2026-12-08T05:02:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261208-0002-a42-3e21",
-        "reserved_at": "2026-12-08T03:02:00Z",
-        "expires_at": "2026-12-08T05:02:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -10903,162 +10891,297 @@
         }
       },
       "ima-2027-01-19": {
-        "execution_id": "audit-20261207-2338-c6d31b9e",
-        "at": "2026-12-08T02:52:43.944Z",
+        "execution_id": "audit-20261208-0002-a42-3e21",
+        "at": "2026-12-08T03:04:00Z",
         "status": "pending",
-        "prior_execution_id": "audit-20261207-2328-a71fc9d2",
+        "prior_execution_id": "audit-20261207-2338-c6d31b9e",
         "prior_checkpoint": {
-          "execution_id": "audit-20261207-2243-c74f8a21",
-          "at": "2026-12-08T01:58:00Z",
-          "status": "integrada_aguardando_aceite_final",
-          "prior_execution_id": "audit-20261207-1009-f47c9b62",
+          "execution_id": "audit-20261207-2338-c6d31b9e",
+          "at": "2026-12-08T02:52:43.944Z",
+          "status": "pending",
+          "prior_execution_id": "audit-20261207-2328-a71fc9d2",
           "prior_checkpoint": {
-            "execution_id": "audit-20261207-1009-f47c9b62",
-            "at": "2026-12-07T13:19:30Z",
-            "status": "complementos_integrados_aceite_pendente",
-            "prior_execution_id": "audit-20261207-0905-b8e1a9d2",
+            "execution_id": "audit-20261207-2243-c74f8a21",
+            "at": "2026-12-08T01:58:00Z",
+            "status": "integrada_aguardando_aceite_final",
+            "prior_execution_id": "audit-20261207-1009-f47c9b62",
             "prior_checkpoint": {
-              "execution_id": "audit-20261207-0905-b8e1a9d2",
-              "at": "2026-12-07T12:36:30Z",
-              "status": "regressao_aprovada_aceite_semantico_pendente",
-              "prior_execution_id": "audit-20261207-0843-9e5c21f4",
+              "execution_id": "audit-20261207-1009-f47c9b62",
+              "at": "2026-12-07T13:19:30Z",
+              "status": "complementos_integrados_aceite_pendente",
+              "prior_execution_id": "audit-20261207-0905-b8e1a9d2",
               "prior_checkpoint": {
-                "execution_id": "audit-20261207-0843-9e5c21f4",
-                "at": "2026-12-07T12:02:00Z",
-                "status": "ampliacao_publicada_validacao_integral_pendente",
+                "execution_id": "audit-20261207-0905-b8e1a9d2",
+                "at": "2026-12-07T12:36:30Z",
+                "status": "regressao_aprovada_aceite_semantico_pendente",
+                "prior_execution_id": "audit-20261207-0843-9e5c21f4",
+                "prior_checkpoint": {
+                  "execution_id": "audit-20261207-0843-9e5c21f4",
+                  "at": "2026-12-07T12:02:00Z",
+                  "status": "ampliacao_publicada_validacao_integral_pendente",
+                  "count_before": 0,
+                  "count_after": 0,
+                  "questions_before": 4,
+                  "questions_published": 11,
+                  "new_authoral": 7,
+                  "subsections_reviewed": 4,
+                  "section_map": {
+                    "d42-1-2": [
+                      "ima-d42-q1",
+                      "ima-d42-objetivo-7-v1"
+                    ],
+                    "d42-2-1": [
+                      "ima-d42-q2",
+                      "ima-d42-objetivo-8-v1",
+                      "ima-d42-objetivo-9-v1"
+                    ],
+                    "d42-2-2": [
+                      "ima-d42-q3",
+                      "ima-d42-q4",
+                      "ima-d42-objetivo-10-v1",
+                      "ima-d42-objetivo-11-v1"
+                    ],
+                    "d42-1-1": [
+                      "ima-d42-objetivo-5-v1",
+                      "ima-d42-objetivo-6-v1"
+                    ]
+                  },
+                  "objectives_addressed": [
+                    "Comunicação e poluidor-pagador",
+                    "Instrumentos e informação/participação",
+                    "CONSEMA, órgãos e atribuições rurais",
+                    "Natureza, vinculação, autonomia e repartição de competências"
+                  ],
+                  "commits": [
+                    "79e04ab106e26746f15084a6f20077bfc4c12f2d"
+                  ],
+                  "tests": {
+                    "generator": {
+                      "id": 47815412553,
+                      "status": "completed",
+                      "conclusion": "success"
+                    },
+                    "mobile": {
+                      "id": 47815412829,
+                      "status": "in_progress",
+                      "conclusion": null
+                    },
+                    "navigation": {
+                      "id": 47815412728,
+                      "status": "in_progress",
+                      "conclusion": null
+                    },
+                    "original_generator_byte_match": true,
+                    "html_regenerated": true,
+                    "catalog_calendar_question_ids_updated": true
+                  },
+                  "deployment": {
+                    "id": 47815410497,
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  "official_check": {
+                    "date": "2026-12-07",
+                    "url": "https://concursos.furb.br/informacoes/584",
+                    "latest_errata": "01 — 12/11/2026"
+                  },
+                  "source_search": "Pesquisa de provas FURB e fontes legais oficiais realizada; novos itens rotulados como autorais, sem alegar origem real não comprovada.",
+                  "pending": [
+                    "Confirmar CI mobile e navegação da versão final; validar feedback e revisões em todas as variantes.",
+                    "Conferir acesso público direto (ferramenta não conseguiu abrir Pages), completar verificação semântica de cada objetivo, inclusive distratores preexistentes; não incrementar antes do aceite integral."
+                  ],
+                  "next_action": "Reservar novamente antes de editar. Retomar nos commits registrados, validar CI e deploy e complementar objetivos residuais sem duplicar questões.",
+                  "previous_checkpoint": {
+                    "execution_id": "audit-20261207-0221-2c9e6f81",
+                    "at": "2026-12-07T03:40:00Z",
+                    "status": "inspecao_preliminar_reserva_liberada",
+                    "count_before": 0,
+                    "count_after": 0,
+                    "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
+                    "findings": [
+                      "Quatro questões autorais; concentração em instrumentos, CONSEMA e natureza/vinculação do IMA; falta avaliação específica de princípios e diretrizes."
+                    ],
+                    "pending": [
+                      "Conferir redação vigente das leis estaduais 14.675/2009 e 17.354/2017, mapear objetivos e complementar questões; validar geradores, mobile, registro e deploy."
+                    ],
+                    "questions_reviewed": 4,
+                    "lesson_blob": "8e68a1ec0ff8a8a390bea949b8903c107a188ea9",
+                    "quiz_blob": "ac582f1d068f0805a9dc4ebbfa280e7d26f409a0",
+                    "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
+                  }
+                },
+                "commits": [
+                  "bc7720e1087cbeef45738ac43cb0254112de1b76",
+                  "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+                ],
                 "count_before": 0,
                 "count_after": 0,
-                "questions_before": 4,
-                "questions_published": 11,
-                "new_authoral": 7,
-                "subsections_reviewed": 4,
+                "sections_improved": 4,
+                "questions_before": 11,
+                "questions_after": 20,
+                "added_questions": 9,
+                "autoral": 20,
+                "adapted": 0,
                 "section_map": {
                   "d42-1-2": [
                     "ima-d42-q1",
-                    "ima-d42-objetivo-7-v1"
+                    "ima-d42-objetivo-7-v1",
+                    "ima-d42-complemento-14-v1",
+                    "ima-d42-complemento-15-v1"
                   ],
                   "d42-2-1": [
                     "ima-d42-q2",
                     "ima-d42-objetivo-8-v1",
-                    "ima-d42-objetivo-9-v1"
+                    "ima-d42-objetivo-9-v1",
+                    "ima-d42-complemento-16-v1",
+                    "ima-d42-complemento-17-v1"
                   ],
                   "d42-2-2": [
                     "ima-d42-q3",
                     "ima-d42-q4",
                     "ima-d42-objetivo-10-v1",
-                    "ima-d42-objetivo-11-v1"
+                    "ima-d42-objetivo-11-v1",
+                    "ima-d42-complemento-18-v1",
+                    "ima-d42-complemento-19-v1",
+                    "ima-d42-complemento-20-v1"
                   ],
                   "d42-1-1": [
                     "ima-d42-objetivo-5-v1",
-                    "ima-d42-objetivo-6-v1"
+                    "ima-d42-objetivo-6-v1",
+                    "ima-d42-complemento-12-v1",
+                    "ima-d42-complemento-13-v1"
                   ]
                 },
-                "objectives_addressed": [
-                  "Comunicação e poluidor-pagador",
-                  "Instrumentos e informação/participação",
-                  "CONSEMA, órgãos e atribuições rurais",
-                  "Natureza, vinculação, autonomia e repartição de competências"
-                ],
-                "commits": [
-                  "79e04ab106e26746f15084a6f20077bfc4c12f2d"
-                ],
-                "tests": {
-                  "generator": {
-                    "id": 47815412553,
-                    "status": "completed",
-                    "conclusion": "success"
-                  },
-                  "mobile": {
-                    "id": 47815412829,
-                    "status": "in_progress",
-                    "conclusion": null
-                  },
-                  "navigation": {
-                    "id": 47815412728,
-                    "status": "in_progress",
-                    "conclusion": null
-                  },
-                  "original_generator_byte_match": true,
-                  "html_regenerated": true,
-                  "catalog_calendar_question_ids_updated": true
-                },
-                "deployment": {
-                  "id": 47815410497,
-                  "status": "completed",
-                  "conclusion": "success"
+                "objective_map": {
+                  "instrumentos política ambiental": [
+                    "ima-d42-q1"
+                  ],
+                  "CONSEMA": [
+                    "ima-d42-q2"
+                  ],
+                  "natureza IMA": [
+                    "ima-d42-q3"
+                  ],
+                  "vinculação": [
+                    "ima-d42-q4"
+                  ],
+                  "comunicação de dano": [
+                    "ima-d42-objetivo-5-v1"
+                  ],
+                  "poluidor-pagador": [
+                    "ima-d42-objetivo-6-v1"
+                  ],
+                  "informação e participação": [
+                    "ima-d42-objetivo-7-v1"
+                  ],
+                  "funções SISEMA": [
+                    "ima-d42-objetivo-8-v1"
+                  ],
+                  "cadastro rural": [
+                    "ima-d42-objetivo-9-v1"
+                  ],
+                  "autarquia e controle": [
+                    "ima-d42-objetivo-10-v1"
+                  ],
+                  "LC 140": [
+                    "ima-d42-objetivo-11-v1"
+                  ],
+                  "articulação de políticas": [
+                    "ima-d42-complemento-12-v1"
+                  ],
+                  "princípio/objetivo/diretriz": [
+                    "ima-d42-complemento-13-v1"
+                  ],
+                  "instrumentos art. 7": [
+                    "ima-d42-complemento-14-v1"
+                  ],
+                  "revogação art. 9": [
+                    "ima-d42-complemento-15-v1"
+                  ],
+                  "competência CONSEMA": [
+                    "ima-d42-complemento-16-v1"
+                  ],
+                  "competência secretaria": [
+                    "ima-d42-complemento-17-v1"
+                  ],
+                  "LC 885 estrutura IMA": [
+                    "ima-d42-complemento-18-v1"
+                  ],
+                  "GETIN Decreto 1721": [
+                    "ima-d42-complemento-19-v1"
+                  ],
+                  "sucessão FATMA": [
+                    "ima-d42-complemento-20-v1"
+                  ]
                 },
                 "official_check": {
                   "date": "2026-12-07",
                   "url": "https://concursos.furb.br/informacoes/584",
-                  "latest_errata": "01 — 12/11/2026"
+                  "latest_errata": "01 — 12/11/2026",
+                  "new_errata_found": false
                 },
-                "source_search": "Pesquisa de provas FURB e fontes legais oficiais realizada; novos itens rotulados como autorais, sem alegar origem real não comprovada.",
-                "pending": [
-                  "Confirmar CI mobile e navegação da versão final; validar feedback e revisões em todas as variantes.",
-                  "Conferir acesso público direto (ferramenta não conseguiu abrir Pages), completar verificação semântica de cada objetivo, inclusive distratores preexistentes; não incrementar antes do aceite integral."
+                "source_search": "Portal FURB consultado; caderno de 2026 em ZIP não acessível na consulta. Novos itens autorais, duas adaptações verificadas anteriores mantidas na aula 33.",
+                "verified": [
+                  "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
+                  "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
+                  "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
+                  "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
+                  "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
                 ],
-                "next_action": "Reservar novamente antes de editar. Retomar nos commits registrados, validar CI e deploy e complementar objetivos residuais sem duplicar questões.",
-                "previous_checkpoint": {
-                  "execution_id": "audit-20261207-0221-2c9e6f81",
-                  "at": "2026-12-07T03:40:00Z",
-                  "status": "inspecao_preliminar_reserva_liberada",
-                  "count_before": 0,
-                  "count_after": 0,
-                  "reference_head": "03575ea7f2115d2594811caa1c19e7b52a471fe3",
-                  "findings": [
-                    "Quatro questões autorais; concentração em instrumentos, CONSEMA e natureza/vinculação do IMA; falta avaliação específica de princípios e diretrizes."
-                  ],
-                  "pending": [
-                    "Conferir redação vigente das leis estaduais 14.675/2009 e 17.354/2017, mapear objetivos e complementar questões; validar geradores, mobile, registro e deploy."
-                  ],
-                  "questions_reviewed": 4,
-                  "lesson_blob": "8e68a1ec0ff8a8a390bea949b8903c107a188ea9",
-                  "quiz_blob": "ac582f1d068f0805a9dc4ebbfa280e7d26f409a0",
-                  "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
-                }
+                "runs": [
+                  47819136443,
+                  47819136441,
+                  47819136565,
+                  47819135044
+                ],
+                "tests": {
+                  "directed_regression": {
+                    "id": 47824694178,
+                    "status": "completed",
+                    "conclusion": "success",
+                    "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
+                    "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
+                  },
+                  "global_ci": [
+                    {
+                      "id": 47819136443,
+                      "status": "completed",
+                      "conclusion": "success"
+                    },
+                    {
+                      "id": 47819136441,
+                      "status": "completed",
+                      "conclusion": "success"
+                    },
+                    {
+                      "id": 47819136565,
+                      "status": "completed",
+                      "conclusion": "success"
+                    },
+                    {
+                      "id": 47819135044,
+                      "status": "completed",
+                      "conclusion": "success"
+                    }
+                  ]
+                },
+                "pending": [
+                  "Aceite semântico e inspeção visual integral ainda não certificados."
+                ],
+                "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
               },
+              "branch": "auditoria/ima-40-43-aceite-f47c9b62",
               "commits": [
-                "bc7720e1087cbeef45738ac43cb0254112de1b76",
-                "d80ec1bfc4cfa17ec6c5bff71f955f4b61f15fec"
+                "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0"
               ],
               "count_before": 0,
               "count_after": 0,
               "sections_improved": 4,
-              "questions_before": 11,
-              "questions_after": 20,
-              "added_questions": 9,
-              "autoral": 20,
+              "questions_before": 20,
+              "questions_after": 26,
+              "added_questions": 6,
+              "autoral": 26,
               "adapted": 0,
-              "section_map": {
-                "d42-1-2": [
-                  "ima-d42-q1",
-                  "ima-d42-objetivo-7-v1",
-                  "ima-d42-complemento-14-v1",
-                  "ima-d42-complemento-15-v1"
-                ],
-                "d42-2-1": [
-                  "ima-d42-q2",
-                  "ima-d42-objetivo-8-v1",
-                  "ima-d42-objetivo-9-v1",
-                  "ima-d42-complemento-16-v1",
-                  "ima-d42-complemento-17-v1"
-                ],
-                "d42-2-2": [
-                  "ima-d42-q3",
-                  "ima-d42-q4",
-                  "ima-d42-objetivo-10-v1",
-                  "ima-d42-objetivo-11-v1",
-                  "ima-d42-complemento-18-v1",
-                  "ima-d42-complemento-19-v1",
-                  "ima-d42-complemento-20-v1"
-                ],
-                "d42-1-1": [
-                  "ima-d42-objetivo-5-v1",
-                  "ima-d42-objetivo-6-v1",
-                  "ima-d42-complemento-12-v1",
-                  "ima-d42-complemento-13-v1"
-                ]
-              },
               "objective_map": {
                 "instrumentos política ambiental": [
                   "ima-d42-q1"
@@ -11119,6 +11242,24 @@
                 ],
                 "sucessão FATMA": [
                   "ima-d42-complemento-20-v1"
+                ],
+                "inconstitucionalidade e normas federais": [
+                  "ima-d42-aceite-21-v1"
+                ],
+                "dever de proteção e comunicação": [
+                  "ima-d42-aceite-22-v1"
+                ],
+                "sigilo e visitação": [
+                  "ima-d42-aceite-23-v1"
+                ],
+                "paridade e órgãos locais": [
+                  "ima-d42-aceite-24-v1"
+                ],
+                "competências da lei de criação": [
+                  "ima-d42-aceite-25-v1"
+                ],
+                "receitas e dívida ativa": [
+                  "ima-d42-aceite-26-v1"
                 ]
               },
               "official_check": {
@@ -11127,68 +11268,131 @@
                 "latest_errata": "01 — 12/11/2026",
                 "new_errata_found": false
               },
-              "source_search": "Portal FURB consultado; caderno de 2026 em ZIP não acessível na consulta. Novos itens autorais, duas adaptações verificadas anteriores mantidas na aula 33.",
               "verified": [
-                "Teoria das quatro subseções e questões existentes conferidas; novos itens autorais com distratores específicos; IDs preservados.",
-                "Geradores originais reproduziram o HTML anterior; catálogo e agenda sincronizados.",
-                "Quatro workflows da versão individual concluídos com sucesso: geradores, mobile, navegação e Pages.",
-                "Mapa de objetivos efetivamente avaliados registrado por questão; não é certificação de cobertura literal do edital.",
-                "Regressão dirigida 47824694178 aprovada: leitura reversível, navegação, correção, registro sintético por ID e feedback nas cinco larguras."
+                "Quatro subseções e questões anteriores lidas; teoria ampliada, novas questões autorais e IDs anteriores preservados.",
+                "Commit isolado com exatamente 16 arquivos das quatro aulas. CI verificou 87 arquivos gerados e ritmo curricular."
               ],
               "runs": [
-                47819136443,
-                47819136441,
-                47819136565,
-                47819135044
+                47829115768,
+                47829115799
               ],
               "tests": {
-                "directed_regression": {
-                  "id": 47824694178,
-                  "status": "completed",
-                  "conclusion": "success",
-                  "commit": "65d20851ddb9b8e327e1d04daf7246e81c448763",
-                  "scope": "148 questões na versão anterior ao complemento adicional da aula 32"
+                "generator_files": "success",
+                "curricular_rhythm": "success",
+                "catalog": {
+                  "id": 47829115768,
+                  "conclusion": "failure",
+                  "reason": "Catálogo, agenda e question_ids ainda na versão anterior; integração global reservada por outro agente."
                 },
-                "global_ci": [
-                  {
-                    "id": 47819136443,
-                    "status": "completed",
-                    "conclusion": "success"
-                  },
-                  {
-                    "id": 47819136441,
-                    "status": "completed",
-                    "conclusion": "success"
-                  },
-                  {
-                    "id": 47819136565,
-                    "status": "completed",
-                    "conclusion": "success"
-                  },
-                  {
-                    "id": 47819135044,
-                    "status": "completed",
-                    "conclusion": "success"
-                  }
-                ]
+                "navigation": {
+                  "id": 47829115799,
+                  "status": "in_progress"
+                }
               },
               "pending": [
-                "Aceite semântico e inspeção visual integral ainda não certificados."
+                "Conferir competências individualizadas, usuário-pagador e conservador-recebedor, diretrizes e estrutura institucional vigente.",
+                "Adquirir reserva global e integrar sobre HEAD vigente sem sobrescrever outras alterações; sincronizar dados/concursos.json e aulas.html.",
+                "Reexecutar CI, regressão dirigida de quiz/persistência/revisões, inspeção visual em cinco larguras e confirmação Pages; completar cobertura semântica antes de incrementar."
               ],
-              "next_action": "Concluir aceite semântico e visual sem repetir os testes já aprovados."
+              "next_action": "Verificar CI, deploy e cobertura atômica; não reintegrar os três IDs.",
+              "expired_lease_reconciliation": {
+                "lease": {
+                  "execution_id": "curriculum-gerais-20261207-1207-71ca",
+                  "reserved_at": "2026-12-07T19:32:00Z",
+                  "expires_at": "2026-12-07T21:32:00Z",
+                  "status": "reserved"
+                },
+                "at": "2026-12-08T00:57:00Z",
+                "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
+                "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+              },
+              "reconciliation_20261207": {
+                "execution_id": "audit-20261207-final-reconcile-40-43",
+                "at": "2026-12-08T01:26:59.198Z",
+                "status": "comparacao_concluida_integracao_nao_aplicada",
+                "source_commit": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
+                "comparison_head": "422d3f825ff74ed7f54f9d39b428024463a62bff",
+                "main_question_count": 27,
+                "candidate_ids": [
+                  "ima-d42-aceite-22-v1",
+                  "ima-d42-aceite-23-v1",
+                  "ima-d42-aceite-24-v1"
+                ],
+                "note": "Comparação de enunciados e gabaritos da main com complementos isolados; alternativas e explicações dos candidatos examinadas. Operação atômica excedeu limite de chamadas antes de confirmar gravação. Não constitui aceite pedagógico.",
+                "next_action": "Reservar novamente. Reconfirmar HEAD; integrar apenas candidatos sem duplicação e ajustar enunciados/distratores, teoria e rastreabilidade. Preservar IDs publicados, regenerar HTML, sincronizar agenda/catálogo e executar testes por aula e deploy. Não incrementar sem aceite integral."
+              },
+              "reconciliation_followup": {
+                "source": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
+                "baseline": "b721aa1c93bc4bd56067f68d7a43b5004d9c7af4",
+                "added": [
+                  "ima-d42-aceite-22-v1",
+                  "ima-d42-aceite-23-v1",
+                  "ima-d42-aceite-24-v1"
+                ],
+                "before": 27,
+                "after": 30,
+                "status": "integrado_aceite_pendente",
+                "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes.",
+                "catalog_fix": {
+                  "from": 27,
+                  "to": 30,
+                  "status": "corrigido_aguardando_ci"
+                }
+              }
             },
-            "branch": "auditoria/ima-40-43-aceite-f47c9b62",
-            "commits": [
-              "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0"
-            ],
             "count_before": 0,
             "count_after": 0,
-            "sections_improved": 4,
-            "questions_before": 20,
-            "questions_after": 26,
-            "added_questions": 6,
-            "autoral": 26,
+            "questions_before": 30,
+            "questions_after": 35,
+            "added_questions": 5,
+            "autoral": 35,
             "adapted": 0,
+            "sections_improved": 4,
+            "section_map": {
+              "d42-1-2": [
+                "ima-d42-q1",
+                "ima-d42-objetivo-7-v1",
+                "ima-d42-complemento-14-v1",
+                "ima-d42-complemento-15-v1",
+                "ima-d42-aceite-23-v1",
+                "ima-d42-final-32-v1"
+              ],
+              "d42-2-1": [
+                "ima-d42-q2",
+                "ima-d42-objetivo-8-v1",
+                "ima-d42-objetivo-9-v1",
+                "ima-d42-complemento-16-v1",
+                "ima-d42-complemento-17-v1",
+                "ima-gerais-d42-27-v1",
+                "ima-d42-aceite-24-v1",
+                "ima-d42-final-33-v1",
+                "ima-d42-final-34-v1"
+              ],
+              "d42-2-2": [
+                "ima-d42-q3",
+                "ima-d42-q4",
+                "ima-d42-objetivo-10-v1",
+                "ima-d42-objetivo-11-v1",
+                "ima-d42-complemento-18-v1",
+                "ima-d42-complemento-19-v1",
+                "ima-d42-complemento-20-v1",
+                "ima-gerais-d42-24-v1",
+                "ima-gerais-d42-25-v1",
+                "ima-gerais-d42-26-v1",
+                "ima-d42-final-35-v1"
+              ],
+              "d42-1-1": [
+                "ima-d42-objetivo-5-v1",
+                "ima-d42-objetivo-6-v1",
+                "ima-d42-complemento-12-v1",
+                "ima-d42-complemento-13-v1",
+                "ima-gerais-d42-21-v1",
+                "ima-gerais-d42-22-v1",
+                "ima-gerais-d42-23-v1",
+                "ima-d42-aceite-22-v1",
+                "ima-d42-final-31-v1"
+              ]
+            },
             "objective_map": {
               "instrumentos política ambiental": [
                 "ima-d42-q1"
@@ -11230,7 +11434,7 @@
                 "ima-d42-complemento-13-v1"
               ],
               "instrumentos art. 7": [
-                "ima-d42-complemento-14-v1"
+                "ima-d42-final-32-v1"
               ],
               "revogação art. 9": [
                 "ima-d42-complemento-15-v1"
@@ -11250,9 +11454,6 @@
               "sucessão FATMA": [
                 "ima-d42-complemento-20-v1"
               ],
-              "inconstitucionalidade e normas federais": [
-                "ima-d42-aceite-21-v1"
-              ],
               "dever de proteção e comunicação": [
                 "ima-d42-aceite-22-v1"
               ],
@@ -11262,96 +11463,97 @@
               "paridade e órgãos locais": [
                 "ima-d42-aceite-24-v1"
               ],
-              "competências da lei de criação": [
-                "ima-d42-aceite-25-v1"
+              "objetivos e diretrizes art. 5–6": [
+                "ima-d42-final-31-v1"
               ],
-              "receitas e dívida ativa": [
-                "ima-d42-aceite-26-v1"
+              "competências e revogação CONSEMA": [
+                "ima-d42-final-33-v1"
+              ],
+              "competência secretaria central": [
+                "ima-d42-final-34-v1"
+              ],
+              "patrimônio e receitas": [
+                "ima-d42-final-35-v1"
               ]
             },
+            "commits": [
+              "7ef18638d1b885d0b2124f3a66afe03d98e19a58",
+              "5d7f621069e89ef07f9d0ceebf6662a180e7200a"
+            ],
             "official_check": {
               "date": "2026-12-07",
               "url": "https://concursos.furb.br/informacoes/584",
               "latest_errata": "01 — 12/11/2026",
-              "new_errata_found": false
+              "new_errata_found": false,
+              "notes": "Edital Anexo V p. 58–60; CF, Lei 9.784, Lei 4.320, Lei SC 14.675 e Lei SC 17.354, decreto estadual 1.721, conforme fontes oficiais. Pesquisa FURB sem novo par caderno/gabarito confirmado para os itens incluídos."
             },
             "verified": [
-              "Quatro subseções e questões anteriores lidas; teoria ampliada, novas questões autorais e IDs anteriores preservados.",
-              "Commit isolado com exatamente 16 arquivos das quatro aulas. CI verificou 87 arquivos gerados e ritmo curricular."
-            ],
-            "runs": [
-              47829115768,
-              47829115799
+              "Complementos integrados no main, IDs existentes preservados; total do lote 163 questões autorais, 22 novas, 17 justificativas aprofundadas.",
+              "Validação estrutural no commit final: 163 IDs únicos; cinco alternativas, gabarito existente, explicação e quatro distratores preenchidos; IDs do HTML e catálogo iguais ao JSON; contagens da agenda iguais; 16 subseções com questões; 31 objetivos da matriz geral vinculados a ID e número corretos. Nenhuma divergência estrutural encontrada.",
+              "Sem inferir estudo ou desempenho pessoal."
             ],
             "tests": {
-              "generator_files": "success",
-              "curricular_rhythm": "success",
-              "catalog": {
-                "id": 47829115768,
-                "conclusion": "failure",
-                "reason": "Catálogo, agenda e question_ids ainda na versão anterior; integração global reservada por outro agente."
+              "latest_commit": "5d7f621069e89ef07f9d0ceebf6662a180e7200a",
+              "runs": [
+                {
+                  "id": 47967074392,
+                  "name": "Validar navegação e leitura mobile",
+                  "status": "queued",
+                  "conclusion": null
+                },
+                {
+                  "id": 47967074323,
+                  "name": "Aceite funcional integral dos questionários",
+                  "status": "queued",
+                  "conclusion": null
+                },
+                {
+                  "id": 47967074395,
+                  "name": "Verificar código no site publicado",
+                  "status": "queued",
+                  "conclusion": null
+                },
+                {
+                  "id": 47967074374,
+                  "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                  "status": "queued",
+                  "conclusion": null
+                },
+                {
+                  "id": 47967074440,
+                  "name": "Validar geradores didáticos",
+                  "status": "queued",
+                  "conclusion": null
+                }
+              ],
+              "previous_40_41": {
+                "generator": 47965996004,
+                "functional_quiz": 47965995910,
+                "navigation": 47965995952,
+                "backup_planning": 47965995959,
+                "code": 47965995860,
+                "conclusion": "success",
+                "visual_sample": "Artefato 16126421106, screenshots de feedback 320px das aulas 40 e 41; 49/42 válidas, 17/14 blocos e 102/84 checagens de largura, respectivamente. Versão anterior ao aprofundamento de justificativas."
               },
-              "navigation": {
-                "id": 47829115799,
-                "status": "in_progress"
+              "previous_42_43": {
+                "commit": "7ef18638d1b885d0b2124f3a66afe03d98e19a58",
+                "backup_planning": 47966175705,
+                "code": 47966175777,
+                "conclusion": "success"
               }
             },
             "pending": [
-              "Conferir competências individualizadas, usuário-pagador e conservador-recebedor, diretrizes e estrutura institucional vigente.",
-              "Adquirir reserva global e integrar sobre HEAD vigente sem sobrescrever outras alterações; sincronizar dados/concursos.json e aulas.html.",
-              "Reexecutar CI, regressão dirigida de quiz/persistência/revisões, inspeção visual em cinco larguras e confirmação Pages; completar cobertura semântica antes de incrementar."
+              "Concluir CI da versão final (geradores, questionários, navegação e mobile); examinar artefatos visuais completos das quatro aulas e quizzes e confirmar publicação Pages de commit que contenha as alterações. Acesso HTTP direto indisponível nesta sessão; usar evidência verificável de deployment e versão.",
+              "Concluir revisão semântica atômica de todos os objetivos e alternativas antes do aceite, sem confundir a checagem estrutural com cobertura integral.",
+              "Somente após aceite integral, incrementar contador uma única vez via CAS."
             ],
-            "next_action": "Verificar CI, deploy e cobertura atômica; não reintegrar os três IDs.",
-            "expired_lease_reconciliation": {
-              "lease": {
-                "execution_id": "curriculum-gerais-20261207-1207-71ca",
-                "reserved_at": "2026-12-07T19:32:00Z",
-                "expires_at": "2026-12-07T21:32:00Z",
-                "status": "reserved"
-              },
-              "at": "2026-12-08T00:57:00Z",
-              "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
-              "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
-            },
-            "reconciliation_20261207": {
-              "execution_id": "audit-20261207-final-reconcile-40-43",
-              "at": "2026-12-08T01:26:59.198Z",
-              "status": "comparacao_concluida_integracao_nao_aplicada",
-              "source_commit": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
-              "comparison_head": "422d3f825ff74ed7f54f9d39b428024463a62bff",
-              "main_question_count": 27,
-              "candidate_ids": [
-                "ima-d42-aceite-22-v1",
-                "ima-d42-aceite-23-v1",
-                "ima-d42-aceite-24-v1"
-              ],
-              "note": "Comparação de enunciados e gabaritos da main com complementos isolados; alternativas e explicações dos candidatos examinadas. Operação atômica excedeu limite de chamadas antes de confirmar gravação. Não constitui aceite pedagógico.",
-              "next_action": "Reservar novamente. Reconfirmar HEAD; integrar apenas candidatos sem duplicação e ajustar enunciados/distratores, teoria e rastreabilidade. Preservar IDs publicados, regenerar HTML, sincronizar agenda/catálogo e executar testes por aula e deploy. Não incrementar sem aceite integral."
-            },
-            "reconciliation_followup": {
-              "source": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
-              "baseline": "b721aa1c93bc4bd56067f68d7a43b5004d9c7af4",
-              "added": [
-                "ima-d42-aceite-22-v1",
-                "ima-d42-aceite-23-v1",
-                "ima-d42-aceite-24-v1"
-              ],
-              "before": 27,
-              "after": 30,
-              "status": "integrado_aceite_pendente",
-              "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy pendentes.",
-              "catalog_fix": {
-                "from": 27,
-                "to": 30,
-                "status": "corrigido_aguardando_ci"
-              }
-            }
+            "next_action": "Não refazer nem duplicar os 22 IDs finais; retomar validações e aceite semântico e visual a partir dos commits indicados; registrar resultados verificáveis e incrementar apenas aulas integralmente aceitas."
           },
           "count_before": 0,
           "count_after": 0,
-          "questions_before": 30,
+          "questions_before": 35,
           "questions_after": 35,
-          "added_questions": 5,
+          "added_questions": 0,
           "autoral": 35,
           "adapted": 0,
           "sections_improved": 4,
@@ -11484,8 +11686,9 @@
             ]
           },
           "commits": [
-            "7ef18638d1b885d0b2124f3a66afe03d98e19a58",
-            "5d7f621069e89ef07f9d0ceebf6662a180e7200a"
+            "9dc76471376aeee3c694bb0cec960d237d345e89",
+            "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+            "a19498796d3f48244cb3371585402dd32de7511d"
           ],
           "official_check": {
             "date": "2026-12-07",
@@ -11495,75 +11698,193 @@
             "notes": "Edital Anexo V p. 58–60; CF, Lei 9.784, Lei 4.320, Lei SC 14.675 e Lei SC 17.354, decreto estadual 1.721, conforme fontes oficiais. Pesquisa FURB sem novo par caderno/gabarito confirmado para os itens incluídos."
           },
           "verified": [
-            "Complementos integrados no main, IDs existentes preservados; total do lote 163 questões autorais, 22 novas, 17 justificativas aprofundadas.",
-            "Validação estrutural no commit final: 163 IDs únicos; cinco alternativas, gabarito existente, explicação e quatro distratores preenchidos; IDs do HTML e catálogo iguais ao JSON; contagens da agenda iguais; 16 subseções com questões; 31 objetivos da matriz geral vinculados a ID e número corretos. Nenhuma divergência estrutural encontrada.",
-            "Sem inferir estudo ou desempenho pessoal."
+            "JSON e HTML dos quizzes atualizados atomicamente; reprodução byte a byte do conteúdo anterior dos fieldsets antes da correção; IDs, opções e gabaritos preservados.",
+            "IDs do catálogo, ordem, unicidade e contagens conferidos com as fontes atuais; calendário preservado.",
+            "Edital e Errata 01 de 12/11/2026 consultados no portal FURB em 07/12/2026; consulta pontual às normas oficiais, sem certificação de cada dispositivo.",
+            "Inspeção visual amostral do artefato 16127280083: captura de feedback das três primeiras questões de cada aula, não aceite integral. Mapas herdados não equivalem a cobertura semântica certificada."
           ],
           "tests": {
-            "latest_commit": "5d7f621069e89ef07f9d0ceebf6662a180e7200a",
-            "runs": [
-              {
-                "id": 47967074392,
-                "name": "Validar navegação e leitura mobile",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47967074323,
-                "name": "Aceite funcional integral dos questionários",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47967074395,
-                "name": "Verificar código no site publicado",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
-                "id": 47967074374,
-                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-                "status": "queued",
-                "conclusion": null
-              },
-              {
+            "generator_baseline_match": true,
+            "prior_commit": "5d7f621069e89ef07f9d0ceebf6662a180e7200a",
+            "prior_runs": {
+              "generator": {
                 "id": 47967074440,
-                "name": "Validar geradores didáticos",
-                "status": "queued",
-                "conclusion": null
+                "conclusion": "success"
+              },
+              "quiz": {
+                "id": 47967074323,
+                "conclusion": "success"
+              },
+              "published_code": {
+                "id": 47967074395,
+                "conclusion": "success"
+              },
+              "navigation": {
+                "id": 47967074392,
+                "status": "in_progress"
+              },
+              "mobile": {
+                "id": 47967074374,
+                "status": "queued"
               }
-            ],
-            "previous_40_41": {
-              "generator": 47965996004,
-              "functional_quiz": 47965995910,
-              "navigation": 47965995952,
-              "backup_planning": 47965995959,
-              "code": 47965995860,
-              "conclusion": "success",
-              "visual_sample": "Artefato 16126421106, screenshots de feedback 320px das aulas 40 e 41; 49/42 válidas, 17/14 blocos e 102/84 checagens de largura, respectivamente. Versão anterior ao aprofundamento de justificativas."
             },
-            "previous_42_43": {
-              "commit": "7ef18638d1b885d0b2124f3a66afe03d98e19a58",
-              "backup_planning": 47966175705,
-              "code": 47966175777,
-              "conclusion": "success"
-            }
+            "current_commit": "9dc76471376aeee3c694bb0cec960d237d345e89",
+            "current_runs": {
+              "generator": {
+                "id": 47969369135,
+                "status": "queued"
+              },
+              "quiz": {
+                "id": 47969369270,
+                "status": "queued"
+              },
+              "published_code": {
+                "id": 47969369130,
+                "status": "queued"
+              },
+              "navigation": {
+                "id": 47969369070,
+                "status": "queued"
+              },
+              "mobile": {
+                "id": 47969369133,
+                "status": "queued"
+              }
+            },
+            "visual_artifact": 16127280083,
+            "visual_acceptance": false,
+            "semantic_acceptance": false,
+            "pages_current_confirmed": false
           },
           "pending": [
-            "Concluir CI da versão final (geradores, questionários, navegação e mobile); examinar artefatos visuais completos das quatro aulas e quizzes e confirmar publicação Pages de commit que contenha as alterações. Acesso HTTP direto indisponível nesta sessão; usar evidência verificável de deployment e versão.",
-            "Concluir revisão semântica atômica de todos os objetivos e alternativas antes do aceite, sem confundir a checagem estrutural com cobertura integral.",
-            "Somente após aceite integral, incrementar contador uma única vez via CAS."
+            "d42-2-2: LC 140/2011, arts. 13 e 17 §3º: licenciamento por único ente, manifestação não vinculante, fiscalização comum e prevalência do auto do licenciador — questão atual 11 avalia apenas repartição genérica.",
+            "d42-2-1: avaliar atribuições específicas art. 12 XV–XVII e revogação art. 13 III; conferir cobertura real das competências e estrutura literal art. 3º versus decreto.",
+            "Confirmar referência normativa de cada objetivo e distrator, incluindo errata integral; fechar matriz atômica sem duplicar questões.",
+            "Inspecionar versão atual em todos os estados, subseções, blocos de quiz e feedback nas seis larguras; validar Lido, navegação, persistência, revisões e acessibilidade manual. Testes de geradores, quizzes e backup/planejamento no commit d6af7be passaram; não repetir os mesmos testes sem mudança de dependências.",
+            "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite."
           ],
-          "next_action": "Não refazer nem duplicar os 22 IDs finais; retomar validações e aceite semântico e visual a partir dos commits indicados; registrar resultados verificáveis e incrementar apenas aulas integralmente aceitas."
+          "next_action": "Retomar somente IDs deste lote após nova reserva CAS. Tratar lacunas específicas listadas, adquirir global:integration quando livre para alterações de catálogo/agenda, validar resultados do CI e evidência visual/deploy. Não repetir correção da igualdade. Incrementar exatamente uma vez somente com todos os critérios comprovados.",
+          "questions_explanations_improved": 5,
+          "distractor_explanations_improved": 16,
+          "audit_current": {
+            "execution_id": "audit-20261207-2338-c6d31b9e",
+            "checkpoint_base": "audit-20261207-2328-a71fc9d2",
+            "counter_delta": 0,
+            "questions_reviewed": 35,
+            "subsections_read": 4,
+            "review_scope": "Leitura de enunciados, alternativas, gabaritos, explicações, distratores e blocos teóricos; verificações estruturais JSON/HTML, conferência normativa pontual e exemplos/cálculos. Não equivale a certificação exaustiva de cada referência ou cobertura de todos os objetivos.",
+            "semantic_acceptance": false,
+            "visual_acceptance": false,
+            "pages_current_confirmed": false,
+            "prior_runs": {
+              "generator": {
+                "id": 47972205555,
+                "conclusion": "success"
+              },
+              "quiz": {
+                "id": 47972205441,
+                "conclusion": "success",
+                "artifact": 16127529161
+              },
+              "navigation": {
+                "id": 47972205568,
+                "conclusion": "failure",
+                "jobs": [
+                  147160794590,
+                  147160794805
+                ]
+              },
+              "mobile": {
+                "id": 47972205543,
+                "revision": "a19498796d3f48244cb3371585402dd32de7511d",
+                "artifacts": {
+                  "320": 16127399651,
+                  "360": 16129365576,
+                  "390": 16128701941,
+                  "430": 16128841519,
+                  "768": 16129176009,
+                  "1280": 16128123399
+                },
+                "visual_review": "Inspecionadas capturas do viewport inicial das oito páginas do lote nas seis larguras (48); sem falha visual evidente nessas imagens; não toda a extensão nem estados interativos. Aula 40 ainda com 49 questões nesse snapshot."
+              }
+            },
+            "current_commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+            "current_runs": {
+              "generators": {
+                "id": 47973144738,
+                "conclusion": "success"
+              },
+              "quiz": {
+                "id": 47973144688,
+                "conclusion": "success",
+                "artifact": 16129895021
+              },
+              "code": {
+                "id": 47973144690,
+                "conclusion": "success",
+                "scope": "teste de código; Pages atual não confirmado"
+              },
+              "backup_planning": {
+                "id": 47973144747,
+                "conclusion": "success"
+              },
+              "navigation": {
+                "id": 47973144727,
+                "status": "in_progress_at_observation"
+              },
+              "mobile": {
+                "id": 47973144677,
+                "status": "in_progress_or_queued_at_observation"
+              }
+            },
+            "shared_regression": {
+              "prior_run": 47972486675,
+              "notes": "verificar-cobrado-prova.mjs:46 tenta clicar radio desabilitado ti-bigo-08; verificar-microaulas-ima.mjs:60 divergência 2 != 3 no run 47972205568; versão posterior do teste microaulas já considera expectedAnnulled, não comprovado novo aceite. Não editar superfícies globais/legadas sem lease; global:integration atualmente reservado por outro agente."
+            },
+            "official_check": "Portal FURB, Anexo V pp. 58–60, última Errata 01 12/11/2026 listada; fontes federais e ALESC consultadas pontualmente. Biblioteca privada consultada parcialmente; estado/plano e regras integrais ainda requerem leitura.",
+            "pending_objectives": [
+              "d42-2-2: LC 140/2011, arts. 13 e 17 §3º: licenciamento por único ente, manifestação não vinculante, fiscalização comum e prevalência do auto do licenciador — questão atual 11 avalia apenas repartição genérica.",
+              "d42-2-1: avaliar atribuições específicas art. 12 XV–XVII e revogação art. 13 III; conferir cobertura real das competências e estrutura literal art. 3º versus decreto."
+            ]
+          },
+          "prior_audit_current": {
+            "notes": "LC 140/2011, arts. 7–9, 13 e 17: distinção competência de licenciamento e fiscalização comum; teoria e fonte; commit a19498796d3f48244cb3371585402dd32de7511d.",
+            "questions_before": 35,
+            "questions_after": 35,
+            "subsections": 4,
+            "counter_delta": 0,
+            "verified_commits": [
+              "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+              "a19498796d3f48244cb3371585402dd32de7511d"
+            ],
+            "ci_first": {
+              "generators": 47971662742,
+              "quiz": 47971662165,
+              "code": 47971662349,
+              "result": "success",
+              "navigation": 47971662343,
+              "mobile": 47971662269
+            },
+            "ci_latest": {
+              "generators": 47972205555,
+              "quiz": 47972205441,
+              "navigation": 47972205568,
+              "mobile": 47972205543,
+              "result": "queued at observation"
+            },
+            "earlier_quiz_artifact": 16128012118,
+            "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
+            "shared_integration_lease": "Outro agente; não modificado",
+            "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+          }
         },
         "count_before": 0,
         "count_after": 0,
         "questions_before": 35,
-        "questions_after": 35,
-        "added_questions": 0,
-        "autoral": 35,
-        "adapted": 0,
-        "sections_improved": 4,
+        "questions_after": 37,
+        "added_questions": 2,
+        "autoral": 37,
+        "sections_improved": 1,
         "section_map": {
           "d42-1-2": [
             "ima-d42-q1",
@@ -11595,7 +11916,9 @@
             "ima-gerais-d42-24-v1",
             "ima-gerais-d42-25-v1",
             "ima-gerais-d42-26-v1",
-            "ima-d42-final-35-v1"
+            "ima-d42-final-35-v1",
+            "ima-d42-lc140-licenciamento-v1",
+            "ima-d42-lc140-fiscalizacao-v1"
           ],
           "d42-1-1": [
             "ima-d42-objetivo-5-v1",
@@ -11609,281 +11932,19 @@
             "ima-d42-final-31-v1"
           ]
         },
-        "objective_map": {
-          "instrumentos política ambiental": [
-            "ima-d42-q1"
-          ],
-          "CONSEMA": [
-            "ima-d42-q2"
-          ],
-          "natureza IMA": [
-            "ima-d42-q3"
-          ],
-          "vinculação": [
-            "ima-d42-q4"
-          ],
-          "comunicação de dano": [
-            "ima-d42-objetivo-5-v1"
-          ],
-          "poluidor-pagador": [
-            "ima-d42-objetivo-6-v1"
-          ],
-          "informação e participação": [
-            "ima-d42-objetivo-7-v1"
-          ],
-          "funções SISEMA": [
-            "ima-d42-objetivo-8-v1"
-          ],
-          "cadastro rural": [
-            "ima-d42-objetivo-9-v1"
-          ],
-          "autarquia e controle": [
-            "ima-d42-objetivo-10-v1"
-          ],
-          "LC 140": [
-            "ima-d42-objetivo-11-v1"
-          ],
-          "articulação de políticas": [
-            "ima-d42-complemento-12-v1"
-          ],
-          "princípio/objetivo/diretriz": [
-            "ima-d42-complemento-13-v1"
-          ],
-          "instrumentos art. 7": [
-            "ima-d42-final-32-v1"
-          ],
-          "revogação art. 9": [
-            "ima-d42-complemento-15-v1"
-          ],
-          "competência CONSEMA": [
-            "ima-d42-complemento-16-v1"
-          ],
-          "competência secretaria": [
-            "ima-d42-complemento-17-v1"
-          ],
-          "LC 885 estrutura IMA": [
-            "ima-d42-complemento-18-v1"
-          ],
-          "GETIN Decreto 1721": [
-            "ima-d42-complemento-19-v1"
-          ],
-          "sucessão FATMA": [
-            "ima-d42-complemento-20-v1"
-          ],
-          "dever de proteção e comunicação": [
-            "ima-d42-aceite-22-v1"
-          ],
-          "sigilo e visitação": [
-            "ima-d42-aceite-23-v1"
-          ],
-          "paridade e órgãos locais": [
-            "ima-d42-aceite-24-v1"
-          ],
-          "objetivos e diretrizes art. 5–6": [
-            "ima-d42-final-31-v1"
-          ],
-          "competências e revogação CONSEMA": [
-            "ima-d42-final-33-v1"
-          ],
-          "competência secretaria central": [
-            "ima-d42-final-34-v1"
-          ],
-          "patrimônio e receitas": [
-            "ima-d42-final-35-v1"
-          ]
-        },
         "commits": [
-          "9dc76471376aeee3c694bb0cec960d237d345e89",
-          "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
-          "a19498796d3f48244cb3371585402dd32de7511d"
+          "b816461347b74df95d4cb08e888904b8cb77bfc8"
         ],
-        "official_check": {
-          "date": "2026-12-07",
-          "url": "https://concursos.furb.br/informacoes/584",
-          "latest_errata": "01 — 12/11/2026",
-          "new_errata_found": false,
-          "notes": "Edital Anexo V p. 58–60; CF, Lei 9.784, Lei 4.320, Lei SC 14.675 e Lei SC 17.354, decreto estadual 1.721, conforme fontes oficiais. Pesquisa FURB sem novo par caderno/gabarito confirmado para os itens incluídos."
-        },
         "verified": [
-          "JSON e HTML dos quizzes atualizados atomicamente; reprodução byte a byte do conteúdo anterior dos fieldsets antes da correção; IDs, opções e gabaritos preservados.",
-          "IDs do catálogo, ordem, unicidade e contagens conferidos com as fontes atuais; calendário preservado.",
-          "Edital e Errata 01 de 12/11/2026 consultados no portal FURB em 07/12/2026; consulta pontual às normas oficiais, sem certificação de cada dispositivo.",
-          "Inspeção visual amostral do artefato 16127280083: captura de feedback das três primeiras questões de cada aula, não aceite integral. Mapas herdados não equivalem a cobertura semântica certificada."
+          "LC 140/2011 arts. 13 e 17 e interpretação conforme STF ADI 4757; dois itens autorais com distratores individuais e exemplo aplicado.",
+          "Geradores oficiais reproduziram HTML anterior byte a byte; 35 IDs anteriores intactos, 37 únicos, dois HTMLs regenerados; catálogo, agenda, question_ids e matriz G-153 atualizados atomicamente por CAS de HEAD."
         ],
-        "tests": {
-          "generator_baseline_match": true,
-          "prior_commit": "5d7f621069e89ef07f9d0ceebf6662a180e7200a",
-          "prior_runs": {
-            "generator": {
-              "id": 47967074440,
-              "conclusion": "success"
-            },
-            "quiz": {
-              "id": 47967074323,
-              "conclusion": "success"
-            },
-            "published_code": {
-              "id": 47967074395,
-              "conclusion": "success"
-            },
-            "navigation": {
-              "id": 47967074392,
-              "status": "in_progress"
-            },
-            "mobile": {
-              "id": 47967074374,
-              "status": "queued"
-            }
-          },
-          "current_commit": "9dc76471376aeee3c694bb0cec960d237d345e89",
-          "current_runs": {
-            "generator": {
-              "id": 47969369135,
-              "status": "queued"
-            },
-            "quiz": {
-              "id": 47969369270,
-              "status": "queued"
-            },
-            "published_code": {
-              "id": 47969369130,
-              "status": "queued"
-            },
-            "navigation": {
-              "id": 47969369070,
-              "status": "queued"
-            },
-            "mobile": {
-              "id": 47969369133,
-              "status": "queued"
-            }
-          },
-          "visual_artifact": 16127280083,
-          "visual_acceptance": false,
-          "semantic_acceptance": false,
-          "pages_current_confirmed": false
-        },
         "pending": [
-          "d42-2-2: LC 140/2011, arts. 13 e 17 §3º: licenciamento por único ente, manifestação não vinculante, fiscalização comum e prevalência do auto do licenciador — questão atual 11 avalia apenas repartição genérica.",
-          "d42-2-1: avaliar atribuições específicas art. 12 XV–XVII e revogação art. 13 III; conferir cobertura real das competências e estrutura literal art. 3º versus decreto.",
-          "Confirmar referência normativa de cada objetivo e distrator, incluindo errata integral; fechar matriz atômica sem duplicar questões.",
-          "Inspecionar versão atual em todos os estados, subseções, blocos de quiz e feedback nas seis larguras; validar Lido, navegação, persistência, revisões e acessibilidade manual. Testes de geradores, quizzes e backup/planejamento no commit d6af7be passaram; não repetir os mesmos testes sem mudança de dependências.",
-          "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite."
+          "d42-2-1: verificar atribuições específicas art. 12 XV–XVII, revogação art. 13 III e distinção da estrutura literal art. 3º versus decreto. A consulta ALESC não retornou o texto pretendido; não certificar.",
+          "Aceite semântico integral de todos os objetivos e distratores, acessibilidade, evidência visual integral e publicação real; consultar CI da versão b816461.",
+          "Não repetir complementos LC 140 já integrados; não incrementar contador antes do aceite."
         ],
-        "next_action": "Retomar somente IDs deste lote após nova reserva CAS. Tratar lacunas específicas listadas, adquirir global:integration quando livre para alterações de catálogo/agenda, validar resultados do CI e evidência visual/deploy. Não repetir correção da igualdade. Incrementar exatamente uma vez somente com todos os critérios comprovados.",
-        "questions_explanations_improved": 5,
-        "distractor_explanations_improved": 16,
-        "audit_current": {
-          "execution_id": "audit-20261207-2338-c6d31b9e",
-          "checkpoint_base": "audit-20261207-2328-a71fc9d2",
-          "counter_delta": 0,
-          "questions_reviewed": 35,
-          "subsections_read": 4,
-          "review_scope": "Leitura de enunciados, alternativas, gabaritos, explicações, distratores e blocos teóricos; verificações estruturais JSON/HTML, conferência normativa pontual e exemplos/cálculos. Não equivale a certificação exaustiva de cada referência ou cobertura de todos os objetivos.",
-          "semantic_acceptance": false,
-          "visual_acceptance": false,
-          "pages_current_confirmed": false,
-          "prior_runs": {
-            "generator": {
-              "id": 47972205555,
-              "conclusion": "success"
-            },
-            "quiz": {
-              "id": 47972205441,
-              "conclusion": "success",
-              "artifact": 16127529161
-            },
-            "navigation": {
-              "id": 47972205568,
-              "conclusion": "failure",
-              "jobs": [
-                147160794590,
-                147160794805
-              ]
-            },
-            "mobile": {
-              "id": 47972205543,
-              "revision": "a19498796d3f48244cb3371585402dd32de7511d",
-              "artifacts": {
-                "320": 16127399651,
-                "360": 16129365576,
-                "390": 16128701941,
-                "430": 16128841519,
-                "768": 16129176009,
-                "1280": 16128123399
-              },
-              "visual_review": "Inspecionadas capturas do viewport inicial das oito páginas do lote nas seis larguras (48); sem falha visual evidente nessas imagens; não toda a extensão nem estados interativos. Aula 40 ainda com 49 questões nesse snapshot."
-            }
-          },
-          "current_commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
-          "current_runs": {
-            "generators": {
-              "id": 47973144738,
-              "conclusion": "success"
-            },
-            "quiz": {
-              "id": 47973144688,
-              "conclusion": "success",
-              "artifact": 16129895021
-            },
-            "code": {
-              "id": 47973144690,
-              "conclusion": "success",
-              "scope": "teste de código; Pages atual não confirmado"
-            },
-            "backup_planning": {
-              "id": 47973144747,
-              "conclusion": "success"
-            },
-            "navigation": {
-              "id": 47973144727,
-              "status": "in_progress_at_observation"
-            },
-            "mobile": {
-              "id": 47973144677,
-              "status": "in_progress_or_queued_at_observation"
-            }
-          },
-          "shared_regression": {
-            "prior_run": 47972486675,
-            "notes": "verificar-cobrado-prova.mjs:46 tenta clicar radio desabilitado ti-bigo-08; verificar-microaulas-ima.mjs:60 divergência 2 != 3 no run 47972205568; versão posterior do teste microaulas já considera expectedAnnulled, não comprovado novo aceite. Não editar superfícies globais/legadas sem lease; global:integration atualmente reservado por outro agente."
-          },
-          "official_check": "Portal FURB, Anexo V pp. 58–60, última Errata 01 12/11/2026 listada; fontes federais e ALESC consultadas pontualmente. Biblioteca privada consultada parcialmente; estado/plano e regras integrais ainda requerem leitura.",
-          "pending_objectives": [
-            "d42-2-2: LC 140/2011, arts. 13 e 17 §3º: licenciamento por único ente, manifestação não vinculante, fiscalização comum e prevalência do auto do licenciador — questão atual 11 avalia apenas repartição genérica.",
-            "d42-2-1: avaliar atribuições específicas art. 12 XV–XVII e revogação art. 13 III; conferir cobertura real das competências e estrutura literal art. 3º versus decreto."
-          ]
-        },
-        "prior_audit_current": {
-          "notes": "LC 140/2011, arts. 7–9, 13 e 17: distinção competência de licenciamento e fiscalização comum; teoria e fonte; commit a19498796d3f48244cb3371585402dd32de7511d.",
-          "questions_before": 35,
-          "questions_after": 35,
-          "subsections": 4,
-          "counter_delta": 0,
-          "verified_commits": [
-            "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
-            "a19498796d3f48244cb3371585402dd32de7511d"
-          ],
-          "ci_first": {
-            "generators": 47971662742,
-            "quiz": 47971662165,
-            "code": 47971662349,
-            "result": "success",
-            "navigation": 47971662343,
-            "mobile": 47971662269
-          },
-          "ci_latest": {
-            "generators": 47972205555,
-            "quiz": 47972205441,
-            "navigation": 47972205568,
-            "mobile": 47972205543,
-            "result": "queued at observation"
-          },
-          "earlier_quiz_artifact": 16128012118,
-          "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
-          "shared_integration_lease": "Outro agente; não modificado",
-          "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
-        }
+        "next_action": "Retomar somente com nova reserva CAS; verificar CI, publicação, fontes estaduais e lacunas restantes."
       },
       "ima-2027-01-20": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
