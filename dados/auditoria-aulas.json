@@ -19871,7 +19871,7 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:lesson-editorial-cleanup": {
-        "status": "implementado_aguardando_validacao",
+        "status": "parcial",
         "execution_id": "mel-editorial-27-31-20261208-4c7a",
         "at": "2026-12-08T18:53:29.083Z",
         "previous_checkpoint": {
@@ -20551,31 +20551,26 @@
           "generated_sources": 48,
           "cleaned": 31,
           "pending_review": 17,
-          "accepted": 26
+          "accepted": 31
         },
         "verified": [
           "12 arquivos: cinco fontes JSON, cinco HTMLs, catálogo e script preventivo; descrições exclusivamente temáticas; preservados 20 IDs Lido, módulos, questões, pesos e contadores.",
           "Comparação reversível exata dos cinco HTMLs e JSONs; remoção de cinco exceções sem novas exceções.",
-          "Gerador, --check e backup/planejamento aprovados; consultar resultados individuais dos demais testes."
+          "Gerador, --check e backup/planejamento aprovados; consultar resultados individuais dos demais testes.",
+          "Reconciliados os sete workflows com conclusão success. Jobs mobile nas seis larguras e consolidação; smoke-mobile/smoke-adaptive; comparação publicada e quizzes com passos executados e aprovados. Diff até 8f3b8a7 somente documentação e registro/fila."
         ],
         "tests": [
           {
-            "id": 48135336157,
-            "name": "Aceite funcional integral dos questionários",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "id": 48135336359,
             "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
-            "id": 48135336411,
-            "name": "Verificar código no site publicado",
-            "status": "in_progress",
-            "conclusion": null
+            "id": 48135336464,
+            "name": "Validar navegação e leitura mobile",
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48135336341,
@@ -20590,14 +20585,20 @@
             "conclusion": "success"
           },
           {
-            "id": 48135336464,
-            "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "id": 48135335471,
             "name": "pages build and deployment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48135336411,
+            "name": "Verificar código no site publicado",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48135336157,
+            "name": "Aceite funcional integral dos questionários",
             "status": "completed",
             "conclusion": "success"
           }
@@ -20754,15 +20755,29 @@
           }
         ],
         "pending": [
-          "Reconciliar workflows ainda não aprovados e confirmar comparação do site publicado; não repetir implementação 27–31.",
           "Limpeza 32 em diante, microaulas, legados, modelos e geradores; inspeção visual individual em MEL-MOBILE."
         ],
-        "next_action": "Reconciliar runs do lote 27–31, aceitar quando comprovado; selecionar aulas 32–36 em nova rodada."
+        "next_action": "Selecionar aulas 32–36; não reabrir 01–31 sem regressão comprovada.",
+        "batch_acceptance": {
+          "status": "aceito",
+          "scope": "Limpeza editorial 27–31; sete workflows, publicação e comparação publicada",
+          "commit": "f890a125bd0b99a1948229251f713487814036f1",
+          "tests": [
+            48135336359,
+            48135336464,
+            48135336341,
+            48135336282,
+            48135335471,
+            48135336411,
+            48135336157
+          ],
+          "visual_manual": false
+        }
       },
       "global:editorial-automation": {
         "execution_id": "mel-reconcile-20261208-1826-72c9",
         "at": "2026-12-08T18:30:00Z",
-        "status": "validacao_falhou",
+        "status": "parcial",
         "verified": [
           "Automação existente ativa, periodicidade horária; histórico de disparos reais consultado. Último resultado agendado de 08/12 às 14h44–14h45 BRT relata que não executou consultas ao GitHub após identificar ferramentas, zero commits/aceites. Status do disparo completed não comprova manutenção.",
           "Instruções salvas foram atualizadas às 15h04 BRT, depois da rodada acima, já exigem fetch_file como primeira ação, reconciliação CI, reserva, uma tarefa e commit. Próximo disparo previsto 15h50 BRT; não foi disparado manualmente nesta rodada para não confundir evidência."
@@ -20770,7 +20785,7 @@
         "pending": [
           "Comprovar disparo agendado posterior à atualização com leitura efetiva da fila e HEAD, execução de tarefa elegível, commit, CI, publicação e aceite quando aplicável; sem criar nova automação."
         ],
-        "next_action": "Consultar histórico/resultado do próximo disparo automático e confrontar SHA/commit/CI com GitHub. Se persistir falha de chamada, corrigir o ambiente/instruções da automação existente; não contar execução manual.",
+        "next_action": "Monitoramento retomado após 15h04; comprovar disparo autônomo com correção real, commit, CI e aceite, não apenas leitura. Consultar próximo resultado e corrigir interrupção operacional.",
         "prior_checkpoint": {
           "execution_id": "mel-auto-20261208-1805-c67e",
           "at": "2026-12-08T18:06:00Z",
@@ -20786,6 +20801,15 @@
           ],
           "next_action": "Consultar histórico da automação existente e correlacionar resultado agendado com commits/runs/checkpoint do repositório. Não fechar issue #1.",
           "issue_comment_id": 7526232552
+        },
+        "latest_scheduled_verification": {
+          "scheduled_for": "2026-12-08T18:50:25Z",
+          "started_at": "2026-12-08T19:19:56.370814Z",
+          "completed_at": "2026-12-08T19:20:17.164284Z",
+          "head_consulted": "8f3b8a7670e8e38e25a957e15c569d590c3097a0",
+          "read_queries_confirmed_by_run_report": true,
+          "editorial_commits": 0,
+          "acceptance_events": 0
         }
       }
     },
