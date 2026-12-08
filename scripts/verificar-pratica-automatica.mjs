@@ -133,8 +133,13 @@ try{
  assert(state.logs.length===6,'Desfazer revisão apagou respostas realmente enviadas');
  console.log('OK: revisão gerada, respondida e reversível sem apagar avaliação.');
 
+ const legacyPattern=/\/dados\/(?:questoes-casan-aocp|blocos-questoes-casan|questoes-casan-extra)\.json(?:\?.*)?$/;
+ const legacyRequests=[];
+ const blockLegacy=route=>{legacyRequests.push(route.request().url());return route.fulfill({status:404,body:'Banco histórico indisponível no cenário IMA'});};
+ await context.route(legacyPattern,blockLegacy);
  await goto('aulas/questoes-ima.html');
  await ready(12);
+ assert(legacyRequests.length===0,'Treino IMA requisitou banco exclusivo CASAN');
  assert(await page.locator('.ce-original-source').count()===12,
    'Treino IMA deve usar 12 questões adaptadas de temas da banca FURB.');
  assert(await page.locator('form[data-ce-quiz] fieldset label').count()===60,'Treino IMA deve exibir 12 × 5 alternativas completas');
@@ -143,7 +148,9 @@ try{
  state=await inspect();
  assert(state.logs.length===9,'Treino IMA deveria gerar 3 sessões de disciplinas');
  assert(state.logs.slice(-3).every(x=>x.exam==='ima'),'Avaliação do IMA misturada com CASAN');
- console.log('OK: treino futuro IMA, 12 questões e separação de avaliações entre editais.');
+ assert(legacyRequests.length===0,'Correção IMA requisitou banco exclusivo CASAN');
+ await context.unroute(legacyPattern,blockLegacy);
+ console.log('OK: treino futuro IMA, 12 questões, sem bancos CASAN e separação de avaliações entre editais.');
 
  await goto('aulas/banco-dados.html');
  assert(await page.locator('form[data-ce-quiz]').count()===0,'Aula de Banco de Dados não pode incluir avaliação');
@@ -169,6 +176,7 @@ try{
  // Todos os registros abaixo são sintéticos, em contexto de teste descartável.
  await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});
  await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+ await context.route(legacyPattern,blockLegacy);
  const dailyId='ima-2026-11-29', quizId='questoes-'+dailyId;
  const daily=JSON.parse(await readFile(resolve(root,'dados/aulas-diarias/'+dailyId+'.json'),'utf8'));
  const quiz=JSON.parse(await readFile(resolve(root,'dados/questionarios/'+quizId+'.json'),'utf8'));
@@ -247,6 +255,7 @@ try{
  const reviewFeedback=await page.locator('#reviewAutoPractice [data-ce-feedback] .ce-quiz-feedback-list>li').evaluateAll(items=>items.map(li=>({status:li.querySelector('.ce-quiz-feedback-status')?.textContent,distractors:li.querySelectorAll('.ce-quiz-feedback-distractor').length})));
  assert(reviewFeedback.length===reviewQuestions.length&&reviewFeedback.every(x=>x.status==='CORRETA'),'Revisão sem feedback estruturado');
  assert(reviewFeedback.every((x,i)=>x.distractors===reviewQuestions[i].distractors),'Revisão concatenou distratores');
+ assert(legacyRequests.length===0,'Revisão diária IMA requisitou banco exclusivo CASAN');
  const reviewedDaily=await inspect();
  assert(reviewedDaily.done[dailyReviewId]===true&&reviewedDaily.logs.some(s=>s.reviewOf===dailyReviewId&&s.exam==='ima'),'Revisão diária não registrada após envio');
  console.log('OK: aula 06, seis subseções, leitura reversível, '+seenDaily.length+' questões em '+block+' blocos, disciplinas separadas e revisão do erro por ID.');

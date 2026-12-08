@@ -17,7 +17,7 @@ const today=()=>{
 const parse=(key,fallback)=>{try{const x=JSON.parse(localStorage.getItem(key)||'null');return x??fallback;}catch{return fallback;}};
 const el=(name,text,className)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-let bank=null,config=null;
+let bank=null,config=null,casanLoad=null,reviewOpenSequence=0;
 function validQuestion(q){
  return q&&typeof q.id==='string'&&/^[a-z0-9-]{3,60}$/.test(q.id)&&
  ['ti','portugues','rlm','legislacao','atualidades','adm'].includes(q.subject)&&
@@ -52,29 +52,21 @@ function validAocp(q){
   typeof q.source.paper_url==='string'&&q.source.paper_url.startsWith('https://arquivos.qconcursos.com/prova/')&&
   typeof q.source.answer_key_url==='string'&&q.source.answer_key_url.startsWith('https://arquivos.qconcursos.com/prova/');
 }
+// A prática IMA não depende dos arquivos exclusivos de outros concursos.
 async function load(){
- const [r1,r2,r3,r4,r5,r6,r7]=await Promise.all([
-   fetch(BANK,{cache:'no-store'}),fetch(REAL,{cache:'no-store'}),
-   fetch(ADAPTED,{cache:'no-store'}),fetch(CONFIG,{cache:'no-store'}),fetch(AOCP,{cache:'no-store'}),
-   fetch(TOPIC_SETS,{cache:'no-store'}),fetch(EXTRA,{cache:'no-store'})
- ]);
- if(!r1.ok||!r2.ok||!r3.ok||!r4.ok||!r5.ok||!r6.ok||!r7.ok)throw Error('Banco de questões, blocos prontos ou calendário indisponível.');
- const reserve=await r1.json(),original=await r2.json(),adapted=await r3.json(),calendar=await r4.json(),aocp=await r5.json(),sets=await r6.json(),extra=await r7.json();
+ const [r1,r2,r3,r4]=await Promise.all([BANK,REAL,ADAPTED,CONFIG].map(url=>fetch(url,{cache:'no-store'})));
+ if(!r1.ok||!r2.ok||!r3.ok||!r4.ok)throw Error('Banco de questões ou calendário indisponível.');
+ const reserve=await r1.json(),original=await r2.json(),adapted=await r3.json(),calendar=await r4.json();
  if(reserve.schema_version!==1||!Array.isArray(reserve.questions)||!reserve.questions.every(validQuestion))throw Error('Banco de reserva inválido.');
  if(original.schema_version!==1||!Array.isArray(original.questions)||!original.questions.every(validReal))throw Error('Referências de provas reais inválidas.');
  if(adapted.schema_version!==1||!Array.isArray(adapted.questions)||!adapted.questions.every(validAdapted))throw Error('Questões adaptadas incompletas ou sem alternativas.');
- if(aocp.schema_version!==1||!Array.isArray(aocp.questions)||aocp.questions.length!==13||!aocp.questions.every(validAocp))throw Error('Questões AOCP incompletas ou sem alternativas/fontes.');
- if(extra.schema_version!==1||!Array.isArray(extra.questions)||extra.questions.length!==25||
-   extra.questions.filter(q=>q.kind==='adaptada').length!==13||
-   !extra.questions.every(q=>q.kind==='adaptada'?validAocp(q):(q.kind==='autoral'&&validQuestion(q)&&q.exams.includes('casan'))))
-  throw Error('Reserva extra CASAN incompleta ou sem fontes/alternativas.');
  const origins=new Map(original.questions.map(q=>[q.id,q]));
  const adaptations=adapted.questions.map(q=>{
    const orig=origins.get(q.origin_id);
    if(!orig||orig.subject!==q.subject)throw Error('Questão adaptada sem fonte identificada: '+q.id);
    return {...q,source:orig.source,exams:orig.exams,saturday:orig.saturday};
  });
- const all=[...aocp.questions,...adaptations,...reserve.questions,...extra.questions];
+ const all=[...adaptations,...reserve.questions];
  let imaMicroUnits=[];
  if(document.querySelector('[data-ce-practice="ima-micro"]')){
    const [rUnits,rQuestions]=await Promise.all([
@@ -106,6 +98,24 @@ async function load(){
  }
  const ids=all.map(q=>q.id);
  if(ids.length!==new Set(ids).size)throw Error('IDs repetidos nos exercícios.');
+ bank={...reserve,questions:all,sets:[],imaMicroUnits};
+ config=calendar;return bank;
+}
+// Compatibilidade transitória: somente acessos explícitos ao legado.
+async function loadCasanBanks(){
+ if(casanLoad)return casanLoad;
+ casanLoad=(async()=>{
+  const [rA,rS,rE]=await Promise.all([AOCP,TOPIC_SETS,EXTRA].map(url=>fetch(url,{cache:'no-store'})));
+  if(!rA.ok||!rS.ok||!rE.ok)throw Error('Bancos históricos CASAN indisponíveis.');
+  const aocp=await rA.json(),sets=await rS.json(),extra=await rE.json();
+ if(aocp.schema_version!==1||!Array.isArray(aocp.questions)||aocp.questions.length!==13||!aocp.questions.every(validAocp))throw Error('Questões AOCP incompletas ou sem alternativas/fontes.');
+ if(extra.schema_version!==1||!Array.isArray(extra.questions)||extra.questions.length!==25||
+   extra.questions.filter(q=>q.kind==='adaptada').length!==13||
+   !extra.questions.every(q=>q.kind==='adaptada'?validAocp(q):(q.kind==='autoral'&&validQuestion(q)&&q.exams.includes('casan'))))
+  throw Error('Reserva extra CASAN incompleta ou sem fontes/alternativas.');
+ const all=[...aocp.questions,...bank.questions,...extra.questions];
+ const ids=all.map(q=>q.id);
+ if(ids.length!==new Set(ids).size)throw Error('IDs repetidos nos exercícios.');
  if(sets.schema_version!==1||sets.exam!=='casan'||sets.min_ready_pages<5||
    !Array.isArray(sets.sets)||sets.sets.length<sets.min_ready_pages||
    new Set(sets.sets.map(s=>s.id)).size!==sets.sets.length)
@@ -120,8 +130,10 @@ async function load(){
     throw Error('Questão do bloco CASAN sem origem AOCP ou conteúdo: '+id);
   }
  }
- bank={...reserve,questions:all,sets:sets.sets,imaMicroUnits};
- config=calendar;return bank;
+ bank={...bank,questions:all,sets:sets.sets};
+ return bank;
+ })().catch(error=>{casanLoad=null;throw error;});
+ return casanLoad;
 }
 function questionElement(q,index){
  const f=el('fieldset');f.dataset.ceQuestion=q.id;f.dataset.correct=q.correct;f.dataset.ceSubject=q.subject;if(q.annulled===true)f.dataset.annulled='true';
@@ -402,9 +414,18 @@ function renderTasks(){
    mount.append(card);
  }
 }
-function openReview(task){
+async function openReview(task){
  const stage=document.getElementById('reviewAutoPractice');
  if(!stage)return;
+ const sequence=++reviewOpenSequence;
+ if(task.session.exam==='casan'){
+  try{await loadCasanBanks();}
+  catch(error){
+   if(sequence===reviewOpenSequence)stage.replaceChildren(el('p','Não foi possível carregar a revisão histórica: '+error.message+'. O registro original permanece preservado.'));
+   return;
+  }
+ }
+ if(sequence!==reviewOpenSequence)return;
  const selected=pickFor(task);
  stage.replaceChildren();
  if(!selected.length){
@@ -522,7 +543,7 @@ async function init(){
    const a=el('a','Escolher microaula no catálogo');a.href='../aulas.html#ima-microtrilha';
    practice.replaceChildren(el('p','Selecione uma microaula no catálogo para abrir suas questões. Nenhum progresso foi alterado.'),a);return;
  }
- try{await load();if(practice)await renderPractice();if(reviews){await loadDailyPool();await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
+ try{await load();if(practice){if(['saturday','topic'].includes(practice.dataset.cePractice))await loadCasanBanks();await renderPractice();}if(reviews){await loadDailyPool();await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
  catch(error){
    const stage=practice||reviews;
    stage?.replaceChildren(el('p','Não foi possível carregar as questões: '+error.message+'. O progresso salvo não foi alterado.'));

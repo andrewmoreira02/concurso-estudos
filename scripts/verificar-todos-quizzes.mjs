@@ -22,6 +22,8 @@ async function audit(path){
  const context=await browser.newContext({viewport:{width:390,height:800},deviceScaleFactor:1});
  await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const legacyRequests=[];
+ if(!path.includes('-casan.html')&&!path.includes('questoes-casan-'))await context.route(/\/dados\/(?:questoes-casan-aocp|blocos-questoes-casan|questoes-casan-extra)\.json(?:\?.*)?$/,route=>{legacyRequests.push(route.request().url());return route.fulfill({status:404,body:'Banco histórico indisponível no cenário IMA'});});
  try{
   await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
   const form=page.locator('form[data-ce-quiz]');await form.locator('[data-ce-question]').first().waitFor({timeout:15000});
@@ -53,6 +55,7 @@ async function audit(path){
    blocks++;const next=form.getByRole('button',{name:'Próximo bloco de questões →'});if(!await next.count())break;
    assert(blocks<100,path+': ciclo');await next.click();
   }while(true);
+  assert.deepEqual(legacyRequests,[],path+': prática IMA requisitou banco exclusivo CASAN');
   const logs=await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]'));
   assert.equal(logs.reduce((n,s)=>n+s.valid,0),valid,path+': válidas');assert.equal(logs.reduce((n,s)=>n+s.correct,0),correct,path+': acertos');assert.equal(logs.reduce((n,s)=>n+s.annulled,0),annulled,path+': anuladas');assert.deepEqual(logs.flatMap(s=>s.wrongQuestionIds).sort(),wrongIds.sort(),path+': erros');assert.equal(new Set(logs.map(s=>s.exam)).size,1,path+': concursos misturados');assert.deepEqual(errors,[],path+': erros JS');
   return {path,questions:seen.size,valid,correct,annulled,blocks,viewportChecks:checks};
