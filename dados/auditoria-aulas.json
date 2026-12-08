@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T01:58:00Z",
+  "updated_at": "2026-12-08T01:58:33.623Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7473,18 +7473,6 @@
         "expires_at": "2026-12-08T03:45:00Z",
         "status": "reserved"
       },
-      "ima-2027-01-08": {
-        "execution_id": "audit-20261207-2246-ti33-34-7d90",
-        "reserved_at": "2026-12-08T01:47:09.046Z",
-        "expires_at": "2026-12-08T03:47:09.046Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-09": {
-        "execution_id": "audit-20261207-2246-ti33-34-7d90",
-        "reserved_at": "2026-12-08T01:47:09.046Z",
-        "expires_at": "2026-12-08T03:47:09.046Z",
-        "status": "reserved"
-      },
       "ima-2026-12-07": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
         "reserved_at": "2026-12-08T01:54:00Z",
@@ -11482,7 +11470,7 @@
       },
       "ima-2027-01-08": {
         "execution_id": "audit-20261207-2246-ti33-34-7d90",
-        "at": "2026-12-08T01:55:06.942Z",
+        "at": "2026-12-08T01:58:33.623Z",
         "status": "complementos_semanticos_integrados_aguardando_validacao",
         "prior_count": 1,
         "increment_for_same_cycle": false,
@@ -11526,11 +11514,62 @@
         "pending": [
           "Confirmar CI e deploy, regressão funcional de todos os itens e inspeção visual da versão integrada; não incrementar contador por complemento do mesmo ciclo."
         ],
-        "next_action": "Conferir workflows do commit de integração das duas aulas, validar as 60 questões e os novos objetivos; registrar complemento do ciclo anterior sem incremento."
+        "next_action": "Retomar lease CAS exclusivo, conferir resultados de Actions já disparados (evitar duplicar), validar eventuais falhas e inspeção visual, confirmar deploy de descendente, registrar complemento sem incremento e liberar lease. Aula 32 pertence a outra execução.",
+        "integration_commit": "ed1b1ba4c1105003b05f2d313d37b91db82aa105",
+        "workflow_runs": [
+          {
+            "id": 47966587613,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587800,
+            "name": "Regressão dirigida IMA 32–34",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587822,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587729,
+            "name": "Validar navegação e leitura mobile",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587699,
+            "name": "Validar geradores didáticos",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587798,
+            "name": "Verificar código no site publicado",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587634,
+            "name": "Backup, migrações e planejamento no navegador",
+            "status": "queued",
+            "conclusion": null
+          }
+        ],
+        "pages": {
+          "run_id": 47966586238,
+          "conclusion": "cancelled",
+          "next": "Confirmar implantação de descendente com blobs iguais ou validar mudanças posteriores."
+        },
+        "issue_comment_id": 7502662823
       },
       "ima-2027-01-09": {
         "execution_id": "audit-20261207-2246-ti33-34-7d90",
-        "at": "2026-12-08T01:55:06.944Z",
+        "at": "2026-12-08T01:58:33.623Z",
         "status": "complementos_semanticos_integrados_aguardando_validacao",
         "prior_count": 1,
         "increment_for_same_cycle": false,
@@ -11574,7 +11613,58 @@
         "pending": [
           "Confirmar CI e deploy, regressão funcional de todos os itens e inspeção visual da versão integrada; não incrementar contador por complemento do mesmo ciclo."
         ],
-        "next_action": "Conferir workflows do commit de integração das duas aulas, validar as 60 questões e os novos objetivos; registrar complemento do ciclo anterior sem incremento."
+        "next_action": "Retomar lease CAS exclusivo, conferir resultados de Actions já disparados (evitar duplicar), validar eventuais falhas e inspeção visual, confirmar deploy de descendente, registrar complemento sem incremento e liberar lease. Aula 32 pertence a outra execução.",
+        "integration_commit": "ed1b1ba4c1105003b05f2d313d37b91db82aa105",
+        "workflow_runs": [
+          {
+            "id": 47966587613,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587800,
+            "name": "Regressão dirigida IMA 32–34",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587822,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587729,
+            "name": "Validar navegação e leitura mobile",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587699,
+            "name": "Validar geradores didáticos",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587798,
+            "name": "Verificar código no site publicado",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 47966587634,
+            "name": "Backup, migrações e planejamento no navegador",
+            "status": "queued",
+            "conclusion": null
+          }
+        ],
+        "pages": {
+          "run_id": 47966586238,
+          "conclusion": "cancelled",
+          "next": "Confirmar implantação de descendente com blobs iguais ou validar mudanças posteriores."
+        },
+        "issue_comment_id": 7502662823
       }
     },
     "completed": {
