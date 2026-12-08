@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-debug-overlay-20261208-2326-7f3c",
-        "reserved_at": "2026-12-08T23:25:55.557Z",
-        "expires_at": "2026-12-09T01:25:55.557Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-debug-overlay-20261208-2326-7f3c",
-        "reserved_at": "2026-12-08T23:25:55.557Z",
-        "expires_at": "2026-12-09T01:25:55.557Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-debug-overlay-20261208-2326-7f3c",
-        "reserved_at": "2026-12-08T23:25:55.557Z",
-        "expires_at": "2026-12-09T01:25:55.557Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -21720,7 +21702,64 @@
         "count_before": 1,
         "count_after": 1,
         "questions": 32,
-        "valid_questions": 31
+        "valid_questions": 31,
+        "followup_overlay_20261208": {
+          "execution_id": "mel-debug-overlay-20261208-2326-7f3c",
+          "status": "implementado_aguardando_validacao",
+          "reference_head": "954d6534e7714d531d314a46f11256f197c62deb",
+          "at": "2026-12-08T23:31:53.545Z",
+          "files": [
+            "assets/demonstracoes.js",
+            "assets/demonstracoes.css",
+            "aulas/ima-2026-11-24.html",
+            "scripts/verificar-codigo-publicado.mjs",
+            "docs/PADRAO_AULA_DIARIA.md",
+            "melhorias.md"
+          ],
+          "assets": {
+            "js": "dd2e827246b001e46695c5605f483d796a5ae617",
+            "css": "62a712417b109a41029e2fcfa069e66f44f4a98e"
+          },
+          "evidence": {
+            "artifact": 16229566604,
+            "previous_publication_run": 48185760831,
+            "passed": [
+              48181526043,
+              48181526137,
+              48182103662,
+              48182462797,
+              48185760852,
+              48185760831,
+              48185760861,
+              48185760903,
+              48185760936,
+              48185758638
+            ],
+            "pending_previous": [
+              48185760875
+            ],
+            "offline": {
+              "widths": [
+                320,
+                385,
+                1280
+              ],
+              "examples": 15,
+              "observed_collisions": [
+                32,
+                32,
+                40
+              ],
+              "restoration": true,
+              "limitation": "Chromium com HTML e assets injetados em about:blank, storage sintético; uma exceção de URL relativa no ambiente artificial, navegação real bloqueada pela política do navegador. Não equivale a CI nem aceite visual."
+            }
+          },
+          "pending": [
+            "CI da correção de sobreposição, publicação e capturas finais",
+            "Inspeção visual individual, foco/navegação real e aceite semântico restante Aula 01"
+          ],
+          "next_action": "Reconciliar o commit que introduziu este checkpoint e os runs pertinentes; corrigir falhas e validar capturas finais."
+        }
       }
     },
     "completed": {

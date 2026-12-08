@@ -3,6 +3,37 @@
 (() => {
   "use strict";
   const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // A navegação fixa continua disponível fora do exemplo. Durante uma colisão
+  // geométrica com um depurador, ocultar apenas a barra que o encobre, sem
+  // alterar o fluxo da página nem retirar foco de um controle de navegação.
+  const depuradores = [...document.querySelectorAll("[data-ce-debugger]")];
+  if (depuradores.length) {
+    let quadroPendente = false;
+    function atualizarNavegacao() {
+      quadroPendente = false;
+      const areas = depuradores.map(depurador => depurador.getBoundingClientRect());
+      for (const barra of document.querySelectorAll(".ce-lesson-page :is(.nl-header,.ce-standard-header,.topbar,.masthead,.ce-reader-bottom)")) {
+        const caixa = barra.getBoundingClientRect();
+        const fixa = ["fixed", "sticky"].includes(getComputedStyle(barra).position);
+        const colide = fixa && caixa.width > 0 && caixa.height > 0 && areas.some(area =>
+          area.width > 0 && area.height > 0 && caixa.left < area.right && caixa.right > area.left && caixa.top < area.bottom && caixa.bottom > area.top);
+        barra.classList.toggle("ce-demo-navigation-obscuring", colide);
+      }
+    }
+    function agendarNavegacao() {
+      if (!quadroPendente) { quadroPendente = true; window.requestAnimationFrame(atualizarNavegacao); }
+    }
+    window.addEventListener("scroll", agendarNavegacao, {passive: true});
+    window.addEventListener("resize", agendarNavegacao, {passive: true});
+    window.addEventListener("load", agendarNavegacao, {once: true});
+    if ("ResizeObserver" in window) {
+      const observadorTamanho = new ResizeObserver(agendarNavegacao);
+      depuradores.forEach(depurador => observadorTamanho.observe(depurador));
+    }
+    agendarNavegacao();
+  }
+
   for (const demonstracao of document.querySelectorAll("[data-ce-demo]")) {
     const etapas = [...demonstracao.querySelectorAll(".ce-demo-steps > li")];
     if (etapas.length < 2) continue;

@@ -46,6 +46,26 @@ try{
     assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
     await page.locator('#d24-1-1 [data-ce-debugger] > pre:has(> code)').first().screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
     const demos=page.locator('[data-ce-debugger]');
+
+ // A navegação da aula não pode encobrir a área didática. Medir colisões reais
+ // no viewport, em vez de esconder barras só para produzir screenshots.
+ async function verificarBarras(alvo) {
+   await alvo.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   await page.waitForFunction(()=>{
+     const areas=[...document.querySelectorAll('[data-ce-debugger]')].map(el=>el.getBoundingClientRect());
+     return [...document.querySelectorAll('.ce-lesson-page :is(.nl-header,.ce-standard-header,.topbar,.masthead,.ce-reader-bottom)')].every(barra=>{
+       const r=barra.getBoundingClientRect(), s=getComputedStyle(barra);
+       const fixa=['fixed','sticky'].includes(s.position);
+       if(!fixa||!r.width||!r.height)return true;
+       const colide=areas.some(a=>a.width>0&&a.height>0&&r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top);
+       return barra.classList.contains('ce-demo-navigation-obscuring')===colide &&
+         (colide ? barra.matches(':focus-within')||s.visibility==='hidden' : s.visibility==='visible');
+     });
+   },{},{timeout:3000});
+   return await page.locator('.ce-demo-navigation-obscuring').count();
+ }
+ let colisoesObservadas=0;
+
     for(let indice=0;indice<await demos.count();indice++){
       const demo=demos.nth(indice);
       const nome='artifacts/codigo-publicado/depurador-'+width+'-'+String(indice+1).padStart(2,'0');
@@ -57,6 +77,10 @@ try{
         assert.ok(await demo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.length>1&&linhas.every(linha=>getComputedStyle(linha).display!=='none')));
       }
       await demo.locator('[data-demo-action="restart"]').click();
+      for(const alvo of [demo.locator(':scope > pre'),demo.locator('.ce-demo-controls'),demo.locator('.ce-demo-steps > li:not([hidden])')]){
+        colisoesObservadas+=await verificarBarras(alvo);
+      }
+
       assert.equal(await demo.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
       assert.ok(await demo.locator('[data-demo-tip]').count()>0,'Dicas específicas ausentes');
       if(poco||width===1280){
@@ -72,6 +96,8 @@ try{
       await demo.locator('[data-demo-action="finish"]').click();
       await demo.screenshot({path:nome+'.png',scale:'css'});
     }
+    assert.ok(colisoesObservadas>0,'Nenhuma colisão exercitada em '+width+'px');
+    console.log('Colisões de navegação verificadas: '+width+'px; '+colisoesObservadas);
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
     last=null;break;
    }catch(e){last=e;console.log('Tentativa '+(attempt+1)+': '+e.message);if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
