@@ -20,10 +20,10 @@
       "correct": "c",
       "explanation": "A assinatura digital verifica integridade e autenticidade com mecanismos criptográficos e pode apoiar a atribuição de autoria, conforme a confiança nas chaves. Não cifra a mensagem: se o arquivo está legível por todos, a confidencialidade não foi garantida.",
       "distractors": {
-        "a": "Pode verificar alteração.",
-        "b": "Pode verificar origem com confiança.",
-        "d": "É parte da verificação.",
-        "e": "Pode contribuir para evidência."
+        "a": "A assinatura digital permite detectar mudanças no documento assinado quando a verificação é feita corretamente; integridade não é o mesmo que sigilo.",
+        "b": "A verificação da assinatura com uma chave confiavelmente vinculada ao signatário pode autenticar a origem da mensagem, sem necessariamente cifrá-la.",
+        "d": "Verificação com chave pública é um mecanismo criptográfico, não uma propriedade de segurança; a possibilidade de ler o arquivo não impede verificar a assinatura.",
+        "e": "A assinatura pode integrar evidência de autoria, condicionada à vinculação e proteção das chaves; isso não implica confidencialidade."
       },
       "kind": "autoral",
       "section_ids": [
@@ -44,10 +44,10 @@
       "correct": "b",
       "explanation": "Restaurar o serviço após falha de disco reduz a indisponibilidade. Disponibilidade significa que informação e recursos estão acessíveis aos usuários autorizados quando necessários.",
       "distractors": {
-        "a": "Não é a finalidade direta.",
-        "c": "Não verifica origem.",
-        "d": "Não garante sigilo.",
-        "e": "Não é anonimização."
+        "a": "Não repúdio exige evidência confiável da autoria de uma ação; restaurar um serviço indisponível não cria automaticamente essa evidência.",
+        "c": "Autenticidade verifica a identidade ou origem genuína da mensagem; recuperar o acesso ao serviço não prova a origem das mensagens.",
+        "d": "Confidencialidade restringe divulgação não autorizada. Restaurar um serviço melhora seu acesso oportuno, mas não garante sigilo.",
+        "e": "Anonimato diz respeito à ocultação de identidade, não ao restabelecimento do acesso ao serviço depois de uma falha."
       },
       "kind": "autoral",
       "section_ids": [
@@ -92,10 +92,10 @@
       "correct": "a",
       "explanation": "A Lei estadual 14.675/2009, art. 16, prevê recurso das decisões da JARIA ao CONSEMA, não aos órgãos executores ou fundos ambientais.",
       "distractors": {
-        "b": "Órgão executor.",
-        "c": "Fundo.",
-        "d": "Integração institucional.",
-        "e": "Fundo."
+        "b": "A Polícia Militar Ambiental exerce atribuições executoras e de policiamento ambiental; não é a instância recursal superior prevista no art. 16.",
+        "c": "FEPEMA é fundo de proteção ambiental disciplinado pelo art. 24, não órgão competente para julgar recurso contra decisão da JARIA.",
+        "d": "A SAR integra a organização ambiental em matérias rurais e tem representação na JARIA; isso não a transforma na instância recursal superior.",
+        "e": "FCAD é fundo de compensação ambiental e desenvolvimento, disciplinado nos arts. 25 a 27; não tem a competência recursal do CONSEMA."
       },
       "kind": "autoral",
       "section_ids": [
@@ -116,10 +116,10 @@
       "correct": "e",
       "explanation": "O FEPEMA é o Fundo Especial de Proteção ao Meio Ambiente, disciplinado pelo art. 24 da Lei estadual 14.675/2009. O FCAD é outro fundo, previsto a partir do art. 25.",
       "distractors": {
-        "a": "FCAD está nos arts. 25–27.",
-        "b": "Não é o fundo indicado.",
-        "c": "Não é fundo de saúde.",
-        "d": "Não é fundo previdenciário."
+        "a": "O FCAD é disciplinado nos arts. 25 a 27; o art. 24 trata do FEPEMA, cuja receita inclui as multas nas condições legais.",
+        "b": "Fundo de investimento empresarial não corresponde ao fundo estadual de proteção ambiental criado e disciplinado pelo Código.",
+        "c": "O art. 24 destina os recursos do FEPEMA à política ambiental e ao fortalecimento do sistema ambiental, não a um fundo setorial de saúde.",
+        "d": "O FEPEMA tem finalidade ambiental; a possibilidade de despesas conexas previstas em lei não o caracteriza como fundo previdenciário."
       },
       "kind": "autoral",
       "section_ids": [
@@ -213,9 +213,9 @@
       "correct": "e",
       "explanation": "250 × 0,8 × 1,2 = 240. Perda final de 4%.",
       "distractors": {
-        "a": "Percentuais têm bases distintas.",
+        "a": "Desconto e aumento de vinte por cento incidem sobre bases diferentes: 250 × 0,8 × 1,2 = 240, e não 250.",
         "b": "É apenas a etapa do desconto.",
-        "c": "Não decorre dos fatores.",
+        "c": "Após o desconto, a base do reajuste é R$ 200; 20% dessa base são R$ 40, de modo que o resultado é R$ 240, não R$ 260.",
         "d": "Reajuste sobre 200 soma 40, não 30."
       },
       "section_ids": [
@@ -237,10 +237,10 @@
       "correct": "a",
       "explanation": "5 × 4 − 1² = 19 m²; multiplicando por 10.000, resulta 190.000 cm².",
       "distractors": {
-        "b": "Fator de conversão incorreto.",
+        "b": "A área restante é 19 m² e cada metro quadrado corresponde a 10.000 cm²; 19.000 aplica fator mil, não dez mil.",
         "c": "Não desconta recorte.",
         "d": "Subtrai área de 4 m², não 1 m².",
-        "e": "Aplica conversão linear."
+        "e": "O resultado 1.900 usa o fator linear 100. Para área, deve-se elevar a conversão ao quadrado: 100² = 10.000."
       },
       "section_ids": [
         "d43-1-2"
@@ -382,8 +382,8 @@
       "explanation": "De 22h50 a 00h são 1h10; de 00h a 01h15 são 1h15. Soma = 2h25.",
       "distractors": {
         "a": "Desconsidera parte do período antes da meia-noite.",
-        "b": "Soma os intervalos incorretamente.",
-        "c": "Acrescenta uma hora indevida.",
+        "b": "De 22h50 a 00h00 decorrem 70 minutos e de 00h00 a 01h15, 75 minutos. A soma é 145 minutos, ou 2h25, não 135 minutos.",
+        "c": "A duração correta atravessa a meia-noite sem adicionar uma hora extra: 70 + 75 = 145 minutos, e não 205 minutos.",
         "e": "Não corresponde aos intervalos de 70 e 75 minutos."
       },
       "section_ids": [
