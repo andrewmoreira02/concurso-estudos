@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T23:02:36.458Z",
+  "updated_at": "2026-12-08T23:03:11.932Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -8813,7 +8813,7 @@
           ],
           "next_action": "Consultar runs do commit integrador, concluir revisão semântica e questões A40 sem reimplementar os cinco complementos; preservar ima-d40-igualdade-50-v1.",
           "integrated_commit": "087946794a6ee106f77224e33228b7d42bb116c0",
-          "reconciled_at": "2026-12-08T23:02:36.458Z",
+          "reconciled_at": "2026-12-08T23:03:11.932Z",
           "workflow_observation": {
             "48182103737": {
               "status": "completed",
@@ -8826,8 +8826,8 @@
               "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
             },
             "48182103644": {
-              "status": "in_progress",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
             },
             "48182103595": {
@@ -8838,7 +8838,8 @@
             "48182103732": {
               "status": "completed",
               "conclusion": "failure",
-              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
+              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0",
+              "failure_scope": "Mesmo seletor de palavra-chave oculta em modo compacto A01, confirmado no log; corrigido no sucessor bda22585, verificar 48182462797."
             },
             "48182313870": {
               "status": "completed",
