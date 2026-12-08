@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T00:53:00Z",
+  "updated_at": "2026-12-08T00:54:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7434,12 +7434,6 @@
         "reserved_at": "2026-12-07T19:32:00Z",
         "expires_at": "2026-12-07T21:32:00Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "functional-followup-20261207-2153",
-        "reserved_at": "2026-12-08T00:53:00Z",
-        "expires_at": "2026-12-08T02:53:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -10860,13 +10854,20 @@
       },
       "global:followup-regressions": {
         "execution_id": "audit-functional-final-20261207-6df1",
-        "at": "2026-12-08T00:22:19.917Z",
-        "status": "aceites_dirigidos_e_deploy_aprovados_regressao_global_em_curso",
+        "at": "2026-12-08T00:54:00Z",
+        "status": "regressoes_funcionais_complementares_aprovadas",
         "validated_commit": "c50326fc8c850c63e3e083bb1aea16922087bfb6",
         "verified": [
-          "Geradores e regressão de sincronização aprovados, Pages confirmado."
+          "Geradores e regressão de sincronização aprovados, Pages confirmado.",
+          "47952775339: navegação/leitura e adaptação aprovadas.",
+          "47952775268: seis larguras e consolidação aprovadas.",
+          "47952775163: regressão dirigida IMA e anulações aprovadas.",
+          "47952775595: geradores, catálogo, backups, capacidade, reservas e fontes sintéticas aprovados.",
+          "Comparação com HEAD 7381622: apenas registro e documentação modificados após c50326fc."
         ],
-        "pending": [
+        "pending": [],
+        "next_action": "Aceite funcional da versão c50326fc confirmado; issue #1 aberta somente para limites explicitados e futuras integrações. Auditoria pedagógica individual/issue #7 separadas.",
+        "completed_runs": [
           {
             "run": 47952775339,
             "name": "Validar navegação e leitura mobile"
@@ -10879,8 +10880,7 @@
             "run": 47952775163,
             "name": "Regressão IMA 32–34"
           }
-        ],
-        "next_action": "Conferir conclusões, corrigir falhas confirmadas se houver. Prosseguir pela issue #7 e 18 aulas com contador zero; auditoria pedagógica exige teoria, questões, exemplos e fontes, não apenas testes estruturais."
+        ]
       }
     },
     "completed": {
