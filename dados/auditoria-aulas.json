@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T01:01:00Z",
+  "updated_at": "2026-12-08T01:07:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -11014,13 +11014,26 @@
       "global:local-maintenance": {
         "execution_id": "functional-local-20261208-0059",
         "at": "2026-12-08T01:01:00Z",
-        "status": "melhorias_locais_integradas_ci_pendente",
+        "status": "ci_e_pages_aprovados_execucao_editorial_e_migracao_real_nao_verificadas",
         "pending": [
-          "Confirmar CI e Pages desta alteração",
-          "Verificar primeira execução editorial real da automação",
-          "Adaptar históricos narrativos apenas mediante mapeamento revisado; não converter resultados agregados automaticamente"
+          "Primeira execução editorial real da rotina horária atualizada, com aceite e incremento comprovados",
+          "Mapeamento revisado dos históricos narrativos e registros legados; não converter notas agregadas automaticamente",
+          "AOCP sem documento original verificável no runner; fonte externa inconclusiva",
+          "Aceites pedagógicos e issue #7"
         ],
-        "next_action": "Conferir testes, publicação e continuidade pedagógica issue #7."
+        "next_action": "Retomar checkpoint ima-2026-11-24, preservando contador; prosseguir pelos demais aceites e lacunas semânticas.",
+        "validated_commit": "91320d7759f9d632420bce88880c549077446a4e",
+        "runs": [
+          47959505404,
+          47959505367,
+          47959504497
+        ],
+        "verified": [
+          "13 etapas de validação de geradores e regressões, inclusive importação offline e monitor sintéticos: sucesso",
+          "Workflow de fontes: FURB errata 01, AOCP inconclusivo; nenhuma atualização automática de edital",
+          "Build, report e deploy Pages: sucesso; HTTP direto indisponível",
+          "20 reservas expiradas reconciliadas; nenhuma reserva ativa na leitura posterior"
+        ]
       }
     },
     "completed": {
