@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T22:34:00Z",
+  "updated_at": "2026-12-08T22:52:11.390Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7506,24 +7506,6 @@
         "execution_id": "mel-legacy-20261208-0052-c9b1",
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-24": {
-        "execution_id": "mel-p0-quiz22-20261208-1951-7c2e",
-        "reserved_at": "2026-12-08T22:51:02.789Z",
-        "expires_at": "2026-12-09T00:51:02.789Z",
-        "status": "reserved"
-      },
-      "global:quiz-functional": {
-        "execution_id": "mel-p0-quiz22-20261208-1951-7c2e",
-        "reserved_at": "2026-12-08T22:51:02.789Z",
-        "expires_at": "2026-12-09T00:51:02.789Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-p0-quiz22-20261208-1951-7c2e",
-        "reserved_at": "2026-12-08T22:51:02.789Z",
-        "expires_at": "2026-12-09T00:51:02.789Z",
         "status": "reserved"
       }
     },
@@ -16426,6 +16408,32 @@
             "latest_published_workflow": 48122265449
           },
           "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        },
+        "p0_quiz_regression": {
+          "execution_id": "mel-p0-quiz22-20261208-1951-7c2e",
+          "at": "2026-12-08T22:52:11.390Z",
+          "reference_head": "c4908331ddbe33cbcc8fc6354aa91fcce7218c18",
+          "status": "implementado_aguardando_validacao",
+          "count_before": 1,
+          "count_after": 1,
+          "verified": [
+            "Fonte JSON, HTML e question_ids têm os mesmos 17 IDs, na mesma ordem, sem duplicidade; catálogo contém 17. O HTML da falha 99e43c9e e o HTML atual têm blob 962d5743e7b76bcba46594f5195886c2addf27fb.",
+            "Run 48178558867, job 147875034418: 79/80, repetição em runtime do ID 13. Run 48179432228, job 147878098310: 80/80, 1258 questões, 437 blocos, 2622 verificações de viewport, A22 17/17 em 6 blocos; código do quiz/teste e HTML sem alteração entre falha e sucesso. Causa da intermitência não demonstrada.",
+            "Teste reforçado: checar transição real e número seguinte após clique, ordem e identidade completa dos IDs da A22; três repetições adicionais em contextos independentes, sem retry de clique ou relaxamento dos asserts. Comparação pública byte a byte inclui HTML A22 e assets/quiz.js."
+          ],
+          "tests_previous": [
+            48178558867,
+            48179432228
+          ],
+          "files": [
+            "scripts/verificar-todos-quizzes.mjs",
+            "scripts/verificar-questoes-pontuais.mjs"
+          ],
+          "pending": [
+            "Consultar runs do commit que contém este checkpoint; validar matriz integral e três repetições adicionais da A22; consultar logs de transição em caso de falha, corrigir causa real e reexecutar sem reduzir cobertura.",
+            "Confirmar comparação pública byte a byte A22/quiz.js. Não alegar causa-raiz corrigida por teste aprovado isoladamente; avaliar evidência de intermitência e manter P0 se falha reproduzida."
+          ],
+          "next_action": "Reconciliar CI e publicação do reforço de teste; se falhar, analisar a transição específica do bloco, corrigir código ou teste conforme causa comprovada."
         }
       },
       "ima-2027-01-12": {

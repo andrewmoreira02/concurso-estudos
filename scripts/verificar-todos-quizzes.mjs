@@ -19,6 +19,9 @@ const browser=await chromium.launch({headless:true,executablePath:chrome,args:['
 const results=[],failures=[];let cursor=0;
 mkdirSync('artifacts/quiz-functional',{recursive:true});
 async function audit(path){
+ const isA22=path.split('?')[0]==='aulas/questoes-ima-2026-12-24.html';
+ const expectedA22=isA22?JSON.parse(readFileSync('dados/questionarios/questoes-ima-2026-12-24.json','utf8')).questions.map(q=>q.id):null;
+ if(expectedA22){assert.equal(new Set(expectedA22).size,expectedA22.length,'Aula 22: ID duplicado na fonte');}
  const context=await browser.newContext({viewport:{width:390,height:800},deviceScaleFactor:1});
  await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -53,13 +56,28 @@ async function audit(path){
    const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]'));
    assert.equal(await form.evaluate(f=>window.ConcursoQuiz.submit(f)),false,path+': envio duplicado aceito');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]').length),stored.length);
    blocks++;const next=form.getByRole('button',{name:'Próximo bloco de questões →'});if(!await next.count())break;
-   assert(blocks<100,path+': ciclo');await next.click();
+   assert(blocks<100,path+': ciclo');
+   await next.click();
+   // O avanço deve realmente remover o botão do bloco anterior.
+   // Não repetir clique, não pular bloco e não mascarar duplicidade.
+   await next.waitFor({state:'detached',timeout:5000});
+   const nextNumber=await form.locator('[data-ce-question] legend').first().textContent();
+   assert.equal(Number(nextNumber.match(/^Questão\s+(\d+)/i)?.[1]),expectedNumber,path+': avanço não chegou à próxima questão esperada');
   }while(true);
+  if(expectedA22)assert.deepEqual([...seen],expectedA22,path+': IDs e ordem dos blocos divergem da fonte');
   assert.deepEqual(legacyRequests,[],path+': prática IMA requisitou banco exclusivo CASAN');
   const logs=await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]'));
   assert.equal(logs.reduce((n,s)=>n+s.valid,0),valid,path+': válidas');assert.equal(logs.reduce((n,s)=>n+s.correct,0),correct,path+': acertos');assert.equal(logs.reduce((n,s)=>n+s.annulled,0),annulled,path+': anuladas');assert.deepEqual(logs.flatMap(s=>s.wrongQuestionIds).sort(),wrongIds.sort(),path+': erros');assert.deepEqual([...new Set(logs.map(s=>s.exam))],['ima'],path+': concursos misturados');assert.deepEqual(errors,[],path+': erros JS');
   return {path,questions:seen.size,valid,correct,annulled,blocks,viewportChecks:checks};
  }finally{await context.close();}
 }
-try{await Promise.all(Array.from({length:4},async()=>{for(;;){const i=cursor++;if(i>=pages.length)return;const path=pages[i];try{const r=await audit(path);results.push(r);console.log('OK '+JSON.stringify(r));}catch(e){failures.push({path,error:String(e)});console.error('FALHA '+path+' '+e);}}}));}finally{await browser.close();server.closeAllConnections?.();await new Promise(ok=>server.close(ok));}
-writeFileSync('artifacts/quiz-functional/resultados.json',JSON.stringify({pages:pages.length,results,failures},null,2));console.log('TOTAL '+JSON.stringify({pages:pages.length,passed:results.length,questions:results.reduce((n,r)=>n+r.questions,0),blocks:results.reduce((n,r)=>n+r.blocks,0),viewportChecks:results.reduce((n,r)=>n+r.viewportChecks,0),failures}));if(failures.length)process.exitCode=1;
+const stability=[];
+try{await Promise.all(Array.from({length:4},async()=>{for(;;){const i=cursor++;if(i>=pages.length)return;const path=pages[i];try{const r=await audit(path);results.push(r);console.log('OK '+JSON.stringify(r));}catch(e){failures.push({path,error:String(e)});console.error('FALHA '+path+' '+e);}}}));
+ // Reproduzir o cenário intermitente em três novos contextos, além da matriz integral.
+ for(let attempt=1;attempt<=3;attempt++){
+  const path='aulas/questoes-ima-2026-12-24.html?qa_repeat='+attempt;
+  try{const r=await audit(path);stability.push(r);console.log('ESTABILIDADE A22 '+JSON.stringify(r));}
+  catch(e){failures.push({path,error:String(e)});console.error('FALHA ESTABILIDADE A22 '+path+' '+e);}
+ }
+}finally{await browser.close();server.closeAllConnections?.();await new Promise(ok=>server.close(ok));}
+writeFileSync('artifacts/quiz-functional/resultados.json',JSON.stringify({pages:pages.length,results,stability,failures},null,2));console.log('TOTAL '+JSON.stringify({pages:pages.length,passed:results.length,questions:results.reduce((n,r)=>n+r.questions,0),blocks:results.reduce((n,r)=>n+r.blocks,0),viewportChecks:results.reduce((n,r)=>n+r.viewportChecks,0),stabilityChecks:stability.length,failures}));if(failures.length)process.exitCode=1;

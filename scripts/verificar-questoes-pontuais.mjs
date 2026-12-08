@@ -107,7 +107,7 @@ const ledger=JSON.parse(read('dados/auditoria-aulas.json'));assert.equal(ledger.
  assert(!/href=["'][^"']*questoes-[^"']*-casan\.html/i.test(read('aulas/rlm.html')),'Atalho CASAN retornou ao RLM');
  if(process.argv.includes('--published')){
   const root='https://andrewmoreira02.github.io/concurso-estudos/';
-  const paths=[...sharedPractice.flatMap(pair=>pair.map(file=>'aulas/'+file)),'aulas/rlm.html',...['2026-12-08','2026-12-19','2026-12-30'].flatMap(date=>['aulas/ima-'+date+'.html','aulas/questoes-ima-'+date+'.html']),'dados/concursos.json','aulas.html','planejamento.html'];
+  const paths=[...sharedPractice.flatMap(pair=>pair.map(file=>'aulas/'+file)),'aulas/rlm.html',...['2026-12-08','2026-12-19','2026-12-30'].flatMap(date=>['aulas/ima-'+date+'.html','aulas/questoes-ima-'+date+'.html']),'dados/concursos.json','aulas.html','planejamento.html','aulas/questoes-ima-2026-12-24.html','assets/quiz.js'];
   let failures=[];
   for(let attempt=0;attempt<12;attempt++){
    failures=(await Promise.all(paths.map(async path=>{
