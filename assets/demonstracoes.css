@@ -33,3 +33,8 @@
 .ce-debug-changed { background: #29445b; color: #fff1b0; font-weight: 600; }
 .ce-debug-true { color: #a8f0b9; }
 .ce-debug-false { color: #ffc5ba; }
+
+/* No celular, a linha em execução e os estados permanecem próximos. */
+@media (max-width: 600px) {
+  .ce-demo[data-ce-debugger] > pre { max-height: min(42vh, 22rem); overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior-y: contain; }
+}

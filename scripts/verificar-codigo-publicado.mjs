@@ -21,6 +21,9 @@ try{
     const response=await page.goto(url.replace('#', '&tentativa='+attempt+'-'+Date.now()+'#'),{waitUntil:'domcontentloaded',timeout:20000});
     assert(response?.ok(),'HTTP '+response?.status());
     await page.locator('#d24-1-1 pre code[data-ce-syntax="python"] .ce-syntax-keyword').first().waitFor({timeout:5000});
+    await page.locator('.ce-debug-code-line.ce-debug-active').first().waitFor({timeout:5000});
+    assert.equal(await page.locator('[data-ce-debugger]').count(),15,'Quantidade de depuradores no site');
+    assert.ok(await page.locator('.ce-debug-cell').count()>0,'Visualização do vetor indisponível');
     const result=await page.locator('#d24-1-1 [data-ce-debugger] > pre > code').first().evaluate(el=>{
       const s=getComputedStyle(el),p=getComputedStyle(el.parentElement);
       return {text:el.textContent,border:s.borderTopWidth,padding:s.paddingTop,outer:p.borderTopWidth,colors:[...new Set([...el.querySelectorAll('span')].map(x=>getComputedStyle(x).color))],overflow:el.scrollWidth-el.clientWidth,css:document.querySelector('link[href*="lesson-unified.css"]').href,js:document.querySelector('script[src*="lesson-unified.js"]').src};
@@ -31,6 +34,12 @@ try{
     assert(result.css.endsWith('?v='+lessonAssetVersion('css')), 'CSS publicado ainda não corresponde: '+result.css);
     assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
     await page.locator('#d24-1-1 [data-ce-debugger] > pre:has(> code)').first().screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
+    const demos=page.locator('[data-ce-debugger]');
+    for(let indice=0;indice<await demos.count();indice++){
+      const demo=demos.nth(indice);
+      await demo.locator('[data-demo-action="finish"]').click();
+      await demo.screenshot({path:'artifacts/codigo-publicado/depurador-'+width+'-'+String(indice+1).padStart(2,'0')+'.png'});
+    }
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
     last=null;break;
    }catch(e){last=e;console.log('Tentativa '+(attempt+1)+': '+e.message);if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
@@ -54,6 +63,21 @@ for(const path of [...editorialSlugs().map(slug=>'aulas/'+slug+'.html'),'aulas.h
    console.log('Limpeza editorial publicada, HTML idêntico: '+path);
    error=null;break;
   }catch(e){error=e;console.log('Editorial '+path+' tentativa '+(attempt+1)+': '+String(e.message).slice(0,180));if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
+ }
+ if(error)throw error;
+}
+
+for(const path of ['assets/demonstracoes.js','assets/demonstracoes.css']){
+ const expectedAsset=readFileSync(path,'utf8');
+ let error;
+ for(let attempt=0;attempt<12;attempt++){
+  try{
+   const response=await fetch(base+path+'?verificacao='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   assert(response.ok,'HTTP '+response.status+' em '+path);
+   assert.equal(await response.text(),expectedAsset,'Asset publicado diverge: '+path);
+   console.log('Asset publicado idêntico: '+path);
+   error=null;break;
+  }catch(e){error=e;console.log('Asset '+path+' tentativa '+(attempt+1)+': '+String(e.message).slice(0,180));if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
  }
  if(error)throw error;
 }

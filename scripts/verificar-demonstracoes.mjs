@@ -40,6 +40,27 @@ try {
   assert.equal(await demonstracao.locator('.ce-demo-steps > li:not([hidden])').count(), 1);
   assert.equal(await demonstracao.locator('[data-demo-action="next"]').isDisabled(), true);
   assert.equal(await demonstracao.evaluate(elemento => elemento.scrollWidth <= elemento.clientWidth + 2), true);
+
+  // Verificar o mapeamento de todas as etapas de todos os depuradores.
+  const depuradores=pagina.locator('[data-ce-debugger]');
+  for(let numero=0;numero<await depuradores.count();numero++){
+    const depurador=depuradores.nth(numero);
+    const itens=depurador.locator('.ce-demo-steps > li');
+    const totalEtapas=await itens.count();
+    const codigo=depurador.locator(':scope > pre > code');
+    const linhas=(await codigo.textContent()).split('\n');
+    await depurador.locator('[data-demo-action="finish"]').click();
+    for(let posicao=totalEtapas-1;posicao>=0;posicao--){
+      const item=itens.nth(posicao);
+      assert.equal(await item.isVisible(),true);
+      const linha=await item.getAttribute('data-demo-line');
+      assert.ok(linhas[Number(linha)-1]?.trim());
+      assert.equal(await depurador.locator('.ce-debug-active').getAttribute('data-line'),linha);
+      if(posicao)await depurador.locator('[data-demo-action="previous"]').click();
+    }
+    assert.equal(await depurador.locator('[data-demo-action="previous"]').isDisabled(),true);
+  }
+
   await pagina.close();
 
   const reduzida = await browser.newPage({ viewport: { width: 320, height: 720 }, reducedMotion: 'reduce' });

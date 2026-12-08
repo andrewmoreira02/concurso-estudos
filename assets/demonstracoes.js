@@ -99,6 +99,12 @@
       progresso.textContent = "Etapa " + (etapaAtual + 1) + " de " + etapas.length;
       const linhaAtual = etapas[etapaAtual].dataset.demoLine;
       for(const linha of linhas){const ativa=linha.dataset.line===linhaAtual;linha.classList.toggle("ce-debug-active",ativa);if(ativa)linha.setAttribute("aria-current","step");else linha.removeAttribute("aria-current");}
+      const ativa=linhas.find(linha=>linha.classList.contains("ce-debug-active"));
+      if(ativa&&codigo?.parentElement&&window.matchMedia("(max-width: 600px)").matches){
+        const painel=codigo.parentElement;
+        const limite=painel.getBoundingClientRect(), alvo=ativa.getBoundingClientRect();
+        if(alvo.top<limite.top||alvo.bottom>limite.bottom)painel.scrollTop+=alvo.top-limite.top-painel.clientHeight/3;
+      }
       controles.querySelector('[data-demo-action="previous"]').disabled = etapaAtual === 0;
       controles.querySelector('[data-demo-action="next"]').disabled = etapaAtual === etapas.length - 1;
       botaoPausa.disabled = etapaAtual === etapas.length - 1;
