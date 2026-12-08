@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:54:00Z",
+  "updated_at": "2026-12-08T02:55:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7508,12 +7508,6 @@
         "reserved_at": "2026-12-08T01:43:00Z",
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "hourly-inline-20261207-2354-3e21",
-        "reserved_at": "2026-12-08T02:54:00Z",
-        "expires_at": "2026-12-08T04:54:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8685,317 +8679,354 @@
         }
       },
       "ima-2026-11-24": {
-        "status": "execucao_horaria_correcao_integrada_aceite_pendente",
-        "execution_id": "hourly-20261207-2337-ae8f0162",
+        "status": "in_progress",
+        "execution_id": "hourly-inline-20261207-2354-3e21",
         "at": "2026-12-08T02:39:30Z",
         "reference_head": "3cca4cb3b22adc70899634bcdb87afdaaa4141c1",
         "prior_checkpoint": {
-          "execution_id": "audit-20261207-1127-c47d3e9b",
-          "at": "2026-12-07T11:38:09Z",
-          "status": "aguardando_validacao",
-          "count_before": 1,
-          "count_after": 1,
-          "sections_improved": 6,
-          "questions_before": 12,
-          "questions_after": 16,
-          "added_questions": 4,
-          "autoral": 15,
-          "adapted": 1,
-          "section_map": {
-            "d24-1-1": [
-              "ima-alg-1-1-q1",
-              "ima-alg-1-1-q2",
-              "ima-alg-audit2-d24-1-v1",
-              "ima-d24-aprofundamento-20261207-1"
-            ],
-            "d24-2-1": [
-              "ima-alg-2-1-q1",
-              "ima-alg-2-1-q2",
-              "ima-d24-aprofundamento-20261207-3"
-            ],
-            "d24-1-2": [
-              "ima-alg-d24-12-v1",
-              "ima-d24-revisao-20261207-1"
-            ],
-            "d24-1-3": [
-              "ima-alg-d24-13-v1",
-              "ima-d24-aprofundamento-20261207-2"
-            ],
-            "d24-2-2": [
-              "ima-alg-furb23-q26-v2",
-              "ima-d24-revisao-20261207-2"
-            ],
-            "d24-2-3": [
-              "ima-alg-d24-23-v1",
-              "ima-alg-audit2-d24-2-v1",
-              "ima-d24-aprofundamento-20261207-4"
-            ]
-          },
-          "findings": [
-            "Complexidade temporal e espacial, limites O/Ω/Θ; código Python/Java completo; abstração e agregação/composição; SOLID."
-          ],
-          "official_check": {
-            "date": "2026-12-07",
-            "url": "https://concursos.furb.br/informacoes/584",
-            "latest_errata": "01 — 12/11/2026",
-            "new_errata_found": false
-          },
-          "source_search": "Consultados textos oficiais PNMA, LC 140, Lei 9.784, RFC 9110, RFC 9700 e OWASP 2025; FURB Câmara Municipal de Brusque edital 001/2024: caderno Procurador Q38 e gabarito oficial inspecionados visualmente; caderno TI Q59 consultado em texto extraído e gabarito oficial A inspecionado, captura da página do caderno TI indisponível. As novas questões não derivadas de cadernos são autorais.",
-          "commits": [
-            "10c1d79c2735426df73871a2a74ae0a2fd57c6ce"
-          ],
-          "verified": [
-            "HTML e JSON exatos abertos, IDs anteriores preservados",
-            "Conferência estrutural de contagem, IDs, gabaritos cadastrados, distratores, catálogo, agenda e vínculo de todos os itens com subseções; pelo menos duas questões por subseção.",
-            "CI Validar geradores didáticos do HEAD f4496f8440183347fbba004a1e764bfa1be3e4e5 aprovado (47812061253)."
-          ],
-          "pending": [
-            "Confirmar CI mobile 47812061241 e navegação 47812061191, inspeção visual, testes de quiz/persistência e deploy Pages da versão atual; HTTP direto indisponível.",
-            "Auditoria semântica atômica de todos os objetivos e revalidação integral da origem das adaptações anteriores não encerradas; preservar contadores."
-          ],
-          "runs": [
-            47812061253,
-            47812061241,
-            47812061191
-          ],
-          "next_action": "Validar o conteúdo alterado e complementar eventuais lacunas sem duplicar questões; incrementar contador uma única vez somente após aceite integral.",
+          "status": "execucao_horaria_correcao_integrada_aceite_pendente",
+          "execution_id": "hourly-20261207-2337-ae8f0162",
+          "at": "2026-12-08T02:39:30Z",
+          "reference_head": "3cca4cb3b22adc70899634bcdb87afdaaa4141c1",
           "prior_checkpoint": {
-            "execution_id": "audit-20261207-0220-e62c49af",
-            "at": "2026-12-07T02:33:00Z",
-            "status": "publicado_aguardando_validacao_mobile",
+            "execution_id": "audit-20261207-1127-c47d3e9b",
+            "at": "2026-12-07T11:38:09Z",
+            "status": "aguardando_validacao",
             "count_before": 1,
             "count_after": 1,
-            "questions_before": 8,
-            "questions_published": 12,
-            "new_authoral": 2,
-            "new_adapted": 0,
-            "subsections_reviewed": 6,
-            "theory_verified": true,
-            "questions_verified": true,
-            "tests_verified": false,
-            "deploy_verified": false,
-            "findings": [
-              "Busca binária: 11 sondagens máximas no exemplo; complexidade de acesso e inserção; espaço recursivo; composição, despacho e LSP."
-            ],
-            "gabarito": "CCDBBCADBD",
-            "section_map": {
-              "d24-1-1": [
-                "ima-alg-1-1-q1",
-                "ima-alg-1-1-q2",
-                "ima-alg-audit2-d24-1-v1"
-              ],
-              "d24-1-2": [
-                "ima-alg-d24-12-v1"
-              ],
-              "d24-1-3": [
-                "ima-alg-d24-13-v1"
-              ],
-              "d24-2-1": [
-                "ima-alg-2-1-q1",
-                "ima-alg-2-1-q2"
-              ],
-              "d24-2-2": [
-                "ima-alg-furb23-q26-v2"
-              ],
-              "d24-2-3": [
-                "ima-alg-d24-23-v1",
-                "ima-alg-audit2-d24-2-v1"
-              ]
-            },
-            "official_check": {
-              "date": "2026-12-06",
-              "url": "https://concursos.furb.br/informacoes/584",
-              "latest_errata": "01 — 12/11/2026",
-              "edital_pages": [
-                58,
-                59,
-                60
-              ],
-              "new_errata_found": false
-            },
-            "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
-            "commits": [
-              "84def211b90b49c99e8cd62568f9f1ae5a345161",
-              "db5869bb0468651c42f976e35b5c03218dd19e1f",
-              "be3d5b43987ae2fa8a9786b8eb43d1800c792149",
-              "0077d35c56ce1180b4ffae92a15d9ebcfefeb80f",
-              "ddaa8117fa215d566d3ba7627b276be73ec28a20",
-              "6b4a639920111b58a5c323b7356b97e017e0bb43"
-            ],
-            "deployment": {
-              "run_id": 47735736808,
-              "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
-              "artifact_id": 16023299816,
-              "html_sha": "91739de77adf583533162464debf344e47c3da89",
-              "quiz_sha": "c3ebf348d2553c9a71ce75f2d06309374b0ed9e3",
-              "artifact_verified": true
-            },
-            "tests": {
-              "generator_ci": 47735720645,
-              "generator_result": "success",
-              "local_structure": "success",
-              "internal_links": "success",
-              "duplicate_ids": 0,
-              "quiz_synthetic": {
-                "questions": 10,
-                "wrong": 4,
-                "correct": 6,
-                "incomplete_rejected": true,
-                "duplicate_rejected": true,
-                "wrong_ids_verified": true,
-                "review_saved": true
-              },
-              "mobile_ci": 47735720635,
-              "navigation_ci": 47735720678,
-              "mobile_status": "in_progress",
-              "navigation_status": "in_progress",
-              "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
-            },
-            "pending": [
-              "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
-              "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
-            ],
-            "next_action": "Validar o commit final 6b4a639920111b58a5c323b7356b97e017e0bb43 e o campo followup_20261207; não incrementar antes do aceite completo; não duplicar as questões.",
-            "followup_20261207": {
-              "commit": "6b4a639920111b58a5c323b7356b97e017e0bb43",
-              "questions_before": 10,
-              "questions_after": 12,
-              "added_authoral": 2,
-              "new_ids": [
-                "ima-d24-revisao-20261207-1",
-                "ima-d24-revisao-20261207-2"
-              ],
-              "findings": "Contagem interna atualizada; macete UML distingue associação de composição; questões de FIFO/mapa e sobrecarga.",
-              "verified": [
-                "HTML e JSON de questões anteriores reproduzidos byte a byte pelo gerador antes de acrescentar os novos itens",
-                "IDs de leitura e questões preservados; 6 subseções, contagem, gabarito JSON/HTML, explicações, todos os distratores, catálogo e manifesto conferidos no commit final",
-                "CI geradores 47745388287 aprovado; versões anteriores mobile 47735720635, navegação 47735720678 e Pages 47735736808 aprovadas"
-              ],
-              "pending": [
-                "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
-                "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
-              ],
-              "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
-            }
-          },
-          "review_20261207_0845": {
-            "execution_id": "audit-20261207-0845-6af3e8b1",
-            "status": "revisao_estatica_com_lacunas",
-            "theory_sections": 6,
-            "quiz_questions": 16,
-            "complementary_questions": 4,
-            "complementary_note": "Quatro itens repetem IDs do quiz diário; feedback legado genérico, sem distratores individuais.",
-            "findings": [
-              "Distinguir limite assintótico de caso analisado; fórmula piso(log2 n)+1 somente n>=1 e contagem de sondagens, não comparações primitivas.",
-              "Desenhar agregação, associação e dependência UML já descritas; exemplo de função recursiva executável; distinguir explicitamente trechos Java de programas completos.",
-              "Lacunas de avaliação: melhor caso/Ω, conjunto, custos de vetor/lista/hash/árvore, fila de prioridade, abstração, agregação, SRP e OCP; verificar também questões de código e regras static/private/final.",
-              "Q14 pressupõe recursão linear de acumulador sem explicitar trabalho por chamada; precisar enunciado mediante versão, mantendo histórico.",
-              "Feedback complementar genérico e IDs duplicados intencionalmente reaproveitados; não contar como questões únicas adicionais.",
-              "Subseções agrupam múltiplos termos em parágrafo, contrariando padrão por termo."
-            ],
-            "verified": [
-              "Resolução independente dos 16 itens: gabaritos cadastrados defensáveis, Q14 requer hipótese explícita.",
-              "HTML/JSON da aula e quiz, 6 controles Lido, IDs HTML únicos, catálogo e agenda com 16 IDs.",
-              "Caderno FURB 2023 Q26 inspecionado na página 8, adaptação coerente; índice do gabarito oficial informa B original, PDF direto inacessível.",
-              "Edital consolidado p.60 e errata 01 consultados; SOLID, OO, UML e estruturas Python explícitos; busca e recursão são fundamentos complementares.",
-              "CI do commit f4496f8440183347fbba004a1e764bfa1be3e4e5: geradores, mobile e navegação concluídos com sucesso."
-            ],
-            "pending": [
-              "Corrigir lacunas e gerar derivados sob reserva de integração global; recurso global reservado por outro agente no momento da consulta.",
-              "Inspeção visual, teste de quiz/persistência direcionado e deploy da versão vigente não confirmados; acesso HTTP direto indisponível.",
-              "Revalidar fontes e cobertura após alterações."
-            ],
-            "count_before": 1,
-            "count_after": 1
-          },
-          "correction_20261207_0851": {
-            "execution_id": "audit-20261207-0851-72c9ad4f",
-            "status": "integrado_aguardando_validacao",
-            "branch": "audit/aula-01-20261207-0851",
-            "head": "aa53d3d9cf791a3a1b4cd3c70e5a81423d9fd786",
-            "base": "5e334b296cddcaa67cf611c0950df5f68f867baa",
-            "count_before": 1,
-            "count_after": 1,
-            "questions_total": 32,
-            "questions_valid": 31,
-            "questions_annulled": 1,
-            "questions_new": 16,
+            "sections_improved": 6,
+            "questions_before": 12,
+            "questions_after": 16,
+            "added_questions": 4,
+            "autoral": 15,
+            "adapted": 1,
             "section_map": {
               "d24-1-1": [
                 "ima-alg-1-1-q1",
                 "ima-alg-1-1-q2",
                 "ima-alg-audit2-d24-1-v1",
-                "ima-d24-aprofundamento-20261207-1",
-                "ima-d24-audit3-limites",
-                "ima-d24-audit3-aninhados",
-                "ima-d24-audit3-rastreio"
-              ],
-              "d24-1-2": [
-                "ima-alg-d24-12-v1",
-                "ima-d24-revisao-20261207-1",
-                "ima-d24-audit3-conjunto",
-                "ima-d24-audit3-custos",
-                "ima-d24-audit3-hash",
-                "ima-d24-audit3-prioridade",
-                "ima-d24-audit3-circular"
-              ],
-              "d24-1-3": [
-                "ima-alg-d24-13-v1",
-                "ima-d24-audit3-recursao-v2"
+                "ima-d24-aprofundamento-20261207-1"
               ],
               "d24-2-1": [
                 "ima-alg-2-1-q1",
                 "ima-alg-2-1-q2",
-                "ima-d24-aprofundamento-20261207-3",
-                "ima-d24-audit3-abstracao",
-                "ima-d24-audit3-agregacao",
-                "ima-d24-audit3-uml-uso"
+                "ima-d24-aprofundamento-20261207-3"
+              ],
+              "d24-1-2": [
+                "ima-alg-d24-12-v1",
+                "ima-d24-revisao-20261207-1"
+              ],
+              "d24-1-3": [
+                "ima-alg-d24-13-v1",
+                "ima-d24-aprofundamento-20261207-2"
               ],
               "d24-2-2": [
                 "ima-alg-furb23-q26-v2",
-                "ima-d24-revisao-20261207-2",
-                "ima-d24-audit3-java"
+                "ima-d24-revisao-20261207-2"
               ],
               "d24-2-3": [
                 "ima-alg-d24-23-v1",
                 "ima-alg-audit2-d24-2-v1",
-                "ima-d24-aprofundamento-20261207-4",
-                "ima-d24-audit3-srp",
-                "ima-d24-audit3-ocp",
-                "ima-d24-audit3-di-dip"
+                "ima-d24-aprofundamento-20261207-4"
               ]
             },
+            "findings": [
+              "Complexidade temporal e espacial, limites O/Ω/Θ; código Python/Java completo; abstração e agregação/composição; SOLID."
+            ],
+            "official_check": {
+              "date": "2026-12-07",
+              "url": "https://concursos.furb.br/informacoes/584",
+              "latest_errata": "01 — 12/11/2026",
+              "new_errata_found": false
+            },
+            "source_search": "Consultados textos oficiais PNMA, LC 140, Lei 9.784, RFC 9110, RFC 9700 e OWASP 2025; FURB Câmara Municipal de Brusque edital 001/2024: caderno Procurador Q38 e gabarito oficial inspecionados visualmente; caderno TI Q59 consultado em texto extraído e gabarito oficial A inspecionado, captura da página do caderno TI indisponível. As novas questões não derivadas de cadernos são autorais.",
+            "commits": [
+              "10c1d79c2735426df73871a2a74ae0a2fd57c6ce"
+            ],
             "verified": [
-              "Funções originais dos geradores reproduziram os HTMLs anteriores byte a byte; novos HTMLs renderizados pelas mesmas funções.",
-              "Seis IDs de leitura e 16 IDs anteriores preservados; 32 IDs únicos, distratores individuais completos.",
-              "Teste sintético da função de pontuação e persistência em memória: {\"valid\":31,\"correct\":30,\"annulled\":1,\"wrong\":[\"ima-alg-1-1-q1\"],\"save\":true,\"review\":true,\"duplicateRejected\":true,\"feedback\":32,\"idsMatch\":true}",
-              "Removidos da aula os links complementares redundantes; acervo legado preservado.",
-              "Catálogo e agenda atualizados com 32 IDs; seis distratores legados individualizados; teste sintético do motor: anulada sem resposta não penaliza, erro válido isolado, envio incompleto, duplicado e exclusivamente anulado rejeitados."
+              "HTML e JSON exatos abertos, IDs anteriores preservados",
+              "Conferência estrutural de contagem, IDs, gabaritos cadastrados, distratores, catálogo, agenda e vínculo de todos os itens com subseções; pelo menos duas questões por subseção.",
+              "CI Validar geradores didáticos do HEAD f4496f8440183347fbba004a1e764bfa1be3e4e5 aprovado (47812061253)."
             ],
             "pending": [
-              "Confirmar CI geradores, navegação e mobile, inspeção visual e deploy Pages da versão integrada."
+              "Confirmar CI mobile 47812061241 e navegação 47812061191, inspeção visual, testes de quiz/persistência e deploy Pages da versão atual; HTTP direto indisponível.",
+              "Auditoria semântica atômica de todos os objetivos e revalidação integral da origem das adaptações anteriores não encerradas; preservar contadores."
             ],
             "runs": [
-              47814671083,
-              47814671210
+              47812061253,
+              47812061241,
+              47812061191
             ],
-            "integration_execution": "audit-20261207-0903-4c71af29"
-          }
+            "next_action": "Validar o conteúdo alterado e complementar eventuais lacunas sem duplicar questões; incrementar contador uma única vez somente após aceite integral.",
+            "prior_checkpoint": {
+              "execution_id": "audit-20261207-0220-e62c49af",
+              "at": "2026-12-07T02:33:00Z",
+              "status": "publicado_aguardando_validacao_mobile",
+              "count_before": 1,
+              "count_after": 1,
+              "questions_before": 8,
+              "questions_published": 12,
+              "new_authoral": 2,
+              "new_adapted": 0,
+              "subsections_reviewed": 6,
+              "theory_verified": true,
+              "questions_verified": true,
+              "tests_verified": false,
+              "deploy_verified": false,
+              "findings": [
+                "Busca binária: 11 sondagens máximas no exemplo; complexidade de acesso e inserção; espaço recursivo; composição, despacho e LSP."
+              ],
+              "gabarito": "CCDBBCADBD",
+              "section_map": {
+                "d24-1-1": [
+                  "ima-alg-1-1-q1",
+                  "ima-alg-1-1-q2",
+                  "ima-alg-audit2-d24-1-v1"
+                ],
+                "d24-1-2": [
+                  "ima-alg-d24-12-v1"
+                ],
+                "d24-1-3": [
+                  "ima-alg-d24-13-v1"
+                ],
+                "d24-2-1": [
+                  "ima-alg-2-1-q1",
+                  "ima-alg-2-1-q2"
+                ],
+                "d24-2-2": [
+                  "ima-alg-furb23-q26-v2"
+                ],
+                "d24-2-3": [
+                  "ima-alg-d24-23-v1",
+                  "ima-alg-audit2-d24-2-v1"
+                ]
+              },
+              "official_check": {
+                "date": "2026-12-06",
+                "url": "https://concursos.furb.br/informacoes/584",
+                "latest_errata": "01 — 12/11/2026",
+                "edital_pages": [
+                  58,
+                  59,
+                  60
+                ],
+                "new_errata_found": false
+              },
+              "source_search": "Caderno FURB 2023 Analista de Sistemas Q26 e cópia de gabarito oficial consultados; link direto original de gabarito não acessível nesta consulta. Caderno e gabarito oficial FURB Florianópolis 2025 TI bloco 02 Q51, Q52, Q59, Q67, Q68 conferidos; Q67 adaptada. Leis 9.784/1999, LC 140/2011, PNMA consolidada e RFC 9700 consultadas. Demais questões novas autorais.",
+              "commits": [
+                "84def211b90b49c99e8cd62568f9f1ae5a345161",
+                "db5869bb0468651c42f976e35b5c03218dd19e1f",
+                "be3d5b43987ae2fa8a9786b8eb43d1800c792149",
+                "0077d35c56ce1180b4ffae92a15d9ebcfefeb80f",
+                "ddaa8117fa215d566d3ba7627b276be73ec28a20",
+                "6b4a639920111b58a5c323b7356b97e017e0bb43"
+              ],
+              "deployment": {
+                "run_id": 47735736808,
+                "commit": "9b1e8cf452d7fb5a31ebe0f8b4885eb286c6b389",
+                "artifact_id": 16023299816,
+                "html_sha": "91739de77adf583533162464debf344e47c3da89",
+                "quiz_sha": "c3ebf348d2553c9a71ce75f2d06309374b0ed9e3",
+                "artifact_verified": true
+              },
+              "tests": {
+                "generator_ci": 47735720645,
+                "generator_result": "success",
+                "local_structure": "success",
+                "internal_links": "success",
+                "duplicate_ids": 0,
+                "quiz_synthetic": {
+                  "questions": 10,
+                  "wrong": 4,
+                  "correct": 6,
+                  "incomplete_rejected": true,
+                  "duplicate_rejected": true,
+                  "wrong_ids_verified": true,
+                  "review_saved": true
+                },
+                "mobile_ci": 47735720635,
+                "navigation_ci": 47735720678,
+                "mobile_status": "in_progress",
+                "navigation_status": "in_progress",
+                "browser_local": "ERR_BLOCKED_BY_ADMINISTRATOR em arquivo local e servidor local"
+              },
+              "pending": [
+                "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+                "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
+              ],
+              "next_action": "Validar o commit final 6b4a639920111b58a5c323b7356b97e017e0bb43 e o campo followup_20261207; não incrementar antes do aceite completo; não duplicar as questões.",
+              "followup_20261207": {
+                "commit": "6b4a639920111b58a5c323b7356b97e017e0bb43",
+                "questions_before": 10,
+                "questions_after": 12,
+                "added_authoral": 2,
+                "new_ids": [
+                  "ima-d24-revisao-20261207-1",
+                  "ima-d24-revisao-20261207-2"
+                ],
+                "findings": "Contagem interna atualizada; macete UML distingue associação de composição; questões de FIFO/mapa e sobrecarga.",
+                "verified": [
+                  "HTML e JSON de questões anteriores reproduzidos byte a byte pelo gerador antes de acrescentar os novos itens",
+                  "IDs de leitura e questões preservados; 6 subseções, contagem, gabarito JSON/HTML, explicações, todos os distratores, catálogo e manifesto conferidos no commit final",
+                  "CI geradores 47745388287 aprovado; versões anteriores mobile 47735720635, navegação 47735720678 e Pages 47735736808 aprovadas"
+                ],
+                "pending": [
+                  "Confirmar mobile 47745388272 e navegação 47745388314 da versão final; confirmar Pages e inspeção visual",
+                  "Conferir as práticas complementares, a cobertura semântica por objetivo e a fonte original das adaptações antes de encerrar auditoria integral"
+                ],
+                "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
+              }
+            },
+            "review_20261207_0845": {
+              "execution_id": "audit-20261207-0845-6af3e8b1",
+              "status": "revisao_estatica_com_lacunas",
+              "theory_sections": 6,
+              "quiz_questions": 16,
+              "complementary_questions": 4,
+              "complementary_note": "Quatro itens repetem IDs do quiz diário; feedback legado genérico, sem distratores individuais.",
+              "findings": [
+                "Distinguir limite assintótico de caso analisado; fórmula piso(log2 n)+1 somente n>=1 e contagem de sondagens, não comparações primitivas.",
+                "Desenhar agregação, associação e dependência UML já descritas; exemplo de função recursiva executável; distinguir explicitamente trechos Java de programas completos.",
+                "Lacunas de avaliação: melhor caso/Ω, conjunto, custos de vetor/lista/hash/árvore, fila de prioridade, abstração, agregação, SRP e OCP; verificar também questões de código e regras static/private/final.",
+                "Q14 pressupõe recursão linear de acumulador sem explicitar trabalho por chamada; precisar enunciado mediante versão, mantendo histórico.",
+                "Feedback complementar genérico e IDs duplicados intencionalmente reaproveitados; não contar como questões únicas adicionais.",
+                "Subseções agrupam múltiplos termos em parágrafo, contrariando padrão por termo."
+              ],
+              "verified": [
+                "Resolução independente dos 16 itens: gabaritos cadastrados defensáveis, Q14 requer hipótese explícita.",
+                "HTML/JSON da aula e quiz, 6 controles Lido, IDs HTML únicos, catálogo e agenda com 16 IDs.",
+                "Caderno FURB 2023 Q26 inspecionado na página 8, adaptação coerente; índice do gabarito oficial informa B original, PDF direto inacessível.",
+                "Edital consolidado p.60 e errata 01 consultados; SOLID, OO, UML e estruturas Python explícitos; busca e recursão são fundamentos complementares.",
+                "CI do commit f4496f8440183347fbba004a1e764bfa1be3e4e5: geradores, mobile e navegação concluídos com sucesso."
+              ],
+              "pending": [
+                "Corrigir lacunas e gerar derivados sob reserva de integração global; recurso global reservado por outro agente no momento da consulta.",
+                "Inspeção visual, teste de quiz/persistência direcionado e deploy da versão vigente não confirmados; acesso HTTP direto indisponível.",
+                "Revalidar fontes e cobertura após alterações."
+              ],
+              "count_before": 1,
+              "count_after": 1
+            },
+            "correction_20261207_0851": {
+              "execution_id": "audit-20261207-0851-72c9ad4f",
+              "status": "integrado_aguardando_validacao",
+              "branch": "audit/aula-01-20261207-0851",
+              "head": "aa53d3d9cf791a3a1b4cd3c70e5a81423d9fd786",
+              "base": "5e334b296cddcaa67cf611c0950df5f68f867baa",
+              "count_before": 1,
+              "count_after": 1,
+              "questions_total": 32,
+              "questions_valid": 31,
+              "questions_annulled": 1,
+              "questions_new": 16,
+              "section_map": {
+                "d24-1-1": [
+                  "ima-alg-1-1-q1",
+                  "ima-alg-1-1-q2",
+                  "ima-alg-audit2-d24-1-v1",
+                  "ima-d24-aprofundamento-20261207-1",
+                  "ima-d24-audit3-limites",
+                  "ima-d24-audit3-aninhados",
+                  "ima-d24-audit3-rastreio"
+                ],
+                "d24-1-2": [
+                  "ima-alg-d24-12-v1",
+                  "ima-d24-revisao-20261207-1",
+                  "ima-d24-audit3-conjunto",
+                  "ima-d24-audit3-custos",
+                  "ima-d24-audit3-hash",
+                  "ima-d24-audit3-prioridade",
+                  "ima-d24-audit3-circular"
+                ],
+                "d24-1-3": [
+                  "ima-alg-d24-13-v1",
+                  "ima-d24-audit3-recursao-v2"
+                ],
+                "d24-2-1": [
+                  "ima-alg-2-1-q1",
+                  "ima-alg-2-1-q2",
+                  "ima-d24-aprofundamento-20261207-3",
+                  "ima-d24-audit3-abstracao",
+                  "ima-d24-audit3-agregacao",
+                  "ima-d24-audit3-uml-uso"
+                ],
+                "d24-2-2": [
+                  "ima-alg-furb23-q26-v2",
+                  "ima-d24-revisao-20261207-2",
+                  "ima-d24-audit3-java"
+                ],
+                "d24-2-3": [
+                  "ima-alg-d24-23-v1",
+                  "ima-alg-audit2-d24-2-v1",
+                  "ima-d24-aprofundamento-20261207-4",
+                  "ima-d24-audit3-srp",
+                  "ima-d24-audit3-ocp",
+                  "ima-d24-audit3-di-dip"
+                ]
+              },
+              "verified": [
+                "Funções originais dos geradores reproduziram os HTMLs anteriores byte a byte; novos HTMLs renderizados pelas mesmas funções.",
+                "Seis IDs de leitura e 16 IDs anteriores preservados; 32 IDs únicos, distratores individuais completos.",
+                "Teste sintético da função de pontuação e persistência em memória: {\"valid\":31,\"correct\":30,\"annulled\":1,\"wrong\":[\"ima-alg-1-1-q1\"],\"save\":true,\"review\":true,\"duplicateRejected\":true,\"feedback\":32,\"idsMatch\":true}",
+                "Removidos da aula os links complementares redundantes; acervo legado preservado.",
+                "Catálogo e agenda atualizados com 32 IDs; seis distratores legados individualizados; teste sintético do motor: anulada sem resposta não penaliza, erro válido isolado, envio incompleto, duplicado e exclusivamente anulado rejeitados."
+              ],
+              "pending": [
+                "Confirmar CI geradores, navegação e mobile, inspeção visual e deploy Pages da versão integrada."
+              ],
+              "runs": [
+                47814671083,
+                47814671210
+              ],
+              "integration_execution": "audit-20261207-0903-4c71af29"
+            }
+          },
+          "count_before": 1,
+          "count_after": 1,
+          "questions": 32,
+          "valid_questions": 31,
+          "verified": [
+            "Teoria e quiz exatos consultados. Caderno FURB 2023 questão 26, página 8, consultado; URL de gabarito indisponível. Edital IMA Anexo V p.60 e portal oficial consultados: Errata 01 de 12/11/2026.",
+            "Corrigida a questão de Big-O para distinguir limite ajustado de limites frouxos; gabarito preservado. Esclarecida associação/composição e recursão direta/indireta.",
+            "Funções oficiais dos geradores reproduziram os HTMLs anteriores byte a byte e reconstruíram os dois derivados; seis IDs de leitura e 32 IDs de questões preservados. Nenhum arquivo global alterado além do registro de checkpoint."
+          ],
+          "pending": [
+            "CI, deploy e inspeção visual da versão corrigida; validação integral independente do restante dos objetivos e gabarito oficial da adaptação."
+          ],
+          "next_action": "Conferir CI e deploy; validar todos os objetivos e fonte de gabarito; concluir o aceite corretivo sem duplicar contador.",
+          "published_commit": "b532121dee2246b27d56e18cb75b52941665c4a6",
+          "ci_observation": {
+            "passed": [
+              47972486536,
+              47972486368,
+              47972486466
+            ],
+            "pending": [
+              47972486675,
+              47972486570
+            ],
+            "scope": "push do commit indicado; não constitui aceite final"
+          },
+          "commits": [
+            "b532121dee2246b27d56e18cb75b52941665c4a6"
+          ]
         },
         "count_before": 1,
         "count_after": 1,
         "questions": 32,
         "valid_questions": 31,
         "verified": [
-          "Teoria e quiz exatos consultados. Caderno FURB 2023 questão 26, página 8, consultado; URL de gabarito indisponível. Edital IMA Anexo V p.60 e portal oficial consultados: Errata 01 de 12/11/2026.",
-          "Corrigida a questão de Big-O para distinguir limite ajustado de limites frouxos; gabarito preservado. Esclarecida associação/composição e recursão direta/indireta.",
-          "Funções oficiais dos geradores reproduziram os HTMLs anteriores byte a byte e reconstruíram os dois derivados; seis IDs de leitura e 32 IDs de questões preservados. Nenhum arquivo global alterado além do registro de checkpoint."
+          "Execução manual da automação horária existente acionada por run_now; reserva CAS e publicação fenced efetivamente realizadas.",
+          "Seis subseções, 32 IDs de questões, gabaritos, anulações e pesos preservados.",
+          "Geradores reproduziram HTML anterior byte a byte e regeneraram os dois derivados.",
+          "Acrescentado invariante da busca binária, distinção de ocorrência com duplicatas, polimorfismo versus exceções e natureza temática da adaptação FURB 2023 Q26.",
+          "Caderno FURB 2023 conferido visualmente na página 8; URL do gabarito indisponível."
         ],
         "pending": [
-          "CI, deploy e inspeção visual da versão corrigida; validação integral independente do restante dos objetivos e gabarito oficial da adaptação."
+          "Confirmar CI e deploy do novo commit, inspeção visual e fonte de gabarito; validar integralmente os objetivos restantes antes de aceite."
         ],
-        "next_action": "Conferir CI e deploy; validar todos os objetivos e fonte de gabarito; concluir o aceite corretivo sem duplicar contador.",
-        "published_commit": "b532121dee2246b27d56e18cb75b52941665c4a6",
+        "next_action": "Conferir workflows do commit 47ff5b79 e deploy; validar gabarito original e aceite sem duplicar contador.",
+        "published_commit": "47ff5b79b340b54eb0d5370b9ea9989446157547",
         "ci_observation": {
           "passed": [
             47972486536,
@@ -9010,7 +9041,8 @@
         },
         "commits": [
           "b532121dee2246b27d56e18cb75b52941665c4a6"
-        ]
+        ],
+        "updated_at": "2026-12-08T02:55:00Z"
       },
       "ima-2026-11-25": {
         "execution_id": "audit-ti-20261207-2304-e2b7d5",
