@@ -248,6 +248,84 @@
         "d": "20 não corresponde à ordenação de quatro elementos e do bloco.",
         "e": "60 supõe que metade das 120 filas satisfaça a restrição, mas são 48."
       }
+    },
+    {
+      "id": "ima-d46-permutacao-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d46-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Cinco relatórios distintos devem ser colocados em uma sequência, usando todos exatamente uma vez. Quantas sequências são possíveis?",
+      "options": {
+        "a": "25",
+        "b": "60",
+        "c": "120",
+        "d": "20",
+        "e": "3125"
+      },
+      "correct": "c",
+      "explanation": "Trata-se de permutação simples: 5!=5×4×3×2×1=120.",
+      "distractors": {
+        "a": "5² não representa as cinco posições.",
+        "b": "60 seria 120/2, sem justificativa para dividir.",
+        "d": "5×4 considera apenas duas posições.",
+        "e": "5⁵ permitiria repetição."
+      },
+      "curriculum_objective_ids": [
+        "G-057"
+      ]
+    },
+    {
+      "id": "ima-d46-independencia-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d46-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No lançamento de um dado honesto, A é obter um número par e B é obter um número ímpar. Como esses eventos se relacionam?",
+      "options": {
+        "a": "São independentes e compatíveis.",
+        "b": "São independentes e incompatíveis.",
+        "c": "São dependentes e compatíveis.",
+        "d": "São incompatíveis e não independentes.",
+        "e": "São idênticos."
+      },
+      "correct": "d",
+      "explanation": "A∩B é vazio: P(A∩B)=0. Porém P(A)P(B)=1/2×1/2=1/4. Logo são mutuamente exclusivos e não independentes.",
+      "distractors": {
+        "a": "Não podem ocorrer juntos e o produto das probabilidades não é zero.",
+        "b": "Exclusão mútua, neste caso, implica dependência.",
+        "c": "Não são compatíveis, pois a interseção é vazia.",
+        "e": "Os conjuntos de resultados são distintos e disjuntos."
+      }
+    },
+    {
+      "id": "ima-d46-reposicao-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d46-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma urna contém três bolas verdes e duas azuis. São realizados dois sorteios aleatórios independentes, com reposição. Qual a probabilidade de obter duas bolas verdes?",
+      "options": {
+        "a": "3/5",
+        "b": "3/10",
+        "c": "6/25",
+        "d": "9/25",
+        "e": "1/5"
+      },
+      "correct": "d",
+      "explanation": "Com reposição, a composição é restaurada. P(verde nas duas)=3/5×3/5=9/25.",
+      "distractors": {
+        "a": "É a probabilidade em apenas um sorteio.",
+        "b": "3/10 corresponde ao cálculo sem reposição: 3/5×2/4.",
+        "c": "6/25 seria a probabilidade de uma ordem específica verde-azul.",
+        "e": "Não resulta do produto das duas probabilidades."
+      },
+      "curriculum_objective_ids": [
+        "G-059"
+      ]
     }
   ]
 }
