@@ -16,11 +16,8 @@ on:
       - 'dados/questoes.json'
       - 'dados/questoes-adaptadas.json'
       - 'dados/questoes-reais.json'
-      - 'dados/questoes-casan-aocp.json'
-      - 'dados/questoes-casan-extra.json'
       - 'dados/aulas-diarias/**'
       - 'dados/questionarios/**'
-      - 'dados/fontes-aocp-joinville-2025.json'
       - 'scripts/verificar-curadoria-aocp.mjs'
       - 'scripts/verificar-ima-ciclo.mjs'
       - 'scripts/verificar-microaulas-ima.mjs'
@@ -55,11 +52,8 @@ on:
       - 'dados/questoes.json'
       - 'dados/questoes-adaptadas.json'
       - 'dados/questoes-reais.json'
-      - 'dados/questoes-casan-aocp.json'
-      - 'dados/questoes-casan-extra.json'
       - 'dados/aulas-diarias/**'
       - 'dados/questionarios/**'
-      - 'dados/fontes-aocp-joinville-2025.json'
       - 'scripts/verificar-curadoria-aocp.mjs'
       - 'scripts/verificar-ima-ciclo.mjs'
       - 'dados/cobertura-ima.json'
@@ -97,8 +91,8 @@ jobs:
         run: node scripts/verificar-mobile.mjs
       - name: Testar índice recolhível e navegação móvel das oito aulas
         run: timeout 100s node scripts/verificar-leitura-guiada.mjs
-      - name: Verificar exemplos de provas, origens e respostas nas oito aulas
-        run: timeout 125s node scripts/verificar-cobrado-prova.mjs
+      - name: Verificar faixas, anulações e registros IMA em 39 cenários
+        run: timeout 180s node scripts/verificar-cobrado-prova.mjs
       - name: Verificar Lido ao final e fórmulas PA/PG em quadro
         run: timeout 75s node scripts/verificar-lido-final.mjs
       - name: Validar padrão único das oito aulas
@@ -136,11 +130,11 @@ jobs:
         run: timeout 125s node scripts/verificar-ima-ciclo.mjs
       - name: Testar microaula IMA, questão sugerida e próximo texto no Chromium
         run: timeout 55s node scripts/verificar-microaulas-ima.mjs
-      - name: Verificar 50 questões AOCP e 25 subseções aprimoradas
+      - name: Verificar preservação da curadoria histórica e 25 subseções aprimoradas
         run: node scripts/verificar-curadoria-aocp.mjs
       - name: Testar recomendações e atualização por hora
         run: timeout 90s node scripts/verificar-adaptacao.mjs
-      - name: Testar sábado e revisões automáticas sem registro manual
+      - name: Testar treinos IMA, isolamento de histórico e revisões automáticas
         run: timeout 420s node scripts/verificar-pratica-automatica.mjs
       - name: Testar Próxima e marcação Lido nas oito aulas
         run: timeout 100s node scripts/verificar-avanco-lido.mjs

@@ -1,7 +1,7 @@
-/* Auditoria: teoria sem quizzes, banco de no mínimo cinco páginas CASAN,
+/* Auditoria: teoria sem quizzes, banco IMA e ausência de materiais exclusivos arquivados,
  * cada faixa de questões isolada e sem acesso a dados pessoais. */
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
 const casanLessons=['rlm.html','engenharia-qualidade.html','portugues-casan-19-11.html',
  'banco-dados.html','seguranca.html','algoritmos-oo.html'];
@@ -23,48 +23,49 @@ for(const name of [...casanLessons,...imaLessons]){
   assert(!/value=["']ima["']/.test(html),'Alternância de concurso indevida: '+name);
  }
 }
-const data=JSON.parse(read('dados/blocos-questoes-casan.json'));
-const ao=JSON.parse(read('dados/questoes-casan-aocp.json'));
-const au=JSON.parse(read('dados/questoes.json'));
-const extra=JSON.parse(read('dados/questoes-casan-extra.json'));
-const bank=new Map([...ao.questions,...au.questions,...extra.questions].map(q=>[q.id,q]));
-assert.equal(data.exam,'casan');
-assert(data.min_ready_pages>=5&&data.sets.length>=data.min_ready_pages,'Reserva mínima de cinco páginas indisponível');
+// Arquivos exclusivos retirados, mas recuperáveis no histórico Git.
+const removed=[
+  "dados/questoes-casan-aocp.json",
+  "dados/questoes-casan-extra.json",
+  "dados/blocos-questoes-casan.json",
+  "dados/fontes-aocp-joinville-2025.json",
+  "aulas/questoes-casan-21-11.html",
+  "aulas/questoes-algoritmos-casan.html",
+  "aulas/questoes-banco-dados-casan.html",
+  "aulas/questoes-engenharia-casan.html",
+  "aulas/questoes-extra-fundamentos-casan.html",
+  "aulas/questoes-extra-lacunas-casan.html",
+  "aulas/questoes-extra-processos-casan.html",
+  "aulas/questoes-extra-revisao-casan.html",
+  "aulas/questoes-extra-web-legado-casan.html",
+  "aulas/questoes-legislacao-atualidades-casan.html",
+  "aulas/questoes-portugues-casan.html",
+  "aulas/questoes-rlm-casan.html",
+  "aulas/questoes-seguranca-casan.html"
+];
+for(const path of removed)assert(!existsSync(path),'Arquivo exclusivo ainda existe: '+path);
+const units=JSON.parse(read('dados/microaulas-ima.json')).units;
+assert(units.length>=5,'Reserva de pelo menos cinco conjuntos ativos');
 const used=new Set();
-for(const s of data.sets){
- assert(s.question_ids.length>=3&&s.href.startsWith('aulas/questoes-')&&s.href.endsWith('-casan.html'),'Conjunto de questões não íntegro: '+s.id);
- if(s.id.startsWith('extra-')){
-  assert(Object.keys(s.module_by_question||{}).length===0,
-   'Baterias pós-conteúdo CASAN não devem ser liberadas por módulo isolado: '+s.id);
-  assert(/após|depois|pós/i.test(s.selection_policy||s.description||''),
-   'Bateria extra deve declarar política pós-conteúdo: '+s.id);
- }else{
-  assert(Object.keys(s.module_by_question||{}).length===s.question_ids.length,
-   'Cada questão temática precisa indicar o módulo teórico correspondente: '+s.id);
-  const modules=s.question_ids.map(id=>s.module_by_question[id]);
-  assert(modules.every(n=>Number.isInteger(n)&&n>=1&&n<=11),'Módulo curricular inválido: '+s.id);
-  assert(modules.every((n,i)=>i===0||n>=modules[i-1]),
-   'As questões devem respeitar a sequência do conteúdo em '+s.id);
- }
- assert(existsSync(s.href),'Página ainda não publicada no repositório: '+s.href);
- const html=read(s.href);
- assert(html.includes('data-ce-practice="topic"')&&html.includes('data-ce-topic-set="'+s.id+'"'),
-  'Página deve carregar somente o conjunto nomeado: '+s.id);
- assert(html.includes('assets/practice-auto.js')&&html.includes('assets/quiz.js'),
-  'Correção e registro ausentes no bloco: '+s.id);
- assert(!html.includes('data-ce-lesson=')&&!html.includes('data-ce-read'),
-  'Página de questões não pode declarar leitura como aula: '+s.id);
- for(const id of s.question_ids){
-  const q=bank.get(id);
-  assert(q&&q.exams.includes('casan'),'Questão não elegível para CASAN: '+id);
-  assert(q.kind!=='adaptada'||q.source.bank==='Instituto AOCP',
-   'Adaptação de banca diferente da AOCP no bloco CASAN: '+id);
-  assert(!used.has(id),'Questão duplicada em mais de um conjunto de assuntos: '+id);
-  used.add(id);
- }
+for(const u of units){
+ assert(u.question_ids.length>=3&&new Set(u.question_ids).size===u.question_ids.length,'Conjunto IMA inválido: '+u.id);
+ assert(u.questions_href==='aulas/questoes-micro-ima.html?u='+u.id,'URL de microaula incorreta');
+ assert(existsSync(u.source.href),'Aula de origem ausente');
+ assert(read(u.source.href).includes('id="'+u.source.section+'"'),'Subseção de origem ausente');
+ for(const id of u.question_ids){assert(!used.has(id),'Questão repetida entre microaulas: '+id);used.add(id);}
 }
+const micro=read('aulas/questoes-micro-ima.html');
+assert(micro.includes('data-ce-practice="ima-micro"')&&micro.includes('assets/practice-auto.js')&&micro.includes('assets/quiz.js'),'Motor IMA ausente');
+assert(!micro.includes('data-ce-lesson=')&&!micro.includes('data-ce-read'),'Quiz não deve conceder leitura');
+const reserve=JSON.parse(read('dados/questoes.json'));
+assert(reserve.questions.every(q=>q.exams.includes('ima')),'Questão exclusivamente arquivada no banco compartilhado');
+const contextual=JSON.parse(read('assets/cobranca-dados.js').split('window.ConcursoCobrancaData=')[1].trim().replace(/;$/,''));
+assert(!contextual.sources.AOCP&&Object.values(contextual.cases).flat().every(q=>q.src!=='AOCP'),'Cartões exclusivos AOCP ainda presentes');
+function walk(dir){return readdirSync(dir).flatMap(name=>{const p=dir+'/'+name;return statSync(p).isDirectory()?walk(p):[p];});}
+const runtime=[...readdirSync('.').filter(p=>p.endsWith('.html')),...walk('aulas'),...walk('assets'),...walk('dados').filter(p=>p!=='dados/auditoria-aulas.json')].filter(p=>/\.(?:html|js|json|css)$/.test(p));
+for(const path of runtime){const body=read(path);for(const retired of removed)assert(!body.includes(retired.split('/').at(-1)),path+' referencia arquivo excluído: '+retired);}
 const script=read('assets/practice-auto.js');
-assert(script.includes("type==='topic'")&&script.includes("items=items.slice(from-1,to)"),
+assert(script.includes("type==='ima-micro'")&&script.includes("items=items.slice(from-1,to)"),
  'Conjunto não limita o formulário à faixa de questões solicitada');
 assert(script.includes("if(!Number.isSafeInteger(from)")&&script.includes("to>items.length"),
  'Faixa inválida deve ser recusada, não expandida ao banco todo');
@@ -72,17 +73,17 @@ const adaptive=read('assets/adaptive.js');
 assert(adaptive.includes('daysRemaining')&&adaptive.includes("set.href+'?de='"),
  'Recomendação precisa usar prazo da prova e links de intervalos exatos');
 const catalog=read('aulas.html');
-for(const set of data.sets)assert(!catalog.includes('href="'+set.href+'"'),
- 'Conjunto exclusivo arquivado voltou ao catálogo ativo: '+set.href);
+for(const path of removed.filter(p=>p.endsWith('.html')))assert(!catalog.includes('href="'+path+'"'),'Atalho exclusivo no catálogo: '+path);
 assert(!catalog.includes('data-filter="casan"'),'Filtro CASAN voltou ao catálogo');
 for(const id of ['rlm','portugues','engenharia','banco-dados','seguranca','algoritmos-oo'])assert(catalog.includes('data-lesson-id="'+id+'" data-exam="ima"'),'Material compartilhado fora do catálogo IMA: '+id);
 for(const path of ['cadernos/casan-404-13-questoes-selecionadas-aocp-2025.pdf','cadernos/engenharia-furb-2023-4-questoes-selecionadas.pdf'])
  assert(!existsSync(path),'PDF de questões antigo ainda presente');
-console.log('SUCESSO: '+data.sets.length+' páginas separadas CASAN, '+used.size+' questões únicas, faixas exatas e teoria sem quizzes.');
+console.log('SUCESSO: '+units.length+' conjuntos IMA, '+used.size+' questões únicas, faixas exatas, teoria sem quizzes e ausência de dependências exclusivas.');
 
 // A matriz de um concurso encerrado permanece recuperável pelo histórico Git, não no site ativo.
 for(const p of ['assets/cobertura-casan.js','dados/cobertura-casan.json','scripts/verificar-cobertura-casan.mjs'])assert(!existsSync(p),'Matriz exclusiva CASAN ainda publicada: '+p);
 const activeCfg=JSON.parse(read('dados/concursos.json'));
+assert.equal(activeCfg.exams.casan.status,'arquivado');assert(!activeCfg.priority_windows.some(w=>w.exam==='casan'));assert(!activeCfg.practice_policy?.question_blocks_path);
 for(const date of ['2026-11-18','2026-11-19','2026-11-20','2026-11-21'])assert(!activeCfg.calendar.special[date],'Agenda encerrada ainda presente: '+date);
 
 assert(!existsSync('aulas/legislacao-casan-20-11.html'),'Aula exclusiva CASAN ainda presente');
@@ -122,6 +123,17 @@ const ledger=JSON.parse(read('dados/auditoria-aulas.json'));assert.equal(ledger.
    if(attempt<11)await new Promise(r=>setTimeout(r,10000));
   }
   assert.equal(failures.length,0,'Atalhos publicados divergentes: '+failures.join('; '));
+  let stillPublic=[];
+  for(let attempt=0;attempt<12;attempt++){
+   stillPublic=(await Promise.all(removed.map(async path=>{
+    try{const url=new URL(path,root);url.searchParams.set('qa',Date.now()+'-'+attempt);const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});return [404,410].includes(r.status)?null:path+' HTTP '+r.status;}
+    catch(error){return path+': '+error.message;}
+   }))).filter(Boolean);
+   if(!stillPublic.length)break;
+   if(attempt<11)await new Promise(r=>setTimeout(r,10000));
+  }
+  assert.equal(stillPublic.length,0,'Arquivos exclusivos ainda publicados: '+stillPublic.join('; '));
+  console.log('SUCESSO: '+removed.length+' URLs exclusivas retornam HTTP 404/410.');
   console.log('Atalhos e complementos públicos IMA verificados byte a byte: '+paths.length+' arquivos.');
  }
  console.log('SUCESSO: cinco materiais compartilhados com prática complementar exclusiva IMA, RLM sem atalhos CASAN.');
@@ -130,7 +142,8 @@ const ledger=JSON.parse(read('dados/auditoria-aulas.json'));assert.equal(ledger.
 const curadoria=read('docs/CURADORIA_CASAN_IMA.md').split('## Decisão individual dos 38 itens')[1];
 assert(curadoria,'Decisão final de curadoria ausente');
 const decisions=[...curadoria.matchAll(/^\| ([a-z0-9-]+) \| ([a-e]) \| (?:Substituir[^|]*|Somente legado|Complemento IMA) \|/gm)];
-const historic=[...ao.questions,...extra.questions];
+// Lista de IDs e gabaritos do inventário documental já aceito; não contém enunciados nem banco executável.
+const historic=Object.entries({"aocp2025-joinville-q32-ad-v1":"c","aocp2025-joinville-q33-ad-v1":"e","aocp2025-joinville-q31-ad-v1":"c","aocp2025-joinville-q40-ad-v1":"b","aocp2025-joinville-q20-ad-v1":"a","aocp2025-joinville-q48-ad-v1":"c","aocp2025-joinville-q34-ad-v1":"d","aocp2025-joinville-q42-ad-v1":"a","aocp2025-joinville-q2-ad-v1":"a","aocp2025-joinville-q4-ad-v1":"c","aocp2025-joinville-q3-ad-v1":"b","aocp2025-joinville-q6-ad-v1":"b","aocp2025-joinville-q8-ad-v1":"d","aocp2025-joinville-q35-extra-v1":"c","aocp2025-joinville-q36-extra-v1":"c","aocp2025-joinville-q37-extra-v1":"b","aocp2025-joinville-q38-extra-v1":"d","aocp2025-joinville-q39-extra-v1":"a","aocp2025-joinville-q41-extra-v1":"b","aocp2025-joinville-q43-extra-v1":"b","aocp2025-joinville-q44-extra-v1":"a","aocp2025-joinville-q45-extra-v1":"c","aocp2025-joinville-q46-extra-v1":"c","aocp2025-joinville-q47-extra-v1":"d","aocp2025-joinville-q49-extra-v1":"b","aocp2025-joinville-q50-extra-v1":"c","casan-extra-delphi-eventos-v1":"a","casan-extra-delphi-dataset-v1":"b","casan-extra-apf-ali-aie-v1":"b","casan-extra-so-paginacao-v1":"a","casan-extra-soap-wsdl-v1":"b","casan-extra-graphql-campos-v1":"a","casan-extra-plsql-trigger-v1":"b","casan-extra-orm-nmais1-v1":"b","casan-extra-k8s-deployment-v1":"b","casan-extra-rlm-arranjo-v1":"c","casan-extra-pt-concessiva-v1":"b","casan-extra-atu-clima-v1":"c"}).map(([id,correct])=>({id,correct}));
 assert.equal(decisions.length,38);assert.equal(new Set(decisions.map(x=>x[1])).size,38);
 for(const q of historic)assert(decisions.some(x=>x[1]===q.id&&x[2]===q.correct),'Decisão/gabarito próprio ausente: '+q.id);
 for(const [lesson,quizId,questionId,section] of [

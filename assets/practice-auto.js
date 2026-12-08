@@ -5,8 +5,7 @@
 (() => {
 'use strict';
 const root=location.pathname.includes('/aulas/')?'../':'';
-const BANK=root+'dados/questoes.json',REAL=root+'dados/questoes-reais.json',ADAPTED=root+'dados/questoes-adaptadas.json',AOCP=root+'dados/questoes-casan-aocp.json',CONFIG=root+'dados/concursos.json';
-const TOPIC_SETS=root+'dados/blocos-questoes-casan.json',EXTRA=root+'dados/questoes-casan-extra.json';
+const BANK=root+'dados/questoes.json',REAL=root+'dados/questoes-reais.json',ADAPTED=root+'dados/questoes-adaptadas.json',CONFIG=root+'dados/concursos.json';
 const LOG_KEY='ce_question_logs_v1',DONE_KEY='ce_review_done_v1';
 const subjects={ti:'Conhecimentos Específicos (TI)',portugues:'Português',rlm:'Raciocínio Lógico-Matemático',legislacao:'Legislação',atualidades:'Atualidades',adm:'Administração Pública'};
 const addDays=(iso,n)=>{const date=new Date(iso+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+n);return date.toISOString().slice(0,10);};
@@ -17,7 +16,7 @@ const today=()=>{
 const parse=(key,fallback)=>{try{const x=JSON.parse(localStorage.getItem(key)||'null');return x??fallback;}catch{return fallback;}};
 const el=(name,text,className)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-let bank=null,config=null,casanLoad=null,reviewOpenSequence=0;
+let bank=null,config=null,reviewOpenSequence=0;
 const activeExam=id=>!!config?.exams?.[id]&&!['arquivado','concluído','concluido'].includes(config.exams[id].status);
 function validQuestion(q){
  return q&&typeof q.id==='string'&&/^[a-z0-9-]{3,60}$/.test(q.id)&&
@@ -46,13 +45,6 @@ function validAdapted(q){
  typeof q.prompt==='string'&&q.prompt.length>=35&&typeof q.explanation==='string'&&q.explanation.length>15&&
  typeof q.whyWrong==='string'&&q.whyWrong.length>15;
 }
-function validAocp(q){
- return validAdapted(q)&&q.source?.bank==='Instituto AOCP'&&q.source?.year===2025&&
-  /^[A-E]$/.test(q.source.original_correct||'')&&Array.isArray(q.exams)&&q.exams.includes('casan')&&
-  Number.isInteger(q.source.question_number)&&q.source.question_number>=1&&q.source.question_number<=50&&
-  typeof q.source.paper_url==='string'&&q.source.paper_url.startsWith('https://arquivos.qconcursos.com/prova/')&&
-  typeof q.source.answer_key_url==='string'&&q.source.answer_key_url.startsWith('https://arquivos.qconcursos.com/prova/');
-}
 // A prática IMA não depende dos arquivos exclusivos de outros concursos.
 async function load(){
  const [r1,r2,r3,r4]=await Promise.all([BANK,REAL,ADAPTED,CONFIG].map(url=>fetch(url,{cache:'no-store'})));
@@ -65,9 +57,9 @@ async function load(){
  const adaptations=adapted.questions.map(q=>{
    const orig=origins.get(q.origin_id);
    if(!orig||orig.subject!==q.subject)throw Error('Questão adaptada sem fonte identificada: '+q.id);
-   return {...q,source:orig.source,exams:orig.exams,saturday:orig.saturday};
+   return {...q,source:orig.source,exams:orig.exams};
  });
- const all=[...adaptations,...reserve.questions];
+ const all=[...adaptations,...reserve.questions].filter(q=>q.exams.includes('ima'));
  let imaMicroUnits=[];
  if(document.querySelector('[data-ce-practice="ima-micro"]')){
    const [rUnits,rQuestions]=await Promise.all([
@@ -99,42 +91,8 @@ async function load(){
  }
  const ids=all.map(q=>q.id);
  if(ids.length!==new Set(ids).size)throw Error('IDs repetidos nos exercícios.');
- bank={...reserve,questions:all,sets:[],imaMicroUnits};
+ bank={...reserve,questions:all,imaMicroUnits};
  config=calendar;return bank;
-}
-// Compatibilidade transitória: somente acessos explícitos ao legado.
-async function loadCasanBanks(){
- if(casanLoad)return casanLoad;
- casanLoad=(async()=>{
-  const [rA,rS,rE]=await Promise.all([AOCP,TOPIC_SETS,EXTRA].map(url=>fetch(url,{cache:'no-store'})));
-  if(!rA.ok||!rS.ok||!rE.ok)throw Error('Bancos históricos CASAN indisponíveis.');
-  const aocp=await rA.json(),sets=await rS.json(),extra=await rE.json();
- if(aocp.schema_version!==1||!Array.isArray(aocp.questions)||aocp.questions.length!==13||!aocp.questions.every(validAocp))throw Error('Questões AOCP incompletas ou sem alternativas/fontes.');
- if(extra.schema_version!==1||!Array.isArray(extra.questions)||extra.questions.length!==25||
-   extra.questions.filter(q=>q.kind==='adaptada').length!==13||
-   !extra.questions.every(q=>q.kind==='adaptada'?validAocp(q):(q.kind==='autoral'&&validQuestion(q)&&q.exams.includes('casan'))))
-  throw Error('Reserva extra CASAN incompleta ou sem fontes/alternativas.');
- const all=[...aocp.questions,...bank.questions,...extra.questions];
- const ids=all.map(q=>q.id);
- if(ids.length!==new Set(ids).size)throw Error('IDs repetidos nos exercícios.');
- if(sets.schema_version!==1||sets.exam!=='casan'||sets.min_ready_pages<5||
-   !Array.isArray(sets.sets)||sets.sets.length<sets.min_ready_pages||
-   new Set(sets.sets.map(s=>s.id)).size!==sets.sets.length)
-  throw Error('Banco CASAN exige pelo menos cinco blocos distintos de questões prontos.');
- for(const set of sets.sets){
-  if(!/^[a-z0-9-]+$/.test(set.id)||!Array.isArray(set.question_ids)||set.question_ids.length<3||
-    new Set(set.question_ids).size!==set.question_ids.length)
-   throw Error('Bloco de questões incompleto: '+set.id);
-  for(const id of set.question_ids){
-   const q=all.find(x=>x.id===id);
-   if(!q||!q.exams.includes('casan')||(q.kind==='adaptada'&&q.source?.bank!=='Instituto AOCP'))
-    throw Error('Questão do bloco CASAN sem origem AOCP ou conteúdo: '+id);
-  }
- }
- bank={...bank,questions:all,sets:sets.sets};
- return bank;
- })().catch(error=>{casanLoad=null;throw error;});
- return casanLoad;
 }
 function questionElement(q,index){
  const f=el('fieldset');f.dataset.ceQuestion=q.id;f.dataset.correct=q.correct;f.dataset.ceSubject=q.subject;if(q.annulled===true)f.dataset.annulled='true';
@@ -227,27 +185,9 @@ async function renderPractice(){
  const stage=document.querySelector('[data-ce-practice]');
  if(!stage)return;
  const type=stage.dataset.cePractice;
- let items=[],topic='',label='',exam='casan',startIndex=0;
- if(type==='saturday'){
-   exam='casan';
-   // 13 adaptações de itens AOCP 2025 + 2 autorais em áreas não cobertas nesta prova de TI.
-   items=bank.questions.filter(q=>q.kind==='adaptada'&&q.source?.bank==='Instituto AOCP'&&q.saturday===true&&q.exams.includes('casan'));
-   for(const subject of ['legislacao','atualidades']){
-     const reserve=bank.questions.find(q=>q.kind!=='adaptada'&&q.saturday===true&&q.subject===subject&&q.exams.includes('casan'));
-     if(reserve)items.push(reserve);
-   }
-   if(items.length!==15||items.filter(q=>q.kind==='adaptada').length!==13)throw Error('Simulado CASAN: esperadas 13 adaptações AOCP e 2 questões autorais.');
-   topic='Simulado CASAN 21/11';
- }else if(type==='topic'){
-   exam='casan';
-   const id=stage.dataset.ceTopicSet;
-   const set=bank.sets.find(x=>x.id===id);
-   if(!set)throw Error('Conjunto de questões CASAN não identificado.');
-   const byId=new Map(bank.questions.map(q=>[q.id,q]));
-   items=set.question_ids.map(id=>byId.get(id));
-   if(items.some(q=>!q))throw Error('Bloco de questões incompleto: '+id);
-   topic='CASAN · '+set.title;
- }else if(type==='ima-micro'){
+ let items=[],topic='',label='',exam='ima',startIndex=0;
+ if(!activeExam(exam))throw Error('Concurso indisponível para novas avaliações.');
+ if(type==='ima-micro'){
    exam='ima';
    const id=new URLSearchParams(location.search).get('u');
    const unit=bank.imaMicroUnits?.find(x=>x.id===id);
@@ -269,7 +209,7 @@ async function renderPractice(){
  // Abrir ?de=1&ate=10 exibe SOMENTE os dez itens solicitados.
  // Não usar fallback para o banco inteiro quando a faixa for inválida.
  const query=new URLSearchParams(location.search);
- if(['topic','saturday','ima','ima-especificas','ima-micro'].includes(type)){
+ if(['ima','ima-especificas','ima-micro'].includes(type)){
   const fromRaw=query.get('de'),toRaw=query.get('ate');
   if(fromRaw!==null||toRaw!==null){
    const from=fromRaw===null?1:Number(fromRaw);
@@ -282,11 +222,9 @@ async function renderPractice(){
  if(items.length<1)throw Error('Questões insuficientes para montar o treino.');
  const nAdapted=items.filter(q=>q.kind==='adaptada').length;
  const nAuthor=items.length-nAdapted;
- label=exam==='casan'
-  ?items.length+' questão(ões) CASAN: '+nAdapted+' adaptação(ões) de itens AOCP 2025 (Joinville, Analista de TI)'+(nAuthor?' e '+nAuthor+' autoral(is) complementar(es)':'')+'.'
-  :items.length+' questões: '+nAdapted+' adaptação(ões) com referência FURB '+(['ima-especificas','ima-micro'].includes(type)?'2023/2024/2025':'2023')+(nAuthor?' e '+nAuthor+' autoral(is) de reserva':'')+'.';
+ label=items.length+' questões: '+nAdapted+' adaptação(ões) com referência FURB '+(['ima-especificas','ima-micro'].includes(type)?'2023/2024/2025':'2023')+(nAuthor?' e '+nAuthor+' autoral(is) de reserva':'')+'.';
  stage.replaceChildren(el('p',label+' Leia e responda todas as questões diretamente aqui. A banca, o ano e a questão histórica de referência aparecem em cada exercício; a correção utiliza o gabarito desta adaptação.'),
-   buildForm(items,exam,topic,exam==='casan'?'Questões CASAN, adaptações AOCP verificadas ou autorais complementares, gabaritos próprios':['ima-especificas','ima-micro'].includes(type)?'Exercícios FURB identificados e questões autorais da trilha IMA, com gabaritos próprios e correção automática':'Adaptações de temas FURB 2023 com gabaritos próprios; reserva autoral identificada.',null,startIndex));
+   buildForm(items,exam,topic,['ima-especificas','ima-micro'].includes(type)?'Exercícios FURB identificados e questões autorais da trilha IMA, com gabaritos próprios e correção automática':'Adaptações de temas FURB 2023 com gabaritos próprios; reserva autoral identificada.',null,startIndex));
  const count=document.getElementById('practiceCount');
  if(count)count.textContent=items.length+' questões';
 }
@@ -324,7 +262,7 @@ function pickFor(task){
    return [...missed,...related].slice(0,4);
   }
  }
- const rank=q=>q.kind!=='adaptada'?3:s.exam==='casan'?(q.source?.bank==='Instituto AOCP'?0:1):(q.source?.bank==='FURB'?0:1);
+ const rank=q=>q.kind!=='adaptada'?3:q.source?.bank==='FURB'?0:1;
  const all=bank.questions.filter(q=>!q.annulled&&q.exams.includes(s.exam)&&q.subject===s.subject)
  .sort((a,b)=>rank(a)-rank(b));
  const topic=norm(s.topic);
@@ -419,13 +357,6 @@ async function openReview(task){
  const stage=document.getElementById('reviewAutoPractice');
  if(!stage||!activeExam(task.session.exam))return;
  const sequence=++reviewOpenSequence;
- if(task.session.exam==='casan'){
-  try{await loadCasanBanks();}
-  catch(error){
-   if(sequence===reviewOpenSequence)stage.replaceChildren(el('p','Não foi possível carregar a revisão histórica: '+error.message+'. O registro original permanece preservado.'));
-   return;
-  }
- }
  if(sequence!==reviewOpenSequence)return;
  const selected=pickFor(task);
  stage.replaceChildren();
@@ -433,7 +364,7 @@ async function openReview(task){
    stage.append(el('p','Ainda não há questões cadastradas para este assunto. O registro permanece pendente; a tarefa editorial deve acrescentar questões compatíveis.'));return;
  }
  const h=el('h2','Revisão dirigida: '+task.session.topic);h.id='quiz-atual';stage.append(h);
- stage.append(el('p','Questões de recuperação ativa, priorizando AOCP na CASAN e FURB no IMA. Ao enviar respostas, a revisão é registrada como praticada; novos erros geram novas datas. Adaptações e autorais são identificadas.'));
+ stage.append(el('p','Questões de recuperação ativa, priorizando questões da banca FURB no IMA. Ao enviar respostas, a revisão é registrada como praticada; novos erros geram novas datas. Adaptações e autorais são identificadas.'));
  const quiz=buildForm(selected,task.session.exam,'Revisão: '+task.session.topic,'Revisão automática — questões adaptadas de FURB e autorais identificadas',task.id);
  stage.append(quiz);
  stage.scrollIntoView({behavior:'smooth',block:'start'});
@@ -544,7 +475,7 @@ async function init(){
    const a=el('a','Escolher microaula no catálogo');a.href='../aulas.html#ima-microtrilha';
    practice.replaceChildren(el('p','Selecione uma microaula no catálogo para abrir suas questões. Nenhum progresso foi alterado.'),a);return;
  }
- try{await load();if(practice){if(['saturday','topic'].includes(practice.dataset.cePractice)){if(!activeExam('casan')){practice.replaceChildren(el('p','Material de concurso encerrado. Os registros anteriores permanecem no histórico privado.'));const count=document.getElementById('practiceCount');if(count)count.textContent='Concurso arquivado';return;}await loadCasanBanks();}await renderPractice();}if(reviews){await loadDailyPool();await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
+ try{await load();if(practice){if(!['ima','ima-especificas','ima-micro'].includes(practice.dataset.cePractice)){practice.replaceChildren(el('p','Material indisponível para novas avaliações. Os registros anteriores permanecem no histórico privado.'));return;}await renderPractice();}if(reviews){await loadDailyPool();await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
  catch(error){
    const stage=practice||reviews;
    stage?.replaceChildren(el('p','Não foi possível carregar as questões: '+error.message+'. O progresso salvo não foi alterado.'));

@@ -144,7 +144,7 @@ function nextDue(exam,today){
  const intervals=config.review_policy?.interval_days||[1,3,7];
  const due=[];
  for(const s of getSessionLogs()){
-   if(exam&&s.exam!==exam)continue;
+   if(!exam||s.exam!==exam||['arquivado','concluído','concluido'].includes(config.exams?.[s.exam]?.status))continue;
    if(s.correct>=s.valid)continue;
    for(const offset of new Set(intervals)){
      if(!Number.isInteger(offset)||offset<1||offset>90)continue;
@@ -176,16 +176,17 @@ function agenda(today){
 function model(){
  const today=isoToday();
  const windowRule=config.priority_windows.find(w=>w.from<=today&&today<=w.through)||config.after_last_window;
- const exam=windowRule?.exam&&config.exams?.[windowRule.exam]?windowRule.exam:null;
+ const candidate=windowRule?.exam;
+ const exam=candidate&&config.exams?.[candidate]&&!['arquivado','concluído','concluido'].includes(config.exams[candidate].status)?candidate:null;
  const deadline=config.exams?.[exam]?.deadline;
  const daysRemaining=deadline?Math.round((Date.parse(deadline+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000):null;
- const lastDays=exam==='casan'&&daysRemaining!==null&&daysRemaining>=0&&daysRemaining<=2;
+ const lastDays=!!exam&&exam!=='ima'&&daysRemaining!==null&&daysRemaining>=0&&daysRemaining<=2;
  // Fases IMA calculadas diariamente pelo prazo do edital; a data é previsão até confirmação oficial.
  const imaPhase=exam!=='ima'||daysRemaining===null?'coverage':daysRemaining<=15?'final':daysRemaining<=45?'practice':'coverage';
  const lessons=(config.adaptive_study?.lessons||[]).map(l=>courseState(l,exam));
  const subjects=subjectEvidence(exam,lessons);
- const casanCourses=lessons.filter(l=>l.subjects?.casan&&l.weight>0);
- const allCourseModules=exam==='casan'&&casanCourses.length>0&&casanCourses.every(l=>l.studiedCount===l.sections_per_module.length);
+ const activeCourses=lessons.filter(l=>l.weight>0);
+ const allCourseModules=!!exam&&exam!=='ima'&&activeCourses.length>0&&activeCourses.every(l=>l.studiedCount===l.sections_per_module.length);
  // A leitura de módulos publicados libera prática extra; lacunas não publicadas continuam lacunas.
  const extraReady=allCourseModules;
  const rank=new Map(subjects.map((x,i)=>[x.name,i]));
@@ -211,9 +212,9 @@ function model(){
  const picks=[];
  const assigned=config.calendar.special?.[today]||[];
  const scheduledQuiz=assigned.find(t=>t.id==='questions-reta-final'||t.id==='ima-questions-eve');
- const examDue=exam==='casan'&&daysRemaining===0;
+ const examDue=!!exam&&exam!=='ima'&&daysRemaining===0;
  // Em reta final, priorizar lacunas essenciais de teoria. Treinos são opções, não tarefas obrigatórias.
- if(examDue)picks.push({type:'plan',title:'Hoje é a prova CASAN: apenas revisão leve e orientações oficiais',
+ if(examDue)picks.push({type:'plan',title:'Hoje é a prova: apenas revisão leve e orientações oficiais',
   href:'planejamento.html',description:'Não iniciar teoria extensa nem um simulado longo no dia da prova. A data não comprova comparecimento.'});
  // Primeiro uma aula por disciplina, na ordem do peso ainda sem leitura registrada;
  // se restarem vagas, continuar outras aulas dos mesmos temas.
@@ -236,11 +237,11 @@ function model(){
  // Recomendar uma faixa exata após leitura integral do módulo correspondente.
  // O link inclui os limites; o quiz não carrega outros itens do banco.
  const attempted=new Set(getSessionLogs().filter(l=>l.exam===exam).flatMap(l=>Array.isArray(l.questionIds)?l.questionIds:[]));
- if(exam==='casan')for(const set of questionSets)for(const id of set.annulled_question_ids||[])attempted.add(id);
+ if(exam)for(const set of questionSets)for(const id of set.annulled_question_ids||[])attempted.add(id);
  const usableDailyQuiz=l=>l.daily&&l.subjects?.ima&&typeof l.question_href==='string'&&/^aulas\/questoes-[a-z0-9-]+\.html(?:\?de=\d+&ate=\d+)?$/.test(l.question_href)&&Array.isArray(l.question_ids)&&l.question_ids.length>0;
  const dailyQuestionSets=exam==='ima'?lessons.filter(usableDailyQuiz):[];
  const hasUnansweredValid=l=>l.question_ids.some(id=>!attempted.has(id)&&!(l.annulled_question_ids||[]).includes(id));
- const availableQuestionSets=exam==='casan'?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:exam==='ima'?new Set(dailyQuestionSets.filter(hasUnansweredValid).map(l=>l.question_href)).size:0;
+ const availableQuestionSets=exam==='ima'?new Set(dailyQuestionSets.filter(hasUnansweredValid).map(l=>l.question_href)).size:exam?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:0;
  const topicMap={'engenharia':'engenharia','banco-dados':'banco-dados','seguranca':'seguranca',
   'algoritmos-oo':'algoritmos','portugues':'portugues','rlm':'rlm'};
  const eligible=lessons.filter(l=>l.weight>0&&l.studiedCount>0&&topicMap[l.id])
@@ -283,10 +284,10 @@ function model(){
    while(end<set.question_ids.length&&end-first<5&&!attempted.has(set.question_ids[end]))end++;
    picks.push({type:'quiz',title:'Bateria extra após o conteúdo · '+set.title+' · questões '+(first+1)+'–'+end,
     href:set.href+'?de='+(first+1)+'&ate='+end,
-    description:'Reserva de 25 questões em cinco blocos, separada das aulas. Módulos CASAN disponíveis foram lidos; tópicos sem aula continuam como lacunas; isto não comprova domínio. Somente respostas enviadas registram avaliação.'});
+    description:'Reserva complementar separada das aulas. Módulos disponíveis foram lidos; tópicos sem aula continuam como lacunas; isto não comprova domínio. Somente respostas enviadas registram avaliação.'});
   }
  }
- if(scheduledQuiz&&exam===(scheduledQuiz.id==='questions-reta-final'?'casan':'ima')&&!examDue){
+ if(scheduledQuiz&&exam&&(scheduledQuiz.id==='ima-questions-eve'?exam==='ima':exam!=='ima')&&!examDue){
   picks.push({type:'quiz',title:scheduledQuiz.title+' (opcional)',
    href:scheduledQuiz.href,description:scheduledQuiz.detail+
    (lastDays?' Na reta final, priorize primeiro os tópicos essenciais ainda pendentes.':'')+
@@ -448,8 +449,6 @@ function render(data){
  // Acervo recolhido por padrão.
  const catalogFocus=$('catalogFocusNotice');
  if(catalogFocus&&data.exam==='ima')catalogFocus.textContent='Prioridade IMA-SC · FURB. Aulas diárias com questões separadas; acervo anterior para consulta.';
- const casanCard=$('casanFinalCard');
- if(casanCard)casanCard.hidden=data.exam!=='casan';
  const imaQuestionCard=$('imaQuestionSuggested');
  if(imaQuestionCard){
    imaQuestionCard.hidden=data.exam!=='ima';
@@ -467,29 +466,8 @@ function render(data){
      }
    }
  }
- const practiceSection=$('ceQuestionInventory'),practiceHint=$('ceQuizRecommended');
- if(practiceSection)practiceSection.hidden=data.exam!=='casan';
  const imaInventory=$('imaDailyInventory');
  if(imaInventory&&data.exam==='ima')imaInventory.textContent='Aulas pendentes de leitura: '+data.dailyPending+' (ainda não iniciadas: '+data.dailyUntouched+'). Conjuntos de questões com itens ainda não respondidos: '+data.availableQuestionSets+' (meta mínima independente: 5).';
- if(practiceHint&&data.exam==='casan'){
-  practiceHint.replaceChildren();
-  const available=data.availableQuestionSets;
-  practiceHint.append(el('p','note-small','Conjuntos com ao menos uma questão não respondida: '+available+' de '+questionSets.length+' (7 por assunto e 5 extras pós-conteúdo). '+
-    (available<5?'Reserva personalizada abaixo do mínimo de cinco; a manutenção recorrente deve procurar questões novas de fonte verificável, sem reutilizar respostas como inéditas.':'Reserva pessoal acima do mínimo de cinco.')));
-  const specific=data.picks.find(x=>x.type==='quiz'&&/questoes-[a-z-]+-casan\.html\?de=\d+&ate=\d+/.test(x.href));
-  const extra=data.picks.find(x=>x.type==='quiz'&&/questoes-extra-[a-z-]+-casan\.html\?de=\d+&ate=\d+/.test(x.href));
-  if(data.daysRemaining===0){
-   practiceHint.append(el('p','note-small','Hoje é o dia da prova: não há bateria obrigatória de questões. Priorize orientações oficiais e revisão leve.'));
-  }else if(extra){
-   practiceHint.append(el('p','note-small','Conteúdo declarado concluído: '+extra.description));
-   practiceHint.append(anchor(extra.href,'Abrir '+extra.title,true));
-  }else if(specific){
-   practiceHint.append(el('p','note-small','Leitura do módulo registrada: '+specific.description));
-   practiceHint.append(anchor(specific.href,'Abrir apenas '+specific.title,true));
-  }else{
-   practiceHint.append(el('p','note-small','Ainda não há bloco individual recomendado por leitura registrada. A prioridade é avançar nos tópicos de maior retorno. Os sete conjuntos temáticos e os cinco blocos extras ficam disponíveis abaixo; a recomendação dos extras depende da leitura dos módulos disponíveis; lacunas permanecem abertas.'));
-  }
- }
  if(signature!==renderedSignature&&details){
    renderedSignature=signature;
    details.replaceChildren();
@@ -512,8 +490,6 @@ function render(data){
      current.append(anchor(continueHref(namedLesson),namedLesson.first?'Abrir próxima subseção':'Ver revisões',true));
      details.append(current);
    }
-   if(data.exam==='casan'&&data.daysRemaining!==null&&data.daysRemaining>=0&&data.daysRemaining<=2)
-    details.append(el('p','ce-adaptive-urgency','Prazo CASAN: '+data.daysRemaining+' dia(s) até 22/11. Conteúdo prioritário primeiro; questões pontuais apenas se houver tempo ou após leitura registrada.'));
    const recommendationList=el('div','ce-adaptive-list');
    for(const [i,rec] of data.picks.entries()){
      const item=el('article','ce-adaptive-item');
@@ -566,14 +542,12 @@ async function getConfig(){
  if(next.schema_version!==1||next.adaptive_study?.schema_version!==1||
  !Array.isArray(next.adaptive_study.lessons)||!next.exams||!Array.isArray(next.priority_windows)||!next.calendar)throw Error('Configuração adaptativa incompleta');
  const day=isoToday(),activeWindow=next.priority_windows.find(w=>w.from<=day&&day<=w.through)||next.after_last_window;
- let nextQuestionSets=[];
- if(activeWindow?.exam==='casan'&&next.exams.casan){
-  const setsResponse=await fetch(localHref('dados/blocos-questoes-casan.json'),{cache:'no-store'});
-  if(!setsResponse.ok)throw Error('Blocos históricos CASAN indisponíveis');
-  const sets=await setsResponse.json();
-  if(sets.schema_version!==1||!Array.isArray(sets.sets)||sets.sets.length<5)throw Error('Reserva de questões insuficiente');
-  nextQuestionSets=sets.sets;
- }
+ // Conjuntos opcionais de um edital ativo podem ser declarados diretamente
+ // na configuração (inclusive fixtures sintéticas de testes). Não carregar
+ // arquivos de concursos encerrados nem reativar seus registros.
+ const policy=next.practice_policy;
+ const nextQuestionSets=policy?.exam===activeWindow?.exam&&policy?.exam&&!['arquivado','concluído','concluido'].includes(next.exams[policy.exam]?.status)&&Array.isArray(policy.sets)
+  ?policy.sets.filter(set=>typeof set.id==='string'&&typeof set.href==='string'&&/^aulas\/questoes-[a-z0-9-]+\.html$/.test(set.href)&&Array.isArray(set.question_ids)&&set.question_ids.length>0):[];
  // Manifesto editorial público: não inclui estado nem respostas pessoais.
  try{
    const response=await fetch(localHref('dados/microaulas-ima.json'),{cache:'no-store'});

@@ -1,4 +1,4 @@
-// Teste ponta a ponta: sábado -> correção automática -> sessões por disciplina
+// Teste ponta a ponta: treino IMA -> correção automática -> sessões por disciplina
 // -> fila de revisões -> novo quiz -> revisão marcada por evidência (sem formulário manual).
 // Dados exclusivamente sintéticos; nenhuma conta ou chave pessoal.
 import {chromium} from 'playwright-core';
@@ -13,8 +13,6 @@ if(!chrome||!existsSync(chrome))throw Error('Chromium indisponível.');
 function assert(ok,text){if(!ok)throw Error(text);}
 const data=JSON.parse(await readFile(resolve(root,'dados/concursos.json'),'utf8'));
 assert(!data.calendar.special['2026-11-21'],'Agenda encerrada não deve voltar ao planejamento ativo');
-const historicalSaturday=[{"id":"questions-reta-final","title":"Questões CASAN 1–10 (opcionais, depois do conteúdo prioritário)","detail":"Bloco reduzido de dez questões da prova adaptada AOCP e complementos autorais. Acesso apenas aos itens 1–10; o simulado completo permanece disponível. Não antecipar questões se ainda existirem lacunas essenciais de teoria.","href":"aulas/questoes-casan-21-11.html?de=1&ate=10"},{"id":"revision","title":"Revisões dirigidas geradas automaticamente","detail":"Revisar apenas assuntos com erros realmente registrados nas questões; responder um novo quiz marca a revisão praticada, sem precisar digitar acertos.","href":"revisoes.html"}]; // Cenário sintético de regressão, fora do calendário publicado.
-assert(historicalSaturday.some(t=>t.href.startsWith('aulas/questoes-casan-21-11.html?de=1&ate=10')),'Fixture histórica sem faixa de questões');
 assert(Object.values(data.calendar.cycles[0].weekdays).filter(a=>a.some(t=>t.id==='ima-questions')).length>=2,'IMA não possui blocos semanais de questões');
 const server=createServer(async(req,res)=>{
  try{
@@ -22,15 +20,9 @@ const server=createServer(async(req,res)=>{
   const file=resolve(root,'.'+decodeURIComponent(url.pathname));
   if(!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}
   let bytes=await readFile(file);
-  // Cenário histórico do sábado CASAN. Produção mantém IMA como prioridade.
+  // Prazo curto somente nesta resposta sintética; CASAN segue arquivada.
   if(url.pathname==='/dados/concursos.json'){
-    const cfg=JSON.parse(bytes.toString('utf8'));
-    cfg.exams.casan.status='ativo'; // Somente fixture histórica, nunca a configuração publicada.
-    cfg.calendar.special['2026-11-21']=historicalSaturday;
-    if(!cfg.priority_windows.some(w=>w.exam==='casan'&&w.from<='2026-11-21'&&w.through>='2026-11-21')){
-      cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'casan',contest:'CASAN 2026 · AOCP',title:'CASAN — cenário histórico de teste',desc:'Fixture sintética de véspera.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local do teste'});
-    }
-    bytes=Buffer.from(JSON.stringify(cfg),'utf8');
+    const cfg=JSON.parse(bytes.toString('utf8'));cfg.exams.ima.deadline='2026-12-08';bytes=Buffer.from(JSON.stringify(cfg),'utf8');
   }
   const type=extname(file)==='.js'?'text/javascript':extname(file)==='.json'?'application/json':extname(file)==='.css'?'text/css':'text/html';
   res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});
@@ -43,7 +35,7 @@ const browser=await chromium.launch({headless:true,executablePath:chrome,args:['
 const context=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true});
 await context.addInitScript(()=>{
  const Original=Date;
- const fixed='2026-11-21T14:00:00.000Z';
+ const fixed='2026-12-07T14:00:00.000Z';
  class FixedDate extends Original{
    constructor(...args){super(...(args.length?args:[fixed]));}
    static now(){return new Original(fixed).valueOf();}
@@ -76,23 +68,24 @@ async function inspect(){return await page.evaluate(()=>{
 });}
 let failed=false;
 try{
- await goto('aulas/questoes-casan-21-11.html');
- await ready(15);
+ await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+ await goto('aulas/questoes-ima.html');
+ await ready(12);
  let distribution=await page.evaluate(()=>{
    const map={};for(const f of document.querySelectorAll('form[data-ce-quiz] [data-ce-question]'))map[f.dataset.ceSubject]=(map[f.dataset.ceSubject]||0)+1;
    return map;
  });
- assert(distribution.ti===8&&distribution.portugues===3&&distribution.rlm===2&&distribution.legislacao===1&&distribution.atualidades===1,
+ assert(distribution.ti===8&&distribution.portugues===2&&distribution.rlm===2,
    'Distribuição da reta final incorreta: '+JSON.stringify(distribution));
  const originalCount=await page.locator('.ce-original-source').count();
- assert(originalCount===13,'O simulado da CASAN deve ter 13 questões adaptadas de fontes reais e 2 autorais, encontrado '+originalCount);
+ assert(originalCount===12,'Treino IMA deve ter 12 questões adaptadas de fontes reais, encontrado '+originalCount);
  const originalLinks=await page.locator('.ce-original-source a').evaluateAll(anchors=>
    anchors.map(a=>({href:a.href,text:a.textContent.trim()})));
  assert(originalLinks.every(x=>/^https:\/\/(?:arquivos\.qconcursos\.com|anexos\.cdn\.selecao\.net\.br)\//.test(x.href)&&
    /Caderno original|Gabarito original/.test(x.text)),
    'Fontes externas devem ser apenas links opcionais e verificáveis; enunciados e alternativas permanecem no site');
- assert(await page.locator('.ce-original-source strong').evaluateAll(nodes=>nodes.every(n=>n.textContent.includes('Instituto AOCP')&&n.textContent.includes('2025'))),'Bloco CASAN contém referências que não são Instituto AOCP 2025');
- assert(await page.locator('input[type="radio"][value="e"]').count()===13,
+ assert(await page.locator('.ce-original-source strong').evaluateAll(nodes=>nodes.every(n=>n.textContent.includes('FURB')&&n.textContent.includes('2023'))),'Bloco IMA contém referências incorretas');
+ assert(await page.locator('input[type="radio"][value="e"]').count()===12,
    'Cada questão adaptada deve exibir cinco alternativas completas A–E');
  const inline=await page.locator('.ce-original-source').evaluateAll(nodes=>nodes.every(n=>{
    const item=n.closest('fieldset');
@@ -103,18 +96,18 @@ try{
      /Adaptaç[ãa]o|Adaptada/i.test(n.textContent)&&n.textContent.includes('questão');
  }));
  assert(inline,'Questão adaptada sem enunciado, alternativas completas e referência histórica visível');
- console.log('OK: sábado exibe 13 adaptações de itens Instituto AOCP 2025 e 2 autorais.');
+ console.log('OK: treino IMA exibe 12 adaptações FURB.');
 
  await page.locator('form[data-ce-quiz] button[type="submit"]').click();
  assert((await inspect()).logs.length===0,'Envio incompleto criou resultado inventado');
  await answerQuiz(2);
  let state=await inspect();
- assert(state.logs.length===5,'Simulado misto deveria gerar cinco registros, não '+state.logs.length);
- assert(state.logs.reduce((n,x)=>n+x.valid,0)===15,'Contagem de válidas incorreta');
- assert(state.logs.reduce((n,x)=>n+x.correct,0)===13,'Acertos não correspondem às respostas enviadas');
- assert(state.logs.every(x=>x.exam==='casan'&&x.date==='2026-11-21'),'Data ou concurso do simulado incorreto');
+ assert(state.logs.length===3,'Simulado misto deveria gerar três registros, não '+state.logs.length);
+ assert(state.logs.reduce((n,x)=>n+x.valid,0)===12,'Contagem de válidas incorreta');
+ assert(state.logs.reduce((n,x)=>n+x.correct,0)===10,'Acertos não correspondem às respostas enviadas');
+ assert(state.logs.every(x=>x.exam==='ima'&&x.date==='2026-12-07'),'Data ou concurso do simulado incorreto');
  assert(state.logs.every(x=>Array.isArray(x.questionIds)&&Array.isArray(x.wrongQuestionIds)),'Falta detalhe de erros por questão');
- console.log('OK: sábado, 15 questões, 5 disciplinas, 13/15 efetivamente enviados.');
+ console.log('OK: IMA, 12 questões, três disciplinas, 10/12 efetivamente enviados.');
 
  await goto('revisoes.html');
  await page.waitForFunction(()=>document.querySelectorAll('#reviewAutoList .ce-auto-review-item').length>=3,{timeout:20000});
@@ -127,42 +120,46 @@ try{
  await answerQuiz(0);
  state=await inspect();
  assert(state.done[reviewId]===true,'Revisão não marcada após envio real de respostas');
- assert(state.logs.length===6,'Quiz de revisão não gerou novo registro de avaliação');
+ assert(state.logs.length===4,'Quiz de revisão não gerou novo registro de avaliação');
  assert(state.logs.at(-1).reviewOf===reviewId,'Faltou relação com revisão original');
  await page.waitForFunction(id=>!!document.querySelector('[data-undo-review="'+id+'"]'),reviewId,{timeout:10000});
  page.once('dialog',dialog=>{void dialog.accept();});
  await page.locator('[data-undo-review="'+reviewId+'"]').click();
  state=await inspect();
  assert(state.done[reviewId]===false,'Não foi possível desfazer status da revisão');
- assert(state.logs.length===6,'Desfazer revisão apagou respostas realmente enviadas');
+ assert(state.logs.length===4,'Desfazer revisão apagou respostas realmente enviadas');
  console.log('OK: revisão gerada, respondida e reversível sem apagar avaliação.');
 
  const legacyPattern=/\/dados\/(?:questoes-casan-aocp|blocos-questoes-casan|questoes-casan-extra)\.json(?:\?.*)?$/;
  const legacyRequests=[];
  const blockLegacy=route=>{legacyRequests.push(route.request().url());return route.fulfill({status:404,body:'Banco histórico indisponível no cenário IMA'});};
  await context.route(legacyPattern,blockLegacy);
- await goto('aulas/questoes-ima.html');
- await ready(12);
+ // Histórico sintético de concurso encerrado: nunca importar como IMA.
+ const archived={id:'session-987654-abc123',exam:'casan',subject:'ti',topic:'Histórico arquivado sintético',date:'2026-11-21',valid:2,correct:1,annulled:0,questionIds:['qa-hist-1','qa-hist-2'],wrongQuestionIds:['qa-hist-1'],source:'Fixture'};
+ await page.evaluate(x=>{const k='ce_question_logs_v1';localStorage.setItem(k,JSON.stringify([...JSON.parse(localStorage.getItem(k)||'[]'),x]));},archived);
+ await goto('aulas/questoes-ima-especificas.html');
+ await ready(9);
  assert(legacyRequests.length===0,'Treino IMA requisitou banco exclusivo CASAN');
- assert(await page.locator('.ce-original-source').count()===12,
-   'Treino IMA deve usar 12 questões adaptadas de temas da banca FURB.');
- assert(await page.locator('form[data-ce-quiz] fieldset label').count()===60,'Treino IMA deve exibir 12 × 5 alternativas completas');
+ assert(await page.locator('.ce-original-source').count()===9,
+   'Treino IMA específico deve usar 9 questões adaptadas de temas da banca FURB.');
+ assert(await page.locator('form[data-ce-quiz] fieldset label').count()===45,'Treino IMA específico deve exibir 9 × 5 alternativas completas');
 
  await answerQuiz(0);
  state=await inspect();
- assert(state.logs.length===9,'Treino IMA deveria gerar 3 sessões de disciplinas');
+ assert(state.logs.length===8,'Treino IMA específico deveria gerar 3 sessões de disciplinas');
  assert(state.logs.slice(-3).every(x=>x.exam==='ima'),'Avaliação do IMA misturada com CASAN');
+ assert(JSON.stringify(state.logs.find(x=>x.id===archived.id))===JSON.stringify(archived),'Histórico CASAN alterado');
  assert(legacyRequests.length===0,'Correção IMA requisitou banco exclusivo CASAN');
  await context.unroute(legacyPattern,blockLegacy);
- console.log('OK: treino futuro IMA, 12 questões, sem bancos CASAN e separação de avaliações entre editais.');
+ console.log('OK: treino específico IMA, nove questões em três disciplinas; histórico arquivado intacto.');
 
  await goto('aulas/banco-dados.html');
  assert(await page.locator('form[data-ce-quiz]').count()===0,'Aula de Banco de Dados não pode incluir avaliação');
- await goto('aulas/questoes-banco-dados-casan.html?de=1&ate=3');
+ await goto('aulas/questoes-micro-ima.html?u=ima-bd-3-1&de=1&ate=3');
  await ready(3);
  await answerQuiz(1);
  state=await inspect();
- assert(state.logs.length===10&&state.logs.at(-1).topic.includes('Banco de Dados'),'Bloco separado não registrou avaliação');
+ assert(state.logs.length===9&&state.logs.at(-1).exam==='ima'&&state.logs.at(-1).subject==='ti','Bloco separado não registrou avaliação');
  assert(state.logs.at(-1).correct===2&&state.logs.at(-1).valid===3,'Bloco separado de 3 questões corrigiu errado');
  console.log('OK: aulas sem quiz; página de Banco de Dados exibiu somente questões 1–3 e corrigiu.');
 
@@ -170,11 +167,15 @@ try{
  await page.waitForFunction(()=>window.ConcursoAdaptive?.model()?.picks?.length>0,{timeout:20000});
  const model=await page.evaluate(()=>window.ConcursoAdaptive.model());
  const link=await page.locator('#dynamicFocusLink').getAttribute('href');
- assert(model.daysRemaining===1,'Prazo CASAN do sábado deve ser 1 dia');
+ assert(model.daysRemaining===1,'Prazo sintético IMA deve ser 1 dia');
  assert(model.picks[0].type==='lesson','Reta final exige priorizar conteúdo ainda pendente antes de simulado');
  assert(link.includes('aulas/')&&!link.includes('questoes-'),'Link inicial não prioriza teoria');
- assert(model.picks.some(x=>x.type==='quiz'&&x.href.includes('questoes-casan-21-11.html?de=1&ate=10')),
-  'Deve manter bloco opcional exato 1–10 para sábado');
+ assert(model.exam==='ima'&&model.imaPhase==='final','Reta final sintética IMA não aplicada');
+ assert(!model.picks.some(x=>/questoes-.*casan\.html/.test(x.href)),'Recomendação reativou material encerrado');
+ await goto('revisoes.html');
+ await page.waitForSelector('#ce-ima-adaptive button');
+ assert(!(await page.locator('#reviewAutoList').innerText()).includes(archived.topic),'Sessão encerrada gerou nova revisão');
+ assert(JSON.stringify((await inspect()).logs.find(x=>x.id===archived.id))===JSON.stringify(archived),'Sessão histórica modificada');
 
  // Regressão da aula diária multidisciplinar: leitura -> 4 blocos -> revisão.
  // Todos os registros abaixo são sintéticos, em contexto de teste descartável.
@@ -307,14 +308,14 @@ try{
    console.log('OK: '+id+', '+seen.length+' questões, '+blocks+' blocos, leitura reversível, feedback e registro por ID.');
  }
  // Verificação de todos os distratores legados nos dados, inclusive os cartões contextuais.
- for(const name of ['questoes','questoes-adaptadas','questoes-casan-aocp','questoes-casan-extra','questoes-ima-micro']){
+ for(const name of ['questoes','questoes-adaptadas','questoes-ima-micro']){
    const b=JSON.parse(await readFile(resolve(root,'dados/'+name+'.json'),'utf8'));
    for(const q of b.questions){const labels=q.whyWrong.split(' | ').map(p=>p.slice(0,1).toLowerCase()).sort();const expected=Object.keys(q.options).filter(k=>k!==q.correct).sort();assert(labels.join()===expected.join(),name+': distratores divergentes '+q.id);}
  }
  const raw=(await readFile(resolve(root,'assets/cobranca-dados.js'),'utf8')).split('window.ConcursoCobrancaData=')[1].trim().replace(/;$/,'');
  const cards=JSON.parse(raw);
  for(const rows of Object.values(cards.cases))for(const q of rows){const labels=q.whyWrong.split(' | ').map(p=>p[0]).sort();assert(labels.join()===Array.from('ABCDE').filter((_,i)=>i!==q.answer).join(),'Cartão sem distratores '+q.n);}
- console.log('OK: cinco bancos legados e cartões contextuais com justificativas por alternativa.');
+ console.log('OK: três bancos ativos e cartões contextuais com justificativas por alternativa.');
  assert(errors.length===0,'Erros JS: '+errors.join('; '));
  console.log('SUCESSO: foco na teoria com prazo curto, faixas de questões e registros separados.');
 }catch(e){failed=true;console.error(e);}

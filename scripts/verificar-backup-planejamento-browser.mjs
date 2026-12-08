@@ -53,7 +53,7 @@ try{
  assert(!(await page.locator('#reviewQueue').count())||!(await page.locator('#reviewQueue').innerText()).includes(archived.topic));
  assert.equal(await page.locator('#practiceExam option[value="casan"]').count(),0);
  assert.deepEqual(await storage('ce_question_logs_v1'),archivedBefore,'Histórico arquivado alterado');
- await open('aulas/questoes-casan-21-11.html');await page.getByText('Material de concurso encerrado.',{exact:false}).waitFor({timeout:20000});assert.equal(await page.locator('form[data-ce-quiz]').count(),0);
+ const gone=await page.goto(base+'/aulas/questoes-casan-21-11.html',{waitUntil:'domcontentloaded'});assert.equal(gone.status(),404,'Questionário exclusivo ainda existe');assert.equal(await page.locator('form[data-ce-quiz]').count(),0);
  assert.deepEqual(await storage('ce_question_logs_v1'),archivedBefore);
  results.push('Sessões arquivadas preservadas sem novas revisões ou questionários CASAN ativos');
  // As aulas mistas aparecem uma vez por filtro aplicável; nenhuma leitura é concedida.

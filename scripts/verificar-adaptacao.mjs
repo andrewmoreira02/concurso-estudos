@@ -15,15 +15,14 @@ const server=createServer(async(req,res)=>{
    const file=resolve(root,'.'+path);
    if(!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}
    let data=await readFile(file);
-   // O cenário sintético usa 20/11/2026. A configuração de produção já arquivou
-   // CASAN; injete somente a janela histórica no servidor deste teste, sem tocar
-   // no JSON público nem desativar as asserções de prioridade/isolamento.
+   // Concurso fictício, apenas nesta resposta de teste. O concurso arquivado
+   // nunca é reativado; os pesos e os módulos reproduzem o cenário sintético.
    if(path==='/dados/concursos.json'){
      const cfg=JSON.parse(data.toString('utf8'));
-     if(!cfg.priority_windows.some(w=>w.exam==='casan'&&w.from<='2026-11-20'&&w.through>='2026-11-20')){
-       cfg.exams.casan.status='ativo'; // exclusivamente no cenário histórico sintético
-       cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'casan',contest:'CASAN 2026 · AOCP',title:'CASAN — cenário histórico de teste',desc:'Fixture sintética para validar recomendações antes da prova.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local do teste'});
-     }
+     cfg.exams.qa={name:'Concurso sintético',status:'ativo',deadline:'2026-11-22',deadlineLabel:'22/11/2026',total:50,subjects:[['Conhecimentos Específicos (TI)',25],['Português',10],['Raciocínio Lógico-Matemático',7],['Legislação',5],['Atualidades',3]]};
+     for(const l of cfg.adaptive_study.lessons)if(l.subjects?.casan)l.subjects.qa=l.subjects.casan;
+     cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'qa',contest:'Concurso sintético',title:'Fixture sintética',desc:'Teste de recomendações antes da prova.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local'});
+     cfg.practice_policy={exam:'qa',sets:[{id:'engenharia',title:'Requisitos sintéticos',href:'aulas/questoes-fixture.html',question_ids:['qa-req-1','qa-req-2','qa-req-3'],module_by_question:{'qa-req-1':1,'qa-req-2':1,'qa-req-3':2}}]};
      data=Buffer.from(JSON.stringify(cfg),'utf8');
    }
    res.writeHead(200,{'Content-Type':extname(file)==='.js'?'text/javascript':extname(file)==='.css'?'text/css':extname(file)==='.json'?'application/json':'text/html'});
@@ -61,19 +60,19 @@ await context.addInitScript(()=>{
 function assert(ok,msg){if(!ok)throw Error(msg);}
 async function loaded(expectPanel=false){
  if(expectPanel)await page.locator('#adaptiveRecommendations').waitFor({timeout:16000});
- await page.waitForFunction(()=>window.ConcursoAdaptive?.model()?.lessons?.length>=9,{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive?.model()?.lessons?.length>=9,null,{timeout:15000});
 }
 try{
  await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
  await loaded();
  let data=await page.evaluate(()=>window.ConcursoAdaptive.model());
- assert(data.exam==='casan','A prioridade de CASAN 20/11 não foi aplicada');
+ assert(data.exam==='qa','A prioridade sintética de 20/11 não foi aplicada');
  assert(Math.abs(data.unreadEquivalents-data.lessons.filter(l=>l.weight>0&&l.total>0).reduce((n,l)=>n+1-l.read/l.total,0))<0.01,'Aulas equivalentes não lidas incorretas');
  assert(data.minEquivalents===5,'Meta de 5 aulas equivalentes ausente');
  assert(data.lessons.find(l=>l.id==='administracao-publica-ima')?.total===9,'Administração IMA não está no modelo adaptativo');
  assert(data.lessons.find(l=>l.id==='legislacao-ambiental-ima')?.total===9,'Legislação IMA não foi incluída na fila');
- assert(data.lessons.find(l=>l.id==='administracao-publica-ima')?.weight===0,'Administração IMA não deve competir na prioridade CASAN');
- assert(data.lessons.find(l=>l.id==='legislacao-ambiental-ima')?.weight===0,'Legislação IMA não deve competir na prioridade CASAN');
+ assert(data.lessons.find(l=>l.id==='administracao-publica-ima')?.weight===0,'Administração IMA não deve competir na prioridade sintética');
+ assert(data.lessons.find(l=>l.id==='legislacao-ambiental-ima')?.weight===0,'Legislação IMA não deve competir na prioridade sintética');
  assert(data.lessons.find(l=>l.id==='rlm').read===41,'Progresso 41/71 incorreto');
  assert(data.lessons.find(l=>l.id==='rlm').first.id==='m8-s1','Próxima seção de RLM deveria ser 8.1');
  assert(data.picks[0].title.startsWith('Engenharia'),'Edital TI 25/50 deveria priorizar Engenharia');
@@ -97,7 +96,7 @@ try{
  await page.goto(base+'/planejamento.html',{waitUntil:'domcontentloaded'});
  await loaded();
  assert(await page.locator('#adaptiveRecommendations').count()===0,'Planejamento não deve exibir sugestões locais redundantes');
- await page.waitForFunction(()=>document.getElementById('nextLessonLink')?.href.includes('engenharia-qualidade'),{timeout:15000});
+ await page.waitForFunction(()=>document.getElementById('nextLessonLink')?.href.includes('engenharia-qualidade'),null,{timeout:15000});
  assert((await page.locator('#nextLessonLink').getAttribute('href')).includes('engenharia-qualidade.html'),'Plano não mudou link para sugestão adaptativa');
  const planned=await page.evaluate(()=>localStorage.getItem('ce_plan_done_v1'));
  assert(planned===null,'Recomendação marcou atividade como executada');
@@ -116,9 +115,9 @@ try{
   localStorage.setItem('concurso_eng_qualidade_steps_v1',JSON.stringify(['1.1','1.2','1.3','1.4','1.5']));
   dispatchEvent(new CustomEvent('concurso:read-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.studiedCount===1,{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.studiedCount===1,null,{timeout:15000});
  studyState=await page.evaluate(()=>window.ConcursoAdaptive.model());
- const moduleQuiz=studyState.picks.find(x=>x.type==='quiz'&&x.href.includes('questoes-engenharia-casan.html?'));
+ const moduleQuiz=studyState.picks.find(x=>x.type==='quiz'&&x.href.includes('questoes-fixture.html?'));
  assert(moduleQuiz?.href.includes('?de=1&ate=2'),'Após ler só módulo 1, sugerir apenas questões 1–2 de Requisitos');
  assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_study_confirmed_v1')).confirmed['casan:engenharia:1']===true),'Histórico Estudei foi perdido');
  await page.evaluate(()=>{localStorage.removeItem('concurso_eng_qualidade_steps_v1');dispatchEvent(new CustomEvent('concurso:read-change'));});
@@ -129,7 +128,7 @@ try{
    localStorage.setItem('concurso_eng_qualidade_steps_v1',JSON.stringify(['1.1','1.2','1.3']));
    dispatchEvent(new CustomEvent('concurso:progress-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===3 && document.getElementById('nextLessonLink')?.href.includes('#etapa-1-4'),{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===3 && document.getElementById('nextLessonLink')?.href.includes('#etapa-1-4'),null,{timeout:15000});
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
  assert(data.picks[0].href.includes('engenharia-qualidade.html#etapa-1-4'),'Engenharia parcialmente lida perdeu prioridade para aula zerada');
  assert(data.lessons.find(l=>l.id==='engenharia').inProgress===true,'Aula iniciada não foi identificada');
@@ -145,7 +144,7 @@ try{
    localStorage.setItem('concurso_eng_qualidade_steps_v1',JSON.stringify(full));
    dispatchEvent(new CustomEvent('concurso:progress-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===37,{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===37,null,{timeout:15000});
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
  assert(data.lessons.find(l=>l.id==='engenharia').studiedCount===10,'37/37 Lido deve completar dez módulos de leitura');
  assert(data.lessons.find(l=>l.id==='engenharia').first===null,'37/37 Lido não deve recomendar leitura repetida');
@@ -159,7 +158,7 @@ try{
    }
    dispatchEvent(new CustomEvent('concurso:read-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.subjects.find(x=>x.name==='Conhecimentos Específicos (TI)')?.priority===0,{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.subjects.find(x=>x.name==='Conhecimentos Específicos (TI)')?.priority===0,null,{timeout:15000});
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
  assert(data.subjects[0].name==='Português'&&data.subjects[0].weight===10,'Português deve subir após leitura completa de TI');
  await page.evaluate(()=>{
@@ -167,28 +166,28 @@ try{
    localStorage.setItem('concurso_eng_qualidade_steps_v1',JSON.stringify(['1.1','1.2','1.3']));
    dispatchEvent(new CustomEvent('concurso:read-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===3&&document.getElementById('catalogEngContinue')?.href.includes('#etapa-1-4'),{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model()?.lessons.find(l=>l.id==='engenharia')?.read===3&&document.getElementById('catalogEngContinue')?.href.includes('#etapa-1-4'),null,{timeout:15000});
  assert(data.lessons.find(l=>l.id==='engenharia').subject==='Conhecimentos Específicos (TI)','Aula foi movida indevidamente entre concursos');
  console.log('OK: leitura completa remove teoria da fila, desmarcar retoma e avaliação continua separada.');
  // O conteúdo da aula não apresenta o painel de sugestões: ele pertence ao painel e ao plano.
  await page.goto(base+'/aulas/rlm.html',{waitUntil:'domcontentloaded'});
- await page.waitForFunction(()=>!!document.querySelector('#ferramentas-da-aula'),{timeout:15000});
+ await page.waitForFunction(()=>!!document.querySelector('#ferramentas-da-aula'),null,{timeout:15000});
  assert(await page.locator('#adaptiveRecommendations').count()===0,'Painel local indevido dentro da aula RLM');
  const mark=page.locator('[data-step-read="m8-s1"]');
  await mark.click({force:true});
- await page.waitForFunction(()=>JSON.parse(localStorage.getItem('concursos_rlm_sections_read_v3')||'{}').readSections?.includes('m8-s1'),{timeout:15000});
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem('concursos_rlm_sections_read_v3')||'{}').readSections?.includes('m8-s1'),null,{timeout:15000});
  await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
  await loaded();
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
  assert(data.lessons.find(l=>l.id==='rlm').first.id==='m8-s2','Painel não atualizou próxima seção RLM para 8.2 após o Lido');
  console.log('OK: RLM mantém foco só na aula; painel recalcula para 8.2.');
 
- // Revisão vencida para CASAN deve prevalecer sem atribuir pontuação ao IMA.
+ // Revisão vencida do concurso fictício deve prevalecer sem atribuir pontuação ao IMA.
  await page.evaluate(()=>{
-  localStorage.setItem('ce_question_logs_v1',JSON.stringify([{id:'session-123456-abc123',exam:'casan',subject:'ti',topic:'Revisar autenticação de APIs',date:'2026-11-18',valid:5,correct:3,annulled:0,kind:'nao-classificado',source:'autoral'}]));
+  localStorage.setItem('ce_question_logs_v1',JSON.stringify([{id:'session-123456-abc123',exam:'qa',subject:'ti',topic:'Revisar autenticação de APIs',date:'2026-11-18',valid:5,correct:3,annulled:0,kind:'nao-classificado',source:'autoral'}]));
   dispatchEvent(new CustomEvent('concurso:progress-change'));
  });
- await page.waitForFunction(()=>window.ConcursoAdaptive.model().picks.some(p=>p.type==='review'),{timeout:15000});
+ await page.waitForFunction(()=>window.ConcursoAdaptive.model().picks.some(p=>p.type==='review'),null,{timeout:15000});
  data=await page.evaluate(()=>window.ConcursoAdaptive.model());
  assert(data.picks[0].type==='lesson','Faltando dois dias, conteúdo essencial não estudado vem primeiro');
  assert(data.picks.some(p=>p.type==='review'&&p.title.includes('autenticação de APIs')),'Revisão por erro permanece acessível após a teoria');
@@ -197,7 +196,7 @@ try{
 
  for(const lesson of ['engenharia-qualidade.html','portugues-casan-19-11.html']){
   await page.goto(base+'/aulas/'+lesson,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>!!document.querySelector('#ferramentas-da-aula'),{timeout:15000});
+  await page.waitForFunction(()=>!!document.querySelector('#ferramentas-da-aula'),null,{timeout:15000});
   assert(await page.locator('#adaptiveRecommendations').count()===0,lesson+' não deve exibir sugestões locais');
  }
  await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -211,7 +210,7 @@ try{
  assert((await page.url()).endsWith('/aulas.html'),'O endereço antigo de Progresso não redirecionou para Aulas');
  for(const name of ['index.html','aulas.html','planejamento.html','revisoes.html','conta.html']){
    await page.goto(base+'/'+name,{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>document.readyState==='complete',{timeout:15000});
+   await page.waitForFunction(()=>document.readyState==='complete',null,{timeout:15000});
    assert(await page.locator('.primary-nav a[href="progresso.html"]').count()===0,name+': menu ainda mostra Progresso');
    assert(await page.locator('#adaptiveRecommendations').count()===0,name+': caixa de Sugestões locais ainda está presente');
  }

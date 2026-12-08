@@ -10,7 +10,7 @@ const root=resolve('.'),chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome'
 assert(chrome,'Chrome indisponível');
 const files=readdirSync('aulas').filter(n=>/^questoes-.*\.html$/.test(n)).sort().map(n=>'aulas/'+n);
 const units=JSON.parse(readFileSync('dados/microaulas-ima.json','utf8')).units;
-const pages=files.filter(n=>!n.endsWith('questoes-micro-ima.html')).concat(units.map(u=>'aulas/questoes-micro-ima.html?u='+encodeURIComponent(u.id)),['aulas/questoes-casan-21-11.html?de=3&ate=6']);
+const pages=files.filter(n=>!n.endsWith('questoes-micro-ima.html')).concat(units.map(u=>'aulas/questoes-micro-ima.html?u='+encodeURIComponent(u.id)),['aulas/questoes-ima.html?de=3&ate=6']);
 const widths=[320,360,390,430,768,1280];
 const server=createServer((req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1');const path=resolve(root,'.'+decodeURIComponent(u.pathname));assert(path.startsWith(root+sep));const type={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.png':'image/png'}[extname(path)]||'application/octet-stream';res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});res.end(readFileSync(path));}catch{res.writeHead(404);res.end();}});
 server.listen(0,'127.0.0.1');await once(server,'listening');
@@ -23,8 +23,7 @@ async function audit(path){
  await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const legacyRequests=[];
- if(path.includes('-casan.html')||path.includes('questoes-casan-'))await context.route('**/dados/concursos.json',route=>{const cfg=JSON.parse(readFileSync('dados/concursos.json','utf8'));cfg.exams.casan.status='ativo';return route.fulfill({json:cfg});});
- if(!path.includes('-casan.html')&&!path.includes('questoes-casan-'))await context.route(/\/dados\/(?:questoes-casan-aocp|blocos-questoes-casan|questoes-casan-extra)\.json(?:\?.*)?$/,route=>{legacyRequests.push(route.request().url());return route.fulfill({status:404,body:'Banco histórico indisponível no cenário IMA'});});
+ await context.route(/\/dados\/(?:questoes-casan-aocp|blocos-questoes-casan|questoes-casan-extra)\.json(?:\?.*)?$/,route=>{legacyRequests.push(route.request().url());return route.fulfill({status:404,body:'Banco histórico indisponível no cenário IMA'});});
  try{
   await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
   const form=page.locator('form[data-ce-quiz]');await form.locator('[data-ce-question]').first().waitFor({timeout:15000});
@@ -58,7 +57,7 @@ async function audit(path){
   }while(true);
   assert.deepEqual(legacyRequests,[],path+': prática IMA requisitou banco exclusivo CASAN');
   const logs=await page.evaluate(()=>JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]'));
-  assert.equal(logs.reduce((n,s)=>n+s.valid,0),valid,path+': válidas');assert.equal(logs.reduce((n,s)=>n+s.correct,0),correct,path+': acertos');assert.equal(logs.reduce((n,s)=>n+s.annulled,0),annulled,path+': anuladas');assert.deepEqual(logs.flatMap(s=>s.wrongQuestionIds).sort(),wrongIds.sort(),path+': erros');assert.equal(new Set(logs.map(s=>s.exam)).size,1,path+': concursos misturados');assert.deepEqual(errors,[],path+': erros JS');
+  assert.equal(logs.reduce((n,s)=>n+s.valid,0),valid,path+': válidas');assert.equal(logs.reduce((n,s)=>n+s.correct,0),correct,path+': acertos');assert.equal(logs.reduce((n,s)=>n+s.annulled,0),annulled,path+': anuladas');assert.deepEqual(logs.flatMap(s=>s.wrongQuestionIds).sort(),wrongIds.sort(),path+': erros');assert.deepEqual([...new Set(logs.map(s=>s.exam))],['ima'],path+': concursos misturados');assert.deepEqual(errors,[],path+': erros JS');
   return {path,questions:seen.size,valid,correct,annulled,blocks,viewportChecks:checks};
  }finally{await context.close();}
 }
