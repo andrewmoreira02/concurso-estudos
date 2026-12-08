@@ -7544,12 +7544,6 @@
         "reserved_at": "2026-12-08T02:40:00.000Z",
         "expires_at": "2026-12-08T04:40:00.000Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-2338-c6d31b9e",
-        "reserved_at": "2026-12-08T02:41:00Z",
-        "expires_at": "2026-12-08T04:41:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8613,6 +8607,19 @@
           "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
           "shared_integration_lease": "Outro agente; não modificado",
           "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        },
+        "followup_igualdade": {
+          "execution_id": "audit-20261207-2338-c6d31b9e",
+          "commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+          "count_before": 49,
+          "count_after": 50,
+          "question_id": "ima-d40-igualdade-50-v1",
+          "section_id": "d40-1-2",
+          "source": "CF art. 5º caput e I; art. 3º III e IV; texto consolidado Planalto consultado 07/12/2026",
+          "status": "integrado_aguardando_ci",
+          "baseline_fieldsets_reproduced": 49,
+          "previous_ids_preserved": true,
+          "catalog_agenda_updated": true
         }
       },
       "ima-2026-11-24": {
