@@ -183,6 +183,126 @@
         "d": "Memória não resolve interpretação.",
         "e": "Compilação não estabelece semântica."
       }
+    },
+    {
+      "id": "ima-d28-ti-hardware-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um computador perde o conteúdo da memória ao desligar, mas mantém arquivos gravados. Qual associação explica a diferença?",
+      "options": {
+        "a": "SSD é volátil e RAM é persistente.",
+        "b": "CPU é um programa instalado.",
+        "c": "Driver é um dispositivo físico.",
+        "d": "RAM é volátil; SSD é armazenamento persistente.",
+        "e": "Cache de CPU substitui armazenamento permanente."
+      },
+      "correct": "d",
+      "explanation": "RAM comum perde seu estado sem energia; o SSD mantém dados em memória não volátil.",
+      "distractors": {
+        "a": "Inverte as propriedades.",
+        "b": "CPU é hardware que executa instruções.",
+        "c": "Driver é software que controla o dispositivo.",
+        "e": "Cache prioriza latência, não persistência."
+      }
+    },
+    {
+      "id": "ima-d28-ti-memoria-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um servidor passa a apresentar intensa paginação, pouca atividade útil de CPU e muita espera por disco devido ao conjunto de trabalho maior que a RAM. Qual ação deve ser investigada?",
+      "options": {
+        "a": "Aumentar exclusivamente o tamanho do arquivo de paginação garante melhoria.",
+        "b": "Desativar a memória virtual sempre.",
+        "c": "Aumentar a resolução do monitor.",
+        "d": "Tratar todo cache de arquivos como vazamento.",
+        "e": "Reduzir pressão de memória, por ajuste da carga ou aumento de RAM."
+      },
+      "correct": "e",
+      "explanation": "O quadro sugere thrashing; aumentar RAM ou reduzir o conjunto de trabalho pode diminuir paginação.",
+      "distractors": {
+        "a": "Mais swap não reduz necessariamente a pressão nem a latência.",
+        "b": "Pode causar falhas de alocação.",
+        "c": "Não resolve o conjunto de trabalho.",
+        "d": "Cache pode ser reaproveitado."
+      }
+    },
+    {
+      "id": "ima-d28-ti-windows-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um administrador Windows precisa listar primeiro processos em execução e depois serviços cadastrados. Quais comandos PowerShell são apropriados?",
+      "options": {
+        "a": "Get-Process e Get-Service.",
+        "b": "Get-Service e Get-Process.",
+        "c": "Get-ChildItem e Get-Content.",
+        "d": "chmod e chown.",
+        "e": "ipconfig e nslookup."
+      },
+      "correct": "a",
+      "explanation": "Get-Process consulta processos; Get-Service consulta serviços.",
+      "distractors": {
+        "b": "A ordem está invertida.",
+        "c": "Consultam itens e conteúdo, não essas entidades.",
+        "d": "São ferramentas de permissões e propriedade típicas de Unix.",
+        "e": "São ferramentas de rede e resolução."
+      }
+    },
+    {
+      "id": "ima-d28-ti-acl-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação sobre permissões de arquivos é tecnicamente adequada?",
+      "options": {
+        "a": "NTFS não permite regras por usuário.",
+        "b": "NTFS usa ACLs; em Linux chmod altera o modo e chown pode alterar proprietário e grupo.",
+        "c": "chmod altera necessariamente o dono.",
+        "d": "chown sempre concede leitura a todos.",
+        "e": "Permissões de arquivo isoladas determinam toda exclusão em Linux."
+      },
+      "correct": "b",
+      "explanation": "As ferramentas modificam propriedades distintas; ACLs podem existir também em Linux.",
+      "distractors": {
+        "a": "Permissões são atribuíveis a principais.",
+        "c": "Altera bits de modo.",
+        "d": "Não é sua finalidade.",
+        "e": "Diretório pai e regras adicionais importam."
+      }
+    },
+    {
+      "id": "ima-d28-ti-soa-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Dois sistemas independentes utilizam contratos estáveis de serviços para compartilhar capacidades de negócio, sem depender da implementação interna. Qual estilo melhor descreve essa organização?",
+      "options": {
+        "a": "Arquitetura cliente-servidor exige que toda regra fique no cliente.",
+        "b": "SOA exige exclusivamente SOAP.",
+        "c": "SOA, que organiza capacidades por serviços e contratos.",
+        "d": "SOA elimina falhas de rede.",
+        "e": "SOA é sinônimo de banco único compartilhado."
+      },
+      "correct": "c",
+      "explanation": "SOA enfatiza contratos e interoperabilidade, não um protocolo obrigatório.",
+      "distractors": {
+        "a": "A distribuição de regras depende do projeto.",
+        "b": "Pode empregar vários mecanismos.",
+        "d": "Distribuição introduz falhas parciais.",
+        "e": "Compartilhamento físico de banco não define o estilo."
+      }
     }
   ]
 }

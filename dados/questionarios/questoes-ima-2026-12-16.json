@@ -166,6 +166,174 @@
         "c": "A captura não demonstra resolução DNS."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d15-ti-http-versions-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação é correta sobre HTTP/1.1, HTTP/2 e HTTP/3?",
+      "options": {
+        "a": "HTTP/2 usa QPACK e HTTP/3 usa HPACK.",
+        "b": "HTTP/3 usa TCP como transporte QUIC.",
+        "c": "HTTP/1.1 não admite conexões persistentes.",
+        "d": "1.1 usa mensagens textuais; 2 usa frames binários e HPACK; 3 usa QUIC e QPACK.",
+        "e": "HTTP/2 elimina toda espera causada por perdas TCP."
+      },
+      "correct": "d",
+      "explanation": "São diferenças de representação, multiplexação e transporte.",
+      "distractors": {
+        "a": "Inverte compressões.",
+        "b": "QUIC usa UDP.",
+        "c": "Admite.",
+        "e": "Entrega em ordem da conexão pode afetar streams."
+      }
+    },
+    {
+      "id": "ima-d15-ti-tls-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um certificado apresentado por servidor tem cadeia confiável, mas o nome não corresponde ao domínio solicitado. Qual decisão é adequada?",
+      "options": {
+        "a": "Aceitar porque a data ainda é válida.",
+        "b": "Aceitar se a porta for 443.",
+        "c": "Desativar validação para manter sigilo.",
+        "d": "Trocar TLS por SSLv3.",
+        "e": "Rejeitar a identidade apresentada conforme política; cifragem não basta."
+      },
+      "correct": "e",
+      "explanation": "Validação deve vincular a identidade esperada à chave certificada.",
+      "distractors": {
+        "a": "Validade é só um critério.",
+        "b": "Porta não comprova identidade.",
+        "c": "Facilita ataque de intermediário.",
+        "d": "Protocolo obsoleto e inseguro."
+      }
+    },
+    {
+      "id": "ima-d15-ti-ntp-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Logs de servidores apresentam horários divergentes, comprometendo a correlação de incidentes. Qual serviço deve ser verificado?",
+      "options": {
+        "a": "NTP, normalmente UDP 123.",
+        "b": "DNS, TCP 53 somente.",
+        "c": "SFTP, TCP 22.",
+        "d": "DHCP, TCP 443.",
+        "e": "ARP, UDP 123."
+      },
+      "correct": "a",
+      "explanation": "NTP sincroniza relógios; compare também fontes de tempo e fusos.",
+      "distractors": {
+        "b": "DNS resolve nomes e pode usar UDP/TCP.",
+        "c": "Transferência de arquivos por SSH.",
+        "d": "Distribui configuração IP, tipicamente UDP 67/68.",
+        "e": "ARP resolve endereço de enlace em IPv4 local."
+      }
+    },
+    {
+      "id": "ima-d15-ti-proxy-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um componente recebe requisições públicas em nome de vários servidores internos. Qual função caracteriza mais diretamente esse componente?",
+      "options": {
+        "a": "Proxy direto, representando usuários internos.",
+        "b": "Proxy reverso.",
+        "c": "VLAN.",
+        "d": "NTP.",
+        "e": "IDS passivo."
+      },
+      "correct": "b",
+      "explanation": "Representa os serviços e intermedeia requisições externas.",
+      "distractors": {
+        "a": "O lado representado está invertido.",
+        "c": "Segmenta domínio de broadcast.",
+        "d": "Sincroniza relógios.",
+        "e": "Observa eventos sem necessariamente encaminhar requisições."
+      }
+    },
+    {
+      "id": "ima-d15-ti-ipsec-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação distingue os modos túnel e transporte do IPsec?",
+      "options": {
+        "a": "Transporte encapsula sempre o pacote inteiro em novo cabeçalho IP.",
+        "b": "AH cifra o conteúdo por definição.",
+        "c": "Túnel encapsula o pacote IP original; transporte protege principalmente sua carga.",
+        "d": "ESP só autentica e jamais cifra.",
+        "e": "IKE é protocolo de transferência de arquivos."
+      },
+      "correct": "c",
+      "explanation": "São modos distintos de proteção no nível IP.",
+      "distractors": {
+        "a": "Caracteriza o modo túnel.",
+        "b": "AH não fornece confidencialidade.",
+        "d": "ESP pode oferecer confidencialidade.",
+        "e": "Negocia associações de segurança."
+      }
+    },
+    {
+      "id": "ima-d15-ti-openvpn-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação diferencia OpenVPN e IPsec?",
+      "options": {
+        "a": "OpenVPN é apenas outro nome para IPsec.",
+        "b": "IPsec exige exclusivamente HTTP/3.",
+        "c": "VPN autoriza automaticamente qualquer aplicação interna.",
+        "d": "OpenVPN usa TLS no canal de controle e pode operar sobre UDP/TCP; IPsec protege tráfego IP.",
+        "e": "OpenVPN não permite configuração de rotas."
+      },
+      "correct": "d",
+      "explanation": "São tecnologias de VPN distintas.",
+      "distractors": {
+        "a": "Não são sinônimos.",
+        "b": "Não depende desse protocolo.",
+        "c": "A autorização continua necessária.",
+        "e": "Rotas fazem parte da configuração do túnel."
+      }
+    },
+    {
+      "id": "ima-d15-ti-capture-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma captura autorizada deve restringir pacotes TCP 443 de um host; depois o analista quer filtrar quadros já registrados. Qual distinção é correta?",
+      "options": {
+        "a": "Filtro de exibição apaga necessariamente pacotes do arquivo.",
+        "b": "BPF é protocolo de cifragem.",
+        "c": "Wireshark e tcpdump obrigatoriamente usam sintaxe idêntica para todos os filtros.",
+        "d": "Captura TLS revela automaticamente texto claro.",
+        "e": "tcpdump usa filtro de captura BPF; Wireshark pode aplicar filtro de exibição com sintaxe própria."
+      },
+      "correct": "e",
+      "explanation": "O primeiro seleciona antes de gravar; o segundo seleciona dados já capturados.",
+      "distractors": {
+        "a": "Só muda seleção apresentada.",
+        "b": "É mecanismo de filtragem.",
+        "c": "Filtros de captura e exibição diferem.",
+        "d": "Criptografia impede leitura sem material e condições apropriados."
+      }
     }
   ]
 }

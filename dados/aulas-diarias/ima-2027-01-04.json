@@ -163,6 +163,14 @@
                   "text": "Uma região pode conter múltiplas zonas de disponibilidade. Distribuir instâncias reduz dependência de uma zona, mas não elimina dependências compartilhadas nem substitui backup."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Seleção de modelo e serviço",
+              "paragraphs": [
+                "Uma nuvem privada destina-se a uma organização, mesmo quando hospedada por terceiro. Uma pública é oferecida a múltiplos clientes. Híbrida integra infraestruturas distintas; multicloud envolve múltiplos provedores, com ou sem integração híbrida. Exemplo: dados regulados permanecem em nuvem privada integrada a capacidade temporária de nuvem pública — híbrida.",
+                "Máquinas virtuais: EC2, Azure Virtual Machines, Compute Engine. Objetos: S3, Azure Blob Storage, Cloud Storage. Banco relacional gerenciado: RDS, Azure SQL Database, Cloud SQL. Compare mecanismos, regiões, custos e responsabilidades; serviços equivalentes por categoria não são intercambiáveis automaticamente."
+              ]
             }
           ]
         }
@@ -297,6 +305,14 @@
                   "text": "Um Pod pode conter um ou mais contêineres. Volume persistente pode sobreviver à substituição de Pods conforme provisionamento e política de retenção."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Ciclo de vida do Docker",
+              "paragraphs": [
+                "Dockerfile contém instruções de build; docker build produz imagem; docker run cria e inicia contêiner; docker push envia imagem ao registry configurado. Registry distribui imagens, não garante execução da aplicação. Volume ou armazenamento externo persiste dados além da camada gravável de um contêiner, conforme política. Exemplo: publique uma imagem identificada por digest; substitua contêiner mantendo volume de dados quando apropriado.",
+                "Em Kubernetes, Pod agrupa um ou mais contêineres; Deployment gerencia ReplicaSets e substituições; Service oferece endpoint estável; armazenamento persistente exige recursos próprios. O orquestrador busca estado desejado e não elimina indisponibilidade."
+              ]
             }
           ]
         }
@@ -335,7 +351,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questionário diário — 15 itens",
       "href": "questoes-ima-2027-01-04.html"
     }
   ]

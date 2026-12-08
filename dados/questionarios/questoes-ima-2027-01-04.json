@@ -165,6 +165,174 @@
         "c": "Réplicas não garantem persistência de arquivos.",
         "d": "Tag identifica imagem."
       }
+    },
+    {
+      "id": "ima-d29-ti-iaas-saas-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um órgão quer administrar o sistema operacional de uma VM própria; outro quer apenas usar um software pronto por navegador. Quais modelos atendem mais diretamente?",
+      "options": {
+        "a": "PaaS e IaaS.",
+        "b": "SaaS e PaaS.",
+        "c": "Multicloud e híbrida.",
+        "d": "IaaS e SaaS.",
+        "e": "DNS e DHCP."
+      },
+      "correct": "d",
+      "explanation": "IaaS fornece recursos de infraestrutura; SaaS entrega a aplicação pronta.",
+      "distractors": {
+        "a": "Runtime gerenciado não corresponde ao controle de SO da primeira necessidade.",
+        "b": "O primeiro cenário exige administração de SO.",
+        "c": "São arranjos de implantação, não modelos de serviço.",
+        "e": "São serviços de rede."
+      }
+    },
+    {
+      "id": "ima-d29-ti-deploy-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma organização integra nuvem de uso exclusivo com nuvem pública para absorver picos de demanda. Qual classificação é mais diretamente sustentada?",
+      "options": {
+        "a": "Nuvem pública exclusivamente.",
+        "b": "Nuvem privada exclusivamente.",
+        "c": "SaaS obrigatoriamente.",
+        "d": "Multicloud obrigatoriamente com dois provedores públicos.",
+        "e": "Nuvem híbrida."
+      },
+      "correct": "e",
+      "explanation": "Há integração entre infraestruturas distintas, incluindo pública e privada.",
+      "distractors": {
+        "a": "Ignora a infraestrutura privada.",
+        "b": "Ignora o ambiente público.",
+        "c": "Modelo de implantação não define modelo de serviço.",
+        "d": "Isso não decorre do cenário."
+      }
+    },
+    {
+      "id": "ima-d29-ti-cloudvm-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual conjunto contém serviços de máquinas virtuais de AWS, Azure e Google Cloud, respectivamente?",
+      "options": {
+        "a": "EC2, Azure Virtual Machines e Compute Engine.",
+        "b": "S3, Blob Storage e Cloud Storage.",
+        "c": "RDS, Azure SQL Database e Cloud SQL.",
+        "d": "Docker, Hyper-V e KVM.",
+        "e": "Redis, MongoDB e PostgreSQL."
+      },
+      "correct": "a",
+      "explanation": "São ofertas de computação virtual.",
+      "distractors": {
+        "b": "São serviços de objetos.",
+        "c": "São serviços relacionais gerenciados.",
+        "d": "São tecnologias distintas, não o conjunto de ofertas dos provedores.",
+        "e": "São tecnologias de banco."
+      }
+    },
+    {
+      "id": "ima-d29-ti-clouddb-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual conjunto é associado a bancos relacionais gerenciados, não armazenamento de objetos?",
+      "options": {
+        "a": "S3, Azure Blob Storage, Cloud Storage.",
+        "b": "Amazon RDS, Azure SQL Database e Cloud SQL.",
+        "c": "EC2, Azure Virtual Machines, Compute Engine.",
+        "d": "KVM, Hyper-V, QEMU.",
+        "e": "NTP, DHCP, DNS."
+      },
+      "correct": "b",
+      "explanation": "Os três oferecem serviços de banco relacional, com diferenças de motores e operação.",
+      "distractors": {
+        "a": "Armazenamento de objetos.",
+        "c": "Computação por VM.",
+        "d": "Virtualização.",
+        "e": "Infraestrutura de rede."
+      }
+    },
+    {
+      "id": "ima-d29-ti-hypervisor-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual distinção entre Hyper-V e KVM é correta?",
+      "options": {
+        "a": "KVM é um registry Docker.",
+        "b": "Hyper-V executa apenas processos isolados que compartilham kernel.",
+        "c": "Hyper-V é tecnologia Microsoft; KVM integra virtualização ao kernel Linux, frequentemente em conjunto com QEMU.",
+        "d": "QEMU é sinônimo de Kubernetes.",
+        "e": "KVM e Hyper-V são protocolos de rede."
+      },
+      "correct": "c",
+      "explanation": "Ambos permitem virtualização de máquinas; KVM fornece recursos no kernel Linux.",
+      "distractors": {
+        "a": "Não distribui imagens de contêiner.",
+        "b": "Virtualiza máquinas com sistemas convidados.",
+        "d": "São tecnologias de funções distintas.",
+        "e": "São tecnologias de virtualização."
+      }
+    },
+    {
+      "id": "ima-d29-ti-docker-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe constrói uma imagem a partir do Dockerfile e a disponibiliza em um registry. Qual sequência é coerente?",
+      "options": {
+        "a": "docker run cria Dockerfile automaticamente.",
+        "b": "docker push mantém o processo em execução no registry.",
+        "c": "Dockerfile é uma instância em execução.",
+        "d": "docker build, docker push para publicar, docker run para criar/iniciar instância conforme imagem.",
+        "e": "Um volume substitui necessariamente a imagem."
+      },
+      "correct": "d",
+      "explanation": "Build cria imagem; push distribui; run cria e inicia contêiner.",
+      "distractors": {
+        "a": "Run não gera o arquivo de build.",
+        "b": "Registry distribui imagens.",
+        "c": "É arquivo de instruções de construção.",
+        "e": "Volume guarda dados, não a aplicação empacotada."
+      }
+    },
+    {
+      "id": "ima-d29-ti-service-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Pods de uma aplicação são substituídos frequentemente. Qual recurso Kubernetes oferece acesso estável a um conjunto selecionado de endpoints?",
+      "options": {
+        "a": "Registry.",
+        "b": "Dockerfile.",
+        "c": "Deployment sozinho.",
+        "d": "Snapshot de VM.",
+        "e": "Service."
+      },
+      "correct": "e",
+      "explanation": "Service abstrai endpoints e oferece acesso estável conforme configuração.",
+      "distractors": {
+        "a": "Distribui imagens.",
+        "b": "Descreve build.",
+        "c": "Gerencia ReplicaSets; não é o mecanismo de acesso estável.",
+        "d": "Captura estado de máquina/disco."
+      }
     }
   ]
 }
