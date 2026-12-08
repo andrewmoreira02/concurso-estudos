@@ -7509,12 +7509,6 @@
         "expires_at": "2026-12-08T03:58:00Z",
         "status": "reserved"
       },
-      "global:integration": {
-        "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
-        "reserved_at": "2026-12-08T01:59:16.942Z",
-        "expires_at": "2026-12-08T03:59:16.942Z",
-        "status": "reserved"
-      },
       "ima-2026-12-19": {
         "execution_id": "audit-ti-20261207-2300-d91fa2",
         "reserved_at": "2026-12-08T02:00:00Z",
@@ -11937,124 +11931,229 @@
         "next_action": "Reservar novamente; retomar pendências específicas sem incrementar contador até aceite integral; conferir CI e deploy do HEAD vigente."
       },
       "portugues": {
-        "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
-        "at": "2026-12-07T13:20:16.376Z",
-        "status": "parcial_publicado_sem_aceite",
+        "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
+        "at": "2026-12-08T02:11:11.522Z",
+        "status": "integrada_aguardando_aceite_final",
+        "prior_execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+          "at": "2026-12-07T13:20:16.376Z",
+          "status": "parcial_publicado_sem_aceite",
+          "commits": [
+            "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
+            "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
+            "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          ],
+          "verified": [
+            "21 subseções: interpretação, coesão, gramática e revisão; funções de linguagem, semântica/variação, relativa restritiva, próclise e porquês aprofundados; comparação com aulas IMA 22/36/37.",
+            "Gabaritos na ordem do bloco B,C,C,C,B,A,B,B; item AOCP sobre enquanto comporta leitura temporal, contraste é a melhor opção apresentada.",
+            "8 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
+            "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
+            "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          ],
+          "pending": [
+            "Inferência, pressuposto/subentendido, tipologia/gêneros, funções da linguagem, figuras, variação, coesão referencial, relações lógico-semânticas, sintaxe, regência/crase, concordância, colocação, ortografia, morfologia, semântica e reescrita: construir mapa por objetivo e expandir questões com distratores individuais.",
+            "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
+            "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
+            "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          ],
+          "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        },
+        "questions_published": 32,
+        "subsections_reviewed": 21,
+        "count_before": 0,
+        "count_after": 0,
         "commits": [
-          "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
-          "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
-          "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          "076ec4be46a68945fe766a8c66105f0a89435be3",
+          "c5ff2c4a2ff5d0aa7d01a3ce190656f85d8b624f"
         ],
         "verified": [
-          "21 subseções: interpretação, coesão, gramática e revisão; funções de linguagem, semântica/variação, relativa restritiva, próclise e porquês aprofundados; comparação com aulas IMA 22/36/37.",
-          "Gabaritos na ordem do bloco B,C,C,C,B,A,B,B; item AOCP sobre enquanto comporta leitura temporal, contraste é a melhor opção apresentada.",
-          "8 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
-          "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
-          "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          "Questões autorais, vínculo seção/objetivo, catálogo, planejamento opcional e integração de revisões. Histórico CASAN e IDs antigos preservados."
         ],
         "pending": [
-          "Inferência, pressuposto/subentendido, tipologia/gêneros, funções da linguagem, figuras, variação, coesão referencial, relações lógico-semânticas, sintaxe, regência/crase, concordância, colocação, ortografia, morfologia, semântica e reescrita: construir mapa por objetivo e expandir questões com distratores individuais.",
-          "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
-          "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
-          "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
       },
       "engenharia": {
-        "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
-        "at": "2026-12-07T13:20:16.379Z",
-        "status": "parcial_publicado_sem_aceite",
+        "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
+        "at": "2026-12-08T02:11:11.522Z",
+        "status": "integrada_aguardando_aceite_final",
+        "prior_execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+          "at": "2026-12-07T13:20:16.379Z",
+          "status": "parcial_publicado_sem_aceite",
+          "commits": [
+            "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
+            "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
+            "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          ],
+          "verified": [
+            "37 subseções: storytelling, história de usuário e critérios de aceite, Builder/Adapter/Singleton, Factory Method e Scrum 2020 aprofundados; teoria antiga revisada e comparada com IMA 32/34; links para aulas complementares.",
+            "Gabaritos C,A,C,C,B,E.",
+            "6 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
+            "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
+            "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          ],
+          "pending": [
+            "RF/RNF, elicitação/validação/rastreabilidade, cada diagrama/relação UML, arquiteturas e distribuição, teste por nível/técnica/limites/cobertura, TDD/BDD, Git, CI/CD, processo/thread, Docker/nuvem, cada SOLID/GoF, métodos ágeis: mapear e ampliar avaliação.",
+            "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
+            "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
+            "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          ],
+          "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        },
+        "questions_published": 47,
+        "subsections_reviewed": 37,
+        "count_before": 0,
+        "count_after": 0,
         "commits": [
-          "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
-          "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
-          "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          "076ec4be46a68945fe766a8c66105f0a89435be3",
+          "c5ff2c4a2ff5d0aa7d01a3ce190656f85d8b624f"
         ],
         "verified": [
-          "37 subseções: storytelling, história de usuário e critérios de aceite, Builder/Adapter/Singleton, Factory Method e Scrum 2020 aprofundados; teoria antiga revisada e comparada com IMA 32/34; links para aulas complementares.",
-          "Gabaritos C,A,C,C,B,E.",
-          "6 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
-          "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
-          "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          "Questões autorais, vínculo seção/objetivo, catálogo, planejamento opcional e integração de revisões. Histórico CASAN e IDs antigos preservados."
         ],
         "pending": [
-          "RF/RNF, elicitação/validação/rastreabilidade, cada diagrama/relação UML, arquiteturas e distribuição, teste por nível/técnica/limites/cobertura, TDD/BDD, Git, CI/CD, processo/thread, Docker/nuvem, cada SOLID/GoF, métodos ágeis: mapear e ampliar avaliação.",
-          "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
-          "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
-          "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
       },
       "banco-dados": {
-        "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
-        "at": "2026-12-07T13:20:16.379Z",
-        "status": "parcial_publicado_sem_aceite",
+        "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
+        "at": "2026-12-08T02:11:11.522Z",
+        "status": "integrada_aguardando_aceite_final",
+        "prior_execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+          "at": "2026-12-07T13:20:16.379Z",
+          "status": "parcial_publicado_sem_aceite",
+          "commits": [
+            "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
+            "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
+            "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          ],
+          "verified": [
+            "9 subseções: MER/DER, entidade fraca, níveis de modelagem, dependências funcionais, 2FN/3FN, NULL em CHECK/UNIQUE; comparação IMA 02/33.",
+            "Gabaritos C,B,B,C.",
+            "4 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
+            "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
+            "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          ],
+          "pending": [
+            "Cardinalidades, chaves e integridade, dependências e formas normais, SQL/ordem lógica/agregações, tipos de JOIN, ACID e concorrência, índices, DDL/DML/DCL, portabilidade PostgreSQL/MySQL: objetivos e questões; executar exemplos SQL.",
+            "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
+            "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
+            "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          ],
+          "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        },
+        "questions_published": 19,
+        "subsections_reviewed": 9,
+        "count_before": 0,
+        "count_after": 0,
         "commits": [
-          "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
-          "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
-          "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          "076ec4be46a68945fe766a8c66105f0a89435be3",
+          "c5ff2c4a2ff5d0aa7d01a3ce190656f85d8b624f"
         ],
         "verified": [
-          "9 subseções: MER/DER, entidade fraca, níveis de modelagem, dependências funcionais, 2FN/3FN, NULL em CHECK/UNIQUE; comparação IMA 02/33.",
-          "Gabaritos C,B,B,C.",
-          "4 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
-          "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
-          "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          "Questões autorais, vínculo seção/objetivo, catálogo, planejamento opcional e integração de revisões. Histórico CASAN e IDs antigos preservados."
         ],
         "pending": [
-          "Cardinalidades, chaves e integridade, dependências e formas normais, SQL/ordem lógica/agregações, tipos de JOIN, ACID e concorrência, índices, DDL/DML/DCL, portabilidade PostgreSQL/MySQL: objetivos e questões; executar exemplos SQL.",
-          "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
-          "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
-          "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
       },
       "seguranca": {
-        "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
-        "at": "2026-12-07T13:20:16.379Z",
-        "status": "parcial_publicado_sem_aceite",
+        "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
+        "at": "2026-12-08T02:11:11.522Z",
+        "status": "integrada_aguardando_aceite_final",
+        "prior_execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+          "at": "2026-12-07T13:20:16.379Z",
+          "status": "parcial_publicado_sem_aceite",
+          "commits": [
+            "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
+            "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
+            "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          ],
+          "verified": [
+            "9 subseções: JWS/JWE, claims, PKCE S256, OAuth BCP, preflight CORS, phishing, DSA FIPS 186-5, OWASP 2025 e API Top10; comparação IMA 03/34.",
+            "Gabaritos A,B,C,A,C.",
+            "5 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
+            "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
+            "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          ],
+          "pending": [
+            "CIA, modelagem de ameaças, SQLi/XSS/CSRF, cookies, autenticação/autorização, BOLA, fluxos OAuth/OIDC, claims e assinatura, HTTP/CORS, SAST/DAST, controles e criptografia: mapa e exercícios.",
+            "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
+            "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
+            "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          ],
+          "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        },
+        "questions_published": 21,
+        "subsections_reviewed": 9,
+        "count_before": 0,
+        "count_after": 0,
         "commits": [
-          "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
-          "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
-          "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          "076ec4be46a68945fe766a8c66105f0a89435be3",
+          "c5ff2c4a2ff5d0aa7d01a3ce190656f85d8b624f"
         ],
         "verified": [
-          "9 subseções: JWS/JWE, claims, PKCE S256, OAuth BCP, preflight CORS, phishing, DSA FIPS 186-5, OWASP 2025 e API Top10; comparação IMA 03/34.",
-          "Gabaritos A,B,C,A,C.",
-          "5 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
-          "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
-          "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          "Questões autorais, vínculo seção/objetivo, catálogo, planejamento opcional e integração de revisões. Histórico CASAN e IDs antigos preservados."
         ],
         "pending": [
-          "CIA, modelagem de ameaças, SQLi/XSS/CSRF, cookies, autenticação/autorização, BOLA, fluxos OAuth/OIDC, claims e assinatura, HTTP/CORS, SAST/DAST, controles e criptografia: mapa e exercícios.",
-          "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
-          "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
-          "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
       },
       "algoritmos-oo": {
-        "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
-        "at": "2026-12-07T13:20:16.379Z",
-        "status": "parcial_publicado_sem_aceite",
+        "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
+        "at": "2026-12-08T02:11:11.522Z",
+        "status": "integrada_aguardando_aceite_final",
+        "prior_execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+        "prior_checkpoint": {
+          "execution_id": "audit-20261207-1009-49-53-8c1a7e2d",
+          "at": "2026-12-07T13:20:16.379Z",
+          "status": "parcial_publicado_sem_aceite",
+          "commits": [
+            "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
+            "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
+            "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          ],
+          "verified": [
+            "9 subseções: custo de acesso, trace busca binária e pior caso, O/Ω/Θ, domínio de recursão e Factory Method; comparação IMA 01.",
+            "Gabaritos D,A,C,B,C,A; ti-bigo-08 admite O(n²) como limite superior frouxo; corrigir por versionamento/anulação sem alterar histórico; Delphi apenas histórico.",
+            "6 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
+            "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
+            "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          ],
+          "pending": [
+            "Complexidades de tempo/espaço, buscas, cada estrutura e operação, recursão, OO e UML, despacho/sobrecarga/sobrescrita, SOLID e padrões: mapa e avaliação; executar exemplos de código.",
+            "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
+            "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
+            "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          ],
+          "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        },
+        "questions_published": 18,
+        "subsections_reviewed": 9,
+        "count_before": 0,
+        "count_after": 0,
         "commits": [
-          "73cc3e63a8175b8d0c50db2bfc185a9785b2b438",
-          "0997658bf284602ec41f2c38aa0e1fc9ef8fefaa",
-          "616ed59305fb9b6e13dbe87dddaf6ec1b47bfb5e"
+          "076ec4be46a68945fe766a8c66105f0a89435be3",
+          "c5ff2c4a2ff5d0aa7d01a3ce190656f85d8b624f"
         ],
         "verified": [
-          "9 subseções: custo de acesso, trace busca binária e pior caso, O/Ω/Θ, domínio de recursão e Factory Method; comparação IMA 01.",
-          "Gabaritos D,A,C,B,C,A; ti-bigo-08 admite O(n²) como limite superior frouxo; corrigir por versionamento/anulação sem alterar histórico; Delphi apenas histórico.",
-          "6 questões do bloco histórico lidas com alternativas, gabaritos e justificativas.",
-          "IDs HTML e scripts preservados; textos de contexto dos cinco questionários atualizados; sem alterar bancos, dados pessoais ou desempenho.",
-          "Geradores CI 47829293599 aprovado; versão anterior: geradores 47828435284 e código publicado 47828435424 aprovados. Issue #6 aberta para âncoras incorretas da matriz."
+          "Questões autorais, vínculo seção/objetivo, catálogo, planejamento opcional e integração de revisões. Histórico CASAN e IDs antigos preservados."
         ],
         "pending": [
-          "Complexidades de tempo/espaço, buscas, cada estrutura e operação, recursão, OO e UML, despacho/sobrecarga/sobrescrita, SOLID e padrões: mapa e avaliação; executar exemplos de código.",
-          "Reserva global ocupada por outra execução: integrar banco, blocos e catálogo apenas com lease próprio; buscar questões FURB verificáveis e rotular autoria.",
-          "Aguardar/conferir CI mobile 47829293491, navegação 47829293597 e código publicado 47829293674; conferir acessibilidade, visual, persistência/revisões em navegador e deploy final. Não houve inspeção visual/manual nesta execução.",
-          "Conferir regras completas da Biblioteca e demais bancos de questões vinculados, eliminar duplicações prejudiciais e validar todos objetivos; sem aceite integral."
+          "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Retomar sob reserva exclusiva, obter global:integration para alterações compartilhadas, completar objetivos/questões, executar testes e verificar publicação antes de incrementar count."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
       },
       "global:curriculum-gerais": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
