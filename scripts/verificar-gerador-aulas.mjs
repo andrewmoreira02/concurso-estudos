@@ -41,3 +41,41 @@ assert.doesNotMatch(resultadoDemo,/<code>[^<]*assert /);
 assert.match(resultadoDemo,/busca binária: 2 sondagens/);
 assert.match(resultadoDemo,/saída:\n10\n0/);
 const invalida=structuredClone(aulaComDemo);invalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps=[];assert.throws(()=>renderLesson(invalida),/2–30/);
+
+
+// Executar programas completos e confrontar suas saídas com o roteiro.
+import {execFileSync} from "node:child_process";
+import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+const expectedOutputs={
+ "Busca binária: execução demonstrada":"5",
+ "Pilha e fila: mesma entrada, saídas diferentes":"pilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
+ "Soma iterativa: acumulador em movimento":"10",
+ "Soma recursiva: construção e retorno da pilha":"10\n0",
+ "Java: sobrescrita e sobrecarga":"au\nObject"
+};
+const tmp=mkdtempSync(join(tmpdir(),"ce-demo-"));
+try {
+ let checked=0;
+ for(const sec of aulaComDemo.modules.flatMap(m=>m.sections)){
+  for(let i=1;i<sec.blocks.length;i++){
+   const demo=sec.blocks[i],code=sec.blocks[i-1];
+   if(demo.type!=="demo"||!demo.integrate_code)continue;
+   assert.equal(code.type,"code");
+   assert.ok(Object.hasOwn(expectedOutputs,demo.title),demo.title);
+   let output;
+   if(demo.title.startsWith("Java:")){
+    const file=join(tmp,"Demonstracao.java");
+    writeFileSync(file,code.code);
+    output=execFileSync("java",[file],{encoding:"utf8",timeout:20000});
+   }else{
+    output=execFileSync("python3",["-c",code.code],{encoding:"utf8",timeout:10000});
+   }
+   assert.equal(output.trimEnd(),expectedOutputs[demo.title],demo.title);
+   checked++;
+  }
+ }
+ assert.equal(checked,Object.keys(expectedOutputs).length);
+ console.log(checked+" programas completos executados com a saída esperada.");
+}finally{rmSync(tmp,{recursive:true,force:true});}
