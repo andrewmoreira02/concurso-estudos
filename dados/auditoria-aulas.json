@@ -7314,14 +7314,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "audit-import-fence-20261207-2241-3f7a",
-        "reserved_at": "2026-12-08T01:41:00Z",
-        "expires_at": "2026-12-08T03:41:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -11225,6 +11218,19 @@
             "Aceites pedagógicos individuais e cobertura semântica incompletos."
           ]
         }
+      },
+      "global:importer-parser": {
+        "execution_id": "audit-import-fence-20261207-2241-3f7a",
+        "status": "correcao_parser_regressao_ci_pendente",
+        "reference_head": "ff41de52386cc4e093424b8685e196cf6a4d0163",
+        "implementation_commit": "4ce229899be3cf9fbfe851705fb7f69b5a65ba11",
+        "verified": [
+          "Três cenários sintéticos de filtragem executados em JavaScript."
+        ],
+        "pending": [
+          "Consultar CI de geradores/importador e deploy; não afirmar migração real."
+        ],
+        "real_migration": false
       }
     },
     "completed": {
