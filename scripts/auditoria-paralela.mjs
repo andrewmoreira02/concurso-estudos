@@ -5,16 +5,19 @@ const live = (l,now) => l && Date.parse(l.expires_at)>now;
 const validNow = now => assert(Number.isFinite(now),'Invalid clock');
 const owner = (p,id,run,now) => { assert(live(p.leases[id],now) && p.leases[id].execution_id===run,'Lease lost: '+id); };
 const lease = (run,now,minutes) => ({execution_id:run,reserved_at:new Date(now).toISOString(),expires_at:new Date(now+minutes*60000).toISOString(),status:'reserved'});
-export function reserve(s,{run,orderedIds,mode='manual',now=Date.now()}) {
+export function reserve(s,{run,orderedIds,mode='manual',now=Date.now(),deferredIds=[],maxMaterials}) {
   validNow(now); assert(typeof run==='string' && run.length>=16,'Unique opaque run ID required');
-  assert(['manual','hourly'].includes(mode)); const n=mode==='manual'?5:1;
+  assert(['manual','hourly'].includes(mode)); const cap=mode==='manual'?5:1; const n=maxMaterials??cap;
+  assert(Number.isInteger(n)&&n>=1&&n<=cap,'Invalid batch size');
+  assert(Array.isArray(deferredIds)&&deferredIds.every(id=>typeof id==='string'),'Invalid deferred IDs');
+  const deferred=new Set(deferredIds);
   const out=structuredClone(s),p=state(out); const rank=new Map(orderedIds.map((id,i)=>[id,i]).filter(([id])=>out.lessons[id]?.status!=='arquivado'));
   const pending=new Set([...Object.keys(p.checkpoints),...(out.integrated_audit?.corrective_queue??[]).filter(x=>x.status!=='concluida').map(x=>x.id),...(out.integrated_audit?.checkpoint?.id?[out.integrated_audit.checkpoint.id]:[])]);
   const existing=Object.entries(p.leases).filter(([id,l])=>rank.has(id)&&live(l,now)&&l.execution_id===run).map(([id])=>id);
   if(existing.length) return {state:out,ids:existing};
   if(Object.keys(p.completed).some(k=>k.startsWith(run+':'))) throw Error('Execution already completed part of its lot; resume checkpoints, not a new lot');
   for(const id of rank.keys()) if(!out.lessons[id]) out.lessons[id]={count:0,initial_order:rank.get(id)+1,last_audit:null,history:[]};
-  const ids=[...rank.keys()].filter(id=>!live(p.leases[id],now)).sort((a,b)=>Number(pending.has(b))-Number(pending.has(a))||(out.lessons[a].count??0)-(out.lessons[b].count??0)||rank.get(a)-rank.get(b)||a.localeCompare(b)).slice(0,n);
+  const ids=[...rank.keys()].filter(id=>!deferred.has(id)&&!live(p.leases[id],now)).sort((a,b)=>Number(pending.has(b))-Number(pending.has(a))||(out.lessons[a].count??0)-(out.lessons[b].count??0)||rank.get(a)-rank.get(b)||a.localeCompare(b)).slice(0,n);
   for(const id of ids) p.leases[id]=lease(run,now,p.lease_minutes);
   return {state:out,ids};
 }

@@ -7537,24 +7537,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "flow-repair-20261208-1130-a17e",
-        "reserved_at": "2026-12-08T11:30:04.932Z",
-        "expires_at": "2026-12-08T13:30:04.932Z",
-        "status": "reserved"
-      },
-      "global:workflow-policy": {
-        "execution_id": "flow-repair-20261208-1130-a17e",
-        "reserved_at": "2026-12-08T11:30:04.932Z",
-        "expires_at": "2026-12-08T13:30:04.932Z",
-        "status": "reserved"
-      },
-      "global:quiz-regression": {
-        "execution_id": "flow-repair-20261208-1130-a17e",
-        "reserved_at": "2026-12-08T11:30:04.932Z",
-        "expires_at": "2026-12-08T13:30:04.932Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -17028,7 +17010,7 @@
       "global:quiz-regression": {
         "execution_id": "quiz-fix-20261208-1126-4c9b7e",
         "at": "2026-12-08T11:27:51.326Z",
-        "status": "fixture_corrigida_integrada_ci_pendente",
+        "status": "implementado_aguardando_validacao",
         "commit": "8194f992bec46995b9ddcd11ef3dd287cefeedcb",
         "prior_checkpoint": {
           "execution_id": "quiz-regression-20261208-0050-8c29",
@@ -17069,19 +17051,25 @@
         "verified": [
           "IDs sintéticos fixture-questao-inexistente e fixture-questao-inelegivel compatíveis com regex de validQuestion; condição do stub atualizada conjuntamente.",
           "Mantidos assert de rejeição de anulada/inexistente/inelegível, ausência de sessão e três acertos positivos; somente arquivo de teste alterado.",
-          "Commit integrado sem force push; releitura de main confirma os três usos corrigidos."
+          "Commit integrado sem force push; releitura de main confirma os três usos corrigidos.",
+          "Run 48049944185 concluído com sucesso; passos de geradores, catálogo, anulação, reservas e backups aprovados. Microaula E2E depende do run de navegação 48049944238."
         ],
         "tests": [
           {
             "id": 48049944185,
-            "status": "queued",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48049944238,
+            "status": "in_progress",
             "conclusion": null
           }
         ],
         "pending": [
-          "Confirmar resultado do run 48049944185, inclusive teste de microaula e cobrado-prova; confirmar versão servida/Pages ou equivalência de conteúdo já publicado. Se falhar, corrigir causa sem enfraquecer assert."
+          "Conferir passos microaula e cobrado-prova no run 48049944238; confirmar publicação ou equivalência dos arquivos da implementação."
         ],
-        "next_action": "Consultar run 48049944185 e evidência do deploy da implementação 5efd688; reservar novamente se correção adicional necessária. Remover MEL-REG-QUIZ somente após aceite."
+        "next_action": "Consultar 48049944238 antes de qualquer nova implementação no quiz; seguir a fila independente enquanto estiver em progresso."
       }
     },
     "completed": {

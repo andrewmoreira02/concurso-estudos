@@ -16,3 +16,13 @@ const g=reserveGlobal(next.state,{run:runA,now});assert.throws(()=>reserveGlobal
 console.log('OK: lotes sem sobreposição, retomada, expiracao, fencing local, lock global e incremento idempotente');
 
 const archived=structuredClone(s);archived.lessons[ids[0]].status='arquivado';const active=reserve(archived,{run:runA,orderedIds:ids,now});assert.deepEqual(active.ids,ids.slice(1,6));assert.equal(active.state.lessons[ids[0]].count,0);assert(!active.state.parallel_audit.leases[ids[0]]);
+
+// CI pendente não deve ocupar uma vaga de implementação nem impedir tarefa independente.
+const deferred=reserve(p,{run:'execution-ci-skip-05',orderedIds:ids,now,deferredIds:[ids[1]],maxMaterials:1});
+assert.equal(deferred.ids.length,1);assert(!deferred.ids.includes(ids[1]));assert.deepEqual(deferred.state.parallel_audit.checkpoints[ids[1]],p.parallel_audit.checkpoints[ids[1]]);
+assert.throws(()=>reserve(s,{run:runA,orderedIds:ids,mode:'hourly',now,maxMaterials:2}));
+const recovered=reserve(a.state,{run:runB,orderedIds:ids,now:now+7200000,maxMaterials:1});
+assert.deepEqual(recovered.ids,[ids[0]]);assert.equal(recovered.state.parallel_audit.leases[ids[0]].execution_id,runB);
+assert.throws(()=>complete(recovered.state,{run:runA,id:ids[0],evidence:e,now:now+7200000}));
+assert.equal(recovered.state.lessons[ids[0]].count,0);
+console.log('OK: lote pequeno, CI adiado sem perda de checkpoint, recuperação de reserva expirada e rejeição de dono vencido');
