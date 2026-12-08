@@ -303,6 +303,78 @@
         "d": "Distribuição introduz falhas parciais.",
         "e": "Compartilhamento físico de banco não define o estilo."
       }
+    },
+    {
+      "id": "ima-d28-ti-software-firmware-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um computador possui placa-mãe, sistema operacional e programa UEFI armazenado em memória flash. Como se classificam, respectivamente?",
+      "options": {
+        "a": "Hardware, firmware e hardware.",
+        "b": "Hardware, software e firmware.",
+        "c": "Software, hardware e periférico.",
+        "d": "Firmware, hardware e software aplicativo.",
+        "e": "Todos são hardware."
+      },
+      "correct": "b",
+      "explanation": "Placa-mãe é componente físico; sistema operacional é software; UEFI é firmware, software de baixo nível armazenado em memória não volátil.",
+      "distractors": {
+        "a": "Sistema operacional não é necessariamente firmware; programa UEFI não é o componente físico.",
+        "c": "Placa-mãe é física; sistema operacional não é hardware.",
+        "d": "A placa-mãe não é firmware e o sistema operacional não é físico.",
+        "e": "Instruções persistentes não se tornam hardware por estarem gravadas em um chip."
+      }
+    },
+    {
+      "id": "ima-d28-ti-windows-pressure-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No Windows, o Monitor de Recursos mostra pouca memória disponível, muitas falhas graves de página por segundo sustentadas e disco ocupado, com aplicativos lentos. Qual interpretação é mais adequada?",
+      "options": {
+        "a": "Toda falha de página prova defeito físico na RAM.",
+        "b": "O arquivo de paginação deve ser sempre desativado.",
+        "c": "A pressão de memória merece investigação; correlacione falhas graves, E/S, carga e processos.",
+        "d": "A RAM ocupada, isoladamente, prova vazamento.",
+        "e": "Aumentar a resolução de tela elimina o problema."
+      },
+      "correct": "c",
+      "explanation": "Falhas graves podem exigir leitura de armazenamento; a combinação sustentada com pouca memória disponível e lentidão sugere pressão de memória, mas não determina uma causa única. Investigue processos e carga.",
+      "distractors": {
+        "a": "Falhas de página também fazem parte da operação normal de memória virtual.",
+        "b": "Desativar paginação não é solução universal e pode reduzir a capacidade de comprometimento de memória.",
+        "d": "Cache e uso normal também ocupam RAM; vazamento exige evidências adicionais.",
+        "e": "Resolução de tela não diagnostica a pressão observada."
+      }
+    },
+    {
+      "id": "ima-d28-ti-client-server-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d28-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um aplicativo envia uma consulta HTTP a uma API, que consulta um banco de dados e devolve JSON. Qual descrição identifica corretamente os papéis?",
+      "options": {
+        "a": "O aplicativo é cliente da API; a API é servidora nesse fluxo e pode ser cliente do banco.",
+        "b": "O banco é sempre cliente do aplicativo.",
+        "c": "Quem inicia a requisição deve ser servidor.",
+        "d": "Cliente e servidor são necessariamente máquinas físicas distintas.",
+        "e": "A resposta JSON torna todos os componentes servidores."
+      },
+      "correct": "a",
+      "explanation": "Cliente e servidor são papéis relativos à interação: o aplicativo inicia a requisição à API; a API responde e, em outra interação, solicita dados ao banco.",
+      "distractors": {
+        "b": "Nesse cenário a API solicita dados ao banco; o banco atende a consulta.",
+        "c": "Quem solicita o serviço desempenha o papel de cliente nessa interação.",
+        "d": "Os papéis podem coexistir na mesma máquina.",
+        "e": "O formato da resposta não determina os papéis."
+      }
     }
   ]
 }

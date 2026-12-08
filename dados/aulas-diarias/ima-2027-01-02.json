@@ -67,6 +67,13 @@
               "paragraphs": [
                 "CPU executa instruções; cache reduz latência de acesso; RAM mantém dados temporários; armazenamento persistente conserva dados sem energia. O sistema operacional e drivers são software, mesmo quando o driver controla hardware. Exemplo: se há paginação intensa por pressão de memória, aumentar capacidade de RAM pode ser mais pertinente do que aumentar espaço de disco. Se CPU permanece saturada com pouca espera de E/S, investigue carga computacional."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Firmware e componentes físicos",
+              "paragraphs": [
+                "Firmware é software de baixo nível associado ao funcionamento do dispositivo, frequentemente armazenado em memória não volátil. Exemplo: UEFI é firmware; o chip flash e a placa-mãe são hardware; o sistema operacional é software. Firmware pode ser atualizado, não é sinônimo do circuito físico."
+              ]
             }
           ]
         },
@@ -117,6 +124,13 @@
                   "term": "TLB",
                   "text": "Falta na TLB não implica falta de página: a tradução pode existir na tabela de páginas. Uma falta de página também pode ser resolvida sem disco."
                 }
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Diagnóstico no Windows",
+              "paragraphs": [
+                "No Gerenciador de Tarefas, observe memória disponível e comprometida; no Monitor de Recursos, correlacione falhas graves de página por segundo, processos, E/S e latência. Falha grave pode exigir leitura do arquivo de paginação ou de outro arquivo mapeado; não prova defeito na RAM. Uma leitura isolada não demonstra thrashing."
               ]
             }
           ]
@@ -265,7 +279,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 13 itens",
+      "label": "Questionário diário — 16 itens",
       "href": "questoes-ima-2027-01-02.html"
     }
   ]

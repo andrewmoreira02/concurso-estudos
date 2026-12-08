@@ -333,6 +333,30 @@
         "c": "Gerencia ReplicaSets; não é o mecanismo de acesso estável.",
         "d": "Captura estado de máquina/disco."
       }
+    },
+    {
+      "id": "ima-d29-ti-public-private-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d29-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "O órgão A utiliza uma oferta de nuvem aberta a vários clientes, com isolamento lógico. O órgão B contrata infraestrutura de nuvem destinada exclusivamente à sua organização, hospedada por terceiro. Como se classificam?",
+      "options": {
+        "a": "Privada e pública.",
+        "b": "Ambas privadas, pois há isolamento lógico.",
+        "c": "Ambas públicas, pois podem ser hospedadas por terceiro.",
+        "d": "Pública e privada, respectivamente.",
+        "e": "Híbrida e multicloud, necessariamente."
+      },
+      "correct": "d",
+      "explanation": "Nuvem pública é provisionada para uso aberto ao público em geral; a privada destina-se ao uso exclusivo de uma organização e pode ser operada ou hospedada por terceiro.",
+      "distractors": {
+        "a": "A classificação está invertida.",
+        "b": "Isolamento lógico entre clientes não torna a oferta privada.",
+        "c": "Hospedagem externa não impede nuvem privada.",
+        "e": "Não foi descrita integração de nuvens nem uso de múltiplos provedores."
+      }
     }
   ]
 }
