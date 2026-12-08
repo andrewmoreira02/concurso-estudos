@@ -3,11 +3,6 @@
 import {readdirSync} from "node:fs";
 import assert from "node:assert/strict";
 export const pendingEditorialSlugs = Object.freeze([
-  "ima-2027-01-07",
-  "ima-2027-01-08",
-  "ima-2027-01-09",
-  "ima-2027-01-11",
-  "ima-2027-01-12",
   "ima-2027-01-13",
   "ima-2027-01-14",
   "ima-2027-01-15",
