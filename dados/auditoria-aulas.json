@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:52:30Z",
+  "updated_at": "2026-12-08T02:53:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7508,18 +7508,6 @@
         "reserved_at": "2026-12-08T01:43:00Z",
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
-      },
-      "ima-2027-01-21": {
-        "execution_id": "audit-20261207-2352-g047-3e21",
-        "reserved_at": "2026-12-08T02:52:30Z",
-        "expires_at": "2026-12-08T04:52:30Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-2352-g047-3e21",
-        "reserved_at": "2026-12-08T02:52:30Z",
-        "expires_at": "2026-12-08T04:52:30Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -13815,119 +13803,187 @@
         "pending": "Testes e deploy da versão; aceite integrado de teoria, todas as questões e mobile por aula, sem incrementar contadores nesta etapa."
       },
       "ima-2027-01-21": {
-        "status": "correcao_isolada_integrada_aceite_pendente",
-        "execution_id": "audit-20261207-2347-a44-verificacao-3e21",
+        "status": "correcao_integrada_rastreabilidade_verificada_aceite_pendente",
+        "execution_id": "audit-20261207-2352-g047-3e21",
         "reference_head": "92998956cc94912e283a3de4acdd5b8d0f5f0bda",
         "prior_checkpoint": {
-          "status": "partial",
-          "execution_id": "audit-20261207-2332-4b92ec71",
-          "reference_head": "c9a3d1432abb1f9052260e94c2fb24dee2688294",
+          "status": "correcao_isolada_integrada_aceite_pendente",
+          "execution_id": "audit-20261207-2347-a44-verificacao-3e21",
+          "reference_head": "92998956cc94912e283a3de4acdd5b8d0f5f0bda",
           "prior_checkpoint": {
-            "status": "complementos_integrados_aguardando_ci_e_aceite",
+            "status": "partial",
             "execution_id": "audit-20261207-2332-4b92ec71",
-            "at": "2026-12-08T02:35:00Z",
-            "reference_head": "9fbd985085a538656d0a38144ee202a576408132",
-            "commits": [
-              "9ce420f55cb760d441600127b86a9875ebf91546"
-            ],
+            "reference_head": "c9a3d1432abb1f9052260e94c2fb24dee2688294",
             "prior_checkpoint": {
-              "status": "complementos_preparados_em_branch_aguardando_integracao",
-              "execution_id": "audit-44-20261207-2327-f8c9a2",
-              "at": "2026-12-08T02:29:10.803Z",
-              "reference_head": "2b5d1043000f87a28336093d1897df76449c45e5",
-              "candidate_branch": "audit/aula44-complementos-f8c9a2",
+              "status": "complementos_integrados_aguardando_ci_e_aceite",
+              "execution_id": "audit-20261207-2332-4b92ec71",
+              "at": "2026-12-08T02:35:00Z",
+              "reference_head": "9fbd985085a538656d0a38144ee202a576408132",
               "commits": [
                 "9ce420f55cb760d441600127b86a9875ebf91546"
               ],
               "prior_checkpoint": {
-                "status": "partial",
-                "execution_id": "audit-44-20261207-2247-3f7a",
-                "reference_head": "79a38eb770f6fb2ea52fbdb598f59f6ecbe1c4d8",
-                "verified": [
-                  "14 questões resolvidas; gabaritos A B C D E A B C D E A B D A conferidos.",
-                  "Questão 13: fonte FURB 2023 Q10 não corresponde ao enunciado; reclassificada como autoral, sem mudança de ID, resposta ou número.",
-                  "Teoria: regra de sinais com zero, saldo repartido e exemplo de dízima periódica/subtração decimal corrigidos.",
-                  "Renderers oficiais executados em JavaScript; reproduziram exatamente os HTMLs anteriores antes de gerar os novos."
-                ],
-                "pending": [
-                  "Adicionar avaliação efetiva de ordem/módulo, divisão por zero, comparação/multiplicação de frações, propriedades da potência e proporcionalidade inversa/aplicações de razões; coordenar global:integration para catálogo, agenda e matriz.",
-                  "Curadoria de questões FURB realmente correspondentes ao enunciado; não usar Q10 como fonte da questão 13.",
-                  "Confirmar CI 47966128070, 47966128005, 47966128156, deploy e mobile após complementação; não incrementar antes do aceite."
+                "status": "complementos_preparados_em_branch_aguardando_integracao",
+                "execution_id": "audit-44-20261207-2327-f8c9a2",
+                "at": "2026-12-08T02:29:10.803Z",
+                "reference_head": "2b5d1043000f87a28336093d1897df76449c45e5",
+                "candidate_branch": "audit/aula44-complementos-f8c9a2",
+                "commits": [
+                  "9ce420f55cb760d441600127b86a9875ebf91546"
                 ],
                 "prior_checkpoint": {
                   "status": "partial",
-                  "execution_id": "curriculum-gerais-20261207-1207-71ca",
-                  "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
-                  "updated_at": "2026-12-07T15:07:00Z",
-                  "expired_lease_reconciliation": {
-                    "lease": {
-                      "execution_id": "curriculum-gerais-20261207-1207-71ca",
-                      "reserved_at": "2026-12-07T19:32:00Z",
-                      "expires_at": "2026-12-07T21:32:00Z",
-                      "status": "reserved"
-                    },
-                    "at": "2026-12-08T00:57:00Z",
-                    "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
-                    "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+                  "execution_id": "audit-44-20261207-2247-3f7a",
+                  "reference_head": "79a38eb770f6fb2ea52fbdb598f59f6ecbe1c4d8",
+                  "verified": [
+                    "14 questões resolvidas; gabaritos A B C D E A B C D E A B D A conferidos.",
+                    "Questão 13: fonte FURB 2023 Q10 não corresponde ao enunciado; reclassificada como autoral, sem mudança de ID, resposta ou número.",
+                    "Teoria: regra de sinais com zero, saldo repartido e exemplo de dízima periódica/subtração decimal corrigidos.",
+                    "Renderers oficiais executados em JavaScript; reproduziram exatamente os HTMLs anteriores antes de gerar os novos."
+                  ],
+                  "pending": [
+                    "Adicionar avaliação efetiva de ordem/módulo, divisão por zero, comparação/multiplicação de frações, propriedades da potência e proporcionalidade inversa/aplicações de razões; coordenar global:integration para catálogo, agenda e matriz.",
+                    "Curadoria de questões FURB realmente correspondentes ao enunciado; não usar Q10 como fonte da questão 13.",
+                    "Confirmar CI 47966128070, 47966128005, 47966128156, deploy e mobile após complementação; não incrementar antes do aceite."
+                  ],
+                  "prior_checkpoint": {
+                    "status": "partial",
+                    "execution_id": "curriculum-gerais-20261207-1207-71ca",
+                    "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
+                    "updated_at": "2026-12-07T15:07:00Z",
+                    "expired_lease_reconciliation": {
+                      "lease": {
+                        "execution_id": "curriculum-gerais-20261207-1207-71ca",
+                        "reserved_at": "2026-12-07T19:32:00Z",
+                        "expires_at": "2026-12-07T21:32:00Z",
+                        "status": "reserved"
+                      },
+                      "at": "2026-12-08T00:57:00Z",
+                      "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
+                      "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+                    }
                   }
-                }
+                },
+                "verified": [
+                  "14 itens originais reabertos e preservados integralmente; 9 novos itens autorais com 4 justificativas individuais cada, total candidato 23.",
+                  "Quatro subseções complementadas com exemplos de ordem/módulo e divisão por zero, comparação/multiplicação de frações, tabela de propriedades de potência, proporcionalidade inversa e escala; cálculos conferidos.",
+                  "Validação estrutural local da lista de IDs, resposta e distratores efetuada no código de preparação. Portal FURB consultado: Errata 01 de 12/11/2026, sem nova errata listada; prova prevista 14/02/2027.",
+                  "Run 47966128096 concluído: 6 larguras e consolidar aprovados."
+                ],
+                "pending": [
+                  "Reserva global:integration alheia vigente; branch contém somente os dois JSONs candidatos, sem HTML regenerado, catálogo, agenda ou matriz. Não mesclar diretamente; CI da branch pode falhar por derivados ainda não sincronizados.",
+                  "Regenerar HTML pelos scripts oficiais, atualizar question_ids no catálogo, agenda, pesos e matriz G-048/G-049/G-050/G-051, validar com testes e deploy. Conferir versão vigente e curadoria de itens FURB sem atribuição indevida.",
+                  "Aceite semântico e visual final; contador continua 0."
+                ],
+                "next_action": "Reservar a aula e global:integration por CAS após liberação real; recuperar alterações dos dois JSONs no commit candidato, comparar com HEAD atual e integrar com os derivados oficiais; preservar 14 IDs antigos e os 9 novos; testar e confirmar publicação antes do aceite."
               },
+              "questions_before": 14,
+              "questions_after": 23,
+              "new_authoral": 9,
+              "count_before": 0,
+              "count_after": 0,
               "verified": [
-                "14 itens originais reabertos e preservados integralmente; 9 novos itens autorais com 4 justificativas individuais cada, total candidato 23.",
-                "Quatro subseções complementadas com exemplos de ordem/módulo e divisão por zero, comparação/multiplicação de frações, tabela de propriedades de potência, proporcionalidade inversa e escala; cálculos conferidos.",
-                "Validação estrutural local da lista de IDs, resposta e distratores efetuada no código de preparação. Portal FURB consultado: Errata 01 de 12/11/2026, sem nova errata listada; prova prevista 14/02/2027.",
-                "Run 47966128096 concluído: 6 larguras e consolidar aprovados."
+                "Geradores oficiais de teoria e questões executados como funções puras e reproduziram byte a byte os HTMLs anteriores.",
+                "Nove questões recuperadas sem alterar os 14 IDs anteriores; 4 subseções e 105 minutos preservados.",
+                "question_ids, agenda, catálogo e 9 novos vínculos de G-048 a G-051 sincronizados; orçamento curricular inalterado."
               ],
               "pending": [
-                "Reserva global:integration alheia vigente; branch contém somente os dois JSONs candidatos, sem HTML regenerado, catálogo, agenda ou matriz. Não mesclar diretamente; CI da branch pode falhar por derivados ainda não sincronizados.",
-                "Regenerar HTML pelos scripts oficiais, atualizar question_ids no catálogo, agenda, pesos e matriz G-048/G-049/G-050/G-051, validar com testes e deploy. Conferir versão vigente e curadoria de itens FURB sem atribuição indevida.",
-                "Aceite semântico e visual final; contador continua 0."
+                "Confirmar workflows no commit integrado, deploy, inspeção visual e aceite semântico de todo o material."
               ],
-              "next_action": "Reservar a aula e global:integration por CAS após liberação real; recuperar alterações dos dois JSONs no commit candidato, comparar com HEAD atual e integrar com os derivados oficiais; preservar 14 IDs antigos e os 9 novos; testar e confirmar publicação antes do aceite."
+              "next_action": "Conferir CI e deploy do commit de integração; validar semântica/visual e registrar aceite somente com evidências."
             },
-            "questions_before": 14,
-            "questions_after": 23,
-            "new_authoral": 9,
-            "count_before": 0,
-            "count_after": 0,
             "verified": [
-              "Geradores oficiais de teoria e questões executados como funções puras e reproduziram byte a byte os HTMLs anteriores.",
-              "Nove questões recuperadas sem alterar os 14 IDs anteriores; 4 subseções e 105 minutos preservados.",
-              "question_ids, agenda, catálogo e 9 novos vínculos de G-048 a G-051 sincronizados; orçamento curricular inalterado."
+              "Regra de sinais em soma de inteiros corrigida: maior módulo, não maior número; empate resulta zero.",
+              "23 itens conferidos, incluindo os 9 recuperados do candidato; sem alteração de respostas ou IDs.",
+              "Renderizadores oficiais reproduziram byte a byte os dois HTMLs anteriores e regeneraram ambos."
             ],
             "pending": [
-              "Confirmar workflows no commit integrado, deploy, inspeção visual e aceite semântico de todo o material."
+              "CI e deploy da revisão atual, validação visual e aceite semântico independente da matriz literal; curadoria FURB.",
+              "Conferir G-047: conversão decimal em fração coberta por questão existente em d44-1-2, vínculo cruzado ainda requer validação e reserva global."
             ],
-            "next_action": "Conferir CI e deploy do commit de integração; validar semântica/visual e registrar aceite somente com evidências."
+            "next_action": "Conferir workflows do commit desta revisão; conferir vínculo de todos os objetivos e aceitar apenas com evidência completa.",
+            "commits": [
+              "54efe9aab3b0fa855631939adea90f096a9052a7",
+              "c56903c8c864ab02a913a0356d455cee661c9c6d",
+              "6284c128f238196239ae124fbbc06d614f458d9d"
+            ],
+            "published_commit": "6284c128f238196239ae124fbbc06d614f458d9d",
+            "ci_observation": {
+              "passed": [
+                47973041374
+              ],
+              "pending": [
+                47973041419,
+                47973041307,
+                47973041383,
+                47973041338
+              ],
+              "scope": "push do commit indicado; não constitui aceite final"
+            },
+            "integration_ci": {
+              "commit": "54efe9aab3b0fa855631939adea90f096a9052a7",
+              "passed": [
+                47972136773,
+                47972136723,
+                47972136810,
+                47972136809
+              ],
+              "pending": [
+                47972136731,
+                47972136719
+              ]
+            }
           },
           "verified": [
-            "Regra de sinais em soma de inteiros corrigida: maior módulo, não maior número; empate resulta zero.",
-            "23 itens conferidos, incluindo os 9 recuperados do candidato; sem alteração de respostas ou IDs.",
-            "Renderizadores oficiais reproduziram byte a byte os dois HTMLs anteriores e regeneraram ambos."
+            "Candidato de nove itens já integrado por execução anterior; 23 IDs únicos e iguais ao candidato, sem recriação.",
+            "Revisão independente dos 23 gabaritos e 92 distratores: gabaritos defensáveis; corrigida justificativa C da questão 12 (12/27=4/9, não 2/3).",
+            "Adicionado exemplo resolvido de 0,375=3/8 em d44-1-2. Geradores oficiais reproduziram os dois HTMLs de origem byte a byte; regenerados com as correções; quatro IDs de leitura, 23 IDs de questões e orçamento de 105 min preservados.",
+            "G-047: questão 3 reconhece racional; questão 6 ima-d44-objetivo-6-v1 avalia diretamente conversão decimal→fração; vínculo cruzado necessário na matriz, sob reserva global."
           ],
           "pending": [
-            "CI e deploy da revisão atual, validação visual e aceite semântico independente da matriz literal; curadoria FURB.",
-            "Conferir G-047: conversão decimal em fração coberta por questão existente em d44-1-2, vínculo cruzado ainda requer validação e reserva global."
+            "Reservar global:integration quando liberado e complementar G-047 com questão 6 e referência d44-1-2, sem criar questão adicional; verificar G-047 a G-051 integralmente.",
+            "Conferir CI e deploy do commit corretivo/descendente; inspeção visual e testes de navegação/persistência; curadoria FURB e aceite semântico completo."
           ],
-          "next_action": "Conferir workflows do commit desta revisão; conferir vínculo de todos os objetivos e aceitar apenas com evidência completa.",
+          "next_action": "Retomar sem repetir os 23 itens ou a correção isolada; verificar CI/Pages, completar vínculo G-047 sob reserva global, validar inspeção visual e registrar aceite somente com evidências.",
           "commits": [
             "54efe9aab3b0fa855631939adea90f096a9052a7",
             "c56903c8c864ab02a913a0356d455cee661c9c6d",
-            "6284c128f238196239ae124fbbc06d614f458d9d"
+            "6284c128f238196239ae124fbbc06d614f458d9d",
+            "2ac3c16574883694394bd0b2a28733bf3ea6c5bb"
           ],
-          "published_commit": "6284c128f238196239ae124fbbc06d614f458d9d",
-          "ci_observation": {
-            "passed": [
-              47973041374
-            ],
-            "pending": [
-              47973041419,
-              47973041307,
-              47973041383,
-              47973041338
-            ],
-            "scope": "push do commit indicado; não constitui aceite final"
-          },
+          "published_commit": "2ac3c16574883694394bd0b2a28733bf3ea6c5bb",
+          "ci_observation": [
+            {
+              "id": 47973973910,
+              "name": "Validar geradores didáticos",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47973973805,
+              "name": "Verificar código no site publicado",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47973973914,
+              "name": "Aceite funcional integral dos questionários",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47973973782,
+              "name": "Validar navegação e leitura mobile",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47973973787,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
           "integration_ci": {
             "commit": "54efe9aab3b0fa855631939adea90f096a9052a7",
             "passed": [
@@ -13940,19 +13996,22 @@
               47972136731,
               47972136719
             ]
-          }
+          },
+          "at": "2026-12-08T02:49:00Z",
+          "count_before": 0,
+          "count_after": 0
         },
         "verified": [
           "Candidato de nove itens já integrado por execução anterior; 23 IDs únicos e iguais ao candidato, sem recriação.",
           "Revisão independente dos 23 gabaritos e 92 distratores: gabaritos defensáveis; corrigida justificativa C da questão 12 (12/27=4/9, não 2/3).",
           "Adicionado exemplo resolvido de 0,375=3/8 em d44-1-2. Geradores oficiais reproduziram os dois HTMLs de origem byte a byte; regenerados com as correções; quatro IDs de leitura, 23 IDs de questões e orçamento de 105 min preservados.",
-          "G-047: questão 3 reconhece racional; questão 6 ima-d44-objetivo-6-v1 avalia diretamente conversão decimal→fração; vínculo cruzado necessário na matriz, sob reserva global."
+          "G-047: questão 3 reconhece racional; questão 6 ima-d44-objetivo-6-v1 avalia diretamente conversão decimal→fração; vínculo cruzado necessário na matriz, sob reserva global.",
+          "Matriz no HEAD d8c835ff contém G-047 com questões 3 e 6 e referência cruzada d44-1-2, integrada por outra execução antes desta reserva; não foi duplicada. Os 24 vínculos dos objetivos G-047–G-051 foram confrontados com numeração, IDs e subseções do quiz e da aula; todos correspondem. A questão 6 tem exemplo correspondente na teoria."
         ],
         "pending": [
-          "Reservar global:integration quando liberado e complementar G-047 com questão 6 e referência d44-1-2, sem criar questão adicional; verificar G-047 a G-051 integralmente.",
-          "Conferir CI e deploy do commit corretivo/descendente; inspeção visual e testes de navegação/persistência; curadoria FURB e aceite semântico completo."
+          "Conferir CI e deploy do commit corretivo/descendente; inspeção visual e testes de navegação/persistência; curadoria FURB e aceite semântico integral."
         ],
-        "next_action": "Retomar sem repetir os 23 itens ou a correção isolada; verificar CI/Pages, completar vínculo G-047 sob reserva global, validar inspeção visual e registrar aceite somente com evidências.",
+        "next_action": "Não repetir complementação G-047 nem questões já integradas. Confirmar CI/Pages e aceite visual/semântico antes de incremento.",
         "commits": [
           "54efe9aab3b0fa855631939adea90f096a9052a7",
           "c56903c8c864ab02a913a0356d455cee661c9c6d",
@@ -14005,7 +14064,7 @@
             47972136719
           ]
         },
-        "at": "2026-12-08T02:49:00Z",
+        "at": "2026-12-08T02:53:00Z",
         "count_before": 0,
         "count_after": 0
       },
