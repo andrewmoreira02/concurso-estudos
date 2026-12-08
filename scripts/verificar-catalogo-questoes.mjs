@@ -39,5 +39,29 @@ for(const l of lessons){
  const marker='href="'+href+'">Questões ('+ids.length+')';
  if(!catalog.includes(marker))errors.push(l.id+': contagem/link do catálogo divergente');
 }
+
+const complementary=conf.adaptive_study.lessons.filter(l=>l.question_scope==='ima-complementar');
+const optional=conf.calendar.complementary_practice||[];
+const seen=new Set(lessons.flatMap(l=>l.question_ids||[]));
+for(const l of complementary){
+ const q=json('dados/questionarios/'+l.question_href.split('/').pop().replace(/\.html$/,'.json'));
+ const ids=q.questions.map(x=>x.id),href=l.question_href;
+ if(l.daily||q.exam!=='ima'||l.question_exam!=='ima')errors.push(l.id+': escopo complementar incorreto');
+ if(JSON.stringify(ids)!==JSON.stringify(l.question_ids))errors.push(l.id+': IDs divergentes');
+ for(const x of q.questions){
+  if(seen.has(x.id))errors.push(x.id+': ID repetido');seen.add(x.id);
+  if(!x.section_ids?.length||!x.objectives?.length)errors.push(x.id+': vínculo didático ausente');
+ }
+ const expected=l.sections_per_module.flatMap((n,i)=>Array.from({length:n},(_,j)=>l.section_prefix+'-'+(i+1)+'-'+(j+1)));
+ const mapped=new Set(q.questions.flatMap(x=>x.section_ids||[]));
+ const contextual=q.contextual_sections||{};
+ for(const section of expected)if(!mapped.has(section)&&!Object.hasOwn(contextual,section))errors.push(l.id+': subseção não mapeada '+section);
+ for(const section of mapped)if(!expected.includes(section))errors.push(l.id+': subseção inexistente '+section);
+ if(!existsSync(resolve(root,href))||!catalog.includes('href="'+href+'">Questões IMA ('+ids.length+')'))errors.push(l.id+': catálogo/HTML divergente');
+ if(!optional.some(x=>x.lesson_id===l.id&&x.href===href&&x.items===ids.length&&x.optional===true&&x.exam==='ima'))errors.push(l.id+': planejamento opcional divergente');
+ if(!read('planejamento.html').includes('href="'+href+'"'))errors.push(l.id+': link de planejamento ausente');
+ if(!read(l.url).includes(href.split('/').pop()))errors.push(l.id+': link de teoria ausente');
+}
+
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
 else console.log(lessons.length+' aulas IMA, '+total+' questões; catálogo e agenda coerentes (não certifica cobertura semântica).');

@@ -998,6 +998,48 @@
         "goal": "120 minutos para cada dia efetivamente disponível, com extensão opcional de até mais 120 min. Dias não confirmados; não marcar realização automática.",
         "optional_extension": "45 min TI (lacuna do edital) + 35 min Administração ou Ambiental + 25 min questões FURB + 15 min análise de erros realmente enviados. Total adicional 120 min."
       }
+    ],
+    "complementary_practice": [
+      {
+        "lesson_id": "portugues",
+        "title": "Português: interpretação, coesão e gramática",
+        "href": "aulas/questoes-complementar-portugues.html",
+        "items": 32,
+        "optional": true,
+        "exam": "ima"
+      },
+      {
+        "lesson_id": "engenharia",
+        "title": "Engenharia de Software e Qualidade",
+        "href": "aulas/questoes-complementar-engenharia.html",
+        "items": 47,
+        "optional": true,
+        "exam": "ima"
+      },
+      {
+        "lesson_id": "banco-dados",
+        "title": "Banco de Dados e SQL — Modelagem, Consultas e Transações",
+        "href": "aulas/questoes-complementar-banco-dados.html",
+        "items": 19,
+        "optional": true,
+        "exam": "ima"
+      },
+      {
+        "lesson_id": "seguranca",
+        "title": "Segurança de Aplicações e APIs — OWASP, OAuth e REST",
+        "href": "aulas/questoes-complementar-seguranca.html",
+        "items": 21,
+        "optional": true,
+        "exam": "ima"
+      },
+      {
+        "lesson_id": "algoritmos-oo",
+        "title": "Algoritmos, Estruturas de Dados e Orientação a Objetos",
+        "href": "aulas/questoes-complementar-algoritmos-oo.html",
+        "items": 18,
+        "optional": true,
+        "exam": "ima"
+      }
     ]
   },
   "review_policy": {
@@ -1045,7 +1087,60 @@
           "Sistemas operacionais, Docker e nuvem",
           "SOLID, GoF, Scrum e processo",
           "Mapa mental de bolso"
-        ]
+        ],
+        "question_href": "aulas/questoes-complementar-engenharia.html",
+        "question_ids": [
+          "ima-comp-eng-01-v1",
+          "ima-comp-eng-02-v1",
+          "ima-comp-eng-03-v1",
+          "ima-comp-eng-04-v1",
+          "ima-comp-eng-05-v1",
+          "ima-comp-eng-06-v1",
+          "ima-comp-eng-07-v1",
+          "ima-comp-eng-08-v1",
+          "ima-comp-eng-09-v1",
+          "ima-comp-eng-44-v1",
+          "ima-comp-eng-10-v1",
+          "ima-comp-eng-11-v1",
+          "ima-comp-eng-12-v1",
+          "ima-comp-eng-13-v1",
+          "ima-comp-eng-14-v1",
+          "ima-comp-eng-15-v1",
+          "ima-comp-eng-16-v1",
+          "ima-comp-eng-17-v1",
+          "ima-comp-eng-18-v1",
+          "ima-comp-eng-19-v1",
+          "ima-comp-eng-20-v1",
+          "ima-comp-eng-21-v1",
+          "ima-comp-eng-22-v1",
+          "ima-comp-eng-23-v1",
+          "ima-comp-eng-24-v1",
+          "ima-comp-eng-45-v1",
+          "ima-comp-eng-25-v1",
+          "ima-comp-eng-26-v1",
+          "ima-comp-eng-27-v1",
+          "ima-comp-eng-28-v1",
+          "ima-comp-eng-29-v1",
+          "ima-comp-eng-30-v1",
+          "ima-comp-eng-46-v1",
+          "ima-comp-eng-31-v1",
+          "ima-comp-eng-32-v1",
+          "ima-comp-eng-33-v1",
+          "ima-comp-eng-34-v1",
+          "ima-comp-eng-35-v1",
+          "ima-comp-eng-36-v1",
+          "ima-comp-eng-37-v1",
+          "ima-comp-eng-38-v1",
+          "ima-comp-eng-39-v1",
+          "ima-comp-eng-40-v1",
+          "ima-comp-eng-41-v1",
+          "ima-comp-eng-47-v1",
+          "ima-comp-eng-42-v1",
+          "ima-comp-eng-43-v1"
+        ],
+        "annulled_question_ids": [],
+        "question_scope": "ima-complementar",
+        "question_exam": "ima"
       },
       {
         "id": "portugues",
@@ -1072,7 +1167,45 @@
           "Sintaxe, funções de que/se, pontuação",
           "Gramática aplicada à prova",
           "Síntese integrada e estratégia de leitura"
-        ]
+        ],
+        "question_href": "aulas/questoes-complementar-portugues.html",
+        "question_ids": [
+          "ima-comp-pt-01-v1",
+          "ima-comp-pt-02-v1",
+          "ima-comp-pt-03-v1",
+          "ima-comp-pt-04-v1",
+          "ima-comp-pt-05-v1",
+          "ima-comp-pt-06-v1",
+          "ima-comp-pt-07-v1",
+          "ima-comp-pt-08-v1",
+          "ima-comp-pt-09-v1",
+          "ima-comp-pt-10-v1",
+          "ima-comp-pt-11-v1",
+          "ima-comp-pt-12-v1",
+          "ima-comp-pt-13-v1",
+          "ima-comp-pt-14-v1",
+          "ima-comp-pt-15-v1",
+          "ima-comp-pt-16-v1",
+          "ima-comp-pt-17-v1",
+          "ima-comp-pt-18-v1",
+          "ima-comp-pt-19-v1",
+          "ima-comp-pt-20-v1",
+          "ima-comp-pt-21-v1",
+          "ima-comp-pt-22-v1",
+          "ima-comp-pt-23-v1",
+          "ima-comp-pt-24-v1",
+          "ima-comp-pt-25-v1",
+          "ima-comp-pt-32-v1",
+          "ima-comp-pt-26-v1",
+          "ima-comp-pt-27-v1",
+          "ima-comp-pt-28-v1",
+          "ima-comp-pt-31-v1",
+          "ima-comp-pt-29-v1",
+          "ima-comp-pt-30-v1"
+        ],
+        "annulled_question_ids": [],
+        "question_scope": "ima-complementar",
+        "question_exam": "ima"
       },
       {
         "id": "rlm",
@@ -1129,7 +1262,32 @@
           "casan": "Conhecimentos Específicos (TI)",
           "ima": "Tecnologia da Informação"
         },
-        "status": "disponivel"
+        "status": "disponivel",
+        "question_href": "aulas/questoes-complementar-banco-dados.html",
+        "question_ids": [
+          "ima-comp-bd-01-v1",
+          "ima-comp-bd-02-v1",
+          "ima-comp-bd-18-v1",
+          "ima-comp-bd-03-v1",
+          "ima-comp-bd-04-v1",
+          "ima-comp-bd-05-v1",
+          "ima-comp-bd-06-v1",
+          "ima-comp-bd-07-v1",
+          "ima-comp-bd-08-v1",
+          "ima-comp-bd-09-v1",
+          "ima-comp-bd-10-v1",
+          "ima-comp-bd-11-v1",
+          "ima-comp-bd-12-v1",
+          "ima-comp-bd-13-v1",
+          "ima-comp-bd-14-v1",
+          "ima-comp-bd-19-v1",
+          "ima-comp-bd-15-v1",
+          "ima-comp-bd-16-v1",
+          "ima-comp-bd-17-v1"
+        ],
+        "annulled_question_ids": [],
+        "question_scope": "ima-complementar",
+        "question_exam": "ima"
       },
       {
         "id": "seguranca",
@@ -1150,7 +1308,34 @@
           "casan": "Conhecimentos Específicos (TI)",
           "ima": "Tecnologia da Informação"
         },
-        "status": "disponivel"
+        "status": "disponivel",
+        "question_href": "aulas/questoes-complementar-seguranca.html",
+        "question_ids": [
+          "ima-comp-seg-01-v1",
+          "ima-comp-seg-02-v1",
+          "ima-comp-seg-03-v1",
+          "ima-comp-seg-19-v1",
+          "ima-comp-seg-04-v1",
+          "ima-comp-seg-05-v1",
+          "ima-comp-seg-06-v1",
+          "ima-comp-seg-07-v1",
+          "ima-comp-seg-08-v1",
+          "ima-comp-seg-09-v1",
+          "ima-comp-seg-10-v1",
+          "ima-comp-seg-11-v1",
+          "ima-comp-seg-12-v1",
+          "ima-comp-seg-20-v1",
+          "ima-comp-seg-13-v1",
+          "ima-comp-seg-14-v1",
+          "ima-comp-seg-15-v1",
+          "ima-comp-seg-16-v1",
+          "ima-comp-seg-17-v1",
+          "ima-comp-seg-18-v1",
+          "ima-comp-seg-21-v1"
+        ],
+        "annulled_question_ids": [],
+        "question_scope": "ima-complementar",
+        "question_exam": "ima"
       },
       {
         "id": "algoritmos-oo",
@@ -1171,7 +1356,31 @@
           "casan": "Conhecimentos Específicos (TI)",
           "ima": "Tecnologia da Informação"
         },
-        "status": "disponivel"
+        "status": "disponivel",
+        "question_href": "aulas/questoes-complementar-algoritmos-oo.html",
+        "question_ids": [
+          "ima-comp-alg-01-v1",
+          "ima-comp-alg-02-v1",
+          "ima-comp-alg-17-v1",
+          "ima-comp-alg-03-v1",
+          "ima-comp-alg-04-v1",
+          "ima-comp-alg-05-v1",
+          "ima-comp-alg-06-v1",
+          "ima-comp-alg-07-v1",
+          "ima-comp-alg-08-v1",
+          "ima-comp-alg-09-v1",
+          "ima-comp-alg-10-v1",
+          "ima-comp-alg-11-v1",
+          "ima-comp-alg-12-v1",
+          "ima-comp-alg-18-v1",
+          "ima-comp-alg-13-v1",
+          "ima-comp-alg-14-v1",
+          "ima-comp-alg-15-v1",
+          "ima-comp-alg-16-v1"
+        ],
+        "annulled_question_ids": [],
+        "question_scope": "ima-complementar",
+        "question_exam": "ima"
       },
       {
         "id": "administracao-publica-ima",

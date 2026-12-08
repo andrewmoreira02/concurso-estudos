@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "id": "questoes-complementar-seguranca",
+  "title": "Questões complementares IMA — Segurança de Aplicações e APIs",
+  "exam": "ima",
+  "subject": "ti",
+  "topic": "Segurança de Aplicações e APIs",
+  "lesson_href": "aulas/seguranca.html",
+  "questions": [
+    {
+      "id": "ima-comp-seg-01-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-1"
+      ],
+      "objectives": [
+        "CIA"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um atacante lê dados sigilosos e altera registro, mantendo serviço disponível. Quais propriedades foram violadas?",
+      "options": {
+        "a": "Só autenticidade",
+        "b": "Só disponibilidade",
+        "c": "Confidencialidade e integridade",
+        "d": "Integridade e disponibilidade"
+      },
+      "correct": "c",
+      "explanation": "Leitura indevida afeta sigilo; alteração afeta integridade.",
+      "distractors": {
+        "a": "Não cobre as duas propriedades.",
+        "b": "Serviço segue disponível.",
+        "d": "Sigilo também foi violado."
+      }
+    },
+    {
+      "id": "ima-comp-seg-02-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-1"
+      ],
+      "objectives": [
+        "ameaças e confiança"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual atividade caracteriza modelagem de ameaças em endpoint web?",
+      "options": {
+        "a": "Confiar em toda entrada após TLS",
+        "b": "Dispensar análise após instalar firewall",
+        "c": "Executar só teste de latência",
+        "d": "Identificar ativos, fluxos, fronteiras, abusos e controles"
+      },
+      "correct": "d",
+      "explanation": "O modelo orienta controles e testes conforme ativos e caminhos de abuso.",
+      "distractors": {
+        "a": "TLS não torna entrada confiável.",
+        "b": "Firewall não elimina riscos de aplicação.",
+        "c": "Latência não modela ameaças."
+      }
+    },
+    {
+      "id": "ima-comp-seg-03-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-1"
+      ],
+      "objectives": [
+        "assinatura digital"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual propriedade assinatura assimétrica oferece diretamente com verificação correta e proteção da chave?",
+      "options": {
+        "a": "Sigilo automático",
+        "b": "Disponibilidade garantida",
+        "c": "Integridade e autenticidade, não sigilo",
+        "d": "Anonimato"
+      },
+      "correct": "c",
+      "explanation": "Chave privada assina, pública verifica; conteúdo pode permanecer legível.",
+      "distractors": {
+        "a": "Assinar não cifra a mensagem.",
+        "b": "Não garante disponibilidade.",
+        "d": "Associação à chave não implica anonimato."
+      }
+    },
+    {
+      "id": "ima-comp-seg-19-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-1"
+      ],
+      "objectives": [
+        "DSA e phishing"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação sobre assinatura DSA conforme FIPS 186-5 e defesa contra phishing está correta?",
+      "options": {
+        "a": "DSA protege contra toda fraude por e-mail.",
+        "b": "DSA não é aprovado para novas assinaturas nesse padrão; validar mensagens em canal independente reduz phishing.",
+        "c": "Verificar assinatura antiga DSA é sempre proibido pelo padrão.",
+        "d": "DSA cifra arquivos; clicar no link recebido confirma autenticidade."
+      },
+      "correct": "b",
+      "explanation": "FIPS 186-5 permite verificação legada de DSA, não geração nova; canal independente reduz fraude.",
+      "distractors": {
+        "a": "Assinatura não elimina engenharia social.",
+        "c": "A verificação de assinaturas legadas permanece prevista.",
+        "d": "DSA é assinatura, não cifra; link pode ser falso."
+      }
+    },
+    {
+      "id": "ima-comp-seg-04-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-2"
+      ],
+      "objectives": [
+        "SQLi e XSS"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Entrada vira parte do SQL no servidor e outra é exibida sem codificação em HTML. Qual par de defesas atua diretamente nos contextos?",
+      "options": {
+        "a": "CORS e índice",
+        "b": "Hash de senha e backup",
+        "c": "TLS e mudança de senha",
+        "d": "SQL parametrizado e codificação contextual de saída"
+      },
+      "correct": "d",
+      "explanation": "Parâmetros separam comandos de dados; codificação evita interpretação indevida de HTML/script.",
+      "distractors": {
+        "a": "Não impedem essas interpretações.",
+        "b": "Servem a outras finalidades.",
+        "c": "Não resolvem composição insegura."
+      }
+    },
+    {
+      "id": "ima-comp-seg-05-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-2"
+      ],
+      "objectives": [
+        "XSS armazenado"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Comentário persistido contém código que executa no navegador de outros usuários. Qual diagnóstico?",
+      "options": {
+        "a": "SQLi; criar índice",
+        "b": "XSS armazenado; codificar saída e sanitizar HTML permitido",
+        "c": "CSRF; usar apenas POST",
+        "d": "DDoS; aumentar banda"
+      },
+      "correct": "b",
+      "explanation": "Carga armazenada é interpretada como código no navegador.",
+      "distractors": {
+        "a": "Não há interpretação SQL descrita.",
+        "c": "CSRF induz requisição com credenciais.",
+        "d": "Não é ataque volumétrico."
+      }
+    },
+    {
+      "id": "ima-comp-seg-06-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-3"
+      ],
+      "objectives": [
+        "CSRF e cookies"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "API autentica por cookie e site externo induz alteração de endereço. Qual mitigação pertinente?",
+      "options": {
+        "a": "Liberar CORS para todas origens",
+        "b": "Apenas POST",
+        "c": "Token anti-CSRF validado e SameSite adequado, além de autorização",
+        "d": "Apenas HttpOnly"
+      },
+      "correct": "c",
+      "explanation": "Token verifica contexto; SameSite limita envio cross-site conforme política.",
+      "distractors": {
+        "a": "CORS permissivo não evita CSRF.",
+        "b": "POST pode ser induzido por formulário externo.",
+        "d": "HttpOnly não impede envio automático."
+      }
+    },
+    {
+      "id": "ima-comp-seg-07-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-1-3"
+      ],
+      "objectives": [
+        "atributos de cookie"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual relação entre atributo de cookie e finalidade está correta?",
+      "options": {
+        "a": "Secure restringe envio a contexto seguro; HttpOnly limita leitura por script; SameSite controla envio entre sites",
+        "b": "Todos são sinônimos de criptografia",
+        "c": "HttpOnly impede todo XSS; Secure concede autorização",
+        "d": "Secure cifra dados armazenados; HttpOnly impede CSRF sozinho"
+      },
+      "correct": "a",
+      "explanation": "Cada atributo possui política específica.",
+      "distractors": {
+        "b": "Não são mecanismos equivalentes de cifra.",
+        "c": "HttpOnly não impede execução de scripts.",
+        "d": "Nenhuma garantia corresponde aos atributos."
+      }
+    },
+    {
+      "id": "ima-comp-seg-08-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-2-1"
+      ],
+      "objectives": [
+        "BOLA e menor privilégio"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Técnico autenticado solicita GET /laudos/99 de outro proprietário. Qual verificação é decisiva?",
+      "options": {
+        "a": "Ocultar URL da documentação",
+        "b": "Formato numérico do ID",
+        "c": "Existência de sessão sem examinar objeto",
+        "d": "Permissão sobre o laudo 99 no servidor"
+      },
+      "correct": "d",
+      "explanation": "Autorização de objeto precisa ocorrer em cada acesso.",
+      "distractors": {
+        "a": "Ocultação não é controle.",
+        "b": "Formato não significa autorização.",
+        "c": "Login não implica acesso universal."
+      }
+    },
+    {
+      "id": "ima-comp-seg-09-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-2-2"
+      ],
+      "objectives": [
+        "OAuth e OIDC"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Aplicativo quer confirmar identidade e chamar API com escopo limitado. Qual combinação correta?",
+      "options": {
+        "a": "OIDC para identidade; OAuth access token para API",
+        "b": "ID token genérico para qualquer API",
+        "c": "PKCE substitui TLS",
+        "d": "Client Credentials para login do usuário final"
+      },
+      "correct": "a",
+      "explanation": "OIDC acrescenta identidade; OAuth delega acesso segundo audiência e escopo.",
+      "distractors": {
+        "b": "ID token destina-se ao cliente.",
+        "c": "PKCE não protege todo transporte.",
+        "d": "Client Credentials representa o cliente, não usuário final."
+      }
+    },
+    {
+      "id": "ima-comp-seg-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-2-2"
+      ],
+      "objectives": [
+        "PKCE S256"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Servidor recebe authorization code e code_verifier. Como verifica S256?",
+      "options": {
+        "a": "Compara verifier diretamente com access token",
+        "b": "Decifra challenge com senha",
+        "c": "Calcula BASE64URL(SHA-256(ASCII(verifier))) sem padding e compara com challenge",
+        "d": "Aceita qualquer verifier se código existir"
+      },
+      "correct": "c",
+      "explanation": "S256 vincula troca ao segredo original.",
+      "distractors": {
+        "a": "Token é emitido após verificação.",
+        "b": "Não se decripta o hash.",
+        "d": "Aceitação irrestrita anula proteção."
+      }
+    },
+    {
+      "id": "ima-comp-seg-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-2-3"
+      ],
+      "objectives": [
+        "audiência"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Access token JWT tem assinatura válida, mas aud indica outra API. Qual decisão?",
+      "options": {
+        "a": "Aceitar se payload Base64URL",
+        "b": "Rejeitar: integridade não substitui audiência e autorização",
+        "c": "Aceitar porque assinado",
+        "d": "Converter em JWE"
+      },
+      "correct": "b",
+      "explanation": "Token destinado a outro recurso não deve ser aceito.",
+      "distractors": {
+        "a": "Base64URL não autoriza.",
+        "c": "Assinatura é só uma etapa.",
+        "d": "Cifra não corrige audiência."
+      }
+    },
+    {
+      "id": "ima-comp-seg-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-2-3"
+      ],
+      "objectives": [
+        "JWS/JWE"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual distinção entre JWT protegido por JWS e por JWE compactos?",
+      "options": {
+        "a": "Ambos têm três e são sempre secretos",
+        "b": "JWE é mera Base64URL",
+        "c": "JWS tem cinco e exige cifra",
+        "d": "JWS tem três segmentos e não implica sigilo; JWE tem cinco e protege conteúdo por criptografia"
+      },
+      "correct": "d",
+      "explanation": "Estruturas e objetivos são distintos.",
+      "distractors": {
+        "a": "JWE compacto tem cinco.",
+        "b": "JWE usa criptografia.",
+        "c": "JWS compacto tem três."
+      }
+    },
+    {
+      "id": "ima-comp-seg-20-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-2-3"
+      ],
+      "objectives": [
+        "algoritmos permitidos e expiração"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Perfil de access token exige exp e permite apenas um algoritmo configurado; token chega sem exp e com alg inesperado. Qual ação?",
+      "options": {
+        "a": "Rejeitar antes da autorização.",
+        "b": "Confiar no algoritmo indicado pelo token.",
+        "c": "Aceitar se JSON for bem formado.",
+        "d": "Gerar nova expiração e aceitar."
+      },
+      "correct": "a",
+      "explanation": "Validação deve aplicar perfil e lista de algoritmos permitidos, sem confiar no cabeçalho recebido.",
+      "distractors": {
+        "b": "Algoritmo deve ser definido por política do verificador.",
+        "c": "JSON válido não é token autorizado.",
+        "d": "Inventar claim ausente não valida credencial."
+      }
+    },
+    {
+      "id": "ima-comp-seg-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-3-1"
+      ],
+      "objectives": [
+        "HTTP e idempotência"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Duas requisições DELETE idênticas retornam 204 e depois 404. Contradiz idempotência?",
+      "options": {
+        "a": "Não; efeito pretendido permanece ausência do recurso",
+        "b": "Sim; DELETE é não idempotente",
+        "c": "Sim; respostas devem ser iguais",
+        "d": "Não; DELETE é seguro no sentido HTTP"
+      },
+      "correct": "a",
+      "explanation": "Idempotência se refere ao efeito pretendido, não código de retorno.",
+      "distractors": {
+        "b": "DELETE é idempotente.",
+        "c": "Respostas podem variar.",
+        "d": "DELETE altera estado, logo não é seguro."
+      }
+    },
+    {
+      "id": "ima-comp-seg-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-3-1"
+      ],
+      "objectives": [
+        "códigos HTTP"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Sem credencial válida e com credencial válida porém sem privilégio, quais códigos usuais respectivamente?",
+      "options": {
+        "a": "500 e 201",
+        "b": "401 e 403",
+        "c": "200 e 404 sempre",
+        "d": "403 e 401"
+      },
+      "correct": "b",
+      "explanation": "401 indica necessidade de credencial válida; 403 indica recusa.",
+      "distractors": {
+        "a": "500 é falha e 201 criação.",
+        "c": "200 é sucesso; 404 pode ocultar recurso, mas não é regra geral.",
+        "d": "A ordem está invertida."
+      }
+    },
+    {
+      "id": "ima-comp-seg-15-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-3-2"
+      ],
+      "objectives": [
+        "CORS preflight"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Fetch exige preflight; servidor recusa origem no OPTIONS. O navegador:",
+      "options": {
+        "a": "Desabilita TLS",
+        "b": "Sempre envia e executa requisição efetiva",
+        "c": "Concede acesso administrativo",
+        "d": "Não envia requisição efetiva dependente desse preflight"
+      },
+      "correct": "d",
+      "explanation": "Falha no preflight impede operação efetiva dependente.",
+      "distractors": {
+        "a": "CORS não desabilita TLS.",
+        "b": "Isso pode acontecer sem preflight, não neste caso.",
+        "c": "CORS não concede identidade."
+      }
+    },
+    {
+      "id": "ima-comp-seg-16-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-3-2"
+      ],
+      "objectives": [
+        "CORS credenciado"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Para leitura autenticada por cookies de origem confiável, qual configuração?",
+      "options": {
+        "a": "Origem explícita autorizada e política de credenciais compatível; manter autorização no servidor",
+        "b": "CORS substitui autorização de objeto",
+        "c": "Wildcard * com credenciais sempre funciona",
+        "d": "Refletir qualquer Origin sem validar"
+      },
+      "correct": "a",
+      "explanation": "Wildcard é restringido com credenciais; autorização ainda é indispensável.",
+      "distractors": {
+        "b": "São controles distintos.",
+        "c": "Combinação wildcard com credenciais não é aceita.",
+        "d": "Reflexão arbitrária abre a política."
+      }
+    },
+    {
+      "id": "ima-comp-seg-17-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-3-3"
+      ],
+      "objectives": [
+        "SAST DAST SCA"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Esteira examina código sem executar, testa aplicação em execução e verifica bibliotecas vulneráveis. Qual sequência?",
+      "options": {
+        "a": "SAST, DAST, SCA",
+        "b": "SCA, SAST, DAST",
+        "c": "Todos são testes de carga",
+        "d": "DAST, SCA, SAST"
+      },
+      "correct": "a",
+      "explanation": "SAST é estático, DAST atua na execução, SCA examina componentes.",
+      "distractors": {
+        "b": "As funções estão trocadas.",
+        "c": "Segurança não é teste de carga.",
+        "d": "A ordem não corresponde às técnicas."
+      }
+    },
+    {
+      "id": "ima-comp-seg-18-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-3-3"
+      ],
+      "objectives": [
+        "segredos e logs"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Chave administrativa foi enviada ao Git público. Qual resposta adequada?",
+      "options": {
+        "a": "Só apagar arquivo no commit seguinte",
+        "b": "Revogar/rotacionar, investigar uso e armazenar segredo de modo controlado",
+        "c": "Registrar chave em logs",
+        "d": "Mover chave para JS do navegador"
+      },
+      "correct": "b",
+      "explanation": "Remover texto não invalida cópias; é preciso resposta e rotação.",
+      "distractors": {
+        "a": "Histórico preserva chave.",
+        "c": "Logs não devem expor segredos.",
+        "d": "Código cliente é acessível."
+      }
+    },
+    {
+      "id": "ima-comp-seg-21-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "seg-3-3"
+      ],
+      "objectives": [
+        "OWASP e controles complementares"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação distingue OWASP Top 10 Web, OWASP API Security Top 10 e ferramentas automatizadas?",
+      "options": {
+        "a": "DAST prova que nenhuma dependência tem CVE.",
+        "b": "São uma única norma que prova ausência de vulnerabilidades.",
+        "c": "São referências distintas de riscos; varreduras e testes complementam, mas não certificam segurança.",
+        "d": "SAST substitui autorização por objeto."
+      },
+      "correct": "c",
+      "explanation": "Listas orientam priorização e conscientização; segurança exige controles e testes diversos.",
+      "distractors": {
+        "a": "SCA examina dependências; DAST não prova ausência de CVEs.",
+        "b": "As listas são distintas e não certificam ausência de falhas.",
+        "d": "Autorização é controle funcional do servidor."
+      }
+    }
+  ],
+  "source_policy": "Itens autorais de recuperação focal; adaptações FURB verificadas permanecem nos questionários diários e bancos originais, sem duplicar IDs ou atribuir autoria à banca.",
+  "question_scope": "ima-complementar"
+}

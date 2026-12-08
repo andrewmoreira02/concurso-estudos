@@ -420,17 +420,18 @@ function openReview(task){
 /* Diagnóstico e simulado de leitura: usa apenas registros locais e o banco publicado. */
 let dailyPool=[],dailyFailures=0;
 async function loadDailyPool(){
- const daily=(config.adaptive_study?.lessons||[]).filter(l=>l.daily&&l.subjects?.ima);
+ const daily=(config.adaptive_study?.lessons||[]).filter(l=>l.subjects?.ima&&(l.daily||l.question_scope==='ima-complementar'));
  const results=await Promise.allSettled(daily.map(async l=>{
   const get=async url=>{const r=await fetch(root+url,{cache:'no-store'});if(!r.ok)throw Error(url);return r.json();};
-  const lesson=await get('dados/aulas-diarias/'+l.id+'.json');
-  const sections=(lesson.modules||[]).flatMap(m=>m.sections||[]).map(s=>s.id);
-  const paths=(lesson.questions||[]).map(q=>q.href).filter(h=>/^questoes-[a-z0-9-]+\.html$/.test(h));
+  const complementary=l.question_scope==='ima-complementar';
+  const lesson=complementary?null:await get('dados/aulas-diarias/'+l.id+'.json');
+  const sections=(lesson?.modules||[]).flatMap(m=>m.sections||[]).map(s=>s.id);
+  const paths=(complementary?[l.question_href.replace(/^aulas\//,'')]:(lesson.questions||[]).map(q=>q.href)).filter(h=>/^questoes-[a-z0-9-]+\.html$/.test(h));
   const data=await Promise.all(paths.map(h=>get('dados/questionarios/'+h.replace(/\.html$/,'.json'))));
   return data.flatMap(d=>d.exam==='ima'&&Array.isArray(d.questions)?d.questions.filter(q=>{
    const k=Object.keys(q.options||{}).sort().join('');
    return !q.annulled&&!(q.blocks||[]).length&&/^[a-zA-Z0-9_-]{1,60}$/.test(q.id||'')&&['abcd','abcde'].includes(k)&&k.includes(q.correct)&&typeof q.prompt==='string'&&typeof q.explanation==='string'&&['autoral','adaptada','real'].includes(q.kind)&&subjects[d.subject==='mixed'?q.subject:d.subject]&&(q.kind==='autoral'||(q.source?.bank&&/^https:\/\//.test(q.source.url||'')&&(q.kind!=='real'||/^https:\/\//.test(q.source.answer_key_url||''))));
-  }).map(q=>({...q,subject:d.subject==='mixed'?q.subject:d.subject,topic:d.topic,lesson:l.id,sections,href:'aulas/'+d.id+'.html',exams:['ima'],whyWrong:Object.entries(q.distractors||{}).map(([k,v])=>k.toUpperCase()+': '+v).join(' | '),generated:true})):[]);
+  }).map(q=>({...q,subject:d.subject==='mixed'?q.subject:d.subject,topic:d.topic,lesson:l.id,sections:complementary?(q.section_ids||[]):sections,complementary,theoryHref:l.url,href:'aulas/'+d.id+'.html',exams:['ima'],whyWrong:Object.entries(q.distractors||{}).map(([k,v])=>k.toUpperCase()+': '+v).join(' | '),generated:true})):[]);
  }));
  dailyFailures=results.filter(x=>x.status==='rejected').length;
  const byId=new Map();for(const x of results)if(x.status==='fulfilled')for(const q of x.value)if(!byId.has(q.id))byId.set(q.id,q);
@@ -464,7 +465,7 @@ function renderDiagnostic(){
  const list=el('ul');for(const t of ranked.slice(0,8))list.append(el('li',t.topic+' — '+t.errors+' erro(s) em '+t.valid+' respostas válidas; '+t.sessions+' sessão(ões).'));
  host.append(list);
  const repeat=[...attempts].filter(([id,a])=>a.errors>=2).sort((a,b)=>b[1].errors-a[1].errors);
- if(repeat.length){host.append(el('h3','Questões com erro repetido'));const ul=el('ul');for(const [id,a] of repeat.slice(0,8)){const q=byId.get(id);const li=el('li',(q?.topic||id)+' — '+a.errors+' erros em '+a.count+' envios registrados.');if(q){const link=el('a',' Rever questões do tema');link.href=q.href;li.append(' ',link);const theory=el('a',' Retomar teoria');theory.href='aulas/'+q.lesson+'.html';li.append(' · ',theory);}ul.append(li);}host.append(ul);}
+ if(repeat.length){host.append(el('h3','Questões com erro repetido'));const ul=el('ul');for(const [id,a] of repeat.slice(0,8)){const q=byId.get(id);const li=el('li',(q?.topic||id)+' — '+a.errors+' erros em '+a.count+' envios registrados.');if(q){const link=el('a',' Rever questões do tema');link.href=q.href;li.append(' ',link);const theory=el('a',' Retomar teoria');theory.href=q.theoryHref||'aulas/'+q.lesson+'.html';li.append(' · ',theory);}ul.append(li);}host.append(ul);}
 }
 function adaptiveSelection(pool,size,weights,evidence){
  const order=Object.keys(weights);const sum=Object.values(weights).reduce((a,b)=>a+b,0);if(!sum)return [];
@@ -491,7 +492,7 @@ function mountAdaptivePractice(){
   const b=el('button',label,'ui-btn');b.type='button';b.addEventListener('click',()=>{
    const labels={'Tecnologia da Informação':'ti','Conhecimentos Específicos (TI)':'ti','Português':'portugues','Raciocínio Lógico-Matemático':'rlm','Administração Pública':'adm','Legislação Ambiental':'legislacao'};
    const weights=Object.fromEntries((config.exams?.ima?.subjects||[]).filter(([k,n])=>labels[k]&&Number.isFinite(n)&&n>0).map(([k,n])=>[labels[k],n]));
-   const pool=dailyPool.filter(q=>all||dailyRead(q));
+   const pool=dailyPool.filter(q=>!q.complementary&&(all||dailyRead(q)));
    const items=adaptiveSelection(pool,10,weights,imaEvidence());stage.replaceChildren();
    if(!items.length){stage.append(el('p','Nenhuma questão elegível. Marque as subseções lidas ou escolha o diagnóstico de todo o banco diário.'));return;}
    stage.append(el('p',items.length+' de 10 questões disponíveis nesta seleção. '+(items.length<10?'Cotas incompletas: ainda faltam questões elegíveis em uma ou mais disciplinas. ':'')+(all?'Diagnóstico inclui assuntos ainda não lidos. ':'')+'Seleção não equivale a prova completa da banca.'));
