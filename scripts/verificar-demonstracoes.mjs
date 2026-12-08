@@ -71,7 +71,7 @@ try {
         const caixa=painel.getBoundingClientRect(),alvo=ativa.getBoundingClientRect();
         return alvo.top>=caixa.top-3&&alvo.bottom<=caixa.bottom+3;
       }), 'Linha ativa fora do painel: depurador '+numero+' etapa '+posicao);
-      if(posicao)await depurador.locator('[data-demo-action="previous"]').click();
+      if(posicao)await depurador.locator('[data-demo-action="previous"]').evaluate(botao=>{if(botao.disabled)throw Error('Anterior indisponível');botao.click();});
     }
     assert.equal(await depurador.locator('[data-demo-action="previous"]').isDisabled(),true);
   }

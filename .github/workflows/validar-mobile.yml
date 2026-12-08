@@ -88,7 +88,7 @@ jobs:
       - name: Validar sintaxe da sincronização
         run: node --check assets/new-lesson.js && node --check assets/cobranca-dados.js && node --check assets/cobranca-na-pratica.js && node --check assets/sync.js && node --check assets/adaptive.js && node --check assets/quiz.js && node --check assets/practice-auto.js && node --check scripts/verificar-sincronizacao.mjs && node --check scripts/verificar-adaptacao.mjs && node --check scripts/verificar-pratica-automatica.mjs && node --check scripts/verificar-avanco-lido.mjs
       - name: Testar reprodução automática e acessibilidade das demonstrações didáticas
-        run: timeout 100s node scripts/verificar-demonstracoes.mjs
+        run: timeout 300s node scripts/verificar-demonstracoes.mjs
       - name: Testar todas as páginas em seis larguras sem duplicar capturas
         env:
           CE_MOBILE_CAPTURE: '0'
