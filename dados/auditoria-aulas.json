@@ -7434,12 +7434,6 @@
         "reserved_at": "2026-12-07T19:32:00Z",
         "expires_at": "2026-12-07T21:32:00Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-functional-final-20261207-6df1",
-        "reserved_at": "2026-12-08T00:21:30.214Z",
-        "expires_at": "2026-12-08T00:41:30.214Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -10858,91 +10852,29 @@
         "pending": "Validar CI e aceite semântico integral sem incremento nesta etapa.",
         "updated_at": "2026-12-07T15:07:00Z"
       },
-      "global:links-ima-5-6": {
-        "execution_id": "audit-functional-links-20261207-f91b",
-        "at": "2026-12-08T00:08:44.349Z",
-        "status": "correcoes_integradas_aguardando_ci_deploy",
-        "pending": [
-          "Confirmar geradores, filtros multidisciplinares, crédito por grupo curricular, navegação/mobile e deploy da versão final; fechar #5/#6 apenas após aceite."
-        ],
-        "next_action": "Conferir resultados do commit com correções de vínculos e catálogo; não alterar contadores.",
-        "corrections": {
-          "TI-07": {
-            "removed": [
-              "aulas/seguranca.html#seg-1-2"
-            ],
-            "added": []
-          },
-          "TI-09": {
-            "removed": [
-              "aulas/seguranca.html#seg-1-2"
-            ],
-            "added": []
-          },
-          "TI-11": {
-            "removed": [
-              "aulas/seguranca.html#seg-3-1",
-              "aulas/seguranca.html#seg-3-2"
-            ],
-            "added": [
-              "aulas/seguranca.html#seg-1-1",
-              "aulas/seguranca.html#seg-3-3",
-              "aulas/seguranca.html#seg-1-2"
-            ]
-          },
-          "ADM-11": {
-            "removed": [
-              "aulas/seguranca.html#seg-3-1"
-            ],
-            "added": []
-          }
-        },
-        "reviewed_existing": [
-          "PT-04",
-          "PT-05",
-          "PT-07",
-          "ADM-06",
-          "RLM-01",
-          "RLM-09"
-        ],
-        "mixed_categories": [
-          [
-            "ima-2026-11-29",
-            [
-              "portugues",
-              "rlm"
-            ]
-          ],
-          [
-            "ima-2027-01-20",
-            [
-              "tecnologia",
-              "rlm",
-              "legislacao"
-            ]
-          ]
-        ]
-      },
-      "global:official-monitor-fallback": {
-        "execution_id": "audit-functional-sources-20261207-d83a",
-        "at": "2026-12-08T00:14:35.678Z",
-        "status": "implementado_aguardando_ci",
-        "pending": [
-          "Confirmar teste e consulta real do monitor alternativo; distinguir falha HTTP de ausência de publicação."
-        ],
-        "next_action": "Registrar resultados do CI e manter confirmação documental separada."
-      },
-      "global:sync-recovery": {
-        "execution_id": "audit-functional-sync-20261207-c415",
-        "at": "2026-12-08T00:19:56.473Z",
-        "status": "correcao_publicada_aguardando_ci",
+      "global:followup-regressions": {
+        "execution_id": "audit-functional-final-20261207-6df1",
+        "at": "2026-12-08T00:22:19.917Z",
+        "status": "aceites_dirigidos_e_deploy_aprovados_regressao_global_em_curso",
+        "validated_commit": "c50326fc8c850c63e3e083bb1aea16922087bfb6",
         "verified": [
-          "Gravações locais e metadados preparadas antes da aplicação; rollback em falha; confirmação de sincronização somente após persistência."
+          "Geradores e regressão de sincronização aprovados, Pages confirmado."
         ],
         "pending": [
-          "Validar regressão com dois navegadores e API simulada; confirmar Pages."
+          {
+            "run": 47952775339,
+            "name": "Validar navegação e leitura mobile"
+          },
+          {
+            "run": 47952775268,
+            "name": "Auditoria mobile"
+          },
+          {
+            "run": 47952775163,
+            "name": "Regressão IMA 32–34"
+          }
         ],
-        "next_action": "Consultar workflow Regressão local da sincronização privada e deploy; nenhum acesso ao backend real."
+        "next_action": "Conferir conclusões, corrigir falhas confirmadas se houver. Prosseguir pela issue #7 e 18 aulas com contador zero; auditoria pedagógica exige teoria, questões, exemplos e fontes, não apenas testes estruturais."
       }
     },
     "completed": {
@@ -17699,6 +17631,164 @@
             "documentation": "docs/AUDITORIA_MOBILE.md"
           }
         }
+      },
+      "global:links-ima-5-6": {
+        "execution_id": "audit-functional-final-20261207-6df1",
+        "at": "2026-12-08T00:22:19.917Z",
+        "prior_checkpoint": {
+          "execution_id": "audit-functional-links-20261207-f91b",
+          "at": "2026-12-08T00:08:44.349Z",
+          "status": "correcoes_integradas_aguardando_ci_deploy",
+          "pending": [
+            "Confirmar geradores, filtros multidisciplinares, crédito por grupo curricular, navegação/mobile e deploy da versão final; fechar #5/#6 apenas após aceite."
+          ],
+          "next_action": "Conferir resultados do commit com correções de vínculos e catálogo; não alterar contadores.",
+          "corrections": {
+            "TI-07": {
+              "removed": [
+                "aulas/seguranca.html#seg-1-2"
+              ],
+              "added": []
+            },
+            "TI-09": {
+              "removed": [
+                "aulas/seguranca.html#seg-1-2"
+              ],
+              "added": []
+            },
+            "TI-11": {
+              "removed": [
+                "aulas/seguranca.html#seg-3-1",
+                "aulas/seguranca.html#seg-3-2"
+              ],
+              "added": [
+                "aulas/seguranca.html#seg-1-1",
+                "aulas/seguranca.html#seg-3-3",
+                "aulas/seguranca.html#seg-1-2"
+              ]
+            },
+            "ADM-11": {
+              "removed": [
+                "aulas/seguranca.html#seg-3-1"
+              ],
+              "added": []
+            }
+          },
+          "reviewed_existing": [
+            "PT-04",
+            "PT-05",
+            "PT-07",
+            "ADM-06",
+            "RLM-01",
+            "RLM-09"
+          ],
+          "mixed_categories": [
+            [
+              "ima-2026-11-29",
+              [
+                "portugues",
+                "rlm"
+              ]
+            ],
+            [
+              "ima-2027-01-20",
+              [
+                "tecnologia",
+                "rlm",
+                "legislacao"
+              ]
+            ]
+          ]
+        },
+        "status": "aceite_vinculos_pontuais_concluido",
+        "commits": [
+          "6c23933abe0b9e19f473de901c8e94b85ab5cbd5",
+          "8e39cc59e3abf1bc41f25f3f48d4d7c0692d8fbb"
+        ],
+        "issues": [
+          5,
+          6
+        ],
+        "issue_state": "closed",
+        "tests": [
+          47951551542,
+          47951551405,
+          47951551727,
+          47951551621,
+          47951551781,
+          47951551683
+        ],
+        "deploy": 47951550346,
+        "links": 259,
+        "pages": 52,
+        "daily_lessons": 47,
+        "quiz_urls": 88,
+        "question_occurrences": 962,
+        "blocks": 318,
+        "viewport_checks": 1908,
+        "pending": [],
+        "lesson_counters_changed": false
+      },
+      "global:official-monitor-fallback": {
+        "execution_id": "audit-functional-final-20261207-6df1",
+        "at": "2026-12-08T00:22:19.917Z",
+        "prior_checkpoint": {
+          "execution_id": "audit-functional-sources-20261207-d83a",
+          "at": "2026-12-08T00:14:35.678Z",
+          "status": "implementado_aguardando_ci",
+          "pending": [
+            "Confirmar teste e consulta real do monitor alternativo; distinguir falha HTTP de ausência de publicação."
+          ],
+          "next_action": "Registrar resultados do CI e manter confirmação documental separada."
+        },
+        "status": "implementacao_e_regressao_concluidas_com_limites_de_fonte",
+        "validated_commit": "79aca4af1fcf820c9c2410dd1d5d57e5c8b542f1",
+        "tests": [
+          47951967836,
+          47951967803,
+          47951967737
+        ],
+        "deploy": 47951966525,
+        "verified": [
+          "Portal FURB e listagem pública AOCP consultados nesta sessão; comunicado AOCP confirma anúncio de gabarito preliminar e caderno CASAN edital 003/2026, não o conteúdo definitivo.",
+          "Teste do monitor alternativo aprovado; consulta real do runner inconclusiva (FURB timeout; padrão inequívoco CASAN ausente na resposta)."
+        ],
+        "remaining_scope": [
+          "Conferir documentos definitivos no portal oficial; não alterar edital a partir de anúncio."
+        ],
+        "pending": [],
+        "lesson_counters_changed": false
+      },
+      "global:sync-recovery": {
+        "execution_id": "audit-functional-final-20261207-6df1",
+        "at": "2026-12-08T00:22:19.917Z",
+        "prior_checkpoint": {
+          "execution_id": "audit-functional-sync-20261207-c415",
+          "at": "2026-12-08T00:19:56.473Z",
+          "status": "correcao_publicada_aguardando_ci",
+          "verified": [
+            "Gravações locais e metadados preparadas antes da aplicação; rollback em falha; confirmação de sincronização somente após persistência."
+          ],
+          "pending": [
+            "Validar regressão com dois navegadores e API simulada; confirmar Pages."
+          ],
+          "next_action": "Consultar workflow Regressão local da sincronização privada e deploy; nenhum acesso ao backend real."
+        },
+        "status": "regressao_dirigida_e_deploy_concluidos",
+        "validated_commit": "c50326fc8c850c63e3e083bb1aea16922087bfb6",
+        "tests": [
+          47952775330,
+          47952775595
+        ],
+        "deploy": 47952772637,
+        "verified": [
+          "31 requisições simuladas entre dois navegadores; falha tardia de armazenamento revertida; leitura, sessão anulada e revisão de cinco dias recuperadas na nova tentativa; base anterior preservada."
+        ],
+        "remaining_scope": [
+          "Backend e dispositivos reais não acessados; sem alteração de configuração ou credenciais."
+        ],
+        "pending": [],
+        "lesson_counters_changed": false
       }
     }
   }
