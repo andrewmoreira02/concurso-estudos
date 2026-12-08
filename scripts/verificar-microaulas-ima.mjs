@@ -13,11 +13,40 @@ const bank=JSON.parse(readFileSync('dados/questoes-ima-micro.json','utf8'));
 assert.equal(units.length,25);
 assert.equal(bank.questions.length,64);
 assert.equal(units.reduce((n,u)=>n+u.question_ids.length,0),78);
+// No modo publicado, comparar os recursos efetivamente usados com o checkout antes do E2E.
+const published=process.argv.includes('--published');
+const base='https://andrewmoreira02.github.io/concurso-estudos/';
+if(published){
+ const paths=['aulas/microaula-ima.html','aulas/questoes-micro-ima.html','aulas/algoritmos-oo.html',
+  'assets/ima-micro.js','assets/ima-micro-next.js','assets/practice-auto.js','assets/quiz.js','assets/cobranca-dados.js','assets/lesson-unified.js',
+  'assets/new-lesson.css','assets/lesson-unified.css','assets/practice-auto.css','assets/diagramas-mobile.css','assets/diagramas-mobile.js',
+  'dados/microaulas-ima.json','dados/questoes-ima-micro.json','dados/questoes.json','dados/questoes-reais.json','dados/questoes-adaptadas.json','dados/concursos.json'];
+ const expected=new Map(paths.map(path=>[path,readFileSync(path)]));
+ let failures=[];
+ for(let attempt=0;attempt<12;attempt++){
+  failures=(await Promise.all(paths.map(async path=>{
+   try{
+    const url=new URL(path,base);url.searchParams.set('qa',String(Date.now())+'-'+attempt);
+    const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+    if(!res.ok)return path+' HTTP '+res.status;
+    if(!Buffer.from(await res.arrayBuffer()).equals(expected.get(path)))return path+' diverge do checkout';
+    return null;
+   }catch(error){return path+': '+error.message;}
+  }))).filter(Boolean);
+  if(!failures.length)break;
+  console.log('Aguardando versão pública: '+failures.join('; '));
+  if(attempt<11)await new Promise(r=>setTimeout(r,10000));
+ }
+ assert.equal(failures.length,0,'Recursos públicos divergentes: '+failures.join('; '));
+ console.log('Recursos públicos idênticos ao checkout: '+paths.join(', '));
+}
 const browser=await chromium.launch({headless:true,executablePath:chrome,args:['--no-sandbox','--allow-file-access-from-files']});
 const context=await browser.newContext({viewport:{width:390,height:850},isMobile:true,hasTouch:true});
+// Teste público não envia dados sintéticos a serviços externos.
+if(published)await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
 const page=await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
-const file=(path)=>pathToFileURL(resolve(path)).href;
+const file=(path)=>published?new URL(path,base).href:pathToFileURL(resolve(path)).href;
 try{
  const first=units[0];
  await page.goto(file('aulas/microaula-ima.html')+'?u='+first.id,{waitUntil:'domcontentloaded'});
@@ -73,6 +102,7 @@ try{
  for(const invalidId of ['ti-bigo-08','fixture-questao-inexistente','fixture-questao-inelegivel']){
   const negative=await browser.newContext({viewport:{width:390,height:850},isMobile:true,hasTouch:true});
   try{
+   if(published)await negative.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
    await negative.addInitScript(id=>{const original=window.fetch.bind(window);window.fetch=async(input,init)=>{
     const response=await original(input,init),url=String(input instanceof Request?input.url:input);
     if(!response.ok)return response;
