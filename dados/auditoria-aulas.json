@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-reconcile-refs-20261208-1933-a92f",
-        "reserved_at": "2026-12-08T22:33:18.213Z",
-        "expires_at": "2026-12-09T00:33:18.213Z",
-        "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-reconcile-refs-20261208-1933-a92f",
-        "reserved_at": "2026-12-08T22:33:18.213Z",
-        "expires_at": "2026-12-09T00:33:18.213Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-reconcile-refs-20261208-1933-a92f",
-        "reserved_at": "2026-12-08T22:33:18.213Z",
-        "expires_at": "2026-12-09T00:33:18.213Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8809,7 +8791,7 @@
       "ima-2026-11-24": {
         "execution_id": "mel-debug-a01-20261208-1905-b9d2",
         "at": "2026-12-08T22:30:06.864Z",
-        "status": "implementado_aguardando_validacao",
+        "status": "validacao_falhou",
         "reference_head": "470e6608f4bde0672ee691e83a4026cf57df9802",
         "materials": [
           "ima-2026-11-24"
@@ -8830,56 +8812,79 @@
           "15 programas Python/Java executados com saídas esperadas no CI 48176030389 (log 147866155511); geradores 48176223846 e 48176769619 aprovados. Quiz funcional 48176030223 aprovado; revisão independente dos 32 enunciados/gabaritos, 31 válidos e um anulado, sem alterações de IDs ou progresso.",
           "Conferidos portal FURB 584, edital consolidado p.60 por captura, errata 01 de 12/11/2026 permanece a única errata listada. Estruturas Python, OO e SOLID são explícitos; busca e recursão são fundamentos.",
           "Regressões antigas de seletor e variável corrigidas (fe0c5af2); estrutura do gerador corrigida (5f80181); contraste AA corrigido (f808aff), matriz anterior 48175384233 aprovada. Não usar essa aprovação para o CSS/HTML posterior.",
-          "470e6608 amplia teste navegador de todas as etapas, verifica 15 depuradores no site e identidade dos assets JS/CSS, captura depuradores; compacta código em celular com rolagem vertical interna e destaque automático."
+          "470e6608 amplia teste navegador de todas as etapas, verifica 15 depuradores no site e identidade dos assets JS/CSS, captura depuradores; compacta código em celular com rolagem vertical interna e destaque automático.",
+          "Reconciliação documental: Pages 48176768928 cancelado, substituído por 48177086624 aprovado em descendente com arquivos públicos equivalentes. Gerador 48176769619 aprovado. Matriz 48176769673 falhou: 15 ocorrências scrollable-region-focusable em 320 px na Aula 01, consolidação falhou; job 147868769638. Corrigir foco acessível das regiões de código roláveis e reexecutar, sem reduzir asserts."
         ],
         "ci_observation": {
           "head": "470e6608f4bde0672ee691e83a4026cf57df9802",
+          "checked_at": "2026-12-08T22:34:33.358Z",
           "runs": [
             {
               "id": 48176769555,
               "name": "Verificar código no site publicado",
               "status": "in_progress",
-              "conclusion": null
+              "conclusion": null,
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769692,
               "name": "Regressão dirigida IMA 32–34",
               "status": "in_progress",
-              "conclusion": null
+              "conclusion": null,
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769673,
               "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "failure",
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769619,
               "name": "Validar geradores didáticos",
               "status": "completed",
-              "conclusion": "success"
+              "conclusion": "success",
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769628,
               "name": "Validar navegação e leitura mobile",
               "status": "in_progress",
-              "conclusion": null
+              "conclusion": null,
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176768928,
               "name": "pages build and deployment",
-              "status": "waiting",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "cancelled",
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
+            },
+            {
+              "id": 48177086624,
+              "name": "pages build and deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "2d8741f49c67fc0ed2e1d3e0b84bcf4dcff80894"
             }
-          ]
+          ],
+          "deploy_reconciliation": {
+            "original": 48176768928,
+            "original_conclusion": "cancelled",
+            "superseding": 48177086624,
+            "head_sha": "2d8741f49c67fc0ed2e1d3e0b84bcf4dcff80894",
+            "conclusion": "success",
+            "equivalence": "Diff 470e6608..2d8741f somente dados/auditoria-aulas.json e melhorias.md; build, deploy e report-build-status aprovados. Comparação pública HTML+JS+CSS continua requisito separado."
+          }
         },
         "pending": [
-          "Reconciliar TODOS os runs do commit de referência e de eventual HEAD que altere dependências. Confirmar conclusão dos jobs e passos, corrigir logs e reexecutar. 48176030365 falhou por HTML servido divergente do checkout; não tratar como aprovado. Verificar Pages 48176768928 e verificação publicada 48176769555, identidade HTML+JS+CSS e capturas.",
+          "Corrigir falha 48176769673 (320 px: 15 scrollable-region-focusable; consolidação failure), validar teclado e reexecutar testes afetados. Reconciliar 48176769555 (in_progress), 48176769692 (in_progress), 48176769628 (in_progress). Pages equivalente 48177086624 aprovado; confirmar identidade HTML+JS+CSS no site e capturas. 48176030365 permanece falha histórica por divergência do HTML.",
           "Inspecionar de fato as capturas dos 15 depuradores (perfil POCO F8 Pro e desktop), inclusive linha ativa, estado intermediário, controles, alterações, contraste, movimento reduzido, fallback e resultado final; acesso HTTP direto por web e container indisponível nesta sessão. Captura gerada não equivale a vista.",
           "Conferir fidelidade de cada estado intermediário (não somente saída real), auto-pausa fora da área visível e aba em segundo plano, e complementar visualização de conjunto/mapa/hash, diagramas de objetos e crescimento das complexidades quando pedagogicamente necessários. Avaliar experiência com código comprido em mobile. Corrigir o que não atender ao prompt.",
           "Completar aceite semântico atômico no recorte da aula, conferir origem/gabarito FURB Q26 adaptada conforme checkpoint anterior, justificativas/distratores e fontes; preservar contadores. Atualizar padrão/modelos se faltarem requisitos. Não avançar para Aula 02 até aceite integral."
         ],
-        "next_action": "Retomar EXCLUSIVAMENTE a Aula 01, sem recriar os 15 exemplos. Reconciliar CI e publicação, corrigir toda pendência e obter inspeção visual real e aceite semântico. Somente então registrar aceite e emitir prompt Aula 02.",
+        "next_action": "Corrigir foco de regiões de código roláveis da Aula 01, reconciliar CI/publicação e obter inspeção visual real e aceite semântico; só então Aula 02.",
         "count_before": 1,
         "count_after": 1,
         "questions": 32,
@@ -20012,7 +20017,7 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:lesson-editorial-cleanup": {
-        "status": "bloqueio_externo",
+        "status": "implementado_aguardando_validacao",
         "execution_id": "mel-editorial-42-46-20261208-bc27",
         "at": "2026-12-08T22:20:50.277Z",
         "reference_head": "f256e7d75afabb3857a19c14c795059a0b3bd816",
@@ -21252,58 +21257,68 @@
         "verified": [
           "Candidato em branch isolada, 13 arquivos: cinco fontes JSON, cinco HTMLs, cinco cartões no catálogo, cinco exceções removidas, padrões preventivos ampliados e testes adicionais. Transformação reversível exata de conteúdo textual; 20 IDs Lido preservados; sem alteração de questões, pesos ou contadores.",
           "Geradores e --check 48174062795: todos os passos efetivos aprovados; backup/migrações/planejamento 48174062874 aprovado. Primeiro commit: geradores 48173425438 e quizzes 48173425536 aprovados; navegação registrada abaixo. Sem deploy do candidato, pois não integrado à branch principal.",
-          "Matriz histórica: 23 capturas efetivamente vistas a 390 × 780 CSS, issue #2 comentário 7533044130; não é aceite visual POCO."
+          "Matriz histórica: 23 capturas efetivamente vistas a 390 × 780 CSS, issue #2 comentário 7533044130; não é aceite visual POCO.",
+          "Reconciliação: 6/6 workflows da branch candidata aprovados, inclusive ambos os jobs e passos de 48174062970. Reserva concorrente liberada; ainda não integrado à main, que mantém sete exceções. CI candidato não certifica dependências posteriores."
         ],
         "tests": [
           {
             "id": 48173425438,
             "name": "Validar geradores didáticos",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "success",
+            "head_sha": "7f96379ad458449b0043354b62da5c669fee90f5"
           },
           {
             "id": 48173425536,
             "name": "Aceite funcional integral dos questionários",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "success",
+            "head_sha": "7f96379ad458449b0043354b62da5c669fee90f5"
           },
           {
             "id": 48173425477,
             "name": "Validar navegação e leitura mobile",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "success",
+            "head_sha": "7f96379ad458449b0043354b62da5c669fee90f5"
           },
           {
             "id": 48174062970,
             "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "c199edc2c40c4d10878194564b363f583b56f6b8"
           },
           {
             "id": 48174062795,
             "name": "Validar geradores didáticos",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "success",
+            "head_sha": "c199edc2c40c4d10878194564b363f583b56f6b8"
           },
           {
             "id": 48174062874,
             "name": "Backup, migrações e planejamento no navegador",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "success",
+            "head_sha": "c199edc2c40c4d10878194564b363f583b56f6b8"
           }
         ],
-        "last_ci_check": "2026-12-08T22:20:50.277Z",
-        "blocker": {
+        "last_ci_check": "2026-12-08T22:34:33.358Z",
+        "pending": [
+          "Obter reservas dos cinco materiais e global:integration; reaplicar somente o diff do candidato c199edc sobre HEAD atualizado e preservar alterações concorrentes, incluindo depuradores da Aula 01; não repetir implementação.",
+          "Executar CI pertinente na versão integrada, corrigir falhas e confirmar Pages e HTMLs/catálogo servidos; registrar aceite técnico 42–46; depois limpar Aula 47 e revisão dirigida, legados, microaulas, modelos/geradores e ampliar proteção integral."
+        ],
+        "next_action": "Integrar candidato 42–46 com fencing e validação sobre HEAD atual; bloqueio anterior liberado. Não reimplementar.",
+        "previous_blocker": {
           "resource": "global:integration",
           "owner": "mel-debug-a01-20261208-1905-b9d2",
           "expires_at": "2026-12-09T00:08:08.279Z",
-          "reason": "Reserva válida concorrente da Aula 01; HEAD e5dedd1 implementou depurador e tem regressões de gerador/contraste sob correção, não invadir. Integrar somente após liberação legítima e nova reserva, revalidando dependências."
-        },
-        "pending": [
-          "Reconsultar workflows de navegação ainda não definitivos (se aplicável). Reaplicar apenas o diff do candidato c199edc sobre HEAD atualizado após obter reserva dos cinco materiais e global:integration, preservando mudanças concorrentes; não repetir as descrições.",
-          "Executar CI pertinente na versão integrada, corrigir falhas e confirmar Pages e HTMLs/catálogo servidos; registrar aceite técnico 42–46, remover cinco exceções em main. Continuar Aula 47, revisão dirigida, legados/microaulas/modelos/geradores, proteção preventiva integral."
-        ],
-        "next_action": "Reconciliar candidato e integração após liberação legítima, sem reimplementar lote ou reabrir 01–41; depois limpar Aula 47 e revisão dirigida."
+          "reason": "Reserva válida concorrente da Aula 01; HEAD e5dedd1 implementou depurador e tem regressões de gerador/contraste sob correção, não invadir. Integrar somente após liberação legítima e nova reserva, revalidando dependências.",
+          "resolved": true,
+          "observed_released_at": "2026-12-08T22:34:33.358Z",
+          "observed_head": "2d8741f49c67fc0ed2e1d3e0b84bcf4dcff80894"
+        }
       },
       "global:editorial-automation": {
         "execution_id": "mel-reconcile-20261208-1826-72c9",
@@ -21377,7 +21392,7 @@
       "global:automatic-didactic-examples": {
         "execution_id": "mel-debug-a01-20261208-1905-b9d2",
         "at": "2026-12-08T22:30:06.864Z",
-        "status": "implementado_aguardando_validacao",
+        "status": "validacao_falhou",
         "reference_head": "470e6608f4bde0672ee691e83a4026cf57df9802",
         "materials": [
           "ima-2026-11-24"
@@ -21398,56 +21413,79 @@
           "15 programas Python/Java executados com saídas esperadas no CI 48176030389 (log 147866155511); geradores 48176223846 e 48176769619 aprovados. Quiz funcional 48176030223 aprovado; revisão independente dos 32 enunciados/gabaritos, 31 válidos e um anulado, sem alterações de IDs ou progresso.",
           "Conferidos portal FURB 584, edital consolidado p.60 por captura, errata 01 de 12/11/2026 permanece a única errata listada. Estruturas Python, OO e SOLID são explícitos; busca e recursão são fundamentos.",
           "Regressões antigas de seletor e variável corrigidas (fe0c5af2); estrutura do gerador corrigida (5f80181); contraste AA corrigido (f808aff), matriz anterior 48175384233 aprovada. Não usar essa aprovação para o CSS/HTML posterior.",
-          "470e6608 amplia teste navegador de todas as etapas, verifica 15 depuradores no site e identidade dos assets JS/CSS, captura depuradores; compacta código em celular com rolagem vertical interna e destaque automático."
+          "470e6608 amplia teste navegador de todas as etapas, verifica 15 depuradores no site e identidade dos assets JS/CSS, captura depuradores; compacta código em celular com rolagem vertical interna e destaque automático.",
+          "Reconciliação documental: Pages 48176768928 cancelado, substituído por 48177086624 aprovado em descendente com arquivos públicos equivalentes. Gerador 48176769619 aprovado. Matriz 48176769673 falhou: 15 ocorrências scrollable-region-focusable em 320 px na Aula 01, consolidação falhou; job 147868769638. Corrigir foco acessível das regiões de código roláveis e reexecutar, sem reduzir asserts."
         ],
         "ci_observation": {
           "head": "470e6608f4bde0672ee691e83a4026cf57df9802",
+          "checked_at": "2026-12-08T22:34:33.358Z",
           "runs": [
             {
               "id": 48176769555,
               "name": "Verificar código no site publicado",
               "status": "in_progress",
-              "conclusion": null
+              "conclusion": null,
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769692,
               "name": "Regressão dirigida IMA 32–34",
               "status": "in_progress",
-              "conclusion": null
+              "conclusion": null,
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769673,
               "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "failure",
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769619,
               "name": "Validar geradores didáticos",
               "status": "completed",
-              "conclusion": "success"
+              "conclusion": "success",
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176769628,
               "name": "Validar navegação e leitura mobile",
               "status": "in_progress",
-              "conclusion": null
+              "conclusion": null,
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
             },
             {
               "id": 48176768928,
               "name": "pages build and deployment",
-              "status": "waiting",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "cancelled",
+              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802"
+            },
+            {
+              "id": 48177086624,
+              "name": "pages build and deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "2d8741f49c67fc0ed2e1d3e0b84bcf4dcff80894"
             }
-          ]
+          ],
+          "deploy_reconciliation": {
+            "original": 48176768928,
+            "original_conclusion": "cancelled",
+            "superseding": 48177086624,
+            "head_sha": "2d8741f49c67fc0ed2e1d3e0b84bcf4dcff80894",
+            "conclusion": "success",
+            "equivalence": "Diff 470e6608..2d8741f somente dados/auditoria-aulas.json e melhorias.md; build, deploy e report-build-status aprovados. Comparação pública HTML+JS+CSS continua requisito separado."
+          }
         },
         "pending": [
-          "Reconciliar TODOS os runs do commit de referência e de eventual HEAD que altere dependências. Confirmar conclusão dos jobs e passos, corrigir logs e reexecutar. 48176030365 falhou por HTML servido divergente do checkout; não tratar como aprovado. Verificar Pages 48176768928 e verificação publicada 48176769555, identidade HTML+JS+CSS e capturas.",
+          "Corrigir falha 48176769673 (320 px: 15 scrollable-region-focusable; consolidação failure), validar teclado e reexecutar testes afetados. Reconciliar 48176769555 (in_progress), 48176769692 (in_progress), 48176769628 (in_progress). Pages equivalente 48177086624 aprovado; confirmar identidade HTML+JS+CSS no site e capturas. 48176030365 permanece falha histórica por divergência do HTML.",
           "Inspecionar de fato as capturas dos 15 depuradores (perfil POCO F8 Pro e desktop), inclusive linha ativa, estado intermediário, controles, alterações, contraste, movimento reduzido, fallback e resultado final; acesso HTTP direto por web e container indisponível nesta sessão. Captura gerada não equivale a vista.",
           "Conferir fidelidade de cada estado intermediário (não somente saída real), auto-pausa fora da área visível e aba em segundo plano, e complementar visualização de conjunto/mapa/hash, diagramas de objetos e crescimento das complexidades quando pedagogicamente necessários. Avaliar experiência com código comprido em mobile. Corrigir o que não atender ao prompt.",
           "Completar aceite semântico atômico no recorte da aula, conferir origem/gabarito FURB Q26 adaptada conforme checkpoint anterior, justificativas/distratores e fontes; preservar contadores. Atualizar padrão/modelos se faltarem requisitos. Não avançar para Aula 02 até aceite integral."
         ],
-        "next_action": "Retomar EXCLUSIVAMENTE a Aula 01, sem recriar os 15 exemplos. Reconciliar CI e publicação, corrigir toda pendência e obter inspeção visual real e aceite semântico. Somente então registrar aceite e emitir prompt Aula 02.",
+        "next_action": "Corrigir foco de regiões de código roláveis da Aula 01, reconciliar CI/publicação e obter inspeção visual real e aceite semântico; só então Aula 02.",
         "prior_checkpoint": {
           "execution_id": "mel-exemplos-20261208-1850-8f23",
           "at": "2026-12-08T22:00:29.571Z",
