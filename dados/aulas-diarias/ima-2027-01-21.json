@@ -25,12 +25,12 @@
               "type": "text",
               "paragraphs": [
                 "Inteiros incluem negativos, zero e positivos; racionais são números representáveis por a/b, b≠0, inclusive decimais finitos e dízimas periódicas. Na reta −7 fica à esquerda de −3. Para somar sinais iguais, some módulos mantendo o sinal; sinais diferentes, subtraia módulos e conserve o sinal do maior. Subtrair equivale a somar o oposto.",
-                "Multiplicação e divisão: sinais iguais dão positivo, diferentes negativo. Divisão por zero não existe. Resolva parênteses, potências, multiplicações/divisões da esquerda para a direita, depois somas/subtrações. Em decimais alinhe vírgulas para somar; multiplique como inteiros contando casas; na divisão desloque a vírgula nos dois termos igualmente."
+                "Multiplicação e divisão: entre números não nulos, sinais iguais dão positivo e diferentes dão negativo. O produto por zero é zero; 0/b=0 se b≠0. Divisão por zero não é definida. Resolva parênteses, potências, multiplicações/divisões da esquerda para a direita, depois somas/subtrações. Em decimais alinhe vírgulas para somar; multiplique como inteiros contando casas; na divisão desloque a vírgula nos dois termos igualmente."
               ]
             },
             {
               "type": "example",
-              "situation": "Saldo −18 recebe 25, paga 12 e é dividido por 5.",
+              "situation": "Um saldo inicial de −18 unidades recebe 25, paga 12 e é repartido igualmente por cinco centros de custo.",
               "steps": [
                 "−18+25−12=−5.",
                 "−5/5=−1."
@@ -47,6 +47,16 @@
               "paragraphs": [
                 "ℤ contém …, −2, −1, 0, 1, 2, … . ℚ contém toda razão a/b com a e b inteiros e b diferente de zero. Todo inteiro é racional, pois n=n/1; todo decimal finito ou periódico é racional. √2 e π são irracionais. A ordem na reta numérica não é a mesma ordem de módulos: −8 é menor que −3, embora |−8|>|−3|."
               ]
+            },
+            {
+              "type": "example",
+              "situation": "Converta 0,272727… em fração e calcule 4,35 − 0,7.",
+              "steps": [
+                "Se x=0,272727…, então 100x=27,272727… .",
+                "Subtraindo x, 99x=27; logo x=27/99=3/11.",
+                "Alinhe as casas decimais: 4,35 − 0,70 = 3,65."
+              ],
+              "conclusion": "A dízima é racional e a diferença decimal vale 3,65."
             }
           ]
         },
