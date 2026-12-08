@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T23:00:26.895Z",
+  "updated_at": "2026-12-08T23:01:08.752Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-a01-published-20261208-2000-6a8e",
-        "reserved_at": "2026-12-08T23:00:26.895Z",
-        "expires_at": "2026-12-09T01:00:26.895Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-a01-published-20261208-2000-6a8e",
-        "reserved_at": "2026-12-08T23:00:26.895Z",
-        "expires_at": "2026-12-09T01:00:26.895Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-a01-published-20261208-2000-6a8e",
-        "reserved_at": "2026-12-08T23:00:26.895Z",
-        "expires_at": "2026-12-09T01:00:26.895Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -9387,6 +9369,25 @@
             },
             "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
           }
+        },
+        "followup_publicado_compacto_20261208": {
+          "execution_id": "mel-a01-published-20261208-2000-6a8e",
+          "at": "2026-12-08T23:01:08.752Z",
+          "status": "integrado_aguardando_ci",
+          "reference_head": "713c2d76506f03eef01eff04441624258bf3acf4",
+          "verified": [
+            "Runs 48181526108 e 48181319596 falharam no locator da primeira palavra-chave em verificar-codigo-publicado.mjs:26: elemento def presente, mas oculto intencionalmente no modo compacto mobile. Causa comprovada nos logs jobs 147885450653/147884730020.",
+            "Teste passa a exigir linha ativa visível, modo compacto com uma linha, expansão pelo botão acessível, palavra-chave visível e retorno ao modo compacto; mantém demais asserts, comparação pública e capturas."
+          ],
+          "tests_previous": [
+            48181526108,
+            48181319596
+          ],
+          "pending": [
+            "Reconciliar workflow publicado do commit integrador e teste navegação mais recente; se falhar, corrigir causas comprovadas. A correção do relógio/IntersectionObserver já está integrada por outro agente, validar em vez de repetir.",
+            "Completar critérios restantes A01, inspeção visual e semântica, sem avançar A02."
+          ],
+          "next_action": "Verificar os runs do commit que introduz este checkpoint, analisar logs restantes e completar aceite A01."
         }
       },
       "ima-2026-11-25": {

@@ -23,8 +23,21 @@ try{
     await page.goto('about:blank');
     const response=await page.goto(url.replace('#', '&tentativa='+attempt+'-'+Date.now()+'#'),{waitUntil:'domcontentloaded',timeout:20000});
     assert(response?.ok(),'HTTP '+response?.status());
-    await page.locator('#d24-1-1 pre code[data-ce-syntax="python"] .ce-syntax-keyword').first().waitFor({timeout:5000});
-    await page.locator('.ce-debug-code-line.ce-debug-active').first().waitFor({timeout:5000});
+    const firstDebugger=page.locator('#d24-1-1 [data-ce-debugger]').first();
+    const firstCode=firstDebugger.locator(':scope > pre > code');
+    const keyword=firstCode.locator('.ce-syntax-keyword').first();
+    await firstDebugger.locator('.ce-debug-code-line.ce-debug-active').waitFor({timeout:5000});
+    // O modo compacto deve mostrar a linha ativa, não necessariamente a primeira palavra-chave.
+    // Expandir como o estudante faria e manter a exigência de palavra-chave visível.
+    const toggle=firstDebugger.locator('[data-demo-code-toggle]');
+    if(width<=600){
+      await toggle.waitFor({state:'visible',timeout:5000});
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false','Modo compacto inicial');
+      assert.equal(await firstCode.locator('.ce-debug-code-line:visible').count(),1,'Somente linha ativa no modo compacto');
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-expanded'),'true','Código completo expandido');
+    }
+    await keyword.waitFor({state:'visible',timeout:5000});
     assert.equal(await page.locator('[data-ce-debugger]').count(),15,'Quantidade de depuradores no site');
     assert.equal(await page.locator('link[href*="demonstracoes.css"]').getAttribute('href'),'../assets/demonstracoes.css?v='+demoAssetVersion('css'));
     assert.equal(await page.locator('script[src*="demonstracoes.js"]').getAttribute('src'),'../assets/demonstracoes.js?v='+demoAssetVersion('js'));
@@ -40,6 +53,11 @@ try{
     assert(result.css.endsWith('?v='+lessonAssetVersion('css')), 'CSS publicado ainda não corresponde: '+result.css);
     assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
     await page.locator('#d24-1-1 [data-ce-debugger] > pre:has(> code)').first().screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
+    if(width<=600){
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false','Retorno ao modo compacto');
+      assert.equal(await firstCode.locator('.ce-debug-code-line:visible').count(),1,'Retorno mantém linha ativa');
+    }
     const demos=page.locator('[data-ce-debugger]');
     for(let indice=0;indice<await demos.count();indice++){
       const demo=demos.nth(indice);
