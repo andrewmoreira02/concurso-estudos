@@ -26,7 +26,7 @@
       "distractors": {
         "b": "900 usa apenas dois algarismos (3²×10²).",
         "c": "6000 exige letras distintas (3×2×10³), contra a repetição permitida.",
-        "d": "7200 = 10×9×8×10; não corresponde às duas posições de letras e três de algarismos. Mesmo se os dígitos fossem distintos, seriam 3²×10×9×8 = 6480.",
+        "d": "7200 não resulta das cinco posições: há 3² escolhas de letras e 10³ escolhas de algarismos, totalizando 9000.",
         "e": "3000 usa somente uma letra (3×10³)."
       }
     },
@@ -48,9 +48,9 @@
       "correct": "b",
       "explanation": "Unidade 0: dezena 1,2,3 (3 casos). Unidade 2: dezena 1 ou 3 (2 casos). Total 5.",
       "distractors": {
-        "a": "6 inclui um caso proibido, como 02 ou 22.",
+        "a": "Os números permitidos são 10, 20, 30, 12 e 32; um sexto exigiria violar a condição.",
         "c": "8=4×2 inclui zero inicial ou repetição.",
-        "d": "4 elimina um número permitido.",
+        "d": "Há cinco números válidos: 10, 20, 30, 12 e 32; quatro omite um deles.",
         "e": "9 é o total de números distintos de dois algarismos, sem exigir paridade."
       }
     },

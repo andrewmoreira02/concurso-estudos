@@ -38,7 +38,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "O zero pode iniciar um código, mas não um número de dois ou mais algarismos. Se as opções variam por caso, separe os casos e some."
             },
             {
               "type": "concept",
@@ -46,6 +46,15 @@
               "paragraphs": [
                 "Some casos disjuntos (escolher ônibus ou trem); multiplique etapas sucessivas (escolher ônibus e horário). Se restrições variam por caso, separe: números pares de dois algarismos distintos de {0,1,2,3} terminados em 0 têm 3 opções de dezena; terminados em 2 têm 2. Total 3+2=5."
               ]
+            },
+            {
+              "type": "example",
+              "situation": "Escolha um transporte: 3 horários de ônibus ou 2 de trem. Depois escolha uma de 4 formas de pagamento, disponíveis em todos os horários.",
+              "steps": [
+                "As alternativas ônibus e trem são disjuntas: 3+2=5 horários.",
+                "Cada horário admite quatro formas de pagamento: 5×4=20."
+              ],
+              "conclusion": "A regra aditiva une casos disjuntos; a multiplicativa combina etapas."
             }
           ]
         },
@@ -76,7 +85,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "Em comissão sem cargos, a ordem não cria nova comissão. Divida as ordenações equivalentes por p!; em cargos distintos não faça essa divisão."
             },
             {
               "type": "table",
@@ -153,7 +162,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "Eventos incompatíveis de probabilidades positivas não são independentes. Na união, subtraia a interseção para evitar contagem dupla."
             },
             {
               "type": "concept",
@@ -190,7 +199,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "Em sorteios sem reposição, a composição muda após cada retirada. Em P(A|B), o denominador é P(B), que deve ser positivo."
             },
             {
               "type": "table",
