@@ -754,3 +754,9 @@ O estado parcial anterior está superado pela seção final de [CURADORIA_CASAN_
 
 - Sete workflows do commit `f890a125bd0b99a1948229251f713487814036f1` concluídos com sucesso, inclusive seis larguras e consolidação, navegação, quizzes, publicação e comparação publicada. Aceite técnico editorial de 31/48 materiais, sem inspeção visual individual ou incremento pedagógico. Restam 17 exceções. Próximo lote 32–36.
 - Automação horária: execução agendada para 15h50, iniciada 16h19 BRT; relatório confirma consultas ao GitHub e HEAD `8f3b8a7670e8e38e25a957e15c569d590c3097a0`, sem commits corretivos nem aceites. Monitoramento retomado, manutenção autônoma ainda pendente.
+
+
+## Limpeza editorial 32–36 e automação — 08/12/2026
+
+- Implementação `ca3b47a122eb670c98cd2069018ebd2ee8bdc3d6`: cinco descrições temáticas em JSON, HTML e catálogo; 20 subseções preservadas, exceções 17 → 12, sem incremento pedagógico. Gerador/--check, backup/planejamento e deploy Pages aprovados; demais resultados registrados no checkpoint: 48150914406 Validar navegação e leitura mobile: in_progress; 48150914411 Backup, migrações e planejamento no navegador: success; 48150914349 Auditoria mobile - conteudo completo sem rolagem lateral: in_progress; 48150914350 Validar geradores didáticos: success; 48150914242 pages build and deployment: success; 48150914334 Aceite funcional integral dos questionários: in_progress; 48150914543 Regressão dirigida IMA 32–34: in_progress; 48150914408 Verificar código no site publicado: in_progress. Não repetir implementação, concluir comparação publicada e validações remanescentes.
+- Disparo agendado de 16h26 BRT: novamente sem consulta efetiva, commits ou aceites; instruções da automação existente atualizadas para entregar a menor correção editorial viável antes de consultas secundárias, com reserva e CI, frequência preservada. Autonomia ainda não comprovada. Sem nova automação ou alteração de dados privados.
