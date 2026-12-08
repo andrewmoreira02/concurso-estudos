@@ -165,6 +165,126 @@
         "e": "Média não resolve chaves."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d19-ti-bi-analytics-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d19-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um painel acompanha indicadores mensais e uma análise investiga fatores associados a atrasos, comparando cenários. Qual relação é adequada?",
+      "options": {
+        "a": "BI é apenas OLTP; Analytics apenas armazenamento.",
+        "b": "Analytics elimina necessidade de qualidade.",
+        "c": "BI exige necessariamente Qlik Sense.",
+        "d": "BI apoia acompanhamento e decisão; Analytics explora padrões e hipóteses, podendo complementar BI.",
+        "e": "Analytics é sinônimo de backup."
+      },
+      "correct": "d",
+      "explanation": "Ambos usam dados para decisão; as fronteiras variam e não são exclusivas.",
+      "distractors": {
+        "a": "Ambos tratam análise e decisão.",
+        "b": "Qualidade continua essencial.",
+        "c": "Há diversas ferramentas.",
+        "e": "São responsabilidades diferentes."
+      }
+    },
+    {
+      "id": "ima-d19-ti-star-snowflake-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d19-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um modelo tem fato ligado diretamente a Município, Data e Situação. Outro normaliza Município em Município e Região ligados entre si. Qual classificação?",
+      "options": {
+        "a": "Snowflake no primeiro e estrela no segundo.",
+        "b": "Ambos são necessariamente OLTP normalizado.",
+        "c": "Snowflake exige produto de banco com esse nome.",
+        "d": "Estrela elimina toda redundância nas dimensões.",
+        "e": "Estrela no primeiro; snowflake no segundo."
+      },
+      "correct": "e",
+      "explanation": "Snowflake normaliza hierarquias dimensionais; estrela tende a dimensões desnormalizadas.",
+      "distractors": {
+        "a": "Ordem invertida.",
+        "b": "São esquemas dimensionais.",
+        "c": "É padrão de modelagem independente.",
+        "d": "Dimensões frequentemente são desnormalizadas."
+      }
+    },
+    {
+      "id": "ima-d19-ti-lineage-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d19-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um indicador muda após alteração da regra de deduplicação. Qual recurso identifica fonte, transformação e tabelas que alimentam o indicador?",
+      "options": {
+        "a": "Linhagem de dados.",
+        "b": "Apenas gráfico de barras.",
+        "c": "Apenas senha de administrador.",
+        "d": "TTL de cache.",
+        "e": "Índice B-tree isolado."
+      },
+      "correct": "a",
+      "explanation": "Linhagem permite rastrear dependências e impacto de alterações.",
+      "distractors": {
+        "b": "Visualiza valores, não rastreia transformação.",
+        "c": "Controle de acesso não mostra fluxo.",
+        "d": "Define expiração.",
+        "e": "Otimiza acesso, não origem do indicador."
+      }
+    },
+    {
+      "id": "ima-d19-ti-viz-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d19-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um analista deseja mostrar evolução mensal de vistorias e depois comparar totais por município em um período. Quais gráficos são candidatos naturais?",
+      "options": {
+        "a": "Dispersão para os dois casos obrigatoriamente.",
+        "b": "Linha para evolução e barras para categorias.",
+        "c": "Pizza com dezenas de fatias para série temporal.",
+        "d": "Tabela sem cabeçalhos.",
+        "e": "Eixo sempre truncado para ampliar diferenças."
+      },
+      "correct": "b",
+      "explanation": "O tempo tem ordem; barras facilitam comparação categórica.",
+      "distractors": {
+        "a": "Dispersão enfatiza associação entre grandezas.",
+        "c": "Dificulta ler tendência.",
+        "d": "Unidades e significado são necessários.",
+        "e": "Pode induzir interpretação enganosa."
+      }
+    },
+    {
+      "id": "ima-d19-ti-governance-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d19-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe precisa definir quem responde pela qualidade de um conjunto analítico, quem pode acessar e como controlar alterações. Qual conjunto é pertinente?",
+      "options": {
+        "a": "Somente aumentar CPU do DW.",
+        "b": "Abrir acesso a todos para evitar governança.",
+        "c": "Governança de dados com responsáveis, políticas de acesso, qualidade e catálogo.",
+        "d": "Alterar nomes de colunas sem documentar.",
+        "e": "Guardar apenas o gráfico final."
+      },
+      "correct": "c",
+      "explanation": "Governança define responsabilidades e controles; catálogo descreve ativos.",
+      "distractors": {
+        "a": "Não define responsabilidade.",
+        "b": "Viola menor privilégio.",
+        "d": "Prejudica rastreabilidade.",
+        "e": "Não permite reproduzir origem."
+      }
     }
   ]
 }

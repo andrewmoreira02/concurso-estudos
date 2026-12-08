@@ -76,6 +76,13 @@
             {
               "type": "warning",
               "text": "BI não significa apenas produzir gráficos."
+            },
+            {
+              "type": "concept",
+              "title": "BI, Analytics e decisões",
+              "paragraphs": [
+                "BI consolida indicadores e visualizações para decisão; Analytics explora dados, tendências, relações, hipóteses e cenários. São conceitos complementares, não categorias mutuamente exclusivas. Uma Modern Data Stack integra ferramentas de ingestão, armazenamento, transformação, orquestração, qualidade, catálogo e consumo."
+              ]
             }
           ]
         },
@@ -199,6 +206,13 @@
             {
               "type": "warning",
               "text": "Snowflake não significa banco Snowflake; é uma forma de modelar dimensões."
+            },
+            {
+              "type": "concept",
+              "title": "Estrela e floco de neve",
+              "paragraphs": [
+                "Em esquema estrela, FatoVistoria liga-se diretamente a DimMunicipio, DimData e DimSituacao; DimMunicipio pode incluir região. Em snowflake, DimMunicipio referencia DimRegiao, normalizando hierarquia e adicionando join. Estrela simplifica consultas; snowflake reduz redundância em dimensões, mas desempenho depende do motor e do plano."
+              ]
             }
           ]
         },
@@ -236,6 +250,13 @@
             {
               "type": "warning",
               "text": "Um filtro de interface não é controle de acesso suficiente."
+            },
+            {
+              "type": "concept",
+              "title": "Governança, linhagem e gráficos",
+              "paragraphs": [
+                "Linhagem registra origem, transformações e destino, por exemplo: sistema de vistorias → extração diária → regra de deduplicação → fato → indicador. Catálogo documenta significado, responsável e classificação. Governança define políticas, acesso, qualidade e responsabilidades. Use linha para evolução temporal, barras para comparar categorias e dispersão para relação entre variáveis quantitativas; escolha eixo e unidade que não distorçam."
+              ]
             }
           ]
         }
@@ -262,7 +283,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — 8 itens (0 adaptadas FURB; 8 autorais)",
+      "label": "Questionário diário — 13 itens",
       "href": "questoes-ima-2026-12-21.html"
     }
   ]

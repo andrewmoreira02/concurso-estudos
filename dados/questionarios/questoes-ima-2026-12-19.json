@@ -203,6 +203,126 @@
         "e": "Conversão exige código explícito."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d18-ti-layout-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d18-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma barra distribui controles em um eixo; uma galeria precisa coordenar linhas e colunas. Quais modelos CSS são candidatos naturais?",
+      "options": {
+        "a": "Grid e Flexbox obrigatoriamente.",
+        "b": "HTML e JSON.",
+        "c": "Position fixed para todos os componentes.",
+        "d": "Somente tabelas HTML.",
+        "e": "Flexbox e Grid."
+      },
+      "correct": "e",
+      "explanation": "Flexbox prioriza um eixo, Grid controla duas dimensões.",
+      "distractors": {
+        "a": "Ambos podem servir a múltiplos casos, mas a intenção indicada favorece a ordem inversa.",
+        "b": "Não são modelos CSS.",
+        "c": "Retira elementos do fluxo e não resolve layout responsivo.",
+        "d": "Não são necessárias para organizar layout."
+      }
+    },
+    {
+      "id": "ima-d18-ti-js-scope-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d18-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Considere const a={n:1}; a.n=2;. Qual afirmação é correta?",
+      "options": {
+        "a": "A alteração da propriedade é permitida; const impede reatribuir a variável.",
+        "b": "A propriedade não pode ser modificada em nenhum caso.",
+        "c": "const cria escopo global obrigatório.",
+        "d": "a passa a ser número 2.",
+        "e": "O código exige var."
+      },
+      "correct": "a",
+      "explanation": "const protege o vínculo, não congela o objeto.",
+      "distractors": {
+        "b": "Objeto comum continua mutável.",
+        "c": "Tem escopo de bloco.",
+        "d": "Atribuição modifica propriedade.",
+        "e": "const é válido."
+      }
+    },
+    {
+      "id": "ima-d18-ti-dom-event-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d18-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um formulário deve impedir envio padrão para validar dados e não precisa interromper a propagação do evento. Qual chamada é apropriada?",
+      "options": {
+        "a": "event.stopPropagation() necessariamente cancela envio.",
+        "b": "event.preventDefault(), se o evento for cancelável.",
+        "c": "JSON.parse(event).",
+        "d": "innerHTML=''.",
+        "e": "await event."
+      },
+      "correct": "b",
+      "explanation": "Cancela comportamento padrão; stopPropagation tem outro efeito.",
+      "distractors": {
+        "a": "Interrompe propagação, não ação padrão.",
+        "c": "Não é mecanismo de controle de eventos.",
+        "d": "Não cancela o envio por si só.",
+        "e": "Não altera ação padrão."
+      }
+    },
+    {
+      "id": "ima-d18-ti-event-loop-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d18-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual ordem usual dos logs em console.log('A'); Promise.resolve().then(()=>console.log('B')); console.log('C');?",
+      "options": {
+        "a": "A, B, C.",
+        "b": "B, A, C.",
+        "c": "A, C, B.",
+        "d": "C, A, B.",
+        "e": "B, C, A."
+      },
+      "correct": "c",
+      "explanation": "Código síncrono termina antes da reação de Promise em microtarefa.",
+      "distractors": {
+        "a": "B não executa imediatamente no meio do código síncrono.",
+        "b": "Promise não antecipa log síncrono anterior.",
+        "d": "Inverte a execução síncrona.",
+        "e": "Inverte ambas as ordens."
+      }
+    },
+    {
+      "id": "ima-d18-ti-spa-route-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d18-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma SPA funciona ao clicar na rota /licencas/42, mas abrir a mesma URL diretamente retorna 404 do servidor. Qual ajuste é pertinente?",
+      "options": {
+        "a": "Desabilitar autenticação do backend.",
+        "b": "Trocar todo TypeScript por CSS.",
+        "c": "Transformar toda resposta 404 de API em 200.",
+        "d": "Configurar fallback para rotas válidas da aplicação e manter tratamento separado das APIs.",
+        "e": "Usar obrigatoriamente armazenamento offline."
+      },
+      "correct": "d",
+      "explanation": "O servidor deve entregar documento da SPA para navegação válida; o roteador cliente interpreta URL.",
+      "distractors": {
+        "a": "Não corrige resolução da rota e compromete segurança.",
+        "b": "Não resolve servidor.",
+        "c": "Mascara erros de recursos.",
+        "e": "SPA não exige offline."
+      }
     }
   ]
 }

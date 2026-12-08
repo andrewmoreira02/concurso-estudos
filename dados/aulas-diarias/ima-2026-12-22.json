@@ -68,6 +68,13 @@
             {
               "type": "warning",
               "text": "Parquet sozinho não oferece histórico transacional de tabelas."
+            },
+            {
+              "type": "concept",
+              "title": "Escolha entre DW, Lake e Lakehouse",
+              "paragraphs": [
+                "DW organiza dados analíticos estruturados; Lake armazena dados variados em escala, incluindo brutos; Lakehouse combina armazenamento aberto típico de lake com camada de gerenciamento de tabelas e consulta analítica. Parquet é formato colunar de arquivo e Delta Lake fornece log transacional e recursos de tabela conforme retenção. Não confunda arquitetura, formato e camada transacional."
+              ]
             }
           ]
         },
@@ -210,6 +217,13 @@
             {
               "type": "warning",
               "text": "Spark processa dados; Kafka transporta e mantém eventos, não são concorrentes diretos."
+            },
+            {
+              "type": "concept",
+              "title": "Spark, batch e streaming",
+              "paragraphs": [
+                "Batch processa conjunto delimitado por execução; streaming trata fluxo contínuo ou microbatches. Spark executa processamento distribuído, com DataFrames e Spark SQL; Kafka retém e distribui eventos por partição e offset. Structured Streaming pode manter estado e checkpoints, e watermarks delimitam tratamento de eventos atrasados segundo configuração. Airflow orquestra tarefas; não é motor de processamento distribuído equivalente ao Spark."
+              ]
             }
           ]
         }
@@ -248,7 +262,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — 8 itens (8 autorais)",
+      "label": "Questionário diário — 12 itens",
       "href": "questoes-ima-2026-12-22.html"
     }
   ]

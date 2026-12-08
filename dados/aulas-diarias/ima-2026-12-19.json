@@ -90,6 +90,13 @@
             {
               "type": "warning",
               "text": "Flexbox não é exclusivamente horizontal: flex-direction controla o eixo."
+            },
+            {
+              "type": "concept",
+              "title": "Layout em dois eixos e responsividade",
+              "paragraphs": [
+                "Flexbox organiza itens principalmente ao longo de um eixo; Grid coordena linhas e colunas. Exemplo: barra de navegação com alinhamento horizontal pode usar display:flex; galeria com colunas e linhas controladas pode usar display:grid e repeat(auto-fit,minmax(...)). Media queries adaptam estilo a condições de apresentação. O conteúdo não deve depender de larguras rígidas."
+              ]
             }
           ]
         }
@@ -137,6 +144,13 @@
             {
               "type": "warning",
               "text": "Não use eval para interpretar JSON."
+            },
+            {
+              "type": "concept",
+              "title": "DOM, eventos e escopo",
+              "paragraphs": [
+                "let e const possuem escopo de bloco; const impede reatribuição, não alteração do objeto. var possui escopo de função. addEventListener registra manipuladores; eventos podem propagar-se em captura e borbulhamento; preventDefault cancela ação padrão quando o evento permite, stopPropagation interrompe propagação. textContent insere texto; innerHTML interpreta marcação. Reações Promise executam como microtarefas após código síncrono corrente."
+              ]
             }
           ]
         },
@@ -178,6 +192,13 @@
             {
               "type": "warning",
               "text": "Não confunda interface TypeScript com uma classe que existe em runtime."
+            },
+            {
+              "type": "concept",
+              "title": "Rotas e estado em SPA",
+              "paragraphs": [
+                "Uma SPA pode usar History API para atualizar URL sem recarregar documento. Rotas válidas acessadas diretamente podem exigir fallback de servidor para o documento da aplicação; não use fallback para mascarar erros de API. Atualize título e foco conforme navegação. Tipos TypeScript são apagados na compilação; unknown exige refinamento antes de uso seguro; validar JSON externo continua obrigatório."
+              ]
             }
           ]
         }
@@ -208,7 +229,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — 9 itens (2 adaptadas FURB; 7 autorais)",
+      "label": "Questionário diário — 14 itens",
       "href": "questoes-ima-2026-12-19.html"
     }
   ]

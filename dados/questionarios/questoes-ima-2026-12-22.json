@@ -165,6 +165,102 @@
         "e": "Offsets ajudam na recuperação."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d20-ti-lakehouse-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d20-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um órgão quer guardar arquivos brutos variados e consultar tabelas analíticas sobre armazenamento aberto com atualizações consistentes. Qual arquitetura combina esses requisitos?",
+      "options": {
+        "a": "Parquet sozinho garante transações de tabela.",
+        "b": "DW implica armazenar todo arquivo bruto sem modelagem.",
+        "c": "Kafka é diretamente um banco dimensional.",
+        "d": "Lakehouse, usando camada de gerenciamento de tabelas apropriada.",
+        "e": "Data Lake é necessariamente idêntico ao DW."
+      },
+      "correct": "d",
+      "explanation": "Combina características de lake e recursos de tabela/consulta analítica.",
+      "distractors": {
+        "a": "Formato de arquivo não fornece essa garantia isoladamente.",
+        "b": "Não é definição de DW.",
+        "c": "É plataforma de eventos.",
+        "e": "Arquiteturas têm objetivos distintos."
+      }
+    },
+    {
+      "id": "ima-d20-ti-batch-stream-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d20-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Relatório diário consolida registros do dia anterior; monitor operacional precisa reagir continuamente a eventos novos. Quais abordagens são adequadas?",
+      "options": {
+        "a": "Streaming e batch obrigatoriamente.",
+        "b": "Ambas exigem somente processamento manual.",
+        "c": "Batch não pode usar Spark.",
+        "d": "Streaming garante efeito exatamente uma vez em qualquer destino.",
+        "e": "Batch e streaming, respectivamente."
+      },
+      "correct": "e",
+      "explanation": "Batch usa conjuntos delimitados; streaming processa fluxo contínuo ou microbatches.",
+      "distractors": {
+        "a": "Inverte o requisito temporal.",
+        "b": "Podem ser automatizadas.",
+        "c": "Spark pode executar batch.",
+        "d": "Depende da semântica ponta a ponta."
+      }
+    },
+    {
+      "id": "ima-d20-ti-spark-kafka-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d20-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual distinção entre Spark, Kafka e Airflow é correta?",
+      "options": {
+        "a": "Spark processa dados distribuídos; Kafka distribui/retém eventos; Airflow orquestra tarefas.",
+        "b": "Kafka é formato de arquivo e Spark é registry Docker.",
+        "c": "Airflow substitui todo processamento distribuído.",
+        "d": "Spark não pode consumir Kafka.",
+        "e": "Kafka garante ordenação global entre todas as partições."
+      },
+      "correct": "a",
+      "explanation": "São responsabilidades complementares.",
+      "distractors": {
+        "b": "Não são.",
+        "c": "Orquestra execução de tarefas.",
+        "d": "Pode integrar fontes Kafka.",
+        "e": "Ordenação é por partição."
+      }
+    },
+    {
+      "id": "ima-d20-ti-spark-watermark-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d20-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Eventos chegam fora de ordem em agregação streaming por horário do evento. Qual recurso ajuda a limitar estado e tratar atrasos conforme política?",
+      "options": {
+        "a": "Somente chave primária SQL.",
+        "b": "Watermark, associado à janela e à estratégia de atraso.",
+        "c": "Parquet elimina atrasos de rede.",
+        "d": "Aumentar partições garante ordenação global.",
+        "e": "Desativar checkpoints sempre melhora correção."
+      },
+      "correct": "b",
+      "explanation": "Watermark fornece limite temporal para processamento e estado conforme implementação/configuração.",
+      "distractors": {
+        "a": "Não define política de atraso do stream.",
+        "c": "Formato não controla chegada de eventos.",
+        "d": "Não garante.",
+        "e": "Prejudica recuperação."
+      }
     }
   ]
 }
