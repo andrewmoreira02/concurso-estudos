@@ -717,3 +717,8 @@ O script `scripts/importar-historico-privado.mjs` aceita `--candidates /fora/his
 ## 08/12/2026 — retirada CASAN (issue #8, parcial)
 
 Filtros, calendário e novas práticas/revisões CASAN foram desativados, legislação exclusiva e matriz CASAN removidas do repositório ativo. Histórico e mecanismos privados permanecem. A revisão de 19 conceitos foi confrontada com caderno tipo 01 e tabela de respostas; não se certifica o tipo 03 nem o gabarito definitivo. Ver `docs/CURADORIA_CASAN_IMA.md` para triagem dos 45 itens remanescentes. A retirada dos bancos/HTML antigos depende da troca dos links ativos nos cinco materiais sob reservas concorrentes e de curadoria sem duplicatas. Não declarar aceite até CI e Pages confirmados.
+
+
+## 08/12/2026 — retirada dos bancos CASAN aceita
+
+O estado parcial anterior está superado pela seção final de [CURADORIA_CASAN_IMA.md](CURADORIA_CASAN_IMA.md) e pelo checkpoint `global:casan-removal`. Três bancos, um inventário de fontes e 13 HTML exclusivos removidos fisicamente e 17 URLs confirmadas HTTP 404/410, com IMA funcional, backup histórico e Pages validados. A automação deve respeitar o arquivamento e não recriar material exclusivo; conservar metadados históricos e IDs compartilhados. `MEL-CASAN-CURADORIA` retirado da fila, sem incrementar auditorias individuais. Regressões globais e aceites pedagógicos separados continuam sob seus itens próprios.

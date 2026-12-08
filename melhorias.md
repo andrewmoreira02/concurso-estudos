@@ -51,9 +51,6 @@ Inventário inicial conferido no registro do HEAD anterior à criação desta fi
 
 ### P0 — regressões e dependências impeditivas
 
-#### MEL-CASAN-CURADORIA | retirar arquivos e dependências exclusivos CASAN
-Reserva: global:casan-removal e recursos afetados. Issue #8. As 45 decisões editoriais e os cinco atalhos compartilhados foram aceitos, inclusive cinco novas questões próprias IMA, teoria de tabelas HTML e testes de catálogo/quiz/produção; evidência em global:casan-curadoria-editorial e docs/CURADORIA_CASAN_IMA.md. Não repetir triagem, decisões ou complementos. Restante: remover fisicamente bancos e questionários exclusivos (dados/questoes-casan-aocp.json, questoes-casan-extra.json, blocos-questoes-casan.json, 13 páginas exclusivas listadas no inventário), após eliminar dependências em practice-auto, adaptive, configuração, site, geradores, testes, workflows e recomendações. Usar inventário do documento; preservar IDs e histórico/backup, substituir testes do legado por fixtures sintéticas com equivalência de cobertura. Verificar IMA sem bancos CASAN e Pages sem arquivos indevidos. Coordenar com materiais reservados; aceite integral dos nove materiais e cobertura aplicável permanece nos itens respectivos, sem duplicar auditoria. Não fechar #8 até todos os critérios satisfeitos.
-
 ### P1 — aulas e materiais (ordem curricular inicial)
 
 Cada linha é uma tarefa distinta; reservar seu ID, remover exclusivamente sua linha quando aceita, com evidência no registro. Aplicar critérios comuns. Reconciliar checkpoints mais recentes antes de executar. Aulas 40–43: checkpoint a135abd9b22db9e1336a3a0c81b1f548dc1f2984, correções 99126bf/a194987/d6af7be e posteriores; 164 questões e 16 subseções eram números históricos, não repetir conferência válida. Aulas 44–47: complementos já integrados (2ac3c16/731d013/7fe38c7/f46e4ab), conferir aceite sem duplicar.
