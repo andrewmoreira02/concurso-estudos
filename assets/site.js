@@ -404,18 +404,17 @@
     const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
     const date=type=>parts.find(p=>p.type===type)?.value||'';
     const localDay=date('year')+'-'+date('month')+'-'+date('day');
-    let priority=localDay<='2026-11-21'?'casan':'ima',active=priority,chosen=false;
-    let examIds=new Set(['casan','ima']),lessonMap=new Map();
+    let priority='ima',active=priority,chosen=false;
+    let examIds=new Set(['ima']),lessonMap=new Map();
     function belongs(card,exam){
-      const editorial=card.dataset.exam||(card.dataset.lessonId?.endsWith('-ima')?'ima':'casan');
-      if(exam==='casan'||exam==='ima')return editorial===exam;
+      const editorial=card.dataset.exam||'ima';
       return editorial===exam||Boolean(lessonMap.get(card.dataset.lessonId)?.subjects?.[exam]);
     }
     function apply(){
       const q=input.value.trim().toLocaleLowerCase('pt-BR');let visible=0;
       for(const card of cards){
         const text=((card.dataset.search||'')+' '+card.textContent).toLocaleLowerCase('pt-BR');
-        const matchExam=active==='todas'||belongs(card,examIds.has(active)?active:priority);
+        const matchExam=active==='todas'?[...examIds].some(exam=>belongs(card,exam)):belongs(card,examIds.has(active)?active:priority);
         const matchSubject=active==='todas'||examIds.has(active)||(card.dataset.categories||card.dataset.category||'').split(/\s+/).includes(active);
         const show=matchExam&&matchSubject&&text.includes(q);card.hidden=!show;if(show)visible++;
       }
@@ -428,10 +427,11 @@
     filters.forEach(bind);input.addEventListener('input',apply);apply();
     fetch('dados/concursos.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('catálogo');return r.json();}).then(cfg=>{
       if(!cfg.exams||!Array.isArray(cfg.priority_windows))return;
-      examIds=new Set(Object.keys(cfg.exams));lessonMap=new Map((cfg.adaptive_study?.lessons||[]).map(l=>[l.id,l]));
+      const activeExams=Object.entries(cfg.exams).filter(([,exam])=>!['arquivado','concluído','concluido'].includes(exam.status));
+      examIds=new Set(activeExams.map(([id])=>id));lessonMap=new Map((cfg.adaptive_study?.lessons||[]).map(l=>[l.id,l]));
       const current=cfg.priority_windows.find(w=>w.from<=localDay&&localDay<=w.through)?.exam||cfg.after_last_window?.exam;
       if(examIds.has(current)){priority=current;if(!chosen)active=current;}
-      for(const [id,exam] of Object.entries(cfg.exams)){
+      for(const [id,exam] of activeExams){
         let button=filters.find(b=>b.dataset.filter===id);
         if(!button&&mount){button=document.createElement('button');button.type='button';button.className='filter-chip';button.dataset.filter=id;mount.append(button);filters.push(button);bind(button);}
         if(button&&id!=='casan'&&id!=='ima')button.textContent=(exam.name||id)+(id===priority?' · foco atual':exam.status==='arquivado'?' · histórico':'');

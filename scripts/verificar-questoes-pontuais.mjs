@@ -72,8 +72,10 @@ const adaptive=read('assets/adaptive.js');
 assert(adaptive.includes('daysRemaining')&&adaptive.includes("set.href+'?de='"),
  'Recomendação precisa usar prazo da prova e links de intervalos exatos');
 const catalog=read('aulas.html');
-for(const set of data.sets)assert(catalog.includes('href="'+set.href+'"'),
- 'Conjunto não catalogado: '+set.href);
+for(const set of data.sets)assert(!catalog.includes('href="'+set.href+'"'),
+ 'Conjunto exclusivo arquivado voltou ao catálogo ativo: '+set.href);
+assert(!catalog.includes('data-filter="casan"'),'Filtro CASAN voltou ao catálogo');
+for(const id of ['rlm','portugues','engenharia','banco-dados','seguranca','algoritmos-oo'])assert(catalog.includes('data-lesson-id="'+id+'" data-exam="ima"'),'Material compartilhado fora do catálogo IMA: '+id);
 for(const path of ['cadernos/casan-404-13-questoes-selecionadas-aocp-2025.pdf','cadernos/engenharia-furb-2023-4-questoes-selecionadas.pdf'])
  assert(!existsSync(path),'PDF de questões antigo ainda presente');
 console.log('SUCESSO: '+data.sets.length+' páginas separadas CASAN, '+used.size+' questões únicas, faixas exatas e teoria sem quizzes.');

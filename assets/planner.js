@@ -7,6 +7,8 @@ const $=id=>document.getElementById(id);
 const KEY={done:'ce_plan_done_v1',available:'ce_available_days_v1',logs:'ce_question_logs_v1',review:'ce_review_done_v1'};
 const PORTUGUESE_KEY='concursos:casan2026:portugues:2026-11-19:subsections:v1';
 let EXAMS=Object.create(null);
+const activeExams=()=>Object.entries(EXAMS).filter(([,exam])=>!['arquivado','concluído','concluido'].includes(exam.status));
+const activeExam=id=>activeExams().some(([key])=>key===id);
 let CONFIG=null;
 const SUBJECTS={ti:'Tecnologia da Informação',portugues:'Português',rlm:'Raciocínio Lógico',legislacao:'Legislação',adm:'Administração Pública',atualidades:'Atualidades'};
 const WEEKDAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
@@ -129,7 +131,7 @@ function priorityFor(iso){
  const weightSummary=$('examWeightSummary');
  if(weightSummary){
    clear(weightSummary);
-   for(const exam of Object.values(EXAMS)){
+   for(const [,exam] of activeExams()){
      const parts=exam.subjects.map(([name,count])=>count+' '+name);
      const p=elem('p');
      attach(p,elem('strong',{},exam.name+': '),document.createTextNode(parts.join('; ')+'.'));
@@ -257,9 +259,9 @@ function initProgress(){
  const chooser=$('examSelect');if(!chooser)return;
  const param=new URLSearchParams(location.search).get('concurso');
  clear(chooser);
- for(const [id,info] of Object.entries(EXAMS))chooser.append(elem('option',{value:id},info.name));
+ for(const [id,info] of activeExams())chooser.append(elem('option',{value:id},info.name));
  const suggested=priorityFor(TODAY).exam;
- chooser.value=EXAMS[param]?param:(EXAMS[suggested]?suggested:Object.keys(EXAMS)[0]);
+ chooser.value=activeExam(param)?param:(activeExam(suggested)?suggested:activeExams()[0]?.[0]);
  function render(){
    const exam=EXAMS[chooser.value],isIMA=chooser.value==='ima';
    $('examDate').textContent=exam.name+' · '+exam.deadlineLabel;
@@ -339,7 +341,7 @@ function initReviews(){
  const form=$('practiceForm');if(!form)return;
  $('practiceDate').value=TODAY;$('practiceDate').max=TODAY;
  const contestChoice=$('practiceExam');clear(contestChoice);
- for(const [id,info] of Object.entries(EXAMS))contestChoice.append(elem('option',{value:id},info.name));
+ for(const [id,info] of activeExams())contestChoice.append(elem('option',{value:id},info.name));
  const active=priorityFor(TODAY).exam;
  if(EXAMS[active])contestChoice.value=active;
  function render(){
@@ -371,7 +373,7 @@ function initReviews(){
       const row=elem('article',{class:'review-item'+(!t.done&&t.date<TODAY?' overdue':'')});
       const h=elem('div',{class:'review-head'});
       attach(h,elem('strong',{},t.session.topic),elem('span',{class:'ui-pill'+(!t.done&&t.date<=TODAY?' warn':'')},t.done?'Revisada':(t.date<TODAY?'Atrasada':t.date===TODAY?'Hoje':'Agendada')));
-      attach(row,h,elem('p',{},EXAMS[t.session.exam].name+' · '+localDateLabel(t.date)+' · '+t.offset+' dia(s) após a sessão · '+t.errors+' erro(s) naquela sessão'));
+      attach(row,h,elem('p',{},(EXAMS[t.session.exam]?.name||t.session.exam)+' · '+localDateLabel(t.date)+' · '+t.offset+' dia(s) após a sessão · '+t.errors+' erro(s) naquela sessão'));
       const b=elem('button',{type:'button',class:'ui-btn'+(!t.done?' primary':'')},t.done?'✓ Revisada · desfazer':'Marcar revisão realizada');
       b.addEventListener('click',()=>{
          const states=getReviewDone();states[t.id]=!states[t.id];
@@ -395,7 +397,7 @@ function initReviews(){
      kind=$('practiceKind').value,source=$('practiceSource').value.trim();
    const status=$('practiceStatus');
    if(!DATE_RE.test(date)||date>TODAY){status.textContent='Escolha uma data válida, até hoje.';return;}
-   if(!EXAMS[exam]||!SUBJECTS[subject]||topic.length<2||topic.length>100){status.textContent='Confira concurso, disciplina e assunto.';return;}
+   if(!activeExam(exam)||!SUBJECTS[subject]||topic.length<2||topic.length>100){status.textContent='Confira concurso, disciplina e assunto.';return;}
    if(![valid,correct,annulled].every(Number.isInteger)||valid<1||valid>500||correct<0||correct>valid||annulled<0||annulled>500){status.textContent='Questões válidas devem ser ≥ acertos e anuladas são contabilizadas separadamente.';return;}
    const entry={id:'session-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),date,exam,subject,topic,valid,correct,annulled,kind,source};
    const existing=getLogs();
@@ -417,7 +419,7 @@ function initHome(){
  const b=$('dynamicFocusLink');if(b){b.textContent=p.link;b.href=p.href;}
  const note=$('dynamicFocusNote');if(note)note.textContent=p.origin;
  const examSummary=$('examSummary');
- if(examSummary){clear(examSummary);for(const [id,e] of Object.entries(EXAMS)){
+ if(examSummary){clear(examSummary);for(const [id,e] of activeExams()){
    const para=elem('p');attach(para,elem('strong',{},e.name+': '),document.createTextNode('prova '+e.deadlineLabel+'.'));examSummary.append(para);
  }}
 }

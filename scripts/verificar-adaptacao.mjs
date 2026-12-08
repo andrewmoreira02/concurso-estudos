@@ -21,6 +21,7 @@ const server=createServer(async(req,res)=>{
    if(path==='/dados/concursos.json'){
      const cfg=JSON.parse(data.toString('utf8'));
      if(!cfg.priority_windows.some(w=>w.exam==='casan'&&w.from<='2026-11-20'&&w.through>='2026-11-20')){
+       cfg.exams.casan.status='ativo'; // exclusivamente no cenário histórico sintético
        cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'casan',contest:'CASAN 2026 · AOCP',title:'CASAN — cenário histórico de teste',desc:'Fixture sintética para validar recomendações antes da prova.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local do teste'});
      }
      data=Buffer.from(JSON.stringify(cfg),'utf8');
