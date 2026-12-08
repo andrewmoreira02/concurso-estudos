@@ -21,7 +21,7 @@ try{
     const response=await page.goto(url.replace('#', '&tentativa='+attempt+'-'+Date.now()+'#'),{waitUntil:'domcontentloaded',timeout:20000});
     assert(response?.ok(),'HTTP '+response?.status());
     await page.locator('#d24-1-1 pre code[data-ce-syntax="python"] .ce-syntax-keyword').first().waitFor({timeout:5000});
-    const result=await page.locator('#d24-1-1 pre > code').evaluate(el=>{
+    const result=await page.locator('#d24-1-1 [data-ce-debugger] > pre > code').first().evaluate(el=>{
       const s=getComputedStyle(el),p=getComputedStyle(el.parentElement);
       return {text:el.textContent,border:s.borderTopWidth,padding:s.paddingTop,outer:p.borderTopWidth,colors:[...new Set([...el.querySelectorAll('span')].map(x=>getComputedStyle(x).color))],overflow:el.scrollWidth-el.clientWidth,css:document.querySelector('link[href*="lesson-unified.css"]').href,js:document.querySelector('script[src*="lesson-unified.js"]').src};
     });
@@ -30,7 +30,7 @@ try{
     assert(result.colors.length>=4);assert(result.overflow<=3);
     assert(result.css.endsWith('?v='+lessonAssetVersion('css')), 'CSS publicado ainda não corresponde: '+result.css);
     assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
-    await page.locator('#d24-1-1 pre:has(> code)').screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
+    await page.locator('#d24-1-1 [data-ce-debugger] > pre:has(> code)').first().screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
     last=null;break;
    }catch(e){last=e;console.log('Tentativa '+(attempt+1)+': '+e.message);if(attempt<11)await new Promise(r=>setTimeout(r,10000));}

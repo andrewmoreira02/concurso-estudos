@@ -33,7 +33,7 @@ for (const slug of editorialSlugs()) {
 // Demonstrações: contrato, escape, dependências condicionais e preservação de leitura.
 const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
 const resultadoDemo=renderLesson(aulaComDemo);
-assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,5);
+assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,8);
 assert.equal((resultadoDemo.match(/data-ce-read=/g)||[]).length,6);
 assert.match(resultadoDemo,/assets\/demonstracoes\.js/);
 assert.doesNotMatch(html,/assets\/demonstracoes\.js/);
@@ -49,6 +49,9 @@ import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const expectedOutputs={
+"Busca linear: sucesso e ausência":"2\n-1",
+"Busca binária: alvo ausente":"-1",
+"Lista, conjunto e mapa: operações":"[1, 2, 3]\n[1, 2, 3]\n12 12\n{'Ana': 12}",
  "Busca binária: execução demonstrada":"5",
  "Pilha e fila: mesma entrada, saídas diferentes":"pilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
  "Soma iterativa: acumulador em movimento":"10",

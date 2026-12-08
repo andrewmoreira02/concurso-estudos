@@ -236,6 +236,252 @@
                 "A cada passo sem sucesso, o intervalo diminui. Quando esquerda > direita, não há candidato restante; retornar -1 é correto."
               ],
               "conclusion": "A ordenação sustenta a correção; a redução geométrica sustenta Θ(log n) no pior caso. Com duplicatas, o código encontra uma ocorrência, não necessariamente a primeira."
+            },
+            {
+              "type": "code",
+              "code": "def busca_linear(vetor, alvo):\n    for indice, elemento in enumerate(vetor):\n        if elemento == alvo:\n            return indice\n    return -1\n\nvetor = [15, 7, 24]\nprint(busca_linear(vetor, 24))\nprint(busca_linear(vetor, 8))"
+            },
+            {
+              "type": "demo",
+              "title": "Busca linear: sucesso e ausência",
+              "description": "Simulação didática do programa exibido, com entradas fixas. A linha e os estados representam a execução indicada; não é um interpretador no navegador.",
+              "steps": [
+                {
+                  "line": 7,
+                  "title": "Criar vetor",
+                  "state": "vetor = [15, 7, 24]",
+                  "explanation": "A busca linear não exige ordenação."
+                },
+                {
+                  "line": 8,
+                  "title": "Chamar função",
+                  "state": "alvo = 24",
+                  "explanation": "A função examina elementos em sequência."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar elemento",
+                  "state": "alvo = 24\nindice = 0\nelemento = 15\nsondagens = 1",
+                  "explanation": "enumerate fornece o índice e o elemento."
+                },
+                {
+                  "line": 3,
+                  "title": "Comparar",
+                  "state": "alvo = 24\nindice = 0\nelemento = 15\nsondagens = 1\n15 == 24 → falso",
+                  "explanation": "Continua para o próximo elemento."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar elemento",
+                  "state": "alvo = 24\nindice = 1\nelemento = 7\nsondagens = 2",
+                  "explanation": "enumerate fornece o índice e o elemento."
+                },
+                {
+                  "line": 3,
+                  "title": "Comparar",
+                  "state": "alvo = 24\nindice = 1\nelemento = 7\nsondagens = 2\n7 == 24 → falso",
+                  "explanation": "Continua para o próximo elemento."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar elemento",
+                  "state": "alvo = 24\nindice = 2\nelemento = 24\nsondagens = 3",
+                  "explanation": "enumerate fornece o índice e o elemento."
+                },
+                {
+                  "line": 3,
+                  "title": "Comparar",
+                  "state": "alvo = 24\nindice = 2\nelemento = 24\nsondagens = 3\n24 == 24 → verdadeiro",
+                  "explanation": "Encontrou o alvo."
+                },
+                {
+                  "line": 4,
+                  "title": "Retornar índice",
+                  "state": "retorno = 2",
+                  "explanation": "Encerra imediatamente."
+                },
+                {
+                  "line": 8,
+                  "title": "Imprimir retorno",
+                  "state": "saída: 2",
+                  "explanation": "O alvo está no índice 2."
+                },
+                {
+                  "line": 9,
+                  "title": "Chamar função",
+                  "state": "alvo = 8",
+                  "explanation": "A função examina elementos em sequência."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar elemento",
+                  "state": "alvo = 8\nindice = 0\nelemento = 15\nsondagens = 1",
+                  "explanation": "enumerate fornece o índice e o elemento."
+                },
+                {
+                  "line": 3,
+                  "title": "Comparar",
+                  "state": "alvo = 8\nindice = 0\nelemento = 15\nsondagens = 1\n15 == 8 → falso",
+                  "explanation": "Continua para o próximo elemento."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar elemento",
+                  "state": "alvo = 8\nindice = 1\nelemento = 7\nsondagens = 2",
+                  "explanation": "enumerate fornece o índice e o elemento."
+                },
+                {
+                  "line": 3,
+                  "title": "Comparar",
+                  "state": "alvo = 8\nindice = 1\nelemento = 7\nsondagens = 2\n7 == 8 → falso",
+                  "explanation": "Continua para o próximo elemento."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar elemento",
+                  "state": "alvo = 8\nindice = 2\nelemento = 24\nsondagens = 3",
+                  "explanation": "enumerate fornece o índice e o elemento."
+                },
+                {
+                  "line": 3,
+                  "title": "Comparar",
+                  "state": "alvo = 8\nindice = 2\nelemento = 24\nsondagens = 3\n24 == 8 → falso",
+                  "explanation": "Continua para o próximo elemento."
+                },
+                {
+                  "line": 5,
+                  "title": "Retornar ausência",
+                  "state": "retorno = -1",
+                  "explanation": "Todos os elementos foram examinados."
+                },
+                {
+                  "line": 9,
+                  "title": "Imprimir retorno",
+                  "state": "saída acumulada:\n2\n-1",
+                  "explanation": "O valor -1 sinaliza ausência; foram três sondagens."
+                }
+              ],
+              "integrate_code": true
+            },
+            {
+              "type": "code",
+              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11]\nresultado = busca_binaria(vetor, 8)\nprint(resultado)  # -1"
+            },
+            {
+              "type": "demo",
+              "title": "Busca binária: alvo ausente",
+              "description": "Simulação didática do programa exibido, com entradas fixas. A linha e os estados representam a execução indicada; não é um interpretador no navegador.",
+              "steps": [
+                {
+                  "line": 16,
+                  "title": "Criar vetor",
+                  "state": "vetor = [3, 7, 11]",
+                  "explanation": "A entrada está ordenada."
+                },
+                {
+                  "line": 17,
+                  "title": "Chamar função",
+                  "state": "alvo = 8",
+                  "explanation": "Procuraremos um valor ausente."
+                },
+                {
+                  "line": 2,
+                  "title": "Inicializar esquerda",
+                  "state": "esquerda = 0",
+                  "explanation": "Primeiro índice."
+                },
+                {
+                  "line": 3,
+                  "title": "Inicializar direita",
+                  "state": "esquerda = 0 | direita = 2\nsondagens = 0",
+                  "explanation": "Último índice."
+                },
+                {
+                  "line": 5,
+                  "title": "Testar intervalo",
+                  "state": "alvo = 8\nesquerda = 0 | direita = 2\n0 <= 2 → verdadeiro",
+                  "explanation": "Ainda há candidatos."
+                },
+                {
+                  "line": 6,
+                  "title": "Calcular posição central",
+                  "state": "alvo = 8\nesquerda = 0 | direita = 2\nmeio = 1 | vetor[meio] = 7",
+                  "explanation": "A divisão inteira seleciona o meio."
+                },
+                {
+                  "line": 7,
+                  "title": "Testar igualdade",
+                  "state": "alvo = 8\nesquerda = 0 | direita = 2\n7 == 8 → falso\nsondagens = 1",
+                  "explanation": "A posição central não contém o alvo."
+                },
+                {
+                  "line": 9,
+                  "title": "Escolher direção",
+                  "state": "7 < 8 → verdadeiro",
+                  "explanation": "A ordenação permite descartar metade do intervalo."
+                },
+                {
+                  "line": 10,
+                  "title": "Atualizar esquerda",
+                  "state": "esquerda = 2 | direita = 2",
+                  "explanation": "Exclui a posição central e as anteriores."
+                },
+                {
+                  "line": 5,
+                  "title": "Testar intervalo",
+                  "state": "alvo = 8\nesquerda = 2 | direita = 2\n2 <= 2 → verdadeiro",
+                  "explanation": "Ainda há candidatos."
+                },
+                {
+                  "line": 6,
+                  "title": "Calcular posição central",
+                  "state": "alvo = 8\nesquerda = 2 | direita = 2\nmeio = 2 | vetor[meio] = 11",
+                  "explanation": "A divisão inteira seleciona o meio."
+                },
+                {
+                  "line": 7,
+                  "title": "Testar igualdade",
+                  "state": "alvo = 8\nesquerda = 2 | direita = 2\n11 == 8 → falso\nsondagens = 2",
+                  "explanation": "A posição central não contém o alvo."
+                },
+                {
+                  "line": 9,
+                  "title": "Escolher direção",
+                  "state": "11 < 8 → falso",
+                  "explanation": "A ordenação permite descartar metade do intervalo."
+                },
+                {
+                  "line": 12,
+                  "title": "Atualizar direita",
+                  "state": "esquerda = 2 | direita = 1",
+                  "explanation": "Exclui a posição central e as posteriores."
+                },
+                {
+                  "line": 5,
+                  "title": "Testar intervalo vazio",
+                  "state": "esquerda = 2 | direita = 1\n2 <= 1 → falso",
+                  "explanation": "Não restam candidatos."
+                },
+                {
+                  "line": 14,
+                  "title": "Retornar ausência",
+                  "state": "retorno = -1",
+                  "explanation": "Sai do laço sem encontrar o alvo."
+                },
+                {
+                  "line": 17,
+                  "title": "Guardar retorno",
+                  "state": "resultado = -1",
+                  "explanation": "A função retornou o indicador de ausência."
+                },
+                {
+                  "line": 18,
+                  "title": "Imprimir resultado",
+                  "state": "saída: -1\nsondagens = 2",
+                  "explanation": "O alvo não existe no vetor."
+                }
+              ],
+              "integrate_code": true
             }
           ],
           "legacy_source": {
@@ -602,6 +848,102 @@
                   "Sai B; C"
                 ]
               ]
+            },
+            {
+              "type": "code",
+              "code": "lista = [3, 1, 3]\nlista.append(2)\nlista.remove(3)\nlista.sort()\nprint(lista)\nconjunto = set(lista)\nconjunto.add(3)\nprint(sorted(conjunto))\nmapa = {'Ana': 10}\nmapa['Ana'] = 12\nmapa['Bia'] = 12\nprint(mapa['Ana'], mapa['Bia'])\ndel mapa['Bia']\nprint(mapa)"
+            },
+            {
+              "type": "demo",
+              "title": "Lista, conjunto e mapa: operações",
+              "description": "Simulação didática do programa exibido, com entradas fixas. A linha e os estados representam a execução indicada; não é um interpretador no navegador.",
+              "steps": [
+                {
+                  "line": 1,
+                  "title": "Criar lista",
+                  "state": "lista = [3, 1, 3]",
+                  "explanation": "Listas admitem repetição e preservam a ordem."
+                },
+                {
+                  "line": 2,
+                  "title": "Inserir elemento",
+                  "state": "lista = [3, 1, 3, 2]",
+                  "explanation": "append acrescenta ao final."
+                },
+                {
+                  "line": 3,
+                  "title": "Remover ocorrência",
+                  "state": "lista = [1, 3, 2]",
+                  "explanation": "remove exclui a primeira ocorrência do valor 3."
+                },
+                {
+                  "line": 4,
+                  "title": "Ordenar",
+                  "state": "lista = [1, 2, 3]",
+                  "explanation": "sort altera a própria lista."
+                },
+                {
+                  "line": 5,
+                  "title": "Imprimir lista",
+                  "state": "saída: [1, 2, 3]",
+                  "explanation": "A lista agora está ordenada."
+                },
+                {
+                  "line": 6,
+                  "title": "Criar conjunto",
+                  "state": "conjunto contém 1, 2 e 3",
+                  "explanation": "Conjuntos representam elementos distintos, sem garantia de ordenação."
+                },
+                {
+                  "line": 7,
+                  "title": "Tentar inserir duplicata",
+                  "state": "conjunto contém 1, 2 e 3",
+                  "explanation": "O elemento 3 já existe e não é duplicado."
+                },
+                {
+                  "line": 8,
+                  "title": "Imprimir ordenadamente",
+                  "state": "saída: [1, 2, 3]",
+                  "explanation": "sorted cria uma lista ordenada para exibição; não ordena o conjunto."
+                },
+                {
+                  "line": 9,
+                  "title": "Criar mapa",
+                  "state": "mapa = {'Ana': 10}",
+                  "explanation": "Um mapa associa uma chave a um valor."
+                },
+                {
+                  "line": 10,
+                  "title": "Atualizar chave existente",
+                  "state": "mapa = {'Ana': 12}",
+                  "explanation": "A atribuição substitui o valor anterior da mesma chave."
+                },
+                {
+                  "line": 11,
+                  "title": "Inserir outra chave",
+                  "state": "mapa = {'Ana': 12, 'Bia': 12}",
+                  "explanation": "Chaves são únicas, mas valores podem se repetir."
+                },
+                {
+                  "line": 12,
+                  "title": "Consultar valores",
+                  "state": "saída: 12 12",
+                  "explanation": "O acesso usa as chaves, não uma posição."
+                },
+                {
+                  "line": 13,
+                  "title": "Remover chave",
+                  "state": "mapa = {'Ana': 12}",
+                  "explanation": "del remove o par chave-valor."
+                },
+                {
+                  "line": 14,
+                  "title": "Imprimir mapa",
+                  "state": "saída: {'Ana': 12}",
+                  "explanation": "A chave Bia não existe mais."
+                }
+              ],
+              "integrate_code": true
             }
           ],
           "legacy_source": {

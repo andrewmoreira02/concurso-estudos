@@ -254,7 +254,7 @@ try {
       await page.waitForTimeout(query?550:220);
       await page.evaluate(()=>document.fonts.ready.then(()=>true));
       if(filename==='aulas/ima-2026-11-24.html'){
-        const syntax=await page.locator('#d24-1-1 pre > code').evaluate(el=>{
+        const syntax=await page.locator('#d24-1-1 [data-ce-debugger] > pre > code').first().evaluate(el=>{
           const st=getComputedStyle(el), parent=getComputedStyle(el.parentElement);
           return {text:el.textContent,lang:el.dataset.ceSyntax,border:st.borderTopWidth,padding:st.paddingTop,outer:parent.borderTopWidth,keyword:el.querySelector('.ce-syntax-keyword')?.textContent,fn:el.querySelector('.ce-syntax-function')?.textContent,variable:el.querySelector('.ce-syntax-variable')?.textContent,number:el.querySelector('.ce-syntax-number')?.textContent,colors:[...new Set([...el.querySelectorAll('span')].map(n=>getComputedStyle(n).color))]};
         });
