@@ -1,0 +1,1089 @@
+{
+  "schema_version": 1,
+  "id": "questoes-complementar-engenharia",
+  "title": "Questões complementares IMA — Engenharia de Software e Qualidade",
+  "exam": "ima",
+  "subject": "ti",
+  "topic": "Engenharia de Software e Qualidade",
+  "lesson_href": "aulas/engenharia-qualidade.html",
+  "contextual_sections": {
+    "etapa-10-3": "Notas pessoais e orientação de estudo; não contém objetivo curricular adicional. Recuperação dos conceitos de Git, UML e testes já avaliada em 6.2, 2.5/2.6 e 4.4."
+  },
+  "questions": [
+    {
+      "id": "ima-comp-eng-01-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-1-1"
+      ],
+      "objectives": [
+        "RF RNF e restrições"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "“Registrar vistoria com protocolo” e “95% das consultas em até 2 s sob carga X” são respectivamente:",
+      "options": {
+        "a": "Requisito funcional e requisito não funcional de desempenho.",
+        "b": "Dois requisitos funcionais.",
+        "c": "Dois requisitos não funcionais.",
+        "d": "Restrição tecnológica e história de usuário."
+      },
+      "correct": "a",
+      "explanation": "O primeiro descreve serviço; segundo qualidade mensurável.",
+      "distractors": {
+        "b": "Latência não é comportamento funcional por si.",
+        "c": "Registro é funcional.",
+        "d": "Nenhuma frase impõe tecnologia ou apresenta ator-benefício."
+      }
+    },
+    {
+      "id": "ima-comp-eng-02-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-1-2"
+      ],
+      "objectives": [
+        "elicitação análise especificação validação"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Dois setores pedem regras conflitantes. Analista negocia prioridade, documenta a regra e confirma entendimento com usuários. Quais atividades?",
+      "options": {
+        "a": "Apenas manutenção corretiva.",
+        "b": "Análise, especificação e validação.",
+        "c": "Validação, implantação e teste de carga.",
+        "d": "Elicitação, codificação e deploy."
+      },
+      "correct": "b",
+      "explanation": "Negociar conflitos é análise; documentar é especificação; confirmar necessidade é validação.",
+      "distractors": {
+        "a": "O cenário é engenharia de requisitos.",
+        "c": "Implantação e carga não ocorreram.",
+        "d": "Não há codificação ou deploy."
+      }
+    },
+    {
+      "id": "ima-comp-eng-03-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-1-2"
+      ],
+      "objectives": [
+        "storytelling e elicitação"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual técnica obtém necessidades pedindo aos fiscais que narrem episódios reais de inspeção, incluindo objetivos e obstáculos?",
+      "options": {
+        "a": "Particionamento de equivalência.",
+        "b": "Normalização de banco.",
+        "c": "Storytelling aplicado à elicitação.",
+        "d": "Teste de regressão."
+      },
+      "correct": "c",
+      "explanation": "Narrativas revelam contexto e necessidades dos interessados.",
+      "distractors": {
+        "a": "Particionamento seleciona classes de entradas para teste.",
+        "b": "Normalização trata dependências.",
+        "d": "Regressão procura efeitos colaterais de mudança."
+      }
+    },
+    {
+      "id": "ima-comp-eng-04-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-1-3"
+      ],
+      "objectives": [
+        "mudança de requisitos"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Meta de atendimento passa de 100 para 500 usuários simultâneos. O que fazer antes de atualizar a linha de base?",
+      "options": {
+        "a": "Reusar teste de 100 usuários como comprovação de 500.",
+        "b": "Alterar código sem atualizar requisito.",
+        "c": "Excluir critérios de aceitação.",
+        "d": "Registrar solicitação, avaliar impacto técnico, custo e testes, e obter aprovação."
+      },
+      "correct": "d",
+      "explanation": "Controle de mudança exige análise de impacto e decisão rastreável.",
+      "distractors": {
+        "a": "A carga anterior não comprova a nova meta.",
+        "b": "Rastreabilidade e especificação ficariam divergentes.",
+        "c": "Critérios são necessários para validação."
+      }
+    },
+    {
+      "id": "ima-comp-eng-05-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-1-4"
+      ],
+      "objectives": [
+        "história de usuário e critério mensurável"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Meta exige que pelo menos 95% de 2.000 buscas respondam em até 2 segundos. Houve 1.890 no limite. O teste:",
+      "options": {
+        "a": "Falha: 94,5%; eram necessárias pelo menos 1.900.",
+        "b": "Passa: 94,5% arredondam obrigatoriamente para 95%.",
+        "c": "Passa: a média não foi informada.",
+        "d": "Falha: todas deveriam cumprir o limite."
+      },
+      "correct": "a",
+      "explanation": "1.890/2.000=0,945; o limiar é 1.900.",
+      "distractors": {
+        "b": "Não se deve arredondar para aceitar critério exato.",
+        "c": "A média não é a métrica definida.",
+        "d": "O requisito permite até 5% fora."
+      }
+    },
+    {
+      "id": "ima-comp-eng-06-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-1-5"
+      ],
+      "objectives": [
+        "rastreabilidade verificação validação"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma alteração em RF-07 exige localizar casos de uso, código e testes afetados. Qual mecanismo?",
+      "options": {
+        "a": "Apenas backlog sem vínculos.",
+        "b": "Matriz de rastreabilidade entre artefatos.",
+        "c": "Apenas controle de acesso.",
+        "d": "Apenas teste de fumaça."
+      },
+      "correct": "b",
+      "explanation": "Rastreabilidade relaciona requisito a seus derivados e testes.",
+      "distractors": {
+        "a": "Backlog isolado não estabelece vínculos.",
+        "c": "Permissões não mostram impacto.",
+        "d": "Smoke não mapeia dependências."
+      }
+    },
+    {
+      "id": "ima-comp-eng-07-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-1-5"
+      ],
+      "objectives": [
+        "verificação e validação"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Equipe comprova que sistema segue especificação, mas usuário aponta que a necessidade foi mal compreendida. Qual diagnóstico?",
+      "options": {
+        "a": "Verificação e validação são sinônimas.",
+        "b": "Não houve verificação se o usuário reclamou.",
+        "c": "Verificação pode ter passado e validação falhado.",
+        "d": "Validação sempre passou porque compilou."
+      },
+      "correct": "c",
+      "explanation": "Conformidade com especificação difere da adequação à necessidade real.",
+      "distractors": {
+        "a": "Os conceitos são distintos.",
+        "b": "A especificação pode estar errada mesmo se implementação a segue.",
+        "d": "Compilação não demonstra adequação ao uso."
+      }
+    },
+    {
+      "id": "ima-comp-eng-08-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-2-1"
+      ],
+      "objectives": [
+        "classificação UML"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual par classifica corretamente diagramas UML de classes e de sequência?",
+      "options": {
+        "a": "Dois estruturais.",
+        "b": "Dois de implantação.",
+        "c": "Comportamental e estrutural, respectivamente.",
+        "d": "Estrutural e comportamental de interação."
+      },
+      "correct": "d",
+      "explanation": "Classes descrevem estrutura; sequência mostra mensagens entre participantes.",
+      "distractors": {
+        "a": "Sequência é dinâmica.",
+        "b": "Nenhum é implantação.",
+        "c": "A classificação está invertida."
+      }
+    },
+    {
+      "id": "ima-comp-eng-09-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-2-2"
+      ],
+      "objectives": [
+        "multiplicidade e visibilidade"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em associação Usuário 1 — 0..* Ordem, cada ordem tem um usuário. Se três usuários têm 0,2,4 ordens, qual interpretação?",
+      "options": {
+        "a": "Seis ordens, cada uma com um usuário; zero ordens é permitido.",
+        "b": "Três ordens obrigatórias, uma por usuário.",
+        "c": "Cada ordem possui seis usuários.",
+        "d": "Usuário sem ordem é inválido."
+      },
+      "correct": "a",
+      "explanation": "0+2+4=6; a multiplicidade 0..* permite nenhum vínculo.",
+      "distractors": {
+        "b": "Não há exigência de uma ordem por usuário.",
+        "c": "A multiplicidade 1 no lado Usuário limita cada ordem.",
+        "d": "Zero é permitido."
+      }
+    },
+    {
+      "id": "ima-comp-eng-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-2-3"
+      ],
+      "objectives": [
+        "símbolos UML"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual combinação descreve generalização, realização e composição?",
+      "options": {
+        "a": "Todos usam losango vazio.",
+        "b": "Linha contínua com triângulo vazio para supertipo; tracejada com triângulo vazio para contrato; losango cheio no todo.",
+        "c": "Losango vazio; linha contínua; triângulo cheio.",
+        "d": "Seta aberta; losango cheio; linha tracejada simples."
+      },
+      "correct": "b",
+      "explanation": "Traço e extremidade distinguem os três relacionamentos.",
+      "distractors": {
+        "a": "Losango vazio representa agregação.",
+        "c": "Agregação usa losango vazio; demais símbolos não correspondem.",
+        "d": "Seta aberta tracejada é dependência, não generalização."
+      }
+    },
+    {
+      "id": "ima-comp-eng-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-2-3"
+      ],
+      "objectives": [
+        "agregação dependência associação"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um relatório usa temporariamente um serviço externo sem armazená-lo como parte. Qual relação UML representa uso típico?",
+      "options": {
+        "a": "Generalização.",
+        "b": "Realização de interface obrigatória.",
+        "c": "Dependência com seta tracejada para o fornecedor.",
+        "d": "Composição obrigatória."
+      },
+      "correct": "c",
+      "explanation": "Dependência representa que uma alteração do fornecedor pode afetar cliente.",
+      "distractors": {
+        "a": "Relatório não é tipo do serviço.",
+        "b": "Uso não implica implementação de interface.",
+        "d": "Não há posse forte de ciclo de vida."
+      }
+    },
+    {
+      "id": "ima-comp-eng-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-2-4"
+      ],
+      "objectives": [
+        "sequência mensagens e fragmentos"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual fragmento combinado em diagrama de sequência representa alternativas de sucesso e falha com guardas?",
+      "options": {
+        "a": "loop",
+        "b": "par",
+        "c": "ref",
+        "d": "alt"
+      },
+      "correct": "d",
+      "explanation": "alt permite operandos alternativos conforme guardas.",
+      "distractors": {
+        "a": "loop representa repetição.",
+        "b": "par representa execução paralela/intercalável conforme semântica.",
+        "c": "ref referencia uma interação, não escolha por si."
+      }
+    },
+    {
+      "id": "ima-comp-eng-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-2-5"
+      ],
+      "objectives": [
+        "casos de uso atividades componentes implantação"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Deseja-se mostrar atores e objetivos, depois fluxo de tarefas, dependências entre módulos e distribuição em nós. Qual sequência?",
+      "options": {
+        "a": "Casos de uso, atividades, componentes, implantação.",
+        "b": "Classes, sequência, estados, casos de uso.",
+        "c": "Implantação, atividades, classes, sequência.",
+        "d": "Estados, componentes, implantação, atividades."
+      },
+      "correct": "a",
+      "explanation": "Cada diagrama corresponde à perspectiva solicitada.",
+      "distractors": {
+        "b": "Classes não mostram objetivos de atores; estados não mostram dependências de módulos.",
+        "c": "A primeira e última perspectivas estão trocadas.",
+        "d": "Estados não descrevem atores e implantação não é fluxo."
+      }
+    },
+    {
+      "id": "ima-comp-eng-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-2-6"
+      ],
+      "objectives": [
+        "máquina de estados e eventos"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Para representar uma OS aberta que muda para encerrada quando recebe aprovação e guarda válida, o diagrama mais adequado é:",
+      "options": {
+        "a": "Diagrama de componentes, porque todo estado é módulo.",
+        "b": "Máquina de estados, com transição acionada por evento e guarda.",
+        "c": "Diagrama de classes, porque toda transição é atributo.",
+        "d": "Diagrama de implantação, porque há servidores."
+      },
+      "correct": "b",
+      "explanation": "Máquina de estados descreve estados e transições condicionadas.",
+      "distractors": {
+        "a": "Estado não é unidade de software.",
+        "c": "Classes não mostram o ciclo dinâmico.",
+        "d": "Nós físicos não representam ciclo da OS."
+      }
+    },
+    {
+      "id": "ima-comp-eng-15-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-3-1"
+      ],
+      "objectives": [
+        "camadas e inversão de dependência"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual desenho protege a regra de negócio da troca de banco?",
+      "options": {
+        "a": "Controlador concentra regra e persistência.",
+        "b": "Cada pasta recebe nome de camada, sem alterar dependências.",
+        "c": "Domínio depende de contrato de repositório; infraestrutura implementa o contrato.",
+        "d": "Domínio importa driver concreto em todas as regras."
+      },
+      "correct": "c",
+      "explanation": "A abstração permite substituir mecanismo sem mudar regras do domínio.",
+      "distractors": {
+        "a": "Mistura responsabilidades.",
+        "b": "Nomes não garantem isolamento.",
+        "d": "Driver concreto acopla núcleo à infraestrutura."
+      }
+    },
+    {
+      "id": "ima-comp-eng-16-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-3-2"
+      ],
+      "objectives": [
+        "monólito SOA microsserviços"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação diferencia monólito modular e microsserviços?",
+      "options": {
+        "a": "Monólito não pode possuir módulos.",
+        "b": "Qualquer conjunto de contêineres é microsserviço.",
+        "c": "SOA exige exclusivamente REST.",
+        "d": "Monólito pode ser modular mas implantado em conjunto; microsserviços buscam autonomia de implantação e têm custos distribuídos."
+      },
+      "correct": "d",
+      "explanation": "Autonomia e fronteiras de negócio distinguem a arquitetura, além de falhas parciais e rede.",
+      "distractors": {
+        "a": "Modularidade é possível.",
+        "b": "Contêiner é mecanismo de execução, não arquitetura suficiente.",
+        "c": "SOA pode usar vários protocolos."
+      }
+    },
+    {
+      "id": "ima-comp-eng-17-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-3-3"
+      ],
+      "objectives": [
+        "broker e idempotência"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Consumidor recebe duas vezes o mesmo evento de criação de OS. Qual medida evita efeito duplicado?",
+      "options": {
+        "a": "Registrar identificador processado de forma consistente e tornar efeito idempotente.",
+        "b": "Assumir que broker nunca repete mensagens.",
+        "c": "Remover todos os mecanismos de retentativa.",
+        "d": "Usar HTTP no produtor e ignorar consumidor."
+      },
+      "correct": "a",
+      "explanation": "Entrega pode ser repetida; deduplicação e idempotência controlam efeitos.",
+      "distractors": {
+        "b": "Garantias dependem de broker e configuração.",
+        "c": "Retentativa é útil e não substitui idempotência.",
+        "d": "Protocolo não garante ausência de repetição."
+      }
+    },
+    {
+      "id": "ima-comp-eng-18-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-3-4"
+      ],
+      "objectives": [
+        "coesão acoplamento e escalabilidade"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual decisão favorece alta coesão e baixo acoplamento?",
+      "options": {
+        "a": "Separar tudo em serviços sem definir fronteiras.",
+        "b": "Agrupar regras relacionadas e comunicar módulos por contratos estáveis.",
+        "c": "Duplicar toda regra em todos módulos.",
+        "d": "Fazer módulos acessarem mutuamente detalhes internos."
+      },
+      "correct": "b",
+      "explanation": "Coesão relaciona responsabilidades internas; acoplamento mede dependência entre módulos.",
+      "distractors": {
+        "a": "Distribuição sem fronteiras não garante coesão.",
+        "c": "Duplicação prejudica manutenção.",
+        "d": "Acesso a detalhes eleva dependência."
+      }
+    },
+    {
+      "id": "ima-comp-eng-19-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-4-1"
+      ],
+      "objectives": [
+        "pirâmide testes e estáticos"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual interpretação da pirâmide de testes é adequada?",
+      "options": {
+        "a": "Revisão estática é teste E2E.",
+        "b": "Testes unitários dispensam integração.",
+        "c": "Heurística de distribuição; testes unitários tendem a ser rápidos, E2E mais custosos.",
+        "d": "Norma que exige número fixo de cada nível."
+      },
+      "correct": "c",
+      "explanation": "Pirâmide orienta portfólio, sem proporção obrigatória.",
+      "distractors": {
+        "a": "Estático não executa fluxo completo.",
+        "b": "Unidade não verifica contratos integrados.",
+        "d": "Não impõe cotas normativas."
+      }
+    },
+    {
+      "id": "ima-comp-eng-20-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-4-2"
+      ],
+      "objectives": [
+        "níveis ISTQB"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Teste verifica comunicação entre o sistema de vistorias e um serviço de SMS externo. No CTFL 4.0.1, qual nível mais específico?",
+      "options": {
+        "a": "Teste de componente isolado.",
+        "b": "Teste de aceitação obrigatoriamente.",
+        "c": "Teste estático.",
+        "d": "Integração de sistemas."
+      },
+      "correct": "d",
+      "explanation": "Integração de sistemas verifica interfaces entre sistemas.",
+      "distractors": {
+        "a": "Componente isolado não testa comunicação real.",
+        "b": "Aceitação verifica necessidades/prontidão, não é a classificação mais específica.",
+        "c": "O cenário executa interfaces."
+      }
+    },
+    {
+      "id": "ima-comp-eng-21-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-4-3"
+      ],
+      "objectives": [
+        "objetivos e técnicas"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Executar 1.000 requisições sem observar código, verificando que 95% respondem em 300 ms, é:",
+      "options": {
+        "a": "Teste não funcional de desempenho, podendo ser caixa-preta.",
+        "b": "Teste funcional caixa-branca obrigatoriamente.",
+        "c": "Inspeção estática.",
+        "d": "Teste de aceitação manual exclusivamente."
+      },
+      "correct": "a",
+      "explanation": "A meta é qualidade de desempenho e o teste observa comportamento externo.",
+      "distractors": {
+        "b": "Não usa estrutura interna nem requisito funcional principal.",
+        "c": "Há execução dinâmica.",
+        "d": "Não depende de aceitação manual."
+      }
+    },
+    {
+      "id": "ima-comp-eng-22-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-4-4"
+      ],
+      "objectives": [
+        "reteste regressão smoke"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Após corrigir falha no cálculo, repetir caso que falhava e depois fluxos não alterados para achar efeitos colaterais corresponde a:",
+      "options": {
+        "a": "Dois testes exclusivamente de desempenho.",
+        "b": "Confirmação/reteste e regressão.",
+        "c": "Regressão e confirmação, nessa ordem.",
+        "d": "Smoke e inspeção estática."
+      },
+      "correct": "b",
+      "explanation": "Reteste confirma correção; regressão verifica efeitos em funcionalidades existentes.",
+      "distractors": {
+        "a": "Não há meta de desempenho.",
+        "c": "Ordem invertida.",
+        "d": "Smoke é checagem rápida; inspeção não executa software."
+      }
+    },
+    {
+      "id": "ima-comp-eng-23-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-4-4"
+      ],
+      "objectives": [
+        "classes de equivalência e doubles"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma função aceita idade inteira de 18 a 65 inclusive. Qual descrição é correta?",
+      "options": {
+        "a": "Mock e stub são sempre sinônimos de teste de carga.",
+        "b": "Teste estático exige executar todos os casos.",
+        "c": "Particionamento identifica classes válidas e inválidas; análise de limites testa valores próximos aos extremos.",
+        "d": "Particionamento exige testar todos os inteiros."
+      },
+      "correct": "c",
+      "explanation": "São técnicas de projeto de teste complementares.",
+      "distractors": {
+        "a": "Stub fornece resposta e mock pode verificar interação.",
+        "b": "Estático não executa.",
+        "d": "Selecionar representantes reduz casos."
+      }
+    },
+    {
+      "id": "ima-comp-eng-24-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-4-5"
+      ],
+      "objectives": [
+        "cobertura e limites"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Sete de oito resultados de decisão foram exercitados. Qual cobertura de ramos e conclusão?",
+      "options": {
+        "a": "80%; garante ausência de defeitos.",
+        "b": "87,5%; prova correção de todas as saídas.",
+        "c": "100%; qualquer teste que passa cobre tudo.",
+        "d": "87,5%; não garante ausência de defeitos."
+      },
+      "correct": "d",
+      "explanation": "7/8=0,875; cobertura mede execução, não qualidade de assertivas.",
+      "distractors": {
+        "a": "Cálculo e garantia estão incorretos.",
+        "b": "Ramos exercitados podem ter resultados errados.",
+        "c": "Um resultado ainda não foi exercitado."
+      }
+    },
+    {
+      "id": "ima-comp-eng-25-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-5-1"
+      ],
+      "objectives": [
+        "ciclo TDD"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual ordem de um ciclo TDD típico?",
+      "options": {
+        "a": "Teste falha, implementação mínima passa, refatoração com testes verdes.",
+        "b": "Implementação completa, deploy, escrever teste.",
+        "c": "Refatorar, excluir teste, implementar.",
+        "d": "Escrever todos testes somente após entregar."
+      },
+      "correct": "a",
+      "explanation": "Red-Green-Refactor usa feedback incremental.",
+      "distractors": {
+        "b": "Não começa por teste falhando.",
+        "c": "Excluir teste reduz feedback.",
+        "d": "Contradiz desenvolvimento orientado a testes."
+      }
+    },
+    {
+      "id": "ima-comp-eng-26-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-5-2"
+      ],
+      "objectives": [
+        "BDD versus TDD"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual descrição melhor distingue BDD de TDD?",
+      "options": {
+        "a": "BDD exige que nenhum teste seja automatizado.",
+        "b": "BDD busca entendimento compartilhado do comportamento; TDD orienta pequenos ciclos de implementação por testes.",
+        "c": "BDD é só teste manual; TDD é só teste de carga.",
+        "d": "São mutuamente excludentes."
+      },
+      "correct": "b",
+      "explanation": "BDD promove descoberta colaborativa; ambos podem coexistir e automatizar exemplos.",
+      "distractors": {
+        "a": "Automatização de cenários é possível.",
+        "c": "Não são definidos por execução manual ou carga.",
+        "d": "Podem ser usados juntos."
+      }
+    },
+    {
+      "id": "ima-comp-eng-27-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-5-3"
+      ],
+      "objectives": [
+        "Gherkin"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em “Dado que há um laudo aprovado, quando o fiscal encerrar a OS, então o estado deve ser encerrada”, o então descreve:",
+      "options": {
+        "a": "A ação de encerramento.",
+        "b": "O nome da linguagem de programação.",
+        "c": "Resultado observável esperado.",
+        "d": "Precondição inicial."
+      },
+      "correct": "c",
+      "explanation": "Então descreve a consequência verificável; Dado contextualiza e Quando é ação.",
+      "distractors": {
+        "a": "A ação está em Quando.",
+        "b": "Não é nome de linguagem.",
+        "d": "A precondição está em Dado."
+      }
+    },
+    {
+      "id": "ima-comp-eng-28-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-6-1"
+      ],
+      "objectives": [
+        "working tree stage commit remoto"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Após editar arquivo e executar git add, mas antes de commit, qual estado?",
+      "options": {
+        "a": "Mudança já publicada no remoto.",
+        "b": "Histórico remoto reescrito.",
+        "c": "Alteração obrigatoriamente removida da working tree.",
+        "d": "Mudança selecionada no index/stage, ainda sem novo commit."
+      },
+      "correct": "d",
+      "explanation": "Add prepara conteúdo para o próximo commit.",
+      "distractors": {
+        "a": "Publicação exige push.",
+        "b": "Add não altera commits existentes.",
+        "c": "Arquivo permanece na área de trabalho."
+      }
+    },
+    {
+      "id": "ima-comp-eng-29-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-6-2"
+      ],
+      "objectives": [
+        "fetch e pull"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Quer obter referências atualizadas do remoto sem integrar ao ramo atual. Qual comando?",
+      "options": {
+        "a": "git fetch origin",
+        "b": "git pull origin",
+        "c": "git push origin",
+        "d": "git commit"
+      },
+      "correct": "a",
+      "explanation": "Fetch obtém referências e objetos sem integrar automaticamente.",
+      "distractors": {
+        "b": "Pull busca e integra conforme estratégia.",
+        "c": "Push envia commits.",
+        "d": "Commit registra conteúdo local."
+      }
+    },
+    {
+      "id": "ima-comp-eng-30-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-6-3"
+      ],
+      "objectives": [
+        "revert reset merge rebase"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um commit já compartilhado precisa ser desfeito sem reescrever histórico. Qual comando costuma ser apropriado?",
+      "options": {
+        "a": "git clone sem outra alteração",
+        "b": "git revert do commit",
+        "c": "git reset --hard seguido de force push",
+        "d": "git rebase para apagar o commit público"
+      },
+      "correct": "b",
+      "explanation": "Revert cria novo commit com alteração inversa.",
+      "distractors": {
+        "a": "Clone não altera histórico remoto.",
+        "c": "Reset e force push podem reescrever histórico compartilhado.",
+        "d": "Rebase também pode reescrever commits."
+      }
+    },
+    {
+      "id": "ima-comp-eng-31-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-7-1"
+      ],
+      "objectives": [
+        "pipeline e artefato"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "CI compila com sucesso, mas teste de integração falha. Qual interpretação?",
+      "options": {
+        "a": "Deploy deve acontecer para ocultar falha.",
+        "b": "Teste de integração pode ser ignorado por definição de CI.",
+        "c": "Artefato não deve ser tratado como versão aprovada; investigar e corrigir antes de liberar.",
+        "d": "Build bem-sucedido prova todos requisitos."
+      },
+      "correct": "c",
+      "explanation": "Pipeline usa múltiplas verificações; falha impede aceite de acordo com critérios.",
+      "distractors": {
+        "a": "Ocultar falha viola qualidade.",
+        "b": "CI inclui feedback de testes.",
+        "d": "Compilação não prova comportamento."
+      }
+    },
+    {
+      "id": "ima-comp-eng-32-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-7-2"
+      ],
+      "objectives": [
+        "delivery deployment e DevOps"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação distingue entrega contínua de implantação contínua?",
+      "options": {
+        "a": "Ambas exigem produção manual em toda alteração.",
+        "b": "CI é sinônimo de deployment.",
+        "c": "Uma ferramenta de pipeline garante DevOps automaticamente.",
+        "d": "Delivery mantém versão liberável; deployment automatiza ida à produção após critérios."
+      },
+      "correct": "d",
+      "explanation": "A diferença é automação da liberação em produção; DevOps é prática sociotécnica.",
+      "distractors": {
+        "a": "Deployment automatiza produção.",
+        "b": "CI trata integração e verificações.",
+        "c": "Ferramenta não garante colaboração e práticas."
+      }
+    },
+    {
+      "id": "ima-comp-eng-33-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-8-1"
+      ],
+      "objectives": [
+        "processo thread concorrência paralelismo"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Quatro threads em um único núcleo progridem por alternância. Qual afirmação?",
+      "options": {
+        "a": "Pode haver concorrência sem paralelismo simultâneo; threads compartilham memória do processo.",
+        "b": "Quatro threads exigem quatro núcleos.",
+        "c": "Cada thread sempre possui espaço de endereçamento independente.",
+        "d": "Concorrência elimina risco de corrida."
+      },
+      "correct": "a",
+      "explanation": "Sobreposição temporal não exige execução simultânea; compartilhamento requer sincronização.",
+      "distractors": {
+        "b": "Escalonamento permite várias threads por núcleo.",
+        "c": "Threads compartilham recursos do processo.",
+        "d": "Corridas podem ocorrer justamente por compartilhamento."
+      }
+    },
+    {
+      "id": "ima-comp-eng-34-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-8-2"
+      ],
+      "objectives": [
+        "imagem contêiner VM e volume"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Dados precisam sobreviver à remoção e recriação do contêiner. Qual medida?",
+      "options": {
+        "a": "Concluir que contêiner inclui sempre SO convidado completo.",
+        "b": "Usar volume persistente configurado e backups conforme necessidade.",
+        "c": "Guardar apenas na camada gravável efêmera.",
+        "d": "Tratar imagem como instância em execução."
+      },
+      "correct": "b",
+      "explanation": "Volume separa persistência do ciclo de vida do contêiner.",
+      "distractors": {
+        "a": "Contêiner usualmente compartilha kernel.",
+        "c": "Camada gravável pode ser removida.",
+        "d": "Imagem é modelo para instâncias."
+      }
+    },
+    {
+      "id": "ima-comp-eng-35-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-8-3"
+      ],
+      "objectives": [
+        "IaaS PaaS SaaS"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em IaaS, quem tipicamente gerencia SO convidado, aplicação e dados?",
+      "options": {
+        "a": "Ninguém, porque nuvem elimina segurança.",
+        "b": "Somente fornecedor de SaaS.",
+        "c": "Cliente, dentro da responsabilidade compartilhada.",
+        "d": "Provedor sempre gerencia todos os dados e aplicação."
+      },
+      "correct": "c",
+      "explanation": "IaaS oferece infraestrutura; cliente gerencia camadas superiores conforme contrato.",
+      "distractors": {
+        "a": "Responsabilidade não desaparece.",
+        "b": "SaaS é outro modelo.",
+        "d": "Isso se aproxima de oferta gerenciada mais ampla, não regra IaaS."
+      }
+    },
+    {
+      "id": "ima-comp-eng-36-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-9-1"
+      ],
+      "objectives": [
+        "SOLID"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Serviço de laudos também envia SMS e calcula cobrança. Qual princípio orienta separar motivos independentes de mudança?",
+      "options": {
+        "a": "LSP necessariamente.",
+        "b": "ISP necessariamente.",
+        "c": "Singleton.",
+        "d": "SRP."
+      },
+      "correct": "d",
+      "explanation": "SRP busca coesão em torno de razão de mudança/responsabilidade.",
+      "distractors": {
+        "a": "LSP trata contrato de subtipos.",
+        "b": "ISP trata interfaces específicas aos clientes.",
+        "c": "Singleton é padrão criacional, não princípio SOLID."
+      }
+    },
+    {
+      "id": "ima-comp-eng-37-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-9-1"
+      ],
+      "objectives": [
+        "LSP ISP DIP OCP"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma extensão troca implementação de repositório via interface sem alterar núcleo; subtipo conserva contrato, cliente recebe só operações necessárias. Qual associação?",
+      "options": {
+        "a": "DIP/OCP, LSP e ISP, respectivamente.",
+        "b": "SRP, Singleton e Observer.",
+        "c": "LSP, OCP e Builder.",
+        "d": "ISP, Factory Method e SRP."
+      },
+      "correct": "a",
+      "explanation": "Abstração e extensão correspondem a DIP/OCP; substituição a LSP; interface específica a ISP.",
+      "distractors": {
+        "b": "Dois são padrões e não correspondem aos critérios.",
+        "c": "As relações estão trocadas.",
+        "d": "Factory Method não representa substituição contratual."
+      }
+    },
+    {
+      "id": "ima-comp-eng-38-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-9-2"
+      ],
+      "objectives": [
+        "Strategy Observer Factory Method"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Alternar política de prioridade, notificar interessados e permitir a subclasses escolher produto concreto são respectivamente:",
+      "options": {
+        "a": "Builder, Adapter e Strategy.",
+        "b": "Strategy, Observer e Factory Method.",
+        "c": "Observer, Strategy e Builder.",
+        "d": "Adapter, Singleton e Observer."
+      },
+      "correct": "b",
+      "explanation": "Cada padrão tem intenção distinta: comportamento intercambiável, notificação e criação delegada.",
+      "distractors": {
+        "a": "A ordem e intenções não correspondem.",
+        "c": "Primeiros invertidos e Builder constrói em etapas.",
+        "d": "Adapter adapta interface; Singleton controla instância."
+      }
+    },
+    {
+      "id": "ima-comp-eng-39-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-9-2"
+      ],
+      "objectives": [
+        "Builder Adapter Singleton"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Construir relatório complexo em etapas, adaptar interface de biblioteca e controlar uma instância em contexto definido são respectivamente:",
+      "options": {
+        "a": "Singleton, Builder e Adapter.",
+        "b": "Strategy, Observer e Factory Method.",
+        "c": "Builder, Adapter e Singleton.",
+        "d": "Factory Method, Observer e Strategy."
+      },
+      "correct": "c",
+      "explanation": "São intenções de construção, compatibilidade e controle de instância.",
+      "distractors": {
+        "a": "Ordem invertida.",
+        "b": "Intenções não correspondem.",
+        "d": "Factory Method não exige etapas de construção; demais não correspondem."
+      }
+    },
+    {
+      "id": "ima-comp-eng-40-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-9-3"
+      ],
+      "objectives": [
+        "Scrum responsabilidades eventos artefatos"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual relação entre artefato Scrum e compromisso está correta?",
+      "options": {
+        "a": "Product Backlog—Definition of Done; Sprint Backlog—Product Goal.",
+        "b": "Incremento—Sprint Goal exclusivamente.",
+        "c": "Scrum Master—Product Goal como artefato.",
+        "d": "Product Backlog—Product Goal; Sprint Backlog—Sprint Goal; Incremento—Definition of Done."
+      },
+      "correct": "d",
+      "explanation": "Guia Scrum 2020 define esses três compromissos.",
+      "distractors": {
+        "a": "Os compromissos estão trocados.",
+        "b": "Incremento tem Definition of Done.",
+        "c": "Scrum Master é responsabilidade, não artefato."
+      }
+    },
+    {
+      "id": "ima-comp-eng-41-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-9-3"
+      ],
+      "objectives": [
+        "Scrum Kanban XP e modelo V"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual conjunto está correto?",
+      "options": {
+        "a": "Kanban limita WIP; XP valoriza pair programming; modelo V relaciona especificação e níveis de teste.",
+        "b": "Kanban exige sprint de um mês; XP exclui testes; modelo V não testa.",
+        "c": "Kanban é linguagem UML; XP é SGBD.",
+        "d": "Modelo V é sinônimo de Scrum."
+      },
+      "correct": "a",
+      "explanation": "São características reconhecíveis e distintas.",
+      "distractors": {
+        "b": "Kanban não exige Sprint; XP enfatiza testes.",
+        "c": "Não correspondem a linguagens ou SGBDs.",
+        "d": "Modelo V e Scrum são abordagens distintas."
+      }
+    },
+    {
+      "id": "ima-comp-eng-42-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-10-1"
+      ],
+      "objectives": [
+        "síntese integrada"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe precisa testar regra isolada, registrar mudança local e publicar artefato já aprovado automaticamente em produção. Qual sequência conceitual?",
+      "options": {
+        "a": "Teste de carga, git clone, Kanban.",
+        "b": "Teste unitário, git commit, continuous deployment.",
+        "c": "Teste de sistema, git fetch, continuous delivery manual.",
+        "d": "Teste estático, git push sem commit, Scrum Review."
+      },
+      "correct": "b",
+      "explanation": "Cada decisão atende respectivamente teste isolado, histórico local e publicação automatizada.",
+      "distractors": {
+        "a": "Carga, clone e Kanban não cumprem esses objetivos.",
+        "c": "Sistema testa conjunto; fetch busca remoto; delivery pode exigir liberação.",
+        "d": "Estático não testa execução de regra; review não publica."
+      }
+    },
+    {
+      "id": "ima-comp-eng-43-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "etapa-10-2"
+      ],
+      "objectives": [
+        "distinções integradas"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Equipe repete falha corrigida, busca defeitos em outros fluxos, inspeciona produto com stakeholders e melhora processo de trabalho. Qual sequência?",
+      "options": {
+        "a": "Smoke, implantação, Daily Scrum, Planning.",
+        "b": "Verificação estática, commit, Kanban, XP.",
+        "c": "Reteste, regressão, Sprint Review, Sprint Retrospective.",
+        "d": "Regressão, reteste, Retrospective, Review."
+      },
+      "correct": "c",
+      "explanation": "Reteste confirma correção; regressão busca efeitos; Review inspeciona resultado e Retrospective melhora trabalho.",
+      "distractors": {
+        "a": "Não correspondem aos objetivos apresentados.",
+        "b": "Não descrevem as ações.",
+        "d": "As duas duplas estão invertidas."
+      }
+    }
+  ]
+}
