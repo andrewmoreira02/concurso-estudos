@@ -7314,7 +7314,14 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "global:integration": {
+        "execution_id": "reconcile-7dec-catalog-53be",
+        "reserved_at": "2026-12-08T01:38:28.044Z",
+        "expires_at": "2026-12-08T03:38:28.044Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
