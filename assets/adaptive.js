@@ -236,6 +236,7 @@ function model(){
  // Recomendar uma faixa exata após leitura integral do módulo correspondente.
  // O link inclui os limites; o quiz não carrega outros itens do banco.
  const attempted=new Set(getSessionLogs().filter(l=>l.exam===exam).flatMap(l=>Array.isArray(l.questionIds)?l.questionIds:[]));
+ if(exam==='casan')for(const set of questionSets)for(const id of set.annulled_question_ids||[])attempted.add(id);
  const usableDailyQuiz=l=>l.daily&&l.subjects?.ima&&typeof l.question_href==='string'&&/^aulas\/questoes-[a-z0-9-]+\.html(?:\?de=\d+&ate=\d+)?$/.test(l.question_href)&&Array.isArray(l.question_ids)&&l.question_ids.length>0;
  const dailyQuestionSets=exam==='ima'?lessons.filter(usableDailyQuiz):[];
  const hasUnansweredValid=l=>l.question_ids.some(id=>!attempted.has(id)&&!(l.annulled_question_ids||[]).includes(id));

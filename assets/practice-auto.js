@@ -312,7 +312,7 @@ function pickFor(task){
   }
  }
  const rank=q=>q.kind!=='adaptada'?3:s.exam==='casan'?(q.source?.bank==='Instituto AOCP'?0:1):(q.source?.bank==='FURB'?0:1);
- const all=bank.questions.filter(q=>q.exams.includes(s.exam)&&q.subject===s.subject)
+ const all=bank.questions.filter(q=>!q.annulled&&q.exams.includes(s.exam)&&q.subject===s.subject)
  .sort((a,b)=>rank(a)-rank(b));
  const topic=norm(s.topic);
  const tokens={engenharia:['engenharia','qualidade','requisitos','uml','ci/cd','teste'],seguranca:['seguranca','api','autenticacao','autorizacao','oauth','jwt','pkce'],algoritmos:['algoritmo','objeto','solid','estrutura','orientacao'], 'banco-dados':['banco','sql','join','normalizacao','acid'],portugues:['portugues','interpretacao','gramatica','coesao'],rlm:['raciocinio','rlm','combinatoria','pg','pa','probabilidade'],legislacao:['legislacao','etica','governanca'],atualidades:['atualidades','ambiente','sustentabilidade']};
