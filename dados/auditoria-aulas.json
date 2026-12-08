@@ -7532,18 +7532,6 @@
         "reserved_at": "2026-12-08T02:38:30Z",
         "expires_at": "2026-12-08T04:38:30Z",
         "status": "reserved"
-      },
-      "ima-2027-01-23": {
-        "execution_id": "audit-20261207-2340-8a71d43c",
-        "reserved_at": "2026-12-08T02:40:00.000Z",
-        "expires_at": "2026-12-08T04:40:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-25": {
-        "execution_id": "audit-20261207-2340-8a71d43c",
-        "reserved_at": "2026-12-08T02:40:00.000Z",
-        "expires_at": "2026-12-08T04:40:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -13604,37 +13592,73 @@
       },
       "ima-2027-01-23": {
         "status": "partial",
-        "execution_id": "curriculum-gerais-20261207-1207-71ca",
-        "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
-        "updated_at": "2026-12-07T15:07:00Z",
-        "expired_lease_reconciliation": {
-          "lease": {
-            "execution_id": "curriculum-gerais-20261207-1207-71ca",
-            "reserved_at": "2026-12-07T19:32:00Z",
-            "expires_at": "2026-12-07T21:32:00Z",
-            "status": "reserved"
-          },
-          "at": "2026-12-08T00:57:00Z",
-          "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
-          "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
-        }
+        "execution_id": "audit-20261207-2340-8a71d43c",
+        "reference_head": "6284c128f238196239ae124fbbc06d614f458d9d",
+        "prior_checkpoint": {
+          "status": "partial",
+          "execution_id": "curriculum-gerais-20261207-1207-71ca",
+          "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
+          "updated_at": "2026-12-07T15:07:00Z",
+          "expired_lease_reconciliation": {
+            "lease": {
+              "execution_id": "curriculum-gerais-20261207-1207-71ca",
+              "reserved_at": "2026-12-07T19:32:00Z",
+              "expires_at": "2026-12-07T21:32:00Z",
+              "status": "reserved"
+            },
+            "at": "2026-12-08T00:57:00Z",
+            "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
+            "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+          }
+        },
+        "verified": [
+          "10 questões resolvidas; respostas A B C D E A B C D C preservadas.",
+          "Corrigida justificativa numericamente falsa do distrator 7200: 3²×10×9×8 = 6480.",
+          "Explicitadas condições de contagem, independência/condicional e sorteio equiprovável.",
+          "Renderizadores oficiais reproduziram byte a byte os HTMLs anteriores e regeneraram os novos; IDs e gabaritos preservados."
+        ],
+        "pending": [
+          "CI, deploy e inspeção visual desta revisão; validação semântica de objetivos literais e curadoria FURB."
+        ],
+        "next_action": "Conferir workflows do commit da revisão e completar aceite independente; não incrementar contador enquanto houver pendências.",
+        "commits": [
+          "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384"
+        ]
       },
       "ima-2027-01-25": {
         "status": "partial",
-        "execution_id": "curriculum-gerais-20261207-1207-71ca",
-        "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
-        "updated_at": "2026-12-07T15:07:00Z",
-        "expired_lease_reconciliation": {
-          "lease": {
-            "execution_id": "curriculum-gerais-20261207-1207-71ca",
-            "reserved_at": "2026-12-07T19:32:00Z",
-            "expires_at": "2026-12-07T21:32:00Z",
-            "status": "reserved"
-          },
-          "at": "2026-12-08T00:57:00Z",
-          "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
-          "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
-        }
+        "execution_id": "audit-20261207-2340-8a71d43c",
+        "reference_head": "6284c128f238196239ae124fbbc06d614f458d9d",
+        "prior_checkpoint": {
+          "status": "partial",
+          "execution_id": "curriculum-gerais-20261207-1207-71ca",
+          "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
+          "updated_at": "2026-12-07T15:07:00Z",
+          "expired_lease_reconciliation": {
+            "lease": {
+              "execution_id": "curriculum-gerais-20261207-1207-71ca",
+              "reserved_at": "2026-12-07T19:32:00Z",
+              "expires_at": "2026-12-07T21:32:00Z",
+              "status": "reserved"
+            },
+            "at": "2026-12-08T00:57:00Z",
+            "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
+            "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+          }
+        },
+        "verified": [
+          "14 questões resolvidas; respostas A B C D E A B C D E E C B D preservadas.",
+          "Precisada classificação de fragmento informativo-injuntivo e exemplo de relativas restritiva/explicativa.",
+          "Justificativa e distratores da questão 7 agora distinguem condição necessária, autorização e ocorrência efetiva.",
+          "Renderizadores oficiais reproduziram byte a byte os HTMLs anteriores e regeneraram os novos; IDs e gabaritos preservados."
+        ],
+        "pending": [
+          "CI, deploy e inspeção visual desta revisão; validação semântica de objetivos literais e curadoria FURB."
+        ],
+        "next_action": "Conferir workflows do commit da revisão e completar aceite independente; não incrementar contador enquanto houver pendências.",
+        "commits": [
+          "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384"
+        ]
       },
       "ima-2026-12-24": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",

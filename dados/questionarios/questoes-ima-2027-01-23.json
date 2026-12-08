@@ -26,7 +26,7 @@
       "distractors": {
         "b": "900 usa apenas dois algarismos (3²×10²).",
         "c": "6000 exige letras distintas (3×2×10³), contra a repetição permitida.",
-        "d": "7200 exige dígitos distintos (3²×10×9×8).",
+        "d": "7200 = 10×9×8×10; não corresponde às duas posições de letras e três de algarismos. Mesmo se os dígitos fossem distintos, seriam 3²×10×9×8 = 6480.",
         "e": "3000 usa somente uma letra (3×10³)."
       }
     },
@@ -181,7 +181,7 @@
         "d46-2-2"
       ],
       "difficulty": "intermediária",
-      "prompt": "4 vermelhas e 6 brancas: duas vermelhas sem reposição?",
+      "prompt": "Uma urna contém 4 bolas vermelhas e 6 brancas. Duas bolas são sorteadas ao acaso, uniformemente entre as restantes, sem reposição. Qual é a probabilidade de ambas serem vermelhas?",
       "options": {
         "a": "4/25",
         "b": "1/5",
@@ -205,7 +205,7 @@
         "d46-2-2"
       ],
       "difficulty": "intermediária",
-      "prompt": "40 registros, 12 com erro, 8 destes atrasados. P(atraso|erro)?",
+      "prompt": "De 40 registros, 12 têm erro e, dentre estes, 8 estão atrasados. Escolhendo um registro ao acaso, com igual probabilidade para cada registro, qual é P(atraso|erro)?",
       "options": {
         "a": "1/5",
         "b": "3/10",

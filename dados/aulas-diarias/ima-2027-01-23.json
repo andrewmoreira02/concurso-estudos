@@ -24,7 +24,7 @@
             {
               "type": "text",
               "paragraphs": [
-                "Princípio aditivo: somar casos mutuamente exclusivos; multiplicativo: multiplicar possibilidades de etapas. Se dependem de escolhas anteriores, conte casos ou faça árvore. Sem repetição, opções diminuem; com repetição, permanecem. Em números primeiro algarismo não pode ser zero; em códigos pode quando permitido."
+                "Princípio aditivo: some casos mutuamente exclusivos. Princípio multiplicativo: multiplique as quantidades de escolhas sucessivas quando a quantidade de opções de cada etapa é a mesma para todos os prefixos admissíveis; as escolhas não precisam ser independentes. Se as quantidades variam conforme as escolhas anteriores, separe em casos disjuntos ou faça uma árvore. Sem repetição, opções diminuem quando a escolha exclui um elemento disponível. Em números de vários algarismos, o primeiro não pode ser zero; códigos podem permitir zero inicial."
               ]
             },
             {
@@ -61,7 +61,8 @@
             {
               "type": "text",
               "paragraphs": [
-                "n!=produto de 1 a n, 0!=1. Permutação simples n!; arranjo de p elementos distintos com ordem n!/(n−p)!; combinação sem ordem n!/[p!(n−p)!]. Permutação com elementos repetidos: divida pelos fatoriais das multiplicidades. Cargos distintos exigem ordem; comissão sem cargos não. Para adjacência trate elementos como bloco e conte ordens internas."
+                "n!=produto de 1 a n, 0!=1. Permutação simples n!; arranjo de p elementos distintos com ordem n!/(n−p)!; combinação sem ordem n!/[p!(n−p)!]. Permutação com elementos repetidos: divida pelos fatoriais das multiplicidades. Cargos distintos exigem ordem; comissão sem cargos não. Para adjacência trate elementos como bloco e conte ordens internas.",
+                "As fórmulas de arranjo e combinação simples pressupõem n objetos distintos, sem reposição, e 0 ≤ p ≤ n. Permutação simples ordena todos os n objetos; combinação conta cada seleção de p objetos uma vez, dividindo as p! ordens equivalentes."
               ]
             },
             {
@@ -158,7 +159,7 @@
               "type": "concept",
               "title": "Independência não é exclusão",
               "paragraphs": [
-                "Eventos mutuamente exclusivos não ocorrem juntos: P(A∩B)=0. Se ambos têm probabilidade positiva, não são independentes. Independência significa que conhecer B não altera P(A), e permite multiplicar probabilidades. Em um dado, par e maior que 4 compartilham o resultado 6, portanto não são disjuntos."
+                "Eventos mutuamente exclusivos não ocorrem juntos: P(A∩B)=0. Se ambos têm probabilidade positiva, não são independentes. Independência significa P(A∩B)=P(A)P(B); quando P(B)>0, equivale a P(A|B)=P(A). Em um dado, par e maior que 4 compartilham o resultado 6, portanto não são disjuntos."
               ]
             }
           ]
