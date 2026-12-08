@@ -7314,7 +7314,14 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "global:integration": {
+        "execution_id": "audit-import-fence-20261207-2241-3f7a",
+        "reserved_at": "2026-12-08T01:41:00Z",
+        "expires_at": "2026-12-08T03:41:00Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
