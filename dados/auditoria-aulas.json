@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-aceite-editorial-20261208-1835-b8c2",
-        "reserved_at": "2026-12-08T18:49:00.862Z",
-        "expires_at": "2026-12-08T20:49:00.862Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-aceite-editorial-20261208-1835-b8c2",
-        "reserved_at": "2026-12-08T18:49:00.862Z",
-        "expires_at": "2026-12-08T20:49:00.862Z",
-        "status": "reserved"
-      },
-      "global:mobile-audit": {
-        "execution_id": "mel-aceite-editorial-20261208-1835-b8c2",
-        "reserved_at": "2026-12-08T18:49:00.862Z",
-        "expires_at": "2026-12-08T20:49:00.862Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -14006,7 +13988,8 @@
           "Corrigida contradição documental: issue #2 efetivamente aberta, cabeçalho não deve anunciar encerramento nem aceite visual vigente.",
           "Matriz 48125372320 (seis larguras e consolidação) e navegação 48125372462 aprovadas; deploy 48127238013 do lote 17–21 aprovado.",
           "Run 48127240001 aprovado nos seis shards e consolidação, inclusive regressão de dependências/invalidação e captura real de requisições Playwright; não certifica inspeção visual individual. Run 48127240333 in_progress/null.",
-          "48127240333 concluído com sucesso, HEAD ce2f2fcdeb41f00bbcdf46c6ed3193e73f3be96b; jobs smoke-adaptive 147693459354 e smoke-mobile 147693459988, todos os passos executados aprovados."
+          "48127240333 concluído com sucesso, HEAD ce2f2fcdeb41f00bbcdf46c6ed3193e73f3be96b; jobs smoke-adaptive 147693459354 e smoke-mobile 147693459988, todos os passos executados aprovados.",
+          "Matriz 48130657356 aprovada nos seis shards e consolidação, navegação 48130657325 aprovada nos dois jobs, revisão ae083db; não constitui inspeção visual individual."
         ],
         "pending": [
           "Centralizar perfil POCO F8 Pro, inspeção individual e inconclusões axe; avaliar casos de ciclos e refinamento do manifesto e inventário publicado, sem repetir regressões já comprovadas."
@@ -19890,7 +19873,7 @@
       "global:lesson-editorial-cleanup": {
         "execution_id": "mel-editorial-20261208-1826-72c9",
         "at": "2026-12-08T18:26:00Z",
-        "status": "implementado_aguardando_validacao",
+        "status": "parcial",
         "reference_head": "3de21f2a7d7c4edad2ca031d1295879f58ab5c06",
         "materials": [
           "ima-2026-11-24",
@@ -19913,7 +19896,12 @@
           "ima-2026-12-19",
           "ima-2026-12-21",
           "ima-2026-12-22",
-          "ima-2026-12-23"
+          "ima-2026-12-23",
+          "ima-2026-12-24",
+          "ima-2026-12-26",
+          "ima-2026-12-28",
+          "ima-2026-12-29",
+          "ima-2026-12-30"
         ],
         "batch_materials": [
           "ima-2026-12-24",
@@ -19926,19 +19914,18 @@
           "12 arquivos de conteúdo: cinco descrições JSON, duas ocorrências correspondentes por HTML, cinco cartões e cinco exceções removidas; 20 IDs Lido preservados; conteúdo restante intacto por comparação exata.",
           "Transformação determinística do campo description conforme os dois pontos de interpolação desc do gerador; --check integral ainda depende do CI.",
           "Run 48130657524 aprovado, incluindo regerar-materiais.mjs --check, catálogo, ritmo, rastreabilidade e reservas. Backup/planejamento browser 48130657748 aprovado. Deploy do próprio commit 48130653512 com build, deploy e report-build-status aprovados. Passo verificar-codigo-publicado.mjs do job 147705661640 (48130657438) aprovado, incluindo comparação de todos os HTMLs editoriais e catálogo; logs completos ainda não disponíveis durante execução.",
-          "Reconsulta final: workflow publicado 48130657438 completou com sucesso, além dos geradores, backup e Pages já aprovados."
+          "Reconsulta final: workflow publicado 48130657438 completou com sucesso, além dos geradores, backup e Pages já aprovados.",
+          "Reconciliação final: 48130657205 (todos os quizzes), 48130657325 (ambos os jobs de navegação), 48130657356 (seis shards e consolidação) concluídos com sucesso, passos efetivos conferidos. Sete workflows aprovados no commit ae083db. Comparação com HEAD anterior à reserva e HEAD reservado confirma apenas fila, registro e documentação alterados; evidência pública permanece válida."
         ],
         "inventory": {
           "generated_sources": 48,
-          "cleaned": 21,
-          "implemented_pending": 5,
+          "cleaned": 26,
           "pending_review": 22
         },
         "pending": [
-          "Reconciliar conclusão de matriz mobile 48130657356, navegação 48130657325 e quizzes 48130657205; publicação 48130657438 aprovada, não repetir edição.",
-          "Após aceite, continuar 27–31, microaulas, legados, modelos e geradores."
+          "Limpeza a partir da Aula 27, microaulas, materiais legados, modelos e geradores; inspeção visual individual permanece em MEL-MOBILE."
         ],
-        "next_action": "Consultar os três runs restantes vinculados a ae083db; aceitar escopo editorial comprovado e prosseguir 27–31.",
+        "next_action": "Selecionar aulas 27–31; não reabrir limpeza 01–26 sem regressão comprovada.",
         "prior_checkpoint": {
           "execution_id": "mel-editorial-20261208-1810-f7b2",
           "at": "2026-12-08T18:12:00Z",
@@ -20458,14 +20445,14 @@
           {
             "id": 48130657205,
             "name": "Aceite funcional integral dos questionários",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48130657356,
             "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48130657438,
@@ -20476,8 +20463,8 @@
           {
             "id": 48130657325,
             "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48130657748,
@@ -20497,7 +20484,23 @@
             "status": "completed",
             "conclusion": "success"
           }
-        ]
+        ],
+        "batch_acceptance": {
+          "status": "aceito",
+          "scope": "Limpeza editorial 22–26: fonte, HTML, catálogo, prevenção, testes pertinentes e publicação",
+          "commit": "ae083dbfbf64cb902ca2491fa7a24c558aaee06e",
+          "tests": [
+            48130657748,
+            48130657524,
+            48130657438,
+            48130657205,
+            48130657325,
+            48130657356,
+            48130653512
+          ],
+          "accepted_by": "mel-aceite-editorial-20261208-1835-b8c2",
+          "visual_manual": false
+        }
       },
       "global:editorial-automation": {
         "execution_id": "mel-reconcile-20261208-1826-72c9",
