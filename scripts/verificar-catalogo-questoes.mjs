@@ -18,7 +18,24 @@ for(const l of lessons){
  if(l.question_href!==href)errors.push(l.id+': link de questões divergente');
  if(!existsSync(resolve(root,href)))errors.push(l.id+': HTML de questões ausente');
  const entries=Object.values(conf.calendar.special).flatMap(rows=>rows.filter(x=>x.href===href));
- if(!entries.length||entries.some(entry=>!entry.title.includes(ids.length+' itens')))errors.push(l.id+': agenda divergente');
+ if(!entries.length)errors.push(l.id+': agenda sem vínculo ao questionário');
+ const annulled=q.questions.filter(x=>x.annulled===true).length;
+ const counts=[
+  ['itens', /\b(\d+)\s+itens?\b/gi, ids.length],
+  ['autorais', /\b(\d+)\s+(?:autoral|autorais)\b/gi, q.questions.filter(x=>x.kind==='autoral').length],
+  ['adaptadas', /\b(\d+)\s+adaptad[oa]s?\b/gi, q.questions.filter(x=>x.kind==='adaptada').length],
+  ['válidos', /\b(\d+)\s+válid[oa]s?\b/gi, ids.length-annulled],
+  ['anulados', /\b(\d+)\s+anulad[oa]s?\b/gi, annulled]
+ ];
+ for(const entry of entries){
+  const titleCount=String(entry.title||'').match(/\b(\d+)\s+itens?\b/i);
+  if(!titleCount||Number(titleCount[1])!==ids.length)errors.push(l.id+': título da agenda divergente');
+  for(const [label,pattern,expected] of counts){
+   for(const m of (String(entry.title||'')+'\n'+String(entry.detail||'')).matchAll(pattern)){
+    if(Number(m[1])!==expected)errors.push(l.id+': agenda '+label+' informa '+m[1]+'; JSON tem '+expected);
+   }
+  }
+ }
  const marker='href="'+href+'">Questões ('+ids.length+')';
  if(!catalog.includes(marker))errors.push(l.id+': contagem/link do catálogo divergente');
 }

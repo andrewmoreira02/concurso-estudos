@@ -7314,14 +7314,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "audit-20261207-final-4b8d2c7e",
-        "reserved_at": "2026-12-08T01:13:24.123Z",
-        "expires_at": "2026-12-08T03:13:24.123Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -11040,7 +11033,17 @@
           "Workflow de fontes: FURB errata 01, AOCP inconclusivo; nenhuma atualização automática de edital",
           "Build, report e deploy Pages: sucesso; HTTP direto indisponível",
           "20 reservas expiradas reconciliadas; nenhuma reserva ativa na leitura posterior"
-        ]
+        ],
+        "last_verified_head": "5ad5a9178673184f6159b63bab55f9cd53aefe01",
+        "calendar_metadata_fix": {
+          "lesson": "ima-2026-11-29",
+          "before": "12 itens, 3 adaptados, 9 autorais",
+          "after": "20 itens, 3 adaptados, 17 autorais",
+          "source": "dados/questionarios/questoes-ima-2026-11-29.json",
+          "regression": "scripts/verificar-catalogo-questoes.mjs",
+          "status": "CI e Pages do novo commit a confirmar"
+        },
+        "automation_observation": "Configuração horária salva com manutenção editorial; último resultado observado foi monitoramento, sem aceite editorial. Validar primeira execução após alteração."
       }
     },
     "completed": {
