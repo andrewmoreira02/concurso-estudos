@@ -9,7 +9,7 @@
     {
       "id": "ima-d43-q1",
       "subject": "ti",
-      "prompt": "Um arquivo tem assinatura digital válida e permanece legível a todos. Qual propriedade a assinatura não garante por si só?",
+      "prompt": "Um arquivo permanece legível a qualquer pessoa, embora sua assinatura digital tenha sido validada com chave pública confiável. Qual objetivo de segurança exige um controle adicional para impedir a leitura por pessoas não autorizadas?",
       "options": {
         "a": "Integridade",
         "b": "Autenticidade da origem, conforme confiança",
@@ -18,11 +18,11 @@
         "e": "Evidência de autoria"
       },
       "correct": "c",
-      "explanation": "A assinatura digital verifica integridade e autenticidade com mecanismos criptográficos e pode apoiar a atribuição de autoria, conforme a confiança nas chaves. Não cifra a mensagem: se o arquivo está legível por todos, a confidencialidade não foi garantida.",
+      "explanation": "A assinatura digital permite verificar integridade e autenticidade em condições adequadas de confiança nas chaves e pode apoiar a evidência de autoria. Ela não cifra automaticamente a mensagem. Restringir a leitura exige controles de confidencialidade, como criptografia ou controle de acesso, conforme o cenário.",
       "distractors": {
         "a": "A assinatura digital permite detectar mudanças no documento assinado quando a verificação é feita corretamente; integridade não é o mesmo que sigilo.",
         "b": "A verificação da assinatura com uma chave confiavelmente vinculada ao signatário pode autenticar a origem da mensagem, sem necessariamente cifrá-la.",
-        "d": "Verificação com chave pública é um mecanismo criptográfico, não uma propriedade de segurança; a possibilidade de ler o arquivo não impede verificar a assinatura.",
+        "d": "A verificação por chave pública é parte do mecanismo de assinatura, não um controle que impeça terceiros de ler o arquivo.",
         "e": "A assinatura pode integrar evidência de autoria, condicionada à vinculação e proteção das chaves; isso não implica confidencialidade."
       },
       "kind": "autoral",
