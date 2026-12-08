@@ -224,6 +224,149 @@
               "paragraphs": [
                 "Agregado é fronteira de consistência do domínio: a raiz controla acesso e invariantes internas. Um objeto de valor como dinheiro pode ser imutável e comparado por valor. Entidades mantêm identidade mesmo quando atributos mudam. Linguagem ubíqua expressa o vocabulário compartilhado pelos especialistas e pela equipe."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Padrões GoF: finalidade e escolha",
+              "paragraphs": [
+                "Padrões de projeto são soluções recorrentes de design, não bibliotecas prontas. Criacionais lidam com criação; estruturais com composição de objetos/classes; comportamentais com responsabilidades, comunicação e algoritmos. SOLID são princípios, enquanto GoF reúne padrões; não confundir com estilos arquiteturais como MVC e microsserviços."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Padrões da família criacional",
+              "headers": [
+                "Padrão",
+                "Intenção e exemplo"
+              ],
+              "rows": [
+                [
+                  "Abstract Factory",
+                  "Criar família coerente de objetos, como componentes de interface por plataforma."
+                ],
+                [
+                  "Builder",
+                  "Construir objeto complexo em etapas, como relatório com partes opcionais."
+                ],
+                [
+                  "Factory Method",
+                  "Delegar a subclasses a decisão de qual produto concreto criar."
+                ],
+                [
+                  "Prototype",
+                  "Criar objetos por cópia de protótipo, definindo profundidade da cópia."
+                ],
+                [
+                  "Singleton",
+                  "Restringir instância e prover acesso controlado; não garante segurança concorrente."
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Padrões da família estrutural",
+              "headers": [
+                "Padrão",
+                "Intenção e exemplo"
+              ],
+              "rows": [
+                [
+                  "Adapter",
+                  "Converter interface existente para contrato esperado por um cliente."
+                ],
+                [
+                  "Bridge",
+                  "Separar abstração e implementação para evoluírem independentemente."
+                ],
+                [
+                  "Composite",
+                  "Tratar folhas e composições de uma árvore por interface comum."
+                ],
+                [
+                  "Decorator",
+                  "Adicionar responsabilidades por composição e invólucros compatíveis."
+                ],
+                [
+                  "Facade",
+                  "Oferecer interface simplificada a um subsistema complexo."
+                ],
+                [
+                  "Flyweight",
+                  "Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado."
+                ],
+                [
+                  "Proxy",
+                  "Controlar acesso a objeto por substituto, por exemplo carregamento tardio."
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Padrões da família comportamental",
+              "headers": [
+                "Padrão",
+                "Intenção e exemplo"
+              ],
+              "rows": [
+                [
+                  "Chain of Responsibility",
+                  "Encadear responsáveis que decidem tratar ou encaminhar uma requisição."
+                ],
+                [
+                  "Command",
+                  "Encapsular ação como objeto, permitindo fila ou histórico."
+                ],
+                [
+                  "Interpreter",
+                  "Representar gramática e interpretar expressões de linguagem pequena."
+                ],
+                [
+                  "Iterator",
+                  "Percorrer coleção sem expor sua representação interna."
+                ],
+                [
+                  "Mediator",
+                  "Centralizar coordenação entre colaboradores e reduzir acoplamento direto."
+                ],
+                [
+                  "Memento",
+                  "Capturar estado para restauração sem expor detalhes internos."
+                ],
+                [
+                  "Observer",
+                  "Notificar inscritos quando estado relevante muda."
+                ],
+                [
+                  "State",
+                  "Variar comportamento conforme estado atual e transições."
+                ],
+                [
+                  "Strategy",
+                  "Trocar algoritmos intercambiáveis por contrato comum."
+                ],
+                [
+                  "Template Method",
+                  "Definir esqueleto de algoritmo e permitir especialização de etapas por herança."
+                ],
+                [
+                  "Visitor",
+                  "Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe."
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Um portal precisa calcular prioridade por critérios diferentes, adaptar um sistema legado e notificar setores quando o estado da licença mudar.",
+              "steps": [
+                "Defina interface de cálculo e implemente critérios intercambiáveis: Strategy.",
+                "Converta a interface legada ao contrato do portal: Adapter.",
+                "Registre interessados e notifique quando o estado mudar: Observer."
+              ],
+              "conclusion": "Os três padrões resolvem problemas distintos e podem coexistir; Strategy e State podem ter estrutura parecida, mas diferem na intenção."
+            },
+            {
+              "type": "warning",
+              "text": "Decorator adiciona comportamento preservando a interface; Adapter converte interface; Proxy controla acesso; Facade simplifica a interface de um conjunto. Factory Method não é sinônimo de qualquer função que cria objetos."
             }
           ]
         },
@@ -338,11 +481,15 @@
     {
       "label": "DORA — Trunk-based development",
       "url": "https://dora.dev/capabilities/trunk-based-development/"
+    },
+    {
+      "label": "Catálogo de padrões GoF — referência de estudo",
+      "url": "https://refactoring.guru/design-patterns/catalog"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário — 36 questões autorais",
+      "label": "Questionário diário — 59 questões autorais",
       "href": "questoes-ima-2027-01-07.html"
     }
   ]
