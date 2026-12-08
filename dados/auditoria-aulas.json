@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T23:08:23.845Z",
+  "updated_at": "2026-12-08T23:22:14.317Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-play-dicas-20261208-b6d3",
-        "reserved_at": "2026-12-08T23:15:15.124Z",
-        "expires_at": "2026-12-09T01:15:15.124Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-play-dicas-20261208-b6d3",
-        "reserved_at": "2026-12-08T23:15:15.124Z",
-        "expires_at": "2026-12-09T01:15:15.124Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-play-dicas-20261208-b6d3",
-        "reserved_at": "2026-12-08T23:15:15.124Z",
-        "expires_at": "2026-12-09T01:15:15.124Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8883,10 +8865,10 @@
         }
       },
       "ima-2026-11-24": {
-        "execution_id": "mel-mobile-width-20261208-7a21",
-        "at": "2026-12-08T23:08:23.845Z",
+        "execution_id": "mel-play-dicas-20261208-b6d3",
+        "at": "2026-12-08T23:22:14.317Z",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "396af5f8e8d097f78da60935b46831c81b065bdc",
+        "reference_head": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
         "materials": [
           "ima-2026-11-24"
         ],
@@ -8906,7 +8888,8 @@
           "39533003e37a5f0dee530f0e99aec584d8b3c85f",
           "a0d83703d31ad87743d2a74b0694a18de0d3909e",
           "ad1cad945549d5528738db0ef006fc1ee7b78d07",
-          "396af5f8e8d097f78da60935b46831c81b065bdc"
+          "396af5f8e8d097f78da60935b46831c81b065bdc",
+          "1f5d2bf18bb9045f6d410d74bdbe332f037038a4"
         ],
         "verified": [
           "15 depuradores integrados ao código, todas as seis subseções com demonstrações; 10 novas demonstrações além das 5 anteriores, controles, estados, numeração, destaque e representação de coleções. Roteiro declarativo identificado como simulação didática; não é interpretador no navegador.",
@@ -8925,65 +8908,66 @@
           "Lidos estados declarativos/programas de todos os 15 e conteúdo das seis subseções; exemplos executáveis não alterados nesta rodada. Padrão de aula diária atualizado. Identificada associação semântica incorreta na matriz TI-LIT-154/156 (questões LSP/DIP cruzadas) e candidato de composição ausente em TI-LIT-151. Matriz não alterada; seis objetivos TI-LIT-151 a 156 ainda precisam aceite atômico. Contadores preservados.",
           "a0d83703 implementa em até 600px modo compacto com somente a linha ativa, botão acessível para código completo que pausa reprodução, controles de três colunas e estado próximo, coleções compactas; desktop e fallback continuam com programa integral. Atualizados hashes dos assets e padrão permanente. Gerador 48181319363 e deploy 48181317294 aprovados para primeira versão.",
           "ad1cad94 observa visibilidade da região de código (não o fim do cartão), expõe estado de observação para teste e sincroniza relógio simulado com IntersectionObserver; teste de expansão não exige dimensões de linhas vazias. A versão anterior 48179618545 falhou na asserção de início automático em relógio simulado. Nova versão ainda exige confirmação dos testes e publicação.",
-          "Relato posterior rejeitou linha única. Commit 396af5f8e8d097f78da60935b46831c81b065bdc remove modo compacto e restaura todas as linhas; achado CSS: padding horizontal cumulativo em nl-layout, nl-main, nl-chapter, nl-section, ce-demo e pre. Aplicado layout mobile plano apenas em aulas com depuradores: margem principal 8px, módulo/subseção sem caixas aninhadas, depurador sem borda lateral, pre 8px, numeração de recuo compacto, linha ativa inteira. Testes locais/produção exigem ≥92% do viewport para painel e ≥85% para código; preservado desktop, IDs e estados. Não equivale a aceite visual."
+          "Relato posterior rejeitou linha única. Commit 396af5f8e8d097f78da60935b46831c81b065bdc remove modo compacto e restaura todas as linhas; achado CSS: padding horizontal cumulativo em nl-layout, nl-main, nl-chapter, nl-section, ce-demo e pre. Aplicado layout mobile plano apenas em aulas com depuradores: margem principal 8px, módulo/subseção sem caixas aninhadas, depurador sem borda lateral, pre 8px, numeração de recuo compacto, linha ativa inteira. Testes locais/produção exigem ≥92% do viewport para painel e ≥85% para código; preservado desktop, IDs e estados. Não equivale a aceite visual.",
+          "Padrão compartilhado aprovado pelo usuário: iniciar animações somente após Reproduzir; Reiniciar permanece pausado; sair da região do código ou ocultar aba pausa sem retomar automaticamente; dicas opcionais em fluxo normal preservam explicação principal, sem hover nem sobreposição. Commit 1f5d2bf18bb9045f6d410d74bdbe332f037038a4 modifica motor/CSS/gerador/documentação/testes e origem JSON da Aula 01 com 86 dicas em 15 depuradores; HTML correspondente. Geradores 48185760852 aprovados inclusive reconstituição de todos os derivados com --check, 15 programas executados e validação do contrato/escape. Pages 48185758638 aprovado. Layout mobile anterior 396af5f8 teve geradores, publicação, regressão, mobile e quiz aprovados; nova versão precisa comprovação própria."
         ],
         "ci_observation": {
-          "head": "396af5f8e8d097f78da60935b46831c81b065bdc",
-          "checked_at": "2026-12-08T23:08:23.845Z",
+          "head": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+          "checked_at": "2026-12-08T23:22:14.317Z",
           "runs": [
             {
-              "id": 48183605238,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605157,
-              "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605076,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605024,
-              "name": "pages build and deployment",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605192,
+              "id": 48185760852,
               "name": "Validar geradores didáticos",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48183605155,
-              "name": "Aceite funcional integral dos questionários",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
+              "id": 48185760831,
+              "name": "Verificar código no site publicado",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
               "status": "in_progress",
               "conclusion": null
             },
             {
-              "id": 48183605162,
-              "name": "Verificar código no site publicado",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
+              "id": 48185760936,
+              "name": "Regressão dirigida IMA 32–34",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
               "status": "in_progress",
               "conclusion": null
+            },
+            {
+              "id": 48185760903,
+              "name": "Aceite funcional integral dos questionários",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48185760875,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48185760861,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48185758638,
+              "name": "pages build and deployment",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         },
         "pending": [
-          "Reconciliar testes da versão 396af5f8e8d097f78da60935b46831c81b065bdc: 48183605238 in_progress/pendente; 48183605157 in_progress/pendente; 48183605076 in_progress/pendente; 48183605024 in_progress/pendente; 48183605192 completed/success; 48183605155 in_progress/pendente; 48183605162 in_progress/pendente. Inspecionar novas capturas de viewport POCO e painel 320px, incluindo Java, largura, recuos, legibilidade, estado próximo e sobreposição de navegação; corrigir até aceite. Não restaurar modo de linha única.",
+          "Reconciliar CI de 1f5d2bf18bb9045f6d410d74bdbe332f037038a4: 48185760852 completed/success; 48185760831 in_progress/pendente; 48185760936 in_progress/pendente; 48185760903 in_progress/pendente; 48185760875 in_progress/pendente; 48185760861 in_progress/pendente; 48185758638 completed/success. Inspecionar capturas finais, validar ausência de autoplay, pausa e reinício, dicas visíveis/ocultas e explicação preservada, largura no perfil POCO aproximado, foco, sobreposição e fallback. Não considerar Aula 01 integralmente aceita.",
           "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
           "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
           "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
@@ -8991,7 +8975,7 @@
           "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
           "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
         ],
-        "next_action": "Concluir validação visual e funcional do layout mobile plano com código completo; manter pendências pedagógicas anteriores; não avançar Aula 02.",
+        "next_action": "Concluir validação funcional/visual do padrão compartilhado, manter pendências pedagógicas e de edital e não avançar Aula 02 antes de aceite integral.",
         "count_before": 1,
         "count_after": 1,
         "questions": 32,
@@ -21583,10 +21567,10 @@
         }
       },
       "global:automatic-didactic-examples": {
-        "execution_id": "mel-mobile-width-20261208-7a21",
-        "at": "2026-12-08T23:08:23.845Z",
+        "execution_id": "mel-play-dicas-20261208-b6d3",
+        "at": "2026-12-08T23:22:14.317Z",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "396af5f8e8d097f78da60935b46831c81b065bdc",
+        "reference_head": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
         "materials": [
           "ima-2026-11-24"
         ],
@@ -21606,7 +21590,8 @@
           "39533003e37a5f0dee530f0e99aec584d8b3c85f",
           "a0d83703d31ad87743d2a74b0694a18de0d3909e",
           "ad1cad945549d5528738db0ef006fc1ee7b78d07",
-          "396af5f8e8d097f78da60935b46831c81b065bdc"
+          "396af5f8e8d097f78da60935b46831c81b065bdc",
+          "1f5d2bf18bb9045f6d410d74bdbe332f037038a4"
         ],
         "verified": [
           "15 depuradores integrados ao código, todas as seis subseções com demonstrações; 10 novas demonstrações além das 5 anteriores, controles, estados, numeração, destaque e representação de coleções. Roteiro declarativo identificado como simulação didática; não é interpretador no navegador.",
@@ -21625,65 +21610,66 @@
           "Lidos estados declarativos/programas de todos os 15 e conteúdo das seis subseções; exemplos executáveis não alterados nesta rodada. Padrão de aula diária atualizado. Identificada associação semântica incorreta na matriz TI-LIT-154/156 (questões LSP/DIP cruzadas) e candidato de composição ausente em TI-LIT-151. Matriz não alterada; seis objetivos TI-LIT-151 a 156 ainda precisam aceite atômico. Contadores preservados.",
           "a0d83703 implementa em até 600px modo compacto com somente a linha ativa, botão acessível para código completo que pausa reprodução, controles de três colunas e estado próximo, coleções compactas; desktop e fallback continuam com programa integral. Atualizados hashes dos assets e padrão permanente. Gerador 48181319363 e deploy 48181317294 aprovados para primeira versão.",
           "ad1cad94 observa visibilidade da região de código (não o fim do cartão), expõe estado de observação para teste e sincroniza relógio simulado com IntersectionObserver; teste de expansão não exige dimensões de linhas vazias. A versão anterior 48179618545 falhou na asserção de início automático em relógio simulado. Nova versão ainda exige confirmação dos testes e publicação.",
-          "Relato posterior rejeitou linha única. Commit 396af5f8e8d097f78da60935b46831c81b065bdc remove modo compacto e restaura todas as linhas; achado CSS: padding horizontal cumulativo em nl-layout, nl-main, nl-chapter, nl-section, ce-demo e pre. Aplicado layout mobile plano apenas em aulas com depuradores: margem principal 8px, módulo/subseção sem caixas aninhadas, depurador sem borda lateral, pre 8px, numeração de recuo compacto, linha ativa inteira. Testes locais/produção exigem ≥92% do viewport para painel e ≥85% para código; preservado desktop, IDs e estados. Não equivale a aceite visual."
+          "Relato posterior rejeitou linha única. Commit 396af5f8e8d097f78da60935b46831c81b065bdc remove modo compacto e restaura todas as linhas; achado CSS: padding horizontal cumulativo em nl-layout, nl-main, nl-chapter, nl-section, ce-demo e pre. Aplicado layout mobile plano apenas em aulas com depuradores: margem principal 8px, módulo/subseção sem caixas aninhadas, depurador sem borda lateral, pre 8px, numeração de recuo compacto, linha ativa inteira. Testes locais/produção exigem ≥92% do viewport para painel e ≥85% para código; preservado desktop, IDs e estados. Não equivale a aceite visual.",
+          "Padrão compartilhado aprovado pelo usuário: iniciar animações somente após Reproduzir; Reiniciar permanece pausado; sair da região do código ou ocultar aba pausa sem retomar automaticamente; dicas opcionais em fluxo normal preservam explicação principal, sem hover nem sobreposição. Commit 1f5d2bf18bb9045f6d410d74bdbe332f037038a4 modifica motor/CSS/gerador/documentação/testes e origem JSON da Aula 01 com 86 dicas em 15 depuradores; HTML correspondente. Geradores 48185760852 aprovados inclusive reconstituição de todos os derivados com --check, 15 programas executados e validação do contrato/escape. Pages 48185758638 aprovado. Layout mobile anterior 396af5f8 teve geradores, publicação, regressão, mobile e quiz aprovados; nova versão precisa comprovação própria."
         ],
         "ci_observation": {
-          "head": "396af5f8e8d097f78da60935b46831c81b065bdc",
-          "checked_at": "2026-12-08T23:08:23.845Z",
+          "head": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+          "checked_at": "2026-12-08T23:22:14.317Z",
           "runs": [
             {
-              "id": 48183605238,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605157,
-              "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605076,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605024,
-              "name": "pages build and deployment",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48183605192,
+              "id": 48185760852,
               "name": "Validar geradores didáticos",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48183605155,
-              "name": "Aceite funcional integral dos questionários",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
+              "id": 48185760831,
+              "name": "Verificar código no site publicado",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
               "status": "in_progress",
               "conclusion": null
             },
             {
-              "id": 48183605162,
-              "name": "Verificar código no site publicado",
-              "head_sha": "396af5f8e8d097f78da60935b46831c81b065bdc",
+              "id": 48185760936,
+              "name": "Regressão dirigida IMA 32–34",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
               "status": "in_progress",
               "conclusion": null
+            },
+            {
+              "id": 48185760903,
+              "name": "Aceite funcional integral dos questionários",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48185760875,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48185760861,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48185758638,
+              "name": "pages build and deployment",
+              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         },
         "pending": [
-          "Reconciliar testes da versão 396af5f8e8d097f78da60935b46831c81b065bdc: 48183605238 in_progress/pendente; 48183605157 in_progress/pendente; 48183605076 in_progress/pendente; 48183605024 in_progress/pendente; 48183605192 completed/success; 48183605155 in_progress/pendente; 48183605162 in_progress/pendente. Inspecionar novas capturas de viewport POCO e painel 320px, incluindo Java, largura, recuos, legibilidade, estado próximo e sobreposição de navegação; corrigir até aceite. Não restaurar modo de linha única.",
+          "Reconciliar CI de 1f5d2bf18bb9045f6d410d74bdbe332f037038a4: 48185760852 completed/success; 48185760831 in_progress/pendente; 48185760936 in_progress/pendente; 48185760903 in_progress/pendente; 48185760875 in_progress/pendente; 48185760861 in_progress/pendente; 48185758638 completed/success. Inspecionar capturas finais, validar ausência de autoplay, pausa e reinício, dicas visíveis/ocultas e explicação preservada, largura no perfil POCO aproximado, foco, sobreposição e fallback. Não considerar Aula 01 integralmente aceita.",
           "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
           "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
           "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
@@ -21691,7 +21677,7 @@
           "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
           "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
         ],
-        "next_action": "Concluir validação visual e funcional do layout mobile plano com código completo; manter pendências pedagógicas anteriores; não avançar Aula 02.",
+        "next_action": "Concluir validação funcional/visual do padrão compartilhado, manter pendências pedagógicas e de edital e não avançar Aula 02 antes de aceite integral.",
         "prior_checkpoint": {
           "execution_id": "mel-exemplos-20261208-1850-8f23",
           "at": "2026-12-08T22:00:29.571Z",
