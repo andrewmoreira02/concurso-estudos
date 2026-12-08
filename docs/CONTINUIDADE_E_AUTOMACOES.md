@@ -712,3 +712,8 @@ O script `scripts/importar-historico-privado.mjs` aceita `--candidates /fora/his
 
 ### 07/12/2026 BRT — Proteção adicional no importador offline
 - Corrigido o reconhecimento de delimitadores Markdown: fechamento deve ter mesmo caractere, comprimento suficiente e nenhum texto adicional; exemplos indentados e comentários HTML são ignorados. Incluídas regressões para candidatos e tabelas revisadas ocultas em exemplos. Teste isolado de três cenários em JavaScript aprovado; regressão completa do Node/CI e deploy a confirmar. Nenhuma migração privada realizada.
+
+
+## 08/12/2026 — retirada CASAN (issue #8, parcial)
+
+Filtros, calendário e novas práticas/revisões CASAN foram desativados, legislação exclusiva e matriz CASAN removidas do repositório ativo. Histórico e mecanismos privados permanecem. A revisão de 19 conceitos foi confrontada com caderno tipo 01 e tabela de respostas; não se certifica o tipo 03 nem o gabarito definitivo. Ver `docs/CURADORIA_CASAN_IMA.md` para triagem dos 45 itens remanescentes. A retirada dos bancos/HTML antigos depende da troca dos links ativos nos cinco materiais sob reservas concorrentes e de curadoria sem duplicatas. Não declarar aceite até CI e Pages confirmados.
