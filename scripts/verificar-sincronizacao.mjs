@@ -154,6 +154,38 @@ try{
    return doc.read?.includes('bd-1-1')&&reg.ima===true;
  },null,{timeout:15000});
  console.log('OK: nova aula e confirmação de inscrição sincronizadas entre aparelhos.');
+ // Falha tardia no armazenamento não pode confirmar dados incompletos nem gerar exclusões remotas.
+ await phone.goto(base+'/conta.html',{waitUntil:'domcontentloaded'});
+ await syncPage(phone);
+ const newRead='read:new:banco-dados:bd-1-2';
+ const newLog={id:'session-123457-abc456',date:'2026-12-07',exam:'ima',subject:'ti',topic:'Teste sintético',valid:0,correct:0,annulled:1,kind:'nao-classificado',source:''};
+ const newReview='review:'+newLog.id+'-5';
+ remote.set(newRead,true);remote.set('log:'+newLog.id,newLog);remote.set(newReview,true);
+ const failure=await phone.evaluate(()=>{
+   const keys=['ce_lesson_read_v1:banco-dados','ce_question_logs_v1','ce_review_done_v1','ce_private_sync_pair_meta_v2'];
+   const before=keys.map(k=>localStorage.getItem(k));
+   const original=Storage.prototype.setItem;
+   let injected=false,error='';
+   Storage.prototype.setItem=function(key,value){
+     if(key==='ce_private_sync_pair_meta_v2'&&!injected){injected=true;throw Error('falha sintética');}
+     return original.call(this,key,value);
+   };
+   return window.ConcursoSync.sync().catch(e=>{error=e.message;}).then(()=>({
+     injected,error,unchanged:keys.every((k,i)=>localStorage.getItem(k)===before[i]),
+     status:window.ConcursoSync.getStatus()
+   })).finally(()=>{Storage.prototype.setItem=original;});
+ });
+ assert(failure.injected&&failure.error&&failure.unchanged&&failure.status.startsWith('Sincronização:'),'Falha de gravação foi confirmada ou alterou dados locais: '+JSON.stringify(failure));
+ assert(remote.get(newRead)===true&&remote.get('log:'+newLog.id)?.annulled===1&&remote.get(newReview)===true,'Dados remotos alterados indevidamente');
+ await syncPage(phone);
+ await phone.waitForFunction(id=>{
+   const doc=JSON.parse(localStorage.getItem('ce_lesson_read_v1:banco-dados')||'{}');
+   const logs=JSON.parse(localStorage.getItem('ce_question_logs_v1')||'[]');
+   const reviews=JSON.parse(localStorage.getItem('ce_review_done_v1')||'{}');
+   return doc.read?.includes('bd-1-2')&&logs.some(x=>x.id===id&&x.exam==='ima'&&x.valid===0&&x.annulled===1)&&reviews[id+'-5']===true;
+ },newLog.id,{timeout:10000});
+ assert(remote.get(newRead)===true&&remote.get('log:'+newLog.id)?.annulled===1,'Nova tentativa excluiu dados remotos');
+ console.log('OK: falha tardia revertida; base e dados preservados, nova tentativa recuperou leitura, anulação e revisão de 5 dias.');
  assert(calls>=12,'Fluxo de API não executado');
  console.log('OK: migração conservadora, 2 aparelhos, leitura, reversão, Engenharia, Português, sessões e exclusão; '+calls+' requisições simuladas');
 }finally{await a.close();await b.close();await browser.close();server.closeAllConnections?.();await new Promise(done=>server.close(done));}

@@ -36,3 +36,6 @@
 - GitHub Actions: teste de dois navegadores com API mockada, cobrindo primeira migração, módulo 4, reversão, Engenharia, Português e registros de questões; testes mobile nas larguras 320, 390 e 430 px.
 - Supabase: migração privada executada, RLS habilitado e Edge Function `concurso-pareamento` implantada.
 - A confirmação ponta a ponta com o progresso **real** depende do primeiro pareamento dos dispositivos. Não inventar marcações importadas ou sincronização real concluída antes disso.
+
+### Recuperação de falha de armazenamento
+As alterações recebidas e os metadados de sincronização são preparados conjuntamente. Se a gravação local falhar, o cliente tenta restaurar os valores anteriores, informa a falha e não declara sucesso. Uma nova tentativa pode recuperar as alterações do servidor; em caso de falha também na restauração, exporte um backup antes de tentar novamente. A regressão automatizada utiliza apenas dados sintéticos e API simulada.

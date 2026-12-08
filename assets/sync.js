@@ -33,7 +33,21 @@ const valueOK=(k,v)=>booleanKey(k)?typeof v==='boolean':VALID.log.test(k)?v===nu
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const json=(k,fallback=null)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?fallback:v;}catch{return fallback;}};
 const raw=k=>{try{return localStorage.getItem(k);}catch{return null;}};
-const store=(k,v)=>{try{const next=JSON.stringify(v);if(localStorage.getItem(k)!==next){localStorage.setItem(k,next);return true;}return false;}catch{return false;}};
+// Uma falha de gravação não pode avançar a base de sincronização.
+function commitLocalWrites(writes){
+ const previous=new Map([...writes.keys()].map(k=>[k,localStorage.getItem(k)]));
+ const applied=[];
+ try{
+   for(const [key,value] of writes){localStorage.setItem(key,value);applied.push(key);}
+ }catch{
+   let recovered=true;
+   for(const key of applied.reverse()){
+     try{const old=previous.get(key);if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);}
+     catch{recovered=false;}
+   }
+   throw Error(recovered?'Falha ao gravar no navegador; valores locais anteriores preservados. Tente novamente.':'Falha ao gravar e restaurar dados locais. Exporte um backup antes de tentar novamente.');
+ }
+}
 function snapshot(){
  const out={};
  const mark=(k,v)=>{if(allowed(k)&&valueOK(k,v))out[k]=v;};
@@ -70,7 +84,9 @@ function snapshot(){
  if(settings&&typeof settings.autoMark==='boolean')mark('pref:pt:autoMark',settings.autoMark);
  return out;
 }
-function apply(items){
+function apply(items,nextMeta){
+ const writes=new Map();
+ const store=(k,v)=>{const next=JSON.stringify(v);if(localStorage.getItem(k)===next)return false;writes.set(k,next);return true;};
  const groups={rlm:[],eng:[],pt:[],newLessons:new Map(),plan:[],available:[],review:[],logs:[],pref:[],registration:[],study:[]};
  for(const [key,value] of Object.entries(items)){
    if(!allowed(key)||!valueOK(key,value))continue;
@@ -156,6 +172,8 @@ function apply(items){
    prefs.autoMark=groups.pref[0][1];
    changed=store(PT+':settings',prefs)||changed;
  }
+ store(META_KEY,nextMeta);
+ commitLocalWrites(writes);
  return changed;
 }
 
@@ -253,9 +271,8 @@ async function sync(){
      report('Nova marcação detectada. Enviando progresso atualizado…');
      return 'Atualizando';
    }
-   const changed=apply(result);
+   const changed=apply(result,{version:2,owner:OWNER_ID,synced:cleanMap(result),last_sync:new Date().toISOString()});
    const visibleChanged=!sameMap(current,cleanMap(snapshot()));
-   store(META_KEY,{version:2,owner:OWNER_ID,synced:cleanMap(result),last_sync:new Date().toISOString()});
    const msg='Sincronizado'+(upload.length?' · '+upload.length+' alteração(ões) enviada(s)':'')+(conflicts?' · '+conflicts+' conflito(s) priorizando este aparelho':'')+'.';
    report(msg);
    if(changed&&visibleChanged&&location.pathname.split('/').pop()!=='conta.html'){

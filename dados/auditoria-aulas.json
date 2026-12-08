@@ -7434,12 +7434,6 @@
         "reserved_at": "2026-12-07T19:32:00Z",
         "expires_at": "2026-12-07T21:32:00Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-functional-sync-20261207-c415",
-        "reserved_at": "2026-12-08T00:19:12.668Z",
-        "expires_at": "2026-12-08T00:39:12.668Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -10931,6 +10925,18 @@
           "Confirmar teste e consulta real do monitor alternativo; distinguir falha HTTP de ausência de publicação."
         ],
         "next_action": "Registrar resultados do CI e manter confirmação documental separada."
+      },
+      "global:sync-recovery": {
+        "execution_id": "audit-functional-sync-20261207-c415",
+        "at": "2026-12-08T00:19:56.473Z",
+        "status": "correcao_publicada_aguardando_ci",
+        "verified": [
+          "Gravações locais e metadados preparadas antes da aplicação; rollback em falha; confirmação de sincronização somente após persistência."
+        ],
+        "pending": [
+          "Validar regressão com dois navegadores e API simulada; confirmar Pages."
+        ],
+        "next_action": "Consultar workflow Regressão local da sincronização privada e deploy; nenhum acesso ao backend real."
       }
     },
     "completed": {
