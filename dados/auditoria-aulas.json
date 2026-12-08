@@ -7537,24 +7537,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:quiz-regression": {
-        "execution_id": "quiz-public-20261208-1136-f3b1",
-        "reserved_at": "2026-12-08T11:35:18.324Z",
-        "expires_at": "2026-12-08T13:35:18.324Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "quiz-public-20261208-1136-f3b1",
-        "reserved_at": "2026-12-08T11:35:18.324Z",
-        "expires_at": "2026-12-08T13:35:18.324Z",
-        "status": "reserved"
-      },
-      "ima-alg-1-1": {
-        "execution_id": "quiz-public-20261208-1136-f3b1",
-        "reserved_at": "2026-12-08T11:35:18.324Z",
-        "expires_at": "2026-12-08T13:35:18.324Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -17026,68 +17008,103 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:quiz-regression": {
-        "execution_id": "quiz-fix-20261208-1126-4c9b7e",
-        "at": "2026-12-08T11:27:51.326Z",
+        "execution_id": "quiz-public-20261208-1136-f3b1",
+        "at": "2026-12-08T11:38:10.009Z",
         "status": "implementado_aguardando_validacao",
-        "commit": "8194f992bec46995b9ddcd11ef3dd287cefeedcb",
+        "commit": "0d5d4e35785240990a815a71fd02bc982f6b6813",
         "prior_checkpoint": {
-          "execution_id": "quiz-regression-20261208-0050-8c29",
-          "at": "2026-12-08T03:54:25.060Z",
-          "status": "correcao_integrada_fixture_negativa_pendente",
-          "commit": "5efd688eb437cd876647e44fe38bd0f1164604b1",
+          "execution_id": "quiz-fix-20261208-1126-4c9b7e",
+          "at": "2026-12-08T11:27:51.326Z",
+          "status": "implementado_aguardando_validacao",
+          "commit": "8194f992bec46995b9ddcd11ef3dd287cefeedcb",
+          "prior_checkpoint": {
+            "execution_id": "quiz-regression-20261208-0050-8c29",
+            "at": "2026-12-08T03:54:25.060Z",
+            "status": "correcao_integrada_fixture_negativa_pendente",
+            "commit": "5efd688eb437cd876647e44fe38bd0f1164604b1",
+            "verified": [
+              "Questão original ti-bigo-08 permanece anulada; substituta ti-bigo-08-v2 com Θ(n) e elegibilidade CASAN/IMA; três IDs únicos na microaula ima-alg-1-1.",
+              "Validação de catálogo rejeita anuladas, inexistentes ou inelegíveis; regressão positiva explícita de três acertos e três negativas adicionadas."
+            ],
+            "pending": [
+              "Corrigir scripts/verificar-microaulas-ima.mjs: substituir __questao_inelegivel__ por fixture-questao-inelegivel (também __questao_inexistente__ por fixture-questao-inexistente); manter assert de rejeição e reexecutar. Confirmar CI, cobrado-prova, Pages e site servido.",
+              "Integração ocupada por mel-audit-20261208-0052-4a7e9c; não alterar escopo alheio."
+            ],
+            "next_action": "Reservar global:quiz-regression, ima-alg-1-1 e global:integration via CAS, corrigir dois IDs sintéticos e publicar com fencing. Conferir testes e deploy antes de remover MEL-REG-QUIZ.",
+            "tests": [
+              {
+                "id": 47982222472,
+                "conclusion": "success"
+              },
+              {
+                "id": 47982222497,
+                "conclusion": "success"
+              },
+              {
+                "id": 47982222455,
+                "job": 147194011737,
+                "step": "Testar microaula IMA",
+                "conclusion": "failure",
+                "error": "page.waitForFunction timeout em verificar-microaulas-ima.mjs:92; fixture inelegível usa underscores, rejeitada antecipadamente pelo regex de validQuestion."
+              },
+              {
+                "id": 47982255551,
+                "conclusion": "cancelled"
+              }
+            ]
+          },
           "verified": [
-            "Questão original ti-bigo-08 permanece anulada; substituta ti-bigo-08-v2 com Θ(n) e elegibilidade CASAN/IMA; três IDs únicos na microaula ima-alg-1-1.",
-            "Validação de catálogo rejeita anuladas, inexistentes ou inelegíveis; regressão positiva explícita de três acertos e três negativas adicionadas."
+            "IDs sintéticos fixture-questao-inexistente e fixture-questao-inelegivel compatíveis com regex de validQuestion; condição do stub atualizada conjuntamente.",
+            "Mantidos assert de rejeição de anulada/inexistente/inelegível, ausência de sessão e três acertos positivos; somente arquivo de teste alterado.",
+            "Commit integrado sem force push; releitura de main confirma os três usos corrigidos.",
+            "Run 48049944185 concluído com sucesso; passos de geradores, catálogo, anulação, reservas e backups aprovados. Microaula E2E depende do run de navegação 48049944238."
           ],
-          "pending": [
-            "Corrigir scripts/verificar-microaulas-ima.mjs: substituir __questao_inelegivel__ por fixture-questao-inelegivel (também __questao_inexistente__ por fixture-questao-inexistente); manter assert de rejeição e reexecutar. Confirmar CI, cobrado-prova, Pages e site servido.",
-            "Integração ocupada por mel-audit-20261208-0052-4a7e9c; não alterar escopo alheio."
-          ],
-          "next_action": "Reservar global:quiz-regression, ima-alg-1-1 e global:integration via CAS, corrigir dois IDs sintéticos e publicar com fencing. Conferir testes e deploy antes de remover MEL-REG-QUIZ.",
           "tests": [
             {
-              "id": 47982222472,
+              "id": 48049944185,
+              "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 47982222497,
-              "conclusion": "success"
-            },
-            {
-              "id": 47982222455,
-              "job": 147194011737,
-              "step": "Testar microaula IMA",
-              "conclusion": "failure",
-              "error": "page.waitForFunction timeout em verificar-microaulas-ima.mjs:92; fixture inelegível usa underscores, rejeitada antecipadamente pelo regex de validQuestion."
-            },
-            {
-              "id": 47982255551,
-              "conclusion": "cancelled"
+              "id": 48049944238,
+              "status": "in_progress",
+              "conclusion": null
             }
-          ]
+          ],
+          "pending": [
+            "Conferir passos microaula e cobrado-prova no run 48049944238; confirmar publicação ou equivalência dos arquivos da implementação."
+          ],
+          "next_action": "Consultar 48049944238 antes de qualquer nova implementação no quiz; seguir a fila independente enquanto estiver em progresso."
         },
         "verified": [
-          "IDs sintéticos fixture-questao-inexistente e fixture-questao-inelegivel compatíveis com regex de validQuestion; condição do stub atualizada conjuntamente.",
-          "Mantidos assert de rejeição de anulada/inexistente/inelegível, ausência de sessão e três acertos positivos; somente arquivo de teste alterado.",
-          "Commit integrado sem force push; releitura de main confirma os três usos corrigidos.",
-          "Run 48049944185 concluído com sucesso; passos de geradores, catálogo, anulação, reservas e backups aprovados. Microaula E2E depende do run de navegação 48049944238."
+          "Run 48049944185 (geradores) e 48049944238 (navegação e leitura mobile) concluídos com sucesso. O passo verificar-microaulas-ima.mjs confirmou três válidas e três acertos, substituta Θ(n), rejeição de anulada/inexistente/inelegível, Lido e próximo texto.",
+          "Run 48051315528 concluído com sucesso no workflow público existente; logs do job 147425454816 confirmam igualdade byte a byte de 20 recursos servidos pelo Pages (incluindo bancos, catálogo, HTML, CSS/JS relevantes) e E2E da microaula publicada, incluindo regressões negativas.",
+          "Modo --published adicionado ao teste existente, com isolamento de serviços externos, comparação de recursos e reuso de todos os asserts. Workflow existente expandido sem criar automação paralela.",
+          "Último workflow 48051479950 repetiu com sucesso teste de código publicado e microaula pública; regressão de faixas históricas em curso."
         ],
         "tests": [
           {
             "id": 48049944185,
-            "status": "completed",
             "conclusion": "success"
           },
           {
             "id": 48049944238,
+            "conclusion": "success"
+          },
+          {
+            "id": 48051315528,
+            "conclusion": "success"
+          },
+          {
+            "id": 48051479950,
             "status": "in_progress",
             "conclusion": null
           }
         ],
         "pending": [
-          "Conferir passos microaula e cobrado-prova no run 48049944238; confirmar publicação ou equivalência dos arquivos da implementação."
+          "Conferir conclusão do passo verificar-cobrado-prova.mjs em 48051479950; se falha, diagnosticar e corrigir ou separar regressão histórica não pertinente sem ignorá-la. Aceitar MEL-REG-QUIZ somente após evidência."
         ],
-        "next_action": "Consultar 48049944238 antes de qualquer nova implementação no quiz; seguir a fila independente enquanto estiver em progresso."
+        "next_action": "Consultar job 147426021068 do run 48051479950, verificar logs do teste histórico, reconciliar HEAD e encerrar item se aprovado; não reimplementar microaula."
       }
     },
     "completed": {
