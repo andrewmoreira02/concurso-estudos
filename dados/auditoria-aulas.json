@@ -7507,30 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-reconcile-20261208-1826-72c9",
-        "reserved_at": "2026-12-08T18:26:00Z",
-        "expires_at": "2026-12-08T20:26:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-reconcile-20261208-1826-72c9",
-        "reserved_at": "2026-12-08T18:26:00Z",
-        "expires_at": "2026-12-08T20:26:00Z",
-        "status": "reserved"
-      },
-      "global:mobile-audit": {
-        "execution_id": "mel-reconcile-20261208-1826-72c9",
-        "reserved_at": "2026-12-08T18:26:00Z",
-        "expires_at": "2026-12-08T20:26:00Z",
-        "status": "reserved"
-      },
-      "global:editorial-automation": {
-        "execution_id": "mel-reconcile-20261208-1826-72c9",
-        "reserved_at": "2026-12-08T18:26:00Z",
-        "expires_at": "2026-12-08T20:26:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -19930,7 +19906,8 @@
         ],
         "verified": [
           "12 arquivos de conteúdo: cinco descrições JSON, duas ocorrências correspondentes por HTML, cinco cartões e cinco exceções removidas; 20 IDs Lido preservados; conteúdo restante intacto por comparação exata.",
-          "Transformação determinística do campo description conforme os dois pontos de interpolação desc do gerador; --check integral ainda depende do CI."
+          "Transformação determinística do campo description conforme os dois pontos de interpolação desc do gerador; --check integral ainda depende do CI.",
+          "Run 48130657524 aprovado, incluindo regerar-materiais.mjs --check, catálogo, ritmo, rastreabilidade e reservas. Backup/planejamento browser 48130657748 aprovado. Deploy do próprio commit 48130653512 com build, deploy e report-build-status aprovados. Passo verificar-codigo-publicado.mjs do job 147705661640 (48130657438) aprovado, incluindo comparação de todos os HTMLs editoriais e catálogo; logs completos ainda não disponíveis durante execução."
         ],
         "inventory": {
           "generated_sources": 48,
@@ -19939,10 +19916,10 @@
           "pending_review": 22
         },
         "pending": [
-          "Confirmar geradores --check, publicação e comparação servida das aulas 22–26; depois aceitar lote editorial e prosseguir a partir da aula 27.",
-          "Microaulas, legados, modelos e geradores permanecem."
+          "Reconciliar conclusão de matriz mobile 48130657356, navegação 48130657325, quizzes 48130657205 e run publicado 48130657438; aproveitar passos já aprovados, não repetir edição.",
+          "Após aceite, continuar 27–31, microaulas, legados, modelos e geradores."
         ],
-        "next_action": "Consultar runs do commit de integração deste checkpoint; não repetir alteração de 22–26. Próximo lote de implementação: 27–31.",
+        "next_action": "Consultar os quatro runs restantes vinculados a ae083db; confirmar evidência pertinente, aceitar 22–26 e prosseguir 27–31.",
         "prior_checkpoint": {
           "execution_id": "mel-editorial-20261208-1810-f7b2",
           "at": "2026-12-08T18:12:00Z",
@@ -20456,23 +20433,81 @@
               "conclusion": "success"
             }
           }
-        }
+        },
+        "implementation_commit": "ae083dbfbf64cb902ca2491fa7a24c558aaee06e",
+        "tests": [
+          {
+            "id": 48130657205,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48130657356,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48130657438,
+            "name": "Verificar código no site publicado",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48130657325,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48130657748,
+            "name": "Backup, migrações e planejamento no navegador",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48130657524,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48130653512,
+            "name": "pages build and deployment",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       },
       "global:editorial-automation": {
-        "execution_id": "mel-auto-20261208-1805-c67e",
-        "at": "2026-12-08T18:06:00Z",
-        "status": "bloqueio_externo",
+        "execution_id": "mel-reconcile-20261208-1826-72c9",
+        "at": "2026-12-08T18:30:00Z",
+        "status": "validacao_falhou",
         "verified": [
-          "Automação horária existente ativa; RRULE FREQ=HOURLY, configuração preservada.",
-          "Último disparo agendado de 08/12 às 14h50 BRT (executado 14h44–14h45), estado técnico completed; relatório declara zero consultas efetivas, zero correções e zero aceites. Não confundir conclusão da execução com manutenção comprovada.",
-          "Instruções da automação atualizadas e relidas: primeira ação obrigatória fetch_file de melhorias.md, alternativa fetch por URL em caso de falha, registro de erro concreto, execução e reconciliação efetivas. Nenhuma segunda automação criada."
+          "Automação existente ativa, periodicidade horária; histórico de disparos reais consultado. Último resultado agendado de 08/12 às 14h44–14h45 BRT relata que não executou consultas ao GitHub após identificar ferramentas, zero commits/aceites. Status do disparo completed não comprova manutenção.",
+          "Instruções salvas foram atualizadas às 15h04 BRT, depois da rodada acima, já exigem fetch_file como primeira ação, reconciliação CI, reserva, uma tarefa e commit. Próximo disparo previsto 15h50 BRT; não foi disparado manualmente nesta rodada para não confundir evidência."
         ],
         "pending": [
-          "Obter disparo agendado posterior com leitura real do GitHub, alteração editorial elegível, commit, testes, deploy e aceite. Não usar disparo manual como comprovação autônoma.",
-          "Configuração externa não autorizada permanece fora do escopo."
+          "Comprovar disparo agendado posterior à atualização com leitura efetiva da fila e HEAD, execução de tarefa elegível, commit, CI, publicação e aceite quando aplicável; sem criar nova automação."
         ],
-        "next_action": "Consultar histórico da automação existente e correlacionar resultado agendado com commits/runs/checkpoint do repositório. Não fechar issue #1.",
-        "issue_comment_id": 7526232552
+        "next_action": "Consultar histórico/resultado do próximo disparo automático e confrontar SHA/commit/CI com GitHub. Se persistir falha de chamada, corrigir o ambiente/instruções da automação existente; não contar execução manual.",
+        "prior_checkpoint": {
+          "execution_id": "mel-auto-20261208-1805-c67e",
+          "at": "2026-12-08T18:06:00Z",
+          "status": "bloqueio_externo",
+          "verified": [
+            "Automação horária existente ativa; RRULE FREQ=HOURLY, configuração preservada.",
+            "Último disparo agendado de 08/12 às 14h50 BRT (executado 14h44–14h45), estado técnico completed; relatório declara zero consultas efetivas, zero correções e zero aceites. Não confundir conclusão da execução com manutenção comprovada.",
+            "Instruções da automação atualizadas e relidas: primeira ação obrigatória fetch_file de melhorias.md, alternativa fetch por URL em caso de falha, registro de erro concreto, execução e reconciliação efetivas. Nenhuma segunda automação criada."
+          ],
+          "pending": [
+            "Obter disparo agendado posterior com leitura real do GitHub, alteração editorial elegível, commit, testes, deploy e aceite. Não usar disparo manual como comprovação autônoma.",
+            "Configuração externa não autorizada permanece fora do escopo."
+          ],
+          "next_action": "Consultar histórico da automação existente e correlacionar resultado agendado com commits/runs/checkpoint do repositório. Não fechar issue #1.",
+          "issue_comment_id": 7526232552
+        }
       }
     },
     "completed": {

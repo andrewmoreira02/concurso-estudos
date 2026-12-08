@@ -733,3 +733,9 @@ O estado parcial anterior está superado pela seção final de [CURADORIA_CASAN_
 - 08/12/2026: publicação das aulas 01–06 confirmada pelo teste de igualdade dos HTMLs e catálogo (48122995732); limpeza editorial ampliada às aulas 07–11, com 22 IDs Lido e pesos preservados, sem modificar teoria ou questões. Testes preventivo e de igualdade no Pages ampliados; confirmar CI da nova integração. Nenhum contador pedagógico incrementado.
 
 - Proteção editorial dinâmica: 48 fontes inventariadas, 11 limpas, 37 exceções temporárias a revisar. Aulas novas entram automaticamente nos testes de gerador/publicação; remover exceção no commit de limpeza. 26 cartões ainda têm recados explícitos; fontes 12–17 também têm recados. CI da mudança de testes ainda deve ser reconciliado; não atribuir aceite individual.
+
+
+### 08/12/2026 — lote editorial 22–26 e verificação da automação
+- Commit `ae083dbfbf64cb902ca2491fa7a24c558aaee06e`: cinco descrições de fontes, HTMLs e catálogo corrigidas, 20 IDs Lido preservados, exceções temporárias reduzidas de 27 para 22. CI geradores `48130657524` (inclusive --check), backup `48130657748`, Pages `48130653512` e passo `verificar-codigo-publicado.mjs` em `48130657438` aprovados. Demais runs pertinentes registrados no checkpoint; aceite final do lote ainda em reconciliação.
+- Navegação global anterior `48127240333` concluída com sucesso; inspeção visual individual permanece em MEL-MOBILE.
+- Automação horária existente ativa: disparo registrado de 08/12, 14h44 BRT, sem consultas efetivas ao GitHub ou commits segundo o resultado. Instruções já atualizadas às 15h04 BRT para exigir execução da leitura e integração, ainda sem resultado agendado posterior comprovado. Não confundir disparo com manutenção; verificar evidências no próximo resultado. Issue #1 permanece aberta; não criada automação adicional.
