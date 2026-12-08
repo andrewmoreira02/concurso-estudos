@@ -7507,30 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-close-editorial-37-41-20261208-2155-77c2",
-        "reserved_at": "2026-12-08T21:55:02.619Z",
-        "expires_at": "2026-12-08T23:55:02.619Z",
-        "status": "reserved"
-      },
-      "global:editorial-automation": {
-        "execution_id": "mel-close-editorial-37-41-20261208-2155-77c2",
-        "reserved_at": "2026-12-08T21:55:02.619Z",
-        "expires_at": "2026-12-08T23:55:02.619Z",
-        "status": "reserved"
-      },
-      "global:mobile-audit": {
-        "execution_id": "mel-close-editorial-37-41-20261208-2155-77c2",
-        "reserved_at": "2026-12-08T21:55:02.619Z",
-        "expires_at": "2026-12-08T23:55:02.619Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-close-editorial-37-41-20261208-2155-77c2",
-        "reserved_at": "2026-12-08T21:55:02.619Z",
-        "expires_at": "2026-12-08T23:55:02.619Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -14028,7 +14004,8 @@
           "Run 48127240001 aprovado nos seis shards e consolidação, inclusive regressão de dependências/invalidação e captura real de requisições Playwright; não certifica inspeção visual individual. Run 48127240333 in_progress/null.",
           "48127240333 concluído com sucesso, HEAD ce2f2fcdeb41f00bbcdf46c6ed3193e73f3be96b; jobs smoke-adaptive 147693459354 e smoke-mobile 147693459988, todos os passos executados aprovados.",
           "Matriz 48130657356 aprovada nos seis shards e consolidação, navegação 48130657325 aprovada nos dois jobs, revisão ae083db; não constitui inspeção visual individual.",
-          "Matriz 48168837753, commit 3d3db66: seis larguras e consolidação aprovadas, inclusive regressão de dependências e captura real Playwright. Log 147843198153: 6999 verificações, 1026 análises, 2218 capturas, 171 URLs; artefato consolidado 16220797365. Publicação 48168835819 e 48168838110 aprovadas. Capturas não inspecionadas individualmente; perfil POCO F8 Pro e inconclusões axe ainda não aceitos."
+          "Matriz 48168837753, commit 3d3db66: seis larguras e consolidação aprovadas, inclusive regressão de dependências e captura real Playwright. Log 147843198153: 6999 verificações, 1026 análises, 2218 capturas, 171 URLs; artefato consolidado 16220797365. Publicação 48168835819 e 48168838110 aprovadas. Capturas não inspecionadas individualmente; perfil POCO F8 Pro e inconclusões axe ainda não aceitos.",
+          "Navegação 48168837886 aprovada integralmente nos dois jobs e passos efetivos; não repetir regressão sem alteração pertinente. Aceite visual individual POCO e inconclusões axe continuam pendentes."
         ],
         "pending": [
           "Centralizar perfil POCO F8 Pro, inspeção individual e inconclusões axe; avaliar casos de ciclos e refinamento do manifesto e inventário publicado, sem repetir regressões já comprovadas."
@@ -19910,7 +19887,7 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:lesson-editorial-cleanup": {
-        "status": "implementado_aguardando_validacao",
+        "status": "aceito",
         "execution_id": "mel-editorial-37-41-20261208-2144-c7e9",
         "previous": {
           "status": "aceito",
@@ -21003,19 +20980,19 @@
         "verified": [
           "Cinco descrições temáticas nas fontes JSON, duas ocorrências correspondentes por HTML, cinco cartões e cinco exceções retiradas; 20 subseções preservadas, conteúdo e questionários intactos por transformação textual exata.",
           "Geradores e --check 48168838027, backup 48168838086, quizzes 48168837845, Pages 48168835819 e comparação publicada 48168838110 concluídos com sucesso; logs de 147840959913 confirmam HTML idêntico de cada aula 37–41 e aulas.html. Matriz 48168837753: seis shards e consolidação aprovados; 6999 verificações, 1026 análises e 2218 capturas em 171 URLs; artefato 16220797365. Não é inspeção visual individual.",
-          "Navegação 48168837886: in_progress/null; smoke-adaptive aprovado; smoke-mobile ainda em execução na última consulta."
+          "Navegação 48168837886: in_progress/null; smoke-adaptive aprovado; smoke-mobile ainda em execução na última consulta.",
+          "Reconciliação final: sete workflows do commit 3d3db66 concluídos com sucesso. Navegação 48168837886, jobs 147840958432 e 147840959420: todos os passos aprovados. Publicação e comparação dos cinco HTMLs e catálogo aprovadas. Commit documental 3246d1e também publicado em 48170326064, sem alteração do conteúdo das aulas."
         ],
         "inventory": {
           "generated_sources": 48,
           "cleaned": 41,
-          "accepted": 36,
+          "accepted": 41,
           "pending_review": 7
         },
         "pending": [
-          "Reconciliar workflow 48168837886; implementação, demais seis workflows e igualdade publicada já comprovados. Não repetir alterações.",
           "Limpeza 42–47, revisão dirigida, microaulas, legados, modelos e geradores."
         ],
-        "next_action": "Consultar 48168837886 até conclusão e registrar aceite do lote sem repetir implementação.",
+        "next_action": "Selecionar 42–46; não repetir 01–41 sem regressão comprovada.",
         "implementation_commit": "3d3db66d9a1858e0c87054f854761557247d2db3",
         "tests": [
           {
@@ -21051,8 +21028,8 @@
           {
             "id": 48168837886,
             "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48168835819,
@@ -21061,7 +21038,23 @@
             "conclusion": "success"
           }
         ],
-        "last_ci_check": "2026-12-08T21:53:41.029Z"
+        "last_ci_check": "2026-12-08T21:55:42.588Z",
+        "batch_acceptance": {
+          "status": "aceito",
+          "scope": "Limpeza técnica editorial 37–41: fontes, HTML, catálogo, proteção preventiva, testes pertinentes e publicação",
+          "commit": "3d3db66d9a1858e0c87054f854761557247d2db3",
+          "tests": [
+            48168837845,
+            48168837753,
+            48168838110,
+            48168838027,
+            48168838086,
+            48168837886,
+            48168835819
+          ],
+          "accepted_by": "mel-close-editorial-37-41-20261208-2155-77c2",
+          "visual_manual": false
+        }
       },
       "global:editorial-automation": {
         "execution_id": "mel-reconcile-20261208-1826-72c9",
@@ -21072,12 +21065,13 @@
           "Instruções salvas foram atualizadas às 15h04 BRT, depois da rodada acima, já exigem fetch_file como primeira ação, reconciliação CI, reserva, uma tarefa e commit. Próximo disparo previsto 15h50 BRT; não foi disparado manualmente nesta rodada para não confundir evidência.",
           "Disparo posterior às 16h26 BRT voltou a encerrar sem consulta real, conforme histórico da automação. Configuração existente atualizada com prioridade de execução imediata, menor correção editorial viável de um material, consultas secundárias somente após entrega, silêncio sem interromper manutenção; retorno confirma sucesso da atualização e RRULE horária preservada.",
           "Disparo agendado 08/12 às 17h49 BRT, posterior à alteração da instrução, relata que fetch_file estava disponível mas não foi executado; nenhum erro GitHub, reserva, commit ou aceite. Configuração existente segue ativa e contém a instrução de execução mínima. Falha de execução recorrente, não bloqueio externo demonstrado.",
-          "08/12/2026: execução de 17h49 BRT durou 7,70 s e terminou como completed sem chamada GitHub, sem erro GitHub. Configuração existente estava em condition_watch; alterada e confirmada para exact_schedule, frequência horária e instruções preservadas. Hipótese corretiva, causa-raiz não demonstrada: histórico não fornece rastreamento interno do executor. Nenhuma nova automação ou disparo manual. Consulta após horário previsto de 18h50 ainda não mostrou novo resultado. Issue #1 comentário 7532414812."
+          "08/12/2026: execução de 17h49 BRT durou 7,70 s e terminou como completed sem chamada GitHub, sem erro GitHub. Configuração existente estava em condition_watch; alterada e confirmada para exact_schedule, frequência horária e instruções preservadas. Hipótese corretiva, causa-raiz não demonstrada: histórico não fornece rastreamento interno do executor. Nenhuma nova automação ou disparo manual. Consulta após horário previsto de 18h50 ainda não mostrou novo resultado. Issue #1 comentário 7532414812.",
+          "Disparo previsto 18h50:25 BRT, realizado 18h53:25–18h53:38 em 08/12 após alteração para exact_schedule. Relatório indica uma leitura GitHub e SHA blob 306fe7d5751dd5ee01e6dc51a5012b8b8005d845, confirmado em 3d3db66 e f524575; não é HEAD. Zero reservas, commits e aceites; não revalidou HEAD, CI ou checkpoints. Sem erro do conector. Leitura inicial retomada, autonomia editorial ainda incompleta. Issue #1 comentário 7532455779."
         ],
         "pending": [
-          "Verificar o próximo disparo agendado em modo exact_schedule e comprovar leitura real, commit editorial, CI, publicação e aceite. Se persistir interrupção, buscar telemetria/erro concreto do executor, não repetir mera reescrita de prompt."
+          "Investigar interrupção após leitura efetiva, sem erro do conector, por telemetria do executor/contexto se disponível; comprovar disparo agendado com HEAD, reserva, alteração, CI, publicação e aceite."
         ],
-        "next_action": "Verificar o próximo disparo agendado em modo exact_schedule e comprovar leitura real, commit editorial, CI, publicação e aceite. Se persistir interrupção, buscar telemetria/erro concreto do executor, não repetir mera reescrita de prompt.",
+        "next_action": "Investigar interrupção após leitura efetiva, sem erro do conector, por telemetria do executor/contexto se disponível; comprovar disparo agendado com HEAD, reserva, alteração, CI, publicação e aceite.",
         "prior_checkpoint": {
           "execution_id": "mel-auto-20261208-1805-c67e",
           "at": "2026-12-08T18:06:00Z",
@@ -21095,12 +21089,16 @@
           "issue_comment_id": 7526232552
         },
         "latest_scheduled_verification": {
-          "scheduled_for": "2026-12-08T20:50:25Z",
-          "started_at": "2026-12-08T20:49:34.892024Z",
-          "completed_at": "2026-12-08T20:49:42.594692Z",
-          "read_queries_confirmed_by_run_report": false,
-          "editorial_commits": 0,
-          "acceptance_events": 0
+          "scheduled_at": "2026-12-08T21:50:25Z",
+          "started_at": "2026-12-08T21:53:25.962856Z",
+          "completed_at": "2026-12-08T21:53:38.538234Z",
+          "status": "completed",
+          "reported_github_reads": 1,
+          "verified_blob_sha": "306fe7d5751dd5ee01e6dc51a5012b8b8005d845",
+          "reservations": 0,
+          "commits": 0,
+          "acceptances": 0,
+          "autonomous_acceptance": false
         },
         "configuration_change": {
           "date": "2026-12-08T21:53:41.029Z",
