@@ -765,3 +765,10 @@ O estado parcial anterior está superado pela seção final de [CURADORIA_CASAN_
 
 - Oito workflows do commit `ca3b47a` aprovados: 48150914411, 48150914350, 48150914349, 48150914543, 48150914334, 48150914408, 48150914406, 48150914242. Jobs e passos efetivos conferidos. Comparação publicada de HTMLs limpos e catálogo aprovada. Diff até `cb3a674` apenas fila, registro e documentação. Aceite técnico editorial de 36/48, sem inspeção visual individual ou incremento pedagógico. Restam 12 exceções; próximo lote 37–41.
 - Automação existente: disparo às 17h49 voltou a encerrar sem executar fetch_file disponível, sem erro GitHub ou entrega. Instrução corrigida continua salva; autonomia não comprovada. Investigar falha de execução sem criar outra automação.
+
+
+## Limpeza editorial 37–41 e investigação da automação — 08/12/2026
+
+- Commit `3d3db66d9a1858e0c87054f854761557247d2db3`: cinco descrições temáticas JSON/HTML e catálogo, 20 subseções preservadas; exceções 12 → 7. Gerador --check, backup, quizzes, seis larguras e consolidação, deploy Pages e comparação dos cinco HTMLs e catálogo aprovados. Navegação 48168837886: in_progress/null. Não repetir implementação; reconciliar somente navegação antes do fechamento. Sem incremento pedagógico ou inspeção visual individual.
+- Matriz 48168837753: 6999 verificações, 1026 análises, 2218 capturas em 171 URLs (artefato 16220797365); perfil POCO F8 Pro e inspeção individual continuam pendentes.
+- Automação existente: execução 17h49 durou 7,70 s sem chamada GitHub. Configuração mudou de condition_watch para exact_schedule, RRULE horária e prompt preservados. Confirmação da configuração não prova causa-raiz nem autonomia; aguardar resultado agendado real, sem criar tarefa adicional. [Issue #1](https://github.com/andrewmoreira02/concurso-estudos/issues/1#issuecomment-7532414812).

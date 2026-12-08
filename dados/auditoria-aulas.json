@@ -7507,36 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-reconcile-37-41-20261208-2149-c7e9",
-        "reserved_at": "2026-12-08T21:51:37.057Z",
-        "expires_at": "2026-12-08T23:51:37.057Z",
-        "status": "reserved"
-      },
-      "global:editorial-automation": {
-        "execution_id": "mel-reconcile-37-41-20261208-2149-c7e9",
-        "reserved_at": "2026-12-08T21:51:37.057Z",
-        "expires_at": "2026-12-08T23:51:37.057Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-reconcile-37-41-20261208-2149-c7e9",
-        "reserved_at": "2026-12-08T21:51:37.057Z",
-        "expires_at": "2026-12-08T23:51:37.057Z",
-        "status": "reserved"
-      },
-      "global:mobile-audit": {
-        "execution_id": "mel-reconcile-37-41-20261208-2149-c7e9",
-        "reserved_at": "2026-12-08T21:51:37.057Z",
-        "expires_at": "2026-12-08T23:51:37.057Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-16": {
-        "execution_id": "mel-reconcile-37-41-20261208-2149-c7e9",
-        "reserved_at": "2026-12-08T21:51:37.057Z",
-        "expires_at": "2026-12-08T23:51:37.057Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8515,7 +8485,8 @@
           "JSON e HTML dos quizzes atualizados atomicamente; reprodução byte a byte do conteúdo anterior dos fieldsets antes da correção; IDs, opções e gabaritos preservados.",
           "IDs do catálogo, ordem, unicidade e contagens conferidos com as fontes atuais; calendário preservado.",
           "Edital e Errata 01 de 12/11/2026 consultados no portal FURB em 07/12/2026; consulta pontual às normas oficiais, sem certificação de cada dispositivo.",
-          "Inspeção visual amostral do artefato 16127280083: captura de feedback das três primeiras questões de cada aula, não aceite integral. Mapas herdados não equivalem a cobertura semântica certificada."
+          "Inspeção visual amostral do artefato 16127280083: captura de feedback das três primeiras questões de cada aula, não aceite integral. Mapas herdados não equivalem a cobertura semântica certificada.",
+          "08/12/2026: fontes oficiais Planalto confirmam EC 140/2026 (art.40 §5º-A, 57/60 anos, 25 anos de contribuição e efetivo exercício, transição própria) e EC 142/2026 (art.5º XLVI-A, LXXX e LXXXI; art.40 §7º, pensão por morte ou invalidez). Portal FURB 584 e Anexo V págs. 58–59 conferidos. Fonte JSON/HTML atual e 50 enunciados consultados; não equivale a resolução integral de alternativas. Limpeza editorial 37–41 não alterou teoria ou questões. Contador permanece 0."
         ],
         "tests": {
           "generator_baseline_match": true,
@@ -8573,10 +8544,10 @@
         "pending": [
           "d40-1-2: avaliar explicitamente a EC 142/2026 (XLVI-A, LXXX e LXXXI) e distinguir desapropriação/função social; conferir alcance literal vigente.",
           "d40-2-2: avaliar EC 140/2026 §5º-A e EC 142/2026 §7º do art. 40; autorização de subsidiárias/participação (art. 37 XX) e perda de cargo por excesso de despesa (art. 169 §4º) não são testadas diretamente.",
-          "d40-1-2: igualdade corrigida, não repetir.",
           "Confirmar referência normativa de cada objetivo e distrator, incluindo errata integral; fechar matriz atômica sem duplicar questões.",
-          "Inspecionar versão atual em todos os estados, subseções, blocos de quiz e feedback nas seis larguras; validar Lido, navegação, persistência, revisões e acessibilidade manual. Testes de geradores, quizzes e backup/planejamento no commit d6af7be passaram; não repetir os mesmos testes sem mudança de dependências.",
-          "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite."
+          "Inspecionar todos os estados e conteúdo no perfil POCO F8 Pro conforme regra vigente, reaproveitando seis larguras automatizadas; validar Lido, quiz, navegação, persistência, revisões e acessibilidade sem repetir evidência equivalente.",
+          "Acompanhar resultados dos workflows 47973144727 e 47973144677 e posteriores aplicáveis; reconciliar regressões compartilhadas mediante reserva própria; confirmar implantação GitHub Pages por versão/conteúdo real antes do aceite.",
+          "Explicitar na teoria art.40 §7º (pensão por morte ou invalidez), art.169 §§3º–5º e distinção art.5º XXIII/XXIV; criar questões específicas sem alterar os 50 IDs existentes; conferir marco temporal do edital, vigência, transição e todos os distratores."
         ],
         "next_action": "Retomar somente IDs deste lote após nova reserva CAS. Tratar lacunas específicas listadas, adquirir global:integration quando livre para alterações de catálogo/agenda, validar resultados do CI e evidência visual/deploy. Não repetir correção da igualdade. Incrementar exatamente uma vez somente com todos os critérios comprovados.",
         "questions_explanations_improved": 2,
@@ -8802,6 +8773,19 @@
             "latest_published_workflow": 48122265449
           },
           "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        },
+        "followup_normas_20261208": {
+          "status": "verificacao_parcial",
+          "sources": [
+            "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc140.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc142.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "https://concursos.furb.br/informacoes/584"
+          ],
+          "reference_head": "3d3db66d9a1858e0c87054f854761557247d2db3",
+          "questions": 50,
+          "questions_review": "enunciados conferidos, alternativas ainda exigem revisão integral",
+          "content_changed": false
         }
       },
       "ima-2026-11-24": {
@@ -14019,7 +14003,8 @@
           "Matriz 48125372320 (seis larguras e consolidação) e navegação 48125372462 aprovadas; deploy 48127238013 do lote 17–21 aprovado.",
           "Run 48127240001 aprovado nos seis shards e consolidação, inclusive regressão de dependências/invalidação e captura real de requisições Playwright; não certifica inspeção visual individual. Run 48127240333 in_progress/null.",
           "48127240333 concluído com sucesso, HEAD ce2f2fcdeb41f00bbcdf46c6ed3193e73f3be96b; jobs smoke-adaptive 147693459354 e smoke-mobile 147693459988, todos os passos executados aprovados.",
-          "Matriz 48130657356 aprovada nos seis shards e consolidação, navegação 48130657325 aprovada nos dois jobs, revisão ae083db; não constitui inspeção visual individual."
+          "Matriz 48130657356 aprovada nos seis shards e consolidação, navegação 48130657325 aprovada nos dois jobs, revisão ae083db; não constitui inspeção visual individual.",
+          "Matriz 48168837753, commit 3d3db66: seis larguras e consolidação aprovadas, inclusive regressão de dependências e captura real Playwright. Log 147843198153: 6999 verificações, 1026 análises, 2218 capturas, 171 URLs; artefato consolidado 16220797365. Publicação 48168835819 e 48168838110 aprovadas. Capturas não inspecionadas individualmente; perfil POCO F8 Pro e inconclusões axe ainda não aceitos."
         ],
         "pending": [
           "Centralizar perfil POCO F8 Pro, inspeção individual e inconclusões axe; avaliar casos de ciclos e refinamento do manifesto e inventário publicado, sem repetir regressões já comprovadas."
@@ -20992,7 +20977,9 @@
           "ima-2027-01-18"
         ],
         "verified": [
-          "Cinco descrições temáticas nas fontes JSON, duas ocorrências correspondentes por HTML, cinco cartões e cinco exceções retiradas; 20 subseções preservadas, conteúdo e questionários intactos por transformação textual exata."
+          "Cinco descrições temáticas nas fontes JSON, duas ocorrências correspondentes por HTML, cinco cartões e cinco exceções retiradas; 20 subseções preservadas, conteúdo e questionários intactos por transformação textual exata.",
+          "Geradores e --check 48168838027, backup 48168838086, quizzes 48168837845, Pages 48168835819 e comparação publicada 48168838110 concluídos com sucesso; logs de 147840959913 confirmam HTML idêntico de cada aula 37–41 e aulas.html. Matriz 48168837753: seis shards e consolidação aprovados; 6999 verificações, 1026 análises e 2218 capturas em 171 URLs; artefato 16220797365. Não é inspeção visual individual.",
+          "Navegação 48168837886: in_progress/null; smoke-adaptive aprovado; smoke-mobile ainda em execução na última consulta."
         ],
         "inventory": {
           "generated_sources": 48,
@@ -21001,10 +20988,56 @@
           "pending_review": 7
         },
         "pending": [
-          "Identificar commit de implementação pelo histórico e consultar CI geradores/--check, publicação e workflows pertinentes; registrar aceite do lote 37–41.",
+          "Reconciliar workflow 48168837886; implementação, demais seis workflows e igualdade publicada já comprovados. Não repetir alterações.",
           "Limpeza 42–47, revisão dirigida, microaulas, legados, modelos e geradores."
         ],
-        "next_action": "Reconciliar testes do lote 37–41 antes de aceitar; não refazer alterações integradas."
+        "next_action": "Consultar 48168837886 até conclusão e registrar aceite do lote sem repetir implementação.",
+        "implementation_commit": "3d3db66d9a1858e0c87054f854761557247d2db3",
+        "tests": [
+          {
+            "id": 48168837845,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48168837753,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48168838110,
+            "name": "Verificar código no site publicado",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48168838027,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48168838086,
+            "name": "Backup, migrações e planejamento no navegador",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48168837886,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48168835819,
+            "name": "pages build and deployment",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "last_ci_check": "2026-12-08T21:53:41.029Z"
       },
       "global:editorial-automation": {
         "execution_id": "mel-reconcile-20261208-1826-72c9",
@@ -21014,12 +21047,13 @@
           "Automação existente ativa, periodicidade horária; histórico de disparos reais consultado. Último resultado agendado de 08/12 às 14h44–14h45 BRT relata que não executou consultas ao GitHub após identificar ferramentas, zero commits/aceites. Status do disparo completed não comprova manutenção.",
           "Instruções salvas foram atualizadas às 15h04 BRT, depois da rodada acima, já exigem fetch_file como primeira ação, reconciliação CI, reserva, uma tarefa e commit. Próximo disparo previsto 15h50 BRT; não foi disparado manualmente nesta rodada para não confundir evidência.",
           "Disparo posterior às 16h26 BRT voltou a encerrar sem consulta real, conforme histórico da automação. Configuração existente atualizada com prioridade de execução imediata, menor correção editorial viável de um material, consultas secundárias somente após entrega, silêncio sem interromper manutenção; retorno confirma sucesso da atualização e RRULE horária preservada.",
-          "Disparo agendado 08/12 às 17h49 BRT, posterior à alteração da instrução, relata que fetch_file estava disponível mas não foi executado; nenhum erro GitHub, reserva, commit ou aceite. Configuração existente segue ativa e contém a instrução de execução mínima. Falha de execução recorrente, não bloqueio externo demonstrado."
+          "Disparo agendado 08/12 às 17h49 BRT, posterior à alteração da instrução, relata que fetch_file estava disponível mas não foi executado; nenhum erro GitHub, reserva, commit ou aceite. Configuração existente segue ativa e contém a instrução de execução mínima. Falha de execução recorrente, não bloqueio externo demonstrado.",
+          "08/12/2026: execução de 17h49 BRT durou 7,70 s e terminou como completed sem chamada GitHub, sem erro GitHub. Configuração existente estava em condition_watch; alterada e confirmada para exact_schedule, frequência horária e instruções preservadas. Hipótese corretiva, causa-raiz não demonstrada: histórico não fornece rastreamento interno do executor. Nenhuma nova automação ou disparo manual. Consulta após horário previsto de 18h50 ainda não mostrou novo resultado. Issue #1 comentário 7532414812."
         ],
         "pending": [
-          "Comprovar disparo agendado posterior à atualização com leitura efetiva da fila e HEAD, execução de tarefa elegível, commit, CI, publicação e aceite quando aplicável; sem criar nova automação."
+          "Verificar o próximo disparo agendado em modo exact_schedule e comprovar leitura real, commit editorial, CI, publicação e aceite. Se persistir interrupção, buscar telemetria/erro concreto do executor, não repetir mera reescrita de prompt."
         ],
-        "next_action": "Investigar interrupção anterior à chamada GitHub apesar da instrução e ferramenta disponíveis; comprovar rodada autônoma real, não apenas reescrever prompt ou executar manualmente.",
+        "next_action": "Verificar o próximo disparo agendado em modo exact_schedule e comprovar leitura real, commit editorial, CI, publicação e aceite. Se persistir interrupção, buscar telemetria/erro concreto do executor, não repetir mera reescrita de prompt.",
         "prior_checkpoint": {
           "execution_id": "mel-auto-20261208-1805-c67e",
           "at": "2026-12-08T18:06:00Z",
@@ -21043,6 +21077,15 @@
           "read_queries_confirmed_by_run_report": false,
           "editorial_commits": 0,
           "acceptance_events": 0
+        },
+        "configuration_change": {
+          "date": "2026-12-08T21:53:41.029Z",
+          "from": "condition_watch",
+          "to": "exact_schedule",
+          "frequency": "hourly",
+          "verified": true,
+          "autonomous_acceptance": false,
+          "issue_comment": 7532414812
         }
       }
     },
