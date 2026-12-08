@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:55:00Z",
+  "updated_at": "2026-12-08T02:57:30Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7168,8 +7168,8 @@
       "path": "dados/rastreabilidade-ti-literal.json",
       "objectives": 353,
       "counts": {
-        "evidencia_candidata_aceite_pendente": 340,
-        "parcial_requer_revisao": 13
+        "evidencia_candidata_aceite_pendente": 353,
+        "parcial_requer_revisao": 0
       },
       "status": "matriz_operacional_pendente_aceite"
     }
@@ -7507,12 +7507,6 @@
         "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
         "reserved_at": "2026-12-08T01:43:00Z",
         "expires_at": "2026-12-08T03:43:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-matrix-reconcile-20261207-2357-3e21",
-        "reserved_at": "2026-12-08T02:57:00Z",
-        "expires_at": "2026-12-08T04:57:00Z",
         "status": "reserved"
       }
     },
@@ -15642,6 +15636,22 @@
           "CI e deploy do HEAD integrado; aceite independente e integral dos 353 objetivos, alternativas e fontes, calibragem FURB, cobertura semântica false."
         ],
         "next_action": "Validar CI, deploy e a evidência semântica individual de cada objetivo; não encerrar issue 7 nem incrementar contadores antes do aceite."
+      },
+      "global:matrix-count-reconciliation": {
+        "execution_id": "audit-matrix-reconcile-20261207-2357-3e21",
+        "at": "2026-12-08T02:57:30Z",
+        "reference_head": "13cb693bf08226c46dc1c02e50b0f7914438da51",
+        "status": "contagem_reconciliada_sem_aceite_semantico",
+        "verified": [
+          "353 objetivos reais da matriz TI classificados como evidência candidata; 0 parciais; resumo anterior 340/13 atualizado sem recertificar objetivos.",
+          "Aula 46: workflow global 47974497112 falhou por duplicidade na Aula 32; JSON atual sem duplicidade; workflow posterior 47974614586 aprovado.",
+          "Execução manual nativa da automação horária: 47ff5b79b340b54eb0d5370b9ea9989446157547; checkpoint 8b5ffbf4a2031f6ab1e7e00ed5384607c5f9437e."
+        ],
+        "pending": [
+          "Aceite semântico integral dos 353 objetivos TI e dos 154 objetivos gerais; verificar CI/Pages atuais, revisão visual e acessibilidade.",
+          "Issue #8: cinco materiais compartilhados ainda reservados por outra execução; retomar triagem dos itens exclusivos sem apagar histórico."
+        ],
+        "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       }
     },
     "completed": {
