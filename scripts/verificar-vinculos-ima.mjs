@@ -35,7 +35,10 @@ verify('PT-07',['aulas/portugues-casan-19-11.html#pt19-1-3'],['aulas/portugues-c
 const categories={'Tecnologia da Informação':'tecnologia','Português':'portugues','Raciocínio Lógico-Matemático':'rlm','Administração Pública':'administracao','Legislação Ambiental':'legislacao'};
 const cards=new Map([...catalog.matchAll(/<article\b[^>]+data-lesson-id="([^"]+)"[^>]*>/g)].map(m=>[m[1],m[0]]));
 for(const l of cfg.adaptive_study.lessons.filter(l=>l.daily&&l.subjects?.ima)){
- const card=cards.get(l.id);assert(card&&card.includes('data-exam="ima"')&&card.includes('data-category="'+categories[l.subjects.ima]+'"'),l.id+': classificação do catálogo divergente');
+ const card=cards.get(l.id),expected=Object.entries(categories).filter(([name])=>l.subjects.ima.includes(name)).map(([,cat])=>cat);
+ assert(expected.length&&card&&card.includes('data-exam="ima"'),l.id+': concurso ou disciplina ausente');
+ const actual=(card.match(/data-categories="([^"]+)"/)?.[1]||card.match(/data-category="([^"]+)"/)?.[1]||'').split(/\s+/);
+ assert.deepEqual([...actual].sort(),expected.sort(),l.id+': classificação do catálogo divergente');
 }
 for(const id of ['administracao-publica-ima','legislacao-ambiental-ima'])assert(cards.get(id)?.includes('data-exam="ima"'),id+': filtro do concurso incorreto');
 assert(catalog.includes('data-filter="administracao"'),'Filtro Administração Pública ausente');

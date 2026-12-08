@@ -416,7 +416,7 @@
       for(const card of cards){
         const text=((card.dataset.search||'')+' '+card.textContent).toLocaleLowerCase('pt-BR');
         const matchExam=active==='todas'||belongs(card,examIds.has(active)?active:priority);
-        const matchSubject=active==='todas'||examIds.has(active)||card.dataset.category===active;
+        const matchSubject=active==='todas'||examIds.has(active)||(card.dataset.categories||card.dataset.category||'').split(/\s+/).includes(active);
         const show=matchExam&&matchSubject&&text.includes(q);card.hidden=!show;if(show)visible++;
       }
       const micro=$('ima-microtrilha');if(micro)micro.hidden=!(active==='ima'||active==='todas');

@@ -67,13 +67,24 @@ const SUBJECT_CODE={
  'Legislação':'legislacao','Legislação Ambiental':'legislacao',
  'Administração Pública':'adm','Atualidades':'atualidades'
 };
+// Disciplinas mistas: cada subseção é atribuída pelo grupo curricular, nunca pela aula inteira.
+const GROUP_SUBJECT={TI:'Tecnologia da Informação',PT:'Português',RLM:'Raciocínio Lógico-Matemático',ADM:'Administração Pública',AMB:'Legislação Ambiental'};
 function subjectEvidence(exam,lessons){
  const matrix=config.exams?.[exam]?.subjects||[],logs=getSessionLogs().filter(x=>x.exam===exam);
  return matrix.map(([name,weight])=>{
   const relevant=lessons.filter(x=>x.subject===name);
-  const modules=relevant.reduce((n,l)=>n+l.sections_per_module.length,0);
-  const confirmed=relevant.reduce((n,l)=>n+l.studiedCount,0);
-  const totalRead=relevant.reduce((n,l)=>n+l.read,0),totalSections=relevant.reduce((n,l)=>n+l.total,0);
+  let modules=relevant.reduce((n,l)=>n+l.sections_per_module.length,0);
+  let confirmed=relevant.reduce((n,l)=>n+l.studiedCount,0);
+  let totalRead=relevant.reduce((n,l)=>n+l.read,0),totalSections=relevant.reduce((n,l)=>n+l.total,0);
+  if(exam==='ima'&&curriculum){
+   for(const lesson of lessons.filter(l=>l.daily&&l.subject&&!matrix.some(([subject])=>subject===l.subject))){
+    const entries=(curriculum.byLesson.get(lesson.id)||[]).filter(u=>GROUP_SUBJECT[u.group.split('-')[0]]===name);
+    if(!entries.length)continue;
+    relevant.push(lesson);const seen=readSet(lesson.id);
+    totalSections+=entries.length;totalRead+=entries.filter(u=>seen.has(u.section)).length;
+    for(const m of new Set(entries.map(u=>u.module))){modules++;if(entries.filter(u=>u.module===m).every(u=>seen.has(u.section)))confirmed++;}
+   }
+  }
   const assessment=logs.filter(x=>x.subject===SUBJECT_CODE[name]);
   const valid=assessment.reduce((n,x)=>n+x.valid,0),correct=assessment.reduce((n,x)=>n+x.correct,0);
   const gap=totalSections?1-totalRead/totalSections:1;
@@ -227,7 +238,8 @@ function model(){
  const attempted=new Set(getSessionLogs().filter(l=>l.exam===exam).flatMap(l=>Array.isArray(l.questionIds)?l.questionIds:[]));
  const usableDailyQuiz=l=>l.daily&&l.subjects?.ima&&typeof l.question_href==='string'&&/^aulas\/questoes-[a-z0-9-]+\.html(?:\?de=\d+&ate=\d+)?$/.test(l.question_href)&&Array.isArray(l.question_ids)&&l.question_ids.length>0;
  const dailyQuestionSets=exam==='ima'?lessons.filter(usableDailyQuiz):[];
- const availableQuestionSets=exam==='casan'?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:exam==='ima'?new Set(dailyQuestionSets.filter(l=>l.question_ids.some(id=>!attempted.has(id))).map(l=>l.question_href)).size:0;
+ const hasUnansweredValid=l=>l.question_ids.some(id=>!attempted.has(id)&&!(l.annulled_question_ids||[]).includes(id));
+ const availableQuestionSets=exam==='casan'?questionSets.filter(set=>set.question_ids.some(id=>!attempted.has(id))).length:exam==='ima'?new Set(dailyQuestionSets.filter(hasUnansweredValid).map(l=>l.question_href)).size:0;
  const topicMap={'engenharia':'engenharia','banco-dados':'banco-dados','seguranca':'seguranca',
   'algoritmos-oo':'algoritmos','portugues':'portugues','rlm':'rlm',
   'legislacao-casan':'legislacao-atualidades'};
@@ -283,7 +295,7 @@ function model(){
  let imaSuggestedQuestion=null,imaSuggestedLesson=null;
  if(exam==='ima'&&lessons.some(l=>l.daily)){
    const daily=lessons.filter(l=>l.daily).sort((a,b)=>a.date.localeCompare(b.date));
-   const pending=daily.find(l=>usableDailyQuiz(l)&&l.read===l.total&&l.question_ids.some(id=>!attempted.has(id)));
+   const pending=daily.find(l=>usableDailyQuiz(l)&&l.read===l.total&&hasUnansweredValid(l));
    const next=daily.find(l=>l.read<l.total);
    picks.length=0;
    if(pending){imaSuggestedQuestion={type:'quiz',title:'Questão sugerida · '+pending.title,href:pending.question_href,description:'Questões da aula diária marcada como Lido. Apenas respostas enviadas registram avaliação.'};if(imaPhase!=='coverage'||!next)picks.push(imaSuggestedQuestion);}
@@ -413,9 +425,9 @@ function renderStudyPriority(data){
   body.append(tr);
  }
  table.append(body);summary.append(table);
- summary.append(el('p','note-small','Critério: questões da disciplina × proporção de subseções ainda não lidas, com acréscimo limitado por erros efetivamente registrados. Aulas de uma mesma disciplina não multiplicam seu peso. Prazos de revisões e simulado agendado podem antecipar questões. Acerto em amostra pequena não equivale a domínio.'));
+ summary.append(el('p','note-small','Critério: questões da disciplina × proporção de subseções ainda não lidas, com acréscimo limitado por erros efetivamente registrados. Aulas de uma mesma disciplina não multiplicam seu peso. Em aulas mistas, cada subseção conta apenas para seu grupo curricular; a contagem de módulos considera as partes daquela disciplina. Prazos de revisões e simulado agendado podem antecipar questões. Acerto em amostra pequena não equivale a domínio.'));
  modulesHost.replaceChildren();
- const bySubjects=data.subjects.flatMap(x=>data.lessons.filter(l=>l.subject===x.name));
+ const bySubjects=[...new Map(data.subjects.flatMap(x=>data.lessons.filter(l=>x.topics.includes(l.id))).map(l=>[l.id,l])).values()];
  for(const lesson of bySubjects){
   const row=el('p','note-small',lesson.title+' · '+lesson.read+'/'+lesson.total+' subseções Lido');
   const link=anchor(lesson.url,'Abrir aula');row.append(document.createTextNode(' · '),link);modulesHost.append(row);
