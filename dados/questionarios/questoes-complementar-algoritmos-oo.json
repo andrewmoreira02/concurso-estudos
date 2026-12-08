@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "id": "questoes-complementar-algoritmos-oo",
+  "title": "Questões complementares IMA — Algoritmos e Orientação a Objetos",
+  "exam": "ima",
+  "subject": "ti",
+  "topic": "Algoritmos e Orientação a Objetos",
+  "lesson_href": "aulas/algoritmos-oo.html",
+  "questions": [
+    {
+      "id": "ima-comp-alg-01-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-1"
+      ],
+      "objectives": [
+        "limite justo"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Busca linear faz exatamente n inspeções no pior caso. Qual limite assintótico justo?",
+      "options": {
+        "a": "Θ(n)",
+        "b": "Θ(log n)",
+        "c": "Θ(n²)",
+        "d": "Θ(1)"
+      },
+      "correct": "a",
+      "explanation": "Crescimento linear; Θ descreve limite superior e inferior da mesma ordem.",
+      "distractors": {
+        "b": "Não há divisão sucessiva.",
+        "c": "n² é limite superior frouxo, não Θ.",
+        "d": "Custo cresce com n."
+      }
+    },
+    {
+      "id": "ima-comp-alg-02-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-1"
+      ],
+      "objectives": [
+        "trace binário"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Vetor [2,5,9,12,18,24,30,41], índices 0..7, meio=floor((i+j)/2). Quantas inspeções para localizar 30?",
+      "options": {
+        "a": "4",
+        "b": "3",
+        "c": "1",
+        "d": "2"
+      },
+      "correct": "b",
+      "explanation": "Meios 3 (12), 5 (24), 6 (30).",
+      "distractors": {
+        "a": "Terceiro já encontra alvo.",
+        "c": "Primeiro meio vale 12.",
+        "d": "Segundo meio vale 24."
+      }
+    },
+    {
+      "id": "ima-comp-alg-03-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-2"
+      ],
+      "objectives": [
+        "LIFO FIFO"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Pilha e fila vazias recebem A,B,C; cada uma remove item, recebe D e remove outro. Quais pares removidos?",
+      "options": {
+        "a": "Pilha C,B; fila A,D",
+        "b": "Pilha D,C; fila B,A",
+        "c": "Pilha C,D; fila A,B",
+        "d": "Pilha A,B; fila C,D"
+      },
+      "correct": "c",
+      "explanation": "Pilha retira topo C e depois D; fila retira A e B pela chegada.",
+      "distractors": {
+        "a": "D é novo topo; B precede D na fila.",
+        "b": "D não existe na primeira remoção.",
+        "d": "Inverte LIFO e FIFO."
+      }
+    },
+    {
+      "id": "ima-comp-alg-04-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-2"
+      ],
+      "objectives": [
+        "coleções e hash"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Evitar IDs duplicados e consultar status por ID exige, conceitualmente:",
+      "options": {
+        "a": "Fila para unicidade e pilha para mapear",
+        "b": "Lista sempre sem repetição",
+        "c": "Hash garante O(1) em todo pior caso",
+        "d": "Conjunto para IDs vistos e mapa para ID→status"
+      },
+      "correct": "d",
+      "explanation": "Conjunto trata pertinência; mapa associa chaves a valores.",
+      "distractors": {
+        "a": "Fila e pilha definem ordem, não unicidade ou chave.",
+        "b": "Lista pode admitir repetição.",
+        "c": "Colisões e implementação alteram custo."
+      }
+    },
+    {
+      "id": "ima-comp-alg-05-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-3"
+      ],
+      "objectives": [
+        "recursão e custo"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "f(n)=0 se n=0; senão n+f(n−1), n inteiro não negativo. Qual resultado de f(4) e custo de pilha comum?",
+      "options": {
+        "a": "10; Θ(n)",
+        "b": "4; Θ(1) sempre",
+        "c": "24; Θ(log n)",
+        "d": "10; Θ(1) necessariamente"
+      },
+      "correct": "a",
+      "explanation": "4+3+2+1+0=10; profundidade cresce com n.",
+      "distractors": {
+        "b": "A função soma, não retorna n.",
+        "c": "24 seria fatorial.",
+        "d": "Chamadas recursivas usuais consomem pilha."
+      }
+    },
+    {
+      "id": "ima-comp-alg-06-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-3"
+      ],
+      "objectives": [
+        "domínio e terminação"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Se função anterior aceitar n=-1 sem validação, o que ocorre na recursão n−1?",
+      "options": {
+        "a": "Termina por usar inteiro",
+        "b": "Afasta-se de zero, podendo estourar pilha",
+        "c": "Chega a zero em uma chamada",
+        "d": "Calcula fatorial"
+      },
+      "correct": "b",
+      "explanation": "Sequência -1,-2,... não alcança zero.",
+      "distractors": {
+        "a": "Inteiro não garante progresso.",
+        "c": "-2 não é zero.",
+        "d": "Regra não é fatorial."
+      }
+    },
+    {
+      "id": "ima-comp-alg-07-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-2-1"
+      ],
+      "objectives": [
+        "encapsulamento"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Ordem só pode ser encerrada após laudo aprovado. Qual desenho protege melhor regra?",
+      "options": {
+        "a": "Subclasse sempre ignora condição",
+        "b": "Controlador altera campo diretamente",
+        "c": "Estado privado e método encerrar que valida condição",
+        "d": "Campo público status sem validação"
+      },
+      "correct": "c",
+      "explanation": "Encapsulamento controla mudança preservando invariante.",
+      "distractors": {
+        "a": "Subtipo não deve quebrar contrato.",
+        "b": "Alteração direta não centraliza validação.",
+        "d": "Campo público permite burlar regra."
+      }
+    },
+    {
+      "id": "ima-comp-alg-08-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-2-1"
+      ],
+      "objectives": [
+        "UML"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Item pertence exclusivamente a Pedido e tem ciclo de vida dependente. EmailNotifier implementa interface Notificador. Quais relações?",
+      "options": {
+        "a": "Generalização e agregação",
+        "b": "Dependência e composição",
+        "c": "Realização e generalização",
+        "d": "Composição e realização"
+      },
+      "correct": "d",
+      "explanation": "Composição indica posse forte; realização vincula implementação ao contrato.",
+      "distractors": {
+        "a": "Item não é subtipo; interface não é agregação.",
+        "b": "Dependência simples não expressa posse forte.",
+        "c": "Item/Pedido não é realização."
+      }
+    },
+    {
+      "id": "ima-comp-alg-09-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-2-2"
+      ],
+      "objectives": [
+        "sobrecarga e sobrescrita"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "A tem f(int); B estende A, sobrescreve f(int) e declara f(String). A x=new B(); x.f(1) usa:",
+      "options": {
+        "a": "Despacho dinâmico para B.f(int); f(String) é sobrecarga",
+        "b": "Sobrecarga escolhe f(String) em execução",
+        "c": "A.f(int) sempre pelo tipo estático",
+        "d": "Só mudar retorno é sobrecarga válida"
+      },
+      "correct": "a",
+      "explanation": "Assinatura int escolhida estaticamente; implementação B despachada dinamicamente.",
+      "distractors": {
+        "b": "int não seleciona String.",
+        "c": "Sobrescrita usa despacho dinâmico.",
+        "d": "Retorno sozinho não distingue sobrecarga Java."
+      }
+    },
+    {
+      "id": "ima-comp-alg-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-2-3"
+      ],
+      "objectives": [
+        "ISP"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Cliente que só consulta é obrigado a implementar métodos de exclusão de interface enorme. Qual princípio diretamente violado?",
+      "options": {
+        "a": "DIP necessariamente",
+        "b": "ISP",
+        "c": "LSP necessariamente",
+        "d": "OCP necessariamente"
+      },
+      "correct": "b",
+      "explanation": "ISP evita impor operações que cliente não usa.",
+      "distractors": {
+        "a": "DIP trata direção de dependências.",
+        "c": "LSP trata substituibilidade.",
+        "d": "OCP trata extensão e alteração."
+      }
+    },
+    {
+      "id": "ima-comp-alg-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-2-3"
+      ],
+      "objectives": [
+        "DIP e OCP"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Serviço recebe interface PoliticaPrioridade; nova política entra sem mudar serviço. Quais princípios diretamente ilustrados?",
+      "options": {
+        "a": "Só SRP necessariamente",
+        "b": "ISP e herança múltipla obrigatória",
+        "c": "DIP e OCP",
+        "d": "Só LSP necessariamente"
+      },
+      "correct": "c",
+      "explanation": "Depende de abstração e é extensível sem mudar núcleo.",
+      "distractors": {
+        "a": "SRP não é foco.",
+        "b": "Não exige herança múltipla.",
+        "d": "Contrato de substituição não foi demonstrado."
+      }
+    },
+    {
+      "id": "ima-comp-alg-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-2-3"
+      ],
+      "objectives": [
+        "LSP"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Subclasse rejeita entradas antes válidas ao exigir senha maior que a prevista no contrato base. Qual diagnóstico?",
+      "options": {
+        "a": "Aplica automaticamente ISP",
+        "b": "OCP elimina risco",
+        "c": "Sempre válido porque compila",
+        "d": "Fortalece pré-condição e viola LSP"
+      },
+      "correct": "d",
+      "explanation": "Subtipo deve respeitar contrato esperado pelo consumidor.",
+      "distractors": {
+        "a": "ISP não justifica mudar contrato.",
+        "b": "Extensão não dispensa substituição.",
+        "c": "Compilação não prova LSP."
+      }
+    },
+    {
+      "id": "ima-comp-alg-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-3-1"
+      ],
+      "objectives": [
+        "padrões GoF"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Alternar algoritmo, notificar assinantes e permitir a subclasses escolher produto a instanciar. Qual sequência?",
+      "options": {
+        "a": "Strategy, Observer, Factory Method",
+        "b": "Observer, Strategy, Adapter",
+        "c": "Factory Method, Builder, Observer",
+        "d": "Adapter, Singleton, Strategy"
+      },
+      "correct": "a",
+      "explanation": "Strategy troca comportamento; Observer notifica; Factory Method delega criação.",
+      "distractors": {
+        "b": "Primeiros invertidos e Adapter adapta interface.",
+        "c": "Propósitos não correspondem.",
+        "d": "Ordem não corresponde."
+      }
+    },
+    {
+      "id": "ima-comp-alg-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-3-2"
+      ],
+      "objectives": [
+        "MVC e camadas"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Regra de limite de laudos duplicada em duas telas depende de componentes gráficos. Qual mudança melhora isolamento?",
+      "options": {
+        "a": "Eliminar modelo e usar apenas controlador",
+        "b": "Centralizar regra em domínio/serviço testável coordenado pelo controlador",
+        "c": "Colocar regra em CSS",
+        "d": "Mover regra para outra tela sem abstração"
+      },
+      "correct": "b",
+      "explanation": "Separação de regra e interface permite reuso e testes.",
+      "distractors": {
+        "a": "Controller não deve concentrar toda lógica.",
+        "c": "CSS não implementa domínio.",
+        "d": "Dependência e duplicação continuam."
+      }
+    },
+    {
+      "id": "ima-comp-alg-15-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-3-3"
+      ],
+      "objectives": [
+        "doubles e níveis"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Teste injeta implementação que devolve valor fixo sem verificar chamadas. Qual double descreve comportamento?",
+      "options": {
+        "a": "Teste ponta a ponta",
+        "b": "Banco de produção",
+        "c": "Stub",
+        "d": "Mock de interação obrigatoriamente"
+      },
+      "correct": "c",
+      "explanation": "Stub fornece resposta configurada.",
+      "distractors": {
+        "a": "E2E exercita fluxo completo.",
+        "b": "Banco real não é double.",
+        "d": "Mock verifica expectativas de interação."
+      }
+    },
+    {
+      "id": "ima-comp-alg-16-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-3-3"
+      ],
+      "objectives": [
+        "valores-limite"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Idade válida entre 18 e 65 inclusive. Qual conjunto cobre limites e vizinhos imediatos?",
+      "options": {
+        "a": "18,65",
+        "b": "0,30,100",
+        "c": "19,64",
+        "d": "17,18,19,64,65,66"
+      },
+      "correct": "d",
+      "explanation": "Valores imediatamente fora, no limite e dentro testam fronteiras.",
+      "distractors": {
+        "a": "Não cobre vizinhos.",
+        "b": "Não testa limites exatos.",
+        "c": "Não inclui limites nem valores inválidos próximos."
+      }
+    }
+  ]
+}
