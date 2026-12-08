@@ -133,6 +133,17 @@
             {
               "type": "code",
               "code": "def busca_binaria(v, alvo):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = e + (d - e) // 2\n        if v[m] == alvo:\n            return m\n        if v[m] < alvo:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1\n\nassert busca_binaria([3,7,11,15,19,24,28,31],24) == 5\nassert busca_binaria([],24) == -1"
+            },
+            {
+              "type": "example",
+              "situation": "Busca binária: justificar a correção, não apenas memorizar a complexidade.",
+              "steps": [
+                "Invariante: se o alvo está no vetor e ainda não foi encontrado, alguma ocorrência permanece no intervalo inclusivo [e,d].",
+                "Se v[m] < alvo, a ordenação garante que nenhum índice até m contém o alvo; atualizar e = m + 1 preserva o invariante.",
+                "Se v[m] > alvo, nenhum índice a partir de m contém o alvo; atualizar d = m - 1 preserva o invariante.",
+                "A cada passo sem sucesso, o intervalo diminui. Quando e > d, não há candidato restante; retornar -1 é correto."
+              ],
+              "conclusion": "A ordenação sustenta a correção; a redução geométrica sustenta Θ(log n) no pior caso. Com duplicatas, o código encontra uma ocorrência, não necessariamente a primeira."
             }
           ],
           "legacy_source": {
@@ -703,6 +714,14 @@
             {
               "type": "code",
               "code": "class Demo {\n    static class Animal { String falar() { return \"?\"; } }\n    static class Cao extends Animal {\n        @Override String falar() { return \"au\"; }\n    }\n    static String f(Object x) { return \"Object\"; }\n    static String f(String x) { return \"String\"; }\n    public static void main(String[] args) {\n        Animal a = new Cao();\n        Object x = \"texto\";\n        System.out.println(a.falar()); // au\n        System.out.println(f(x)); // Object\n    }\n}"
+            },
+            {
+              "type": "concept",
+              "title": "Polimorfismo e exceções",
+              "paragraphs": [
+                "Declarar subclasses de uma mesma base permite substituição, mas a declaração isolada não demonstra uma chamada com despacho dinâmico. Uma referência de tipo-base ou interface pode receber objetos de diferentes implementações.",
+                "O despacho dinâmico não proíbe exceções. Em Java, métodos sobrescritos respeitam as restrições de exceções verificadas da assinatura herdada; exceções não verificadas ainda podem ocorrer. A JVM pode otimizar chamadas, mas isso não define o polimorfismo."
+              ]
             }
           ],
           "legacy_source": {
