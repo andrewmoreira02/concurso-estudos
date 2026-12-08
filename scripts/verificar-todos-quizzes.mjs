@@ -12,7 +12,7 @@ const files=readdirSync('aulas').filter(n=>/^questoes-.*\.html$/.test(n)).sort()
 const units=JSON.parse(readFileSync('dados/microaulas-ima.json','utf8')).units;
 const pages=files.filter(n=>!n.endsWith('questoes-micro-ima.html')).concat(units.map(u=>'aulas/questoes-micro-ima.html?u='+encodeURIComponent(u.id)),['aulas/questoes-ima.html?de=3&ate=6']);
 const widths=[320,360,390,430,768,1280];
-const server=createServer((req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1');const path=resolve(root,'.'+decodeURIComponent(u.pathname));assert(path.startsWith(root+sep));const type={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.png':'image/png'}[extname(path)]||'application/octet-stream';res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});res.end(readFileSync(path));}catch{res.writeHead(404);res.end();}});
+const server=createServer((req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1');const path=resolve(root,'.'+decodeURIComponent(u.pathname));assert(path.startsWith(root+sep));const type={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.png':'image/png'}[extname(path)]||'application/octet-stream';const bytes=readFileSync(path);res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
 server.listen(0,'127.0.0.1');await once(server,'listening');
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:chrome,args:['--no-sandbox','--disable-dev-shm-usage']});

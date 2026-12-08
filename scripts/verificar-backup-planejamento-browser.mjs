@@ -6,7 +6,7 @@ import {createServer} from 'node:http';
 import {once} from 'node:events';
 import {resolve,sep,extname} from 'node:path';
 const root=resolve('.'),chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);assert(chrome);
-const server=createServer((req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1'),file=resolve(root,'.'+decodeURIComponent(u.pathname));assert(file.startsWith(root+sep));res.writeHead(200,{'Content-Type':({'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.svg':'image/svg+xml'}[extname(file)]||'application/octet-stream')+'; charset=utf-8','Cache-Control':'no-store'});res.end(readFileSync(file));}catch{res.writeHead(404);res.end();}});
+const server=createServer((req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1'),file=resolve(root,'.'+decodeURIComponent(u.pathname));assert(file.startsWith(root+sep));const bytes=readFileSync(file);res.writeHead(200,{'Content-Type':({'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.svg':'image/svg+xml'}[extname(file)]||'application/octet-stream')+'; charset=utf-8','Cache-Control':'no-store'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
 server.listen(0,'127.0.0.1');await once(server,'listening');const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:chrome,args:['--no-sandbox']});
 const context=await browser.newContext({viewport:{width:390,height:800},acceptDownloads:true});
