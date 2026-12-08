@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T20:13:00Z",
+  "updated_at": "2026-12-08T21:41:03Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7506,24 +7506,6 @@
         "execution_id": "mel-legacy-20261208-0052-c9b1",
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-reconcile-32-36-20261208-2141-a92c",
-        "reserved_at": "2026-12-08T21:41:03Z",
-        "expires_at": "2026-12-08T23:41:03Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-reconcile-32-36-20261208-2141-a92c",
-        "reserved_at": "2026-12-08T21:41:03Z",
-        "expires_at": "2026-12-08T23:41:03Z",
-        "status": "reserved"
-      },
-      "global:editorial-automation": {
-        "execution_id": "mel-reconcile-32-36-20261208-2141-a92c",
-        "reserved_at": "2026-12-08T21:41:03Z",
-        "expires_at": "2026-12-08T23:41:03Z",
         "status": "reserved"
       }
     },
@@ -19889,7 +19871,7 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:lesson-editorial-cleanup": {
-        "status": "implementado_aguardando_validacao",
+        "status": "aceito",
         "execution_id": "mel-editorial-32-36-20261208-2010-f8a2",
         "previous": {
           "status": "parcial",
@@ -20843,24 +20825,24 @@
         "inventory": {
           "generated_sources": 48,
           "cleaned": 36,
-          "accepted": 31,
+          "accepted": 36,
           "pending_review": 12
         },
         "verified": [
           "Cinco descrições temáticas no JSON, HTML e catálogo, com substituições reversíveis exatas; 20 subseções preservadas; 5 exceções retiradas, nenhuma adicionada.",
-          "Geradores (inclusive regerar-materiais --check), backup/planejamento e Pages build/deploy/report-build-status: passos e conclusões aprovados. Comparação do diff confirma apenas 12 arquivos editoriais e dois de controle."
+          "Geradores (inclusive regerar-materiais --check), backup/planejamento e Pages build/deploy/report-build-status: passos e conclusões aprovados. Comparação do diff confirma apenas 12 arquivos editoriais e dois de controle.",
+          "Oito workflows e todos os respectivos jobs/passos concluídos com sucesso, inclusive seis larguras e consolidação, smoke-mobile/smoke-adaptive, regressão IMA 32–34, quizzes, geradores --check, backup, Pages e comparação de todos os HTMLs limpos e aulas.html no site real. Diff ca3b47a..cb3a674 contém somente registro, fila e documentação; dependências públicas equivalentes."
         ],
         "pending": [
-          "Reconciliar runs remanescentes, inclusive comparação publicada, regressão dirigida 32–34, questionários, mobile e navegação; conferir passos. Não repetir implementação.",
-          "Próxima rodada editorial 37–41; legados, microaulas, modelos e geradores ainda na fila."
+          "Limpar materiais restantes a partir de 37–41, legados, microaulas, modelos e geradores. Inspeção individual em MEL-MOBILE."
         ],
-        "next_action": "Consultar runs do commit desta integração; aceitar somente evidência comprovada; próxima limpeza 37–41.",
+        "next_action": "Selecionar 37–41; não repetir 01–36 sem regressão comprovada.",
         "tests": [
           {
             "id": 48150914406,
             "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48150914411,
@@ -20871,8 +20853,8 @@
           {
             "id": 48150914349,
             "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48150914350,
@@ -20889,23 +20871,41 @@
           {
             "id": 48150914334,
             "name": "Aceite funcional integral dos questionários",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48150914543,
             "name": "Regressão dirigida IMA 32–34",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48150914408,
             "name": "Verificar código no site publicado",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
-        "implementation_commit": "ca3b47a122eb670c98cd2069018ebd2ee8bdc3d6"
+        "implementation_commit": "ca3b47a122eb670c98cd2069018ebd2ee8bdc3d6",
+        "batch_acceptance": {
+          "status": "aceito",
+          "scope": "Limpeza técnica editorial 32–36; oito workflows e comparação publicada",
+          "commit": "ca3b47a122eb670c98cd2069018ebd2ee8bdc3d6",
+          "tests": [
+            48150914406,
+            48150914411,
+            48150914349,
+            48150914350,
+            48150914242,
+            48150914334,
+            48150914543,
+            48150914408
+          ],
+          "visual_manual": false,
+          "accepted_by": "mel-reconcile-32-36-20261208-2141-a92c"
+        },
+        "last_ci_check": "2026-12-08T21:41:03Z"
       },
       "global:editorial-automation": {
         "execution_id": "mel-reconcile-20261208-1826-72c9",
@@ -20914,12 +20914,13 @@
         "verified": [
           "Automação existente ativa, periodicidade horária; histórico de disparos reais consultado. Último resultado agendado de 08/12 às 14h44–14h45 BRT relata que não executou consultas ao GitHub após identificar ferramentas, zero commits/aceites. Status do disparo completed não comprova manutenção.",
           "Instruções salvas foram atualizadas às 15h04 BRT, depois da rodada acima, já exigem fetch_file como primeira ação, reconciliação CI, reserva, uma tarefa e commit. Próximo disparo previsto 15h50 BRT; não foi disparado manualmente nesta rodada para não confundir evidência.",
-          "Disparo posterior às 16h26 BRT voltou a encerrar sem consulta real, conforme histórico da automação. Configuração existente atualizada com prioridade de execução imediata, menor correção editorial viável de um material, consultas secundárias somente após entrega, silêncio sem interromper manutenção; retorno confirma sucesso da atualização e RRULE horária preservada."
+          "Disparo posterior às 16h26 BRT voltou a encerrar sem consulta real, conforme histórico da automação. Configuração existente atualizada com prioridade de execução imediata, menor correção editorial viável de um material, consultas secundárias somente após entrega, silêncio sem interromper manutenção; retorno confirma sucesso da atualização e RRULE horária preservada.",
+          "Disparo agendado 08/12 às 17h49 BRT, posterior à alteração da instrução, relata que fetch_file estava disponível mas não foi executado; nenhum erro GitHub, reserva, commit ou aceite. Configuração existente segue ativa e contém a instrução de execução mínima. Falha de execução recorrente, não bloqueio externo demonstrado."
         ],
         "pending": [
           "Comprovar disparo agendado posterior à atualização com leitura efetiva da fila e HEAD, execução de tarefa elegível, commit, CI, publicação e aceite quando aplicável; sem criar nova automação."
         ],
-        "next_action": "Correlacionar primeiro disparo agendado posterior à nova instrução com commit, runs, deploy e aceite; investigar erro concreto se falhar; não criar automação nem confundir acionamento manual com autonomia.",
+        "next_action": "Investigar interrupção anterior à chamada GitHub apesar da instrução e ferramenta disponíveis; comprovar rodada autônoma real, não apenas reescrever prompt ou executar manualmente.",
         "prior_checkpoint": {
           "execution_id": "mel-auto-20261208-1805-c67e",
           "at": "2026-12-08T18:06:00Z",
@@ -20937,9 +20938,9 @@
           "issue_comment_id": 7526232552
         },
         "latest_scheduled_verification": {
-          "scheduled_for": "2026-12-08T19:50:25Z",
-          "started_at": "2026-12-08T19:26:48.471293Z",
-          "completed_at": "2026-12-08T19:26:56.414010Z",
+          "scheduled_for": "2026-12-08T20:50:25Z",
+          "started_at": "2026-12-08T20:49:34.892024Z",
+          "completed_at": "2026-12-08T20:49:42.594692Z",
           "read_queries_confirmed_by_run_report": false,
           "editorial_commits": 0,
           "acceptance_events": 0
