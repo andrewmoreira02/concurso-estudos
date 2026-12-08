@@ -17,3 +17,6 @@
 .ce-debug-code-line.ce-debug-active::before { color: #fce58b; font-weight: bold; }
 .ce-debug-line-label { display: inline-block; margin-inline-start: .6rem; color: #a5f3fc; }
 .ce-demo-controls select { color: #e8f5ff; background: #132b3b; border: 1px solid #578098; padding: .5rem; min-height: 44px; border-radius: 8px; }
+
+/* Comentários precisam manter WCAG AA inclusive sobre a linha ativa. */
+.ce-demo .ce-debug-active .ce-syntax-comment { color: #c4d3dc; }
