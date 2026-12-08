@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T01:54:00Z",
+  "updated_at": "2026-12-08T01:55:06.944Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7451,12 +7451,6 @@
         "expires_at": "2026-12-08T03:47:09.046Z",
         "status": "reserved"
       },
-      "global:integration": {
-        "execution_id": "audit-20261207-2246-ti33-34-7d90",
-        "reserved_at": "2026-12-08T01:53:57.508Z",
-        "expires_at": "2026-12-08T03:53:57.508Z",
-        "status": "reserved"
-      },
       "ima-2026-12-07": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
         "reserved_at": "2026-12-08T01:54:00Z",
@@ -11421,6 +11415,102 @@
           "Nenhuma migração real executada; verificar eventual integração editorial e demais itens da issue #1."
         ],
         "real_migration": false
+      },
+      "ima-2027-01-08": {
+        "execution_id": "audit-20261207-2246-ti33-34-7d90",
+        "at": "2026-12-08T01:55:06.942Z",
+        "status": "complementos_semanticos_integrados_aguardando_validacao",
+        "prior_count": 1,
+        "increment_for_same_cycle": false,
+        "prepared_branch": "audit-ti-33-34-20261207-7d90",
+        "prepared_commits": [
+          "f2a0b9cdb3a89ee59f7506e9aeac6301bb5e808c",
+          "47a4d1d27145f414c66aad39bb9a34e539542b23"
+        ],
+        "base_before_integration": "6a27b6bb4d2471c41be92df77d29ef9c9af8d781",
+        "questions_before": 26,
+        "questions_after": 30,
+        "new_question_ids": [
+          "ima-d33-semantic-27-v1",
+          "ima-d33-semantic-28-v1",
+          "ima-d33-semantic-29-v1",
+          "ima-d33-semantic-30-v1"
+        ],
+        "new_objectives": {
+          "1FN e ocorrência multivalorada": [
+            "ima-d33-semantic-27-v1"
+          ],
+          "2FN e dependência parcial": [
+            "ima-d33-semantic-28-v1"
+          ],
+          "3FN e decomposição transitiva": [
+            "ima-d33-semantic-29-v1"
+          ],
+          "DDL e commit implícito MySQL": [
+            "ima-d33-semantic-30-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-07",
+          "edital_page": 60,
+          "latest_errata": "01 — 12/11/2026",
+          "url": "https://concursos.furb.br/informacoes/584/"
+        },
+        "verified": [
+          "Geradores reproduziram a versão anterior byte a byte; 26 itens e IDs anteriores preservados, quatro itens com cinco alternativas e justificativas independentes; IDs de leitura e minutos canônicos preservados; validação estática dos novos itens e vínculos de seção; catálogo e agenda sincronizados."
+        ],
+        "pending": [
+          "Confirmar CI e deploy, regressão funcional de todos os itens e inspeção visual da versão integrada; não incrementar contador por complemento do mesmo ciclo."
+        ],
+        "next_action": "Conferir workflows do commit de integração das duas aulas, validar as 60 questões e os novos objetivos; registrar complemento do ciclo anterior sem incremento."
+      },
+      "ima-2027-01-09": {
+        "execution_id": "audit-20261207-2246-ti33-34-7d90",
+        "at": "2026-12-08T01:55:06.944Z",
+        "status": "complementos_semanticos_integrados_aguardando_validacao",
+        "prior_count": 1,
+        "increment_for_same_cycle": false,
+        "prepared_branch": "audit-ti-33-34-20261207-7d90",
+        "prepared_commits": [
+          "f2a0b9cdb3a89ee59f7506e9aeac6301bb5e808c",
+          "47a4d1d27145f414c66aad39bb9a34e539542b23"
+        ],
+        "base_before_integration": "6a27b6bb4d2471c41be92df77d29ef9c9af8d781",
+        "questions_before": 26,
+        "questions_after": 30,
+        "new_question_ids": [
+          "ima-d34-semantic-27-v1",
+          "ima-d34-semantic-28-v1",
+          "ima-d34-semantic-29-v1",
+          "ima-d34-semantic-30-v1"
+        ],
+        "new_objectives": {
+          "IDL, stub e transporte": [
+            "ima-d34-semantic-27-v1"
+          ],
+          "RPC unária e streaming de servidor": [
+            "ima-d34-semantic-28-v1"
+          ],
+          "multiplexação HTTP/2": [
+            "ima-d34-semantic-29-v1"
+          ],
+          "deadline, status e idempotência": [
+            "ima-d34-semantic-30-v1"
+          ]
+        },
+        "official_check": {
+          "date": "2026-12-07",
+          "edital_page": 60,
+          "latest_errata": "01 — 12/11/2026",
+          "url": "https://concursos.furb.br/informacoes/584/"
+        },
+        "verified": [
+          "Geradores reproduziram a versão anterior byte a byte; 26 itens e IDs anteriores preservados, quatro itens com cinco alternativas e justificativas independentes; IDs de leitura e minutos canônicos preservados; validação estática dos novos itens e vínculos de seção; catálogo e agenda sincronizados."
+        ],
+        "pending": [
+          "Confirmar CI e deploy, regressão funcional de todos os itens e inspeção visual da versão integrada; não incrementar contador por complemento do mesmo ciclo."
+        ],
+        "next_action": "Conferir workflows do commit de integração das duas aulas, validar as 60 questões e os novos objetivos; registrar complemento do ciclo anterior sem incremento."
       }
     },
     "completed": {

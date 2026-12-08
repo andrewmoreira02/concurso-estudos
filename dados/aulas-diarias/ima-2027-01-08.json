@@ -84,6 +84,48 @@
               "paragraphs": [
                 "Modelo conceitual registra entidades e relações; lógico define atributos, relações e restrições sem exigir um SGBD; físico escolhe tipos, índices e implementação concreta. PostgreSQL utiliza GENERATED AS IDENTITY e oferece jsonb; MySQL utiliza AUTO_INCREMENT e JSON. InnoDB suporta transações, mas muitos DDL causam commit implícito. NOT NULL complementa CHECK e FK quando valor ausente não é permitido."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Normalização: da primeira à terceira forma normal",
+              "paragraphs": [
+                {
+                  "term": "1FN",
+                  "text": "Cada posição da relação contém um valor do domínio definido para o atributo, não uma coleção de ocorrências independentes em um campo. Um conjunto de telefones de um fiscal deve ser representado por linhas de uma relação própria quando cada telefone precisa de identidade e tratamento individual."
+                },
+                {
+                  "term": "2FN",
+                  "text": "Em 1FN, cada atributo não primo depende funcionalmente da totalidade de cada chave candidata; não pode depender apenas de parte de uma chave composta. Atributo primo pertence a alguma chave candidata."
+                },
+                {
+                  "term": "3FN",
+                  "text": "Para cada dependência funcional não trivial X → A, X é superchave ou A é atributo primo. No caso usual de uma única chave simples, elimina-se a dependência transitiva de atributos não chave por meio de outro atributo não chave."
+                }
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Uma unidade U7 tem dois equipamentos E1 e E2. E1 e E2 são do tipo T4, chamado Sensor. A relação original guarda Unidade(U7, [E1,E2]).",
+              "steps": [
+                "1FN: representar as ocorrências em UnidadeEquipamento(U7,E1) e UnidadeEquipamento(U7,E2), com chave composta (unidade_id,equipamento_id), e não uma lista no campo equipamento.",
+                "Se a relação de associação também guarda tipo_id e tipo_nome e equipamento_id → tipo_id, há dependência de parte da chave composta. Separar Equipamento(equipamento_id,tipo_id) da associação elimina essa dependência parcial.",
+                "Se cada tipo_id determina tipo_nome, armazenar tipo_nome junto ao equipamento repete o nome do tipo e cria dependência transitiva. Criar Tipo(tipo_id,tipo_nome), referenciado por Equipamento, elimina essa redundância.",
+                "Recuperar o nome do tipo por junções entre associação, Equipamento e Tipo, verificando integridade referencial e decomposição sem perda."
+              ],
+              "conclusion": "A normalização organiza dependências; índices e escolhas físicas vêm depois."
+            },
+            {
+              "type": "warning",
+              "text": "Um campo textual não é automaticamente uma violação de 1FN porque contém espaços ou vírgulas. Analise o domínio e se a aplicação precisa tratar elementos internos como ocorrências independentes. 2FN considera todas as chaves candidatas, não apenas a chave primária escolhida."
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "DDL transacional",
+                  "text": "No PostgreSQL, CREATE TABLE comum pode ser revertido dentro de uma transação explícita. No MySQL 8.4, CREATE TABLE não temporária é um exemplo de DDL com commit implícito; ROLLBACK posterior não desfaz essa criação. DDL atômico no MySQL significa consistência da instrução em caso de falha, não a possibilidade de reverter qualquer DDL como parte da transação do usuário."
+                }
+              ]
             }
           ]
         },
@@ -276,11 +318,23 @@
     {
       "label": "MySQL — reference manual",
       "url": "https://dev.mysql.com/doc/refman/en/"
+    },
+    {
+      "label": "IBM — normalização de banco de dados",
+      "url": "https://www.ibm.com/think/topics/database-normalization"
+    },
+    {
+      "label": "MySQL 8.4 — commits implícitos",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html"
+    },
+    {
+      "label": "PostgreSQL — transações",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário — 26 questões",
+      "label": "Questionário diário — 30 questões",
       "href": "questoes-ima-2027-01-08.html"
     }
   ]

@@ -616,6 +616,98 @@
       "section_ids": [
         "d33-2-2"
       ]
+    },
+    {
+      "id": "ima-d33-semantic-27-v1",
+      "kind": "autoral",
+      "prompt": "Um cadastro relacional armazena em uma única coluna telefone o conjunto {48 1111, 48 2222}, e cada telefone precisa ser consultado e alterado individualmente. Qual remodelagem atende à primeira forma normal no modelo relacional convencional?",
+      "options": {
+        "a": "Criar um índice sobre o conjunto de telefones",
+        "b": "Armazenar cada telefone em uma linha de FiscalTelefone, com referência ao fiscal",
+        "c": "Substituir a lista por telefone1, telefone2 e telefone3",
+        "d": "Duplicar o nome do fiscal para cada valor em uma coluna JSON",
+        "e": "Declarar a coluna de telefones como chave estrangeira de si mesma"
+      },
+      "correct": "b",
+      "explanation": "A relação FiscalTelefone(fiscal_id,telefone) representa cada ocorrência separadamente e pode usar a combinação como chave, se não houver repetição permitida. Assim não se usa uma coleção de ocorrências independentes como um único atributo.",
+      "distractors": {
+        "a": "Índice é estrutura de acesso e não elimina valores multivalorados.",
+        "c": "Colunas numeradas mantêm um grupo repetitivo e impõem limite artificial de ocorrências.",
+        "d": "JSON não resolve a modelagem relacional de ocorrências independentes; duplicar nome aumenta redundância.",
+        "e": "Uma restrição referencial não decompõe o conjunto de valores."
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
+    },
+    {
+      "id": "ima-d33-semantic-28-v1",
+      "kind": "autoral",
+      "prompt": "Em UnidadeEquipamento(unidade_id,equipamento_id,tipo_id), suponha chave candidata única (unidade_id,equipamento_id), valores atômicos e equipamento_id → tipo_id. Qual diagnóstico é correto?",
+      "options": {
+        "a": "Viola apenas 1FN porque existe chave composta",
+        "b": "Está em 3FN, pois a chave é composta",
+        "c": "Viola 2FN por dependência parcial de atributo não primo",
+        "d": "O problema é resolvido exclusivamente com índice em tipo_id",
+        "e": "Só haverá dependência parcial se unidade_id for NULL"
+      },
+      "correct": "c",
+      "explanation": "tipo_id não é primo e depende de equipamento_id, subconjunto próprio da chave candidata. Separar Equipamento(equipamento_id,tipo_id) e a associação elimina essa dependência parcial.",
+      "distractors": {
+        "a": "Chave composta não viola 1FN.",
+        "b": "A dependência parcial já viola 2FN e impede 3FN.",
+        "d": "Índice não altera dependências funcionais.",
+        "e": "Dependências funcionais expressam regras de determinação e não exigem NULL."
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
+    },
+    {
+      "id": "ima-d33-semantic-29-v1",
+      "kind": "autoral",
+      "prompt": "Equipamento(equipamento_id,tipo_id,tipo_nome) possui somente a chave candidata equipamento_id. Cada equipamento determina um tipo, e cada tipo determina seu nome. Qual decomposição resolve a dependência transitiva descrita?",
+      "options": {
+        "a": "Equipamento(equipamento_id,tipo_id) e Tipo(tipo_id,tipo_nome), com FK para Tipo",
+        "b": "Equipamento(equipamento_id,tipo_id,tipo_nome) com índice em tipo_nome",
+        "c": "Equipamento(equipamento_id,tipo_nome) e Tipo(tipo_id), sem ligação",
+        "d": "Equipamento(equipamento_id,tipo_id) e Tipo(tipo_nome) sem identificador de tipo",
+        "e": "Uma tabela por equipamento, sem chaves"
+      },
+      "correct": "a",
+      "explanation": "equipamento_id determina tipo_id, que determina tipo_nome. Como tipo_id não é superchave de Equipamento e tipo_nome não é primo, a dependência viola 3FN. A decomposição proposta preserva o vínculo pelo tipo_id.",
+      "distractors": {
+        "b": "Índice não elimina a dependência nem as anomalias de atualização.",
+        "c": "Sem relação entre nome e identificador, perde-se informação necessária à associação.",
+        "d": "Sem tipo_id em Tipo, não se conserva a correspondência original.",
+        "e": "A divisão arbitrária em tabelas não preserva um esquema relacional coerente."
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
+    },
+    {
+      "id": "ima-d33-semantic-30-v1",
+      "kind": "autoral",
+      "prompt": "Em transação explícita no MySQL 8.4 com InnoDB, é executado CREATE TABLE relatorio (id INT PRIMARY KEY), sem TEMPORARY, seguido de ROLLBACK. Qual conclusão é correta?",
+      "options": {
+        "a": "A tabela é sempre removida pelo rollback",
+        "b": "O comando é DCL e só modifica privilégios",
+        "c": "O resultado é idêntico em todos os SGBDs",
+        "d": "CREATE TABLE não temporária provoca commit implícito; o rollback posterior não desfaz a criação",
+        "e": "DDL atômico garante que todas as instruções da transação do usuário possam ser desfeitas"
+      },
+      "correct": "d",
+      "explanation": "CREATE TABLE não temporária está entre as instruções que provocam commit implícito no MySQL. A atomicidade interna de DDL não equivale a DDL transacional reversível pelo usuário. No PostgreSQL, uma criação comum de tabela pode ser revertida na transação.",
+      "distractors": {
+        "a": "A criação de tabela comum não é desfeita pelo rollback posterior no MySQL.",
+        "b": "CREATE TABLE é DDL, pois define estrutura.",
+        "c": "Produtos e tipos de DDL têm regras transacionais diferentes.",
+        "e": "DDL atômico garante consistência da operação individual, não reversibilidade universal na transação do usuário."
+      },
+      "section_ids": [
+        "d33-1-1"
+      ]
     }
   ]
 }
