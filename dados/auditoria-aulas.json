@@ -7514,24 +7514,6 @@
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
       },
-      "ima-2027-01-22": {
-        "execution_id": "mel-audit-20261208-0052-4a7e9c",
-        "reserved_at": "2026-12-08T03:52:30.000Z",
-        "expires_at": "2026-12-08T05:52:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-23": {
-        "execution_id": "mel-audit-20261208-0052-4a7e9c",
-        "reserved_at": "2026-12-08T03:52:30.000Z",
-        "expires_at": "2026-12-08T05:52:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-25": {
-        "execution_id": "mel-audit-20261208-0052-4a7e9c",
-        "reserved_at": "2026-12-08T03:52:30.000Z",
-        "expires_at": "2026-12-08T05:52:30.000Z",
-        "status": "reserved"
-      },
       "revisao-casan-ima": {
         "execution_id": "mel-legacy-20261208-0052-c9b1",
         "reserved_at": "2026-12-08T03:52:27.398Z",
@@ -7554,12 +7536,6 @@
         "execution_id": "mel-legacy-20261208-0052-c9b1",
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-audit-20261208-0052-4a7e9c",
-        "reserved_at": "2026-12-08T03:54:00.000Z",
-        "expires_at": "2026-12-08T05:54:00.000Z",
         "status": "reserved"
       }
     },
@@ -15059,107 +15035,140 @@
         "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite."
       },
       "ima-2027-01-25": {
-        "status": "correcao_isolada_integrada_aceite_pendente",
-        "execution_id": "audit-20261207-2349-a45a47-3e21",
-        "reference_head": "6284c128f238196239ae124fbbc06d614f458d9d",
+        "execution_id": "mel-audit-20261208-0052-4a7e9c",
+        "at": "2026-12-08T03:58:00Z",
+        "status": "complementos_gerados_aceite_pendente",
         "prior_checkpoint": {
-          "status": "partial",
-          "execution_id": "audit-20261207-2340-8a71d43c",
+          "status": "correcao_isolada_integrada_aceite_pendente",
+          "execution_id": "audit-20261207-2349-a45a47-3e21",
           "reference_head": "6284c128f238196239ae124fbbc06d614f458d9d",
           "prior_checkpoint": {
             "status": "partial",
-            "execution_id": "curriculum-gerais-20261207-1207-71ca",
-            "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
-            "updated_at": "2026-12-07T15:07:00Z",
-            "expired_lease_reconciliation": {
-              "lease": {
-                "execution_id": "curriculum-gerais-20261207-1207-71ca",
-                "reserved_at": "2026-12-07T19:32:00Z",
-                "expires_at": "2026-12-07T21:32:00Z",
-                "status": "reserved"
-              },
-              "at": "2026-12-08T00:57:00Z",
-              "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
-              "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+            "execution_id": "audit-20261207-2340-8a71d43c",
+            "reference_head": "6284c128f238196239ae124fbbc06d614f458d9d",
+            "prior_checkpoint": {
+              "status": "partial",
+              "execution_id": "curriculum-gerais-20261207-1207-71ca",
+              "pending": "Aceite semântico independente, curadoria FURB, CI e deploy.",
+              "updated_at": "2026-12-07T15:07:00Z",
+              "expired_lease_reconciliation": {
+                "lease": {
+                  "execution_id": "curriculum-gerais-20261207-1207-71ca",
+                  "reserved_at": "2026-12-07T19:32:00Z",
+                  "expires_at": "2026-12-07T21:32:00Z",
+                  "status": "reserved"
+                },
+                "at": "2026-12-08T00:57:00Z",
+                "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
+                "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+              }
+            },
+            "verified": [
+              "14 questões resolvidas; respostas A B C D E A B C D E E C B D preservadas.",
+              "Precisada classificação de fragmento informativo-injuntivo e exemplo de relativas restritiva/explicativa.",
+              "Justificativa e distratores da questão 7 agora distinguem condição necessária, autorização e ocorrência efetiva.",
+              "Renderizadores oficiais reproduziram byte a byte os HTMLs anteriores e regeneraram os novos; IDs e gabaritos preservados."
+            ],
+            "pending": [
+              "CI, deploy e inspeção visual desta revisão; validação semântica de objetivos literais e curadoria FURB."
+            ],
+            "next_action": "Conferir workflows do commit da revisão e completar aceite independente; não incrementar contador enquanto houver pendências.",
+            "commits": [
+              "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384",
+              "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a"
+            ],
+            "published_commit": "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a",
+            "ci_observation": {
+              "passed": [],
+              "pending": [
+                47973215419,
+                47973215298,
+                47973215264,
+                47973215023,
+                47973215096
+              ],
+              "scope": "push do commit indicado; não constitui aceite final"
             }
           },
           "verified": [
-            "14 questões resolvidas; respostas A B C D E A B C D E E C B D preservadas.",
-            "Precisada classificação de fragmento informativo-injuntivo e exemplo de relativas restritiva/explicativa.",
-            "Justificativa e distratores da questão 7 agora distinguem condição necessária, autorização e ocorrência efetiva.",
-            "Renderizadores oficiais reproduziram byte a byte os HTMLs anteriores e regeneraram os novos; IDs e gabaritos preservados."
+            "Quatro alertas dirigidos a gênero/tipo, pressuposição, relação semântica e reescrita; títulos dos dois blocos repetidos diferenciados; 38 justificativas individualizadas. 14 questões existentes conferidas, gabaritos mantidos.",
+            "Gerador oficial reproduziu HTML anterior exatamente antes da alteração; IDs de leitura, questões, respostas e minutos curriculares preservados. Alteração isolada, sem edição de recursos globais."
           ],
           "pending": [
-            "CI, deploy e inspeção visual desta revisão; validação semântica de objetivos literais e curadoria FURB."
+            "Validação semântica literal de todos os objetivos, curadoria FURB e eventuais lacunas de avaliação que demandem integração global.",
+            "Conferir CI/Pages do commit ou descendente e inspeção visual/mobile, quiz e persistência; não confundir integração main com publicação."
           ],
-          "next_action": "Conferir workflows do commit da revisão e completar aceite independente; não incrementar contador enquanto houver pendências.",
+          "next_action": "Não repetir correções já integradas; validar CI/deploy, objetivos e evidências visuais antes de incrementar contador.",
           "commits": [
             "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384",
-            "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a"
+            "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a",
+            "f46e4ab62d70e2d74369edd502221d3b22434577"
           ],
-          "published_commit": "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a",
-          "ci_observation": {
-            "passed": [],
-            "pending": [
-              47973215419,
-              47973215298,
-              47973215264,
-              47973215023,
-              47973215096
-            ],
-            "scope": "push do commit indicado; não constitui aceite final"
-          }
+          "published_commit": "f46e4ab62d70e2d74369edd502221d3b22434577",
+          "ci_observation": [
+            {
+              "id": 47974614720,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47974614737,
+              "name": "Validar geradores didáticos",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47974614803,
+              "name": "Validar navegação e leitura mobile",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47974614718,
+              "name": "Verificar código no site publicado",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 47974614586,
+              "name": "Aceite funcional integral dos questionários",
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "at": "2026-12-08T02:52:00Z",
+          "count_before": 0,
+          "count_after": 0
         },
+        "reference_head": "368fb62915d4691acf80d70c787b5e5cde920177",
+        "count_before": 0,
+        "count_after": 0,
+        "questions_before": 14,
+        "questions_after": 16,
+        "added_questions": 2,
         "verified": [
-          "Quatro alertas dirigidos a gênero/tipo, pressuposição, relação semântica e reescrita; títulos dos dois blocos repetidos diferenciados; 38 justificativas individualizadas. 14 questões existentes conferidas, gabaritos mantidos.",
-          "Gerador oficial reproduziu HTML anterior exatamente antes da alteração; IDs de leitura, questões, respostas e minutos curriculares preservados. Alteração isolada, sem edição de recursos globais."
+          "Questões anteriores resolvidas; 4 subseções revisadas frente ao Anexo V.",
+          "Funções oficiais de renderização executadas; HTML anterior reproduzido byte a byte; IDs preservados."
+        ],
+        "new_questions": [
+          {
+            "id": "ima-d47-ironia-15-v1",
+            "section": "d47-1-2",
+            "objectives": [],
+            "number": 15
+          },
+          {
+            "id": "ima-d47-voz-16-v1",
+            "section": "d47-2-1",
+            "objectives": [],
+            "number": 16
+          }
         ],
         "pending": [
-          "Validação semântica literal de todos os objetivos, curadoria FURB e eventuais lacunas de avaliação que demandem integração global.",
-          "Conferir CI/Pages do commit ou descendente e inspeção visual/mobile, quiz e persistência; não confundir integração main com publicação."
+          "Confirmar CI/Pages, inspeção visual no perfil POCO F8 Pro, quiz e persistência, curadoria FURB e aceite integrado."
         ],
-        "next_action": "Não repetir correções já integradas; validar CI/deploy, objetivos e evidências visuais antes de incrementar contador.",
-        "commits": [
-          "0d8f7c0fe7aa1c8ff97d7b5e8ef9a3e5763c8384",
-          "adce7d2cc0b8de7a32f5fb858ae74e24c9e4399a",
-          "f46e4ab62d70e2d74369edd502221d3b22434577"
-        ],
-        "published_commit": "f46e4ab62d70e2d74369edd502221d3b22434577",
-        "ci_observation": [
-          {
-            "id": 47974614720,
-            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 47974614737,
-            "name": "Validar geradores didáticos",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 47974614803,
-            "name": "Validar navegação e leitura mobile",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 47974614718,
-            "name": "Verificar código no site publicado",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 47974614586,
-            "name": "Aceite funcional integral dos questionários",
-            "status": "queued",
-            "conclusion": null
-          }
-        ],
-        "at": "2026-12-08T02:52:00Z",
-        "count_before": 0,
-        "count_after": 0
+        "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite."
       },
       "ima-2026-12-24": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
