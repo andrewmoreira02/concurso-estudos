@@ -105,6 +105,35 @@
     let etapaAtual = 0, visivel = false, pausado = movimentoReduzido.matches, temporizador = null, velocidade = 1;
     const codigo = demonstracao.querySelector(":scope > pre > code");
     let linhas = [];
+    const telaPequena = window.matchMedia("(max-width: 600px)");
+    let codigoCompleto = false, botaoCodigo = null;
+    if (codigo) {
+      const faixa = document.createElement("div");
+      faixa.className = "ce-debug-header";
+      progresso.before(faixa);
+      faixa.append(progresso);
+      botaoCodigo = document.createElement("button");
+      botaoCodigo.type = "button";
+      botaoCodigo.className = "ce-debug-toggle-code";
+      botaoCodigo.dataset.demoCodeToggle = "";
+      faixa.append(botaoCodigo);
+      botaoCodigo.addEventListener("click", () => {
+        codigoCompleto = !codigoCompleto;
+        // Abrir o código para leitura não deve fazê-lo saltar durante a leitura.
+        if (codigoCompleto) pausado = true;
+        atualizarModoCodigo(); renderizar(); programar();
+      });
+      telaPequena.addEventListener?.("change", () => { atualizarModoCodigo(); renderizar(); });
+    }
+    function atualizarModoCodigo() {
+      const compacto = telaPequena.matches && !codigoCompleto && linhas.length > 0;
+      demonstracao.classList.toggle("ce-debug-compact", compacto);
+      if (!botaoCodigo) return;
+      botaoCodigo.hidden = !telaPequena.matches || !linhas.length;
+      botaoCodigo.textContent = compacto ? "Código completo" : "Só a linha atual";
+      botaoCodigo.setAttribute("aria-expanded", String(!compacto));
+      botaoCodigo.setAttribute("aria-label", compacto ? "Mostrar código completo" : "Mostrar somente a linha em execução");
+    }
     function prepararLinhas(){
       if(!codigo||linhas.length)return;
       const fragmento=document.createDocumentFragment();
@@ -114,7 +143,7 @@
         const partes=no.textContent.split("\n");
         partes.forEach((parte,indice)=>{if(indice){fragmento.append(document.createTextNode("\n"));linha=novaLinha();}if(!parte)return;const pedaco=no.cloneNode(false);pedaco.textContent=parte;linha.append(pedaco);});
       }
-      codigo.replaceChildren(fragmento);renderizar();
+      codigo.replaceChildren(fragmento);atualizarModoCodigo();renderizar();
     }
     if(codigo)window.addEventListener("DOMContentLoaded",()=>window.requestAnimationFrame(prepararLinhas),{once:true});
     function limparTemporizador() {
@@ -127,7 +156,7 @@
       const linhaAtual = etapas[etapaAtual].dataset.demoLine;
       for(const linha of linhas){const ativa=linha.dataset.line===linhaAtual;linha.classList.toggle("ce-debug-active",ativa);if(ativa)linha.setAttribute("aria-current","step");else linha.removeAttribute("aria-current");}
       const ativa=linhas.find(linha=>linha.classList.contains("ce-debug-active"));
-      if(ativa&&codigo?.parentElement&&window.matchMedia("(max-width: 600px)").matches){
+      if(ativa&&codigo?.parentElement&&telaPequena.matches&&!demonstracao.classList.contains("ce-debug-compact")){
         const painel=codigo.parentElement;
         const limite=painel.getBoundingClientRect(), alvo=ativa.getBoundingClientRect();
         if(alvo.top<limite.top||alvo.bottom>limite.bottom)painel.scrollTop+=alvo.top-limite.top-painel.clientHeight/3;
@@ -159,6 +188,7 @@
     });
     controles.querySelector("[data-demo-speed]")?.addEventListener("change",evento=>{velocidade=Number(evento.target.value)||1;programar();});
     controles.hidden = progresso.hidden = status.hidden = false;
+    atualizarModoCodigo();
     renderizar();
     if ("IntersectionObserver" in window) {
       const observador = new IntersectionObserver(entradas => {

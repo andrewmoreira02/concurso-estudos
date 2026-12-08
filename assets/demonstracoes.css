@@ -43,3 +43,33 @@
   .ce-demo[data-ce-debugger] .ce-demo-controls select { max-width: 100%; min-width: 0; }
   .ce-demo[data-ce-debugger] .ce-demo-steps { padding-inline-start: 1rem; }
 }
+
+/* Modo de execução mobile: o programa não é duplicado nem reescrito.
+   Só a linha ativa é exibida por padrão; o código integral pode ser aberto. */
+.ce-debug-header { display: contents; }
+.ce-debug-toggle-code { display: none; }
+@media (max-width: 600px) {
+  .ce-demo[data-ce-debugger] { padding: .65rem; }
+  .ce-demo[data-ce-debugger] > h4 { margin: .2rem 0 .4rem; }
+  .ce-demo[data-ce-debugger] > h4 + p { margin: .3rem 0; font-size: .88rem; line-height: 1.4; }
+  .ce-debug-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .35rem; margin: .5rem 0 .25rem; }
+  .ce-debug-header .ce-demo-progress { margin: 0; flex: 1 1 auto; font-size: .9rem; }
+  .ce-debug-toggle-code { display: block; min-height: 44px; padding: .3rem .55rem; border: 1px solid #578098; border-radius: 8px; color: #e8f5ff; background: #132b3b; font: inherit; font-size: .85rem; }
+  .ce-debug-toggle-code:focus-visible { outline: 3px solid #7bd9e5; outline-offset: 2px; }
+  .ce-lesson-page main .ce-demo.ce-debug-compact > pre { margin: .25rem 0 .45rem; padding: .6rem .55rem; max-height: none; overflow: visible !important; }
+  .ce-lesson-page main .ce-demo.ce-debug-compact > pre > code { display: grid; grid-template-columns: minmax(0,1fr); white-space: normal; }
+  .ce-demo.ce-debug-compact > pre > code > .ce-debug-code-line { display: none; }
+  .ce-demo.ce-debug-compact > pre > code > .ce-debug-code-line.ce-debug-active { display: block; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls button { padding: .3rem .15rem; font-size: .85rem; line-height: 1.25; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls label { font-size: .78rem; gap: .1rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls select { padding: .2rem; font-size: .85rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-steps { list-style: none; margin: .5rem 0 0; padding: 0; }
+  .ce-demo[data-ce-debugger] .ce-demo-steps > li { padding: 0; }
+  .ce-demo[data-ce-debugger] .ce-debug-line-label { display: none; }
+  .ce-demo[data-ce-debugger] .ce-demo-state { margin: .35rem 0; padding: .5rem; font-size: .88rem; line-height: 1.4; }
+  .ce-demo[data-ce-debugger] .ce-demo-steps > li > p { margin: .35rem 0; line-height: 1.45; }
+  .ce-demo[data-ce-debugger] .ce-debug-visual { gap: .35rem; margin: .35rem 0; }
+  .ce-demo[data-ce-debugger] .ce-debug-cells { gap: .25rem; }
+  .ce-demo[data-ce-debugger] .ce-debug-cell { min-width: 1.7rem; padding: .15rem .3rem; gap: .05rem; font-size: .85rem; }
+}

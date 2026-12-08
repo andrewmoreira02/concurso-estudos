@@ -117,6 +117,20 @@ try {
   await exemplo.scrollIntoViewIfNeeded();
   assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(), 'Reproduzir');
   // Painéis roláveis precisam ser alcançáveis pelo teclado também em 320 px.
+  // O modo compacto mantém a instrução junto ao estado e conserva o programa.
+  for (const depurador of await reduzida.locator('[data-ce-debugger]').all()) {
+    const alternar = depurador.locator('[data-demo-code-toggle]');
+    const codigo = depurador.locator(':scope > pre > code');
+    await alternar.waitFor({state:'visible'});
+    assert.equal(await alternar.getAttribute('aria-expanded'),'false');
+    assert.equal(await codigo.locator('.ce-debug-code-line:visible').count(),1);
+    assert.equal(await codigo.locator('.ce-debug-active').isVisible(),true);
+    const texto = await codigo.textContent();
+    await alternar.click();
+    assert.equal(await alternar.getAttribute('aria-expanded'),'true');
+    assert.equal(await codigo.locator('.ce-debug-code-line:visible').count(),await codigo.locator('.ce-debug-code-line').count());
+    assert.equal(await codigo.textContent(),texto);
+  }
   const paineis = reduzida.locator('[data-ce-debugger] > pre');
   assert.equal(await paineis.count(), 15);
   for (const painel of await paineis.all()) {
@@ -130,6 +144,11 @@ try {
       await painel.press('ArrowDown');
       await reduzida.waitForFunction(elemento => elemento.scrollTop > 0, await painel.elementHandle(), {timeout: 2500});
     }
+  }
+  for(const depurador of await reduzida.locator('[data-ce-debugger]').all()){
+    await depurador.locator('[data-demo-code-toggle]').click();
+    assert.equal(await depurador.locator(':scope > pre > code .ce-debug-code-line:visible').count(),1);
+    assert.equal(await depurador.locator('[data-demo-code-toggle]').getAttribute('aria-expanded'),'false');
   }
   await exemplo.scrollIntoViewIfNeeded();
   await reduzida.waitForTimeout(9500);
