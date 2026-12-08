@@ -231,6 +231,13 @@
               "paragraphs": [
                 "Em R(pedido_id, produto_id, cliente_id, nome_cliente, nome_produto, quantidade), chave candidata (pedido_id, produto_id), suponha: pedido_id → cliente_id; cliente_id → nome_cliente; produto_id → nome_produto; (pedido_id, produto_id) → quantidade. As dependências de parte da chave violam 2FN. Na tabela Pedido(pedido_id, cliente_id, nome_cliente), pedido_id → cliente_id → nome_cliente viola 3FN. Decomponha em Cliente(cliente_id,nome_cliente), Pedido(pedido_id,cliente_id), Produto(produto_id,nome_produto) e ItemPedido(pedido_id,produto_id,quantidade). A junção pelas chaves reconstitui os dados sob essas hipóteses."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação da primeira forma normal",
+              "paragraphs": [
+                "Uma representação de pedido com colunas produto1, produto2, produto3 ou lista de produtos numa célula destinada a valores escalares apresenta grupos repetitivos. Separe Pedido(id,cliente_id) e ItemPedido(pedido_id,numero_item,produto_id,quantidade); cada linha representa um item e cada atributo contém valor do domínio definido. Não confunda atomicidade relativa ao domínio relacional com proibição universal de tipos JSON/array em todo SGBD. 2FN elimina dependência parcial de atributo não-primo em chave candidata; 3FN evita dependências transitivas problemáticas, formalmente condicionadas às dependências funcionais e aos atributos primos."
+              ]
             }
           ],
           "legacy_source": {
@@ -588,6 +595,13 @@
             {
               "type": "code",
               "code": "BEGIN;\nUPDATE conta SET saldo = saldo - 30\nWHERE id = 1 AND saldo >= 30;\n-- Se nenhuma linha foi alterada, ROLLBACK e interromper.\nUPDATE conta SET saldo = saldo + 30 WHERE id = 2;\n-- Se o destino não existe, ROLLBACK e interromper.\nCOMMIT;"
+            },
+            {
+              "type": "concept",
+              "title": "Consistência e isolamento",
+              "paragraphs": [
+                "ACID: atomicidade é tudo ou nada; consistência preserva invariantes e restrições definidas quando transações corretas são executadas; isolamento controla interferência concorrente; durabilidade preserva efeitos confirmados conforme garantias e configuração. Consistência não é apenas leitura do último valor nem é sinônimo de consistência eventual de sistemas distribuídos."
+              ]
             }
           ],
           "legacy_source": {
@@ -623,19 +637,19 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 16 questões (autorais e adaptadas)",
+      "label": "Questionário diário — 18 itens",
       "href": "questoes-ima-2026-11-25.html"
     },
     {
-      "label": "Prática complementar do acervo: Entidades, relacionamentos e cardinalidade",
+      "label": "Questionário diário — 18 itens",
       "href": "questoes-micro-ima.html?u=ima-bd-1-1"
     },
     {
-      "label": "Prática complementar do acervo: SELECT, WHERE, GROUP BY, HAVING e ordem lógica",
+      "label": "Questionário diário — 18 itens",
       "href": "questoes-micro-ima.html?u=ima-bd-2-1"
     },
     {
-      "label": "Prática complementar do acervo: ACID, commit e rollback",
+      "label": "Questionário diário — 18 itens",
       "href": "questoes-micro-ima.html?u=ima-bd-3-1"
     }
   ],

@@ -404,6 +404,54 @@
         "d25-2-3"
       ],
       "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-d25-ti-1fn-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d25-1-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma planilha Pedido guarda lista de vários produtos separados por vírgula no campo produtos, embora o modelo exija um produto por valor. Qual transformação atende 1FN no modelo proposto?",
+      "options": {
+        "a": "Criar um índice na coluna produtos.",
+        "b": "Criar ItemPedido com uma linha por item, chave e referência ao Pedido.",
+        "c": "Adicionar produto1 até produto100.",
+        "d": "Aplicar criptografia à lista.",
+        "e": "Eliminar a chave de pedido."
+      },
+      "correct": "b",
+      "explanation": "Elimina grupo repetitivo e representa um produto por linha conforme o domínio.",
+      "distractors": {
+        "a": "Índice não elimina grupo repetitivo.",
+        "c": "Mantém estrutura repetitiva e limite artificial.",
+        "d": "Não altera modelagem lógica.",
+        "e": "Prejudica identificação e referência."
+      }
+    },
+    {
+      "id": "ima-d25-ti-acid-consistency-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d25-2-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma transação válida deve deixar saldo e restrições de integridade em estado permitido após concluir. Qual propriedade ACID expressa esse requisito?",
+      "options": {
+        "a": "Atomicidade exclusivamente.",
+        "b": "Durabilidade.",
+        "c": "Consistência.",
+        "d": "Isolamento exclusivamente.",
+        "e": "Disponibilidade."
+      },
+      "correct": "c",
+      "explanation": "Consistência refere-se à preservação de invariantes definidos, dadas transações corretas.",
+      "distractors": {
+        "a": "Atomicidade exige tudo ou nada, não define invariantes.",
+        "b": "Preserva efeitos confirmados.",
+        "d": "Controla interferência entre transações.",
+        "e": "Não é letra do ACID."
+      }
     }
   ]
 }

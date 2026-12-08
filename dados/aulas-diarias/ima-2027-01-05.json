@@ -60,6 +60,13 @@
                   "text": "AES-GCM cifra e autentica; dados associados podem ser autenticados sem cifragem. Não reutilize nonce com a mesma chave nesse modo."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "RSA e ECC por finalidade",
+              "paragraphs": [
+                "RSA-OAEP é esquema de cifragem; RSA-PSS é esquema de assinatura. ECC é família de técnicas: ECDSA produz assinaturas, ECDH estabelece segredo compartilhado. Não use a expressão 'cifrar com chave privada' como definição geral de assinatura. AES é simétrico; AES-GCM é modo autenticado, com requisitos de unicidade de nonce."
+              ]
             }
           ]
         },
@@ -168,6 +175,14 @@
                   "text": "Depende do controle da chave, contexto probatório e política aplicável. Certificado válido não demonstra que afirmações assinadas são verdadeiras."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Cadeia ICP-Brasil e verificação",
+              "paragraphs": [
+                "O ITI exerce papel de AC-Raiz na ICP-Brasil. Autoridades Certificadoras emitem e administram certificados conforme políticas; Autoridades de Registro identificam requerentes e apoiam procedimentos de emissão. Um certificado vincula chave pública e identidade/atributos; valide cadeia, identidade, validade, finalidade e estado de revogação conforme política. LCR/CRL e serviços de consulta de status apoiam verificação. Assinatura válida pode demonstrar integridade e origem criptográfica, mas não prova verdade material do conteúdo nem produz confidencialidade por si só.",
+                "Exemplo: um relatório assinado deve ser verificado contra o documento recebido e o certificado vinculado ao signatário. Avalie confiança na cadeia e momento da assinatura, inclusive carimbo de tempo quando aplicável. Não trate certificado expirado no momento da consulta como prova automática de invalidez de toda assinatura histórica; política e evidência temporal são relevantes."
+              ]
             }
           ]
         },
@@ -245,6 +260,13 @@
                   "text": "Senha e PIN pertencem à mesma categoria de fatores. Access token autoriza acesso conforme escopo e audiência; ID token comunica autenticação ao cliente OIDC."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "IAM, autenticação e SSO",
+              "paragraphs": [
+                "IAM trata ciclo de vida da identidade, autenticação, autorização, revisão e revogação de acessos. SSO permite reutilizar autenticação em serviços integrados, mas cada serviço continua aplicando autorização. MFA combina fatores de categorias diferentes (conhecimento, posse, inerência). Identidade autenticada não implica autorização de qualquer recurso. Exemplo: desligamento revoga acessos de acordo com processo, encerra sessões quando aplicável e registra evidências."
+              ]
             }
           ]
         }
@@ -271,11 +293,15 @@
     {
       "label": "OAuth 2.0",
       "url": "https://www.rfc-editor.org/rfc/rfc6749"
+    },
+    {
+      "label": "ITI — entes da ICP-Brasil",
+      "url": "https://www.gov.br/iti/pt-br/assuntos/icp-brasil/entes-da-icp-brasil"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questionário diário — 15 itens",
       "href": "questoes-ima-2027-01-05.html"
     }
   ]

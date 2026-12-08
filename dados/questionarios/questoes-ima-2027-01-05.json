@@ -183,6 +183,174 @@
         "d": "Certificado não substitui política de autorização.",
         "e": "RAID trata armazenamento."
       }
+    },
+    {
+      "id": "ima-d30-ti-rsa-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d30-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação entre esquemas e mecanismos criptográficos é correta?",
+      "options": {
+        "a": "RSA-PSS é modo AES.",
+        "b": "ECDH é função hash de senhas.",
+        "c": "RSA-OAEP é exclusivamente assinatura.",
+        "d": "RSA-OAEP: cifragem; RSA-PSS: assinatura; ECDH: acordo de chaves.",
+        "e": "AES exige par público/privado."
+      },
+      "correct": "d",
+      "explanation": "São mecanismos com finalidades distintas; ECDSA é assinatura, AES cifra simétrica.",
+      "distractors": {
+        "a": "É esquema de assinatura RSA.",
+        "b": "É acordo de chaves.",
+        "c": "É esquema de cifragem.",
+        "e": "AES é simétrico."
+      }
+    },
+    {
+      "id": "ima-d30-ti-icp-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d30-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Na cadeia ICP-Brasil, qual associação é adequada?",
+      "options": {
+        "a": "AR é a AC-Raiz nacional.",
+        "b": "Certificado sempre contém chave privada do titular.",
+        "c": "AC comprova verdade de todo texto assinado.",
+        "d": "ICP-Brasil é algoritmo hash.",
+        "e": "ITI é AC-Raiz; AC emite certificados; AR identifica requerentes e apoia emissão."
+      },
+      "correct": "e",
+      "explanation": "As entidades têm papéis distintos dentro da infraestrutura de confiança.",
+      "distractors": {
+        "a": "A raiz é o ITI.",
+        "b": "Vincula chave pública à identidade; chave privada deve ser protegida.",
+        "c": "Certificação não valida conteúdo factual.",
+        "d": "É infraestrutura de certificação."
+      }
+    },
+    {
+      "id": "ima-d30-ti-certificate-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d30-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um certificado encadeia a raiz confiável, mas consta como revogado no momento relevante para a validação. Qual conduta?",
+      "options": {
+        "a": "Aplicar a política de validação de revogação e não confiar apenas na cadeia.",
+        "b": "Ignorar revogação se a assinatura matemática confere.",
+        "c": "Aceitar se documento tiver PDF.",
+        "d": "Verificar somente tamanho do arquivo.",
+        "e": "Cifrar arquivo depois e declarar certificado válido."
+      },
+      "correct": "a",
+      "explanation": "Confiança envolve identidade, finalidade, prazo e status; a cadeia isolada não basta.",
+      "distractors": {
+        "b": "Status é relevante à confiança.",
+        "c": "Formato não comprova confiança.",
+        "d": "Não avalia certificado.",
+        "e": "Cifragem não altera status."
+      }
+    },
+    {
+      "id": "ima-d30-ti-authenticity-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d30-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um órgão recebe mensagem com assinatura digital verificável por chave vinculada a remetente confiável. Qual propriedade, além da integridade, é diretamente apoiada?",
+      "options": {
+        "a": "Confidencialidade automática.",
+        "b": "Autenticidade da origem, condicionada à confiança e controle da chave.",
+        "c": "Disponibilidade garantida.",
+        "d": "Verdade factual de todas as afirmações.",
+        "e": "Autorização para toda ação administrativa."
+      },
+      "correct": "b",
+      "explanation": "Assinatura vincula mensagem à chave e identidade conforme validação.",
+      "distractors": {
+        "a": "Assinatura não cifra conteúdo.",
+        "c": "Assinatura não garante acesso contínuo.",
+        "d": "Verifica vínculo criptográfico, não fatos.",
+        "e": "Depende de regras de acesso e competência."
+      }
+    },
+    {
+      "id": "ima-d30-ti-iam-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d30-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Servidor é desligado e seus acessos permanecem ativos. Qual processo IAM é diretamente necessário?",
+      "options": {
+        "a": "Aumentar o TTL de tokens indefinidamente.",
+        "b": "Configurar somente CDN.",
+        "c": "Revogação de acessos no ciclo de vida de identidade, com revisão e registro.",
+        "d": "Ativar SSO e ignorar desligamento.",
+        "e": "Compartilhar uma conta genérica entre setores."
+      },
+      "correct": "c",
+      "explanation": "IAM inclui provisionamento, alteração e desprovisionamento.",
+      "distractors": {
+        "a": "Prolonga exposição.",
+        "b": "Não revoga privilégios.",
+        "d": "SSO não resolve ciclo de vida sozinho.",
+        "e": "Compromete rastreabilidade."
+      }
+    },
+    {
+      "id": "ima-d30-ti-sso-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d30-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um usuário autentica-se uma vez e entra em aplicações integradas. Pode acessar qualquer recurso sem nova verificação de autorização?",
+      "options": {
+        "a": "Sim; SSO substitui RBAC e ABAC.",
+        "b": "Sim; qualquer token serve a qualquer audiência.",
+        "c": "Não; SSO é protocolo de transferência de arquivos.",
+        "d": "Não; SSO reduz autenticações repetidas, mas autorização continua por recurso e serviço.",
+        "e": "Sim; SSO garante não repúdio automático."
+      },
+      "correct": "d",
+      "explanation": "SSO centraliza/reutiliza autenticação, não concessão ilimitada de direitos.",
+      "distractors": {
+        "a": "Modelos de autorização continuam relevantes.",
+        "b": "Tokens exigem validação de contexto.",
+        "c": "É mecanismo de autenticação integrada.",
+        "e": "Depende de evidências e contexto."
+      }
+    },
+    {
+      "id": "ima-d30-ti-mfa-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d30-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual combinação caracteriza dois fatores de categorias distintas, quando os mecanismos forem independentes?",
+      "options": {
+        "a": "Senha e PIN.",
+        "b": "Duas perguntas secretas.",
+        "c": "Duas cópias da mesma senha.",
+        "d": "Login e nome de usuário públicos.",
+        "e": "Senha e autenticador em dispositivo sob posse do usuário."
+      },
+      "correct": "e",
+      "explanation": "Conhecimento e posse são categorias diferentes.",
+      "distractors": {
+        "a": "Ambos conhecimento.",
+        "b": "Ambas conhecimento.",
+        "c": "Mesmo fator.",
+        "d": "Identificadores não são dois fatores de autenticação."
+      }
     }
   ]
 }
