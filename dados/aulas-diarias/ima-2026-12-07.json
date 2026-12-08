@@ -381,6 +381,13 @@
               "paragraphs": [
                 "A métrica não supera um prefixo mais específico no encaminhamento; compare candidatos de igual prefixo segundo critérios do protocolo."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Roteamento dinâmico e critérios",
+              "paragraphs": [
+                "Uma rota estática é configurada pelo administrador; OSPF calcula caminhos a partir de informações de estado de enlace e RIP utiliza vetor de distância e contagem de saltos. O protocolo aprende rotas; o encaminhamento aplica o prefixo mais específico. Em destinos remotos, ARP resolve o MAC do próximo salto local; IPv6 usa Neighbor Discovery."
+              ]
             }
           ]
         },
@@ -515,6 +522,13 @@
               "paragraphs": [
                 "DNS tradicional pode usar TCP quando a resposta UDP é truncada. DHCP pode renovar com Request e ACK sem reiniciar toda a negociação."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Registros, cache e concessões",
+              "paragraphs": [
+                "DNS: A/AAAA apontam para IPv4/IPv6; MX indica servidor de correio; CNAME cria alias; PTR permite consulta reversa. Resolvedor recursivo procura respostas e armazena cache pelo TTL; servidor autoritativo responde pelos dados da zona. DHCPv4 inicial: Discover, Offer, Request, ACK. O relay permite comunicação com servidor em outra sub-rede; a renovação não exige sempre DORA completo."
+              ]
             }
           ]
         }
@@ -553,7 +567,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 12 questões autorais",
+      "label": "Questionário diário — 19 itens",
       "href": "questoes-ima-2026-12-07.html"
     }
   ]

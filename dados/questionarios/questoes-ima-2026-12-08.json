@@ -181,6 +181,198 @@
         "c": "80 não corresponde a 0,5%.",
         "d": "4,8 equivale a 0,05%."
       }
+    },
+    {
+      "id": "ima-d08-ti-governance-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "O órgão prioriza redução do prazo de análise ambiental. Qual indicador avalia mais diretamente alinhamento estratégico de TI?",
+      "options": {
+        "a": "Número de commits, isoladamente.",
+        "b": "Quantidade de máquinas compradas.",
+        "c": "Horas de treinamento sem medir efeito.",
+        "d": "Prazo de ponta a ponta, associado à qualidade e aos riscos do serviço.",
+        "e": "Apenas total de chamados fechados."
+      },
+      "correct": "d",
+      "explanation": "Alinhamento conecta recursos e serviços ao objetivo institucional; quantidade de servidores é meio.",
+      "distractors": {
+        "a": "Mede atividade, não o resultado institucional.",
+        "b": "Não comprova resultado.",
+        "c": "Insumo não comprova valor.",
+        "e": "Pode ignorar o gargalo real."
+      }
+    },
+    {
+      "id": "ima-d08-ti-svs-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual conjunto corresponde aos cinco componentes do Service Value System do ITIL 4?",
+      "options": {
+        "a": "Organizações e pessoas, informação e tecnologia, parceiros e fornecedores, fluxos de valor e processos.",
+        "b": "Planejar, melhorar, engajar, desenhar/transicionar, obter/construir, entregar/suportar.",
+        "c": "Incidente, problema, mudança, catálogo e SLA.",
+        "d": "CPU, RAM, disco, rede e backup.",
+        "e": "Princípios orientadores, governança, cadeia de valor, práticas e melhoria contínua."
+      },
+      "correct": "e",
+      "explanation": "São os cinco componentes do SVS; dimensões são perspectivas transversais.",
+      "distractors": {
+        "a": "São quatro dimensões.",
+        "b": "São atividades da cadeia.",
+        "c": "Mistura práticas e acordos.",
+        "d": "São recursos/controles técnicos."
+      }
+    },
+    {
+      "id": "ima-d08-ti-dimensions-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação identifica corretamente as quatro dimensões do ITIL 4?",
+      "options": {
+        "a": "Organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos.",
+        "b": "Governança, práticas, melhoria e cadeia de valor.",
+        "c": "Planejamento, execução, controle, encerramento.",
+        "d": "Utilidade, garantia, custo e risco.",
+        "e": "Incidente, requisição, problema e mudança."
+      },
+      "correct": "a",
+      "explanation": "As quatro perspectivas devem ser consideradas no desenho e gestão de serviços.",
+      "distractors": {
+        "b": "São componentes do SVS.",
+        "c": "Fases genéricas de projeto.",
+        "d": "Conceitos de serviço, não dimensões.",
+        "e": "Práticas."
+      }
+    },
+    {
+      "id": "ima-d08-ti-valuechain-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe combina Engajar, Desenhar e Transicionar, Obter/Construir e Entregar/Suportar para atender demanda. Qual afirmação é correta?",
+      "options": {
+        "a": "São quatro dimensões.",
+        "b": "É um fluxo de valor possível; as atividades podem ser combinadas e repetidas.",
+        "c": "Cada atividade é obrigatoriamente executada uma única vez.",
+        "d": "A cadeia de valor é idêntica ao SVS.",
+        "e": "Engajar significa encerrar todo serviço."
+      },
+      "correct": "b",
+      "explanation": "A cadeia não é uma sequência fixa para todos os serviços.",
+      "distractors": {
+        "a": "São atividades.",
+        "c": "Fluxos podem iterar.",
+        "d": "É um componente do SVS.",
+        "e": "Trata relacionamento e demandas."
+      }
+    },
+    {
+      "id": "ima-d08-ti-change-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Atualização repetitiva, documentada, de baixo risco e pré-autorizada é classificada como qual mudança?",
+      "options": {
+        "a": "Mudança emergencial.",
+        "b": "Mudança normal necessariamente.",
+        "c": "Mudança padrão.",
+        "d": "Incidente.",
+        "e": "Problema."
+      },
+      "correct": "c",
+      "explanation": "Mudanças padrão usam procedimento e autorização prévia; normais exigem avaliação apropriada.",
+      "distractors": {
+        "a": "Urgência não foi indicada.",
+        "b": "Padrão tem tratamento pré-autorizado.",
+        "d": "É interrupção ou degradação não planejada.",
+        "e": "É causa ou causa potencial de incidentes."
+      }
+    },
+    {
+      "id": "ima-d08-ti-emergency-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma vulnerabilidade crítica exige correção imediata. A equipe deve usar qual tratamento?",
+      "options": {
+        "a": "Mudança padrão automaticamente.",
+        "b": "Implantar sem registrar porque urgência dispensa controle.",
+        "c": "Registrar como catálogo de serviços.",
+        "d": "Mudança emergencial, com avaliação e autorização aceleradas, registro e revisão.",
+        "e": "Adiar sempre até próxima janela mensal."
+      },
+      "correct": "d",
+      "explanation": "Urgência altera o processo, mas não elimina controle de risco.",
+      "distractors": {
+        "a": "Nem toda correção urgente é pré-autorizada.",
+        "b": "Emergência não elimina controles.",
+        "c": "Catálogo descreve ofertas.",
+        "e": "Pode elevar risco desnecessariamente."
+      }
+    },
+    {
+      "id": "ima-d08-ti-ola-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Cliente e provedor acordam meta de disponibilidade; equipes internas acordam prazo de encaminhamento para sustentar a meta. Quais instrumentos?",
+      "options": {
+        "a": "OLA e SLA.",
+        "b": "Dois SLAs necessariamente.",
+        "c": "Duas mudanças padrão.",
+        "d": "Catálogo e Service Desk.",
+        "e": "SLA e OLA, respectivamente."
+      },
+      "correct": "e",
+      "explanation": "SLA é acordo de nível com cliente; OLA apoia operação interna.",
+      "distractors": {
+        "a": "Ordem invertida.",
+        "b": "O segundo é acordo operacional interno.",
+        "c": "Não são mudanças.",
+        "d": "São práticas/recursos diferentes."
+      }
+    },
+    {
+      "id": "ima-d08-ti-desk-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d08-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Usuário solicita acesso padrão e comunica falha de login. Qual função do Service Desk?",
+      "options": {
+        "a": "Registrar, comunicar, atender ou encaminhar a requisição e o incidente.",
+        "b": "Resolver todo defeito de código sem escalonamento.",
+        "c": "Eliminar automaticamente a causa raiz.",
+        "d": "Substituir controle de autorização.",
+        "e": "Classificar toda solicitação como incidente."
+      },
+      "correct": "a",
+      "explanation": "É ponto de contato; pode escalonar para especialistas.",
+      "distractors": {
+        "b": "Não precisa resolver tudo diretamente.",
+        "c": "Gestão de problemas investiga causas.",
+        "d": "Acesso requer política.",
+        "e": "Requisição predefinida é distinta."
+      }
     }
   ]
 }

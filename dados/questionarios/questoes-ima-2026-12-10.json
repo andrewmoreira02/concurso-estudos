@@ -181,6 +181,126 @@
         "c": "Não há nova entrada automática.",
         "d": "Não implica encerramento do processo."
       }
+    },
+    {
+      "id": "ima-d10-ti-classstate-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma classe declara itens=[] no corpo da classe. Duas instâncias não redefinem itens; a.itens.append(1) é executado. O que b.itens contém?",
+      "options": {
+        "a": "[], porque toda instância recebe cópia profunda.",
+        "b": "Erro porque listas não podem ser atributos.",
+        "c": "1, pois append substitui lista por inteiro.",
+        "d": "[1], pois ambas acessam a lista de classe compartilhada.",
+        "e": "None, porque atributos de classe não são acessíveis por instância."
+      },
+      "correct": "d",
+      "explanation": "append altera o objeto compartilhado; para estado separado, inicialize self.itens em __init__.",
+      "distractors": {
+        "a": "Python não copia automaticamente atributos de classe.",
+        "b": "Podem.",
+        "c": "append modifica lista e retorna None.",
+        "e": "Busca de atributo pode encontrá-los."
+      }
+    },
+    {
+      "id": "ima-d10-ti-duck-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Função chama exportador.gerar(dados) e aceita objetos de classes diferentes que implementam o método, sem exigir herança comum. Qual conceito?",
+      "options": {
+        "a": "Encapsulamento por name mangling necessariamente.",
+        "b": "Herança múltipla obrigatória.",
+        "c": "Cópia profunda.",
+        "d": "Decorador obrigatório.",
+        "e": "Duck typing."
+      },
+      "correct": "e",
+      "explanation": "Compatibilidade decorre de comportamento oferecido.",
+      "distractors": {
+        "a": "Não é requisito do cenário.",
+        "b": "Não há necessidade de base comum.",
+        "c": "Não envolve cópia.",
+        "d": "Não há transformação de função."
+      }
+    },
+    {
+      "id": "ima-d10-ti-python-structures-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual escolha atende armazenamento de identificadores únicos e mapeamento de identificadores para estados, respectivamente?",
+      "options": {
+        "a": "set e dict.",
+        "b": "list e tuple.",
+        "c": "tuple e set.",
+        "d": "dict e list obrigatoriamente.",
+        "e": "Dois geradores."
+      },
+      "correct": "a",
+      "explanation": "set mantém membros distintos; dict associa chaves hashable a valores.",
+      "distractors": {
+        "b": "Não oferecem diretamente unicidade e mapeamento.",
+        "c": "Tuple preserva sequência; set não mapeia valores.",
+        "d": "List não fornece mapeamento arbitrário por chave.",
+        "e": "Geradores são iteradores, não estruturas para consulta persistente."
+      }
+    },
+    {
+      "id": "ima-d10-ti-closure-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "As funções f são criadas com lambda: i dentro de um laço de i=0 a 2 no mesmo escopo; chamadas apenas após o laço. Qual comportamento típico?",
+      "options": {
+        "a": "Cada função recebe automaticamente uma cópia de i.",
+        "b": "Leem o vínculo final de i, resultando em 2; parâmetro padrão pode capturar cada valor.",
+        "c": "Todas retornam 0 necessariamente.",
+        "d": "lambda não acessa escopo envolvente.",
+        "e": "É preciso usar global em toda leitura."
+      },
+      "correct": "b",
+      "explanation": "Closures capturam vínculos; lambda i=i: i avalia o padrão na criação.",
+      "distractors": {
+        "a": "Não ocorre por padrão.",
+        "c": "O vínculo final é 2.",
+        "d": "Pode acessar.",
+        "e": "Não é necessário para leitura."
+      }
+    },
+    {
+      "id": "ima-d10-ti-comprehension-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d10-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual lista resulta de [n*n for n in range(5) if n%2==0]?",
+      "options": {
+        "a": "[0,2,4].",
+        "b": "[1,9].",
+        "c": "[0, 4, 16].",
+        "d": "[0,4,16,36].",
+        "e": "[0,1,4,9,16]."
+      },
+      "correct": "c",
+      "explanation": "range(5) produz 0 a 4; filtro mantém 0,2,4 e expressão calcula quadrados.",
+      "distractors": {
+        "a": "Ignora a transformação.",
+        "b": "Mantém ímpares.",
+        "d": "range(5) não inclui 6.",
+        "e": "Ignora o filtro."
+      }
     }
   ]
 }

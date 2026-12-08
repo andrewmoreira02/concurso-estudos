@@ -84,6 +84,13 @@
               "paragraphs": [
                 "Em PHP, strict_types é uma diretiva por arquivo: para argumentos escalares de funções definidas pelo usuário, vale o arquivo chamador. Para retornos escalares, vale o arquivo da definição. Mesmo em modo estrito, int pode ser aceito como float. Variáveis continuam dinamicamente tipadas."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Orientação a objetos PHP 8+",
+              "paragraphs": [
+                "Classes definem propriedades e métodos; interfaces definem contratos, traits reutilizam implementação e extends permite herança de uma classe-base. Visibilidade private limita acesso à classe, protected à hierarquia aplicável e public permite acesso externo. Tipos de propriedades e retornos impõem contratos; variáveis continuam dinamicamente tipadas."
+              ]
             }
           ],
           "id": "d11-1-1"
@@ -171,6 +178,13 @@
               "type": "text",
               "paragraphs": [
                 "Validação verifica formato e domínio; sanitização transforma dados quando necessário. Escape de saída depende do contexto. Blade com chaves duplas escapa HTML; SQL exige parâmetros vinculados. Proteção CSRF é pertinente a formulários com cookies de sessão."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Blade e autorização",
+              "paragraphs": [
+                "Blade usa {{ expressão }} para saída escapada em HTML por padrão; {!! expressão !!} produz saída não escapada e não deve receber conteúdo não confiável sem tratamento apropriado. Validação, sanitização contextual e autorização são responsabilidades distintas."
               ]
             }
           ],
@@ -303,6 +317,13 @@
               "paragraphs": [
                 "PHPUnit assertSame compara valor e tipo; assertEquals verifica equivalência. Pest fornece sintaxe sobre PHPUnit. Testes de feature exercitam rotas e integração com dados isolados."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Ferramentas de teste e evolução",
+              "paragraphs": [
+                "php artisan migrate aplica migrations pendentes no banco configurado; make:migration cria arquivo de migration. Composer install respeita composer.lock quando presente; update recalcula versões. PHPUnit fornece asserções, por exemplo assertSame compara valor e tipo, enquanto Pest oferece sintaxe sobre PHPUnit. Teste de feature verifica rota e integração; unitário isola comportamento."
+              ]
             }
           ],
           "id": "d11-2-2"
@@ -338,7 +359,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 8 questões autorais",
+      "label": "Questionário diário — 14 itens",
       "href": "questoes-ima-2026-12-11.html"
     }
   ]
