@@ -347,6 +347,249 @@
         "d": "37/4 soma o cubo em vez de subtraí-lo.",
         "e": "−3/4 não desconta corretamente o cubo de 2."
       }
+    },
+    {
+      "id": "ima-d44-audit-ordem-modulo-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-1-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-048"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação é verdadeira?",
+      "options": {
+        "a": "−8>−3",
+        "b": "−8<−3 e |−8|>|−3|",
+        "c": "|−8|=−8",
+        "d": "−8<−3 e |−8|<|−3|",
+        "e": "|−8|=|−3|"
+      },
+      "correct": "b",
+      "explanation": "Na reta −8 precede −3; as distâncias ao zero são 8 e 3.",
+      "distractors": {
+        "a": "−8 é menor que −3.",
+        "c": "Módulo nunca é negativo.",
+        "d": "8 é maior que 3.",
+        "e": "Os módulos são 8 e 3, distintos."
+      }
+    },
+    {
+      "id": "ima-d44-audit-divisao-zero-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-1-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-048"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Sobre 0/5, 5/0 e 0/0, qual conclusão é correta?",
+      "options": {
+        "a": "Os três são zero.",
+        "b": "0/5 é indefinido.",
+        "c": "0/5=0; 5/0 e 0/0 não são definidos.",
+        "d": "5/0 é infinito e 0/0=1.",
+        "e": "0/0=0 e 5/0=5."
+      },
+      "correct": "c",
+      "explanation": "5×0=0; não existe q com 0q=5; 0q=0 admite todos os q, sem quociente único.",
+      "distractors": {
+        "a": "Divisor zero não define quociente.",
+        "b": "5 é divisor não nulo.",
+        "d": "Infinito não é quociente real; 0/0 não define 1.",
+        "e": "Nenhuma divisão com divisor zero é definida."
+      }
+    },
+    {
+      "id": "ima-d44-audit-comparacao-fracoes-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-1-2"
+      ],
+      "curriculum_objective_ids": [
+        "G-049"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual é a ordem crescente de −3/4, −2/3 e 1/6?",
+      "options": {
+        "a": "−2/3, −3/4, 1/6",
+        "b": "1/6, −2/3, −3/4",
+        "c": "−3/4, 1/6, −2/3",
+        "d": "−3/4, −2/3, 1/6",
+        "e": "−2/3, 1/6, −3/4"
+      },
+      "correct": "d",
+      "explanation": "Com denominador 12, os valores são −9/12, −8/12 e 2/12, respectivamente.",
+      "distractors": {
+        "a": "−9/12 é menor que −8/12.",
+        "b": "1/6 é positivo e deve ficar por último.",
+        "c": "−2/3 é negativo e antecede 1/6.",
+        "e": "−3/4 é o menor, não o maior."
+      }
+    },
+    {
+      "id": "ima-d44-audit-produto-fracoes-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-1-2"
+      ],
+      "curriculum_objective_ids": [
+        "G-049"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Calcule (−7/12)×(18/35), na forma irredutível.",
+      "options": {
+        "a": "3/10",
+        "b": "−7/35",
+        "c": "−25/47",
+        "d": "−6/5",
+        "e": "−3/10"
+      },
+      "correct": "e",
+      "explanation": "Cancele 7/35=1/5 e 18/12=3/2; o produto é −3/10.",
+      "distractors": {
+        "a": "O produto de um negativo por um positivo é negativo.",
+        "b": "−7/35 ignora o fator 18/12.",
+        "c": "Não se somam numeradores ou denominadores para multiplicar.",
+        "d": "−6/5 não resulta dos fatores 1/5 e 3/2."
+      }
+    },
+    {
+      "id": "ima-d44-audit-produto-potencias-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-2-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-050"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual é o resultado de 3²×3³ ÷ 3⁴?",
+      "options": {
+        "a": "3",
+        "b": "9",
+        "c": "27",
+        "d": "81",
+        "e": "1/3"
+      },
+      "correct": "a",
+      "explanation": "A base é não nula; some os expoentes do produto e subtraia o do divisor: 2+3−4=1.",
+      "distractors": {
+        "b": "9 corresponde a expoente 2.",
+        "c": "27 corresponde a expoente 3.",
+        "d": "81 corresponde a expoente 4.",
+        "e": "1/3 corresponde a expoente −1."
+      }
+    },
+    {
+      "id": "ima-d44-audit-potencia-propriedades-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-2-1"
+      ],
+      "curriculum_objective_ids": [
+        "G-050"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual igualdade é válida nos números reais?",
+      "options": {
+        "a": "(2+5)²=2²+5²",
+        "b": "(2×5)²=2²×5²",
+        "c": "0⁻²=0",
+        "d": "(2²)³=2⁵",
+        "e": "(2/5)²=2²/5"
+      },
+      "correct": "b",
+      "explanation": "Potência de produto distribui-se aos fatores: 10²=4×25=100.",
+      "distractors": {
+        "a": "49 é diferente de 29.",
+        "c": "Expoente negativo exige base não nula.",
+        "d": "Potência de potência multiplica expoentes: 2⁶.",
+        "e": "O denominador também deve ser elevado ao quadrado."
+      }
+    },
+    {
+      "id": "ima-d44-audit-inversa-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-2-2"
+      ],
+      "curriculum_objective_ids": [
+        "G-051"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Cinco bombas idênticas esvaziam um reservatório em 12 horas. Com oito bombas, vazão individual constante e mesmo volume, qual tempo?",
+      "options": {
+        "a": "19,2 h",
+        "b": "12 h",
+        "c": "7,5 h",
+        "d": "8 h",
+        "e": "4,8 h"
+      },
+      "correct": "c",
+      "explanation": "O volume é constante; 5×12=60 bomba-horas; 60/8=7,5 h.",
+      "distractors": {
+        "a": "19,2 h aplica proporcionalidade direta indevida.",
+        "b": "Mais bombas reduzem o tempo nas hipóteses dadas.",
+        "d": "O número de bombas não é o tempo; 8×8=64.",
+        "e": "8×4,8=38,4, diferente de 60."
+      }
+    },
+    {
+      "id": "ima-d44-audit-razao-taxa-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-2-2"
+      ],
+      "curriculum_objective_ids": [
+        "G-051"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "A equipe A analisa 45 registros em 1 h 30 min; B analisa 64 em 2 h. Qual afirmação é correta?",
+      "options": {
+        "a": "A analisa 45/h.",
+        "b": "B analisa 64/h.",
+        "c": "A supera B em 2/h.",
+        "d": "B supera A em 2 registros/h.",
+        "e": "As taxas são iguais."
+      },
+      "correct": "d",
+      "explanation": "1 h 30 min=1,5 h; A=45/1,5=30/h; B=64/2=32/h. Diferença: 2/h.",
+      "distractors": {
+        "a": "45 é o total em 1,5 h.",
+        "b": "64 é o total em 2 h.",
+        "c": "B tem taxa maior.",
+        "e": "30/h e 32/h são distintos."
+      }
+    },
+    {
+      "id": "ima-d44-audit-razao-escala-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d44-2-2"
+      ],
+      "curriculum_objective_ids": [
+        "G-051"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em um mapa de escala 1:25 000, a distância de 6 cm representa quanto na realidade?",
+      "options": {
+        "a": "150 m",
+        "b": "15 km",
+        "c": "250 m",
+        "d": "150 km",
+        "e": "1,5 km"
+      },
+      "correct": "e",
+      "explanation": "6×25 000=150 000 cm=1500 m=1,5 km.",
+      "distractors": {
+        "a": "150 m corresponde a 15 000 cm.",
+        "b": "15 km é dez vezes maior.",
+        "c": "250 m corresponde a 1 cm na escala.",
+        "d": "150 km é cem vezes maior."
+      }
     }
   ]
 }
