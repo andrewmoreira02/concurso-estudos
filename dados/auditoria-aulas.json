@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:mobile-audit": {
-        "execution_id": "mel-mobile-doc-20261208-1815-71c4",
-        "reserved_at": "2026-12-08T18:15:00.000Z",
-        "expires_at": "2026-12-08T20:15:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-mobile-doc-20261208-1815-71c4",
-        "reserved_at": "2026-12-08T18:15:00.000Z",
-        "expires_at": "2026-12-08T20:15:00.000Z",
-        "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-mobile-doc-20261208-1815-71c4",
-        "reserved_at": "2026-12-08T18:15:00.000Z",
-        "expires_at": "2026-12-08T20:15:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -13659,256 +13641,277 @@
         }
       },
       "global:mobile-audit": {
-        "execution_id": "mobile-deps-20261207-2336-6e2a9c",
-        "at": "2026-12-08T02:40:00Z",
-        "status": "correcoes_integradas_ci_e_aceite_visual_pendentes",
+        "execution_id": "mel-mobile-doc-20261208-1815-71c4",
+        "at": "2026-12-08T18:16:00Z",
+        "status": "implementado_aguardando_validacao",
+        "reference_head": "c14d52fc9c2c7c226e940aada1b60335bc7e44c8",
         "prior_checkpoint": {
-          "execution_id": "visual-final-doc-20261207-2129",
-          "at": "2026-12-07T21:32:00Z",
-          "status": "aceite_visual_tecnico_concluido_contraste_individual",
+          "execution_id": "mobile-deps-20261207-2336-6e2a9c",
+          "at": "2026-12-08T02:40:00Z",
+          "status": "correcoes_integradas_ci_e_aceite_visual_pendentes",
           "prior_checkpoint": {
-            "execution_id": "visual-overlay-capture-20261207-2124-9d31",
-            "at": "2026-12-07T21:25:00Z",
-            "status": "conteudo_corrigido_capturas_isoladas_ci_pendente",
+            "execution_id": "visual-final-doc-20261207-2129",
+            "at": "2026-12-07T21:32:00Z",
+            "status": "aceite_visual_tecnico_concluido_contraste_individual",
             "prior_checkpoint": {
-              "execution_id": "visual-svg-20261207-2117-71f2ce",
-              "at": "2026-12-07T21:18:00Z",
-              "status": "svg_externo_corrigido_regressao_integral_pendente",
+              "execution_id": "visual-overlay-capture-20261207-2124-9d31",
+              "at": "2026-12-07T21:25:00Z",
+              "status": "conteudo_corrigido_capturas_isoladas_ci_pendente",
               "prior_checkpoint": {
-                "execution_id": "visual-contrast-20261207-2111-4c8a7f",
-                "at": "2026-12-07T21:12:00Z",
-                "status": "contraste_individual_medido_correcoes_publicadas_ci_pendente",
+                "execution_id": "visual-svg-20261207-2117-71f2ce",
+                "at": "2026-12-07T21:18:00Z",
+                "status": "svg_externo_corrigido_regressao_integral_pendente",
                 "prior_checkpoint": {
-                  "execution_id": "visual-aceite-20261207-final",
-                  "at": "2026-12-07T20:58:18.417Z",
-                  "status": "aceite_issue_2_matriz_integral_aprovada",
+                  "execution_id": "visual-contrast-20261207-2111-4c8a7f",
+                  "at": "2026-12-07T21:12:00Z",
+                  "status": "contraste_individual_medido_correcoes_publicadas_ci_pendente",
                   "prior_checkpoint": {
-                    "execution_id": "visual-tiles-20261207-2044-e6aa",
-                    "at": "2026-12-07T20:45:23.066Z",
-                    "status": "captura_mobile_rlm_por_faixas_publicada_ci_pendente",
+                    "execution_id": "visual-aceite-20261207-final",
+                    "at": "2026-12-07T20:58:18.417Z",
+                    "status": "aceite_issue_2_matriz_integral_aprovada",
                     "prior_checkpoint": {
-                      "execution_id": "visual-readerbar-20261207-f1a2",
-                      "at": "2026-12-07T20:42:51.429Z",
-                      "status": "barra_mobile_opaca_publicada_validacao_final_pendente",
+                      "execution_id": "visual-tiles-20261207-2044-e6aa",
+                      "at": "2026-12-07T20:45:23.066Z",
+                      "status": "captura_mobile_rlm_por_faixas_publicada_ci_pendente",
                       "prior_checkpoint": {
-                        "execution_id": "visual-rlm-20261207-2034-f3a1",
-                        "at": "2026-12-07T20:34:53.992Z",
-                        "status": "desktop_aprovado_correcoes_visuais_rlm_publicadas",
+                        "execution_id": "visual-readerbar-20261207-f1a2",
+                        "at": "2026-12-07T20:42:51.429Z",
+                        "status": "barra_mobile_opaca_publicada_validacao_final_pendente",
                         "prior_checkpoint": {
-                          "execution_id": "visual-capture-20261207-2015-74be",
-                          "at": "2026-12-07T20:15:50.958Z",
-                          "status": "captura_desktop_corrigida_ci_pendente",
+                          "execution_id": "visual-rlm-20261207-2034-f3a1",
+                          "at": "2026-12-07T20:34:53.992Z",
+                          "status": "desktop_aprovado_correcoes_visuais_rlm_publicadas",
                           "prior_checkpoint": {
-                            "execution_id": "visual-accept-20261207-9c1da2ef",
-                            "at": "2026-12-07T19:22:11.129Z",
-                            "status": "aceite_mobile_concluido_captura_desktop_complementar_pendente",
+                            "execution_id": "visual-capture-20261207-2015-74be",
+                            "at": "2026-12-07T20:15:50.958Z",
+                            "status": "captura_desktop_corrigida_ci_pendente",
                             "prior_checkpoint": {
-                              "execution_id": "visual-accept-20261207-f2d8c6b1",
-                              "at": "2026-12-07T19:18:08.080Z",
-                              "status": "mobile_cinco_larguras_aprovadas_corrigindo_captura_desktop",
+                              "execution_id": "visual-accept-20261207-9c1da2ef",
+                              "at": "2026-12-07T19:22:11.129Z",
+                              "status": "aceite_mobile_concluido_captura_desktop_complementar_pendente",
                               "prior_checkpoint": {
-                                "execution_id": "visual-final-20261207-1531-4e92",
-                                "at": "2026-12-07T18:47:00Z",
-                                "status": "correcoes_visuais_publicadas_no_git_e_matriz_seis_larguras_acionada",
+                                "execution_id": "visual-accept-20261207-f2d8c6b1",
+                                "at": "2026-12-07T19:18:08.080Z",
+                                "status": "mobile_cinco_larguras_aprovadas_corrigindo_captura_desktop",
                                 "prior_checkpoint": {
-                                  "execution_id": "visual-final-20261207-1501-c8e4",
-                                  "at": "2026-12-07T18:24:30Z",
-                                  "status": "correcao_de_captura_e_cabecalho_rlm_publicada_no_git_aguardando_ci",
+                                  "execution_id": "visual-final-20261207-1531-4e92",
+                                  "at": "2026-12-07T18:47:00Z",
+                                  "status": "correcoes_visuais_publicadas_no_git_e_matriz_seis_larguras_acionada",
                                   "prior_checkpoint": {
-                                    "execution_id": "visual-final-20261207-1429-9f3c",
-                                    "at": "2026-12-07T17:54:55.604Z",
-                                    "status": "correcoes_publicadas_deploy_confirmado_ci_final_e_aceite_manual_pendentes",
+                                    "execution_id": "visual-final-20261207-1501-c8e4",
+                                    "at": "2026-12-07T18:24:30Z",
+                                    "status": "correcao_de_captura_e_cabecalho_rlm_publicada_no_git_aguardando_ci",
                                     "prior_checkpoint": {
-                                      "execution_id": "audit-mobile-20261207-evidence-b7f3e10c",
-                                      "at": "2026-12-07T15:03:24Z",
-                                      "status": "ci_global_aprovado_deploy_confirmado_aceite_manual_pendente",
+                                      "execution_id": "visual-final-20261207-1429-9f3c",
+                                      "at": "2026-12-07T17:54:55.604Z",
+                                      "status": "correcoes_publicadas_deploy_confirmado_ci_final_e_aceite_manual_pendentes",
                                       "prior_checkpoint": {
-                                        "execution_id": "audit-mobile-20261207-final-9b3d7e12",
-                                        "at": "2026-12-07T14:43:00Z",
-                                        "status": "correcoes_publicadas_ci_pendente",
+                                        "execution_id": "audit-mobile-20261207-evidence-b7f3e10c",
+                                        "at": "2026-12-07T15:03:24Z",
+                                        "status": "ci_global_aprovado_deploy_confirmado_aceite_manual_pendente",
+                                        "prior_checkpoint": {
+                                          "execution_id": "audit-mobile-20261207-final-9b3d7e12",
+                                          "at": "2026-12-07T14:43:00Z",
+                                          "status": "correcoes_publicadas_ci_pendente",
+                                          "commits": [
+                                            "27ff25290d448999539c2bfbb6669cfd088e84f3"
+                                          ],
+                                          "verified": [
+                                            "CI 47840610809: 170 URLs × 6, 3302 verificações; extração do ZIP e 470 ocorrências de axe em 12 URLs.",
+                                            "Inspeção de 170 miniaturas iniciais 320 px e CASAN 1.1 a 320/390 px; corrigidos contraste, rótulos, ARIA, índice e gráfico RLM."
+                                          ],
+                                          "pending": [
+                                            "Validar novos CI, relatório axe e capturas da versão atual, incluindo estados interativos e pendências manuais.",
+                                            "Confirmar deploy e aceite completo antes de encerrar issue #2."
+                                          ],
+                                          "next_action": "Consultar execução do commit 27ff25290d448999539c2bfbb6669cfd088e84f3 e corrigir falhas; manter issue aberta até aceite."
+                                        },
                                         "commits": [
                                           "27ff25290d448999539c2bfbb6669cfd088e84f3"
                                         ],
                                         "verified": [
-                                          "CI 47840610809: 170 URLs × 6, 3302 verificações; extração do ZIP e 470 ocorrências de axe em 12 URLs.",
-                                          "Inspeção de 170 miniaturas iniciais 320 px e CASAN 1.1 a 320/390 px; corrigidos contraste, rótulos, ARIA, índice e gráfico RLM."
+                                          "170 URLs, 1020 análises, 4518 verificações sem overflow; 340 axe com zero violações; ZIP 16072371677 extraído.",
+                                          "1020 capturas iniciais finais em miniaturas, 304 componentes 320 da base, CASAN 1.1 final 320 e 390 integral, três capturas do código publicado.",
+                                          "Regressões geradores, navegação, backup, RLM, IMA 32–34, quizzes e código público aprovadas; Pages 47846025108 aprovado."
                                         ],
                                         "pending": [
-                                          "Validar novos CI, relatório axe e capturas da versão atual, incluindo estados interativos e pendências manuais.",
-                                          "Confirmar deploy e aceite completo antes de encerrar issue #2."
+                                          "Revisão manual integral dos componentes e estados restantes e 379 entradas de regras inconclusivas axe; não presumir certificação WCAG.",
+                                          "Estado vazio de templates sem u: rótulo de carregamento remanescente no índice apesar do aviso no corpo."
                                         ],
-                                        "next_action": "Consultar execução do commit 27ff25290d448999539c2bfbb6669cfd088e84f3 e corrigir falhas; manter issue aberta até aceite."
+                                        "next_action": "Completar revisão manual por componente/estado, resolver inconclusivos por seletor e estado vazio, revalidar alterações e issue #2."
                                       },
                                       "commits": [
-                                        "27ff25290d448999539c2bfbb6669cfd088e84f3"
+                                        "9b651db70b934374395fc8567dfc005cb21f9002",
+                                        "5d66a032d4c09b8452e60025f185dc7067076d29",
+                                        "d0d4b626ce66fb8a33665616331be5a6b5e70d78",
+                                        "f90571a4a949723eef8d54f9aa2ebe5c11542517"
                                       ],
                                       "verified": [
-                                        "170 URLs, 1020 análises, 4518 verificações sem overflow; 340 axe com zero violações; ZIP 16072371677 extraído.",
-                                        "1020 capturas iniciais finais em miniaturas, 304 componentes 320 da base, CASAN 1.1 final 320 e 390 integral, três capturas do código publicado.",
-                                        "Regressões geradores, navegação, backup, RLM, IMA 32–34, quizzes e código público aprovadas; Pages 47846025108 aprovado."
+                                        "CI 47879608465: ZIP 16087623831 extraído; 180 URLs, 1080 análises, 4862 verificações, zero erros e violações axe; 399 entradas de regras inconclusivas detalhadas.",
+                                        "Estados de microaula/quiz sem u ou com u inválido corrigidos; 28 alternativas verticais de diagramas e quatro gráficos RLM adaptados; tabelas com células mescladas e cabeçalhos compostos, sem duplicar IDs/controles.",
+                                        "d0d4b626: geradores, RLM, questionários, regressão IMA 32–34, navegação e código publicado aprovados.",
+                                        "f90571a: Pages 47884006978, código publicado 47884008180, geradores 47884008253, RLM 47884008130, backup/migração/planejamento 47884008114 aprovados.",
+                                        "Inventário por SHA e alterações registrados em docs/AUDITORIA_MOBILE.md."
                                       ],
                                       "pending": [
-                                        "Revisão manual integral dos componentes e estados restantes e 379 entradas de regras inconclusivas axe; não presumir certificação WCAG.",
-                                        "Estado vazio de templates sem u: rótulo de carregamento remanescente no índice apesar do aviso no corpo."
+                                        "Consultar resultados da auditoria mobile completa 47884008256, navegação 47884008084, regressão 47884008194 e quizzes 47884008109 da revisão f90571a.",
+                                        "Extrair ZIP final, comparar inconclusivos axe e concluir revisão manual dos componentes/estados. Navegador local bloqueou navegação por ERR_BLOCKED_BY_ADMINISTRATOR; não houve certificação WCAG nem inspeção visual exaustiva das novas capturas."
                                       ],
-                                      "next_action": "Completar revisão manual por componente/estado, resolver inconclusivos por seletor e estado vazio, revalidar alterações e issue #2."
+                                      "next_action": "Conferir CI e artefatos finais, documentar evidência de cada página/estado e corrigir falhas reais; não encerrar issue #2 antes do aceite integral."
                                     },
                                     "commits": [
-                                      "9b651db70b934374395fc8567dfc005cb21f9002",
-                                      "5d66a032d4c09b8452e60025f185dc7067076d29",
-                                      "d0d4b626ce66fb8a33665616331be5a6b5e70d78",
-                                      "f90571a4a949723eef8d54f9aa2ebe5c11542517"
+                                      "7214eaf4e6a5410f15775ef82c453b42f398c596",
+                                      "f0bc8aa5cda3b2103dd003109a2ea45ef68a8fcf",
+                                      "2439230db2476700b63c9e45c9a0ee0e7044a2dc"
                                     ],
                                     "verified": [
-                                      "CI 47879608465: ZIP 16087623831 extraído; 180 URLs, 1080 análises, 4862 verificações, zero erros e violações axe; 399 entradas de regras inconclusivas detalhadas.",
-                                      "Estados de microaula/quiz sem u ou com u inválido corrigidos; 28 alternativas verticais de diagramas e quatro gráficos RLM adaptados; tabelas com células mescladas e cabeçalhos compostos, sem duplicar IDs/controles.",
-                                      "d0d4b626: geradores, RLM, questionários, regressão IMA 32–34, navegação e código publicado aprovados.",
-                                      "f90571a: Pages 47884006978, código publicado 47884008180, geradores 47884008253, RLM 47884008130, backup/migração/planejamento 47884008114 aprovados.",
-                                      "Inventário por SHA e alterações registrados em docs/AUDITORIA_MOBILE.md."
+                                      "CI 47884008256: 180 URLs, 1080 resultados, 4966 verificações executadas, zero overflow e zero violações axe (360 análises); 17 falhas exclusivamente de captura de RLM; ZIP 16090517160 extraído, 1942 PNGs verificados quanto à integridade.",
+                                      "399 entradas inconclusivas reduzidas a 72 (603 nós), todas contraste. CASAN 1.1 a 320 px inspecionado integralmente; sobreposição de cabeçalho RLM desktop identificada por captura 1280 e corrigida com altura dinâmica.",
+                                      "7214eaf: navegação 47885826141, geradores 47885825967 e Pages 47885823411 aprovados; f0bc8aa: geradores e Pages aprovados; teste sintético local de captura CDP de 212x1300 em viewport 320x780 aprovado.",
+                                      "Relatório e nova asserção de geometria publicados em 2439230."
                                     ],
                                     "pending": [
-                                      "Consultar resultados da auditoria mobile completa 47884008256, navegação 47884008084, regressão 47884008194 e quizzes 47884008109 da revisão f90571a.",
-                                      "Extrair ZIP final, comparar inconclusivos axe e concluir revisão manual dos componentes/estados. Navegador local bloqueou navegação por ERR_BLOCKED_BY_ADMINISTRATOR; não houve certificação WCAG nem inspeção visual exaustiva das novas capturas."
+                                      "Validar 47890182285 e 47890182237 e demais CI da revisão 2439230, confirmar Pages 47890180599.",
+                                      "Extrair novas capturas, revisar integralmente componentes/estados e 603 nós de contraste inconclusivo; verificar redução/eliminação de alertas por evidência real, não confundir teste automático com certificação WCAG."
                                     ],
-                                    "next_action": "Conferir CI e artefatos finais, documentar evidência de cada página/estado e corrigir falhas reais; não encerrar issue #2 antes do aceite integral."
+                                    "next_action": "Consultar CI 47890182285, verificar relatório e capturas finais, corrigir eventuais falhas; confirmar aceite antes de encerrar issue #2."
                                   },
                                   "commits": [
-                                    "7214eaf4e6a5410f15775ef82c453b42f398c596",
-                                    "f0bc8aa5cda3b2103dd003109a2ea45ef68a8fcf",
-                                    "2439230db2476700b63c9e45c9a0ee0e7044a2dc"
+                                    "8d84f44f5d210166440338fe6cc83d035aa7cf30",
+                                    "f670623c23043457dafb81c82b9b736992243b4a"
                                   ],
                                   "verified": [
-                                    "CI 47884008256: 180 URLs, 1080 resultados, 4966 verificações executadas, zero overflow e zero violações axe (360 análises); 17 falhas exclusivamente de captura de RLM; ZIP 16090517160 extraído, 1942 PNGs verificados quanto à integridade.",
-                                    "399 entradas inconclusivas reduzidas a 72 (603 nós), todas contraste. CASAN 1.1 a 320 px inspecionado integralmente; sobreposição de cabeçalho RLM desktop identificada por captura 1280 e corrigida com altura dinâmica.",
-                                    "7214eaf: navegação 47885826141, geradores 47885825967 e Pages 47885823411 aprovados; f0bc8aa: geradores e Pages aprovados; teste sintético local de captura CDP de 212x1300 em viewport 320x780 aprovado.",
-                                    "Relatório e nova asserção de geometria publicados em 2439230."
+                                    "2439230: navegação 47890182237, quizzes 47890182148, RLM 47890182281, geradores 47890182360, código publicado 47890182447 e Pages 47890180599 aprovados.",
+                                    "8d84f44: Pages 47892826600, geradores 47892829321, RLM 47892829301, código publicado 47892829377, quizzes 47892829330, navegação 47892829273 aprovados.",
+                                    "Inspeção das capturas RLM desktop revelou dois contrastes 2,93:1/2,42:1 corrigidos para 6,34:1/7,03:1 e rótulo da média reposicionado; 10 variantes UML verticais criadas e visualizadas estaticamente, sem confundir com Chromium.",
+                                    "Ajustes finais no traço do caso de uso e rótulo de desconcentração, cobertura ampliada de capturas e matriz em seis larguras com consolidação e verificação de evidências. Documentado em docs/AUDITORIA_MOBILE.md."
                                   ],
                                   "pending": [
-                                    "Validar 47890182285 e 47890182237 e demais CI da revisão 2439230, confirmar Pages 47890180599.",
-                                    "Extrair novas capturas, revisar integralmente componentes/estados e 603 nós de contraste inconclusivo; verificar redução/eliminação de alertas por evidência real, não confundir teste automático com certificação WCAG."
+                                    "Verificar CI da matriz 47894517390, navegação 47894517361, quizzes 47894517679, geradores 47894517535, código publicado 47894517650 e Pages 47894515437 da revisão f670623.",
+                                    "Extrair artefatos finais, verificar visualmente componentes e estados restantes e discriminar alertas de contraste. Aceite integral e issue #2 ainda pendentes."
                                   ],
-                                  "next_action": "Consultar CI 47890182285, verificar relatório e capturas finais, corrigir eventuais falhas; confirmar aceite antes de encerrar issue #2."
+                                  "next_action": "Conferir os seis shards e consolidado; se houver falha, corrigir e revalidar. Registrar evidência por SHA e encerrar issue somente se critérios integralmente comprovados."
                                 },
-                                "commits": [
-                                  "8d84f44f5d210166440338fe6cc83d035aa7cf30",
-                                  "f670623c23043457dafb81c82b9b736992243b4a"
-                                ],
                                 "verified": [
-                                  "2439230: navegação 47890182237, quizzes 47890182148, RLM 47890182281, geradores 47890182360, código publicado 47890182447 e Pages 47890180599 aprovados.",
-                                  "8d84f44: Pages 47892826600, geradores 47892829321, RLM 47892829301, código publicado 47892829377, quizzes 47892829330, navegação 47892829273 aprovados.",
-                                  "Inspeção das capturas RLM desktop revelou dois contrastes 2,93:1/2,42:1 corrigidos para 6,34:1/7,03:1 e rótulo da média reposicionado; 10 variantes UML verticais criadas e visualizadas estaticamente, sem confundir com Chromium.",
-                                  "Ajustes finais no traço do caso de uso e rótulo de desconcentração, cobertura ampliada de capturas e matriz em seis larguras com consolidação e verificação de evidências. Documentado em docs/AUDITORIA_MOBILE.md."
+                                  "900 resultados móveis; 5216 verificações; 1684 PNGs íntegros; inspeção dos estados iniciais e componentes 320/390; zero overflow e violações axe a 320.",
+                                  "Desktop 1280 interrompido por timeout na captura RLM; nenhum erro anterior de largura registrado. Corrigido método desktop com timeout explícito, sem alterar HTML ou componentes."
                                 ],
                                 "pending": [
-                                  "Verificar CI da matriz 47894517390, navegação 47894517361, quizzes 47894517679, geradores 47894517535, código publicado 47894517650 e Pages 47894515437 da revisão f670623.",
-                                  "Extrair artefatos finais, verificar visualmente componentes e estados restantes e discriminar alertas de contraste. Aceite integral e issue #2 ainda pendentes."
+                                  "Confirmar nova matriz e registrar aceite."
                                 ],
-                                "next_action": "Conferir os seis shards e consolidado; se houver falha, corrigir e revalidar. Registrar evidência por SHA e encerrar issue somente se critérios integralmente comprovados."
+                                "next_action": "Validar CI sem omissão de evidências."
                               },
                               "verified": [
-                                "900 resultados móveis; 5216 verificações; 1684 PNGs íntegros; inspeção dos estados iniciais e componentes 320/390; zero overflow e violações axe a 320.",
-                                "Desktop 1280 interrompido por timeout na captura RLM; nenhum erro anterior de largura registrado. Corrigido método desktop com timeout explícito, sem alterar HTML ou componentes."
+                                "Critérios de responsividade da issue #2 atendidos; geometria de 180 URLs nas seis larguras aprovada; 900 resultados móveis com captura; inventário por SHA publicado.",
+                                "Deploy 47894609017 e testes de navegação, geradores, questionários, código público aprovados."
                               ],
                               "pending": [
-                                "Confirmar nova matriz e registrar aceite."
+                                "Ajuste da captura desktop 2345c19 ainda sem nova execução confirmada; complementar validação de infraestrutura e acessibilidade manual sem alegar certificação."
                               ],
-                              "next_action": "Validar CI sem omissão de evidências."
+                              "next_action": "Verificar próxima execução de captura desktop; não repetir auditoria de páginas inalteradas com evidência vigente."
                             },
+                            "commits": [
+                              "ee78515bbfd683d10a82c87f2b449e3105f03221"
+                            ],
                             "verified": [
-                              "Critérios de responsividade da issue #2 atendidos; geometria de 180 URLs nas seis larguras aprovada; 900 resultados móveis com captura; inventário por SHA publicado.",
-                              "Deploy 47894609017 e testes de navegação, geradores, questionários, código público aprovados."
+                              "GitHub Actions retomou execução. Job desktop 146932225057 da revisão 8610dff1 falhou apenas em duas capturas (ima-2027-01-22 e revisao-casan-ima), por geometria instável; corrigida estabilização e fallback estrito."
                             ],
                             "pending": [
-                              "Ajuste da captura desktop 2345c19 ainda sem nova execução confirmada; complementar validação de infraestrutura e acessibilidade manual sem alegar certificação."
+                              "Matriz completa da revisão atual, incluindo captura desktop e consolidação; revisar alertas de contraste, atualizar inventário de hashes e confirmar Pages."
                             ],
-                            "next_action": "Verificar próxima execução de captura desktop; não repetir auditoria de páginas inalteradas com evidência vigente."
+                            "next_action": "Consultar CI do commit ee78515, corrigir falhas reais e verificar deploy; preservar issue #2 aberta."
                           },
                           "commits": [
-                            "ee78515bbfd683d10a82c87f2b449e3105f03221"
+                            "61dffc52164f48440f78d0c0726e063c65a6c187"
                           ],
                           "verified": [
-                            "GitHub Actions retomou execução. Job desktop 146932225057 da revisão 8610dff1 falhou apenas em duas capturas (ima-2027-01-22 e revisao-casan-ima), por geometria instável; corrigida estabilização e fallback estrito."
+                            "Desktop 47909303307 job 146942109839: 180 URLs, 837 verificações, 574/574 PNGs, ZIP 16100672997 íntegro, 180 análises axe sem violações; 14 URLs com 414 nós inconclusivos. 360/430/768 aprovados. Navegação 47909303808 e geradores 47909303084 aprovados. Pages 47909346855 sucesso; 128 HTMLs do pacote publicado conferidos por SHA contra relatório desktop.",
+                            "Inspeção em escala integral das figuras RLM revelou rótulo Fora dos dois sobre borda Venn e margem insuficiente de Vermelha; corrigidos y=244, nó alargado e linha média com contorno contrastante. Sem mudança de IDs ou conteúdo."
                           ],
                           "pending": [
-                            "Matriz completa da revisão atual, incluindo captura desktop e consolidação; revisar alertas de contraste, atualizar inventário de hashes e confirmar Pages."
+                            "Validar matriz e deploy da revisão com as três correções RLM; inspecionar capturas finais; concluir avaliação de alertas de contraste ainda inconclusivos, atualizar relatório por SHA."
                           ],
-                          "next_action": "Consultar CI do commit ee78515, corrigir falhas reais e verificar deploy; preservar issue #2 aberta."
+                          "next_action": "Consultar execuções atuais e priorizar artefatos 320/390/1280 da revisão corrigida; manter issue #2 aberta."
                         },
                         "commits": [
-                          "61dffc52164f48440f78d0c0726e063c65a6c187"
+                          "5bc5ef3d19d0e4b9e95ac6f79a2bf0d7a184b0f4"
                         ],
                         "verified": [
-                          "Desktop 47909303307 job 146942109839: 180 URLs, 837 verificações, 574/574 PNGs, ZIP 16100672997 íntegro, 180 análises axe sem violações; 14 URLs com 414 nós inconclusivos. 360/430/768 aprovados. Navegação 47909303808 e geradores 47909303084 aprovados. Pages 47909346855 sucesso; 128 HTMLs do pacote publicado conferidos por SHA contra relatório desktop.",
-                          "Inspeção em escala integral das figuras RLM revelou rótulo Fora dos dois sobre borda Venn e margem insuficiente de Vermelha; corrigidos y=244, nó alargado e linha média com contorno contrastante. Sem mudança de IDs ou conteúdo."
+                          "Amostra sistemática de 56 ocorrências .ce-reader-step na base mobile 320 (artefato 16093093110): barra semitransparente deixa conteúdo subjacente aparecer. Ajuste compartilhado para fundo opaco #0a1a28 preservando texto, controles, pointer-events, layout e IDs. 121 HTMLs tiveram exclusivamente a referência ao hash CSS atualizada, de f8dca7dbf438 para eab71719dabb; publicação atômica confirmada no GitHub."
                         ],
                         "pending": [
-                          "Validar matriz e deploy da revisão com as três correções RLM; inspecionar capturas finais; concluir avaliação de alertas de contraste ainda inconclusivos, atualizar relatório por SHA."
+                          "CI integral e Pages desta versão; reexaminar capturas finais, incluindo RLM; concluir avaliação dos alertas de contraste e atualizar inventário por SHA; encerrar issue #2 somente com evidência."
                         ],
-                        "next_action": "Consultar execuções atuais e priorizar artefatos 320/390/1280 da revisão corrigida; manter issue #2 aberta."
+                        "next_action": "Consultar CI de 5bc5ef3 e testar versão publicada, não repetir patches já integrados."
                       },
                       "commits": [
-                        "5bc5ef3d19d0e4b9e95ac6f79a2bf0d7a184b0f4"
+                        "a7a1440af94875f8c951a4197f86278d4f088619"
                       ],
                       "verified": [
-                        "Amostra sistemática de 56 ocorrências .ce-reader-step na base mobile 320 (artefato 16093093110): barra semitransparente deixa conteúdo subjacente aparecer. Ajuste compartilhado para fundo opaco #0a1a28 preservando texto, controles, pointer-events, layout e IDs. 121 HTMLs tiveram exclusivamente a referência ao hash CSS atualizada, de f8dca7dbf438 para eab71719dabb; publicação atômica confirmada no GitHub."
+                        "Matriz 47912999635: 360/430/768/1280 aprovados, 320/390 falharam exclusivamente em timeout CDP de capturas RLM (jobs 146955227807 e 146955228431). Correção no script: screenshot da viewport original, faixas verticais com dimensões e estabilidade verificadas, recomposição PNG sem cortes, restauração de overlays externos; preservada validação de overflow e axe antes das capturas. Dependência pngjs@7.0.0 adicionada no workflow de captura, regressão sem captura não exige pacote."
                       ],
                       "pending": [
-                        "CI integral e Pages desta versão; reexaminar capturas finais, incluindo RLM; concluir avaliação dos alertas de contraste e atualizar inventário por SHA; encerrar issue #2 somente com evidência."
+                        "Executar e validar seis larguras na versão atual; conferir PNGs RLM 320/390, contraste e barra opaca; confirmar Pages e atualizar relatório por arquivo antes do encerramento #2."
                       ],
-                      "next_action": "Consultar CI de 5bc5ef3 e testar versão publicada, não repetir patches já integrados."
+                      "next_action": "Consultar CI da revisão a7a1440, corrigir falhas de captura reais sem mascarar resultados. Não reiniciar auditoria pedagógica."
                     },
                     "commits": [
+                      "61dffc52164f48440f78d0c0726e063c65a6c187",
+                      "5bc5ef3d19d0e4b9e95ac6f79a2bf0d7a184b0f4",
                       "a7a1440af94875f8c951a4197f86278d4f088619"
                     ],
                     "verified": [
-                      "Matriz 47912999635: 360/430/768/1280 aprovados, 320/390 falharam exclusivamente em timeout CDP de capturas RLM (jobs 146955227807 e 146955228431). Correção no script: screenshot da viewport original, faixas verticais com dimensões e estabilidade verificadas, recomposição PNG sem cortes, restauração de overlays externos; preservada validação de overflow e axe antes das capturas. Dependência pngjs@7.0.0 adicionada no workflow de captura, regressão sem captura não exige pacote."
+                      "Matriz 47914993258 integralmente aprovada; 1080 análises, 6053 verificações, 2274 PNGs íntegros; deploy 47915063856 com 159 arquivos idênticos aos testados.",
+                      "Inventário por URL e SHA atualizado; nenhuma falha de responsividade registrada."
                     ],
-                    "pending": [
-                      "Executar e validar seis larguras na versão atual; conferir PNGs RLM 320/390, contraste e barra opaca; confirmar Pages e atualizar relatório por arquivo antes do encerramento #2."
+                    "pending": [],
+                    "remaining_scope": [
+                      "Inspeção individual dos 549 nós inconclusivos, leitores de tela e dispositivos físicos não concluída; não é certificação WCAG."
                     ],
-                    "next_action": "Consultar CI da revisão a7a1440, corrigir falhas de captura reais sem mascarar resultados. Não reiniciar auditoria pedagógica."
+                    "next_action": "Manter regressões obrigatórias após mudanças. Avaliação manual exaustiva de acessibilidade é escopo complementar, não inferir certificação."
                   },
                   "commits": [
-                    "61dffc52164f48440f78d0c0726e063c65a6c187",
-                    "5bc5ef3d19d0e4b9e95ac6f79a2bf0d7a184b0f4",
-                    "a7a1440af94875f8c951a4197f86278d4f088619"
+                    "fa83fbf3be7d1b38c419dcea4014e32c9f4ace73"
                   ],
                   "verified": [
-                    "Matriz 47914993258 integralmente aprovada; 1080 análises, 6053 verificações, 2274 PNGs íntegros; deploy 47915063856 com 159 arquivos idênticos aos testados.",
-                    "Inventário por URL e SHA atualizado; nenhuma falha de responsividade registrada."
+                    "Matriz anterior 47914993258 integralmente aprovada; issue #2 encerrada; comparação main vs revisão testada apenas documentação e registro.",
+                    "ZIP 16102823511 e pacote Pages 16102224916 efetivamente extraídos. Conferência SHA de todos os 180 endereços; 549 nós inconclusivos individualmente reproduzidos offline em Chromium com scripts/CSS do pacote e fundo medido por captura diferencial; 545 aprovados, 3 melhorias de contraste/posicionamento e 1 corte de rótulo interno.",
+                    "108 combinações do simulador percentual (seis larguras, três bases, três taxas e duas operações) aprovadas na reprodução offline após correção."
                   ],
-                  "pending": [],
-                  "remaining_scope": [
-                    "Inspeção individual dos 549 nós inconclusivos, leitores de tela e dispositivos físicos não concluída; não é certificação WCAG."
+                  "pending": [
+                    "Confirmar nova matriz CI e Pages do commit fa83fbf3be7d1b38c419dcea4014e32c9f4ace73; conferir contraste e rótulos corrigidos, registrar evidência atualizada por SHA; distinguir reprodução offline de teste real no site."
                   ],
-                  "next_action": "Manter regressões obrigatórias após mudanças. Avaliação manual exaustiva de acessibilidade é escopo complementar, não inferir certificação."
+                  "next_action": "Consultar nova matriz e corrigir falhas reais, sem modificar conteúdo de aulas reservadas."
                 },
                 "commits": [
-                  "fa83fbf3be7d1b38c419dcea4014e32c9f4ace73"
+                  "fa83fbf3be7d1b38c419dcea4014e32c9f4ace73",
+                  "459c91339ccb49df89a6fed6969538fb766ff7a4"
                 ],
                 "verified": [
-                  "Matriz anterior 47914993258 integralmente aprovada; issue #2 encerrada; comparação main vs revisão testada apenas documentação e registro.",
-                  "ZIP 16102823511 e pacote Pages 16102224916 efetivamente extraídos. Conferência SHA de todos os 180 endereços; 549 nós inconclusivos individualmente reproduzidos offline em Chromium com scripts/CSS do pacote e fundo medido por captura diferencial; 545 aprovados, 3 melhorias de contraste/posicionamento e 1 corte de rótulo interno.",
-                  "108 combinações do simulador percentual (seis larguras, três bases, três taxas e duas operações) aprovadas na reprodução offline após correção."
+                  "Reprodução offline local: todos os 549 alertas originais tratados individualmente; 545 aprovados e quatro corrigidos. Nova medição: Python 5,834:1, Java 6,167:1, índice Engenharia 8,677:1, finalizar 15,126:1, dois rótulos RLM 10,085:1; 108 estados percentual aprovados.",
+                  "Verificados 1.006 textos SVG inline em 35 URLs nas seis larguras, sem texto fora da caixa. Seis SVGs externos renderizados a 200/260/320/650px: 156 medições, dois rótulos BPMN sobre setas corrigidos e nova medição sem contraste abaixo de 4,5:1 ou corte.",
+                  "Regressão permanente ampliada: limites de SVG inline em todas as páginas, SVGs externos dinamicamente enumerados, rótulos BPMN e estados extremos percentual."
                 ],
                 "pending": [
-                  "Confirmar nova matriz CI e Pages do commit fa83fbf3be7d1b38c419dcea4014e32c9f4ace73; conferir contraste e rótulos corrigidos, registrar evidência atualizada por SHA; distinguir reprodução offline de teste real no site."
+                  "Confirmar matriz CI e Pages do commit 459c91339ccb49df89a6fed6969538fb766ff7a4 e documentar inventário por SHA da revisão aprovada; revisão manual completa de todos estados/componentes não equivale a certificação."
                 ],
-                "next_action": "Consultar nova matriz e corrigir falhas reais, sem modificar conteúdo de aulas reservadas."
+                "next_action": "Verificar CI final; registrar evidência e manter as reservas de aulas alheias intactas."
               },
               "commits": [
                 "fa83fbf3be7d1b38c419dcea4014e32c9f4ace73",
-                "459c91339ccb49df89a6fed6969538fb766ff7a4"
+                "459c91339ccb49df89a6fed6969538fb766ff7a4",
+                "b7e8e7927784c43f97d1f5ef5e1b6e17c598740d"
               ],
               "verified": [
-                "Reprodução offline local: todos os 549 alertas originais tratados individualmente; 545 aprovados e quatro corrigidos. Nova medição: Python 5,834:1, Java 6,167:1, índice Engenharia 8,677:1, finalizar 15,126:1, dois rótulos RLM 10,085:1; 108 estados percentual aprovados.",
-                "Verificados 1.006 textos SVG inline em 35 URLs nas seis larguras, sem texto fora da caixa. Seis SVGs externos renderizados a 200/260/320/650px: 156 medições, dois rótulos BPMN sobre setas corrigidos e nova medição sem contraste abaixo de 4,5:1 ou corte.",
-                "Regressão permanente ampliada: limites de SVG inline em todas as páginas, SVGs externos dinamicamente enumerados, rótulos BPMN e estados extremos percentual."
+                "Primeira matriz após correções 47920141816 aprovada: 180 URLs, 1080 análises, 6161 verificações, 2274 PNGs, zero erros e violações axe; 547 nós inconclusivos por natureza de SVG/símbolos. 2201 capturas idênticas em bytes à base; 73 alteradas.",
+                "Pacote Pages 16103673579 (run 47921259849) extraído: 128 HTMLs, 31 dependências diretas, 6 SVGs externos (165 arquivos), todos idênticos à reprodução local corrigida.",
+                "Todos os 549 nós anteriores medidos individualmente; 545 passaram e quatro tratados; 6 rótulos retestados aprovados; 1006 textos SVG inline, 156 externos e 444 estados de simuladores aprovados offline.",
+                "Capturas reais de Engenharia em 320/390 exibiam barra sticky/fixa sobre o recorte do componente. Ajuste somente no teste: isolar overlays externos na captura de componentes, restaurar sempre; capturas iniciais e testes reais preservam barras. Nenhum HTML/CSS/JS de produção mudou neste último commit."
               ],
               "pending": [
-                "Confirmar matriz CI e Pages do commit 459c91339ccb49df89a6fed6969538fb766ff7a4 e documentar inventário por SHA da revisão aprovada; revisão manual completa de todos estados/componentes não equivale a certificação."
+                "Confirmar matriz 47921195350 do conteúdo final e nova matriz de captura isolada da revisão b7e8e7927784c43f97d1f5ef5e1b6e17c598740d; conferir PNGs atualizados e registrar evidência final; não alegar certificação WCAG ou teste físico."
               ],
-              "next_action": "Verificar CI final; registrar evidência e manter as reservas de aulas alheias intactas."
+              "next_action": "Consultar CI final, validar manifesto por SHA e capturas; documentar pendências apenas se efetivas."
             },
             "commits": [
               "fa83fbf3be7d1b38c419dcea4014e32c9f4ace73",
@@ -13916,86 +13919,79 @@
               "b7e8e7927784c43f97d1f5ef5e1b6e17c598740d"
             ],
             "verified": [
-              "Primeira matriz após correções 47920141816 aprovada: 180 URLs, 1080 análises, 6161 verificações, 2274 PNGs, zero erros e violações axe; 547 nós inconclusivos por natureza de SVG/símbolos. 2201 capturas idênticas em bytes à base; 73 alteradas.",
-              "Pacote Pages 16103673579 (run 47921259849) extraído: 128 HTMLs, 31 dependências diretas, 6 SVGs externos (165 arquivos), todos idênticos à reprodução local corrigida.",
-              "Todos os 549 nós anteriores medidos individualmente; 545 passaram e quatro tratados; 6 rótulos retestados aprovados; 1006 textos SVG inline, 156 externos e 444 estados de simuladores aprovados offline.",
-              "Capturas reais de Engenharia em 320/390 exibiam barra sticky/fixa sobre o recorte do componente. Ajuste somente no teste: isolar overlays externos na captura de componentes, restaurar sempre; capturas iniciais e testes reais preservam barras. Nenhum HTML/CSS/JS de produção mudou neste último commit."
+              "Matriz final 47922751639 consolidada com sucesso; 180 URLs × 6, 6203 verificações, 2274 PNGs íntegros, 1192 recortes isolados, zero overflow e zero violação axe.",
+              "549 nós originais tratados individualmente; 545 aprovados antes de quatro correções; 7 seletores novos/alterados retestados e aprovados; 547 inconclusões automáticas finais preservadas sem desativar a regra.",
+              "444 estados de simuladores, 1006 textos SVG inline e 156 externos verificados offline, 2 legendas BPMN corrigidas, 73 imagens alteradas na primeira matriz revistas.",
+              "Deploy 47921259849 e pacote 16103673579 confirmados, 165 arquivos idênticos ao testado; regressões de conteúdo aprovadas.",
+              "Smoke-mobile e smoke-adaptive finais (47922751752) concluídos com sucesso."
             ],
-            "pending": [
-              "Confirmar matriz 47921195350 do conteúdo final e nova matriz de captura isolada da revisão b7e8e7927784c43f97d1f5ef5e1b6e17c598740d; conferir PNGs atualizados e registrar evidência final; não alegar certificação WCAG ou teste físico."
+            "pending": [],
+            "remaining_scope": [
+              "Não foi realizada inspeção humana exaustiva de todas as 2.274 imagens em escala nativa, nem teste em aparelho físico ou com leitor de tela; não se alega certificação WCAG integral."
             ],
-            "next_action": "Consultar CI final, validar manifesto por SHA e capturas; documentar pendências apenas se efetivas."
+            "next_action": "Nenhuma pendência técnica concreta desta rodada; somente novos requisitos ou regressões comprovadas. Preservar limites de evidência.",
+            "registry_reconciled_at": "2026-12-08T00:06:42.218Z",
+            "registry_execution_id": "visual-reconcile-20261208-0006-b41e",
+            "latest_verified_deploy": 47924452044
           },
           "commits": [
-            "fa83fbf3be7d1b38c419dcea4014e32c9f4ace73",
-            "459c91339ccb49df89a6fed6969538fb766ff7a4",
-            "b7e8e7927784c43f97d1f5ef5e1b6e17c598740d"
+            "4899a2aaddc72462cd26b85b092f3126bd9804d2"
           ],
           "verified": [
-            "Matriz final 47922751639 consolidada com sucesso; 180 URLs × 6, 6203 verificações, 2274 PNGs íntegros, 1192 recortes isolados, zero overflow e zero violação axe.",
-            "549 nós originais tratados individualmente; 545 aprovados antes de quatro correções; 7 seletores novos/alterados retestados e aprovados; 547 inconclusões automáticas finais preservadas sem desativar a regra.",
-            "444 estados de simuladores, 1006 textos SVG inline e 156 externos verificados offline, 2 legendas BPMN corrigidas, 73 imagens alteradas na primeira matriz revistas.",
-            "Deploy 47921259849 e pacote 16103673579 confirmados, 165 arquivos idênticos ao testado; regressões de conteúdo aprovadas.",
-            "Smoke-mobile e smoke-adaptive finais (47922751752) concluídos com sucesso."
+            "Matriz intermediária 47968698235 concluída com sucesso (SHA c5ff2c4).",
+            "Correções de rastreabilidade, testes de anulação e tipografia integradas em main com CAS e fencing; teste Playwright real incluído no commit subsequente."
           ],
-          "pending": [],
-          "remaining_scope": [
-            "Não foi realizada inspeção humana exaustiva de todas as 2.274 imagens em escala nativa, nem teste em aparelho físico ou com leitor de tela; não se alega certificação WCAG integral."
+          "pending": [
+            "Validar matriz e navegação da revisão final; verificar fixture de requisições reais e invalidação.",
+            "Comparar PNGs com base aprovada, inspecionar novos/alterados e os 547 nós inconclusivos; verificar estados, foco, teclado e deploy correspondente.",
+            "Coordenar remoção/substituição de ti-bigo-08 na trilha IMA com dono dos materiais, se continuar pertinente; não invadir reserva."
           ],
-          "next_action": "Nenhuma pendência técnica concreta desta rodada; somente novos requisitos ou regressões comprovadas. Preservar limites de evidência.",
-          "registry_reconciled_at": "2026-12-08T00:06:42.218Z",
-          "registry_execution_id": "visual-reconcile-20261208-0006-b41e",
-          "latest_verified_deploy": 47924452044
+          "next_action": "Consultar CI do HEAD deste checkpoint, corrigir falhas reais sob novas reservas, atualizar evidências e somente encerrar issue #2 após critérios completos.",
+          "ci_reconciliacao_20261208": {
+            "execution_id": "mel-reconcile-20261208-1743-f62c",
+            "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+            "historical_runs": [
+              {
+                "commit_prefix": "4899a2a",
+                "success": [
+                  47972525471,
+                  47972525426
+                ],
+                "failure": [
+                  47972525409,
+                  47972525406
+                ],
+                "cancelled": []
+              }
+            ],
+            "current_global": {
+              "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+              "success": [
+                48110984417,
+                48110984301,
+                48110738578,
+                48110499061,
+                48110499432,
+                48110499148,
+                48110499300,
+                48110982795
+              ],
+              "latest_geradores": 48122265384,
+              "latest_backup": 48122265495,
+              "latest_pages": 48122264975,
+              "latest_published_workflow": 48122265449
+            },
+            "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+          }
         },
-        "commits": [
-          "4899a2aaddc72462cd26b85b092f3126bd9804d2"
-        ],
         "verified": [
-          "Matriz intermediária 47968698235 concluída com sucesso (SHA c5ff2c4).",
-          "Correções de rastreabilidade, testes de anulação e tipografia integradas em main com CAS e fencing; teste Playwright real incluído no commit subsequente."
+          "Corrigida contradição documental: issue #2 efetivamente aberta, cabeçalho não deve anunciar encerramento nem aceite visual vigente.",
+          "Matriz 48125372320 (seis larguras e consolidação) e navegação 48125372462 aprovadas; deploy 48127238013 do lote 17–21 aprovado."
         ],
         "pending": [
-          "Validar matriz e navegação da revisão final; verificar fixture de requisições reais e invalidação.",
-          "Comparar PNGs com base aprovada, inspecionar novos/alterados e os 547 nós inconclusivos; verificar estados, foco, teclado e deploy correspondente.",
-          "Coordenar remoção/substituição de ti-bigo-08 na trilha IMA com dono dos materiais, se continuar pertinente; não invadir reserva."
+          "Centralizar perfil POCO F8 Pro, mantendo regressão nas seis larguras; inspecionar capturas e inconclusões axe individualmente conforme fila. Verificar matriz e navegação do lote 17–21."
         ],
-        "next_action": "Consultar CI do HEAD deste checkpoint, corrigir falhas reais sob novas reservas, atualizar evidências e somente encerrar issue #2 após critérios completos.",
-        "ci_reconciliacao_20261208": {
-          "execution_id": "mel-reconcile-20261208-1743-f62c",
-          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
-          "historical_runs": [
-            {
-              "commit_prefix": "4899a2a",
-              "success": [
-                47972525471,
-                47972525426
-              ],
-              "failure": [
-                47972525409,
-                47972525406
-              ],
-              "cancelled": []
-            }
-          ],
-          "current_global": {
-            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
-            "success": [
-              48110984417,
-              48110984301,
-              48110738578,
-              48110499061,
-              48110499432,
-              48110499148,
-              48110499300,
-              48110982795
-            ],
-            "latest_geradores": 48122265384,
-            "latest_backup": 48122265495,
-            "latest_pages": 48122264975,
-            "latest_published_workflow": 48122265449
-          },
-          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
-        }
+        "next_action": "Retomar MEL-MOBILE; não declarar aceite visual por sucesso automatizado."
       },
       "legislacao-casan": {
         "execution_id": "audit-20261208-0017-casan-6b12",
@@ -20291,7 +20287,8 @@
         ],
         "verified": [
           "12 arquivos alterados: apenas descrições de cinco fontes JSON, cinco HTMLs, cinco cartões e cinco exceções removidas. 20 IDs Lido preservados; conteúdo, quizzes, pesos e contadores intactos.",
-          "Aulas 12–16: matriz de seis larguras e consolidação 48125372320 e navegação 48125372462 aprovadas; os outros testes e publicação já comprovados no checkpoint anterior. Aceite técnico editorial desse lote completo, não inspeção visual individual."
+          "Aulas 12–16: matriz de seis larguras e consolidação 48125372320 e navegação 48125372462 aprovadas; os outros testes e publicação já comprovados no checkpoint anterior. Aceite técnico editorial desse lote completo, não inspeção visual individual.",
+          "Lote 17–21: gerador e --check 48127240069, backup 48127240035 e deploy Pages do próprio commit 48127238013 aprovados; build/deploy/report-build-status confirmados. Demais runs: [{\"id\":48127240333,\"name\":\"Validar navegação e leitura mobile\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240075,\"name\":\"Aceite funcional integral dos questionários\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240047,\"name\":\"Verificar código no site publicado\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240001,\"name\":\"Auditoria mobile - conteudo completo sem rolagem lateral\",\"status\":\"in_progress\",\"conclusion\":null}]"
         ],
         "tests": [
           {
@@ -20333,8 +20330,8 @@
           {
             "id": 48127238013,
             "name": "pages build and deployment",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
         "previous_reconciled_runs": [
@@ -20359,10 +20356,10 @@
           "pending_review": 27
         },
         "pending": [
-          "Reconciliar runs do lote 17–21, verificando passos, deploy equivalente e comparação no Pages; inspeção visual individual pela MEL-MOBILE.",
-          "Continuar aulas 22–26, depois demais diárias e microaulas, legados, modelos e geradores; não reimplementar 01–21."
+          "Reconciliar somente runs não aprovados do lote 17–21; confirmar comparação no site publicado. Inspeção visual individual permanece em MEL-MOBILE.",
+          "Continuar aulas 22–26 e demais materiais conforme fila."
         ],
-        "next_action": "Conferir os runs 48127240333, 48127240075, 48127240069, 48127240047, 48127240035, 48127240001, 48127238013; se aprovados, aceitar lote técnico sem repetir; selecionar aulas 22–26 em rodada seguinte."
+        "next_action": "Conferir runs 48127240333, 48127240075, 48127240047, 48127240001; corrigir falhas concretas e aceitar escopo comprovado. Continuar aulas 22–26 sem repetir 01–21."
       },
       "global:editorial-automation": {
         "execution_id": "mel-auto-20261208-1805-c67e",
