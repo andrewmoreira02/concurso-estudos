@@ -676,3 +676,9 @@ As aulas 01–05 conservam suas auditorias anteriores (contador 1), mas entram e
 - CI passa a conferir todos os vínculos da matriz, regressões dos dez grupos e categorias de todas as aulas diárias. Aceite estrutural não certifica cobertura pedagógica. Contadores e progresso privado preservados. Confirmar CI e publicação antes de encerrar #5/#6.
 
 - O teste inicial revelou duas aulas multidisciplinares. Filtros passam a usar categorias múltiplas explícitas; cada subseção mista alimenta exclusivamente a disciplina do grupo curricular no painel adaptativo. Inventário/recomendação de questões diárias ignora anuladas ainda não vistas. Novo teste de navegador verifica crédito por disciplina e filtros, sem dados pessoais.
+
+
+## 07/12/2026 — Verificação oficial CASAN com fonte alternativa
+- Portal institucional da CASAN confirma que o edital 003/2026 (nível superior) corresponde a /concursos/711. A página específica da AOCP apresentou apenas o menu no acesso web; a listagem oficial [Concursos em andamento](https://www.institutoaocp.org.br/concursos/status/em-andamento) confirma anúncio de divulgação do gabarito preliminar e caderno. Não é conferência do conteúdo do caderno, de gabarito definitivo ou de desempenho individual.
+- Monitor somente leitura passa a consultar essa listagem caso a fonte específica seja inconclusiva. O reconhecimento fica restrito ao cartão CASAN 003/2026 de nível superior e não aceita avisos de outros concursos ou estados conflitantes. Fixtures distinguem anúncio preliminar, pós-recursos e resposta inconclusiva. Nenhum dado de edital ou privado foi alterado.
+- FURB consultada em 07/12: edital 04/11, errata 01 de 12/11; nenhuma nova errata localizada. A consulta não substitui a conferência dos PDFs.

@@ -11,14 +11,52 @@ function inspect(source,html){
  const candidates=[...new Set([...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>clean(m[1])).filter(t=>/edital|errata|retifica|gabarito|cronograma/.test(t)&&t.length<350))];
  return {exam:source.exam,status:unknown.length?'possivel_alteracao':'consulta_ok_revisao_humana',errata,unknown,candidates,reason:'Comparar publicações e documentos oficiais; sem atualização automática.'};
 }
+// A listagem reúne vários concursos: reconhecer somente o cartão inequívoco do edital superior CASAN.
+function inspectCasanStatus(html){
+ const text=clean(html);
+ const prefix=/casan\s*[-–—]\s*companhia catarinense de aguas e saneamento\s*[-–—]\s*sc\s+concurso publico\s+n\s*[.º°o]*\s*003\/2026\s*[-–—]\s*cargos de nivel superior\s*[-–—]\s*/g;
+ const candidates=[];
+ for(const m of text.matchAll(prefix)){
+  const rest=text.slice(m.index+m[0].length,m.index+m[0].length+230);
+  const preliminary=rest.match(/^(?:divulgados?|publicados?)\s+o gabarito preliminar e o caderno de questoes(?: da prova objetiva)?/);
+  const definitive=rest.match(/^(?:divulgados?|publicados?)\s+(?:o\s+)?gabarito (?:definitivo|pos[-\s]recursos)(?: da prova objetiva)?/);
+  if(definitive)candidates.push({status:'publicacao_pos_recursos_anunciada',excerpt:definitive[0]});
+  else if(preliminary)candidates.push({status:'publicacao_preliminar_anunciada',excerpt:preliminary[0]});
+ }
+ if(!candidates.length)return {status:'inconclusivo',reason:'Listagem sem aviso inequivocamente associado ao edital CASAN 003/2026; não inferir ausência de publicação.'};
+ const unique=[...new Set(candidates.map(x=>x.status))];
+ if(unique.length!==1)return {status:'inconclusivo',reason:'Avisos conflitantes na listagem CASAN; conferir diretamente.'};
+ return {...candidates[0],reason:'Aviso oficial de publicação; não verifica conteúdo, versão do documento, respostas ou desempenho.'};
+}
+async function fetchHtml(url){
+ const r=await fetch(url,{signal:AbortSignal.timeout(15000),headers:{'user-agent':'ConcursoEstudos/1.0 (consulta de publicações oficiais)'}});
+ if(!r.ok)throw Error('HTTP '+r.status);return r.text();
+}
+async function inspectSource(source){
+ let primary;
+ try{primary={...inspect(source,await fetchHtml(source.url)),url:source.url};}
+ catch(e){primary={exam:source.exam,url:source.url,status:'inconclusivo',reason:String(e.message)};}
+ if(primary.status!=='inconclusivo'||!source.status_fallback||source.exam!=='casan')return primary;
+ let fallback;
+ try{fallback={...inspectCasanStatus(await fetchHtml(source.status_fallback)),url:source.status_fallback};}
+ catch(e){fallback={status:'inconclusivo',url:source.status_fallback,reason:String(e.message)};}
+ return {...primary,primary_status:primary.status,status:fallback.status,fallback,reason:fallback.reason};
+}
 if(process.argv.includes('--test')){
  const f={exam:'x',contest_marker:'Concurso Sintético',document_markers:['Edital','Errata n.º 01'],expected_errata:[1]};
  assert.equal(inspect(f,'<h1>Concurso Sintético</h1><a>Edital</a><a>Errata n.º 01</a>').status,'consulta_ok_revisao_humana');
  assert.equal(inspect(f,'Concurso Sintético Edital Errata n.º 01 Errata n.º 02').status,'possivel_alteracao');
  assert.equal(inspect(f,'Concurso Sintético Edital com errata 04/11/2026 Errata n.º 01 12/11/2026').status,'consulta_ok_revisao_humana');
  assert.equal(inspect(f,'Página indisponível').status,'inconclusivo');
- console.log('Monitor de fontes: detecção de retificação e resposta inconclusiva aprovadas.');
+ const superior='CASAN - COMPANHIA CATARINENSE DE ÁGUAS E SANEAMENTO - SC Concurso Público Nº 003/2026 - Cargos de Nível Superior - ';
+ const tecnico='CASAN - COMPANHIA CATARINENSE DE ÁGUAS E SANEAMENTO - SC Concurso Público Nº 002/2026 - Cargos de Nível Técnico - ';
+ assert.equal(inspectCasanStatus(superior+'Divulgados o Gabarito Preliminar e o Caderno de Questões da Prova Objetiva.').status,'publicacao_preliminar_anunciada');
+ assert.equal(inspectCasanStatus(superior+'Publicado o Gabarito Definitivo da Prova Objetiva.').status,'publicacao_pos_recursos_anunciada');
+ assert.equal(inspectCasanStatus(tecnico+'Publicado o Gabarito Definitivo. '+superior+'Breve publicação.').status,'inconclusivo');
+ assert.equal(inspectCasanStatus(superior+'Em análise. TJ/PA - Publicado o Gabarito Definitivo.').status,'inconclusivo');
+ assert.equal(inspectCasanStatus(superior+'Publicado o Gabarito Definitivo. '+superior+'Divulgados o Gabarito Preliminar e o Caderno de Questões.').status,'inconclusivo');
+ console.log('Monitor de fontes: retificações, aviso CASAN superior, isolamento entre concursos e resposta inconclusiva aprovados.');
 }else{
- const rows=await Promise.all(manifest.sources.map(async s=>{try{const r=await fetch(s.url,{signal:AbortSignal.timeout(15000),headers:{'user-agent':'ConcursoEstudos/1.0 (consulta de publicações oficiais)'}});if(!r.ok)throw Error('HTTP '+r.status);return {...inspect(s,await r.text()),url:s.url};}catch(e){return {exam:s.exam,url:s.url,status:'inconclusivo',reason:String(e.message)};}}));
+ const rows=await Promise.all(manifest.sources.map(inspectSource));
  const result={checked_at:new Date().toISOString(),sources:rows};console.log(JSON.stringify(result,null,2));mkdirSync('artifacts/fontes-oficiais',{recursive:true});writeFileSync('artifacts/fontes-oficiais/consulta.json',JSON.stringify(result,null,2));
 }

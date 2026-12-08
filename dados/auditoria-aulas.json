@@ -6878,7 +6878,14 @@
     "url": "https://concursos.furb.br/informacoes/584",
     "latest_errata": "01 — 12/11/2026",
     "new_errata_found": false,
-    "source": "https://concursos.furb.br/informacoes/584"
+    "source": "https://concursos.furb.br/informacoes/584",
+    "casan_publication": {
+      "date": "2026-12-07",
+      "status": "publicacao_preliminar_anunciada",
+      "url": "https://www.institutoaocp.org.br/concursos/status/em-andamento",
+      "primary_url": "https://www.institutoaocp.org.br/concursos/711",
+      "limit": "Listagem pública oficial informa divulgação; documentos originais e gabarito definitivo não conferidos."
+    }
   },
   "coverage": {
     "status": "parcial",
@@ -7426,12 +7433,6 @@
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "reserved_at": "2026-12-07T19:32:00Z",
         "expires_at": "2026-12-07T21:32:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-functional-sources-20261207-d83a",
-        "reserved_at": "2026-12-08T00:13:48.241Z",
-        "expires_at": "2026-12-08T02:13:48.241Z",
         "status": "reserved"
       }
     },
@@ -10915,6 +10916,15 @@
             ]
           ]
         ]
+      },
+      "global:official-monitor-fallback": {
+        "execution_id": "audit-functional-sources-20261207-d83a",
+        "at": "2026-12-08T00:14:35.678Z",
+        "status": "implementado_aguardando_ci",
+        "pending": [
+          "Confirmar teste e consulta real do monitor alternativo; distinguir falha HTTP de ausência de publicação."
+        ],
+        "next_action": "Registrar resultados do CI e manter confirmação documental separada."
       }
     },
     "completed": {

@@ -23,7 +23,15 @@
         "Gabarito"
       ],
       "expected_errata": null,
-      "note": "Portal retornou apenas estrutura institucional na consulta de 07/12; não declarar ausência de publicações."
+      "note": "A página específica pode retornar HTTP 403 ou apenas menu institucional. Consultar listagem oficial em andamento de forma restrita ao edital 003/2026; registrar estado inconclusivo se ela também falhar.",
+      "status_fallback": "https://www.institutoaocp.org.br/concursos/status/em-andamento",
+      "institution_url": "https://www.casan.com.br/menu-conteudo/index/url/concurso-publico",
+      "manual_evidence": {
+        "date": "2026-12-07",
+        "status": "publicacao_preliminar_anunciada",
+        "source": "https://www.institutoaocp.org.br/concursos/status/em-andamento",
+        "limit": "Listagem oficial do edital 003/2026 de nível superior confirma divulgação do gabarito preliminar e caderno; não confirma conteúdo, gabarito definitivo nem desempenho individual."
+      }
     }
   ]
 }
