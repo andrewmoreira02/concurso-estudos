@@ -123,6 +123,10 @@
                 {
                   "term": "Espaço auxiliar",
                   "text": "Busca binária iterativa usa O(1); recursiva usual usa O(log n) de pilha. Ordenar antes de uma única busca pode custar mais que varrer."
+                },
+                {
+                  "term": "Limite ajustado versus limite superior frouxo",
+                  "text": "Para n≥2, log₂(n)≤n≤n². Uma função de custo Θ(log n) também pertence a O(n) e O(n²); esses limites superiores são verdadeiros, porém menos informativos. Se a pergunta exigir a ordem de crescimento, procure o limite ajustado Θ ou o menor limite superior entre as opções."
                 }
               ]
             },
@@ -346,7 +350,7 @@
             {
               "type": "text",
               "paragraphs": [
-                "Recursão ocorre quando uma função resolve o problema chamando a si mesma para uma instância menor. Precisa de um caso-base que interrompa as chamadas e um passo que se aproxime dele. Uma solução iterativa usa laços e estado explícito.",
+                "Recursão pode ser direta (uma função chama a si mesma) ou indireta (funções se chamam por um ciclo). Para garantir término em um algoritmo recursivo, é necessário um caso-base alcançável e uma medida bem fundada que diminua a cada passo recursivo, como um inteiro não negativo. Uma solução iterativa usa laços e estado explícito.",
                 "Recursão pode simplificar árvores e divisão e conquista, mas usa a pilha de chamadas do programa; entradas profundas podem provocar estouro de pilha. O número de chamadas pode crescer mais rapidamente do que o necessário em uma implementação ingênua."
               ]
             },
@@ -367,7 +371,7 @@
             },
             {
               "type": "warning",
-              "text": "Esquecer o caso-base ou não diminuir o problema pode provocar recursão infinita."
+              "text": "Esquecer um caso-base alcançável ou não progredir até ele pode impedir o término lógico; em ambientes com pilha limitada, a execução costuma falhar por estouro de pilha."
             },
             {
               "type": "example",

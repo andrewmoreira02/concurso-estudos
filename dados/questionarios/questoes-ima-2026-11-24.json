@@ -31,7 +31,7 @@
     {
       "id": "ima-alg-1-1-q2",
       "kind": "autoral",
-      "prompt": "Em um vetor ordenado de 1.024 elementos, a busca binária divide a área candidata pela metade a cada comparação. Qual é a ordem de crescimento?",
+      "prompt": "Em um vetor ordenado de 1.024 elementos, a busca binária clássica divide aproximadamente pela metade a área candidata a cada sondagem. Generalizando para n elementos, qual é o limite superior assintótico mais ajustado dentre as alternativas para o pior caso?",
       "options": {
         "a": "O(n²)",
         "b": "O(1)",
@@ -39,11 +39,11 @@
         "d": "O(n)"
       },
       "correct": "c",
-      "explanation": "A cada passo, a busca binária elimina aproximadamente metade dos candidatos; sua complexidade é logarítmica. Para 1.024 elementos, a implementação clássica pode sondar 11 posições, não necessariamente 10; Big-O não é contagem exata.",
+      "explanation": "O pior caso tem Θ(log n) sondagens. O(log n) é o limite superior mais ajustado entre as alternativas. O(n) e O(n²) também são limites superiores, mas frouxos. Em 1.024 elementos, a implementação clássica pode sondar 11 posições; Big-O não é contagem exata.",
       "distractors": {
-        "a": "Não há comparação de todos os pares.",
-        "b": "O custo aumenta com n.",
-        "d": "O intervalo é dividido, não reduzido de um em um."
+        "a": "O(n²) é um limite superior frouxo; não descreve a taxa ajustada de crescimento.",
+        "b": "O(1) não limita o pior caso quando n cresce; uma sondagem é possível no melhor caso.",
+        "d": "O(n) é um limite superior frouxo; o algoritmo reduz o intervalo geometricamente."
       },
       "section_ids": [
         "d24-1-1"
@@ -61,7 +61,7 @@
         "d": "Composição ou associação, conforme ciclo de vida"
       },
       "correct": "d",
-      "explanation": "Pedido tem uma referência a Pagamento, não é um Pagamento. O vínculo é de uso ou composição, conforme posse do ciclo de vida.",
+      "explanation": "O atributo representa um vínculo estrutural de Pedido com Pagamento, portanto associação. Pode ser especificamente composição se o modelo estabelecer relação todo-parte forte, com propriedade exclusiva da parte enquanto vinculada e destruição com o todo. A referência, por si só, não prova composição.",
       "distractors": {
         "a": "Sobrescrita é redefinição de método.",
         "b": "Generalização é relação é-um.",
