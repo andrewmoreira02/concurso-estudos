@@ -106,7 +106,7 @@ const ledger=JSON.parse(read('dados/auditoria-aulas.json'));assert.equal(ledger.
  assert(!/href=["'][^"']*questoes-[^"']*-casan\.html/i.test(read('aulas/rlm.html')),'Atalho CASAN retornou ao RLM');
  if(process.argv.includes('--published')){
   const root='https://andrewmoreira02.github.io/concurso-estudos/';
-  const paths=[...sharedPractice.flatMap(pair=>pair.map(file=>'aulas/'+file)),'aulas/rlm.html'];
+  const paths=[...sharedPractice.flatMap(pair=>pair.map(file=>'aulas/'+file)),'aulas/rlm.html',...['2026-12-08','2026-12-19','2026-12-30'].flatMap(date=>['aulas/ima-'+date+'.html','aulas/questoes-ima-'+date+'.html']),'dados/concursos.json','aulas.html','planejamento.html'];
   let failures=[];
   for(let attempt=0;attempt<12;attempt++){
    failures=(await Promise.all(paths.map(async path=>{
@@ -122,6 +122,28 @@ const ledger=JSON.parse(read('dados/auditoria-aulas.json'));assert.equal(ledger.
    if(attempt<11)await new Promise(r=>setTimeout(r,10000));
   }
   assert.equal(failures.length,0,'Atalhos publicados divergentes: '+failures.join('; '));
-  console.log('Atalhos públicos IMA verificados byte a byte: '+paths.length+' arquivos.');
+  console.log('Atalhos e complementos públicos IMA verificados byte a byte: '+paths.length+' arquivos.');
  }
  console.log('SUCESSO: cinco materiais compartilhados com prática complementar exclusiva IMA, RLM sem atalhos CASAN.');
+
+// Curadoria editorial: 38 decisões, gabaritos próprios e cinco complementos IMA rastreáveis.
+const curadoria=read('docs/CURADORIA_CASAN_IMA.md').split('## Decisão individual dos 38 itens')[1];
+assert(curadoria,'Decisão final de curadoria ausente');
+const decisions=[...curadoria.matchAll(/^\| ([a-z0-9-]+) \| ([a-e]) \| (?:Substituir[^|]*|Somente legado|Complemento IMA) \|/gm)];
+const historic=[...ao.questions,...extra.questions];
+assert.equal(decisions.length,38);assert.equal(new Set(decisions.map(x=>x[1])).size,38);
+for(const q of historic)assert(decisions.some(x=>x[1]===q.id&&x[2]===q.correct),'Decisão/gabarito próprio ausente: '+q.id);
+for(const [lesson,quizId,questionId,section] of [
+ ['ima-2026-12-08','questoes-ima-2026-12-08','ima-d08-ti-guiding-principles-v1','d08-1-2'],
+ ['ima-2026-12-19','questoes-ima-2026-12-19','ima-d18-ti-html-table-v1','d18-1-1'],
+ ['ima-2026-12-30','questoes-ima-2026-12-30','ima-d26-lgpd-protecao-vida-v1','d26-2-1'],
+ ['portugues','questoes-complementar-portugues','ima-comp-pt-33-v1','pt19-4-3'],
+ ['algoritmos-oo','questoes-complementar-algoritmos-oo','ima-comp-alg-19-v1','alg-1-1']
+]){
+ const quiz=JSON.parse(read('dados/questionarios/'+quizId+'.json'));
+ const q=quiz.questions.find(q=>q.id===questionId),l=activeCfg.adaptive_study.lessons.find(x=>x.id===lesson);
+ assert(q&&q.kind==='autoral'&&q.annulled!==true&&quiz.exam==='ima'&&q.section_ids.includes(section), 'Complemento inválido: '+questionId);
+ assert(l.question_ids.includes(questionId)&&read(l.url).includes('id="'+section+'"')&&read(l.question_href).includes('data-ce-question="'+questionId+'"'),'Vínculo ausente: '+questionId);
+ assert(curadoria.includes(questionId),'Complemento sem decisão: '+questionId);
+}
+console.log('SUCESSO: 38 decisões históricas e cinco complementos IMA conferidos, sem importar resultados.');
