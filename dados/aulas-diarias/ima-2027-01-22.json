@@ -38,7 +38,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "Na divisão inversa, não distribua usando os fatores originais. Inverta os fatores positivos e normalize os novos pesos; a soma deve ser o total."
             },
             {
               "type": "concept",
@@ -85,7 +85,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "Compare cada grandeza com a incógnita mantendo as demais constantes. Mais trabalhadores reduzem o tempo apenas para o mesmo trabalho e produtividade."
             },
             {
               "type": "table",
@@ -147,7 +147,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "Aumentar e depois reduzir o mesmo percentual não desfaz a variação. Use fatores multiplicativos e a base inicial não nula para variação relativa."
             },
             {
               "type": "concept",
@@ -155,6 +155,16 @@
               "paragraphs": [
                 "Aumentar 20% e reduzir 20% não volta à base: 1,20×0,80=0,96; queda de 4%. Após desconto de 15%, o preço final representa 85% do inicial; para voltar à base, divida por 0,85, e não some 15% do final. Pontos percentuais são diferença absoluta de percentuais; variação relativa divide pela taxa inicial."
               ]
+            },
+            {
+              "type": "example",
+              "situation": "Um valor de 400 aumenta 25% e depois diminui 20%. Qual é a variação líquida?",
+              "steps": [
+                "400×1,25=500.",
+                "500×0,80=400.",
+                "Variação relativa (400−400)/400=0."
+              ],
+              "conclusion": "Os fatores 1,25 e 0,80 são inversos multiplicativos; percentuais diferentes podem restaurar a base."
             }
           ]
         },
@@ -184,7 +194,7 @@
             },
             {
               "type": "warning",
-              "text": "Confira base, unidades, hipóteses e operações; não aplique fórmulas sem identificar o problema."
+              "text": "Interseções duplas incluem a tripla, salvo indicação de exatamente dois. Não conte a região comum duas vezes."
             },
             {
               "type": "diagram",
@@ -201,6 +211,16 @@
               "paragraphs": [
                 "|A∪B∪C|=|A|+|B|+|C|−|A∩B|−|A∩C|−|B∩C|+|A∩B∩C|. As interseções duplas incluem a tripla, por isso a adição final. Se o enunciado disser exclusivamente dois, não aplique os mesmos números sem reconstruir as regiões."
               ]
+            },
+            {
+              "type": "example",
+              "situation": "Em um universo de 50 pessoas, |A|=20, |B|=18, |C|=15, as interseções duplas são 8, 6 e 5, e a tripla vale 2.",
+              "steps": [
+                "Some os conjuntos: 20+18+15=53.",
+                "Subtraia as interseções duplas: 53−8−6−5=34.",
+                "Reponha a tripla: 34+2=36; fora da união: 50−36=14."
+              ],
+              "conclusion": "36 pertencem a pelo menos um conjunto; 14 não pertencem a nenhum."
             }
           ]
         }
