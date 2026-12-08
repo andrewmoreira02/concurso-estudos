@@ -86,6 +86,13 @@
                 "HTTP/1.1 usa mensagens com cabeçalhos em texto e conexões persistentes; HTTP/2 usa frames binários, multiplexação e HPACK; HTTP/3 usa QUIC, QPACK e TLS 1.3 integrado. A perda de pacote TCP pode atrasar fluxos multiplexados de HTTP/2; em QUIC, a entrega ordenada é por fluxo, embora congestionamento continue compartilhado.",
                 "TLS autentica tipicamente o servidor e protege confidencialidade e integridade. O cliente verifica cadeia, nome, prazo e políticas; não aceite certificado incompatível apenas porque a conexão está cifrada. SSLv2/v3 e TLS 1.0/1.1 são obsoletos; escolha configurações atuais conforme protocolo e política."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "SSL legado e TLS atual",
+              "paragraphs": [
+                "SSL 3.0 não deve ser utilizado (RFC 7568); TLS 1.0 e 1.1 foram formalmente descontinuados pela RFC 8996. A validação do certificado é independente da escolha de versões e parâmetros criptográficos seguros."
+              ]
             }
           ]
         },
@@ -420,7 +427,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 15 itens",
+      "label": "Questionário diário — 16 itens",
       "href": "questoes-ima-2026-12-16.html"
     }
   ]

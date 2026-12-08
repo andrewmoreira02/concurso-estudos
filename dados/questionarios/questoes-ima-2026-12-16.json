@@ -334,6 +334,30 @@
         "c": "Filtros de captura e exibição diferem.",
         "d": "Criptografia impede leitura sem material e condições apropriados."
       }
+    },
+    {
+      "id": "ima-d15-ti-ssl-legacy-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d15-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um serviço HTTPS antigo aceita SSL 3.0; a equipe propõe mantê-lo porque o certificado ainda é válido. Qual decisão é tecnicamente adequada?",
+      "options": {
+        "a": "Manter SSL 3.0, pois certificado válido torna o protocolo seguro.",
+        "b": "Desabilitar SSL 3.0 e protocolos obsoletos; utilizar versões TLS atuais permitidas pela política, validando cadeia, nome e validade do certificado.",
+        "c": "Usar HTTP sem TLS, pois evita problemas de certificados.",
+        "d": "Ignorar nome do certificado quando a sessão for cifrada.",
+        "e": "Considerar SSL 3.0 uma versão de TLS 1.3."
+      },
+      "correct": "b",
+      "explanation": "SSL 3.0 é obsoleto e proibido pela RFC 7568; certificado válido não corrige fraquezas do protocolo. TLS atual deve ser configurado e a identidade do servidor validada.",
+      "distractors": {
+        "a": "Validade do certificado não elimina vulnerabilidades de SSL 3.0.",
+        "c": "HTTP sem proteção perde garantias de TLS.",
+        "d": "Cifragem sem validação de identidade não autentica o servidor pretendido.",
+        "e": "SSL 3.0 antecede TLS e não equivale a TLS 1.3."
+      }
     }
   ]
 }
