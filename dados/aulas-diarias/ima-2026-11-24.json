@@ -1622,16 +1622,28 @@
               "steps": [
                 {
                   "line": 15,
-                  "title": "Criar pedido especial",
-                  "state": "pedido: tipo declarado Pedido\ntipo real: PedidoEspecial",
-                  "explanation": "O subtipo herda operações de Pedido.",
-                  "tip": "Uma referência do tipo-base pode apontar para uma instância de subtipo."
+                  "title": "Iniciar construção do objeto",
+                  "state": "PedidoEspecial: construção iniciada\npedido: referência ainda não atribuída",
+                  "explanation": "A expressão new inicia a construção do subtipo e a inicialização da parte herdada de Pedido.",
+                  "tip": "O lado direito da atribuição precisa terminar antes de a referência ser armazenada."
                 },
                 {
                   "line": 3,
-                  "title": "Criar parte",
-                  "state": "item: novo Item\npreco = 10",
-                  "explanation": "Pedido cria uma parte própria e mantém referência privada final. O modelo expressa composição; final por si só não prova ciclo de vida UML.",
+                  "title": "Criar parte própria",
+                  "state": "new Item(): construção iniciada",
+                  "explanation": "Durante a inicialização do objeto Pedido, o campo item solicita uma nova instância."
+                },
+                {
+                  "line": 10,
+                  "title": "Inicializar preço da parte",
+                  "state": "preco = 10",
+                  "explanation": "O inicializador de instância de Item define o preço antes do retorno de new Item()."
+                },
+                {
+                  "line": 3,
+                  "title": "Associar a parte ao todo",
+                  "state": "item: referência ao Item criado\npreco = 10",
+                  "explanation": "Pedido armazena a referência privada final para a parte.",
                   "tip": "Composição modela todo-parte; final impede reatribuir a referência, não torna o objeto imutável."
                 },
                 {
@@ -1641,10 +1653,23 @@
                   "explanation": "O campo privado impede alteração direta por consumidores externos."
                 },
                 {
+                  "line": 15,
+                  "title": "Atribuir referência construída",
+                  "state": "pedido: tipo declarado Pedido\ntipo real: PedidoEspecial\nquantidade = 0",
+                  "explanation": "Com a construção concluída, a variável recebe a referência ao subtipo.",
+                  "tip": "Uma referência do tipo-base pode apontar para uma instância de subtipo."
+                },
+                {
                   "line": 16,
-                  "title": "Solicitar adição",
-                  "state": "valor = 3",
-                  "explanation": "O consumidor chama uma operação controlada."
+                  "title": "Chamar adição",
+                  "state": "pedido.adicionar(3)\nquantidade = 0",
+                  "explanation": "O consumidor solicita a operação sem acessar diretamente o campo privado."
+                },
+                {
+                  "line": 5,
+                  "title": "Receber argumento no método",
+                  "state": "valor = 3\nquantidade = 0",
+                  "explanation": "O parâmetro valor recebe o argumento desta chamada."
                 },
                 {
                   "line": 6,
@@ -1655,9 +1680,15 @@
                 },
                 {
                   "line": 17,
-                  "title": "Tentar valor inválido",
+                  "title": "Chamar com valor inválido",
+                  "state": "pedido.adicionar(-1)\nquantidade = 3",
+                  "explanation": "Uma nova chamada fornece um argumento que deve ser validado."
+                },
+                {
+                  "line": 5,
+                  "title": "Receber argumento inválido",
                   "state": "valor = -1\nquantidade = 3",
-                  "explanation": "A entrada inválida não muda o estado."
+                  "explanation": "O método recebe o argumento antes de testar a condição."
                 },
                 {
                   "line": 6,
@@ -1675,9 +1706,9 @@
                 },
                 {
                   "line": 12,
-                  "title": "Calcular total especial",
-                  "state": "super.total() - 2",
-                  "explanation": "O subtipo reaproveita a operação do tipo-base."
+                  "title": "Chamar implementação da superclasse",
+                  "state": "super.total()",
+                  "explanation": "A expressão invoca a implementação de Pedido sobre o mesmo objeto, antes de subtrair dois."
                 },
                 {
                   "line": 8,
@@ -1849,7 +1880,7 @@
                   "line": 23,
                   "title": "Chamar identificarTipo",
                   "state": "assinatura: identificarTipo(Object)\nargumento estático: Object",
-                  "explanation": "A assinatura é selecionada em compilação.",
+                  "explanation": "A compilação já selecionou identificarTipo(Object) pelo tipo estático. Nesta etapa de execução, a chamada usa essa assinatura.",
                   "tip": "Sobrecarga seleciona assinatura pelos tipos conhecidos em compilação."
                 },
                 {
@@ -2173,10 +2204,10 @@
               "steps": [
                 {
                   "line": 6,
-                  "title": "Definir contrato do exemplo",
-                  "state": "sacar(10) deve devolver 10",
-                  "explanation": "Contrato simplificado: saque de valor positivo retorna o valor.",
-                  "tip": "LSP exige preservar as garantias comportamentais assumidas pelo cliente."
+                  "title": "Chamar cliente com a conta-base",
+                  "state": "Conta criada\nusar_conta(Conta())",
+                  "explanation": "O cliente será executado com a conta-base.",
+                  "tip": "Contrato simplificado deste exemplo: sacar(10) deve retornar 10; LSP exige preservar essa garantia."
                 },
                 {
                   "line": 5,
@@ -2198,29 +2229,47 @@
                 },
                 {
                   "line": 8,
-                  "title": "Substituir por subtipo",
-                  "state": "conta = ContaBloqueada",
-                  "explanation": "O cliente não deveria precisar conhecer a classe concreta.",
-                  "tip": "Herança sintática não demonstra substituição correta."
+                  "title": "Chamar cliente com o subtipo incompatível",
+                  "state": "ContaBloqueada criada\nusar_conta(ContaBloqueada())",
+                  "explanation": "A chamada ocorre no bloco try.",
+                  "tip": "Herança sintática não demonstra substituição comportamental."
+                },
+                {
+                  "line": 5,
+                  "title": "Despachar a operação",
+                  "state": "conta: ContaBloqueada\nconta.sacar(10)",
+                  "explanation": "A implementação sobrescrita é selecionada no objeto recebido."
                 },
                 {
                   "line": 4,
-                  "title": "Executar sobrescrita",
+                  "title": "Lançar exceção na sobrescrita",
                   "state": "ValueError('bloqueada')",
-                  "explanation": "O subtipo viola a garantia explícita deste contrato.",
-                  "tip": "A conta bloqueada viola o contrato simplificado deste exemplo."
+                  "explanation": "O subtipo não cumpre a garantia de retorno definida para este exemplo.",
+                  "tip": "Uma exceção não viola LSP por si só: a violação depende do contrato prometido."
+                },
+                {
+                  "line": 5,
+                  "title": "Propagar a exceção",
+                  "state": "usar_conta: terminou com ValueError\nsem retorno normal",
+                  "explanation": "A chamada sacar(10) não retorna; a função não captura a exceção."
                 },
                 {
                   "line": 9,
-                  "title": "Capturar falha",
+                  "title": "Capturar a exceção",
                   "state": "saída: contrato violado",
-                  "explanation": "Compila e herda, mas não é substituível comportamentalmente."
+                  "explanation": "O tratador captura ValueError e imprime a falha observada. O subtipo não preserva o contrato."
                 },
                 {
                   "line": 15,
                   "title": "Depois: usar subtipo compatível",
                   "state": "conta = ContaComSaque",
                   "explanation": "O subtipo preserva a operação."
+                },
+                {
+                  "line": 5,
+                  "title": "Despachar para o subtipo compatível",
+                  "state": "conta: ContaComSaque\nconta.sacar(10)",
+                  "explanation": "O mesmo cliente invoca a mesma operação sem testar a classe concreta."
                 },
                 {
                   "line": 12,
@@ -2237,9 +2286,15 @@
                 },
                 {
                   "line": 16,
-                  "title": "Usar conta de consulta separada",
+                  "title": "Chamar capacidade de consulta",
+                  "state": "ContaSomenteConsulta().saldo()",
+                  "explanation": "A classe de consulta tem contrato próprio, sem prometer saque."
+                },
+                {
+                  "line": 14,
+                  "title": "Retornar saldo",
                   "state": "retorno = 100",
-                  "explanation": "Quem não permite saque tem outro contrato, não herda o contrato de saque."
+                  "explanation": "A implementação da capacidade de consulta retorna o saldo."
                 },
                 {
                   "line": 16,
@@ -2269,9 +2324,15 @@
                 },
                 {
                   "line": 5,
-                  "title": "Solicitar impressão",
+                  "title": "Chamar impressão",
+                  "state": "dispositivo.imprimir()",
+                  "explanation": "O consumidor chama a operação de impressão."
+                },
+                {
+                  "line": 2,
+                  "title": "Retornar impressão",
                   "state": "retorno = 'impresso'",
-                  "explanation": "Esta operação é suportada."
+                  "explanation": "A implementação suporta impressão e devolve a mensagem."
                 },
                 {
                   "line": 5,
@@ -2281,10 +2342,16 @@
                 },
                 {
                   "line": 6,
-                  "title": "Solicitar digitalização",
+                  "title": "Chamar digitalização",
+                  "state": "dispositivo.digitalizar()",
+                  "explanation": "O consumidor tenta uma capacidade que o dispositivo anuncia, mas não implementa."
+                },
+                {
+                  "line": 3,
+                  "title": "Lançar exceção",
                   "state": "NotImplementedError",
-                  "explanation": "O dispositivo não possui scanner, embora anuncie a operação.",
-                  "tip": "Um método que sempre falha denuncia contrato inadequado para este cliente."
+                  "explanation": "A implementação não oferece digitalização.",
+                  "tip": "Um método que sempre falha para este cliente sinaliza um contrato inadequado."
                 },
                 {
                   "line": 7,
@@ -2310,6 +2377,12 @@
                   "title": "Imprimir documento",
                   "state": "retorno = 'impresso'",
                   "explanation": "A responsabilidade é suficiente."
+                },
+                {
+                  "line": 13,
+                  "title": "Retornar ao consumidor",
+                  "state": "retorno = 'impresso'",
+                  "explanation": "emitir_documento devolve o resultado da capacidade de impressão sem depender de um scanner."
                 },
                 {
                   "line": 14,

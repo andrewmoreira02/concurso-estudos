@@ -82,6 +82,18 @@ try {
     for(let posicao=totalEtapas-1;posicao>=0;posicao--){
       const item=itens.nth(posicao);
       assert.equal(await item.isVisible(),true);
+      assert.ok(await item.locator('.ce-demo-explanation').isVisible(),'Explicação obrigatória preservada');
+      const dicas=item.locator('[data-demo-tip]');
+      if(await dicas.count()){
+        const alternar=depurador.locator('[data-demo-tip-toggle]');
+        assert.equal(await alternar.getAttribute('aria-pressed'),'true');
+        assert.ok(await dicas.isVisible(),'Dica da etapa atual deve estar visível');
+        await alternar.evaluate(botao=>botao.click());
+        assert.equal(await dicas.isVisible(),false);
+        assert.ok(await item.locator('.ce-demo-explanation').isVisible(),'Ocultar dica não pode ocultar explicação');
+        await alternar.evaluate(botao=>botao.click());
+        assert.ok(await dicas.isVisible());
+      }
       const linha=await item.getAttribute('data-demo-line');
       assert.ok(linhas[Number(linha)-1]?.trim());
       assert.equal(await depurador.locator('.ce-debug-active').getAttribute('data-line'),linha);
@@ -136,10 +148,19 @@ try {
     await mostrarCodigo(exemplo);
     await exemplo.locator('[data-demo-action="restart"]').evaluate(botao=>botao.click());
     assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
+    // Drenar quadros e notificações assíncronas de geometria antes de iniciar o relógio.
+    await auto.clock.runFor(100);
+    await exemplo.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached',timeout:10000});
     await exemplo.locator('[data-demo-action="pause"]').evaluate(botao=>botao.click());
     const etapas=await exemplo.locator('.ce-demo-steps > li').count();
-    for(let passo=1;passo<etapas;passo++)await auto.clock.fastForward(5000);
-    assert.equal(await exemplo.locator('[data-demo-progress]').textContent(),'Etapa '+etapas+' de '+etapas,'Reprodução sob comando completa');
+    const titulo=await exemplo.locator('h4').textContent();
+    for(let passo=1;passo<etapas;passo++){
+      await auto.clock.fastForward(5000);
+      await auto.clock.runFor(50);
+      assert.equal(await exemplo.locator('[data-demo-progress]').textContent(),'Etapa '+(passo+1)+' de '+etapas,
+        'Reprodução sob comando: '+titulo+'; etapa '+(passo+1)+'; código visível='+await exemplo.getAttribute('data-demo-in-view')+'; botão='+await exemplo.locator('[data-demo-action="pause"]').textContent());
+    }
+    assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(),'Reproduzir','Conclusão natural deve permanecer pausada');
   }
   await auto.close();
 

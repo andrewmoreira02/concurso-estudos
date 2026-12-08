@@ -183,7 +183,13 @@
       limparTemporizador();
       if (!visivel || pausado || document.hidden || etapaAtual >= etapas.length - 1) return;
       const duracao = Math.max(3400, Math.min(9000, etapas[etapaAtual].textContent.length * 33));
-      temporizador = window.setTimeout(() => { etapaAtual++; renderizar(); programar(); }, duracao / velocidade);
+      temporizador = window.setTimeout(() => {
+        temporizador = null;
+        if (!visivel || pausado || document.hidden) return;
+        etapaAtual++;
+        if (etapaAtual === etapas.length - 1) pausado = true;
+        renderizar(); programar();
+      }, duracao / velocidade);
     }
     function anunciar() {
       status.textContent = progresso.textContent + ": " + etapas[etapaAtual].querySelector("strong").textContent;
@@ -208,7 +214,8 @@
         visivel = entradas.some(entrada => entrada.isIntersecting && entrada.intersectionRatio >= .1);
         if (estavaVisivel && !visivel) { pausado = true; renderizar(); }
         demonstracao.dataset.demoInView = String(visivel);
-        programar();
+        // Não reiniciar o relógio por notificações que mantêm o mesmo estado.
+        if (visivel !== estavaVisivel) programar();
       }, {threshold: [0, .1]});
       // Estar com o fim do cartão visível não significa estar vendo o código.
       observador.observe(codigo?.parentElement || demonstracao);
