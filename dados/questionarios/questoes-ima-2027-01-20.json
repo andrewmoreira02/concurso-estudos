@@ -789,6 +789,126 @@
         "d43-2-2"
       ],
       "subject": "legislacao"
+    },
+    {
+      "id": "ima-d43-final-33-v1",
+      "kind": "autoral",
+      "prompt": "Dois servidores compartilham uma chave para gerar MACs. Uma mensagem tem MAC válido. Qual conclusão?",
+      "options": {
+        "a": "MAC torna mensagem necessariamente secreta.",
+        "b": "MAC válido identifica com certeza qual servidor enviou.",
+        "c": "MAC é assinatura assimétrica verificável sem chave secreta.",
+        "d": "MAC garante disponibilidade permanente.",
+        "e": "MAC pode evidenciar integridade e origem entre detentores da chave, mas não identifica por si só qual deles gerou a mensagem."
+      },
+      "correct": "e",
+      "explanation": "A mesma chave permite gerar MAC por ambos; atribuição individual exige evidência adicional.",
+      "distractors": {
+        "a": "MAC não cifra.",
+        "b": "Ambos podem produzir o MAC.",
+        "c": "MAC utiliza segredo compartilhado, não par assimétrico.",
+        "d": "Disponibilidade depende de outros controles."
+      },
+      "section_ids": [
+        "d43-1-1"
+      ],
+      "subject": "ti"
+    },
+    {
+      "id": "ima-d43-final-34-v1",
+      "kind": "autoral",
+      "prompt": "Fiscal do IMA lavra auto referente a atividade licenciada por órgão distinto e surge condição técnica especial. Qual procedimento?",
+      "options": {
+        "a": "Encaminhar auto ao órgão licenciador para instrução; em situação especial, pode requerer manifestação técnica da EPAGRI.",
+        "b": "IMA julga em lugar de todo licenciador.",
+        "c": "EPAGRI substitui automaticamente JARIA.",
+        "d": "Dívida deve ser inscrita antes de qualquer decisão.",
+        "e": "Licença estadual exclui responsabilidade de todo outro órgão."
+      },
+      "correct": "a",
+      "explanation": "Art. 14, V e §2º; preserva competências e cooperação.",
+      "distractors": {
+        "b": "Inciso V determina encaminhamento.",
+        "c": "EPAGRI pode manifestar-se tecnicamente.",
+        "d": "Inciso XIII exige encerramento da possibilidade recursal.",
+        "e": "§1º preserva competências próprias."
+      },
+      "section_ids": [
+        "d43-2-1"
+      ],
+      "subject": "legislacao"
+    },
+    {
+      "id": "ima-d43-final-35-v1",
+      "kind": "autoral",
+      "prompt": "Considerando estritamente o texto compilado dos arts. 18, 19 e 23, qual afirmação é correta?",
+      "options": {
+        "a": "Todos os representantes são nomeados pelo Judiciário.",
+        "b": "Representantes do setor produtivo são escolhidos por entidades de classe regionais; art. 19 ainda menciona SDR e desempate; regulamentação cabe ao Executivo.",
+        "c": "Art. 19 substituiu literalmente SDR por SAR.",
+        "d": "Setor produtivo escolhe por eleição nacional obrigatória.",
+        "e": "JARIAs são regulamentadas exclusivamente pelo Congresso."
+      },
+      "correct": "b",
+      "explanation": "A compilação conserva referência do art. 19; isso não certifica estrutura atual.",
+      "distractors": {
+        "a": "Lei prevê seleção regional por entidades de classe.",
+        "c": "SAR figura no art. 18; art. 19 conserva SDR.",
+        "d": "Critério é regional.",
+        "e": "Art. 23 prevê ato do Executivo."
+      },
+      "section_ids": [
+        "d43-2-1"
+      ],
+      "subject": "legislacao"
+    },
+    {
+      "id": "ima-d43-final-36-v1",
+      "kind": "autoral",
+      "prompt": "Qual conjunto corresponde às fontes vigentes expressamente previstas no art. 25 do FCAD?",
+      "options": {
+        "a": "Apenas multas dos executores, sem doações.",
+        "b": "Contribuições previdenciárias de servidores.",
+        "c": "Fundos e organismos internacionais, doações nacionais ou internacionais e compensação ambiental prevista na lei.",
+        "d": "Créditos de carbono previstos no inciso IV vigente.",
+        "e": "Receita pessoal de membros das juntas."
+      },
+      "correct": "c",
+      "explanation": "Art. 25, I a III; IV e V revogados.",
+      "distractors": {
+        "a": "Multas caracterizam FEPEMA; doações constam do art. 25.",
+        "b": "Não são fontes indicadas.",
+        "d": "Inciso IV revogado.",
+        "e": "São recursos públicos sujeitos à lei."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ],
+      "subject": "legislacao"
+    },
+    {
+      "id": "ima-d43-final-37-v1",
+      "kind": "autoral",
+      "prompt": "Qual combinação distingue finalidades expressas dos fundos?",
+      "options": {
+        "a": "FEPEMA julga recursos e FCAD licencia.",
+        "b": "FCAD remunera obrigatoriamente qualquer produção madeireira.",
+        "c": "FEPEMA só financia despesas sem relação ambiental.",
+        "d": "FEPEMA apoia estudos sobre áreas protegidas; FCAD admite remuneração por manutenção de áreas florestais sem produção madeireira, regularização ambiental e turismo sustentável.",
+        "e": "Turismo sustentável é vedado ao FCAD."
+      },
+      "correct": "d",
+      "explanation": "Art. 24, §2º, e art. 26, II, IV e VI.",
+      "distractors": {
+        "a": "Fundos não são órgãos julgadores/licenciadores.",
+        "b": "Inciso II exclui fins de produção madeireira.",
+        "c": "Aplicações devem obedecer a objetivos legais.",
+        "e": "Inciso VI inclui turismo e urbanização sustentáveis."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ],
+      "subject": "legislacao"
     }
   ]
 }
