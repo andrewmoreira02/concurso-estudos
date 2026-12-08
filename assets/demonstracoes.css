@@ -36,5 +36,10 @@
 
 /* No celular, a linha em execução e os estados permanecem próximos. */
 @media (max-width: 600px) {
-  .ce-demo[data-ce-debugger] > pre { max-height: min(42vh, 22rem); overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior-y: contain; }
+  .ce-demo[data-ce-debugger] > pre { max-height: min(32vh, 19rem); overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior-y: contain; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls button { min-width: 0; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls label { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls select { max-width: 100%; min-width: 0; }
+  .ce-demo[data-ce-debugger] .ce-demo-steps { padding-inline-start: 1rem; }
 }

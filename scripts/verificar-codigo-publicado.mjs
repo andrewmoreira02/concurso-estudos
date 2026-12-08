@@ -10,8 +10,11 @@ assert(chrome,'Chromium indisponível');
 const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox']});
 mkdirSync('artifacts/codigo-publicado',{recursive:true});
 try{
- for(const width of [320,390,1280]){
-  const page=await browser.newPage({viewport:{width,height:900}});
+ for(const width of [320,385,390,1280]){
+  // Aproximação POCO F8 Pro: 1156 px físicos / DPR 3 ≈ 385 CSS px;
+  // altura CSS 780 estima a área útil com barras do navegador. Não é aparelho físico.
+  const poco=width===385;
+  const page=await browser.newPage({viewport:{width,height:poco?780:900},...(poco?{deviceScaleFactor:3,isMobile:true,hasTouch:true}:{})});
   let last;
   for(let attempt=0;attempt<12;attempt++){
    try{
@@ -40,8 +43,17 @@ try{
     const demos=page.locator('[data-ce-debugger]');
     for(let indice=0;indice<await demos.count();indice++){
       const demo=demos.nth(indice);
+      const nome='artifacts/codigo-publicado/depurador-'+width+'-'+String(indice+1).padStart(2,'0');
+      await demo.locator('[data-demo-action="restart"]').click();
+      await demo.locator('[data-demo-action="pause"]').click();
+      if(poco||width===1280){
+        await demo.screenshot({path:nome+'-inicio.png',scale:'css'});
+        const quantidade=await demo.locator('.ce-demo-steps > li').count();
+        for(let passo=0;passo<Math.floor(quantidade/2);passo++)await demo.locator('[data-demo-action="next"]').evaluate(botao=>botao.click());
+        await demo.screenshot({path:nome+'-intermediario.png',scale:'css'});
+      }
       await demo.locator('[data-demo-action="finish"]').click();
-      await demo.screenshot({path:'artifacts/codigo-publicado/depurador-'+width+'-'+String(indice+1).padStart(2,'0')+'.png'});
+      await demo.screenshot({path:nome+'.png',scale:'css'});
     }
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
     last=null;break;

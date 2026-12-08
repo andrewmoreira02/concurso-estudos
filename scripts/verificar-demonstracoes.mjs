@@ -66,12 +66,50 @@ try {
       const linha=await item.getAttribute('data-demo-line');
       assert.ok(linhas[Number(linha)-1]?.trim());
       assert.equal(await depurador.locator('.ce-debug-active').getAttribute('data-line'),linha);
+      assert.ok(await depurador.locator(':scope > pre').evaluate(painel=>{
+        const ativa=painel.querySelector('.ce-debug-active');
+        const caixa=painel.getBoundingClientRect(),alvo=ativa.getBoundingClientRect();
+        return alvo.top>=caixa.top-3&&alvo.bottom<=caixa.bottom+3;
+      }), 'Linha ativa fora do painel: depurador '+numero+' etapa '+posicao);
       if(posicao)await depurador.locator('[data-demo-action="previous"]').click();
     }
     assert.equal(await depurador.locator('[data-demo-action="previous"]').isDisabled(),true);
   }
 
   await pagina.close();
+
+  // Reprodução automática das quinze sequências com relógio controlado, sem esperar
+  // minutos reais de animação. A pausa por aba oculta é testada com evento simulado.
+  const auto = await browser.newPage({viewport:{width:385,height:780},deviceScaleFactor:3,isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
+  await auto.clock.install();
+  await auto.goto(url);
+  await auto.locator('.ce-debug-active').first().waitFor();
+  const todas=auto.locator('[data-ce-debugger]');
+  const primeira=todas.first();
+  const estadoAuto=primeira.locator('[data-demo-progress]');
+  await primeira.locator('h4').scrollIntoViewIfNeeded();
+  await auto.clock.runFor(10000);
+  assert.doesNotMatch(await estadoAuto.textContent(), /^Etapa 1 /);
+  await auto.evaluate(()=>window.scrollTo(0,0));
+  await auto.clock.runFor(250);
+  const fora=await estadoAuto.textContent();
+  await auto.clock.runFor(10000);
+  assert.equal(await estadoAuto.textContent(),fora,'Reprodução deve pausar fora da área visível');
+  await primeira.locator('h4').scrollIntoViewIfNeeded();
+  await auto.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});
+  const oculta=await estadoAuto.textContent();
+  await auto.clock.runFor(10000);
+  assert.equal(await estadoAuto.textContent(),oculta,'Reprodução deve pausar na aba oculta');
+  await auto.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
+  for(const exemplo of await todas.all()){
+    await exemplo.locator('h4').scrollIntoViewIfNeeded();
+    await exemplo.locator('[data-demo-speed]').selectOption('2');
+    await exemplo.locator('[data-demo-action="restart"]').evaluate(botao=>botao.click());
+    const etapas=await exemplo.locator('.ce-demo-steps > li').count();
+    await auto.clock.runFor(etapas*4500+1000);
+    assert.equal(await exemplo.locator('[data-demo-progress]').textContent(),'Etapa '+etapas+' de '+etapas,'Reprodução automática completa');
+  }
+  await auto.close();
 
   const reduzida = await browser.newPage({ viewport: { width: 320, height: 720 }, reducedMotion: 'reduce' });
   await reduzida.goto(url);
