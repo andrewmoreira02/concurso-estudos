@@ -7509,30 +7509,6 @@
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
       },
-      "ima-2027-01-16": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "reserved_at": "2026-12-08T02:28:30.000Z",
-        "expires_at": "2026-12-08T04:28:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-18": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "reserved_at": "2026-12-08T02:28:30.000Z",
-        "expires_at": "2026-12-08T04:28:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-19": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "reserved_at": "2026-12-08T02:28:30.000Z",
-        "expires_at": "2026-12-08T04:28:30.000Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-20": {
-        "execution_id": "audit-20261207-2328-a71fc9d2",
-        "reserved_at": "2026-12-08T02:28:30.000Z",
-        "expires_at": "2026-12-08T04:28:30.000Z",
-        "status": "reserved"
-      },
       "ima-2027-01-21": {
         "execution_id": "audit-20261207-2332-4b92ec71",
         "reserved_at": "2026-12-08T02:33:00.000Z",
@@ -7560,10 +7536,10 @@
     },
     "checkpoints": {
       "ima-2027-01-16": {
-        "execution_id": "audit-20261207-2310-9c72f4a1",
-        "at": "2026-12-08T02:14:00Z",
-        "status": "integrada_aguardando_aceite_final",
-        "prior_execution_id": "audit-20261207-2243-c74f8a21",
+        "execution_id": "audit-20261207-2328-a71fc9d2",
+        "at": "2026-12-08T02:28:30Z",
+        "status": "pending",
+        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -8583,14 +8559,43 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Conferir avaliação direta de cada inciso/objetivo aplicável, especialmente igualdade, hipóteses completas de acumulação, mandato eletivo e perda de cargo; distinguir itens realmente ausentes de objetivos já aferidos.",
-          "Resolver e revisar todas as alternativas e justificativas, de forma independente, e verticalizar objetivos atômicos remanescentes.",
-          "Confirmar os cinco workflows da versão nova, inspeção visual integral das aulas e quizzes em 320, 360, 390, 430, 768 e desktop, persistência/revisões e deployment Pages; comparar versão publicada.",
-          "Reserva global em uso por outra execução; não alterar catálogo/matriz compartilhados sem CAS. A execução local do gerador oficial não foi possível; confirmar CI."
+          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
+          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
+          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
         ],
-        "next_action": "Reservar novamente via CAS, retomar a partir de 9dc76471376aeee3c694bb0cec960d237d345e89 e dos mapas preservados; não duplicar questões ou incrementos; corrigir lacunas comprovadas e concluir aceite integral antes de incrementar.",
+        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
         "questions_explanations_improved": 2,
-        "distractor_explanations_improved": 5
+        "distractor_explanations_improved": 5,
+        "audit_current": {
+          "notes": "EC 140/141/142 de 2026: três parágrafos, fontes oficiais e questão ima-d40-complemento-21-v1, gabarito d preservado; commit 99126bf464f199fa1a724e3982c7d4daad2bdcbd.",
+          "questions_before": 49,
+          "questions_after": 49,
+          "subsections": 4,
+          "counter_delta": 0,
+          "verified_commits": [
+            "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+            "a19498796d3f48244cb3371585402dd32de7511d"
+          ],
+          "ci_first": {
+            "generators": 47971662742,
+            "quiz": 47971662165,
+            "code": 47971662349,
+            "result": "success",
+            "navigation": 47971662343,
+            "mobile": 47971662269
+          },
+          "ci_latest": {
+            "generators": 47972205555,
+            "quiz": 47972205441,
+            "navigation": 47972205568,
+            "mobile": 47972205543,
+            "result": "queued at observation"
+          },
+          "earlier_quiz_artifact": 16128012118,
+          "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
+          "shared_integration_lease": "Outro agente; não modificado",
+          "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        }
       },
       "ima-2026-11-24": {
         "execution_id": "audit-20261207-1127-c47d3e9b",
@@ -9677,10 +9682,10 @@
         }
       },
       "ima-2027-01-18": {
-        "execution_id": "audit-20261207-2310-9c72f4a1",
-        "at": "2026-12-08T02:14:00Z",
-        "status": "integrada_aguardando_aceite_final",
-        "prior_execution_id": "audit-20261207-2243-c74f8a21",
+        "execution_id": "audit-20261207-2328-a71fc9d2",
+        "at": "2026-12-08T02:28:30Z",
+        "status": "pending",
+        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -10606,20 +10611,49 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Conferir individualmente competências, prazos e exceções do processo federal e princípios/créditos/estágios do orçamento, incluindo anulação e revogação.",
-          "Resolver e revisar todas as alternativas e justificativas, de forma independente, e verticalizar objetivos atômicos remanescentes.",
-          "Confirmar os cinco workflows da versão nova, inspeção visual integral das aulas e quizzes em 320, 360, 390, 430, 768 e desktop, persistência/revisões e deployment Pages; comparar versão publicada.",
-          "Reserva global em uso por outra execução; não alterar catálogo/matriz compartilhados sem CAS. A execução local do gerador oficial não foi possível; confirmar CI."
+          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
+          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
+          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
         ],
-        "next_action": "Reservar novamente via CAS, retomar a partir de 9dc76471376aeee3c694bb0cec960d237d345e89 e dos mapas preservados; não duplicar questões ou incrementos; corrigir lacunas comprovadas e concluir aceite integral antes de incrementar.",
+        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
         "questions_explanations_improved": 7,
-        "distractor_explanations_improved": 20
+        "distractor_explanations_improved": 20,
+        "audit_current": {
+          "notes": "Âmbito federal da Lei 9.784/1999 e remissão estadual a princípios no art. 1º §2º da Lei 14.675/2009; teoria e fonte; commit a19498796d3f48244cb3371585402dd32de7511d.",
+          "questions_before": 42,
+          "questions_after": 42,
+          "subsections": 4,
+          "counter_delta": 0,
+          "verified_commits": [
+            "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+            "a19498796d3f48244cb3371585402dd32de7511d"
+          ],
+          "ci_first": {
+            "generators": 47971662742,
+            "quiz": 47971662165,
+            "code": 47971662349,
+            "result": "success",
+            "navigation": 47971662343,
+            "mobile": 47971662269
+          },
+          "ci_latest": {
+            "generators": 47972205555,
+            "quiz": 47972205441,
+            "navigation": 47972205568,
+            "mobile": 47972205543,
+            "result": "queued at observation"
+          },
+          "earlier_quiz_artifact": 16128012118,
+          "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
+          "shared_integration_lease": "Outro agente; não modificado",
+          "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        }
       },
       "ima-2027-01-19": {
-        "execution_id": "audit-20261207-2310-9c72f4a1",
-        "at": "2026-12-08T02:14:00Z",
-        "status": "integrada_aguardando_aceite_final",
-        "prior_execution_id": "audit-20261207-2243-c74f8a21",
+        "execution_id": "audit-20261207-2328-a71fc9d2",
+        "at": "2026-12-08T02:28:30Z",
+        "status": "pending",
+        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -11475,20 +11509,49 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Conferir individualmente os artigos aplicáveis do Código Ambiental, atribuições de cada órgão e CAR, estrutura e competências atualizadas do IMA.",
-          "Resolver e revisar todas as alternativas e justificativas, de forma independente, e verticalizar objetivos atômicos remanescentes.",
-          "Confirmar os cinco workflows da versão nova, inspeção visual integral das aulas e quizzes em 320, 360, 390, 430, 768 e desktop, persistência/revisões e deployment Pages; comparar versão publicada.",
-          "Reserva global em uso por outra execução; não alterar catálogo/matriz compartilhados sem CAS. A execução local do gerador oficial não foi possível; confirmar CI."
+          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
+          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
+          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
         ],
-        "next_action": "Reservar novamente via CAS, retomar a partir de 9dc76471376aeee3c694bb0cec960d237d345e89 e dos mapas preservados; não duplicar questões ou incrementos; corrigir lacunas comprovadas e concluir aceite integral antes de incrementar.",
+        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
         "questions_explanations_improved": 5,
-        "distractor_explanations_improved": 16
+        "distractor_explanations_improved": 16,
+        "audit_current": {
+          "notes": "LC 140/2011, arts. 7–9, 13 e 17: distinção competência de licenciamento e fiscalização comum; teoria e fonte; commit a19498796d3f48244cb3371585402dd32de7511d.",
+          "questions_before": 35,
+          "questions_after": 35,
+          "subsections": 4,
+          "counter_delta": 0,
+          "verified_commits": [
+            "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+            "a19498796d3f48244cb3371585402dd32de7511d"
+          ],
+          "ci_first": {
+            "generators": 47971662742,
+            "quiz": 47971662165,
+            "code": 47971662349,
+            "result": "success",
+            "navigation": 47971662343,
+            "mobile": 47971662269
+          },
+          "ci_latest": {
+            "generators": 47972205555,
+            "quiz": 47972205441,
+            "navigation": 47972205568,
+            "mobile": 47972205543,
+            "result": "queued at observation"
+          },
+          "earlier_quiz_artifact": 16128012118,
+          "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
+          "shared_integration_lease": "Outro agente; não modificado",
+          "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        }
       },
       "ima-2027-01-20": {
-        "execution_id": "audit-20261207-2310-9c72f4a1",
-        "at": "2026-12-08T02:14:00Z",
-        "status": "integrada_aguardando_aceite_final",
-        "prior_execution_id": "audit-20261207-2243-c74f8a21",
+        "execution_id": "audit-20261207-2328-a71fc9d2",
+        "at": "2026-12-08T02:28:30Z",
+        "status": "pending",
+        "prior_execution_id": "audit-20261207-2310-9c72f4a1",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-2243-c74f8a21",
           "at": "2026-12-08T01:58:00Z",
@@ -12412,14 +12475,43 @@
           "pages_current_confirmed": false
         },
         "pending": [
-          "Conferir individualmente competências ambientais, JARIA e fundos; validar distinções de segurança e cálculos em todos os itens, sem duplicar exercícios já suficientes.",
-          "Resolver e revisar todas as alternativas e justificativas, de forma independente, e verticalizar objetivos atômicos remanescentes.",
-          "Confirmar os cinco workflows da versão nova, inspeção visual integral das aulas e quizzes em 320, 360, 390, 430, 768 e desktop, persistência/revisões e deployment Pages; comparar versão publicada.",
-          "Reserva global em uso por outra execução; não alterar catálogo/matriz compartilhados sem CAS. A execução local do gerador oficial não foi possível; confirmar CI."
+          "Auditar e mapear integralmente objetivos atômicos do Anexo V/Errata 01, incluindo igualdade e demais conceitos ainda sem evidência, 16 subseções/163 questões; conferir individualmente todas alternativas e justificativas.",
+          "Concluir testes dos geradores, quiz sintético, persistência e revisões, leitura, backup, catálogo, planejamento, acessibilidade e inspeção visual integral em 320/360/390/430/768/desktop; nenhum aceite visual integral nesta sessão.",
+          "Verificar GitHub Pages do HEAD com ambos commits; não confundir verificação de código com implantação. Reconciliar falhas de navegação do run 47969369070 no microaulas-ima:60 (2 != 3) e cobrado-prova:46 (radio ti-bigo-08 desabilitado); pertencem a superfícies globais/legadas e não tiveram causa atribuída ao lote. Reservar recurso global antes de editá-las."
         ],
-        "next_action": "Reservar novamente via CAS, retomar a partir de 9dc76471376aeee3c694bb0cec960d237d345e89 e dos mapas preservados; não duplicar questões ou incrementos; corrigir lacunas comprovadas e concluir aceite integral antes de incrementar.",
+        "next_action": "Retomar com CAS exclusivo para as quatro aulas; validar os dois commits existentes sem repetir alterações, inspecionar resultados e artefatos reais; completar mapa semântico, suprir lacunas só mediante reserva necessária; finalizar e incrementar somente após aceite integral.",
         "questions_explanations_improved": 7,
-        "distractor_explanations_improved": 22
+        "distractor_explanations_improved": 22,
+        "audit_current": {
+          "notes": "Questão ima-d43-q1 reformulada para evitar ambiguidade entre propriedade e mecanismo de assinatura; explicação e distrator d, gabarito c mantido; commit a19498796d3f48244cb3371585402dd32de7511d.",
+          "questions_before": 37,
+          "questions_after": 37,
+          "subsections": 4,
+          "counter_delta": 0,
+          "verified_commits": [
+            "99126bf464f199fa1a724e3982c7d4daad2bdcbd",
+            "a19498796d3f48244cb3371585402dd32de7511d"
+          ],
+          "ci_first": {
+            "generators": 47971662742,
+            "quiz": 47971662165,
+            "code": 47971662349,
+            "result": "success",
+            "navigation": 47971662343,
+            "mobile": 47971662269
+          },
+          "ci_latest": {
+            "generators": 47972205555,
+            "quiz": 47972205441,
+            "navigation": 47972205568,
+            "mobile": 47972205543,
+            "result": "queued at observation"
+          },
+          "earlier_quiz_artifact": 16128012118,
+          "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
+          "shared_integration_lease": "Outro agente; não modificado",
+          "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        }
       },
       "revisao-casan-ima": {
         "execution_id": "audit-20261207-1010-8e6d2a4b",
