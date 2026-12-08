@@ -185,6 +185,246 @@
       },
       "kind": "autoral",
       "id": "ima-audit-d35-5-v1"
+    },
+    {
+      "id": "ima-d35-ti-asset-ci-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma licença de software tem valor e ciclo de aquisição/descarte; servidor possui dependências relevantes para serviço. Qual distinção ITIL?",
+      "options": {
+        "a": "Todo ativo é obrigatoriamente CI individual em qualquer catálogo.",
+        "b": "CI é somente objeto com preço contábil individual.",
+        "c": "Catálogo substitui inventário e relações técnicas.",
+        "d": "Gestão de ativos trata exclusivamente incidentes.",
+        "e": "Ativo é gerenciado por valor/ciclo de vida; CI por informação e relações necessárias ao serviço."
+      },
+      "correct": "e",
+      "explanation": "Um elemento pode ser ambos, mas os critérios e práticas não são idênticos.",
+      "distractors": {
+        "a": "Critérios dependem da gestão.",
+        "b": "Pode ser componente relevante sem valor individualizado.",
+        "c": "Catálogo informa serviços.",
+        "d": "Acompanha ciclo de vida."
+      }
+    },
+    {
+      "id": "ima-d35-ti-servicecatalog-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Usuários querem consultar quais serviços podem solicitar e condições de acesso. Qual recurso ITIL é apropriado?",
+      "options": {
+        "a": "Catálogo de serviços.",
+        "b": "Lista de IPs sem descrição.",
+        "c": "CMDB exclusivamente.",
+        "d": "Log de transações de banco.",
+        "e": "RPO isolado."
+      },
+      "correct": "a",
+      "explanation": "Organiza informação dos serviços oferecidos e condições conforme público.",
+      "distractors": {
+        "b": "Não descreve serviços e condições.",
+        "c": "Gerencia itens de configuração e relações.",
+        "d": "Não é catálogo.",
+        "e": "Meta de perda aceitável de dados."
+      }
+    },
+    {
+      "id": "ima-d35-ti-availability-continuity-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um serviço exige acesso no expediente e também plano para grande interrupção. Qual associação?",
+      "options": {
+        "a": "Disponibilidade é exclusivamente política de licenças.",
+        "b": "Disponibilidade acompanha atendimento quando necessário; continuidade prepara resposta e recuperação em interrupções graves.",
+        "c": "Continuidade é só medir uptime.",
+        "d": "99,9% de uptime elimina necessidade de contingência.",
+        "e": "Catálogo garante recuperação sozinho."
+      },
+      "correct": "b",
+      "explanation": "As práticas são relacionadas, mas plano não se reduz a indicador de disponibilidade.",
+      "distractors": {
+        "a": "Não define acesso ao serviço.",
+        "c": "Abrange planejamento e recuperação.",
+        "d": "Meta não substitui plano.",
+        "e": "Apenas informa serviços."
+      }
+    },
+    {
+      "id": "ima-d35-ti-stakeholders-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um projeto envolve setor de fiscalização, TI, cidadãos e gestor. Qual ação inicial ajuda a gerir partes interessadas?",
+      "options": {
+        "a": "Considerar somente quem programa.",
+        "b": "Aceitar todos os pedidos sem priorizar.",
+        "c": "Identificar necessidades, impacto, influência e canais de comunicação/decisão.",
+        "d": "Ocultar riscos de usuários afetados.",
+        "e": "Usar apenas orçamento como cadastro de stakeholders."
+      },
+      "correct": "c",
+      "explanation": "Gestão de stakeholders deve considerar quem afeta ou é afetado pelo projeto.",
+      "distractors": {
+        "a": "Ignora partes interessadas.",
+        "b": "Requisitos precisam de avaliação.",
+        "d": "Prejudica transparência e colaboração.",
+        "e": "Não identifica necessidades."
+      }
+    },
+    {
+      "id": "ima-d35-ti-ima-role-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual conjunto representa atribuições técnicas coerentes com o Anexo III do cargo de Analista de Informática do IMA?",
+      "options": {
+        "a": "Decidir automaticamente todo licenciamento sem análise ambiental competente.",
+        "b": "Apenas montar computadores, vedado elaborar projetos.",
+        "c": "Publicar dados pessoais de processos sem autorização.",
+        "d": "Projetar, testar e acompanhar sistemas; analisar viabilidade; apoiar processos ambientais com dados e relatórios técnicos.",
+        "e": "Recusar toda atividade ligada a contratos ou orçamentos."
+      },
+      "correct": "d",
+      "explanation": "O edital descreve essas atividades de TI e apoio às atividades institucionais, dentro da competência.",
+      "distractors": {
+        "a": "Atribuição de TI não transfere competência ambiental de mérito.",
+        "b": "Cargo prevê projetos e análises.",
+        "c": "Contraria controles e proteção de dados.",
+        "e": "Anexo III prevê essas atividades."
+      }
+    },
+    {
+      "id": "ima-d35-ti-ima-viability-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um projeto de sistema de fiscalização exige investimento em infraestrutura e integração com sistema existente. Qual análise corresponde ao papel técnico do cargo?",
+      "options": {
+        "a": "Escolher produto apenas por marca sem requisitos.",
+        "b": "Aprovar toda despesa sem avaliar alternativas.",
+        "c": "Ignorar teste por ser sistema ambiental.",
+        "d": "Alterar dados oficiais sem registrar.",
+        "e": "Avaliar alternativas, viabilidade técnica/financeira, riscos, requisitos, custos e interoperabilidade; registrar conclusão."
+      },
+      "correct": "e",
+      "explanation": "O Anexo III prevê estudo de viabilidade, orçamento, projetos e otimização de processos ambientais.",
+      "distractors": {
+        "a": "Não justifica viabilidade.",
+        "b": "Contraria análise técnica e financeira.",
+        "c": "Desenvolvimento e teste são atribuições.",
+        "d": "Prejudica integridade e auditoria."
+      }
+    },
+    {
+      "id": "ima-d35-ti-manifesto-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual interpretação do Manifesto Ágil é correta?",
+      "options": {
+        "a": "Valoriza pessoas/interações, software funcionando, colaboração e resposta à mudança, sem negar valor aos itens contrapostos.",
+        "b": "Proíbe documentação em qualquer projeto.",
+        "c": "Proíbe contratos com clientes.",
+        "d": "Determina que todo projeto use Scrum.",
+        "e": "Dispensa testes e qualidade."
+      },
+      "correct": "a",
+      "explanation": "Os valores são preferências relativas, não proibição de documentação e planejamento.",
+      "distractors": {
+        "b": "Documentação útil tem valor.",
+        "c": "Colaboração é valorizada mais, não elimina contratos.",
+        "d": "Ágil não exige uma única metodologia.",
+        "e": "Entrega de valor depende de qualidade."
+      }
+    },
+    {
+      "id": "ima-d35-ti-scrum-roles-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Quem responde pela maximização de valor e gestão efetiva do Product Backlog e quem promove a eficácia do Scrum Team?",
+      "options": {
+        "a": "Scrum Master e Product Owner.",
+        "b": "Product Owner e Scrum Master.",
+        "c": "Gerente funcional e cliente obrigatoriamente.",
+        "d": "Developers e fornecedor externo.",
+        "e": "Todos os papéis são obrigatoriamente idênticos."
+      },
+      "correct": "b",
+      "explanation": "Developers planejam/criam o incremento; PO responde por valor; SM estabelece Scrum e eficácia.",
+      "distractors": {
+        "a": "Ordem invertida.",
+        "c": "Não são as responsabilidades Scrum descritas.",
+        "d": "Não corresponde.",
+        "e": "Responsabilidades são distintas."
+      }
+    },
+    {
+      "id": "ima-d35-ti-scrum-events-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em Scrum, qual evento inspeciona como a Sprint ocorreu e planeja melhoria de qualidade/eficácia?",
+      "options": {
+        "a": "Daily Scrum.",
+        "b": "Sprint Review.",
+        "c": "Sprint Retrospective.",
+        "d": "Sprint Planning.",
+        "e": "Product Goal."
+      },
+      "correct": "c",
+      "explanation": "Retrospective melhora processo/equipe; Review inspeciona resultado e adaptação do produto.",
+      "distractors": {
+        "a": "Inspeciona progresso ao Sprint Goal.",
+        "b": "Inspeciona resultado com stakeholders.",
+        "d": "Define por que, o que e como na Sprint.",
+        "e": "É compromisso, não evento."
+      }
+    },
+    {
+      "id": "ima-d35-ti-scrum-commitments-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d35-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Quais compromissos correspondem a Product Backlog, Sprint Backlog e Incremento?",
+      "options": {
+        "a": "Sprint Goal, Definition of Done, Product Goal.",
+        "b": "SLA, OLA e RPO.",
+        "c": "Review, Daily e Planning.",
+        "d": "Product Goal, Sprint Goal e Definition of Done.",
+        "e": "Todos correspondem ao mesmo contrato de trabalho."
+      },
+      "correct": "d",
+      "explanation": "Cada artefato possui compromisso associado no Scrum Guide.",
+      "distractors": {
+        "a": "Ordem trocada.",
+        "b": "São conceitos de serviço/recuperação.",
+        "c": "Eventos, não compromissos.",
+        "e": "Os compromissos são distintos."
+      }
     }
   ]
 }

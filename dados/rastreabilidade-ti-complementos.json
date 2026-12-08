@@ -11,7 +11,8 @@
       "d5eecff3bd82ed17e474d1577e47077b98a23d13",
       "2bdd13d68b5cf9406c576f13d3dfc3e3d7b5af42",
       "ab4346082ab1027206ea5dffc7048e61585856c7",
-      "4e0fa64f9bd0a9ed463937478aa498bf23b4e917"
+      "4e0fa64f9bd0a9ed463937478aa498bf23b4e917",
+      "4b68d717be923ab34b99b837233cd1ccb13ea86f"
     ]
   },
   "summary": [
@@ -134,6 +135,24 @@
       "old": 8,
       "new": 14,
       "added": 6
+    },
+    {
+      "id": "ima-2026-11-25",
+      "old": 16,
+      "new": 18,
+      "added": 2
+    },
+    {
+      "id": "ima-2027-01-05",
+      "old": 8,
+      "new": 15,
+      "added": 7
+    },
+    {
+      "id": "ima-2027-01-11",
+      "old": 9,
+      "new": 19,
+      "added": 10
     }
   ],
   "objectives": [
@@ -2038,6 +2057,272 @@
       "question_href": "aulas/questoes-ima-2026-12-31.html",
       "answer": "Revisar drift e terraform plan antes de aplicar mudança aprovada.",
       "evidence": "State vincula recursos; plan mostra diferenças e alterações propostas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d25-ti-1fn-v1",
+      "objective": "Uma planilha Pedido guarda lista de vários produtos separados por vírgula no campo produtos, embora o modelo exija um produto por valor. Qual transformação atende 1FN no modelo proposto?",
+      "lesson_id": "ima-2026-11-25",
+      "anchors": [
+        "aulas/ima-2026-11-25.html#d25-1-3"
+      ],
+      "question_id": "ima-d25-ti-1fn-v1",
+      "question_href": "aulas/questoes-ima-2026-11-25.html",
+      "answer": "Criar ItemPedido com uma linha por item, chave e referência ao Pedido.",
+      "evidence": "Elimina grupo repetitivo e representa um produto por linha conforme o domínio.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d25-ti-acid-consistency-v1",
+      "objective": "Uma transação válida deve deixar saldo e restrições de integridade em estado permitido após concluir. Qual propriedade ACID expressa esse requisito?",
+      "lesson_id": "ima-2026-11-25",
+      "anchors": [
+        "aulas/ima-2026-11-25.html#d25-2-3"
+      ],
+      "question_id": "ima-d25-ti-acid-consistency-v1",
+      "question_href": "aulas/questoes-ima-2026-11-25.html",
+      "answer": "Consistência.",
+      "evidence": "Consistência refere-se à preservação de invariantes definidos, dadas transações corretas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d30-ti-rsa-v1",
+      "objective": "Qual associação entre esquemas e mecanismos criptográficos é correta?",
+      "lesson_id": "ima-2027-01-05",
+      "anchors": [
+        "aulas/ima-2027-01-05.html#d30-1-1"
+      ],
+      "question_id": "ima-d30-ti-rsa-v1",
+      "question_href": "aulas/questoes-ima-2027-01-05.html",
+      "answer": "RSA-OAEP: cifragem; RSA-PSS: assinatura; ECDH: acordo de chaves.",
+      "evidence": "São mecanismos com finalidades distintas; ECDSA é assinatura, AES cifra simétrica.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d30-ti-icp-v1",
+      "objective": "Na cadeia ICP-Brasil, qual associação é adequada?",
+      "lesson_id": "ima-2027-01-05",
+      "anchors": [
+        "aulas/ima-2027-01-05.html#d30-2-1"
+      ],
+      "question_id": "ima-d30-ti-icp-v1",
+      "question_href": "aulas/questoes-ima-2027-01-05.html",
+      "answer": "ITI é AC-Raiz; AC emite certificados; AR identifica requerentes e apoia emissão.",
+      "evidence": "As entidades têm papéis distintos dentro da infraestrutura de confiança.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d30-ti-certificate-v1",
+      "objective": "Um certificado encadeia a raiz confiável, mas consta como revogado no momento relevante para a validação. Qual conduta?",
+      "lesson_id": "ima-2027-01-05",
+      "anchors": [
+        "aulas/ima-2027-01-05.html#d30-2-1"
+      ],
+      "question_id": "ima-d30-ti-certificate-v1",
+      "question_href": "aulas/questoes-ima-2027-01-05.html",
+      "answer": "Aplicar a política de validação de revogação e não confiar apenas na cadeia.",
+      "evidence": "Confiança envolve identidade, finalidade, prazo e status; a cadeia isolada não basta.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d30-ti-authenticity-v1",
+      "objective": "Um órgão recebe mensagem com assinatura digital verificável por chave vinculada a remetente confiável. Qual propriedade, além da integridade, é diretamente apoiada?",
+      "lesson_id": "ima-2027-01-05",
+      "anchors": [
+        "aulas/ima-2027-01-05.html#d30-2-1"
+      ],
+      "question_id": "ima-d30-ti-authenticity-v1",
+      "question_href": "aulas/questoes-ima-2027-01-05.html",
+      "answer": "Autenticidade da origem, condicionada à confiança e controle da chave.",
+      "evidence": "Assinatura vincula mensagem à chave e identidade conforme validação.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d30-ti-iam-v1",
+      "objective": "Servidor é desligado e seus acessos permanecem ativos. Qual processo IAM é diretamente necessário?",
+      "lesson_id": "ima-2027-01-05",
+      "anchors": [
+        "aulas/ima-2027-01-05.html#d30-2-2"
+      ],
+      "question_id": "ima-d30-ti-iam-v1",
+      "question_href": "aulas/questoes-ima-2027-01-05.html",
+      "answer": "Revogação de acessos no ciclo de vida de identidade, com revisão e registro.",
+      "evidence": "IAM inclui provisionamento, alteração e desprovisionamento.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d30-ti-sso-v1",
+      "objective": "Um usuário autentica-se uma vez e entra em aplicações integradas. Pode acessar qualquer recurso sem nova verificação de autorização?",
+      "lesson_id": "ima-2027-01-05",
+      "anchors": [
+        "aulas/ima-2027-01-05.html#d30-2-2"
+      ],
+      "question_id": "ima-d30-ti-sso-v1",
+      "question_href": "aulas/questoes-ima-2027-01-05.html",
+      "answer": "Não; SSO reduz autenticações repetidas, mas autorização continua por recurso e serviço.",
+      "evidence": "SSO centraliza/reutiliza autenticação, não concessão ilimitada de direitos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d30-ti-mfa-v1",
+      "objective": "Qual combinação caracteriza dois fatores de categorias distintas, quando os mecanismos forem independentes?",
+      "lesson_id": "ima-2027-01-05",
+      "anchors": [
+        "aulas/ima-2027-01-05.html#d30-2-2"
+      ],
+      "question_id": "ima-d30-ti-mfa-v1",
+      "question_href": "aulas/questoes-ima-2027-01-05.html",
+      "answer": "Senha e autenticador em dispositivo sob posse do usuário.",
+      "evidence": "Conhecimento e posse são categorias diferentes.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-asset-ci-v1",
+      "objective": "Uma licença de software tem valor e ciclo de aquisição/descarte; servidor possui dependências relevantes para serviço. Qual distinção ITIL?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-1-1"
+      ],
+      "question_id": "ima-d35-ti-asset-ci-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Ativo é gerenciado por valor/ciclo de vida; CI por informação e relações necessárias ao serviço.",
+      "evidence": "Um elemento pode ser ambos, mas os critérios e práticas não são idênticos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-servicecatalog-v1",
+      "objective": "Usuários querem consultar quais serviços podem solicitar e condições de acesso. Qual recurso ITIL é apropriado?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-1-1"
+      ],
+      "question_id": "ima-d35-ti-servicecatalog-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Catálogo de serviços.",
+      "evidence": "Organiza informação dos serviços oferecidos e condições conforme público.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-availability-continuity-v1",
+      "objective": "Um serviço exige acesso no expediente e também plano para grande interrupção. Qual associação?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-1-1"
+      ],
+      "question_id": "ima-d35-ti-availability-continuity-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Disponibilidade acompanha atendimento quando necessário; continuidade prepara resposta e recuperação em interrupções graves.",
+      "evidence": "As práticas são relacionadas, mas plano não se reduz a indicador de disponibilidade.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-stakeholders-v1",
+      "objective": "Um projeto envolve setor de fiscalização, TI, cidadãos e gestor. Qual ação inicial ajuda a gerir partes interessadas?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-1-2"
+      ],
+      "question_id": "ima-d35-ti-stakeholders-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Identificar necessidades, impacto, influência e canais de comunicação/decisão.",
+      "evidence": "Gestão de stakeholders deve considerar quem afeta ou é afetado pelo projeto.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-ima-role-v1",
+      "objective": "Qual conjunto representa atribuições técnicas coerentes com o Anexo III do cargo de Analista de Informática do IMA?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-1-2"
+      ],
+      "question_id": "ima-d35-ti-ima-role-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Projetar, testar e acompanhar sistemas; analisar viabilidade; apoiar processos ambientais com dados e relatórios técnicos.",
+      "evidence": "O edital descreve essas atividades de TI e apoio às atividades institucionais, dentro da competência.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-ima-viability-v1",
+      "objective": "Um projeto de sistema de fiscalização exige investimento em infraestrutura e integração com sistema existente. Qual análise corresponde ao papel técnico do cargo?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-1-2"
+      ],
+      "question_id": "ima-d35-ti-ima-viability-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Avaliar alternativas, viabilidade técnica/financeira, riscos, requisitos, custos e interoperabilidade; registrar conclusão.",
+      "evidence": "O Anexo III prevê estudo de viabilidade, orçamento, projetos e otimização de processos ambientais.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-manifesto-v1",
+      "objective": "Qual interpretação do Manifesto Ágil é correta?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-2-1"
+      ],
+      "question_id": "ima-d35-ti-manifesto-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Valoriza pessoas/interações, software funcionando, colaboração e resposta à mudança, sem negar valor aos itens contrapostos.",
+      "evidence": "Os valores são preferências relativas, não proibição de documentação e planejamento.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-scrum-roles-v1",
+      "objective": "Quem responde pela maximização de valor e gestão efetiva do Product Backlog e quem promove a eficácia do Scrum Team?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-2-1"
+      ],
+      "question_id": "ima-d35-ti-scrum-roles-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Product Owner e Scrum Master.",
+      "evidence": "Developers planejam/criam o incremento; PO responde por valor; SM estabelece Scrum e eficácia.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-scrum-events-v1",
+      "objective": "Em Scrum, qual evento inspeciona como a Sprint ocorreu e planeja melhoria de qualidade/eficácia?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-2-1"
+      ],
+      "question_id": "ima-d35-ti-scrum-events-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Sprint Retrospective.",
+      "evidence": "Retrospective melhora processo/equipe; Review inspeciona resultado e adaptação do produto.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d35-ti-scrum-commitments-v1",
+      "objective": "Quais compromissos correspondem a Product Backlog, Sprint Backlog e Incremento?",
+      "lesson_id": "ima-2027-01-11",
+      "anchors": [
+        "aulas/ima-2027-01-11.html#d35-2-1"
+      ],
+      "question_id": "ima-d35-ti-scrum-commitments-v1",
+      "question_href": "aulas/questoes-ima-2027-01-11.html",
+      "answer": "Product Goal, Sprint Goal e Definition of Done.",
+      "evidence": "Cada artefato possui compromisso associado no Scrum Guide.",
       "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
       "origin": "autoral"
     }
