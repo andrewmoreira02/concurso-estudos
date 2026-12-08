@@ -7507,18 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:casan-removal": {
-        "execution_id": "audit-20261208-1335-range-7f2c",
-        "reserved_at": "2026-12-08T16:35:00.000Z",
-        "expires_at": "2026-12-08T18:35:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261208-1335-range-7f2c",
-        "reserved_at": "2026-12-08T16:35:00.000Z",
-        "expires_at": "2026-12-08T18:35:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -16671,7 +16659,7 @@
           "Remover bancos/páginas exclusivos e dependências de runtime/testes, preservando IDs de sessões/backup e dados históricos. Conferir Pages, testes IMA sem legado e comportamento de importação de históricos.",
           "Aceite integral das aulas e cobertura aplicável segue em seus itens separados, sem repetir a curadoria."
         ],
-        "next_action": "Usar inventário de dependências em docs/CURADORIA_CASAN_IMA.md e retirar runtime CASAN (practice-auto.js/adaptive.js/config), converter testes históricos a fixtures sintéticas sem reativar material real, retirar arquivos exclusivos na mesma integração e comprovar ausência em produção. Não repetir os 45 itens.",
+        "next_action": "Reconciliar range_migration (teste de faixa já integrado) e migrar verificar-questoes-pontuais.mjs, verificar-pratica-automatica.mjs e demais dependências do inventário; retirar arquivos exclusivos somente após desvinculação. Não repetir curadoria aceita.",
         "prior_checkpoint": {
           "execution_id": "curadoria-casan-20261208-0052-5b8a",
           "at": "2026-12-08T03:56:48.218Z",
@@ -17477,6 +17465,36 @@
               }
             }
           }
+        },
+        "range_migration": {
+          "execution_id": "audit-20261208-1335-range-7f2c",
+          "status": "implementado_aguardando_validacao",
+          "commit": "edb3135a248412d94dcceef877575ae977f11261",
+          "path": "scripts/verificar-cobrado-prova.mjs",
+          "blob_sha": "c9b5513706d63d386d1d28b06e10c53dc111cb70",
+          "verified": [
+            "Integração em main confirmada por releitura; 12 unidades IMA selecionáveis (quatro por disciplina) e cenário misto de anulação sintética; pool esperado conferido nos JSONs públicos.",
+            "39 casos planejados em 320/390/430px; preservados asserts de IDs/faixas, formulário único, alternativas, overflow, erro JS, envio incompleto, anulação, registro por disciplina e Lido; acrescentado bloqueio/asserção de zero requisições aos bancos CASAN."
+          ],
+          "runs": [
+            {
+              "id": 48108492258,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48108492243,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "pending": [
+            "Confirmar execução e resultado do passo verificar-cobrado-prova.mjs no workflow Validar navegação e leitura mobile; se timeout, executar teste dirigido equivalente ou ajustar infraestrutura sem reduzir cobertura.",
+            "Migrar demais testes e runtime antes de remover fisicamente bancos e páginas; verificar Pages."
+          ],
+          "next_action": "Consultar runs do commit edb3135a248412d94dcceef877575ae977f11261; não reimplementar migração de faixa sem regressão comprovada. Prosseguir nos demais testes/dependências independentes."
         }
       },
       "global:ti-literal": {
