@@ -9,10 +9,14 @@ const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromiu
 if(!chrome||!existsSync(chrome))throw Error('Chromium indisponível');
 const sets=JSON.parse(readFileSync('dados/blocos-questoes-casan.json','utf8')).sets;
 const browser=await chromium.launch({headless:true,executablePath:chrome,args:['--no-sandbox','--allow-file-access-from-files']});
+async function historicFixture(context){
+ await context.addInitScript(()=>{const original=window.fetch.bind(window);window.fetch=async(input,init)=>{const res=await original(input,init);if(!String(input instanceof Request?input.url:input).includes('dados/concursos.json')||!res.ok)return res;const cfg=await res.json();cfg.exams.casan.status='ativo';return new Response(JSON.stringify(cfg),{status:200,headers:{'Content-Type':'application/json'}});};});
+}
 let count=0;
 try{
  for(const width of [320,390,430]){
   const context=await browser.newContext({viewport:{width,height:850},isMobile:true,hasTouch:true});
+  await historicFixture(context);
   for(const s of sets){
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
@@ -72,12 +76,12 @@ try{
   await context.close();
  }
  // Recusar faixa fora dos limites, jamais exibir todas as questões como fallback.
- const bad=await browser.newPage();
+ const badContext=await browser.newContext();await historicFixture(badContext);const bad=await badContext.newPage();
  const url=pathToFileURL(resolve(sets[0].href)).href+'?de=40&ate=50';
  await bad.goto(url,{waitUntil:'domcontentloaded'});
  await bad.waitForFunction(()=>document.querySelector('[data-ce-practice="topic"]')?.textContent?.includes('Faixa de questões inválida'),{timeout:15000});
  assert.equal(await bad.locator('[data-ce-practice="topic"] [data-ce-question]').count(),0,
   'Faixa inválida não pode exibir questões não solicitadas');
- await bad.close();
+ await bad.close();await badContext.close();
  console.log('SUCESSO: '+count+' blocos mobile isolados, faixas exatas, alternativas, envio e Lido preservado.');
 }finally{await browser.close();}

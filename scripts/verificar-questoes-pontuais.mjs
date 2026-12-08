@@ -79,3 +79,8 @@ for(const id of ['rlm','portugues','engenharia','banco-dados','seguranca','algor
 for(const path of ['cadernos/casan-404-13-questoes-selecionadas-aocp-2025.pdf','cadernos/engenharia-furb-2023-4-questoes-selecionadas.pdf'])
  assert(!existsSync(path),'PDF de questões antigo ainda presente');
 console.log('SUCESSO: '+data.sets.length+' páginas separadas CASAN, '+used.size+' questões únicas, faixas exatas e teoria sem quizzes.');
+
+// A matriz de um concurso encerrado permanece recuperável pelo histórico Git, não no site ativo.
+for(const p of ['assets/cobertura-casan.js','dados/cobertura-casan.json','scripts/verificar-cobertura-casan.mjs'])assert(!existsSync(p),'Matriz exclusiva CASAN ainda publicada: '+p);
+const activeCfg=JSON.parse(read('dados/concursos.json'));
+for(const date of ['2026-11-18','2026-11-19','2026-11-20','2026-11-21'])assert(!activeCfg.calendar.special[date],'Agenda encerrada ainda presente: '+date);

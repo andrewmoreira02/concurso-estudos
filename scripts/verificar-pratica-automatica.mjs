@@ -12,7 +12,9 @@ const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromiu
 if(!chrome||!existsSync(chrome))throw Error('Chromium indisponível.');
 function assert(ok,text){if(!ok)throw Error(text);}
 const data=JSON.parse(await readFile(resolve(root,'dados/concursos.json'),'utf8'));
-assert(data.calendar.special['2026-11-21'].some(t=>t.href.startsWith('aulas/questoes-casan-21-11.html?de=1&ate=10')), 'Sábado não contém questões no plano');
+assert(!data.calendar.special['2026-11-21'],'Agenda encerrada não deve voltar ao planejamento ativo');
+const historicalSaturday=[{"id":"questions-reta-final","title":"Questões CASAN 1–10 (opcionais, depois do conteúdo prioritário)","detail":"Bloco reduzido de dez questões da prova adaptada AOCP e complementos autorais. Acesso apenas aos itens 1–10; o simulado completo permanece disponível. Não antecipar questões se ainda existirem lacunas essenciais de teoria.","href":"aulas/questoes-casan-21-11.html?de=1&ate=10"},{"id":"revision","title":"Revisões dirigidas geradas automaticamente","detail":"Revisar apenas assuntos com erros realmente registrados nas questões; responder um novo quiz marca a revisão praticada, sem precisar digitar acertos.","href":"revisoes.html"}]; // Cenário sintético de regressão, fora do calendário publicado.
+assert(historicalSaturday.some(t=>t.href.startsWith('aulas/questoes-casan-21-11.html?de=1&ate=10')),'Fixture histórica sem faixa de questões');
 assert(Object.values(data.calendar.cycles[0].weekdays).filter(a=>a.some(t=>t.id==='ima-questions')).length>=2,'IMA não possui blocos semanais de questões');
 const server=createServer(async(req,res)=>{
  try{
@@ -24,6 +26,7 @@ const server=createServer(async(req,res)=>{
   if(url.pathname==='/dados/concursos.json'){
     const cfg=JSON.parse(bytes.toString('utf8'));
     cfg.exams.casan.status='ativo'; // Somente fixture histórica, nunca a configuração publicada.
+    cfg.calendar.special['2026-11-21']=historicalSaturday;
     if(!cfg.priority_windows.some(w=>w.exam==='casan'&&w.from<='2026-11-21'&&w.through>='2026-11-21')){
       cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'casan',contest:'CASAN 2026 · AOCP',title:'CASAN — cenário histórico de teste',desc:'Fixture sintética de véspera.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local do teste'});
     }

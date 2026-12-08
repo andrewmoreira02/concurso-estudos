@@ -23,6 +23,7 @@ async function audit(path){
  await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const legacyRequests=[];
+ if(path.includes('-casan.html')||path.includes('questoes-casan-'))await context.route('**/dados/concursos.json',route=>{const cfg=JSON.parse(readFileSync('dados/concursos.json','utf8'));cfg.exams.casan.status='ativo';return route.fulfill({json:cfg});});
  if(!path.includes('-casan.html')&&!path.includes('questoes-casan-'))await context.route(/\/dados\/(?:questoes-casan-aocp|blocos-questoes-casan|questoes-casan-extra)\.json(?:\?.*)?$/,route=>{legacyRequests.push(route.request().url());return route.fulfill({status:404,body:'Banco histórico indisponível no cenário IMA'});});
  try{
   await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
