@@ -589,6 +589,98 @@
       "section_ids": [
         "d34-2-2"
       ]
+    },
+    {
+      "id": "ima-d34-semantic-27-v1",
+      "kind": "autoral",
+      "prompt": "Dois serviços escritos em linguagens diferentes adotam gRPC nativo. Qual relação entre arquivo .proto, stub e HTTP/2 está correta?",
+      "options": {
+        "a": "O .proto define endereços IP, e o HTTP/2 gera o schema das mensagens",
+        "b": "HTTP/2 substitui o arquivo .proto e torna dispensáveis os contratos",
+        "c": "O .proto define o contrato e os tipos, ferramentas geram stubs, e HTTP/2 transporta RPCs no protocolo nativo",
+        "d": "Protocol Buffers é o protocolo de transporte, enquanto HTTP/2 serializa os atributos",
+        "e": "O stub cliente contém obrigatoriamente toda a implementação de negócio do servidor"
+      },
+      "correct": "c",
+      "explanation": "O contrato declara serviços e mensagens; o compilador e plugins geram código de acesso e chamadas. O transporte HTTP/2 carrega o protocolo gRPC nativo; Protocol Buffers é a serialização padrão.",
+      "distractors": {
+        "a": "Endereçamento e negociação de conexão não são a finalidade principal do schema .proto.",
+        "b": "O transporte não define, por si, a interface de negócio.",
+        "d": "As responsabilidades estão invertidas: Protobuf é serialização; HTTP/2 é transporte do protocolo gRPC.",
+        "e": "O stub encaminha invocações remotas; a implementação permanece no servidor."
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
+    },
+    {
+      "id": "ima-d34-semantic-28-v1",
+      "kind": "autoral",
+      "prompt": "Em um contrato gRPC, considere rpc Acompanhar(Pedido) returns (stream Licenca) e rpc Consultar(Pedido) returns (Licenca). Quais modalidades foram declaradas, respectivamente?",
+      "options": {
+        "a": "Streaming de servidor e RPC unária",
+        "b": "Streaming de cliente e RPC bidirecional",
+        "c": "RPC unária e streaming de servidor",
+        "d": "Streaming bidirecional e streaming de cliente",
+        "e": "Ambas são RPCs unárias, pois recebem um único Pedido"
+      },
+      "correct": "a",
+      "explanation": "Em Acompanhar há uma requisição e um fluxo de respostas; em Consultar há uma requisição e uma resposta. A presença de stream somente no retorno determina streaming de servidor.",
+      "distractors": {
+        "b": "O primeiro método não recebe um fluxo de requisições; o segundo também não é bidirecional.",
+        "c": "Inverte a interpretação de stream no retorno.",
+        "d": "Nenhum dos dois métodos recebe um fluxo do cliente.",
+        "e": "Uma única requisição não implica uma única resposta; o primeiro retorno é stream."
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
+    },
+    {
+      "id": "ima-d34-semantic-29-v1",
+      "kind": "autoral",
+      "prompt": "Um cliente gRPC abre duas RPCs independentes sobre uma conexão HTTP/2 já estabelecida. Qual propriedade permite intercalar seus frames sem exigir uma conexão TCP exclusiva por RPC?",
+      "options": {
+        "a": "A obrigatoriedade de JSON nos payloads",
+        "b": "A numeração dos campos no arquivo .proto",
+        "c": "A chave primária da tabela do servidor",
+        "d": "A multiplexação de streams HTTP/2",
+        "e": "A garantia de exactly-once do broker"
+      },
+      "correct": "d",
+      "explanation": "O HTTP/2 identifica streams distintos e permite intercalar seus frames numa conexão. Isso é independente da numeração dos campos Protobuf e não elimina falhas, latência ou limitações da conexão.",
+      "distractors": {
+        "a": "gRPC usa Protobuf por padrão; JSON não é exigência para multiplexação.",
+        "b": "Números Protobuf identificam campos serializados, não streams de transporte.",
+        "c": "Chaves de banco não implementam multiplexação de rede.",
+        "e": "Garantias de mensageria não são o mecanismo de multiplexação do HTTP/2."
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
+    },
+    {
+      "id": "ima-d34-semantic-30-v1",
+      "kind": "autoral",
+      "prompt": "Uma RPC gRPC de criação de licença retorna DEADLINE_EXCEEDED ao cliente. O serviço pode ter persistido a licença antes do vencimento. Qual conduta é adequada?",
+      "options": {
+        "a": "Reenviar sempre sem identificador, pois timeout prova que a operação não ocorreu",
+        "b": "Tratar o resultado como incerto, consultar o estado ou repetir com mecanismo de idempotência e examinar o status gRPC",
+        "c": "Concluir que a operação ocorreu exatamente uma vez por usar HTTP/2",
+        "d": "Considerar qualquer resposta HTTP 200 suficiente para confirmar o sucesso da RPC",
+        "e": "Remover o deadline para garantir que falhas não aconteçam"
+      },
+      "correct": "b",
+      "explanation": "O vencimento do prazo informa que a RPC não terminou para o cliente dentro do limite; não é prova de inexistência do efeito no servidor. Consulta de estado e chave idempotente ajudam a evitar criação duplicada. O status gRPC precisa ser considerado.",
+      "distractors": {
+        "a": "A repetição incondicional pode duplicar uma criação já persistida.",
+        "c": "HTTP/2 não oferece garantia de efeito de negócio exactly-once.",
+        "d": "O status da RPC pode sinalizar falha mesmo quando a camada HTTP retorna 200.",
+        "e": "Ausência de deadline pode prolongar esperas; não elimina falhas distribuídas."
+      },
+      "section_ids": [
+        "d34-1-2"
+      ]
     }
   ]
 }
