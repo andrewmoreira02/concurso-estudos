@@ -16,10 +16,26 @@ function row(parts){
  return {exam:examId(exam),lesson,section,action};
 }
 function visibleLines(md){
- let fence=null;return md.split(/\r?\n/).map(line=>{
-  const s=line.trim(),m=s.match(/^(\x60{3,}|~{3,})/);
-  if(m){if(!fence)fence=m[1][0];else if(fence===m[1][0])fence=null;return '';}
-  return fence?'':s;
+ let fence=null,comment=false;
+ return md.split(/\r?\n/).map(line=>{
+  const s=line.trim(),m=line.match(/^ {0,3}(\x60{3,}|~{3,})(.*)$/);
+  if(fence){
+   if(m&&m[1][0]===fence.char&&m[1].length>=fence.length&&!m[2].trim())fence=null;
+   return '';
+  }
+  // Comentários HTML e exemplos indentados não são declarações revisadas.
+  if(comment||line.includes('<!--')){
+   let cursor=0;
+   while(cursor<line.length){
+    const token=comment?'-->':'<!--',i=line.indexOf(token,cursor);
+    if(i<0)break;
+    comment=!comment;cursor=i+token.length;
+   }
+   return '';
+  }
+  if(/^(?: {4}| {0,3}\t)/.test(line))return '';
+  if(m){fence={char:m[1][0],length:m[1].length};return '';}
+  return s;
  });
 }
 function parseRows(md){
@@ -123,6 +139,17 @@ if(process.argv.includes('--test')){
  assert.equal(merge(v.copy,legacy,known).changes.unchanged,3);
  const c=candidates('Estudado RLM\nLido: CASAN_2026 / rlm / 6.1\nLido: ima / rlm / 99.9\n~~~\nLido: ima / rlm / 6.1\n~~~',known);
  assert.equal(c.rows.length,1);assert.deepEqual(c.unresolved,[1,3]);
+ const hidden='Lido: ima / rlm / 6.1',fenced=['~~~~markdown','~~~',hidden,'~~~~ not a closer',hidden,'~~~~',hidden].join('\n');
+ assert.equal(candidates(fenced,known).rows.length,1);
+ const ticks='\x60'.repeat(4),shortTicks='\x60'.repeat(3);
+ assert.equal(candidates([ticks+'md',shortTicks,hidden,ticks,hidden].join('\n'),known).rows.length,1);
+ assert.equal(candidates(['<!--',hidden,'-->', '    '+hidden,'\t'+hidden,hidden].join('\n'),known).rows.length,1);
+ const table=HEAD+'\n'+SEP+'\n| ima | ima-aula | d24-1-2 | lido |';
+ assert.throws(()=>parseRows(['~~~~','~~~',table,'~~~~'].join('\n')));
+ assert.throws(()=>parseRows('<!--\n'+table+'\n-->'));
+ assert.throws(()=>parseRows(table.split('\n').map(s=>'    '+s).join('\n')));
+ assert.equal(parseRows(['~~~~','~~~',table,'~~~~',table].join('\n')).length,1);
+
  assert.throws(()=>outside(ROOT,true));
  const real=catalog();assert.equal(real.rlm.ids.length,71);assert.equal(real.engenharia.ids.length,37);assert.equal(real.portugues.ids.length,21);
  console.log('Importação offline: catálogo real, prévia, leitura legada, revisão de candidatos, isolamento, duplicatas e reversibilidade aprovados.');
