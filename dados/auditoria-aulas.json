@@ -7315,12 +7315,6 @@
     "hourly_batch_size": 1,
     "lease_minutes": 120,
     "leases": {
-      "ima-2027-01-16": {
-        "execution_id": "reconcile-7dec-6d2a91",
-        "reserved_at": "2026-12-08T01:34:39.606Z",
-        "expires_at": "2026-12-08T03:34:39.606Z",
-        "status": "reserved"
-      },
       "ima-2027-01-18": {
         "execution_id": "reconcile-7dec-6d2a91",
         "reserved_at": "2026-12-08T01:34:39.606Z",
@@ -7350,7 +7344,7 @@
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "at": "2026-12-07T13:19:30Z",
-        "status": "partial",
+        "status": "complementos_integrados_aceite_pendente",
         "prior_execution_id": "audit-20261207-0905-b8e1a9d2",
         "prior_checkpoint": {
           "execution_id": "audit-20261207-0905-b8e1a9d2",
@@ -7807,7 +7801,7 @@
           }
         },
         "pending": "Validar CI e aceite semântico integral sem incremento nesta etapa.",
-        "next_action": "Retomar commit de branch bddb4e8e33b29d885a44fcadaefcc97d5f5540f0 sem duplicar questões; concluir objetivos remanescentes, integrar sob reserva global, testar e confirmar implantação antes do aceite.",
+        "next_action": "Verificar CI, deploy e cobertura atômica; não reintegrar os cinco IDs.",
         "updated_at": "2026-12-07T15:07:00Z",
         "expired_lease_reconciliation": {
           "lease": {
@@ -7836,6 +7830,21 @@
           ],
           "note": "Comparação de enunciados e gabaritos da main com complementos isolados; alternativas e explicações dos candidatos examinadas. Operação atômica excedeu limite de chamadas antes de confirmar gravação. Não constitui aceite pedagógico.",
           "next_action": "Reservar novamente. Reconfirmar HEAD; integrar apenas candidatos sem duplicação e ajustar enunciados/distratores, teoria e rastreabilidade. Preservar IDs publicados, regenerar HTML, sincronizar agenda/catálogo e executar testes por aula e deploy. Não incrementar sem aceite integral."
+        },
+        "reconciliation_followup": {
+          "source": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
+          "baseline": "cb99b1218116e97a6e6f2c0dd22c8d36b1bb2ef4",
+          "added": [
+            "ima-d40-aceite-26-v1",
+            "ima-d40-aceite-27-v1",
+            "ima-d40-aceite-28-v1",
+            "ima-d40-aceite-29-v1",
+            "ima-d40-aceite-30-v1"
+          ],
+          "before": 37,
+          "after": 42,
+          "status": "integrado_aceite_pendente",
+          "verification": "Geradores reproduziram HTML original, IDs preservados; CI e deploy ainda pendentes."
         }
       },
       "ima-2026-11-24": {
