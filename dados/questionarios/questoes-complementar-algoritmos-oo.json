@@ -456,6 +456,31 @@
         "c": "Não inclui limites nem valores inválidos próximos.",
         "d": "Não cobre vizinhos."
       }
+    },
+    {
+      "id": "ima-comp-alg-19-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "alg-1-1"
+      ],
+      "objectives": [
+        "limites assintóticos superiores e justos"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "O número de operações de um algoritmo é T(n)=7n²+3n+12, para n inteiro positivo. Qual afirmação distingue corretamente limite superior e limite justo?",
+      "options": {
+        "a": "T(n) pertence a Θ(n²) e também a O(n³), embora este último limite superior seja menos preciso.",
+        "b": "T(n) pertence a Θ(n³), porque O(n³) é um limite superior válido.",
+        "c": "T(n) pertence a O(n), porque os coeficientes constantes são ignorados.",
+        "d": "T(n) pertence a Θ(1), porque o termo 12 é constante."
+      },
+      "correct": "a",
+      "explanation": "Para n≥1, 7n²≤T(n)≤22n². Existem limites inferior e superior proporcionais a n², logo T(n)∈Θ(n²). Como n²≤n³ para n≥1, O(n³) também é um limite superior válido, mas não é justo.",
+      "distractors": {
+        "b": "Um limite superior válido não garante um limite inferior da mesma ordem. O crescimento não é cúbico.",
+        "c": "Ignorar coeficientes não elimina o termo quadrático, que não é limitado superiormente por uma constante vezes n.",
+        "d": "A constante 12 não domina o termo quadrático quando n cresce."
+      }
     }
   ],
   "source_policy": "Itens autorais de recuperação focal; adaptações FURB verificadas permanecem nos questionários diários e bancos originais, sem duplicar IDs ou atribuir autoria à banca.",
