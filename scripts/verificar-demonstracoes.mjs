@@ -123,19 +123,16 @@ try {
   await exemplo.scrollIntoViewIfNeeded();
   assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(), 'Reproduzir');
   // Painéis roláveis precisam ser alcançáveis pelo teclado também em 320 px.
-  // O modo compacto mantém a instrução junto ao estado e conserva o programa.
+  // Largura útil do painel e todas as linhas presentes desde o início.
+  await reduzida.locator('.ce-debug-active').first().waitFor();
   for (const depurador of await reduzida.locator('[data-ce-debugger]').all()) {
-    const alternar = depurador.locator('[data-demo-code-toggle]');
     const codigo = depurador.locator(':scope > pre > code');
-    await alternar.waitFor({state:'visible'});
-    assert.equal(await alternar.getAttribute('aria-expanded'),'false');
-    assert.equal(await codigo.locator('.ce-debug-code-line:visible').count(),1);
-    assert.equal(await codigo.locator('.ce-debug-active').isVisible(),true);
-    const texto = await codigo.textContent();
-    await alternar.click();
-    assert.equal(await alternar.getAttribute('aria-expanded'),'true');
-    assert.ok(await codigo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.every(linha=>getComputedStyle(linha).display!=='none')));
-    assert.equal(await codigo.textContent(),texto);
+    assert.ok(await codigo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.length>1&&linhas.every(linha=>getComputedStyle(linha).display!=='none')));
+    assert.equal(await depurador.locator('[data-demo-code-toggle]').count(),0);
+    const geometria=await codigo.evaluate(el=>({viewport:document.documentElement.clientWidth,code:el.clientWidth,painel:el.parentElement.getBoundingClientRect().width,overflow:el.scrollWidth-el.clientWidth}));
+    assert.ok(geometria.painel>=geometria.viewport*.92,JSON.stringify(geometria));
+    assert.ok(geometria.code>=geometria.viewport*.85,JSON.stringify(geometria));
+    assert.ok(geometria.overflow<=3,JSON.stringify(geometria));
   }
   const paineis = reduzida.locator('[data-ce-debugger] > pre');
   assert.equal(await paineis.count(), 15);
@@ -150,11 +147,6 @@ try {
       await painel.press('ArrowDown');
       await reduzida.waitForFunction(elemento => elemento.scrollTop > 0, await painel.elementHandle(), {timeout: 2500});
     }
-  }
-  for(const depurador of await reduzida.locator('[data-ce-debugger]').all()){
-    await depurador.locator('[data-demo-code-toggle]').click();
-    assert.equal(await depurador.locator(':scope > pre > code .ce-debug-code-line:visible').count(),1);
-    assert.equal(await depurador.locator('[data-demo-code-toggle]').getAttribute('aria-expanded'),'false');
   }
   await exemplo.scrollIntoViewIfNeeded();
   await reduzida.waitForTimeout(9500);

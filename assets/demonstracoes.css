@@ -34,39 +34,53 @@
 .ce-debug-true { color: #a8f0b9; }
 .ce-debug-false { color: #ffc5ba; }
 
-/* No celular, a linha em execução e os estados permanecem próximos. */
-@media (max-width: 600px) {
-  .ce-demo[data-ce-debugger] > pre { max-height: min(32vh, 19rem); overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior-y: contain; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls button { min-width: 0; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls label { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls select { max-width: 100%; min-width: 0; }
-  .ce-demo[data-ce-debugger] .ce-demo-steps { padding-inline-start: 1rem; }
-}
-
-/* Modo de execução mobile: o programa não é duplicado nem reescrito.
-   Só a linha ativa é exibida por padrão; o código integral pode ser aberto. */
-.ce-debug-header { display: contents; }
-.ce-debug-toggle-code { display: none; }
-@media (max-width: 600px) {
-  .ce-demo[data-ce-debugger] { padding: .65rem; }
+/* Mobile: reduzir a estrutura aninhada, não esconder as linhas do programa.
+   Escopo: somente aulas com depuradores; desktop mantém os cartões existentes. */
+@media screen and (max-width: 600px) {
+  .ce-lesson-page .nl-layout:has([data-ce-debugger]) { padding-inline: 0 !important; }
+  .ce-lesson-page .nl-main:has([data-ce-debugger]) { padding-inline: 8px !important; }
+  .ce-lesson-page .nl-chapter:has([data-ce-debugger]),
+  .ce-lesson-page .nl-section:has([data-ce-debugger]) {
+    padding-inline: 0 !important; border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important; background: transparent !important;
+  }
+  .ce-lesson-page .nl-chapter:has([data-ce-debugger]) > header { padding-inline: 0; }
+  .ce-lesson-page .nl-section:has([data-ce-debugger]) {
+    border-top: 1px solid var(--ce-line,#345168) !important;
+  }
+  .ce-lesson-page .ce-demo[data-ce-debugger] {
+    padding: .65rem 0; border: 0; border-top: 1px solid var(--nl-stroke,#36506a);
+    border-radius: 0; margin: 1.2rem 0; max-width: 100%; min-width: 0;
+  }
   .ce-demo[data-ce-debugger] > h4 { margin: .2rem 0 .4rem; }
   .ce-demo[data-ce-debugger] > h4 + p { margin: .3rem 0; font-size: .88rem; line-height: 1.4; }
-  .ce-debug-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .35rem; margin: .5rem 0 .25rem; }
-  .ce-debug-header .ce-demo-progress { margin: 0; flex: 1 1 auto; font-size: .9rem; }
-  .ce-debug-toggle-code { display: block; min-height: 44px; padding: .3rem .55rem; border: 1px solid #578098; border-radius: 8px; color: #e8f5ff; background: #132b3b; font: inherit; font-size: .85rem; }
-  .ce-debug-toggle-code:focus-visible { outline: 3px solid #7bd9e5; outline-offset: 2px; }
-  .ce-lesson-page main .ce-demo.ce-debug-compact > pre { margin: .25rem 0 .45rem; padding: .6rem .55rem; max-height: none; overflow: visible !important; }
-  .ce-lesson-page main .ce-demo.ce-debug-compact > pre > code { display: grid; grid-template-columns: minmax(0,1fr); white-space: normal; }
-  .ce-demo.ce-debug-compact > pre > code > .ce-debug-code-line { display: none; }
-  .ce-demo.ce-debug-compact > pre > code > .ce-debug-code-line.ce-debug-active { display: block; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls button { padding: .3rem .15rem; font-size: .85rem; line-height: 1.25; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls label { font-size: .78rem; gap: .1rem; }
-  .ce-demo[data-ce-debugger] .ce-demo-controls select { padding: .2rem; font-size: .85rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-progress { margin: .35rem 0; font-size: .9rem; }
+  .ce-lesson-page main .ce-demo[data-ce-debugger] > pre {
+    width: 100%; max-width: 100%; padding: 8px !important; margin: .35rem 0 .5rem;
+    max-height: min(43vh, 23rem); max-height: min(43svh, 23rem);
+    overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior-y: contain;
+    font-size: .88rem; line-height: 1.5; tab-size: 4;
+  }
+  /* Uma linha lógica por bloco, preservando espaços e quebras no texto copiável.
+     O recuo da numeração é menor e a linha ativa tem destaque de largura inteira. */
+  .ce-lesson-page main .ce-demo[data-ce-debugger] > pre:has(.ce-debug-code-line) > code {
+    white-space: normal !important;
+  }
+  .ce-demo[data-ce-debugger] .ce-debug-code-line {
+    display: block; position: relative; padding-inline-start: 2.5ch;
+    white-space: pre-wrap !important; word-break: normal; overflow-wrap: anywhere;
+    min-height: 1.5em;
+  }
+  .ce-demo[data-ce-debugger] .ce-debug-code-line::before {
+    position: absolute; inset-inline-start: 0; min-width: 1.9ch; margin: 0;
+  }
+  .ce-demo[data-ce-debugger] .ce-demo-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls button { min-width: 0; padding: .3rem .2rem; font-size: .88rem; line-height: 1.25; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls label { min-width: 0; display: flex; flex-direction: column; font-size: .78rem; gap: .1rem; }
+  .ce-demo[data-ce-debugger] .ce-demo-controls select { max-width: 100%; min-width: 0; padding: .2rem; font-size: .88rem; }
   .ce-demo[data-ce-debugger] .ce-demo-steps { list-style: none; margin: .5rem 0 0; padding: 0; }
   .ce-demo[data-ce-debugger] .ce-demo-steps > li { padding: 0; }
-  .ce-demo[data-ce-debugger] .ce-debug-line-label { display: none; }
+  .ce-demo[data-ce-debugger] .ce-debug-line-label { margin-inline-start: .4rem; font-size: .82rem; }
   .ce-demo[data-ce-debugger] .ce-demo-state { margin: .35rem 0; padding: .5rem; font-size: .88rem; line-height: 1.4; }
   .ce-demo[data-ce-debugger] .ce-demo-steps > li > p { margin: .35rem 0; line-height: 1.45; }
   .ce-demo[data-ce-debugger] .ce-debug-visual { gap: .35rem; margin: .35rem 0; }

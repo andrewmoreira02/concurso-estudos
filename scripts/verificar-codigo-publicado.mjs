@@ -27,16 +27,8 @@ try{
     const firstCode=firstDebugger.locator(':scope > pre > code');
     const keyword=firstCode.locator('.ce-syntax-keyword').first();
     await firstDebugger.locator('.ce-debug-code-line.ce-debug-active').waitFor({timeout:5000});
-    // O modo compacto deve mostrar a linha ativa, não necessariamente a primeira palavra-chave.
-    // Expandir como o estudante faria e manter a exigência de palavra-chave visível.
-    const toggle=firstDebugger.locator('[data-demo-code-toggle]');
-    if(width<=600){
-      await toggle.waitFor({state:'visible',timeout:5000});
-      assert.equal(await toggle.getAttribute('aria-expanded'),'false','Modo compacto inicial');
-      assert.equal(await firstCode.locator('.ce-debug-code-line:visible').count(),1,'Somente linha ativa no modo compacto');
-      await toggle.click();
-      assert.equal(await toggle.getAttribute('aria-expanded'),'true','Código completo expandido');
-    }
+    assert.equal(await firstDebugger.locator('[data-demo-code-toggle]').count(),0,'Código completo sem alternância');
+    assert.ok(await firstCode.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.length>1&&linhas.every(linha=>getComputedStyle(linha).display!=='none')),'Todas as linhas devem permanecer disponíveis');
     await keyword.waitFor({state:'visible',timeout:5000});
     assert.equal(await page.locator('[data-ce-debugger]').count(),15,'Quantidade de depuradores no site');
     assert.equal(await page.locator('link[href*="demonstracoes.css"]').getAttribute('href'),'../assets/demonstracoes.css?v='+demoAssetVersion('css'));
@@ -53,15 +45,17 @@ try{
     assert(result.css.endsWith('?v='+lessonAssetVersion('css')), 'CSS publicado ainda não corresponde: '+result.css);
     assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
     await page.locator('#d24-1-1 [data-ce-debugger] > pre:has(> code)').first().screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
-    if(width<=600){
-      await toggle.click();
-      assert.equal(await toggle.getAttribute('aria-expanded'),'false','Retorno ao modo compacto');
-      assert.equal(await firstCode.locator('.ce-debug-code-line:visible').count(),1,'Retorno mantém linha ativa');
-    }
     const demos=page.locator('[data-ce-debugger]');
     for(let indice=0;indice<await demos.count();indice++){
       const demo=demos.nth(indice);
       const nome='artifacts/codigo-publicado/depurador-'+width+'-'+String(indice+1).padStart(2,'0');
+      if(width<=600){
+        const geometria=await demo.locator(':scope > pre > code').evaluate(el=>({viewport:document.documentElement.clientWidth,code:el.clientWidth,painel:el.parentElement.getBoundingClientRect().width,overflow:el.scrollWidth-el.clientWidth}));
+        assert.ok(geometria.painel>=geometria.viewport*.92,JSON.stringify(geometria));
+        assert.ok(geometria.code>=geometria.viewport*.85,JSON.stringify(geometria));
+        assert.ok(geometria.overflow<=3,JSON.stringify(geometria));
+        assert.ok(await demo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.length>1&&linhas.every(linha=>getComputedStyle(linha).display!=='none')));
+      }
       await demo.locator('[data-demo-action="restart"]').click();
       await demo.locator('[data-demo-action="pause"]').click();
       if(poco||width===1280){
@@ -69,6 +63,10 @@ try{
         const quantidade=await demo.locator('.ce-demo-steps > li').count();
         for(let passo=0;passo<Math.floor(quantidade/2);passo++)await demo.locator('[data-demo-action="next"]').evaluate(botao=>botao.click());
         await demo.screenshot({path:nome+'-intermediario.png',scale:'css'});
+        if(poco){
+          await demo.locator(':scope > pre').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+          await page.screenshot({path:nome+'-viewport.png',scale:'css'});
+        }
       }
       await demo.locator('[data-demo-action="finish"]').click();
       await demo.screenshot({path:nome+'.png',scale:'css'});
