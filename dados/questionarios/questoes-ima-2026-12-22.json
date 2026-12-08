@@ -261,6 +261,30 @@
         "d": "Não garante.",
         "e": "Prejudica recuperação."
       }
+    },
+    {
+      "id": "ima-d20-ti-lake-warehouse-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d20-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um órgão precisa conservar arquivos brutos de várias estruturas e, em outra camada, servir consultas analíticas com dados estruturados e modelados. Quais arquiteturas correspondem mais diretamente às duas finalidades?",
+      "options": {
+        "a": "Data Lake e Data Warehouse, respectivamente.",
+        "b": "Data Warehouse e Data Lake, respectivamente.",
+        "c": "Parquet e Kafka, exclusivamente.",
+        "d": "Dois bancos transacionais OLTP obrigatoriamente.",
+        "e": "Lakehouse e fila de mensagens, necessariamente."
+      },
+      "correct": "a",
+      "explanation": "Data Lake é adequado a armazenamento de dados variados, inclusive brutos; Data Warehouse prioriza dados modelados para análise. Um Lakehouse pode integrar capacidades, mas não é necessário para identificar as duas funções.",
+      "distractors": {
+        "b": "Inverte as finalidades predominantes.",
+        "c": "Parquet é formato de arquivo; Kafka é plataforma de eventos, não as duas arquiteturas solicitadas.",
+        "d": "OLTP é orientado a transações operacionais, não necessariamente ao armazenamento bruto e à análise descritos.",
+        "e": "Lakehouse combina capacidades; fila de mensagens não substitui uma camada analítica modelada."
+      }
     }
   ]
 }

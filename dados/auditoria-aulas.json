@@ -7539,18 +7539,6 @@
         "expires_at": "2026-12-08T04:46:00Z",
         "status": "reserved"
       },
-      "ima-2026-12-31": {
-        "execution_id": "audit-ti13-20261207-2346-91b2",
-        "reserved_at": "2026-12-08T02:46:00Z",
-        "expires_at": "2026-12-08T04:46:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-22": {
-        "execution_id": "audit-ti13-20261207-2346-91b2",
-        "reserved_at": "2026-12-08T02:49:00Z",
-        "expires_at": "2026-12-08T04:49:00Z",
-        "status": "reserved"
-      },
       "ima-2026-12-23": {
         "execution_id": "audit-ti13-20261207-2346-91b2",
         "reserved_at": "2026-12-08T02:49:00Z",
@@ -14688,20 +14676,35 @@
         "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
       },
       "ima-2026-12-22": {
-        "execution_id": "audit-ti-20261207-2300-d91fa2",
-        "at": "2026-12-08T02:18:00Z",
-        "status": "complementos_semanticos_integrados_aguardando_validacao",
-        "prior_count": 1,
-        "increment_for_same_cycle": false,
-        "integration_commit": "12d82c7250ebe268d150493482be414c4fbe94eb",
-        "questions_before": 8,
-        "questions_after": 12,
-        "added_questions": 4,
-        "issue_comment_id": 7503326584,
-        "pending": [
-          "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
+        "status": "partial",
+        "execution_id": "audit-ti13-20261207-2346-91b2",
+        "reference_head": "2ac3c16574883694394bd0b2a28733bf3ea6c5bb",
+        "prior_checkpoint": {
+          "execution_id": "audit-ti-20261207-2300-d91fa2",
+          "at": "2026-12-08T02:18:00Z",
+          "status": "complementos_semanticos_integrados_aguardando_validacao",
+          "prior_count": 1,
+          "increment_for_same_cycle": false,
+          "integration_commit": "12d82c7250ebe268d150493482be414c4fbe94eb",
+          "questions_before": 8,
+          "questions_after": 12,
+          "added_questions": 4,
+          "issue_comment_id": 7503326584,
+          "pending": [
+            "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
+          ],
+          "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        },
+        "verified": [
+          "Novo item autoral ima-d20-ti-lake-warehouse-v1 para TI-LIT-264; geradores reproduziram HTML original e regeneraram derivados; IDs anteriores preservados."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "pending": [
+          "CI, deploy, validação independente da aula e curadoria FURB."
+        ],
+        "next_action": "Validar commit integrado e concluir aceite semântico.",
+        "commits": [
+          "7e1ec52f9585b37b028a472e641b0ce373fb6021"
+        ]
       },
       "ima-2026-12-23": {
         "execution_id": "audit-ti-20261207-2300-d91fa2",
@@ -14720,20 +14723,35 @@
         "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
       },
       "ima-2026-12-31": {
-        "execution_id": "audit-ti-20261207-2300-d91fa2",
-        "at": "2026-12-08T02:18:00Z",
-        "status": "complementos_semanticos_integrados_aguardando_validacao",
-        "prior_count": 1,
-        "increment_for_same_cycle": false,
-        "integration_commit": "12d82c7250ebe268d150493482be414c4fbe94eb",
-        "questions_before": 8,
-        "questions_after": 14,
-        "added_questions": 6,
-        "issue_comment_id": 7503326584,
-        "pending": [
-          "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
+        "status": "partial",
+        "execution_id": "audit-ti13-20261207-2346-91b2",
+        "reference_head": "2ac3c16574883694394bd0b2a28733bf3ea6c5bb",
+        "prior_checkpoint": {
+          "execution_id": "audit-ti-20261207-2300-d91fa2",
+          "at": "2026-12-08T02:18:00Z",
+          "status": "complementos_semanticos_integrados_aguardando_validacao",
+          "prior_count": 1,
+          "increment_for_same_cycle": false,
+          "integration_commit": "12d82c7250ebe268d150493482be414c4fbe94eb",
+          "questions_before": 8,
+          "questions_after": 14,
+          "added_questions": 6,
+          "issue_comment_id": 7503326584,
+          "pending": [
+            "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
+          ],
+          "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        },
+        "verified": [
+          "Novo item autoral ima-d27-ti-dev-homolog-v1 para TI-LIT-244; geradores reproduziram HTML original e regeneraram derivados; IDs anteriores preservados."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "pending": [
+          "CI, deploy, validação independente da aula e curadoria FURB."
+        ],
+        "next_action": "Validar commit integrado e concluir aceite semântico.",
+        "commits": [
+          "7e1ec52f9585b37b028a472e641b0ce373fb6021"
+        ]
       },
       "ima-2027-01-05": {
         "execution_id": "audit-ti-20261207-2304-e2b7d5",

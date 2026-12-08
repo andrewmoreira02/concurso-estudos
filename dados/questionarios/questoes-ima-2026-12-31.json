@@ -309,6 +309,30 @@
         "c": "Depende da ação e condições.",
         "e": "Prepara backend e dependências."
       }
+    },
+    {
+      "id": "ima-d27-ti-dev-homolog-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d27-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe precisa experimentar alterações frequentes e, depois, validar a versão candidata com configuração representativa antes da liberação aos usuários reais. Qual associação dos ambientes é adequada?",
+      "options": {
+        "a": "Produção para experimentação; desenvolvimento para aceite.",
+        "b": "Homologação para usuários reais; produção para testes isolados.",
+        "c": "Desenvolvimento para alterações; homologação para validação representativa; produção para serviço real.",
+        "d": "Todos devem compartilhar as mesmas credenciais e dados reais.",
+        "e": "Homologação dispensa testes se a compilação foi bem-sucedida."
+      },
+      "correct": "c",
+      "explanation": "Desenvolvimento apoia mudanças e experimentação; homologação valida a versão candidata em condições representativas; produção atende usuários reais. Preserve isolamento e promova o artefato validado.",
+      "distractors": {
+        "a": "Inverte as finalidades e expõe usuários reais a experimentos indevidos.",
+        "b": "Produção é o ambiente de operação real, não o de testes isolados.",
+        "d": "Credenciais e dados devem ser segregados conforme risco e autorização.",
+        "e": "Compilar não demonstra atendimento funcional nem compatibilidade da configuração."
+      }
     }
   ]
 }
