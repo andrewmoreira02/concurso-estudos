@@ -37,3 +37,22 @@ try{
   await page.close();if(last)throw last;
  }
 }finally{await browser.close()}
+
+// O Pages precisa servir exatamente os HTMLs do lote editorial limpo, não apenas a aula de código.
+const editorialSlugs=['ima-2026-11-24','ima-2026-11-25','ima-2026-11-26','ima-2026-11-27','ima-2026-11-28','ima-2026-11-29'];
+for(const path of [...editorialSlugs.map(slug=>'aulas/'+slug+'.html'),'aulas.html']){
+ const expectedHtml=readFileSync(path,'utf8');
+ let error;
+ for(let attempt=0;attempt<12;attempt++){
+  try{
+   const response=await fetch(base+path+'?editorial='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   assert(response.ok,'HTTP '+response.status+' em '+path);
+   const actual=await response.text();
+   assert.equal(actual,expectedHtml,'Versão publicada diverge: '+path);
+   if(path!=='aulas.html')assert.doesNotMatch(actual,/Núcleo sugerido: 55 minutos|Ajuste ao tempo disponível|concentre-se nas lacunas/i,path);
+   console.log('Limpeza editorial publicada, HTML idêntico: '+path);
+   error=null;break;
+  }catch(e){error=e;console.log('Editorial '+path+' tentativa '+(attempt+1)+': '+String(e.message).slice(0,180));if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
+ }
+ if(error)throw error;
+}

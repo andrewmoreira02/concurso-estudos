@@ -7507,18 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8734,6 +8722,56 @@
             "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
           ],
           "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "a194987",
+              "success": [
+                47972205543,
+                47972205469,
+                47972205555,
+                47972205441
+              ],
+              "failure": [
+                47972205568
+              ],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "d6af7be",
+              "success": [
+                47973144727,
+                47973144677,
+                47973144747,
+                47973144690,
+                47973144688,
+                47973144738
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2026-11-24": {
@@ -9100,7 +9138,43 @@
         "commits": [
           "b532121dee2246b27d56e18cb75b52941665c4a6"
         ],
-        "updated_at": "2026-12-08T02:55:00Z"
+        "updated_at": "2026-12-08T02:55:00Z",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "47ff5b7",
+              "success": [
+                47975332526,
+                47975332485,
+                47975332483,
+                47975332464,
+                47975332575
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-11-25": {
         "execution_id": "audit-ti-20261207-2304-e2b7d5",
@@ -9293,7 +9367,45 @@
         "prior_count": 1,
         "increment_for_same_cycle": false,
         "integration_commit": "c7ffee3c0433ab8e22aa0d81acdb4b9e420a721c",
-        "issue_comment_id": 7503326584
+        "issue_comment_id": 7503326584,
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c7ffee3",
+              "success": [
+                47969231614,
+                47969231554,
+                47969231522,
+                47969231485,
+                47969231426
+              ],
+              "failure": [
+                47969231427
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-11-26": {
         "execution_id": "audit-20261207-1127-c47d3e9b",
@@ -9484,6 +9596,40 @@
             ],
             "official_check": "Leis federais consultadas no Planalto; portal FURB não abriu nesta sessão; não certificada nova conferência de erratas."
           }
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "a50899b",
+              "success": [
+                47811936223,
+                47811936156,
+                47811936235
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2026-11-27": {
@@ -9687,6 +9833,50 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "a50899b",
+              "success": [
+                47811936223,
+                47811936156,
+                47811936235
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "f4496f8",
+              "success": [
+                47812061253,
+                47812061241,
+                47812061191
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2026-11-28": {
@@ -9891,6 +10081,40 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "a50899b",
+              "success": [
+                47811936223,
+                47811936156,
+                47811936235
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-18": {
@@ -10993,6 +11217,43 @@
             "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
           ],
           "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "a194987",
+              "success": [
+                47972205543,
+                47972205469,
+                47972205555,
+                47972205441
+              ],
+              "failure": [
+                47972205568
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-19": {
@@ -12099,6 +12360,44 @@
             "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
           ],
           "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "b816461",
+              "success": [
+                47977014420,
+                47977014448,
+                47977014310,
+                47977014369,
+                47977014314
+              ],
+              "failure": [
+                47977014408
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-20": {
@@ -13199,6 +13498,43 @@
             "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
           ],
           "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "a194987",
+              "success": [
+                47972205543,
+                47972205469,
+                47972205555,
+                47972205441
+              ],
+              "failure": [
+                47972205568
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "revisao-casan-ima": {
@@ -13279,6 +13615,29 @@
             "lesson_blob": "bdf4bbdf0c1898ed53b5ee6223bbef7e7e57ac72",
             "next_action": "Retomar auditoria integrada após inspeção preliminar, sem incrementar contador; reservar novamente antes de editar."
           }
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "global:mobile-audit": {
@@ -13582,7 +13941,43 @@
           "Comparar PNGs com base aprovada, inspecionar novos/alterados e os 547 nós inconclusivos; verificar estados, foco, teclado e deploy correspondente.",
           "Coordenar remoção/substituição de ti-bigo-08 na trilha IMA com dono dos materiais, se continuar pertinente; não invadir reserva."
         ],
-        "next_action": "Consultar CI do HEAD deste checkpoint, corrigir falhas reais sob novas reservas, atualizar evidências e somente encerrar issue #2 após critérios completos."
+        "next_action": "Consultar CI do HEAD deste checkpoint, corrigir falhas reais sob novas reservas, atualizar evidências e somente encerrar issue #2 após critérios completos.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "4899a2a",
+              "success": [
+                47972525471,
+                47972525426
+              ],
+              "failure": [
+                47972525409,
+                47972525406
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "legislacao-casan": {
         "execution_id": "audit-20261208-0017-casan-6b12",
@@ -13844,7 +14239,44 @@
           "Revalidar CI e Pages na versão que contenha as alterações; completar avaliação por objetivo sem duplicar questões."
         ],
         "next_action": "Obter nova reserva e concluir as pendências sem incrementar contador até aceite integral.",
-        "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9"
+        "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "2187933",
+              "success": [
+                47970593281,
+                47970593132,
+                47970593148,
+                47970593443
+              ],
+              "failure": [
+                47970593079
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "administracao-publica-ima": {
         "execution_id": "audit-20261208-0017-casan-6b12",
@@ -14000,7 +14432,44 @@
           "Revalidar CI e Pages na versão que contenha as alterações; completar avaliação por objetivo sem duplicar questões."
         ],
         "next_action": "Obter nova reserva e concluir as pendências sem incrementar contador até aceite integral.",
-        "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9"
+        "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "2187933",
+              "success": [
+                47970593281,
+                47970593132,
+                47970593148,
+                47970593443
+              ],
+              "failure": [
+                47970593079
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "rlm": {
         "execution_id": "audit-20261208-0017-casan-6b12",
@@ -14170,7 +14639,45 @@
           "Revalidar CI e Pages na versão que contenha as alterações; completar avaliação por objetivo sem duplicar questões."
         ],
         "next_action": "Obter nova reserva e concluir as pendências sem incrementar contador até aceite integral.",
-        "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9"
+        "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "8dc7068",
+              "success": [
+                47970382656,
+                47970382617,
+                47970382683,
+                47970382970
+              ],
+              "failure": [
+                47970382641,
+                47970382744
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "portugues": {
         "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
@@ -14242,7 +14749,46 @@
             ],
             "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
           }
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c5ff2c4",
+              "success": [
+                47968698439,
+                47968698205,
+                47968698898,
+                47968698311,
+                47968698260,
+                47968698235
+              ],
+              "failure": [
+                47968698220
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "engenharia": {
         "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
@@ -14287,7 +14833,46 @@
         "pending": [
           "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c5ff2c4",
+              "success": [
+                47968698439,
+                47968698205,
+                47968698898,
+                47968698311,
+                47968698260,
+                47968698235
+              ],
+              "failure": [
+                47968698220
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "banco-dados": {
         "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
@@ -14332,7 +14917,46 @@
         "pending": [
           "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c5ff2c4",
+              "success": [
+                47968698439,
+                47968698205,
+                47968698898,
+                47968698311,
+                47968698260,
+                47968698235
+              ],
+              "failure": [
+                47968698220
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "seguranca": {
         "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
@@ -14377,7 +15001,46 @@
         "pending": [
           "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c5ff2c4",
+              "success": [
+                47968698439,
+                47968698205,
+                47968698898,
+                47968698311,
+                47968698260,
+                47968698235
+              ],
+              "failure": [
+                47968698220
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "algoritmos-oo": {
         "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
@@ -14449,7 +15112,46 @@
             ],
             "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
           }
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c5ff2c4",
+              "success": [
+                47968698439,
+                47968698205,
+                47968698898,
+                47968698311,
+                47968698260,
+                47968698235
+              ],
+              "failure": [
+                47968698220
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "global:curriculum-gerais": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -14470,7 +15172,45 @@
           "D": 0
         },
         "corrections_integrated": 34,
-        "pending": "Testes e deploy da versão; aceite integrado de teoria, todas as questões e mobile por aula, sem incrementar contadores nesta etapa."
+        "pending": "Testes e deploy da versão; aceite integrado de teoria, todas as questões e mobile por aula, sem incrementar contadores nesta etapa.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "451e44f",
+              "success": [
+                47904447465,
+                47904447345,
+                47904447390,
+                47904447385,
+                47904447415
+              ],
+              "failure": [
+                47904447467
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-21": {
         "status": "correcao_integrada_rastreabilidade_verificada_aceite_pendente",
@@ -14782,6 +15522,42 @@
             "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
           ],
           "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "2ac3c16",
+              "success": [
+                47973973910,
+                47973973805,
+                47973973914,
+                47973973782,
+                47973973787
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-22": {
@@ -14934,7 +15710,37 @@
           "Confirmar CI/Pages, inspeção visual no perfil POCO F8 Pro, quiz e persistência, curadoria FURB e aceite integrado.",
           "Verificar novo CI após correção da contagem do catálogo; verificar também rastreabilidade e testes funcionais."
         ],
-        "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite."
+        "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "af4ebff",
+              "success": [],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-23": {
         "execution_id": "mel-audit-20261208-0052-4a7e9c",
@@ -15083,7 +15889,45 @@
           "Workflow funcional histórico 47974497112 falhou; investigar resultado atual e causa.",
           "Verificar novo CI após correção da contagem do catálogo; verificar também rastreabilidade e testes funcionais."
         ],
-        "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite."
+        "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "d86c656",
+              "success": [
+                47982933205,
+                47982933289
+              ],
+              "failure": [
+                47982933201,
+                47982933246
+              ],
+              "cancelled": [
+                47982933228
+              ]
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-25": {
         "execution_id": "mel-audit-20261208-0052-4a7e9c",
@@ -15221,7 +16065,44 @@
           "Confirmar CI/Pages, inspeção visual no perfil POCO F8 Pro, quiz e persistência, curadoria FURB e aceite integrado.",
           "Verificar novo CI após correção da contagem do catálogo; verificar também rastreabilidade e testes funcionais."
         ],
-        "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite."
+        "next_action": "Verificar integração sem repetir complementos; incrementar somente após aceite.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "368fb62",
+              "success": [
+                47983024542,
+                47983024517,
+                47983024500
+              ],
+              "failure": [
+                47983024866,
+                47983024488
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-24": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -15238,6 +16119,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-12": {
@@ -15255,6 +16159,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-13": {
@@ -15272,6 +16199,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2026-12-26": {
@@ -15289,6 +16239,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-14": {
@@ -15306,6 +16279,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2027-01-15": {
@@ -15323,6 +16319,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2026-12-28": {
@@ -15340,6 +16359,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2026-12-30": {
@@ -15384,7 +16426,30 @@
             ],
             "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
           }
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-29": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -15401,6 +16466,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "ima-2026-11-29": {
@@ -15418,6 +16506,29 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
       },
       "global:followup-regressions": {
@@ -15708,7 +16819,45 @@
           "conclusion": "cancelled",
           "next": "Confirmar implantação de descendente com blobs iguais ou validar mudanças posteriores."
         },
-        "issue_comment_id": 7502662823
+        "issue_comment_id": 7502662823,
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "ed1b1ba",
+              "success": [
+                47966587729,
+                47966587699,
+                47966587800,
+                47966587798,
+                47966587634,
+                47966587613,
+                47966587822
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-09": {
         "execution_id": "audit-20261207-2246-ti33-34-7d90",
@@ -15807,7 +16956,45 @@
           "conclusion": "cancelled",
           "next": "Confirmar implantação de descendente com blobs iguais ou validar mudanças posteriores."
         },
-        "issue_comment_id": 7502662823
+        "issue_comment_id": 7502662823,
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "ed1b1ba",
+              "success": [
+                47966587729,
+                47966587699,
+                47966587800,
+                47966587798,
+                47966587634,
+                47966587613,
+                47966587822
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-06": {
         "execution_id": "audit-ti-20261207-2245-a91e7d",
@@ -15823,7 +17010,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "ae482e5",
+              "success": [
+                47966375607,
+                47966375477,
+                47966375530,
+                47966375545,
+                47966375537,
+                47966375517,
+                47966375487
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-07": {
         "execution_id": "audit-ti-20261207-2245-a91e7d",
@@ -15839,7 +17064,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "ae482e5",
+              "success": [
+                47966375607,
+                47966375477,
+                47966375530,
+                47966375545,
+                47966375537,
+                47966375517,
+                47966375487
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-02": {
         "status": "partial",
@@ -15871,7 +17134,44 @@
         "published_commit": "4ec511754d363e58329b6d9bad7b9a317c5a5545",
         "commits": [
           "4ec511754d363e58329b6d9bad7b9a317c5a5545"
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "4ec5117",
+              "success": [
+                47973734904,
+                47973734874,
+                47973735008,
+                47973734905,
+                47973734957,
+                47973735001
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-04": {
         "status": "partial",
@@ -15903,7 +17203,44 @@
         "published_commit": "4ec511754d363e58329b6d9bad7b9a317c5a5545",
         "commits": [
           "4ec511754d363e58329b6d9bad7b9a317c5a5545"
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "4ec5117",
+              "success": [
+                47973734904,
+                47973734874,
+                47973735008,
+                47973734905,
+                47973734957,
+                47973735001
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-16": {
         "status": "partial",
@@ -15935,7 +17272,44 @@
         "published_commit": "14d457f8968ae4ac8fc5049979395361af408a60",
         "commits": [
           "14d457f8968ae4ac8fc5049979395361af408a60"
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "14d457f",
+              "success": [
+                47973868369,
+                47973868088,
+                47973868149,
+                47973868160,
+                47973868084,
+                47973868124
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-07": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
@@ -15951,7 +17325,44 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "4d867e8",
+              "success": [
+                47966945018,
+                47966945095,
+                47966944953,
+                47966944948,
+                47966945015,
+                47966944943
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-08": {
         "status": "partial",
@@ -16010,7 +17421,44 @@
             ],
             "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
           }
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "14d457f",
+              "success": [
+                47973868369,
+                47973868088,
+                47973868149,
+                47973868160,
+                47973868084,
+                47973868124
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-09": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
@@ -16026,7 +17474,44 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "4d867e8",
+              "success": [
+                47966945018,
+                47966945095,
+                47966944953,
+                47966944948,
+                47966945015,
+                47966944943
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-10": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
@@ -16042,7 +17527,44 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "4d867e8",
+              "success": [
+                47966945018,
+                47966945095,
+                47966944953,
+                47966944948,
+                47966945015,
+                47966944943
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-11": {
         "execution_id": "audit-ti-20261207-2254-b6dfc2",
@@ -16058,7 +17580,44 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "4d867e8",
+              "success": [
+                47966945018,
+                47966945095,
+                47966944953,
+                47966944948,
+                47966945015,
+                47966944943
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-12": {
         "execution_id": "audit-ti-20261207-2258-c8e45a",
@@ -16074,7 +17633,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c92b15f",
+              "success": [
+                47968979598,
+                47968978462,
+                47968979000,
+                47968979048,
+                47968978320
+              ],
+              "failure": [
+                47968978631
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-14": {
         "execution_id": "audit-ti-20261207-2258-c8e45a",
@@ -16090,7 +17687,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c92b15f",
+              "success": [
+                47968979598,
+                47968978462,
+                47968979000,
+                47968979048,
+                47968978320
+              ],
+              "failure": [
+                47968978631
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-15": {
         "execution_id": "audit-ti-20261207-2258-c8e45a",
@@ -16106,7 +17741,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c92b15f",
+              "success": [
+                47968979598,
+                47968978462,
+                47968979000,
+                47968979048,
+                47968978320
+              ],
+              "failure": [
+                47968978631
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-17": {
         "execution_id": "audit-ti-20261207-2258-c8e45a",
@@ -16122,7 +17795,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c92b15f",
+              "success": [
+                47968979598,
+                47968978462,
+                47968979000,
+                47968979048,
+                47968978320
+              ],
+              "failure": [
+                47968978631
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-18": {
         "execution_id": "audit-ti-20261207-2258-c8e45a",
@@ -16138,7 +17849,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c92b15f",
+              "success": [
+                47968979598,
+                47968978462,
+                47968979000,
+                47968979048,
+                47968978320
+              ],
+              "failure": [
+                47968978631
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-19": {
         "execution_id": "audit-ti-20261207-2300-d91fa2",
@@ -16181,7 +17930,45 @@
             ],
             "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
           }
-        ]
+        ],
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "12d82c7",
+              "success": [
+                47969106011,
+                47969105881,
+                47969105827,
+                47969105877,
+                47969105810
+              ],
+              "failure": [
+                47969105812
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-21": {
         "execution_id": "audit-ti-20261207-2300-d91fa2",
@@ -16197,7 +17984,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "12d82c7",
+              "success": [
+                47969106011,
+                47969105881,
+                47969105827,
+                47969105877,
+                47969105810
+              ],
+              "failure": [
+                47969105812
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-22": {
         "status": "partial",
@@ -16230,7 +18055,56 @@
           "7e1ec52f9585b37b028a472e641b0ce373fb6021",
           "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
         ],
-        "published_commit": "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
+        "published_commit": "9c5b9845e4f8210423f1253fc0717a2d3f550b66",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "9c5b984",
+              "success": [
+                47974212264,
+                47974212333,
+                47974212441,
+                47974212370,
+                47974212366,
+                47974212311
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "2ac3c16",
+              "success": [
+                47973973910,
+                47973973805,
+                47973973914,
+                47973973782,
+                47973973787
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-23": {
         "status": "partial",
@@ -16263,7 +18137,57 @@
           "5b09bf82249a310327714c6102d54e035d59663d",
           "0547da8f09cf1e67effea9debda32b0bfc773d25"
         ],
-        "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25"
+        "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "0547da8",
+              "success": [
+                47974540409,
+                47974540346,
+                47974540350,
+                47974540493,
+                47974540325,
+                47974540538
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "9c5b984",
+              "success": [
+                47974212264,
+                47974212333,
+                47974212441,
+                47974212370,
+                47974212366,
+                47974212311
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2026-12-31": {
         "status": "partial",
@@ -16296,7 +18220,56 @@
           "7e1ec52f9585b37b028a472e641b0ce373fb6021",
           "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
         ],
-        "published_commit": "9c5b9845e4f8210423f1253fc0717a2d3f550b66"
+        "published_commit": "9c5b9845e4f8210423f1253fc0717a2d3f550b66",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "9c5b984",
+              "success": [
+                47974212264,
+                47974212333,
+                47974212441,
+                47974212370,
+                47974212366,
+                47974212311
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "2ac3c16",
+              "success": [
+                47973973910,
+                47973973805,
+                47973973914,
+                47973973782,
+                47973973787
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-05": {
         "execution_id": "audit-ti-20261207-2304-e2b7d5",
@@ -16312,7 +18285,45 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "c7ffee3",
+              "success": [
+                47969231614,
+                47969231554,
+                47969231522,
+                47969231485,
+                47969231426
+              ],
+              "failure": [
+                47969231427
+              ],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "ima-2027-01-11": {
         "status": "partial",
@@ -16345,7 +18356,57 @@
           "5b09bf82249a310327714c6102d54e035d59663d",
           "0547da8f09cf1e67effea9debda32b0bfc773d25"
         ],
-        "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25"
+        "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "0547da8",
+              "success": [
+                47974540409,
+                47974540346,
+                47974540350,
+                47974540493,
+                47974540325,
+                47974540538
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "9c5b984",
+              "success": [
+                47974212264,
+                47974212333,
+                47974212441,
+                47974212370,
+                47974212366,
+                47974212311
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "global:casan-removal": {
         "execution_id": "casan-curadoria-20261208-1330-d8c2",
@@ -17686,7 +19747,95 @@
         "pending": [
           "CI e deploy do HEAD integrado; aceite independente e integral dos 353 objetivos, alternativas e fontes, calibragem FURB, cobertura semântica false."
         ],
-        "next_action": "Validar CI, deploy e a evidência semântica individual de cada objetivo; não encerrar issue 7 nem incrementar contadores antes do aceite."
+        "next_action": "Validar CI, deploy e a evidência semântica individual de cada objetivo; não encerrar issue 7 nem incrementar contadores antes do aceite.",
+        "ci_reconciliacao_20261208": {
+          "execution_id": "mel-reconcile-20261208-1743-f62c",
+          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "historical_runs": [
+            {
+              "commit_prefix": "f46e4ab",
+              "success": [
+                47974614718,
+                47974614737,
+                47974614586,
+                47974614803,
+                47974614720
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "4ec5117",
+              "success": [
+                47973734904,
+                47973734874,
+                47973735008,
+                47973734905,
+                47973734957,
+                47973735001
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "14d457f",
+              "success": [
+                47973868369,
+                47973868088,
+                47973868149,
+                47973868160,
+                47973868084,
+                47973868124
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "9c5b984",
+              "success": [
+                47974212264,
+                47974212333,
+                47974212441,
+                47974212370,
+                47974212366,
+                47974212311
+              ],
+              "failure": [],
+              "cancelled": []
+            },
+            {
+              "commit_prefix": "0547da8",
+              "success": [
+                47974540409,
+                47974540346,
+                47974540350,
+                47974540493,
+                47974540325,
+                47974540538
+              ],
+              "failure": [],
+              "cancelled": []
+            }
+          ],
+          "current_global": {
+            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
+            "success": [
+              48110984417,
+              48110984301,
+              48110738578,
+              48110499061,
+              48110499432,
+              48110499148,
+              48110499300,
+              48110982795
+            ],
+            "latest_geradores": 48122265384,
+            "latest_backup": 48122265495,
+            "latest_pages": 48122264975,
+            "latest_published_workflow": 48122265449
+          },
+          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        }
       },
       "global:matrix-count-reconciliation": {
         "execution_id": "audit-matrix-reconcile-20261207-2357-3e21",
@@ -17733,12 +19882,13 @@
           "ima-2026-11-29"
         ],
         "verified": [
-          "Remoção exata de recados em quatro subseções; descrições temáticas em cinco JSONs, HTMLs e catálogo; 30 IDs de leitura preservados; teste preventivo para aulas 01–06."
+          "Remoção exata de recados em quatro subseções; descrições temáticas em cinco JSONs, HTMLs e catálogo; 30 IDs de leitura preservados; teste preventivo para aulas 01–06.",
+          "CI de geradores e --check aprovado; backup e Pages aprovados. HTTP direto via consulta externa indisponível; workflow público geral passou. Necessária comparação explícita dos seis HTMLs e catálogo com produção."
         ],
         "pending": [
-          "Identificar commit da integração e consultar CI de geradores/Pages; confirmar publicação e inspeção pertinente; continuar a partir da aula 07, microaulas, legados, modelos e geradores."
+          "Confirmar teste publicado específico 01–06 (novo teste no workflow existente), inspecionar estado relevante; continuar a partir da aula 07, microaulas, legados, modelos e geradores."
         ],
-        "next_action": "Conferir CI e Pages desta integração, não repetir lote; continuar MEL-LIMPEZA-EDITORIAL.",
+        "next_action": "Consultar teste publicado da limpeza editorial; não repetir a implementação 02–06; selecionar próximo lote.",
         "changes": [
           {
             "id": "ima-2026-11-25",
@@ -17769,6 +19919,32 @@
             "removed": 0,
             "read_ids": 6,
             "catalogHits": 0
+          }
+        ],
+        "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
+        "tests": [
+          {
+            "id": 48122265384,
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "teste preventivo 01–06 e --check de todos os HTMLs"
+          },
+          {
+            "id": 48122265495,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48122264975,
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "deploy"
+          },
+          {
+            "id": 48122265449,
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "testes públicos existentes, não comparação direta das cinco novas aulas"
           }
         ]
       }
