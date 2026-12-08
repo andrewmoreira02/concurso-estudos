@@ -7507,48 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-12-12": {
-        "execution_id": "mel-editorial-20261208-1800-8f3a",
-        "reserved_at": "2026-12-08T18:00:00.000Z",
-        "expires_at": "2026-12-08T20:00:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-14": {
-        "execution_id": "mel-editorial-20261208-1800-8f3a",
-        "reserved_at": "2026-12-08T18:00:00.000Z",
-        "expires_at": "2026-12-08T20:00:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-15": {
-        "execution_id": "mel-editorial-20261208-1800-8f3a",
-        "reserved_at": "2026-12-08T18:00:00.000Z",
-        "expires_at": "2026-12-08T20:00:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-16": {
-        "execution_id": "mel-editorial-20261208-1800-8f3a",
-        "reserved_at": "2026-12-08T18:00:00.000Z",
-        "expires_at": "2026-12-08T20:00:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-17": {
-        "execution_id": "mel-editorial-20261208-1800-8f3a",
-        "reserved_at": "2026-12-08T18:00:00.000Z",
-        "expires_at": "2026-12-08T20:00:00.000Z",
-        "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-editorial-20261208-1800-8f3a",
-        "reserved_at": "2026-12-08T18:00:00.000Z",
-        "expires_at": "2026-12-08T20:00:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-editorial-20261208-1800-8f3a",
-        "reserved_at": "2026-12-08T18:00:00.000Z",
-        "expires_at": "2026-12-08T20:00:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -19896,29 +19854,110 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-editorial-20261208-1754-c21f",
-        "at": "2026-12-08T17:54:34.000Z",
+        "execution_id": "mel-editorial-20261208-1800-8f3a",
+        "at": "2026-12-08T18:04:00Z",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "03b8b5d3af23c0728b61e88cddd1935d55a0b668",
+        "reference_head": "c0009faccbad1958fb5131d8faab9b2a578a0ee8",
+        "implementation_commit": "c0009faccbad1958fb5131d8faab9b2a578a0ee8",
         "prior_checkpoint": {
-          "execution_id": "mel-reconcile-20261208-1743-f62c",
-          "at": "2026-12-08T17:43:00Z",
+          "execution_id": "mel-editorial-20261208-1754-c21f",
+          "at": "2026-12-08T17:54:34.000Z",
           "status": "implementado_aguardando_validacao",
-          "reference_head": "55f9631a6a6fee31539459166d113182b477c601",
+          "reference_head": "03b8b5d3af23c0728b61e88cddd1935d55a0b668",
           "prior_checkpoint": {
-            "execution_id": "editorial-cleanup-20261208-1137-6f28",
+            "execution_id": "mel-reconcile-20261208-1743-f62c",
+            "at": "2026-12-08T17:43:00Z",
             "status": "implementado_aguardando_validacao",
-            "reference_head": "7846e94ae57ca92e0c9eb6b1146cb180d4ea9c62",
+            "reference_head": "55f9631a6a6fee31539459166d113182b477c601",
+            "prior_checkpoint": {
+              "execution_id": "editorial-cleanup-20261208-1137-6f28",
+              "status": "implementado_aguardando_validacao",
+              "reference_head": "7846e94ae57ca92e0c9eb6b1146cb180d4ea9c62",
+              "materials": [
+                "ima-2026-11-24"
+              ],
+              "verified": [
+                "Removido bloco exato; descrição temática; IDs de leitura preservados; catálogo coerente."
+              ],
+              "pending": [
+                "CI, Pages, demais aulas e teste preventivo."
+              ],
+              "next_action": "MEL-LIMPEZA-EDITORIAL"
+            },
             "materials": [
-              "ima-2026-11-24"
+              "ima-2026-11-24",
+              "ima-2026-11-25",
+              "ima-2026-11-26",
+              "ima-2026-11-27",
+              "ima-2026-11-28",
+              "ima-2026-11-29"
             ],
             "verified": [
-              "Removido bloco exato; descrição temática; IDs de leitura preservados; catálogo coerente."
+              "Remoção exata de recados em quatro subseções; descrições temáticas em cinco JSONs, HTMLs e catálogo; 30 IDs de leitura preservados; teste preventivo para aulas 01–06.",
+              "CI de geradores e --check aprovado; backup e Pages aprovados. HTTP direto via consulta externa indisponível; workflow público geral passou. Necessária comparação explícita dos seis HTMLs e catálogo com produção."
             ],
             "pending": [
-              "CI, Pages, demais aulas e teste preventivo."
+              "Confirmar teste publicado específico 01–06 (novo teste no workflow existente), inspecionar estado relevante; continuar a partir da aula 07, microaulas, legados, modelos e geradores."
             ],
-            "next_action": "MEL-LIMPEZA-EDITORIAL"
+            "next_action": "Consultar teste publicado da limpeza editorial; não repetir a implementação 02–06; selecionar próximo lote.",
+            "changes": [
+              {
+                "id": "ima-2026-11-25",
+                "removed": 1,
+                "read_ids": 6,
+                "catalogHits": 0
+              },
+              {
+                "id": "ima-2026-11-26",
+                "removed": 1,
+                "read_ids": 6,
+                "catalogHits": 0
+              },
+              {
+                "id": "ima-2026-11-27",
+                "removed": 1,
+                "read_ids": 6,
+                "catalogHits": 0
+              },
+              {
+                "id": "ima-2026-11-28",
+                "removed": 1,
+                "read_ids": 6,
+                "catalogHits": 0
+              },
+              {
+                "id": "ima-2026-11-29",
+                "removed": 0,
+                "read_ids": 6,
+                "catalogHits": 0
+              }
+            ],
+            "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
+            "tests": [
+              {
+                "id": 48122265384,
+                "status": "completed",
+                "conclusion": "success",
+                "scope": "teste preventivo 01–06 e --check de todos os HTMLs"
+              },
+              {
+                "id": 48122265495,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48122264975,
+                "status": "completed",
+                "conclusion": "success",
+                "scope": "deploy"
+              },
+              {
+                "id": 48122265449,
+                "status": "completed",
+                "conclusion": "success",
+                "scope": "testes públicos existentes, não comparação direta das cinco novas aulas"
+              }
+            ]
           },
           "materials": [
             "ima-2026-11-24",
@@ -19926,74 +19965,136 @@
             "ima-2026-11-26",
             "ima-2026-11-27",
             "ima-2026-11-28",
-            "ima-2026-11-29"
+            "ima-2026-11-29",
+            "ima-2026-12-07",
+            "ima-2026-12-08",
+            "ima-2026-12-09",
+            "ima-2026-12-10",
+            "ima-2026-12-11"
           ],
-          "verified": [
-            "Remoção exata de recados em quatro subseções; descrições temáticas em cinco JSONs, HTMLs e catálogo; 30 IDs de leitura preservados; teste preventivo para aulas 01–06.",
-            "CI de geradores e --check aprovado; backup e Pages aprovados. HTTP direto via consulta externa indisponível; workflow público geral passou. Necessária comparação explícita dos seis HTMLs e catálogo com produção."
-          ],
-          "pending": [
-            "Confirmar teste publicado específico 01–06 (novo teste no workflow existente), inspecionar estado relevante; continuar a partir da aula 07, microaulas, legados, modelos e geradores."
-          ],
-          "next_action": "Consultar teste publicado da limpeza editorial; não repetir a implementação 02–06; selecionar próximo lote.",
+          "previous_batch_acceptance": {
+            "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
+            "verification_commit": "ba9c086df2ae665d5e20e3a9a4eaa3875d52f38c",
+            "tests": [
+              48122265384,
+              48122265495,
+              48122264975,
+              48122265457,
+              48122265493,
+              48122996035,
+              48122995732,
+              48122993013
+            ],
+            "scope": "01–06: --check, backup, quiz, seis larguras automatizadas, HTMLs e catálogo idênticos no Pages; inspeção visual individual não certificada."
+          },
           "changes": [
             {
-              "id": "ima-2026-11-25",
-              "removed": 1,
+              "id": "ima-2026-12-07",
               "read_ids": 6,
-              "catalogHits": 0
+              "description": "Endereçamento IPv4, CIDR, sub-redes, rotas, NAT, DNS e DHCP."
             },
             {
-              "id": "ima-2026-11-26",
-              "removed": 1,
-              "read_ids": 6,
-              "catalogHits": 0
+              "id": "ima-2026-12-08",
+              "read_ids": 4,
+              "description": "Serviço e valor, sistema e cadeia de valor, práticas de gestão, SLA e melhoria contínua."
             },
             {
-              "id": "ima-2026-11-27",
-              "removed": 1,
-              "read_ids": 6,
-              "catalogHits": 0
+              "id": "ima-2026-12-09",
+              "read_ids": 4,
+              "description": "Tipos e coleções Java, generics, lambdas, Streams, threads e concorrência."
             },
             {
-              "id": "ima-2026-11-28",
-              "removed": 1,
-              "read_ids": 6,
-              "catalogHits": 0
+              "id": "ima-2026-12-10",
+              "read_ids": 4,
+              "description": "Tipos e estruturas Python, funções, escopo, iteradores, geradores, decoradores e exceções."
             },
             {
-              "id": "ima-2026-11-29",
-              "removed": 0,
-              "read_ids": 6,
-              "catalogHits": 0
+              "id": "ima-2026-12-11",
+              "read_ids": 4,
+              "description": "PHP 8+, MVC, rotas, middleware, Blade, Eloquent, transações e testes."
             }
           ],
-          "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
+          "verified": [
+            "Reconciliado aceite de publicação das aulas 01–06; run 48122995732 concluído com sucesso.",
+            "Aulas 07–11: descrição temática no JSON, HTML e catálogo; nenhuma alteração no corpo didático ou pesos; 22 IDs Lido preservados. Testes preventivo e público estendidos a 11 aulas.",
+            "Geradores e --check, backup e Pages do lote 07–11 aprovados; navegação 01–06 (48122265400) concluída com sucesso.",
+            "Proteção preventiva dinâmica proposta/integrada nesta alteração de scripts, com exceções explícitas dos 37 materiais anteriores ainda em triagem. Novas aulas são testadas automaticamente; nenhum HTML/JSON pedagógico adicional alterado.",
+            "Run 48124132226 concluído com sucesso: igualdade dos 11 HTMLs e catálogo no Pages, testes públicos de código/microaulas/questões. Run 48124652835 aprovado: proteção dinâmica e testes sintéticos. Comparação 75f377d..9566303: somente testes e documentação/registro, sem mudança de HTML/JSON pedagógico."
+          ],
+          "pending": [
+            "Limpeza das demais aulas e revisão de microaulas/legados/modelos/geradores, começando em 12–16. Inspeção visual individual ainda pertinente.",
+            "Reconciliar apenas resultados complementares ainda em execução registrados em tests; não repetir a limpeza 01–11 ou a proteção dinâmica já aprovada pelo gerador."
+          ],
+          "next_action": "Selecionar próximas aulas elegíveis 12–16 conforme prioridades e reservas; remover exceções no mesmo commit. Consultar resultados complementares de CI e inspeção; não aumentar contadores por limpeza.",
+          "implementation_commit": "75f377d44f01414ab1949c5fc6933dce61bc2273",
           "tests": [
             {
-              "id": 48122265384,
+              "id": 48124132180,
               "status": "completed",
               "conclusion": "success",
-              "scope": "teste preventivo 01–06 e --check de todos os HTMLs"
+              "scope": "gerador e teste 01–11"
             },
             {
-              "id": 48122265495,
+              "id": 48124132176,
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "backup"
+            },
+            {
+              "id": 48124130593,
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "Pages"
+            },
+            {
+              "id": 48124132226,
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "HTMLs 01–11 e catálogo no Pages"
+            },
+            {
+              "id": 48124132206,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48124131954,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48124132075,
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48122264975,
+              "id": 48124652835,
               "status": "completed",
               "conclusion": "success",
-              "scope": "deploy"
+              "scope": "Validar geradores didáticos"
             },
             {
-              "id": 48122265449,
-              "status": "completed",
-              "conclusion": "success",
-              "scope": "testes públicos existentes, não comparação direta das cinco novas aulas"
+              "id": 48124652794,
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "Verificar código no site publicado"
+            },
+            {
+              "id": 48124651669,
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "pages build and deployment"
             }
-          ]
+          ],
+          "inventory": {
+            "generated_sources": 48,
+            "cleaned": 11,
+            "pending_review": 37,
+            "remaining_catalog_descriptions_detected": 26,
+            "source_descriptions_12_17_confirmed": 6,
+            "note": "26 cartões contêm recados explícitos; aulas 12–17 têm recados nos JSONs apesar de cartões temáticos. Não usar varredura do catálogo como inventário integral."
+          },
+          "guard_commit": "95663034f9ae3ce2c2b95feb0a261ef5726d7ea1"
         },
         "materials": [
           "ima-2026-11-24",
@@ -20006,131 +20107,116 @@
           "ima-2026-12-08",
           "ima-2026-12-09",
           "ima-2026-12-10",
-          "ima-2026-12-11"
+          "ima-2026-12-11",
+          "ima-2026-12-12",
+          "ima-2026-12-14",
+          "ima-2026-12-15",
+          "ima-2026-12-16",
+          "ima-2026-12-17"
         ],
-        "previous_batch_acceptance": {
-          "implementation_commit": "b39769163d34dc65dca129d718edcc7caa04974e",
-          "verification_commit": "ba9c086df2ae665d5e20e3a9a4eaa3875d52f38c",
-          "tests": [
-            48122265384,
-            48122265495,
-            48122264975,
-            48122265457,
-            48122265493,
-            48122996035,
-            48122995732,
-            48122993013
-          ],
-          "scope": "01–06: --check, backup, quiz, seis larguras automatizadas, HTMLs e catálogo idênticos no Pages; inspeção visual individual não certificada."
-        },
-        "changes": [
-          {
-            "id": "ima-2026-12-07",
-            "read_ids": 6,
-            "description": "Endereçamento IPv4, CIDR, sub-redes, rotas, NAT, DNS e DHCP."
-          },
-          {
-            "id": "ima-2026-12-08",
-            "read_ids": 4,
-            "description": "Serviço e valor, sistema e cadeia de valor, práticas de gestão, SLA e melhoria contínua."
-          },
-          {
-            "id": "ima-2026-12-09",
-            "read_ids": 4,
-            "description": "Tipos e coleções Java, generics, lambdas, Streams, threads e concorrência."
-          },
-          {
-            "id": "ima-2026-12-10",
-            "read_ids": 4,
-            "description": "Tipos e estruturas Python, funções, escopo, iteradores, geradores, decoradores e exceções."
-          },
-          {
-            "id": "ima-2026-12-11",
-            "read_ids": 4,
-            "description": "PHP 8+, MVC, rotas, middleware, Blade, Eloquent, transações e testes."
-          }
+        "batch_materials": [
+          "ima-2026-12-12",
+          "ima-2026-12-14",
+          "ima-2026-12-15",
+          "ima-2026-12-16",
+          "ima-2026-12-17"
         ],
         "verified": [
-          "Reconciliado aceite de publicação das aulas 01–06; run 48122995732 concluído com sucesso.",
-          "Aulas 07–11: descrição temática no JSON, HTML e catálogo; nenhuma alteração no corpo didático ou pesos; 22 IDs Lido preservados. Testes preventivo e público estendidos a 11 aulas.",
-          "Geradores e --check, backup e Pages do lote 07–11 aprovados; navegação 01–06 (48122265400) concluída com sucesso.",
-          "Proteção preventiva dinâmica proposta/integrada nesta alteração de scripts, com exceções explícitas dos 37 materiais anteriores ainda em triagem. Novas aulas são testadas automaticamente; nenhum HTML/JSON pedagógico adicional alterado.",
-          "Run 48124132226 concluído com sucesso: igualdade dos 11 HTMLs e catálogo no Pages, testes públicos de código/microaulas/questões. Run 48124652835 aprovado: proteção dinâmica e testes sintéticos. Comparação 75f377d..9566303: somente testes e documentação/registro, sem mudança de HTML/JSON pedagógico."
+          "12 arquivos: somente descrição temática de cinco fontes JSON e cinco HTMLs, cinco cartões de catálogo e retirada de cinco exceções. 20 IDs Lido, teoria, questões, minutos e contadores preservados.",
+          "CI 48125372371: verificar-gerador-aulas, regerar-materiais --check e demais passos concluídos com sucesso.",
+          "Reconciliados mobile 48124132206 e publicação 48124652794 aprovados; Pages 48124651669 cancelado, mas 48124889678 aprovado em descendente com somente registro e fila alterados."
         ],
-        "pending": [
-          "Limpeza das demais aulas e revisão de microaulas/legados/modelos/geradores, começando em 12–16. Inspeção visual individual ainda pertinente.",
-          "Reconciliar apenas resultados complementares ainda em execução registrados em tests; não repetir a limpeza 01–11 ou a proteção dinâmica já aprovada pelo gerador."
-        ],
-        "next_action": "Selecionar próximas aulas elegíveis 12–16 conforme prioridades e reservas; remover exceções no mesmo commit. Consultar resultados complementares de CI e inspeção; não aumentar contadores por limpeza.",
-        "implementation_commit": "75f377d44f01414ab1949c5fc6933dce61bc2273",
         "tests": [
           {
-            "id": 48124132180,
-            "status": "completed",
-            "conclusion": "success",
-            "scope": "gerador e teste 01–11"
-          },
-          {
-            "id": 48124132176,
-            "status": "completed",
-            "conclusion": "success",
-            "scope": "backup"
-          },
-          {
-            "id": 48124130593,
-            "status": "completed",
-            "conclusion": "success",
-            "scope": "Pages"
-          },
-          {
-            "id": 48124132226,
-            "status": "completed",
-            "conclusion": "success",
-            "scope": "HTMLs 01–11 e catálogo no Pages"
-          },
-          {
-            "id": 48124132206,
+            "id": 48125372462,
+            "name": "Validar navegação e leitura mobile",
             "status": "in_progress",
             "conclusion": null
           },
           {
-            "id": 48124131954,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "id": 48124132075,
+            "id": 48125372371,
+            "name": "Validar geradores didáticos",
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "id": 48124652835,
+            "id": 48125372320,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48125372276,
+            "name": "Verificar código no site publicado",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48125372271,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48125372189,
+            "name": "Backup, migrações e planejamento no navegador",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48125370337,
+            "name": "pages build and deployment",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "previous_reconciled_runs": [
+          {
+            "id": 48124889678,
+            "name": "pages build and deployment",
             "status": "completed",
             "conclusion": "success",
-            "scope": "Validar geradores didáticos"
+            "head_sha": "11dfa3ecf1023bd7a92f957142ccce28a3e115dd"
           },
           {
             "id": 48124652794,
-            "status": "in_progress",
-            "conclusion": null,
-            "scope": "Verificar código no site publicado"
+            "name": "Verificar código no site publicado",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "95663034f9ae3ce2c2b95feb0a261ef5726d7ea1"
           },
           {
             "id": 48124651669,
+            "name": "pages build and deployment",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "head_sha": "95663034f9ae3ce2c2b95feb0a261ef5726d7ea1"
+          },
+          {
+            "id": 48124132206,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "75f377d44f01414ab1949c5fc6933dce61bc2273"
+          },
+          {
+            "id": 48124131954,
+            "name": "Validar navegação e leitura mobile",
             "status": "in_progress",
             "conclusion": null,
-            "scope": "pages build and deployment"
+            "head_sha": "75f377d44f01414ab1949c5fc6933dce61bc2273"
           }
         ],
         "inventory": {
           "generated_sources": 48,
-          "cleaned": 11,
-          "pending_review": 37,
-          "remaining_catalog_descriptions_detected": 26,
-          "source_descriptions_12_17_confirmed": 6,
-          "note": "26 cartões contêm recados explícitos; aulas 12–17 têm recados nos JSONs apesar de cartões temáticos. Não usar varredura do catálogo como inventário integral."
+          "cleaned": 16,
+          "pending_review": 32
         },
-        "guard_commit": "95663034f9ae3ce2c2b95feb0a261ef5726d7ea1"
+        "pending": [
+          "Reconciliar resultados deste lote e navegação 48124131954; inspeção visual pertinente individual ainda não certificada.",
+          "Limpar aulas 17 em diante, microaulas, materiais legados, modelos e geradores. Não repetir 01–11 nem implementação 12–16."
+        ],
+        "next_action": "Reconciliar runs do commit c0009faccbad1958fb5131d8faab9b2a578a0ee8 e selecionar aulas 17–21 elegíveis em nova rodada."
       }
     },
     "completed": {
