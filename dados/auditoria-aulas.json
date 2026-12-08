@@ -7526,12 +7526,6 @@
         "expires_at": "2026-12-08T05:51:37.425Z",
         "status": "reserved"
       },
-      "global:integration": {
-        "execution_id": "quiz-regression-20261208-0050-8c29",
-        "reserved_at": "2026-12-08T03:51:37.425Z",
-        "expires_at": "2026-12-08T05:51:37.425Z",
-        "status": "reserved"
-      },
       "ima-2027-01-16": {
         "execution_id": "mel-aulas-20261208-0050-b7c2",
         "reserved_at": "2026-12-08T03:52:00Z",
@@ -16365,6 +16359,20 @@
           "Issue #8: cinco materiais compartilhados ainda reservados por outra execução; retomar triagem dos itens exclusivos sem apagar histórico."
         ],
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
+      },
+      "global:quiz-regression": {
+        "execution_id": "quiz-regression-20261208-0050-8c29",
+        "at": "2026-12-08T03:52:58.781Z",
+        "status": "correcao_integrada_ci_deploy_pendentes",
+        "commit": "5efd688eb437cd876647e44fe38bd0f1164604b1",
+        "verified": [
+          "Questão original ti-bigo-08 permanece anulada; substituta ti-bigo-08-v2 com Θ(n) e elegibilidade CASAN/IMA; três IDs únicos na microaula ima-alg-1-1.",
+          "Validação de catálogo rejeita anuladas, inexistentes ou inelegíveis; regressão positiva explícita de três acertos e três negativas adicionadas."
+        ],
+        "pending": [
+          "Confirmar execução de scripts/verificar-microaulas-ima.mjs e scripts/verificar-cobrado-prova.mjs, CI relevante, publicação Pages e site servido; preservar fixture histórica CASAN e coordenar retirada com MEL-CASAN-CURADORIA."
+        ],
+        "next_action": "Consultar workflows do commit 5efd688eb437cd876647e44fe38bd0f1164604b1 ou descendente equivalente; corrigir falhas antes de remover MEL-REG-QUIZ."
       }
     },
     "completed": {
