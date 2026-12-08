@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:14:00Z",
+  "updated_at": "2026-12-08T02:15:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7163,6 +7163,15 @@
         "4e0fa64f9bd0a9ed463937478aa498bf23b4e917",
         "4b68d717be923ab34b99b837233cd1ccb13ea86f"
       ]
+    },
+    "ti_literal_matrix": {
+      "path": "dados/rastreabilidade-ti-literal.json",
+      "objectives": 353,
+      "counts": {
+        "evidencia_candidata_aceite_pendente": 340,
+        "parcial_requer_revisao": 13
+      },
+      "status": "matriz_operacional_pendente_aceite"
     }
   },
   "integrated_audit": {
@@ -7636,12 +7645,6 @@
         "execution_id": "audit-ti-20261207-2304-e2b7d5",
         "reserved_at": "2026-12-08T02:04:00Z",
         "expires_at": "2026-12-08T04:04:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-ti-20261207-2313-matriz",
-        "reserved_at": "2026-12-08T02:13:00Z",
-        "expires_at": "2026-12-08T04:13:00Z",
         "status": "reserved"
       }
     },
