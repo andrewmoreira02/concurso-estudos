@@ -7507,12 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:editorial-automation": {
-        "execution_id": "mel-auto-20261208-1805-c67e",
-        "reserved_at": "2026-12-08T18:05:00.000Z",
-        "expires_at": "2026-12-08T20:05:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -20172,8 +20166,8 @@
           {
             "id": 48125370337,
             "name": "pages build and deployment",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "cancelled"
           }
         ],
         "previous_reconciled_runs": [
@@ -20222,7 +20216,23 @@
           "Reconciliar resultados deste lote e navegação 48124131954; inspeção visual pertinente individual ainda não certificada.",
           "Limpar aulas 17 em diante, microaulas, materiais legados, modelos e geradores. Não repetir 01–11 nem implementação 12–16."
         ],
-        "next_action": "Reconciliar runs do commit c0009faccbad1958fb5131d8faab9b2a578a0ee8 e selecionar aulas 17–21 elegíveis em nova rodada."
+        "next_action": "Reconciliar runs do commit c0009faccbad1958fb5131d8faab9b2a578a0ee8 e selecionar aulas 17–21 elegíveis em nova rodada.",
+        "last_ci_check": "2026-12-08T18:06:00Z"
+      },
+      "global:editorial-automation": {
+        "execution_id": "mel-auto-20261208-1805-c67e",
+        "at": "2026-12-08T18:06:00Z",
+        "status": "bloqueio_externo",
+        "verified": [
+          "Automação horária existente ativa; RRULE FREQ=HOURLY, configuração preservada.",
+          "Último disparo agendado de 08/12 às 14h50 BRT (executado 14h44–14h45), estado técnico completed; relatório declara zero consultas efetivas, zero correções e zero aceites. Não confundir conclusão da execução com manutenção comprovada.",
+          "Instruções da automação atualizadas e relidas: primeira ação obrigatória fetch_file de melhorias.md, alternativa fetch por URL em caso de falha, registro de erro concreto, execução e reconciliação efetivas. Nenhuma segunda automação criada."
+        ],
+        "pending": [
+          "Obter disparo agendado posterior com leitura real do GitHub, alteração editorial elegível, commit, testes, deploy e aceite. Não usar disparo manual como comprovação autônoma.",
+          "Configuração externa não autorizada permanece fora do escopo."
+        ],
+        "next_action": "Consultar histórico da automação existente e correlacionar resultado agendado com commits/runs/checkpoint do repositório. Não fechar issue #1."
       }
     },
     "completed": {
