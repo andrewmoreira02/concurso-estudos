@@ -18,6 +18,7 @@ const parse=(key,fallback)=>{try{const x=JSON.parse(localStorage.getItem(key)||'
 const el=(name,text,className)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let bank=null,config=null,casanLoad=null,reviewOpenSequence=0;
+const activeExam=id=>!!config?.exams?.[id]&&!['arquivado','concluído','concluido'].includes(config.exams[id].status);
 function validQuestion(q){
  return q&&typeof q.id==='string'&&/^[a-z0-9-]{3,60}$/.test(q.id)&&
  ['ti','portugues','rlm','legislacao','atualidades','adm'].includes(q.subject)&&
@@ -300,7 +301,7 @@ function getTasks(){
  const finished=parse(DONE_KEY,{}),done=finished&&typeof finished==='object'&&!Array.isArray(finished)?finished:{};
  const tasks=[];
  for(const s of logs()){
-   if(s.valid<=s.correct)continue;
+   if(!activeExam(s.exam)||s.valid<=s.correct)continue;
    for(const days of new Set(intervals)){
      if(!Number.isInteger(days)||days<1||days>90)continue;
      const baseDate=new Date(s.date+'T12:00:00Z');if(!Number.isFinite(baseDate.valueOf())||baseDate.toISOString().slice(0,10)!==s.date)continue;
@@ -416,7 +417,7 @@ function renderTasks(){
 }
 async function openReview(task){
  const stage=document.getElementById('reviewAutoPractice');
- if(!stage)return;
+ if(!stage||!activeExam(task.session.exam))return;
  const sequence=++reviewOpenSequence;
  if(task.session.exam==='casan'){
   try{await loadCasanBanks();}
@@ -543,7 +544,7 @@ async function init(){
    const a=el('a','Escolher microaula no catálogo');a.href='../aulas.html#ima-microtrilha';
    practice.replaceChildren(el('p','Selecione uma microaula no catálogo para abrir suas questões. Nenhum progresso foi alterado.'),a);return;
  }
- try{await load();if(practice){if(['saturday','topic'].includes(practice.dataset.cePractice))await loadCasanBanks();await renderPractice();}if(reviews){await loadDailyPool();await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
+ try{await load();if(practice){if(['saturday','topic'].includes(practice.dataset.cePractice)){if(!activeExam('casan')){practice.replaceChildren(el('p','Material de concurso encerrado. Os registros anteriores permanecem no histórico privado.'));const count=document.getElementById('practiceCount');if(count)count.textContent='Concurso arquivado';return;}await loadCasanBanks();}await renderPractice();}if(reviews){await loadDailyPool();await renderReview();listen();if(document.getElementById('ce-ima-adaptive')){renderDiagnostic();mountAdaptivePractice();for(const event of ['ce:practice-recorded','concurso:progress-change','storage','concurso:sync-status'])addEventListener(event,renderDiagnostic);}}}
  catch(error){
    const stage=practice||reviews;
    stage?.replaceChildren(el('p','Não foi possível carregar as questões: '+error.message+'. O progresso salvo não foi alterado.'));

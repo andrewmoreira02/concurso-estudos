@@ -44,6 +44,18 @@ try{
  await page.locator('#importFile').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"format":"invalido"}')});await page.locator('#saveState').filter({hasText:'Não foi possível restaurar'}).waitFor();assert.deepEqual(await storage('ce_question_logs_v1'),before);results.push('Cancelamento e arquivo inválido não alteram sessões');
  await open('planejamento.html');const proposal=page.getByRole('region',{name:'Proposta adaptativa por capacidade'});await proposal.locator('article').first().waitFor({timeout:30000});assert.equal(await proposal.locator('article').count(),2);const headings=await proposal.locator('article h3').allTextContents();assert(headings.every(h=>/\/60 min/.test(h)));assert((await proposal.locator('article').first().innerText()).includes('Revisão'));assert((await page.getByRole('region',{name:'Revisões prioritárias na semana'}).innerText()).includes('Sessão sintética'));assert.deepEqual(await storage('ce_question_logs_v1'),before);await proposal.screenshot({path:'artifacts/backup-planning/agenda-390.png'});results.push('Agenda semanal respeita dois dias e 60 minutos; revisão antes de teoria; sem avaliação automática');
  await open('revisoes.html');const history=page.locator('#ce-error-history');await history.locator('details').first().waitFor({timeout:30000});await history.locator('summary').first().click();const select=history.locator('select').first();assert.equal(await select.inputValue(),'conceitual');await select.selectOption('atencao');assert.equal((await storage('ce_question_logs_v1')).find(s=>s.id===id).errorKinds['ima-d1-q1'],'atencao');await history.locator('select').first().selectOption('nao-classificado');assert.equal((await storage('ce_question_logs_v1')).find(s=>s.id===id).errorKinds['ima-d1-q1'],undefined);results.push('Classificação de erro histórico editável e reversível');
+ // Registro de concurso encerrado permanece íntegro, mas não gera revisão ativa.
+ const archived={...log,id:'session-12347-abcdef',exam:'casan',topic:'Histórico CASAN sintético',questionIds:['archived-test'],wrongQuestionIds:['archived-test'],errorKinds:{}};
+ await page.evaluate(x=>{const k='ce_question_logs_v1',logs=JSON.parse(localStorage.getItem(k));logs.push(x);localStorage.setItem(k,JSON.stringify(logs));},archived);
+ const archivedBefore=await storage('ce_question_logs_v1');
+ await open('revisoes.html');await page.locator('#reviewAutoList .ce-auto-review-item').first().waitFor({timeout:30000});
+ assert(!(await page.locator('#reviewAutoList').innerText()).includes(archived.topic),'Revisão automática de concurso arquivado');
+ assert(!(await page.locator('#reviewQueue').count())||!(await page.locator('#reviewQueue').innerText()).includes(archived.topic));
+ assert.equal(await page.locator('#practiceExam option[value="casan"]').count(),0);
+ assert.deepEqual(await storage('ce_question_logs_v1'),archivedBefore,'Histórico arquivado alterado');
+ await open('aulas/questoes-casan-21-11.html');await page.getByText('Material de concurso encerrado.',{exact:false}).waitFor({timeout:20000});assert.equal(await page.locator('form[data-ce-quiz]').count(),0);
+ assert.deepEqual(await storage('ce_question_logs_v1'),archivedBefore);
+ results.push('Sessões arquivadas preservadas sem novas revisões ou questionários CASAN ativos');
  // As aulas mistas aparecem uma vez por filtro aplicável; nenhuma leitura é concedida.
  await open('aulas.html');
  for(const [category,ids] of [['portugues',['ima-2026-11-29']],['rlm',['ima-2026-11-29','ima-2027-01-20']],['tecnologia',['ima-2027-01-20']],['legislacao',['ima-2027-01-20']],['administracao',['ima-2026-11-27','administracao-publica-ima']]]){

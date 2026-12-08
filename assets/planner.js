@@ -328,6 +328,7 @@ function reviewTasks(){
  const logs=getLogs(),completed=getReviewDone();
  const out=[];
  for(const s of logs){
+   if(!activeExam(s.exam))continue;
    const errors=s.valid-s.correct;
    if(errors<=0)continue;
    for(const offset of REVIEW_OFFSETS){

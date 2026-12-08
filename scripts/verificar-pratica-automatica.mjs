@@ -23,6 +23,7 @@ const server=createServer(async(req,res)=>{
   // Cenário histórico do sábado CASAN. Produção mantém IMA como prioridade.
   if(url.pathname==='/dados/concursos.json'){
     const cfg=JSON.parse(bytes.toString('utf8'));
+    cfg.exams.casan.status='ativo'; // Somente fixture histórica, nunca a configuração publicada.
     if(!cfg.priority_windows.some(w=>w.exam==='casan'&&w.from<='2026-11-21'&&w.through>='2026-11-21')){
       cfg.priority_windows.unshift({from:'2026-11-20',through:'2026-11-21',exam:'casan',contest:'CASAN 2026 · AOCP',title:'CASAN — cenário histórico de teste',desc:'Fixture sintética de véspera.',href:'aulas.html',link:'Abrir aulas',origin:'Fixture local do teste'});
     }
