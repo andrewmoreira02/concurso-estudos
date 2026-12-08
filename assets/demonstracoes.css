@@ -20,3 +20,16 @@
 
 /* Comentários precisam manter WCAG AA inclusive sobre a linha ativa. */
 .ce-demo .ce-debug-active .ce-syntax-comment { color: #c4d3dc; }
+
+/* Representações de coleções e alterações de estado, com contraste e quebra responsiva. */
+.ce-debug-visual { display: grid; gap: .55rem; margin: .55rem 0; min-width: 0; }
+.ce-debug-collection-label { color: #c2dbe8; font-size: .82rem; margin-bottom: .3rem; }
+.ce-debug-cells { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ce-debug-cell { min-width: 2.1rem; padding: .2rem .4rem; text-align: center; border: 1px solid #6b8ba0; border-radius: 6px; background: #122b3b; color: #e8f5ff; display: grid; gap: .15rem; }
+.ce-debug-cell small { color: #b7c9d5; font-size: .72rem; }
+.ce-debug-cell.ce-debug-selected { border: 2px solid #fce58b; color: #fce58b; }
+.ce-debug-cell.ce-debug-discarded { background: #1d2933; border-style: dashed; color: #c2ced5; }
+.ce-debug-cell.ce-debug-discarded > span { text-decoration: line-through; }
+.ce-debug-changed { background: #29445b; color: #fff1b0; font-weight: 600; }
+.ce-debug-true { color: #a8f0b9; }
+.ce-debug-false { color: #ffc5ba; }

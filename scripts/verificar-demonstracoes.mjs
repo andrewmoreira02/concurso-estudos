@@ -34,6 +34,9 @@ try {
   await demonstracao.locator('[data-demo-action="restart"]').click();
   await pagina.waitForFunction(({elemento, total}) => elemento.textContent === 'Etapa ' + total + ' de ' + total, {elemento: await progresso.elementHandle(), total}, {timeout: total * 10000});
   assert.match(await etapas.last().textContent(), /resultado = 5/);
+  assert.ok(await demonstracao.locator('.ce-debug-cell').count() > 0);
+  assert.ok(await demonstracao.locator('.ce-debug-discarded').count() > 0);
+  assert.ok(await demonstracao.locator('.ce-debug-changed').count() > 0);
   assert.equal(await demonstracao.locator('.ce-demo-steps > li:not([hidden])').count(), 1);
   assert.equal(await demonstracao.locator('[data-demo-action="next"]').isDisabled(), true);
   assert.equal(await demonstracao.evaluate(elemento => elemento.scrollWidth <= elemento.clientWidth + 2), true);

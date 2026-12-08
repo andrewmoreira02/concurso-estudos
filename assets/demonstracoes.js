@@ -6,6 +6,71 @@
   for (const demonstracao of document.querySelectorAll("[data-ce-demo]")) {
     const etapas = [...demonstracao.querySelectorAll(".ce-demo-steps > li")];
     if (etapas.length < 2) continue;
+
+    // Os dados vêm exclusivamente dos estados declarados, sem executar código no navegador.
+    const estados = etapas.map(etapa=>etapa.querySelector(".ce-demo-state").textContent);
+    function campos(texto){
+      const dados=new Map();
+      for(const segmento of texto.split(/\n|\s+\|\s+/)){
+        const campo=segmento.match(/^([a-zA-ZÀ-ÿ_][a-zA-ZÀ-ÿ_0-9]*)\s*=\s*(.+)$/);
+        if(campo)dados.set(campo[1],campo[2]);
+      }
+      return dados;
+    }
+    let vetorFixo=null,limites=null;
+    for(const [indice,etapa] of etapas.entries()){
+      const estado=estados[indice], anterior=indice?campos(estados[indice-1]):new Map();
+      const atual=campos(estado);
+      const quadro=etapa.querySelector(".ce-demo-state");
+      quadro.replaceChildren();
+      estado.split("\n").forEach((linha,posicao)=>{
+        if(posicao)quadro.append("\n");
+        const trecho=document.createElement("span");
+        trecho.textContent=linha;
+        if([...campos(linha)].some(([chave,valor])=>anterior.has(chave)&&anterior.get(chave)!==valor)){
+          trecho.className="ce-debug-changed";
+          trecho.title="Valor alterado em relação à etapa anterior";
+        }
+        if(/→\s*(verdadeiro|verdadeira)\s*$/.test(linha))trecho.classList.add("ce-debug-true");
+        if(/→\s*(falso|falsa)\s*$/.test(linha))trecho.classList.add("ce-debug-false");
+        quadro.append(trecho);
+      });
+      const visual=document.createElement("div");
+      visual.className="ce-debug-visual";
+      const colecoes=[];
+      const vetor=estado.match(/^vetor\s*=\s*\[([^\[\]]*)\]/m);
+      if(vetor)vetorFixo=vetor[1].split(",").map(valor=>valor.trim()).filter(Boolean);
+      if(vetorFixo){
+        if(atual.has("esquerda")&&atual.has("direita"))limites=[Number(atual.get("esquerda")),Number(atual.get("direita"))];
+        const centro=atual.has("meio")?Number(atual.get("meio")):atual.has("indice")?Number(atual.get("indice")):null;
+        colecoes.push(["Vetor — índices",vetorFixo,centro,limites]);
+      }
+      for(const [chave,rotulo] of [["lista","Lista"],["pilha","Pilha — base → topo"],["fila","Fila — frente → fim"]]){
+        const padrao=new RegExp("^"+chave+"\\s*(?:=|:)\\s*\\[([^\\[\\]]*)\\]","m");
+        const match=estado.match(padrao);
+        if(match)colecoes.push([rotulo,match[1].split(",").map(valor=>valor.trim()).filter(Boolean),null,null]);
+      }
+      for(const [rotulo,valores,centro,intervalo] of colecoes){
+        const grupo=document.createElement("div");grupo.className="ce-debug-collection";
+        const titulo=document.createElement("div");titulo.className="ce-debug-collection-label";titulo.textContent=rotulo;grupo.append(titulo);
+        const celulas=document.createElement("div");celulas.className="ce-debug-cells";
+        if(!valores.length){const vazio=document.createElement("span");vazio.textContent="Vazia";celulas.append(vazio);}
+        valores.forEach((valor,posicao)=>{
+          const celula=document.createElement("span");celula.className="ce-debug-cell";
+          const descartado=intervalo&&(posicao<intervalo[0]||posicao>intervalo[1]);
+          const selecionado=posicao===centro;
+          celula.classList.toggle("ce-debug-discarded",Boolean(descartado));
+          celula.classList.toggle("ce-debug-selected",selecionado);
+          celula.setAttribute("aria-label","Índice "+posicao+", valor "+valor+(descartado?", fora do intervalo":"")+(selecionado?", posição selecionada":""));
+          const numero=document.createElement("small");numero.textContent=String(posicao);
+          const conteudo=document.createElement("span");conteudo.textContent=valor;
+          celula.append(numero,conteudo);celulas.append(celula);
+        });
+        grupo.append(celulas);visual.append(grupo);
+      }
+      if(colecoes.length)quadro.before(visual);
+    }
+
     const controles = demonstracao.querySelector(".ce-demo-controls");
     const progresso = demonstracao.querySelector("[data-demo-progress]");
     const status = demonstracao.querySelector("[data-demo-status]");
