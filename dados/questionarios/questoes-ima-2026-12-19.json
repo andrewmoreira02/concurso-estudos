@@ -323,6 +323,30 @@
         "c": "Mascara erros de recursos.",
         "e": "SPA não exige offline."
       }
+    },
+    {
+      "id": "ima-d18-ti-html-table-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d18-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma tabela HTML mostra números de licenças e respectivas situações. Qual estrutura identifica uma linha e associa corretamente os cabeçalhos das colunas aos dados em uma tabela simples?",
+      "options": {
+        "a": "Usar <td> para a linha e <tr> para cada célula.",
+        "b": "Usar <tr> para cada linha, <th scope=\"col\"> nos cabeçalhos de coluna e <td> nas células de dados.",
+        "c": "Usar <caption> para cada célula e <div> para todos os cabeçalhos.",
+        "d": "Usar <thead> para cada célula de dados e dispensar <tr>.",
+        "e": "Usar <table> para cada linha e somente CSS para indicar os cabeçalhos."
+      },
+      "correct": "b",
+      "explanation": "<table> representa dados tabulares, <tr> agrupa as células de uma linha, <th> representa cabeçalho e <td> representa célula de dados. Em tabela simples, scope=\"col\" explicita que o cabeçalho se aplica à coluna. A legenda <caption> identifica a tabela e <thead> agrupa as linhas de cabeçalho.",
+      "distractors": {
+        "a": "Inverte a linha <tr> e a célula <td>.",
+        "c": "<caption> é a legenda da tabela, não uma célula; div não fornece semântica de cabeçalho tabular.",
+        "d": "<thead> agrupa linhas de cabeçalho, não células isoladas; as células ficam dentro de <tr>.",
+        "e": "<table> representa a tabela inteira; destaque CSS sozinho não comunica a associação semântica entre cabeçalhos e dados."
+      }
     }
   ]
 }

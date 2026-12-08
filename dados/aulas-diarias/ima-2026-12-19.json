@@ -50,6 +50,14 @@
             {
               "type": "warning",
               "text": "Não use div clicável como substituto de button sem necessidade."
+            },
+            {
+              "type": "concept",
+              "title": "Tabelas de dados acessíveis",
+              "paragraphs": [
+                "Use <table> para dados tabulares, não para organizar o layout. Cada <tr> representa uma linha. Dentro dela, <th> define uma célula de cabeçalho e <td> uma célula de dados. <caption> fornece a legenda da tabela; <thead> agrupa as linhas de cabeçalho, <tbody> agrupa as linhas de dados.",
+                "Em tabelas simples, scope=\"col\" associa um cabeçalho à coluna e scope=\"row\" à linha. Exemplo: uma tabela de licenças possui dois cabeçalhos <th scope=\"col\">Número</th> e <th scope=\"col\">Situação</th> na primeira linha. Em outra linha, <td>42</td> e <td>Ativa</td> representam os valores. Os cabeçalhos ajudam tecnologias assistivas a interpretar as células; destaque puramente visual não substitui a semântica."
+              ]
             }
           ]
         },
@@ -225,11 +233,15 @@
     {
       "label": "TypeScript — Everyday Types",
       "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "label": "MDN — acessibilidade de tabelas HTML",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Table_accessibility"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário — 14 itens",
+      "label": "Questionário diário — 15 itens",
       "href": "questoes-ima-2026-12-19.html"
     }
   ]
