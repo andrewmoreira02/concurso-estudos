@@ -7507,54 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:followup-regressions": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-25": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-26": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-27": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-28": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-29": {
-        "execution_id": "mel-reconcile-20261208-1743-f62c",
-        "reserved_at": "2026-12-08T17:43:00.000Z",
-        "expires_at": "2026-12-08T19:43:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -13623,7 +13575,7 @@
       "legislacao-casan": {
         "execution_id": "audit-20261208-0017-casan-6b12",
         "at": "2026-12-08T03:35:08Z",
-        "status": "retirado_fisicamente_aguardando_aceite_publicacao",
+        "status": "aceito_arquivado",
         "count_before": 0,
         "count_after": 0,
         "reference_head": "8e51ed88cfdb6656c171d536883ed9d8e717bfe9",
@@ -13632,9 +13584,7 @@
         "findings": [
           "15 subseções; aviso histórico explícito e links IMA. Seis questões autorais do bloco Legislação e Atualidades revisadas: gabaritos coerentes, todos B e distratores muito fáceis; não avaliam todos os artigos/diplomas históricos."
         ],
-        "pending": [
-          "Confirmar ausência física no Pages e regressões no HEAD final; não incrementar contador arquivado."
-        ],
+        "pending": [],
         "commits": [
           "9f9de570bacb29a596565d00ccb72ec37bf186e8"
         ],
@@ -13649,7 +13599,7 @@
         "blockers": [
           "Integração global reservada por outro agente; não alterar banco/matriz compartilhados sem coordenação. Aceite semântico integral e visual/funcional ainda não demonstrado."
         ],
-        "next_action": "Confirmar CI e Pages; manter registro histórico arquivado.",
+        "next_action": "Nenhuma ação: retirada aceita em global:casan-removal; preservar registro histórico.",
         "published_commit": "ebff33a3065d303a9fd5634d819241f8d76a9472",
         "prior_checkpoint": {
           "execution_id": "audit-casan-ui-20261207-2359-3e21",
@@ -13713,6 +13663,19 @@
             ],
             "next_action": "Reservar novamente; retomar pendências específicas sem incrementar contador até aceite integral; conferir CI e deploy do HEAD vigente."
           }
+        },
+        "reconciliation": {
+          "reference_head": "0317f4ab09a92306ec6ff14701e26a342dfdf1ea",
+          "tests": [
+            48110984417,
+            48110984301,
+            48110982795,
+            48110738578,
+            48110499432,
+            48110499300,
+            48110499142
+          ],
+          "count_changed": false
         }
       },
       "legislacao-ambiental-ima": {
@@ -15446,34 +15409,89 @@
         }
       },
       "global:followup-regressions": {
-        "execution_id": "audit-functional-final-20261207-6df1",
-        "at": "2026-12-08T00:54:00Z",
-        "status": "regressoes_funcionais_complementares_aprovadas",
-        "validated_commit": "c50326fc8c850c63e3e083bb1aea16922087bfb6",
+        "execution_id": "mel-reconcile-20261208-1743-f62c",
+        "at": "2026-12-08T17:43:00Z",
+        "status": "aceito",
+        "validated_commit": "24cc8410273291c7440d9fee450db4173454e9c8",
+        "prior_checkpoint": {
+          "execution_id": "audit-functional-final-20261207-6df1",
+          "at": "2026-12-08T00:54:00Z",
+          "status": "regressoes_funcionais_complementares_aprovadas",
+          "validated_commit": "c50326fc8c850c63e3e083bb1aea16922087bfb6",
+          "verified": [
+            "Geradores e regressão de sincronização aprovados, Pages confirmado.",
+            "47952775339: navegação/leitura e adaptação aprovadas.",
+            "47952775268: seis larguras e consolidação aprovadas.",
+            "47952775163: regressão dirigida IMA e anulações aprovadas.",
+            "47952775595: geradores, catálogo, backups, capacidade, reservas e fontes sintéticas aprovados.",
+            "Comparação com HEAD 7381622: apenas registro e documentação modificados após c50326fc."
+          ],
+          "pending": [],
+          "next_action": "Aceite funcional da versão c50326fc confirmado; issue #1 aberta somente para limites explicitados e futuras integrações. Auditoria pedagógica individual/issue #7 separadas.",
+          "completed_runs": [
+            {
+              "run": 47952775339,
+              "name": "Validar navegação e leitura mobile"
+            },
+            {
+              "run": 47952775268,
+              "name": "Auditoria mobile"
+            },
+            {
+              "run": 47952775163,
+              "name": "Regressão IMA 32–34"
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": 48110984417,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110984301,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110738578,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499061,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499432,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499148,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499300,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110982795,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
         "verified": [
-          "Geradores e regressão de sincronização aprovados, Pages confirmado.",
-          "47952775339: navegação/leitura e adaptação aprovadas.",
-          "47952775268: seis larguras e consolidação aprovadas.",
-          "47952775163: regressão dirigida IMA e anulações aprovadas.",
-          "47952775595: geradores, catálogo, backups, capacidade, reservas e fontes sintéticas aprovados.",
-          "Comparação com HEAD 7381622: apenas registro e documentação modificados após c50326fc."
+          "Passos efetivos conferidos: geradores e catálogo, backup/migrações/planejamento, quiz, navegação e Lido, sincronização simulada, recomendações, isolamento/revisões, seis larguras, regressão IMA 32–34 e execução sobre Pages.",
+          "Comparação 0a3cf9f..0317f4a: somente registro, documentação, fila e dois scripts QA; recursos públicos equivalentes. 24cc841 corrige navegação Chromium para HTTP 404 vazio via context.request e preserva asserts; run 48110984301 aprovado.",
+          "Run público 48110499300: verificação código, microaulas, questões pontuais e faixas históricas; Pages 48110982795 aprovado."
         ],
         "pending": [],
-        "next_action": "Aceite funcional da versão c50326fc confirmado; issue #1 aberta somente para limites explicitados e futuras integrações. Auditoria pedagógica individual/issue #7 separadas.",
-        "completed_runs": [
-          {
-            "run": 47952775339,
-            "name": "Validar navegação e leitura mobile"
-          },
-          {
-            "run": 47952775268,
-            "name": "Auditoria mobile"
-          },
-          {
-            "run": 47952775163,
-            "name": "Regressão IMA 32–34"
-          }
-        ]
+        "lesson_counters_changed": false
       },
       "global:expired-leases": {
         "execution_id": "reconcile-expired-20261208-0057",
@@ -17621,18 +17639,16 @@
           "additional_global_runs": [
             {
               "id": 48110499148,
-              "name": "Regressão dirigida IMA 32–34",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "id": 48110499061,
-              "name": "Validar navegação e leitura mobile",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             }
           ],
-          "scope_note": "Aceite da retirada física e desacoplamento, não certificação semântica de nove materiais nem da auditoria visual integral. Evidência dirigida suficiente conforme regra de equivalência. Runs globais adicionais não são alegados aprovados; acompanhar no MEL-FUNC/MEL-MOBILE e reabrir somente em regressão comprovada. Nenhum incremento de contador individual.",
+          "scope_note": "Aceite da retirada física e desacoplamento; regressões globais adicionais aprovadas e reconciliadas; não certifica auditoria semântica ou visual manual.",
           "theory_verified": false,
           "questions_verified": true,
           "tests_verified": true,
@@ -17677,19 +17693,72 @@
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
       "global:lesson-editorial-cleanup": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
+        "execution_id": "mel-reconcile-20261208-1743-f62c",
+        "at": "2026-12-08T17:43:00Z",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "7846e94ae57ca92e0c9eb6b1146cb180d4ea9c62",
+        "reference_head": "55f9631a6a6fee31539459166d113182b477c601",
+        "prior_checkpoint": {
+          "execution_id": "editorial-cleanup-20261208-1137-6f28",
+          "status": "implementado_aguardando_validacao",
+          "reference_head": "7846e94ae57ca92e0c9eb6b1146cb180d4ea9c62",
+          "materials": [
+            "ima-2026-11-24"
+          ],
+          "verified": [
+            "Removido bloco exato; descrição temática; IDs de leitura preservados; catálogo coerente."
+          ],
+          "pending": [
+            "CI, Pages, demais aulas e teste preventivo."
+          ],
+          "next_action": "MEL-LIMPEZA-EDITORIAL"
+        },
         "materials": [
-          "ima-2026-11-24"
+          "ima-2026-11-24",
+          "ima-2026-11-25",
+          "ima-2026-11-26",
+          "ima-2026-11-27",
+          "ima-2026-11-28",
+          "ima-2026-11-29"
         ],
         "verified": [
-          "Removido bloco exato; descrição temática; IDs de leitura preservados; catálogo coerente."
+          "Remoção exata de recados em quatro subseções; descrições temáticas em cinco JSONs, HTMLs e catálogo; 30 IDs de leitura preservados; teste preventivo para aulas 01–06."
         ],
         "pending": [
-          "CI, Pages, demais aulas e teste preventivo."
+          "Identificar commit da integração e consultar CI de geradores/Pages; confirmar publicação e inspeção pertinente; continuar a partir da aula 07, microaulas, legados, modelos e geradores."
         ],
-        "next_action": "MEL-LIMPEZA-EDITORIAL"
+        "next_action": "Conferir CI e Pages desta integração, não repetir lote; continuar MEL-LIMPEZA-EDITORIAL.",
+        "changes": [
+          {
+            "id": "ima-2026-11-25",
+            "removed": 1,
+            "read_ids": 6,
+            "catalogHits": 0
+          },
+          {
+            "id": "ima-2026-11-26",
+            "removed": 1,
+            "read_ids": 6,
+            "catalogHits": 0
+          },
+          {
+            "id": "ima-2026-11-27",
+            "removed": 1,
+            "read_ids": 6,
+            "catalogHits": 0
+          },
+          {
+            "id": "ima-2026-11-28",
+            "removed": 1,
+            "read_ids": 6,
+            "catalogHits": 0
+          },
+          {
+            "id": "ima-2026-11-29",
+            "removed": 0,
+            "read_ids": 6,
+            "catalogHits": 0
+          }
+        ]
       }
     },
     "completed": {
@@ -24799,6 +24868,91 @@
         },
         "scope": "Decisões de oferta editorial dos 45 itens históricos, cinco complementos próprios IMA; não é aceite integral das aulas/objetivos nem retirada física dos arquivos.",
         "evidence": "docs/CURADORIA_CASAN_IMA.md; 26 adaptações mantêm fonte histórica verificada no checkpoint e gabaritos próprios; 12 autorais extras. Anexo V pp. 58–60 e portal FURB conferidos. Não importar desempenho.",
+        "lesson_counters_changed": false
+      },
+      "global:followup-regressions": {
+        "execution_id": "mel-reconcile-20261208-1743-f62c",
+        "at": "2026-12-08T17:43:00Z",
+        "status": "aceito",
+        "validated_commit": "24cc8410273291c7440d9fee450db4173454e9c8",
+        "prior_checkpoint": {
+          "execution_id": "audit-functional-final-20261207-6df1",
+          "at": "2026-12-08T00:54:00Z",
+          "status": "regressoes_funcionais_complementares_aprovadas",
+          "validated_commit": "c50326fc8c850c63e3e083bb1aea16922087bfb6",
+          "verified": [
+            "Geradores e regressão de sincronização aprovados, Pages confirmado.",
+            "47952775339: navegação/leitura e adaptação aprovadas.",
+            "47952775268: seis larguras e consolidação aprovadas.",
+            "47952775163: regressão dirigida IMA e anulações aprovadas.",
+            "47952775595: geradores, catálogo, backups, capacidade, reservas e fontes sintéticas aprovados.",
+            "Comparação com HEAD 7381622: apenas registro e documentação modificados após c50326fc."
+          ],
+          "pending": [],
+          "next_action": "Aceite funcional da versão c50326fc confirmado; issue #1 aberta somente para limites explicitados e futuras integrações. Auditoria pedagógica individual/issue #7 separadas.",
+          "completed_runs": [
+            {
+              "run": 47952775339,
+              "name": "Validar navegação e leitura mobile"
+            },
+            {
+              "run": 47952775268,
+              "name": "Auditoria mobile"
+            },
+            {
+              "run": 47952775163,
+              "name": "Regressão IMA 32–34"
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": 48110984417,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110984301,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110738578,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499061,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499432,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499148,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110499300,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48110982795,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "verified": [
+          "Passos efetivos conferidos: geradores e catálogo, backup/migrações/planejamento, quiz, navegação e Lido, sincronização simulada, recomendações, isolamento/revisões, seis larguras, regressão IMA 32–34 e execução sobre Pages.",
+          "Comparação 0a3cf9f..0317f4a: somente registro, documentação, fila e dois scripts QA; recursos públicos equivalentes. 24cc841 corrige navegação Chromium para HTTP 404 vazio via context.request e preserva asserts; run 48110984301 aprovado.",
+          "Run público 48110499300: verificação código, microaulas, questões pontuais e faixas históricas; Pages 48110982795 aprovado."
+        ],
+        "pending": [],
         "lesson_counters_changed": false
       }
     }

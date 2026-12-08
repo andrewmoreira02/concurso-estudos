@@ -722,3 +722,8 @@ Filtros, calendário e novas práticas/revisões CASAN foram desativados, legisl
 ## 08/12/2026 — retirada dos bancos CASAN aceita
 
 O estado parcial anterior está superado pela seção final de [CURADORIA_CASAN_IMA.md](CURADORIA_CASAN_IMA.md) e pelo checkpoint `global:casan-removal`. Três bancos, um inventário de fontes e 13 HTML exclusivos removidos fisicamente e 17 URLs confirmadas HTTP 404/410, com IMA funcional, backup histórico e Pages validados. A automação deve respeitar o arquivamento e não recriar material exclusivo; conservar metadados históricos e IDs compartilhados. `MEL-CASAN-CURADORIA` retirado da fila, sem incrementar auditorias individuais. Regressões globais e aceites pedagógicos separados continuam sob seus itens próprios.
+
+
+### 08/12/2026 — Reconciliação da regressão integrada
+- MEL-FUNC aceito: runs 48110984417, 48110984301, 48110738578, 48110499061, 48110499432, 48110499148, 48110499300 e Pages 48110982795 aprovados, com passos conferidos e dependências públicas equivalentes entre 0a3cf9f e 0317f4a. Falha anterior de HTTP 404 vazio corrigida por consulta HTTP sem remover asserts; nenhuma alteração de backend real. Auditoria semântica e inspeção visual integral permanecem separadas.
+- Limpeza editorial do lote 02–06: recados removidos, descrições temáticas e IDs de leitura preservados; aceite do lote depende de CI e publicação. Não é estudo nem incremento de auditoria.
