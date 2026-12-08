@@ -19907,7 +19907,8 @@
         "verified": [
           "12 arquivos de conteúdo: cinco descrições JSON, duas ocorrências correspondentes por HTML, cinco cartões e cinco exceções removidas; 20 IDs Lido preservados; conteúdo restante intacto por comparação exata.",
           "Transformação determinística do campo description conforme os dois pontos de interpolação desc do gerador; --check integral ainda depende do CI.",
-          "Run 48130657524 aprovado, incluindo regerar-materiais.mjs --check, catálogo, ritmo, rastreabilidade e reservas. Backup/planejamento browser 48130657748 aprovado. Deploy do próprio commit 48130653512 com build, deploy e report-build-status aprovados. Passo verificar-codigo-publicado.mjs do job 147705661640 (48130657438) aprovado, incluindo comparação de todos os HTMLs editoriais e catálogo; logs completos ainda não disponíveis durante execução."
+          "Run 48130657524 aprovado, incluindo regerar-materiais.mjs --check, catálogo, ritmo, rastreabilidade e reservas. Backup/planejamento browser 48130657748 aprovado. Deploy do próprio commit 48130653512 com build, deploy e report-build-status aprovados. Passo verificar-codigo-publicado.mjs do job 147705661640 (48130657438) aprovado, incluindo comparação de todos os HTMLs editoriais e catálogo; logs completos ainda não disponíveis durante execução.",
+          "Reconsulta final: workflow publicado 48130657438 completou com sucesso, além dos geradores, backup e Pages já aprovados."
         ],
         "inventory": {
           "generated_sources": 48,
@@ -19916,10 +19917,10 @@
           "pending_review": 22
         },
         "pending": [
-          "Reconciliar conclusão de matriz mobile 48130657356, navegação 48130657325, quizzes 48130657205 e run publicado 48130657438; aproveitar passos já aprovados, não repetir edição.",
+          "Reconciliar conclusão de matriz mobile 48130657356, navegação 48130657325 e quizzes 48130657205; publicação 48130657438 aprovada, não repetir edição.",
           "Após aceite, continuar 27–31, microaulas, legados, modelos e geradores."
         ],
-        "next_action": "Consultar os quatro runs restantes vinculados a ae083db; confirmar evidência pertinente, aceitar 22–26 e prosseguir 27–31.",
+        "next_action": "Consultar os três runs restantes vinculados a ae083db; aceitar escopo editorial comprovado e prosseguir 27–31.",
         "prior_checkpoint": {
           "execution_id": "mel-editorial-20261208-1810-f7b2",
           "at": "2026-12-08T18:12:00Z",
@@ -20451,8 +20452,8 @@
           {
             "id": 48130657438,
             "name": "Verificar código no site publicado",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48130657325,
