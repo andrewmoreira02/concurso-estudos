@@ -71,3 +71,6 @@ O componente compartilhado de leitura e questões (`assets/lesson-unified.js`, `
 
 ## Regra de aceite de mudanças visuais e cache
 Toda alteração em lesson-unified.css/js exige referências versionadas por hash do conteúdo, geradas automaticamente nas aulas e questões (scripts/versao-assets-aula.mjs); atualizar também referências de páginas legadas e verificar todos os derivados. Nunca considerar concluído por commit ou build Pages isolado: testar a URL pública em navegador com viewport móvel e desktop, conferir versão dos assets, estilos computados e fidelidade do texto. Registrar evidências e manter issue aberta se qualquer verificação falhar ou estiver indisponível. Não exigir que o estudante limpe dados do site, pois isso pode afetar progresso local.
+
+## 08/12/2026 — Aulas sem recados de planejamento
+Não inserir sugestões de duração, orientações genéricas de estudo/recuperação, motivação ou disponibilidade nas descrições, cabeçalhos e subseções. O catálogo resume assuntos; tempo e estratégia ficam no planejamento. Preservar `curriculum.minutes`, IDs, exercícios, macetes didáticos, exemplos e controles de leitura. Revisar fontes e HTML antes de publicar.

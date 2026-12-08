@@ -7538,48 +7538,6 @@
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
       },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
-        "reserved_at": "2026-12-08T11:37:00Z",
-        "expires_at": "2026-12-08T13:37:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
-        "reserved_at": "2026-12-08T11:37:00Z",
-        "expires_at": "2026-12-08T13:37:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
-        "reserved_at": "2026-12-08T11:37:00Z",
-        "expires_at": "2026-12-08T13:37:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-25": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
-        "reserved_at": "2026-12-08T11:37:00Z",
-        "expires_at": "2026-12-08T13:37:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-26": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
-        "reserved_at": "2026-12-08T11:37:00Z",
-        "expires_at": "2026-12-08T13:37:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-27": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
-        "reserved_at": "2026-12-08T11:37:00Z",
-        "expires_at": "2026-12-08T13:37:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-28": {
-        "execution_id": "editorial-cleanup-20261208-1137-6f28",
-        "reserved_at": "2026-12-08T11:37:00Z",
-        "expires_at": "2026-12-08T13:37:00Z",
-        "status": "reserved"
-      },
       "global:casan-removal": {
         "execution_id": "casan-links-20261208-1140-b3c7",
         "reserved_at": "2026-12-08T11:41:57.444Z",
@@ -17054,6 +17012,21 @@
           "Issue #8: cinco materiais compartilhados ainda reservados por outra execução; retomar triagem dos itens exclusivos sem apagar histórico."
         ],
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
+      },
+      "global:lesson-editorial-cleanup": {
+        "execution_id": "editorial-cleanup-20261208-1137-6f28",
+        "status": "implementado_aguardando_validacao",
+        "reference_head": "7846e94ae57ca92e0c9eb6b1146cb180d4ea9c62",
+        "materials": [
+          "ima-2026-11-24"
+        ],
+        "verified": [
+          "Removido bloco exato; descrição temática; IDs de leitura preservados; catálogo coerente."
+        ],
+        "pending": [
+          "CI, Pages, demais aulas e teste preventivo."
+        ],
+        "next_action": "MEL-LIMPEZA-EDITORIAL"
       }
     },
     "completed": {
