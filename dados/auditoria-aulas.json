@@ -7514,36 +7514,6 @@
         "expires_at": "2026-12-08T03:43:00Z",
         "status": "reserved"
       },
-      "ima-2027-01-16": {
-        "execution_id": "mel-aulas-20261208-0050-b7c2",
-        "reserved_at": "2026-12-08T03:52:00Z",
-        "expires_at": "2026-12-08T05:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-18": {
-        "execution_id": "mel-aulas-20261208-0050-b7c2",
-        "reserved_at": "2026-12-08T03:52:00Z",
-        "expires_at": "2026-12-08T05:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-19": {
-        "execution_id": "mel-aulas-20261208-0050-b7c2",
-        "reserved_at": "2026-12-08T03:52:00Z",
-        "expires_at": "2026-12-08T05:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-20": {
-        "execution_id": "mel-aulas-20261208-0050-b7c2",
-        "reserved_at": "2026-12-08T03:52:00Z",
-        "expires_at": "2026-12-08T05:52:00Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-21": {
-        "execution_id": "mel-aulas-20261208-0050-b7c2",
-        "reserved_at": "2026-12-08T03:52:00Z",
-        "expires_at": "2026-12-08T05:52:00Z",
-        "status": "reserved"
-      },
       "ima-2027-01-22": {
         "execution_id": "mel-audit-20261208-0052-4a7e9c",
         "reserved_at": "2026-12-08T03:52:30.000Z",
@@ -8759,6 +8729,53 @@
           "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
           "shared_integration_lease": "Outro agente; não modificado",
           "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        },
+        "reconciliacao_20261208_0050": {
+          "execution_id": "mel-aulas-20261208-0050-b7c2",
+          "at": "2026-12-08T03:54:00Z",
+          "status": "verificacao_parcial_sem_aceite",
+          "head_observed": "d6d25c91c74a8409872c5ea5b04a81120b476ee3",
+          "questions": 50,
+          "sections": 4,
+          "distribution": [
+            5,
+            16,
+            11,
+            18
+          ],
+          "files": {
+            "lesson_json": "9145340571237874b32ef66fb23473accd56e1a8",
+            "lesson_html": "727e7ecc2a542fb40a466596293665aabeeaa4b9",
+            "quiz_json": "13c2be81bf36383bfcb915ebf0133ed1d064943d",
+            "quiz_html": "398ecb753fc641ca67eec751cef0510c8d9ca093"
+          },
+          "static_checks": "IDs únicos por questionário, opções distintas, gabarito presente, distratores preenchidos, seções válidas, correspondência de IDs e ordem no HTML, adaptive_study e contagem da agenda.",
+          "verified": "Conferidas EC 140 e 142 de 2026 no Planalto; teoria existente contempla os dispositivos; igualdade e função social já avaliadas.",
+          "pending": "Avaliar diretamente EC 140 art. 40 §5º-A e EC 142 art. 5º XLVI-A/LXXX/LXXXI e art. 40 §7º; explicitar pensão por morte ou invalidez na teoria conforme texto oficial; desapropriação, art. 37 XX e art. 169 §4º.",
+          "official_sources": [
+            "https://concursos.furb.br/informacoes/584/",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc140.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm",
+            "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+            "https://leis.alesc.sc.gov.br/ato-normativo/16618/compilado"
+          ],
+          "visual": "Somente páginas oficiais do edital e primeira página da errata consultadas visualmente; nenhuma captura do site inspecionada nesta execução.",
+          "prior_ci": {
+            "commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+            "successful": [
+              47973144727,
+              47973144677,
+              47973144747,
+              47973144690,
+              47973144688,
+              47973144738
+            ]
+          },
+          "blockers": [
+            "Integração global reservada por outro agente; não sobrescrever arquivos compartilhados.",
+            "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
+          ],
+          "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
         }
       },
       "ima-2026-11-24": {
@@ -10971,6 +10988,53 @@
           "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
           "shared_integration_lease": "Outro agente; não modificado",
           "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        },
+        "reconciliacao_20261208_0050": {
+          "execution_id": "mel-aulas-20261208-0050-b7c2",
+          "at": "2026-12-08T03:54:00Z",
+          "status": "verificacao_parcial_sem_aceite",
+          "head_observed": "d6d25c91c74a8409872c5ea5b04a81120b476ee3",
+          "questions": 42,
+          "sections": 4,
+          "distribution": [
+            9,
+            19,
+            6,
+            8
+          ],
+          "files": {
+            "lesson_json": "e1da48743126c164acdb01cc36863f8e73e40485",
+            "lesson_html": "1747131d23da9cc6c1249e3654c8c80703ed40e5",
+            "quiz_json": "679391e60445cf9e0d6584f7ef7467b9f308c46e",
+            "quiz_html": "d025259b7c1decd5372015434e7370c09c83802d"
+          },
+          "static_checks": "IDs únicos por questionário, opções distintas, gabarito presente, distratores preenchidos, seções válidas, correspondência de IDs e ordem no HTML, adaptive_study e contagem da agenda.",
+          "verified": "Lei 9.784/1999 consultada; questão 40 já avalia recurso perante autoridade incompetente; não duplicar.",
+          "pending": "Avaliar início de ofício/a pedido, alcance federal, remissão estadual apenas a princípios, legitimados art. 58, demais hipóteses art. 63, consulta/audiência e provas, não afetação/exceções e unidade/publicidade.",
+          "official_sources": [
+            "https://concursos.furb.br/informacoes/584/",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc140.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm",
+            "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+            "https://leis.alesc.sc.gov.br/ato-normativo/16618/compilado"
+          ],
+          "visual": "Somente páginas oficiais do edital e primeira página da errata consultadas visualmente; nenhuma captura do site inspecionada nesta execução.",
+          "prior_ci": {
+            "commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+            "successful": [
+              47973144727,
+              47973144677,
+              47973144747,
+              47973144690,
+              47973144688,
+              47973144738
+            ]
+          },
+          "blockers": [
+            "Integração global reservada por outro agente; não sobrescrever arquivos compartilhados.",
+            "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
+          ],
+          "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
         }
       },
       "ima-2027-01-19": {
@@ -12027,7 +12091,57 @@
           "Aceite semântico integral de todos os objetivos e distratores, acessibilidade, evidência visual integral e publicação real; consultar CI da versão b816461.",
           "Não repetir complementos LC 140 já integrados; não incrementar contador antes do aceite."
         ],
-        "next_action": "Retomar somente com nova reserva CAS; verificar CI, publicação, fontes estaduais e lacunas restantes."
+        "next_action": "Retomar somente com nova reserva CAS; verificar CI, publicação, fontes estaduais e lacunas restantes.",
+        "reconciliacao_20261208_0050": {
+          "execution_id": "mel-aulas-20261208-0050-b7c2",
+          "at": "2026-12-08T03:54:00Z",
+          "status": "verificacao_parcial_sem_aceite",
+          "head_observed": "d6d25c91c74a8409872c5ea5b04a81120b476ee3",
+          "questions": 37,
+          "sections": 4,
+          "distribution": [
+            9,
+            6,
+            9,
+            13
+          ],
+          "files": {
+            "lesson_json": "2f78205ede7d45572b7bc4d03e5f1c71442319ce",
+            "lesson_html": "06fc97f2bff05b4e154a1506d40212c472c81222",
+            "quiz_json": "1249dee71bad00fcbd586882a24b017f4b0503d5",
+            "quiz_html": "9f6413f1255595d50313dae864de57e4ad152d17"
+          },
+          "static_checks": "IDs únicos por questionário, opções distintas, gabarito presente, distratores preenchidos, seções válidas, correspondência de IDs e ordem no HTML, adaptive_study e contagem da agenda.",
+          "verified": "ALESC compilação: art. 12 XV–XVIII e art. 13 III revogado; questões 36–37 sobre LC 140 presentes; não duplicar.",
+          "pending": "Corrigir rótulo no JSON de aula de 35 para 37 questões (ou total final após complementação), regenerar HTML; catálogo, agenda e questionário já têm 37. Avaliar diretamente CONSEMA XV–XVII e revogação art. 13 III; distinguir lei e regimento.",
+          "official_sources": [
+            "https://concursos.furb.br/informacoes/584/",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc140.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm",
+            "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+            "https://leis.alesc.sc.gov.br/ato-normativo/16618/compilado"
+          ],
+          "visual": "Somente páginas oficiais do edital e primeira página da errata consultadas visualmente; nenhuma captura do site inspecionada nesta execução.",
+          "prior_ci": {
+            "commit": "b816461347b74df95d4cb08e888904b8cb77bfc8",
+            "successful": [
+              47977014420,
+              47977014448,
+              47977014310,
+              47977014369,
+              47977014314
+            ],
+            "failed": [
+              47977014408
+            ],
+            "cause": "Conjunto não catalogado: aulas/questoes-engenharia-casan.html; escopo MEL-CASAN-CURADORIA reservado por outro agente"
+          },
+          "blockers": [
+            "Integração global reservada por outro agente; não sobrescrever arquivos compartilhados.",
+            "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
+          ],
+          "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
+        }
       },
       "ima-2027-01-20": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -13080,6 +13194,53 @@
           "official_check": "Portal FURB e Anexo V pp. 58–60, Errata 01 de 12/11/2026; nenhuma errata posterior identificada na consulta. Fontes federais e ALESC consultadas; não certificada revisão normativa exaustiva.",
           "shared_integration_lease": "Outro agente; não modificado",
           "limitations": "HTML equivalente editado junto ao JSON com validação de correspondência; execução local do gerador e inspeção visual integral não realizadas; CI de primeiro commit passou."
+        },
+        "reconciliacao_20261208_0050": {
+          "execution_id": "mel-aulas-20261208-0050-b7c2",
+          "at": "2026-12-08T03:54:00Z",
+          "status": "verificacao_parcial_sem_aceite",
+          "head_observed": "d6d25c91c74a8409872c5ea5b04a81120b476ee3",
+          "questions": 37,
+          "sections": 4,
+          "distribution": [
+            8,
+            8,
+            11,
+            10
+          ],
+          "files": {
+            "lesson_json": "c18c23872edfe947c8807d95eb3a1d5ed8927c98",
+            "lesson_html": "8d5c9ef43319a6ae0a4fd382d3e905869f08341c",
+            "quiz_json": "a834f6dba2dd24b0971284e698cbdf24896c76c5",
+            "quiz_html": "9d21d8daa742844580e6d990749cfdc15a5308c8"
+          },
+          "static_checks": "IDs únicos por questionário, opções distintas, gabarito presente, distratores preenchidos, seções válidas, correspondência de IDs e ordem no HTML, adaptive_study e contagem da agenda.",
+          "verified": "ALESC: composição e referência literal SDR na presidência/desempate já avaliadas nas questões 19 e 35; Q23 avalia relatório, Q30 taxa líquida zero; Q7 MFA conhecimento e posse.",
+          "pending": "Avaliar taxa líquida negativa (ex.: 70 L, entrada 4 L/min, saída 6 L/min, meta 90 L inalcançável), dois fatores da mesma categoria não caracterizam MFA, FCDA literal no art. 27 vs FCAD nos arts. 25–26.",
+          "official_sources": [
+            "https://concursos.furb.br/informacoes/584/",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc140.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm",
+            "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+            "https://leis.alesc.sc.gov.br/ato-normativo/16618/compilado"
+          ],
+          "visual": "Somente páginas oficiais do edital e primeira página da errata consultadas visualmente; nenhuma captura do site inspecionada nesta execução.",
+          "prior_ci": {
+            "commit": "d6af7be193fb65ac8c17c3d00405d3cb307e5feb",
+            "successful": [
+              47973144727,
+              47973144677,
+              47973144747,
+              47973144690,
+              47973144688,
+              47973144738
+            ]
+          },
+          "blockers": [
+            "Integração global reservada por outro agente; não sobrescrever arquivos compartilhados.",
+            "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
+          ],
+          "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
         }
       },
       "revisao-casan-ima": {
@@ -14552,7 +14713,53 @@
         },
         "at": "2026-12-08T02:53:00Z",
         "count_before": 0,
-        "count_after": 0
+        "count_after": 0,
+        "reconciliacao_20261208_0050": {
+          "execution_id": "mel-aulas-20261208-0050-b7c2",
+          "at": "2026-12-08T03:54:00Z",
+          "status": "verificacao_parcial_sem_aceite",
+          "head_observed": "d6d25c91c74a8409872c5ea5b04a81120b476ee3",
+          "questions": 23,
+          "sections": 4,
+          "distribution": [
+            5,
+            7,
+            6,
+            5
+          ],
+          "files": {
+            "lesson_json": "b842b4e0aa6c5880302ff2fd97d778dbdbe8ddab",
+            "lesson_html": "af39ed062362e6b72e57a709cea2937880824e11",
+            "quiz_json": "c6cb576ee86fcbcb06ccbcc6a132e75e2d000a56",
+            "quiz_html": "fb1394e4198e66a430122d493ba823ec5c52a9d9"
+          },
+          "static_checks": "IDs únicos por questionário, opções distintas, gabarito presente, distratores preenchidos, seções válidas, correspondência de IDs e ordem no HTML, adaptive_study e contagem da agenda.",
+          "verified": "23 questões autorais resolvidas independentemente; gabaritos, explicações, distratores e exemplos matemáticos corretos. Q12 distrator C corrigido anteriormente. Sequência a,b,c,d,e,a,b,c,d,e,a,b,d,a,b,c,d,e,a,b,c,d,e.",
+          "pending": "Curadoria FURB, aceite semântico integral em relação ao edital, inspeção visual e confirmação do deploy atual ainda pendentes; não duplicar complementos.",
+          "official_sources": [
+            "https://concursos.furb.br/informacoes/584/",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc140.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm",
+            "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+            "https://leis.alesc.sc.gov.br/ato-normativo/16618/compilado"
+          ],
+          "visual": "Somente páginas oficiais do edital e primeira página da errata consultadas visualmente; nenhuma captura do site inspecionada nesta execução.",
+          "prior_ci": {
+            "commit": "2ac3c16574883694394bd0b2a28733bf3ea6c5bb",
+            "successful": [
+              47973973910,
+              47973973805,
+              47973973914,
+              47973973782,
+              47973973787
+            ]
+          },
+          "blockers": [
+            "Integração global reservada por outro agente; não sobrescrever arquivos compartilhados.",
+            "Ambiente local sem resolução DNS para github.com; geradores e Playwright não executados nesta rodada."
+          ],
+          "next_action": "Retomar pendências específicas desta reconciliação, conferir HEAD e reservas, integrar fontes e derivados oficiais, executar testes e verificar deploy atual e aceite visual/semântico; sem incremento até aceite integral."
+        }
       },
       "ima-2027-01-22": {
         "status": "correcao_isolada_integrada_aceite_pendente",
