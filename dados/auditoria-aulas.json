@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-debug-gerador-20261208-2338-fix",
-        "reserved_at": "2026-12-08T23:40:04.994Z",
-        "expires_at": "2026-12-09T01:40:04.994Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-debug-gerador-20261208-2338-fix",
-        "reserved_at": "2026-12-08T23:40:04.994Z",
-        "expires_at": "2026-12-09T01:40:04.994Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-debug-gerador-20261208-2338-fix",
-        "reserved_at": "2026-12-08T23:40:04.994Z",
-        "expires_at": "2026-12-09T01:40:04.994Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -21832,7 +21814,16 @@
             "Publicação e inspeção visual",
             "Aceite semântico restante da Aula 01"
           ],
-          "next_action": "Reconciliar os workflows do commit que introduz este checkpoint; examinar logs e capturas finais antes de retirar subtarefas."
+          "next_action": "Reconciliar os workflows do commit que introduz este checkpoint; examinar logs e capturas finais antes de retirar subtarefas.",
+          "generator_fix": {
+            "execution_id": "mel-debug-gerador-20261208-2338-fix",
+            "failed_run": 48188513362,
+            "failed_job": 147909848131,
+            "cause": "expectativa fixa antiga de 86 dicas; fonte e HTML possuem 87",
+            "fix": "assert exato 87 e igualdade com fonte",
+            "pages_passed": 48188513000,
+            "at": "2026-12-08T23:40:33.662Z"
+          }
         }
       }
     },
