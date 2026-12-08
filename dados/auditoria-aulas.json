@@ -7507,18 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:casan-removal": {
-        "execution_id": "casan-links-accept-20261208-1148-c72d",
-        "reserved_at": "2026-12-08T11:49:06.722Z",
-        "expires_at": "2026-12-08T13:49:06.722Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "casan-links-accept-20261208-1148-c72d",
-        "reserved_at": "2026-12-08T11:49:06.722Z",
-        "expires_at": "2026-12-08T13:49:06.722Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -16147,9 +16135,9 @@
         "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25"
       },
       "global:casan-removal": {
-        "execution_id": "casan-links-20261208-1140-b3c7",
-        "at": "2026-12-08T11:46:58.766Z",
-        "status": "atalhos_compartilhados_integrados_validacao_pendente",
+        "execution_id": "casan-links-accept-20261208-1148-c72d",
+        "at": "2026-12-08T11:49:34.158Z",
+        "status": "atalhos_compartilhados_aceitos_curadoria_e_remocao_restantes",
         "reference_head": "3e33740764d3d33b532f4fe22d2d97abd1364f8d",
         "commits": [
           "45144a9ebaf30178c16fc3a02ecc4eff78d74616",
@@ -16163,7 +16151,8 @@
           "Itens inelegíveis, ambiguidades, duplicidades e complementos separados; manter históricos e IDs.",
           "Cinco materiais compartilhados sem atalho exclusivo CASAN, cada um com um link ao questionário complementar IMA; 191 atributos id preservados em comparação estrutural. RLM já sem links exclusivos.",
           "Sete itens do banco misto decididos individualmente com enunciados, gabarito, distratores e substitutos IMA quando pertinentes, documentação atualizada com fontes oficiais LGPD/ALESC. Não duplicar.",
-          "Teste de links locais e comparação byte a byte de onze HTMLs públicos adicionado ao workflow de verificação já existente."
+          "Teste de links locais e comparação byte a byte de onze HTMLs públicos adicionado ao workflow de verificação já existente.",
+          "Passo verificar-questoes-pontuais.mjs --published do run 48053012891 aprovado: cinco aulas, cinco questionários de destino e RLM idênticos aos arquivos testados; teste local dirigido também aprovado no run 48053012841. Subtarefa de atalhos encerrada e escopo reduzido na fila."
         ],
         "sources": [
           "https://concursos.furb.br/informacoes/584",
@@ -16486,18 +16475,27 @@
           }
         ],
         "tests": [
-          "45 IDs distintos encontrados no snapshot dos três bancos; nenhuma alteração funcional executada nesta etapa."
+          "45 IDs distintos encontrados no snapshot dos três bancos; nenhuma alteração funcional executada nesta etapa.",
+          {
+            "id": 48053012891,
+            "step": "verificar-questoes-pontuais.mjs --published",
+            "conclusion": "success"
+          },
+          {
+            "id": 48053012841,
+            "step": "Verificar questões pontuais e ausência de cadernos PDF no site",
+            "conclusion": "success"
+          }
         ],
         "blockers": [
           "global:integration reservado por outro agente; aulas relacionadas têm reservas concorrentes e/ou vencidas ainda não reconciliadas. Não modificar fontes em disputa.",
           "MEL-REG-QUIZ tratada por execução distinta; preservar ti-bigo-08 e sua substituta versionada."
         ],
         "pending": [
-          "Confirmar CI e publicação da alteração dos cinco atalhos, inclusive teste --published dos 11 HTMLs.",
           "Concluir revisão independente dos 38 itens exclusivos AOCP/extra e candidatos de substituição; conferir literalidade, fontes e lacunas restantes.",
           "Retirar fisicamente os bancos e páginas exclusivamente CASAN após migrar/remover dependências de frontend, geradores, testes, workflows e recomendações; preservar histórico/backup e IDs. Aceite dos nove materiais e cobertura aplicável continuam separados."
         ],
-        "next_action": "Consultar workflows de 3e337407 e confirmar resultado dos novos testes; retomar os 38 itens e inventariar dependências dos arquivos históricos. Não repetir a troca dos cinco atalhos se os testes passarem.",
+        "next_action": "Revisar 38 questões restantes e inventariar dependências antes da retirada física dos arquivos CASAN; manter IDs históricos. Atalhos já aceitos, não repetir.",
         "prior_checkpoint": {
           "execution_id": "curadoria-casan-20261208-0052-5b8a",
           "at": "2026-12-08T03:56:48.218Z",
