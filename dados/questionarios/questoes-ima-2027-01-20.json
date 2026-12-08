@@ -68,10 +68,10 @@
       "correct": "d",
       "explanation": "Taxa líquida 20 L/min; 240÷20=12.",
       "distractors": {
-        "a": "Taxa incorreta.",
+        "a": "240/8 implicaria taxa líquida de 30 L/min, superior à entrada.",
         "b": "Ignora a saída de 5 L/min e arredonda indevidamente: 240/25 = 9,6 min.",
-        "c": "Divisor incorreto.",
-        "e": "Usa somente a perda."
+        "c": "15 min implicaria taxa líquida de 16 L/min, diferente de 25−5.",
+        "e": "240/5 usa apenas a perda e não a taxa líquida."
       },
       "kind": "autoral",
       "section_ids": [
@@ -669,6 +669,126 @@
         "d": "A conexão com os objetivos legais limita a autorização.",
         "e": "Fundos financeiros não se confundem com instâncias recursais."
       }
+    },
+    {
+      "id": "ima-d43-aceite-24-v1",
+      "kind": "autoral",
+      "prompt": "Equipe possui backup nunca restaurado e credenciais compartilhadas para aprovações. Qual medida trata ambas as lacunas?",
+      "options": {
+        "a": "Excluir cópias e manter contas compartilhadas.",
+        "b": "Usar apenas hash público para sigilo e autoria.",
+        "c": "Desativar registros de operações.",
+        "d": "Assinar arquivos sem validar identidade ou chave.",
+        "e": "Testar restauração e utilizar credenciais individuais com trilhas protegidas de auditoria."
+      },
+      "correct": "e",
+      "explanation": "Restauração testada favorece disponibilidade; identificação individual e trilhas favorecem atribuição.",
+      "distractors": {
+        "a": "Prejudica recuperação e atribuição.",
+        "b": "Hash isolado não cifra nem autentica autoria.",
+        "c": "Elimina evidências.",
+        "d": "A assinatura requer confiança e proteção de chave."
+      },
+      "section_ids": [
+        "d43-1-1"
+      ],
+      "subject": "ti"
+    },
+    {
+      "id": "ima-d43-aceite-25-v1",
+      "kind": "autoral",
+      "prompt": "Reservatório contém 30 L e deve alcançar 90 L. Entram 8 L/min e saem 120 L/h. Quanto tempo?",
+      "options": {
+        "a": "10 min.",
+        "b": "5 min.",
+        "c": "7,5 min.",
+        "d": "15 min.",
+        "e": "Não alcança o alvo."
+      },
+      "correct": "a",
+      "explanation": "120/60 = 2 L/min; 60/(8−2) = 10 min.",
+      "distractors": {
+        "b": "Implicaria taxa líquida inexistente de 12 L/min.",
+        "c": "Ignora a saída: 60/8.",
+        "d": "Desconsidera volume inicial: 90/6.",
+        "e": "Taxa líquida é positiva."
+      },
+      "section_ids": [
+        "d43-1-2"
+      ],
+      "subject": "rlm"
+    },
+    {
+      "id": "ima-d43-aceite-26-v1",
+      "kind": "autoral",
+      "prompt": "Reservatório contém 50 L; entram 3 L/min e saem 180 L/h. Quando alcança 80 L?",
+      "options": {
+        "a": "10 min.",
+        "b": "Não alcança 80 L nessas condições.",
+        "c": "30 min.",
+        "d": "60 min.",
+        "e": "Menos de um minuto."
+      },
+      "correct": "b",
+      "explanation": "180/60 = 3 L/min, taxa líquida zero; volume permanece 50 L.",
+      "distractors": {
+        "a": "Ignora a saída.",
+        "c": "Confunde diferença de volume com tempo.",
+        "d": "Conversão não significa duração de enchimento.",
+        "e": "Não há aumento de volume."
+      },
+      "section_ids": [
+        "d43-1-2"
+      ],
+      "subject": "rlm"
+    },
+    {
+      "id": "ima-d43-aceite-28-v1",
+      "kind": "autoral",
+      "prompt": "Qual leitura considera as revogações específicas da Lei 15.133/2010?",
+      "options": {
+        "a": "FCAD foi extinto integralmente.",
+        "b": "Inciso II do art. 26 foi revogado junto com III.",
+        "c": "Créditos de carbono constam de inciso IV vigente do art. 25.",
+        "d": "Incisos IV e V do art. 25 e III do art. 26 foram revogados; inciso II do art. 26 permanece.",
+        "e": "Toda legislação de pagamentos ambientais foi revogada."
+      },
+      "correct": "d",
+      "explanation": "A compilação da ALESC marca os incisos IV e V do art. 25 e III do art. 26 como revogados pela Lei 15.133/2010; o inciso II do art. 26 continua prevendo remuneração de proprietários que mantenham áreas florestais sem produção madeireira.",
+      "distractors": {
+        "a": "Fundo permanece nos arts. 25–27.",
+        "b": "Inciso II permanece.",
+        "c": "Inciso IV foi revogado.",
+        "e": "A revogação é pontual."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ],
+      "subject": "legislacao"
+    },
+    {
+      "id": "ima-d43-aceite-29-v1",
+      "kind": "autoral",
+      "prompt": "Um projeto produtivo reduz o potencial de impacto ambiental de atividades poluidoras instaladas no Estado e inclui destinação de recursos a municípios atingidos. Qual enquadramento corresponde ao art. 26, V?",
+      "options": {
+        "a": "É vedado pelo FCAD em qualquer situação.",
+        "b": "A destinação legal alcança somente unidades federais.",
+        "c": "O dispositivo autoriza repasses municipais para qualquer finalidade.",
+        "d": "Compete ao FEPEMA julgar os recursos do projeto.",
+        "e": "É destinação admitida pelo FCAD quando vinculada à redução de impacto ambiental nos termos do inciso."
+      },
+      "correct": "e",
+      "explanation": "O inciso V, alterado pela Lei 18.350/2022, inclui projetos de redução de impacto com destinação aos municípios atingidos; não cria repasse irrestrito.",
+      "distractors": {
+        "a": "A hipótese consta do inciso V.",
+        "b": "A previsão refere-se a atividades no Estado e municípios atingidos.",
+        "c": "A finalidade ambiental é requisito, não autorização genérica.",
+        "d": "FEPEMA é fundo, não instância julgadora."
+      },
+      "section_ids": [
+        "d43-2-2"
+      ],
+      "subject": "legislacao"
     }
   ]
 }

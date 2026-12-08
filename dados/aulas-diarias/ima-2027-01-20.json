@@ -107,6 +107,13 @@
               "paragraphs": [
                 "Confidencialidade protege contra divulgação não autorizada; integridade contra alteração indevida; disponibilidade garante acesso oportuno conforme requisitos. Autenticidade verifica origem ou identidade; não repúdio depende de evidência confiável associando autor e ação. Assinatura digital não cifra necessariamente o documento. Um hash sem referência confiável não prova origem; autenticação de usuário não substitui autorização de ações."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação e distinção em prova",
+              "paragraphs": [
+                "A presença de um backup não comprova recuperabilidade: restaure em ambiente de teste, confira integridade e tempo de recuperação. Contas compartilhadas tornam difícil associar ações a pessoas; credenciais individuais e trilhas protegidas de auditoria melhoram a atribuição, sem garantir sozinhas o não repúdio."
+              ]
             }
           ]
         },
@@ -187,6 +194,24 @@
               "paragraphs": [
                 "Para calcular duração atravesse a mudança de hora ou dia usando minutos ou intervalos equivalentes. Exemplo: 23h45 até 00h20 do dia seguinte = 15 + 20 = 35 minutos. Uma taxa deve ser convertida para a mesma unidade de tempo antes da soma ou subtração. Área usa conversão quadrática; volume, cúbica (1 m³ = 1.000 L)."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação e distinção em prova",
+              "paragraphs": [
+                "Para uma meta maior que o volume inicial, calcule a diferença de volume e divida pela vazão líquida positiva. Se as taxas constantes se anulam ou a saída supera a entrada, o volume não atinge um alvo superior. Converta L/h em L/min dividindo por 60 antes de operar."
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "Reservatório com 30 L, meta de 90 L, entrada de 8 L/min e saída de 120 L/h. Taxas constantes.",
+              "steps": [
+                "Converter 120 L/h em 2 L/min.",
+                "Calcular vazão líquida: 8 − 2 = 6 L/min.",
+                "Calcular acréscimo necessário: 90 − 30 = 60 L.",
+                "Dividir 60 por 6: 10 minutos."
+              ],
+              "conclusion": "Com vazão líquida positiva de 6 L/min, o alvo é alcançado em 10 minutos; se a vazão líquida fosse zero, o volume permaneceria em 30 L."
             }
           ]
         }
@@ -370,6 +395,13 @@
               "paragraphs": [
                 "O art. 24, §3º, e o art. 26, parágrafo único, admitem custeio, manutenção e despesas conexas aos objetivos do respectivo fundo, inclusive despesas com servidores ativos e inativos e encargos sociais. A conexão com os objetivos legais é indispensável; não se trata de autorização irrestrita de gastos."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Aplicação e distinção em prova",
+              "paragraphs": [
+                "A compilação da ALESC registra a revogação dos incisos IV e V do art. 25 e III do art. 26 pela Lei 15.133/2010. O art. 26, II, permanece e trata da remuneração de proprietários rurais e urbanos que mantêm áreas florestais sem finalidade madeireira. O art. 26, V, inclui recursos destinados aos municípios atingidos na hipótese de projetos produtivos que reduzam o potencial de impacto ambiental. Não se trata de repasse irrestrito."
+              ]
             }
           ]
         }
@@ -392,7 +424,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 27 questões",
+      "label": "Questionário diário — 32 questões",
       "href": "questoes-ima-2027-01-20.html"
     }
   ]
