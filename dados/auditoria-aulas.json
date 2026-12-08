@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T23:01:08.752Z",
+  "updated_at": "2026-12-08T23:02:36.458Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -8790,7 +8790,7 @@
         "followup_normas_teoria_20261208": {
           "execution_id": "mel-a40-20261208-1954-6a8e",
           "at": "2026-12-08T22:59:07.837Z",
-          "status": "integrado_aguardando_ci_e_questoes",
+          "status": "integrado_geradores_aprovados_aceite_pendente",
           "candidate_commit": "11f4049d1633f2398f4875e6b1ef03a1eee13851",
           "reference_head": "747900067e3da239c44ca8279f633f3c629f9ea7",
           "verified": [
@@ -8808,10 +8808,59 @@
             48181784342
           ],
           "pending": [
-            "Validar geradores e HTML publicado da versão integrada; conferir regras de transição EC 140 arts. 3º e 4º integralmente, inclusive opção alternativa.",
-            "Completar questões e rastreabilidade dos dispositivos alterados, revisar 50 questões existentes com evidências anteriores, aceitar objetivos semânticos e inspeção visual individual antes de incrementar contador."
+            "Geradores 48182103737 aprovados; Pages do descendente 713c2d76 (48182313870) e bda22585 (48182459031) aprovados. Confirmar HTML servido byte a byte e reconciliar demais workflows.",
+            "Completar EC 140 art. 4º e questões/rastreabilidade, revisão integral dos 50 itens com evidências anteriores e aceite visual/semântico."
           ],
-          "next_action": "Consultar runs do commit integrador, concluir revisão semântica e questões A40 sem reimplementar os cinco complementos; preservar ima-d40-igualdade-50-v1."
+          "next_action": "Consultar runs do commit integrador, concluir revisão semântica e questões A40 sem reimplementar os cinco complementos; preservar ima-d40-igualdade-50-v1.",
+          "integrated_commit": "087946794a6ee106f77224e33228b7d42bb116c0",
+          "reconciled_at": "2026-12-08T23:02:36.458Z",
+          "workflow_observation": {
+            "48182103737": {
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
+            },
+            "48182103662": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
+            },
+            "48182103644": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
+            },
+            "48182103595": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
+            },
+            "48182103732": {
+              "status": "completed",
+              "conclusion": "failure",
+              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
+            },
+            "48182313870": {
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "713c2d76506f03eef01eff04441624258bf3acf4"
+            },
+            "48182459031": {
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "bda22585f4abac0b3938fbce811720fc8f77500e"
+            },
+            "48181783990": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "11f4049d1633f2398f4875e6b1ef03a1eee13851"
+            },
+            "48181784342": {
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "11f4049d1633f2398f4875e6b1ef03a1eee13851"
+            }
+          }
         }
       },
       "ima-2026-11-24": {
@@ -9373,7 +9422,7 @@
         "followup_publicado_compacto_20261208": {
           "execution_id": "mel-a01-published-20261208-2000-6a8e",
           "at": "2026-12-08T23:01:08.752Z",
-          "status": "integrado_aguardando_ci",
+          "status": "integrado_geradores_e_pages_aprovados_aceite_pendente",
           "reference_head": "713c2d76506f03eef01eff04441624258bf3acf4",
           "verified": [
             "Runs 48181526108 e 48181319596 falharam no locator da primeira palavra-chave em verificar-codigo-publicado.mjs:26: elemento def presente, mas oculto intencionalmente no modo compacto mobile. Causa comprovada nos logs jobs 147885450653/147884730020.",
@@ -9387,7 +9436,41 @@
             "Reconciliar workflow publicado do commit integrador e teste navegação mais recente; se falhar, corrigir causas comprovadas. A correção do relógio/IntersectionObserver já está integrada por outro agente, validar em vez de repetir.",
             "Completar critérios restantes A01, inspeção visual e semântica, sem avançar A02."
           ],
-          "next_action": "Verificar os runs do commit que introduz este checkpoint, analisar logs restantes e completar aceite A01."
+          "next_action": "Verificar os runs do commit que introduz este checkpoint, analisar logs restantes e completar aceite A01.",
+          "integrated_commit": "bda22585f4abac0b3938fbce811720fc8f77500e",
+          "reconciled_at": "2026-12-08T23:02:36.458Z",
+          "workflow_observation": {
+            "48181526043": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07"
+            },
+            "48181526137": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07"
+            },
+            "48182103662": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "087946794a6ee106f77224e33228b7d42bb116c0"
+            },
+            "48182464937": {
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "bda22585f4abac0b3938fbce811720fc8f77500e"
+            },
+            "48182462797": {
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "bda22585f4abac0b3938fbce811720fc8f77500e"
+            },
+            "48182459031": {
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "bda22585f4abac0b3938fbce811720fc8f77500e"
+            }
+          }
         }
       },
       "ima-2026-11-25": {
