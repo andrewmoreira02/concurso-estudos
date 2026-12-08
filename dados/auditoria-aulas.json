@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T22:58:12.372Z",
+  "updated_at": "2026-12-08T22:59:07.837Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7507,18 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2027-01-16": {
-        "execution_id": "mel-a40-20261208-1954-6a8e",
-        "reserved_at": "2026-12-08T22:53:28.328Z",
-        "expires_at": "2026-12-09T00:53:28.328Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-a40-20261208-1954-6a8e",
-        "reserved_at": "2026-12-08T22:58:12.372Z",
-        "expires_at": "2026-12-09T00:53:28.328Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8798,6 +8786,32 @@
           "questions": 50,
           "questions_review": "enunciados conferidos, alternativas ainda exigem revisão integral",
           "content_changed": false
+        },
+        "followup_normas_teoria_20261208": {
+          "execution_id": "mel-a40-20261208-1954-6a8e",
+          "at": "2026-12-08T22:59:07.837Z",
+          "status": "integrado_aguardando_ci_e_questoes",
+          "candidate_commit": "11f4049d1633f2398f4875e6b1ef03a1eee13851",
+          "reference_head": "747900067e3da239c44ca8279f633f3c629f9ea7",
+          "verified": [
+            "EC 140 publicada 16/10/2026, anterior ao edital; EC 142 publicada e vigente 03/12/2026, posterior ao edital e Errata 01. Edital não confirma especificamente cobrança da atualização posterior.",
+            "Cinco alterações pontuais em fonte e HTML: CF art. 5º XXIII/XXIV; data EC 142; art. 40 §5º-A/transição e §7º; art. 37 XX; art. 169 §§3º a 6º. Preservados IDs, links e 50 questões existentes."
+          ],
+          "sources": [
+            "https://concursos.furb.br/informacoes/584",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc140.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+          ],
+          "candidate_runs": [
+            48181783990,
+            48181784342
+          ],
+          "pending": [
+            "Validar geradores e HTML publicado da versão integrada; conferir regras de transição EC 140 arts. 3º e 4º integralmente, inclusive opção alternativa.",
+            "Completar questões e rastreabilidade dos dispositivos alterados, revisar 50 questões existentes com evidências anteriores, aceitar objetivos semânticos e inspeção visual individual antes de incrementar contador."
+          ],
+          "next_action": "Consultar runs do commit integrador, concluir revisão semântica e questões A40 sem reimplementar os cinco complementos; preservar ima-d40-igualdade-50-v1."
         }
       },
       "ima-2026-11-24": {
@@ -16375,13 +16389,15 @@
           "execution_id": "mel-p0-quiz22-20261208-1951-7c2e",
           "at": "2026-12-08T22:52:11.390Z",
           "reference_head": "c4908331ddbe33cbcc8fc6354aa91fcce7218c18",
-          "status": "implementado_aguardando_validacao",
+          "status": "aceito_regressao_nao_reproduzida",
           "count_before": 1,
           "count_after": 1,
           "verified": [
             "Fonte JSON, HTML e question_ids têm os mesmos 17 IDs, na mesma ordem, sem duplicidade; catálogo contém 17. O HTML da falha 99e43c9e e o HTML atual têm blob 962d5743e7b76bcba46594f5195886c2addf27fb.",
             "Run 48178558867, job 147875034418: 79/80, repetição em runtime do ID 13. Run 48179432228, job 147878098310: 80/80, 1258 questões, 437 blocos, 2622 verificações de viewport, A22 17/17 em 6 blocos; código do quiz/teste e HTML sem alteração entre falha e sucesso. Causa da intermitência não demonstrada.",
-            "Teste reforçado: checar transição real e número seguinte após clique, ordem e identidade completa dos IDs da A22; três repetições adicionais em contextos independentes, sem retry de clique ou relaxamento dos asserts. Comparação pública byte a byte inclui HTML A22 e assets/quiz.js."
+            "Teste reforçado: checar transição real e número seguinte após clique, ordem e identidade completa dos IDs da A22; três repetições adicionais em contextos independentes, sem retry de clique ou relaxamento dos asserts. Comparação pública byte a byte inclui HTML A22 e assets/quiz.js.",
+            "Run 48180948657, job 147883424946: 80/80 páginas, 1258 questões, 437 blocos, 2622 verificações; 3/3 repetições A22 independentes, cada uma 17 válidas, 6 blocos, 36 verificações; zero falhas.",
+            "Run 48180948616, job 147883424805: verificação do código publicado e comparação pública A22/quiz.js aprovadas; geradores 48180948271 aprovados. Diff do commit b55d1d8 ao HEAD observado 6dcb972e não altera HTML A22, quiz.js nem testes pertinentes."
           ],
           "tests_previous": [
             48178558867,
@@ -16391,11 +16407,16 @@
             "scripts/verificar-todos-quizzes.mjs",
             "scripts/verificar-questoes-pontuais.mjs"
           ],
-          "pending": [
-            "Consultar runs do commit que contém este checkpoint; validar matriz integral e três repetições adicionais da A22; consultar logs de transição em caso de falha, corrigir causa real e reexecutar sem reduzir cobertura.",
-            "Confirmar comparação pública byte a byte A22/quiz.js. Não alegar causa-raiz corrigida por teste aprovado isoladamente; avaliar evidência de intermitência e manter P0 se falha reproduzida."
+          "pending": [],
+          "next_action": "Reabrir P0 somente se nova falha comprovada. Não afirmar causa-raiz identificada: falha antiga não reproduzida em quatro execuções reforçadas e comparação pública aprovada.",
+          "reconciled_at": "2026-12-08T22:59:07.837Z",
+          "tests": [
+            48180948657,
+            48180948616,
+            48180948271
           ],
-          "next_action": "Reconciliar CI e publicação do reforço de teste; se falhar, analisar a transição específica do bloco, corrigir código ou teste conforme causa comprovada."
+          "implementation_commit": "b55d1d8cfe60a61ac088e7f0be9eefdf74ff1d3e",
+          "acceptance_scope": "Ausência de duplicidade estática e regressão não reproduzida nas verificações atuais; sem alteração funcional de quiz e sem incremento de contador."
         }
       },
       "ima-2027-01-12": {
