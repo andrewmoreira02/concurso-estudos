@@ -88,3 +88,40 @@ for(const date of ['2026-11-18','2026-11-19','2026-11-20','2026-11-21'])assert(!
 assert(!existsSync('aulas/legislacao-casan-20-11.html'),'Aula exclusiva CASAN ainda presente');
 assert(!activeCfg.adaptive_study.lessons.some(l=>l.id==='legislacao-casan'),'Aula retirada reapareceu no plano');
 const ledger=JSON.parse(read('dados/auditoria-aulas.json'));assert.equal(ledger.lessons['legislacao-casan'].status,'arquivado');
+
+ // A teoria compartilhada oferece somente a prática ativa do IMA.
+ const sharedPractice=[
+  ['engenharia-qualidade.html','questoes-complementar-engenharia.html'],
+  ['portugues-casan-19-11.html','questoes-complementar-portugues.html'],
+  ['banco-dados.html','questoes-complementar-banco-dados.html'],
+  ['seguranca.html','questoes-complementar-seguranca.html'],
+  ['algoritmos-oo.html','questoes-complementar-algoritmos-oo.html']
+ ];
+ for(const [lesson,target] of sharedPractice){
+  const html=read('aulas/'+lesson);
+  assert(!/href=["'][^"']*questoes-[^"']*-casan\.html/i.test(html),'Atalho exclusivo CASAN na teoria compartilhada: '+lesson);
+  assert.equal(html.split('href="'+target+'"').length-1,1,'Prática IMA ausente ou duplicada: '+lesson);
+  assert(read('aulas/'+target).includes('data-exam="ima"'),'Questionário não pertence ao IMA: '+target);
+ }
+ assert(!/href=["'][^"']*questoes-[^"']*-casan\.html/i.test(read('aulas/rlm.html')),'Atalho CASAN retornou ao RLM');
+ if(process.argv.includes('--published')){
+  const root='https://andrewmoreira02.github.io/concurso-estudos/';
+  const paths=[...sharedPractice.flatMap(pair=>pair.map(file=>'aulas/'+file)),'aulas/rlm.html'];
+  let failures=[];
+  for(let attempt=0;attempt<12;attempt++){
+   failures=(await Promise.all(paths.map(async path=>{
+    try{
+     const url=new URL(path,root);url.searchParams.set('qa',Date.now()+'-'+attempt);
+     const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+     if(!res.ok)return path+' HTTP '+res.status;
+     if(!Buffer.from(await res.arrayBuffer()).equals(readFileSync(path)))return path+' diverge do checkout';
+     return null;
+    }catch(error){return path+': '+error.message;}
+   }))).filter(Boolean);
+   if(!failures.length)break;
+   if(attempt<11)await new Promise(r=>setTimeout(r,10000));
+  }
+  assert.equal(failures.length,0,'Atalhos publicados divergentes: '+failures.join('; '));
+  console.log('Atalhos públicos IMA verificados byte a byte: '+paths.length+' arquivos.');
+ }
+ console.log('SUCESSO: cinco materiais compartilhados com prática complementar exclusiva IMA, RLM sem atalhos CASAN.');

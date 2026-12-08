@@ -2,7 +2,7 @@ name: Verificar código no site publicado
 on:
   push:
     branches: [main]
-    paths: ['aulas/**','assets/lesson-unified.css','assets/lesson-unified.js','scripts/verificar-codigo-publicado.mjs','scripts/verificar-microaulas-ima.mjs','dados/microaulas-ima.json','dados/questoes-ima-micro.json','dados/questoes.json','dados/questoes-reais.json','dados/questoes-adaptadas.json','dados/concursos.json','assets/practice-auto.js','assets/quiz.js','assets/cobranca-dados.js','assets/ima-micro.js','assets/ima-micro-next.js','scripts/versao-assets-aula.mjs','.github/workflows/verificar-codigo-publicado.yml']
+    paths: ['aulas/**','assets/lesson-unified.css','assets/lesson-unified.js','scripts/verificar-codigo-publicado.mjs','scripts/verificar-questoes-pontuais.mjs','scripts/verificar-microaulas-ima.mjs','dados/microaulas-ima.json','dados/questoes-ima-micro.json','dados/questoes.json','dados/questoes-reais.json','dados/questoes-adaptadas.json','dados/concursos.json','assets/practice-auto.js','assets/quiz.js','assets/cobranca-dados.js','assets/ima-micro.js','assets/ima-micro-next.js','scripts/versao-assets-aula.mjs','.github/workflows/verificar-codigo-publicado.yml']
   workflow_dispatch:
 jobs:
   site-publicado:
@@ -16,6 +16,7 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright-core@1.55.1
       - run: node scripts/verificar-codigo-publicado.mjs
       - run: node scripts/verificar-microaulas-ima.mjs --published
+      - run: node scripts/verificar-questoes-pontuais.mjs --published
       - run: node scripts/verificar-cobrado-prova.mjs
       - uses: actions/upload-artifact@v4
         if: always()
