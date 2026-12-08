@@ -7427,12 +7427,6 @@
         "reserved_at": "2026-12-07T19:32:00Z",
         "expires_at": "2026-12-07T21:32:00Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-functional-links-20261207-f91b",
-        "reserved_at": "2026-12-08T00:07:09.017Z",
-        "expires_at": "2026-12-08T02:07:09.017Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -10850,6 +10844,54 @@
         "status": "partial",
         "pending": "Validar CI e aceite semântico integral sem incremento nesta etapa.",
         "updated_at": "2026-12-07T15:07:00Z"
+      },
+      "global:links-ima-5-6": {
+        "execution_id": "audit-functional-links-20261207-f91b",
+        "at": "2026-12-08T00:08:44.349Z",
+        "status": "correcoes_integradas_aguardando_ci_deploy",
+        "pending": [
+          "Verificar CI de geradores, navegação, mobile e Pages; fechar #5 e #6 apenas após aprovação."
+        ],
+        "next_action": "Conferir resultados do commit com correções de vínculos e catálogo; não alterar contadores.",
+        "corrections": {
+          "TI-07": {
+            "removed": [
+              "aulas/seguranca.html#seg-1-2"
+            ],
+            "added": []
+          },
+          "TI-09": {
+            "removed": [
+              "aulas/seguranca.html#seg-1-2"
+            ],
+            "added": []
+          },
+          "TI-11": {
+            "removed": [
+              "aulas/seguranca.html#seg-3-1",
+              "aulas/seguranca.html#seg-3-2"
+            ],
+            "added": [
+              "aulas/seguranca.html#seg-1-1",
+              "aulas/seguranca.html#seg-3-3",
+              "aulas/seguranca.html#seg-1-2"
+            ]
+          },
+          "ADM-11": {
+            "removed": [
+              "aulas/seguranca.html#seg-3-1"
+            ],
+            "added": []
+          }
+        },
+        "reviewed_existing": [
+          "PT-04",
+          "PT-05",
+          "PT-07",
+          "ADM-06",
+          "RLM-01",
+          "RLM-09"
+        ]
       }
     },
     "completed": {

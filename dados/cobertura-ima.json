@@ -175,10 +175,6 @@
           "depth": "desenvolvido",
           "lessons": [
             {
-              "href": "aulas/seguranca.html#seg-1-2",
-              "label": "Defesas de rede"
-            },
-            {
               "href": "aulas/ima-2026-12-16.html#d15-2-1",
               "label": "VLAN, firewall, WAF, proxy e VPN"
             },
@@ -187,7 +183,7 @@
               "label": "ICMP, Wireshark e tcpdump"
             }
           ],
-          "note": "Aula 15 reforçada com VLAN access/trunk, IPsec, OpenVPN, diagnóstico e filtros; curadoria FURB pendente.",
+          "note": "Aula 15 reforçada com VLAN access/trunk, IPsec, OpenVPN, diagnóstico e filtros; curadoria FURB pendente. Vínculos específicos revisados em 07/12/2026; não certificam cobertura atômica.",
           "practice": "aulas/questoes-ima-2026-12-16.html",
           "effort_minutes": 140
         },
@@ -215,10 +211,6 @@
           "depth": "desenvolvido",
           "lessons": [
             {
-              "href": "aulas/seguranca.html#seg-1-2",
-              "label": "Criptografia e controles"
-            },
-            {
               "href": "aulas/ima-2027-01-05.html#d30-1-1",
               "label": "Criptografia simétrica e assimétrica: AES, RSA e ECC"
             },
@@ -231,7 +223,7 @@
               "label": "Assinatura digital, certificados e ICP-Brasil"
             }
           ],
-          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes. Vínculos específicos revisados em 07/12/2026; não certificam cobertura atômica.",
           "practice": "aulas/questoes-ima-2027-01-05.html",
           "effort_minutes": 120
         },
@@ -263,19 +255,23 @@
           "depth": "desenvolvido",
           "lessons": [
             {
-              "href": "aulas/seguranca.html#seg-3-1",
-              "label": "Ameaças de APIs"
-            },
-            {
-              "href": "aulas/seguranca.html#seg-3-2",
-              "label": "Proteções"
-            },
-            {
               "href": "aulas/ima-2027-01-06.html#d31-2-2",
               "label": "SAST, DAST, SCA e código seguro"
+            },
+            {
+              "href": "aulas/seguranca.html#seg-1-1",
+              "label": "OWASP Top 10 Web e API: listas distintas"
+            },
+            {
+              "href": "aulas/seguranca.html#seg-3-3",
+              "label": "SAST, DAST, SCA, segredos e DevSecOps"
+            },
+            {
+              "href": "aulas/seguranca.html#seg-1-2",
+              "label": "Exemplos de código seguro: SQL Injection e XSS"
             }
           ],
-          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes.",
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes. Vínculos específicos revisados em 07/12/2026; não certificam cobertura atômica.",
           "practice": "aulas/questoes-ima-2027-01-06.html",
           "effort_minutes": 140
         },
@@ -1600,10 +1596,6 @@
           "depth": "desenvolvido",
           "lessons": [
             {
-              "href": "aulas/seguranca.html#seg-3-1",
-              "label": "Proteção de dados"
-            },
-            {
               "href": "aulas/ima-2026-12-30.html#d26-2-1",
               "label": "Finalidade pública, bases legais e princípios LGPD"
             },
@@ -1612,7 +1604,7 @@
               "label": "Compartilhamento, direitos, segurança e LAI × LGPD"
             }
           ],
-          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes. Vínculos de teoria/prática revisados em 07/12/2026; a associação não certifica cobertura por objetivo.",
+          "note": "Aulas 23–27 acrescentam teoria dedicada e exemplos, com prática separada; validação atômica e curadoria FURB ainda pendentes. Vínculos de teoria/prática revisados em 07/12/2026; a associação não certifica cobertura por objetivo. Vínculos específicos revisados em 07/12/2026; não certificam cobertura atômica.",
           "practice": "aulas/questoes-ima-2026-12-30.html",
           "effort_minutes": 90
         }
@@ -1840,6 +1832,53 @@
       "curation": "docs/curadoria-furb-gerais-ima.md",
       "regular_question_planning": "Estimativa de 3 minutos por item; blocos de até 3 questões inéditas, após teoria da aula e respeitando capacidade e dias informados.",
       "final_reinforcements": 10
+    },
+    "link_reconciliation": {
+      "date": "2026-12-07",
+      "issues": [
+        5,
+        6
+      ],
+      "corrections": {
+        "TI-07": {
+          "removed": [
+            "aulas/seguranca.html#seg-1-2"
+          ],
+          "added": []
+        },
+        "TI-09": {
+          "removed": [
+            "aulas/seguranca.html#seg-1-2"
+          ],
+          "added": []
+        },
+        "TI-11": {
+          "removed": [
+            "aulas/seguranca.html#seg-3-1",
+            "aulas/seguranca.html#seg-3-2"
+          ],
+          "added": [
+            "aulas/seguranca.html#seg-1-1",
+            "aulas/seguranca.html#seg-3-3",
+            "aulas/seguranca.html#seg-1-2"
+          ]
+        },
+        "ADM-11": {
+          "removed": [
+            "aulas/seguranca.html#seg-3-1"
+          ],
+          "added": []
+        }
+      },
+      "reviewed_existing": [
+        "PT-04",
+        "PT-05",
+        "PT-07",
+        "ADM-06",
+        "RLM-01",
+        "RLM-09"
+      ],
+      "note": "Conferência direta de subseções; vínculo editorial, não aceite semântico. TI-09 usa as seções diárias de AES/RSA/ECC, SHA-256/BCrypt e ICP-Brasil em vez de material apenas tangencial."
     }
   }
 }

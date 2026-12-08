@@ -25,3 +25,4 @@ jobs:
       - run: node scripts/verificar-backup-local.mjs
       - run: node scripts/verificar-planejamento-capacidade.mjs
       - run: node scripts/verificar-fontes-oficiais.mjs --test
+      - run: node scripts/verificar-vinculos-ima.mjs
