@@ -7508,24 +7508,6 @@
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
       },
-      "ima-2026-11-24": {
-        "execution_id": "mel-mobile-debug-focus-20261208-f13c",
-        "reserved_at": "2026-12-08T22:52:54.224Z",
-        "expires_at": "2026-12-09T00:52:54.224Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-mobile-debug-focus-20261208-f13c",
-        "reserved_at": "2026-12-08T22:52:54.224Z",
-        "expires_at": "2026-12-09T00:52:54.224Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-mobile-debug-focus-20261208-f13c",
-        "reserved_at": "2026-12-08T22:52:54.224Z",
-        "expires_at": "2026-12-09T00:52:54.224Z",
-        "status": "reserved"
-      },
       "ima-2027-01-16": {
         "execution_id": "mel-a40-20261208-1954-6a8e",
         "reserved_at": "2026-12-08T22:53:28.328Z",
@@ -8813,10 +8795,10 @@
         }
       },
       "ima-2026-11-24": {
-        "execution_id": "mel-a01-focus-20261208-1934-f4c2",
-        "at": "2026-12-08T22:49:51.364Z",
+        "execution_id": "mel-mobile-debug-focus-20261208-f13c",
+        "at": "2026-12-08T22:56:42.265Z",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "edd12358b1d4ab68db5c03d47e65ff58608dc703",
+        "reference_head": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
         "materials": [
           "ima-2026-11-24"
         ],
@@ -8833,7 +8815,9 @@
           "1f03599ec77f237447a0c750de4c4ee7f58980ae",
           "99e43c9e35c498226a838040194a63ab232797e7",
           "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-          "39533003e37a5f0dee530f0e99aec584d8b3c85f"
+          "39533003e37a5f0dee530f0e99aec584d8b3c85f",
+          "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+          "ad1cad945549d5528738db0ef006fc1ee7b78d07"
         ],
         "verified": [
           "15 depuradores integrados ao código, todas as seis subseções com demonstrações; 10 novas demonstrações além das 5 anteriores, controles, estados, numeração, destaque e representação de coleções. Roteiro declarativo identificado como simulação didática; não é interpretador no navegador.",
@@ -8849,169 +8833,117 @@
           "39533003: timeout específico 100→300s e redução de latência dos cliques reversos, mantendo asserts; 48179618669 aprovado. 48178558958 falhou com exit 124 no limite anterior. Diff 7b738638..edd12358 somente testes/workflow/fila; Pages equivalente 48179698038 aprovado, substituindo 48179617177 cancelado.",
           "Artefato 16225068201 (48179432122), 124 PNG; inspecionados visualmente 30 recortes intermediários, todos os 15 depuradores em 385 e 1280 (montagens legíveis), sem declarar inspeção de todos os estados. Controles compactos e representação de coleções visíveis. Sobreposição de barra fixa nos exemplos 6 e 8 mobile e múltiplos desktop, precisa investigar screenshot vs uso real; há linhas quebradas dentro de identificadores, especialmente Java. Acesso direto/local Chromium bloqueado por política do ambiente; capturas CI permitiram inspeção. Ainda não é aceite visual.",
           "Revisão independente dos 32 enunciados, opções e distratores: 31 válidas, Q14 anulada preservada. FURB Analista de Sistemas 2023 Q26 original B (I apenas), adaptação ima-alg-furb23-q26-v2 A, despacho dinâmico. Caderno p.8 e cópia do gabarito oficial p.1 inspecionados visualmente. CDN oficial direto indisponível. Evidência: issue #2 comentário 7533430755 e fontes https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf e https://arquivos.qconcursos.com/prova/arquivo_gabarito/97700/furb-2023-furb-sc-auxiliar-em-assuntos-de-informatica-gabarito.pdf.",
-          "Lidos estados declarativos/programas de todos os 15 e conteúdo das seis subseções; exemplos executáveis não alterados nesta rodada. Padrão de aula diária atualizado. Identificada associação semântica incorreta na matriz TI-LIT-154/156 (questões LSP/DIP cruzadas) e candidato de composição ausente em TI-LIT-151. Matriz não alterada; seis objetivos TI-LIT-151 a 156 ainda precisam aceite atômico. Contadores preservados."
+          "Lidos estados declarativos/programas de todos os 15 e conteúdo das seis subseções; exemplos executáveis não alterados nesta rodada. Padrão de aula diária atualizado. Identificada associação semântica incorreta na matriz TI-LIT-154/156 (questões LSP/DIP cruzadas) e candidato de composição ausente em TI-LIT-151. Matriz não alterada; seis objetivos TI-LIT-151 a 156 ainda precisam aceite atômico. Contadores preservados.",
+          "a0d83703 implementa em até 600px modo compacto com somente a linha ativa, botão acessível para código completo que pausa reprodução, controles de três colunas e estado próximo, coleções compactas; desktop e fallback continuam com programa integral. Atualizados hashes dos assets e padrão permanente. Gerador 48181319363 e deploy 48181317294 aprovados para primeira versão.",
+          "ad1cad94 observa visibilidade da região de código (não o fim do cartão), expõe estado de observação para teste e sincroniza relógio simulado com IntersectionObserver; teste de expansão não exige dimensões de linhas vazias. A versão anterior 48179618545 falhou na asserção de início automático em relógio simulado. Nova versão ainda exige confirmação dos testes e publicação."
         ],
         "ci_observation": {
-          "head": "edd12358b1d4ab68db5c03d47e65ff58608dc703",
-          "checked_at": "2026-12-08T22:49:51.364Z",
+          "head": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+          "checked_at": "2026-12-08T22:56:42.265Z",
           "runs": [
             {
-              "id": 48179698038,
-              "name": "pages build and deployment",
-              "head_sha": "edd12358b1d4ab68db5c03d47e65ff58608dc703",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179618545,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "39533003e37a5f0dee530f0e99aec584d8b3c85f",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48179618669,
-              "name": "Validar geradores didáticos",
-              "head_sha": "39533003e37a5f0dee530f0e99aec584d8b3c85f",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179617177,
-              "name": "pages build and deployment",
-              "head_sha": "39533003e37a5f0dee530f0e99aec584d8b3c85f",
-              "status": "completed",
-              "conclusion": "cancelled"
-            },
-            {
-              "id": 48179432193,
-              "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48179432017,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48179432200,
-              "name": "Validar geradores didáticos",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179430113,
-              "name": "pages build and deployment",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179432228,
+              "id": 48181526002,
               "name": "Aceite funcional integral dos questionários",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
             },
             {
-              "id": 48179432122,
-              "name": "Verificar código no site publicado",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179432223,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48178558930,
+              "id": 48181526104,
               "name": "Validar geradores didáticos",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48178558933,
-              "name": "Verificar código no site publicado",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48178558867,
-              "name": "Aceite funcional integral dos questionários",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "failure"
-            },
-            {
-              "id": 48178558900,
+              "id": 48181526022,
               "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "success"
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "queued",
+              "conclusion": null
             },
             {
-              "id": 48178558958,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "failure"
-            },
-            {
-              "id": 48178555950,
-              "name": "pages build and deployment",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48178090533,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "1f03599ec77f237447a0c750de4c4ee7f58980ae",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48176769555,
+              "id": 48181526108,
               "name": "Verificar código no site publicado",
-              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802",
-              "status": "completed",
-              "conclusion": "success"
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
             },
             {
-              "id": 48176769692,
+              "id": 48181526137,
               "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802",
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181526043,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319337,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319483,
+              "name": "Aceite funcional integral dos questionários",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319405,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319596,
+              "name": "Verificar código no site publicado",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319417,
+              "name": "Regressão dirigida IMA 32–34",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319363,
+              "name": "Validar geradores didáticos",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48176769628,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802",
+              "id": 48181317294,
+              "name": "pages build and deployment",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
               "status": "completed",
               "conclusion": "success"
             }
           ]
         },
         "pending": [
+          "Reconciliar todos os runs do commit ad1cad94: 48181526002 in_progress/pendente; 48181526104 completed/success; 48181526022 queued/pendente; 48181526108 in_progress/pendente; 48181526137 in_progress/pendente; 48181526043 in_progress/pendente. Reusar evidência anterior apenas quando equivalente. Inspecionar capturas novas reais em 320px e perfil POCO aproximado 385×780, incluindo linha longa Java, busca e coleções; testar modo compacto, abrir/fechar programa, pausar/reproduzir, manter código integral, foco/teclado, controles e estado próximos e evitar sobreposição da navegação fixa. Não marcar aceito até inspeção visual e funcional completas.",
+          "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
           "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
           "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
           "Refinar fidelidade dos estados por linha: ISP linhas 5/6 chamam os métodos das linhas 2/3; explicitar chamada/retorno/exceção sem atribuir execução a instrução errada; verificar LSP e inicialização Java, estados omitidos e diagramas de objetos/crescimento quando necessários. Não reimplementar exemplos aprovados.",
           "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
           "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
         ],
-        "next_action": "Reconciliar 48179618545 e 48179432193; corrigir sobreposição/fidelidade se confirmada e concluir inspeção visual e rastreabilidade atômica do recorte da Aula 01. Não avançar Aula 02.",
+        "next_action": "Validar e corrigir a experiência mobile do depurador após relato direto do usuário. Consultar os workflows da versão final e inspecionar capturas. Manter demais pendências pedagógicas e visuais; não iniciar Aula 02.",
         "count_before": 1,
         "count_after": 1,
         "questions": 32,
@@ -21543,10 +21475,10 @@
         }
       },
       "global:automatic-didactic-examples": {
-        "execution_id": "mel-a01-focus-20261208-1934-f4c2",
-        "at": "2026-12-08T22:49:51.364Z",
+        "execution_id": "mel-mobile-debug-focus-20261208-f13c",
+        "at": "2026-12-08T22:56:42.265Z",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "edd12358b1d4ab68db5c03d47e65ff58608dc703",
+        "reference_head": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
         "materials": [
           "ima-2026-11-24"
         ],
@@ -21563,7 +21495,9 @@
           "1f03599ec77f237447a0c750de4c4ee7f58980ae",
           "99e43c9e35c498226a838040194a63ab232797e7",
           "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-          "39533003e37a5f0dee530f0e99aec584d8b3c85f"
+          "39533003e37a5f0dee530f0e99aec584d8b3c85f",
+          "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+          "ad1cad945549d5528738db0ef006fc1ee7b78d07"
         ],
         "verified": [
           "15 depuradores integrados ao código, todas as seis subseções com demonstrações; 10 novas demonstrações além das 5 anteriores, controles, estados, numeração, destaque e representação de coleções. Roteiro declarativo identificado como simulação didática; não é interpretador no navegador.",
@@ -21579,169 +21513,117 @@
           "39533003: timeout específico 100→300s e redução de latência dos cliques reversos, mantendo asserts; 48179618669 aprovado. 48178558958 falhou com exit 124 no limite anterior. Diff 7b738638..edd12358 somente testes/workflow/fila; Pages equivalente 48179698038 aprovado, substituindo 48179617177 cancelado.",
           "Artefato 16225068201 (48179432122), 124 PNG; inspecionados visualmente 30 recortes intermediários, todos os 15 depuradores em 385 e 1280 (montagens legíveis), sem declarar inspeção de todos os estados. Controles compactos e representação de coleções visíveis. Sobreposição de barra fixa nos exemplos 6 e 8 mobile e múltiplos desktop, precisa investigar screenshot vs uso real; há linhas quebradas dentro de identificadores, especialmente Java. Acesso direto/local Chromium bloqueado por política do ambiente; capturas CI permitiram inspeção. Ainda não é aceite visual.",
           "Revisão independente dos 32 enunciados, opções e distratores: 31 válidas, Q14 anulada preservada. FURB Analista de Sistemas 2023 Q26 original B (I apenas), adaptação ima-alg-furb23-q26-v2 A, despacho dinâmico. Caderno p.8 e cópia do gabarito oficial p.1 inspecionados visualmente. CDN oficial direto indisponível. Evidência: issue #2 comentário 7533430755 e fontes https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf e https://arquivos.qconcursos.com/prova/arquivo_gabarito/97700/furb-2023-furb-sc-auxiliar-em-assuntos-de-informatica-gabarito.pdf.",
-          "Lidos estados declarativos/programas de todos os 15 e conteúdo das seis subseções; exemplos executáveis não alterados nesta rodada. Padrão de aula diária atualizado. Identificada associação semântica incorreta na matriz TI-LIT-154/156 (questões LSP/DIP cruzadas) e candidato de composição ausente em TI-LIT-151. Matriz não alterada; seis objetivos TI-LIT-151 a 156 ainda precisam aceite atômico. Contadores preservados."
+          "Lidos estados declarativos/programas de todos os 15 e conteúdo das seis subseções; exemplos executáveis não alterados nesta rodada. Padrão de aula diária atualizado. Identificada associação semântica incorreta na matriz TI-LIT-154/156 (questões LSP/DIP cruzadas) e candidato de composição ausente em TI-LIT-151. Matriz não alterada; seis objetivos TI-LIT-151 a 156 ainda precisam aceite atômico. Contadores preservados.",
+          "a0d83703 implementa em até 600px modo compacto com somente a linha ativa, botão acessível para código completo que pausa reprodução, controles de três colunas e estado próximo, coleções compactas; desktop e fallback continuam com programa integral. Atualizados hashes dos assets e padrão permanente. Gerador 48181319363 e deploy 48181317294 aprovados para primeira versão.",
+          "ad1cad94 observa visibilidade da região de código (não o fim do cartão), expõe estado de observação para teste e sincroniza relógio simulado com IntersectionObserver; teste de expansão não exige dimensões de linhas vazias. A versão anterior 48179618545 falhou na asserção de início automático em relógio simulado. Nova versão ainda exige confirmação dos testes e publicação."
         ],
         "ci_observation": {
-          "head": "edd12358b1d4ab68db5c03d47e65ff58608dc703",
-          "checked_at": "2026-12-08T22:49:51.364Z",
+          "head": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+          "checked_at": "2026-12-08T22:56:42.265Z",
           "runs": [
             {
-              "id": 48179698038,
-              "name": "pages build and deployment",
-              "head_sha": "edd12358b1d4ab68db5c03d47e65ff58608dc703",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179618545,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "39533003e37a5f0dee530f0e99aec584d8b3c85f",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48179618669,
-              "name": "Validar geradores didáticos",
-              "head_sha": "39533003e37a5f0dee530f0e99aec584d8b3c85f",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179617177,
-              "name": "pages build and deployment",
-              "head_sha": "39533003e37a5f0dee530f0e99aec584d8b3c85f",
-              "status": "completed",
-              "conclusion": "cancelled"
-            },
-            {
-              "id": 48179432193,
-              "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48179432017,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48179432200,
-              "name": "Validar geradores didáticos",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179430113,
-              "name": "pages build and deployment",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179432228,
+              "id": 48181526002,
               "name": "Aceite funcional integral dos questionários",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
             },
             {
-              "id": 48179432122,
-              "name": "Verificar código no site publicado",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48179432223,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "7b738638ce0f45f3c8412d6a39e391cb890698f7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48178558930,
+              "id": 48181526104,
               "name": "Validar geradores didáticos",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48178558933,
-              "name": "Verificar código no site publicado",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48178558867,
-              "name": "Aceite funcional integral dos questionários",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "failure"
-            },
-            {
-              "id": 48178558900,
+              "id": 48181526022,
               "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "success"
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "queued",
+              "conclusion": null
             },
             {
-              "id": 48178558958,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "failure"
-            },
-            {
-              "id": 48178555950,
-              "name": "pages build and deployment",
-              "head_sha": "99e43c9e35c498226a838040194a63ab232797e7",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48178090533,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "1f03599ec77f237447a0c750de4c4ee7f58980ae",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48176769555,
+              "id": 48181526108,
               "name": "Verificar código no site publicado",
-              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802",
-              "status": "completed",
-              "conclusion": "success"
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
             },
             {
-              "id": 48176769692,
+              "id": 48181526137,
               "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802",
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181526043,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "ad1cad945549d5528738db0ef006fc1ee7b78d07",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319337,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319483,
+              "name": "Aceite funcional integral dos questionários",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319405,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319596,
+              "name": "Verificar código no site publicado",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319417,
+              "name": "Regressão dirigida IMA 32–34",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48181319363,
+              "name": "Validar geradores didáticos",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48176769628,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "470e6608f4bde0672ee691e83a4026cf57df9802",
+              "id": 48181317294,
+              "name": "pages build and deployment",
+              "head_sha": "a0d83703d31ad87743d2a74b0694a18de0d3909e",
               "status": "completed",
               "conclusion": "success"
             }
           ]
         },
         "pending": [
+          "Reconciliar todos os runs do commit ad1cad94: 48181526002 in_progress/pendente; 48181526104 completed/success; 48181526022 queued/pendente; 48181526108 in_progress/pendente; 48181526137 in_progress/pendente; 48181526043 in_progress/pendente. Reusar evidência anterior apenas quando equivalente. Inspecionar capturas novas reais em 320px e perfil POCO aproximado 385×780, incluindo linha longa Java, busca e coleções; testar modo compacto, abrir/fechar programa, pausar/reproduzir, manter código integral, foco/teclado, controles e estado próximos e evitar sobreposição da navegação fixa. Não marcar aceito até inspeção visual e funcional completas.",
+          "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
           "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
           "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
           "Refinar fidelidade dos estados por linha: ISP linhas 5/6 chamam os métodos das linhas 2/3; explicitar chamada/retorno/exceção sem atribuir execução a instrução errada; verificar LSP e inicialização Java, estados omitidos e diagramas de objetos/crescimento quando necessários. Não reimplementar exemplos aprovados.",
           "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
           "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
         ],
-        "next_action": "Reconciliar 48179618545 e 48179432193; corrigir sobreposição/fidelidade se confirmada e concluir inspeção visual e rastreabilidade atômica do recorte da Aula 01. Não avançar Aula 02.",
+        "next_action": "Validar e corrigir a experiência mobile do depurador após relato direto do usuário. Consultar os workflows da versão final e inspecionar capturas. Manter demais pendências pedagógicas e visuais; não iniciar Aula 02.",
         "prior_checkpoint": {
           "execution_id": "mel-exemplos-20261208-1850-8f23",
           "at": "2026-12-08T22:00:29.571Z",
