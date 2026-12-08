@@ -1,0 +1,773 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-07",
+  "scope": "Complementos implementados após issue #7; não é matriz semântica integral nem aceite de todos os objetivos.",
+  "source": {
+    "official": "https://concursos.furb.br/informacoes/584",
+    "reference": "Anexo V, página 60; Errata 01",
+    "issue": "https://github.com/andrewmoreira02/concurso-estudos/issues/7",
+    "branch_commit": "d5eecff3bd82ed17e474d1577e47077b98a23d13"
+  },
+  "summary": [
+    {
+      "id": "ima-2027-01-06",
+      "old": 21,
+      "new": 31,
+      "added": 10
+    },
+    {
+      "id": "ima-2027-01-07",
+      "old": 36,
+      "new": 59,
+      "added": 23
+    },
+    {
+      "id": "ima-2027-01-02",
+      "old": 8,
+      "new": 13,
+      "added": 5
+    },
+    {
+      "id": "ima-2027-01-04",
+      "old": 8,
+      "new": 15,
+      "added": 7
+    },
+    {
+      "id": "ima-2026-12-16",
+      "old": 8,
+      "new": 15,
+      "added": 7
+    }
+  ],
+  "objectives": [
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-1-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Usuário lê licença de outra unidade por troca de identificador.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-1-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A01 — Controle de acesso quebrado",
+      "evidence": "A01 — Controle de acesso quebrado é a categoria mais diretamente associada ao caso. Mitigação: Autorizar cada objeto e operação no servidor, negar por padrão.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-2-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Ambiente público mantém depuração ativa ou permissões padrão excessivas.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-2-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A02 — Configuração de segurança inadequada",
+      "evidence": "A02 — Configuração de segurança inadequada é a categoria mais diretamente associada ao caso. Mitigação: Configuração mínima, hardening, revisão e automação de configuração.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-3-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Biblioteca ou pipeline de distribuição comprometido introduz código malicioso.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-3-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A03 — Falhas na cadeia de suprimentos de software",
+      "evidence": "A03 — Falhas na cadeia de suprimentos de software é a categoria mais diretamente associada ao caso. Mitigação: Inventário/SBOM, procedência, atualização, controles de build e dependências.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-4-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Dados sensíveis são transmitidos sem proteção ou chaves são expostas.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-4-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A04 — Falhas criptográficas",
+      "evidence": "A04 — Falhas criptográficas é a categoria mais diretamente associada ao caso. Mitigação: TLS configurado, algoritmos adequados e gestão de chaves.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-5-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Entrada não confiável altera a estrutura de comando ou consulta.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-5-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A05 — Injeção",
+      "evidence": "A05 — Injeção é a categoria mais diretamente associada ao caso. Mitigação: Parametrização, APIs seguras, validação e codificação contextual.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-6-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Fluxo de recuperação de conta não prevê abuso de tentativas.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-6-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A06 — Design inseguro",
+      "evidence": "A06 — Design inseguro é a categoria mais diretamente associada ao caso. Mitigação: Modelagem de ameaças, requisitos de segurança e controles no projeto.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-7-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Sessões persistem indevidamente após logout ou há credenciais fracas.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-7-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A07 — Falhas de autenticação",
+      "evidence": "A07 — Falhas de autenticação é a categoria mais diretamente associada ao caso. Mitigação: MFA conforme risco, proteção de sessão, expiração e rate limiting.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-8-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Atualização ou objeto serializado é aceito sem verificar sua integridade e origem.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-8-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A08 — Falhas de integridade de software ou dados",
+      "evidence": "A08 — Falhas de integridade de software ou dados é a categoria mais diretamente associada ao caso. Mitigação: Verificar assinatura/procedência e restringir desserialização não confiável.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-9-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Tentativas anômalas de acesso não geram alerta nem trilha útil.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-9-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A09 — Falhas de registro e alerta de segurança",
+      "evidence": "A09 — Falhas de registro e alerta de segurança é a categoria mais diretamente associada ao caso. Mitigação: Logs protegidos, correlação, alertas acionáveis e testes de detecção.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d31-owasp2025-10-v1",
+      "objective": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Erro de autorização faz o sistema liberar o recurso em vez de negar.",
+      "lesson_id": "ima-2027-01-06",
+      "anchors": [
+        "aulas/ima-2027-01-06.html#d31-2-2"
+      ],
+      "question_id": "ima-d31-owasp2025-10-v1",
+      "question_href": "aulas/questoes-ima-2027-01-06.html",
+      "answer": "A10 — Tratamento inadequado de condições excepcionais",
+      "evidence": "A10 — Tratamento inadequado de condições excepcionais é a categoria mais diretamente associada ao caso. Mitigação: Falhar de modo seguro, tratar exceções e testar falhas de recursos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-1-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Criar família coerente de objetos, como componentes de interface por plataforma.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-1-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Abstract Factory — criacional",
+      "evidence": "Abstract Factory pertence à família criacional. Sua intenção é: Criar família coerente de objetos, como componentes de interface por plataforma.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-2-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Construir objeto complexo em etapas, como relatório com partes opcionais.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-2-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Builder — criacional",
+      "evidence": "Builder pertence à família criacional. Sua intenção é: Construir objeto complexo em etapas, como relatório com partes opcionais.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-3-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Delegar a subclasses a decisão de qual produto concreto criar.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-3-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Factory Method — criacional",
+      "evidence": "Factory Method pertence à família criacional. Sua intenção é: Delegar a subclasses a decisão de qual produto concreto criar.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-4-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Criar objetos por cópia de protótipo, definindo profundidade da cópia.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-4-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Prototype — criacional",
+      "evidence": "Prototype pertence à família criacional. Sua intenção é: Criar objetos por cópia de protótipo, definindo profundidade da cópia.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-5-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Restringir instância e prover acesso controlado; não garante segurança concorrente.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-5-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Singleton — criacional",
+      "evidence": "Singleton pertence à família criacional. Sua intenção é: Restringir instância e prover acesso controlado; não garante segurança concorrente.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-6-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Converter interface existente para contrato esperado por um cliente.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-6-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Adapter — estrutural",
+      "evidence": "Adapter pertence à família estrutural. Sua intenção é: Converter interface existente para contrato esperado por um cliente.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-7-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Separar abstração e implementação para evoluírem independentemente.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-7-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Bridge — estrutural",
+      "evidence": "Bridge pertence à família estrutural. Sua intenção é: Separar abstração e implementação para evoluírem independentemente.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-8-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Tratar folhas e composições de uma árvore por interface comum.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-8-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Composite — estrutural",
+      "evidence": "Composite pertence à família estrutural. Sua intenção é: Tratar folhas e composições de uma árvore por interface comum.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-9-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Adicionar responsabilidades por composição e invólucros compatíveis.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-9-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Decorator — estrutural",
+      "evidence": "Decorator pertence à família estrutural. Sua intenção é: Adicionar responsabilidades por composição e invólucros compatíveis.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-10-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Oferecer interface simplificada a um subsistema complexo.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-10-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Facade — estrutural",
+      "evidence": "Facade pertence à família estrutural. Sua intenção é: Oferecer interface simplificada a um subsistema complexo.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-11-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-11-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Flyweight — estrutural",
+      "evidence": "Flyweight pertence à família estrutural. Sua intenção é: Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-12-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Controlar acesso a objeto por substituto, por exemplo carregamento tardio.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-12-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Proxy — estrutural",
+      "evidence": "Proxy pertence à família estrutural. Sua intenção é: Controlar acesso a objeto por substituto, por exemplo carregamento tardio.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-13-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Encadear responsáveis que decidem tratar ou encaminhar uma requisição.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-13-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Chain of Responsibility — comportamental",
+      "evidence": "Chain of Responsibility pertence à família comportamental. Sua intenção é: Encadear responsáveis que decidem tratar ou encaminhar uma requisição.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-14-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Encapsular ação como objeto, permitindo fila ou histórico.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-14-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Command — comportamental",
+      "evidence": "Command pertence à família comportamental. Sua intenção é: Encapsular ação como objeto, permitindo fila ou histórico.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-15-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Representar gramática e interpretar expressões de linguagem pequena.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-15-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Interpreter — comportamental",
+      "evidence": "Interpreter pertence à família comportamental. Sua intenção é: Representar gramática e interpretar expressões de linguagem pequena.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-16-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Percorrer coleção sem expor sua representação interna.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-16-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Iterator — comportamental",
+      "evidence": "Iterator pertence à família comportamental. Sua intenção é: Percorrer coleção sem expor sua representação interna.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-17-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Centralizar coordenação entre colaboradores e reduzir acoplamento direto.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-17-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Mediator — comportamental",
+      "evidence": "Mediator pertence à família comportamental. Sua intenção é: Centralizar coordenação entre colaboradores e reduzir acoplamento direto.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-18-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Capturar estado para restauração sem expor detalhes internos.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-18-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Memento — comportamental",
+      "evidence": "Memento pertence à família comportamental. Sua intenção é: Capturar estado para restauração sem expor detalhes internos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-19-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Notificar inscritos quando estado relevante muda.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-19-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Observer — comportamental",
+      "evidence": "Observer pertence à família comportamental. Sua intenção é: Notificar inscritos quando estado relevante muda.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-20-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Variar comportamento conforme estado atual e transições.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-20-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "State — comportamental",
+      "evidence": "State pertence à família comportamental. Sua intenção é: Variar comportamento conforme estado atual e transições.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-21-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Trocar algoritmos intercambiáveis por contrato comum.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-21-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Strategy — comportamental",
+      "evidence": "Strategy pertence à família comportamental. Sua intenção é: Trocar algoritmos intercambiáveis por contrato comum.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-22-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Definir esqueleto de algoritmo e permitir especialização de etapas por herança.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-22-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Template Method — comportamental",
+      "evidence": "Template Method pertence à família comportamental. Sua intenção é: Definir esqueleto de algoritmo e permitir especialização de etapas por herança.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d32-gof-23-v1",
+      "objective": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe.",
+      "lesson_id": "ima-2027-01-07",
+      "anchors": [
+        "aulas/ima-2027-01-07.html#d32-2-1"
+      ],
+      "question_id": "ima-d32-gof-23-v1",
+      "question_href": "aulas/questoes-ima-2027-01-07.html",
+      "answer": "Visitor — comportamental",
+      "evidence": "Visitor pertence à família comportamental. Sua intenção é: Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d28-ti-hardware-v1",
+      "objective": "Um computador perde o conteúdo da memória ao desligar, mas mantém arquivos gravados. Qual associação explica a diferença?",
+      "lesson_id": "ima-2027-01-02",
+      "anchors": [
+        "aulas/ima-2027-01-02.html#d28-1-1"
+      ],
+      "question_id": "ima-d28-ti-hardware-v1",
+      "question_href": "aulas/questoes-ima-2027-01-02.html",
+      "answer": "RAM é volátil; SSD é armazenamento persistente.",
+      "evidence": "RAM comum perde seu estado sem energia; o SSD mantém dados em memória não volátil.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d28-ti-memoria-v1",
+      "objective": "Um servidor passa a apresentar intensa paginação, pouca atividade útil de CPU e muita espera por disco devido ao conjunto de trabalho maior que a RAM. Qual ação deve ser investigada?",
+      "lesson_id": "ima-2027-01-02",
+      "anchors": [
+        "aulas/ima-2027-01-02.html#d28-1-2"
+      ],
+      "question_id": "ima-d28-ti-memoria-v1",
+      "question_href": "aulas/questoes-ima-2027-01-02.html",
+      "answer": "Reduzir pressão de memória, por ajuste da carga ou aumento de RAM.",
+      "evidence": "O quadro sugere thrashing; aumentar RAM ou reduzir o conjunto de trabalho pode diminuir paginação.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d28-ti-windows-v1",
+      "objective": "Um administrador Windows precisa listar primeiro processos em execução e depois serviços cadastrados. Quais comandos PowerShell são apropriados?",
+      "lesson_id": "ima-2027-01-02",
+      "anchors": [
+        "aulas/ima-2027-01-02.html#d28-2-1"
+      ],
+      "question_id": "ima-d28-ti-windows-v1",
+      "question_href": "aulas/questoes-ima-2027-01-02.html",
+      "answer": "Get-Process e Get-Service.",
+      "evidence": "Get-Process consulta processos; Get-Service consulta serviços.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d28-ti-acl-v1",
+      "objective": "Qual afirmação sobre permissões de arquivos é tecnicamente adequada?",
+      "lesson_id": "ima-2027-01-02",
+      "anchors": [
+        "aulas/ima-2027-01-02.html#d28-2-1"
+      ],
+      "question_id": "ima-d28-ti-acl-v1",
+      "question_href": "aulas/questoes-ima-2027-01-02.html",
+      "answer": "NTFS usa ACLs; em Linux chmod altera o modo e chown pode alterar proprietário e grupo.",
+      "evidence": "As ferramentas modificam propriedades distintas; ACLs podem existir também em Linux.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d28-ti-soa-v1",
+      "objective": "Dois sistemas independentes utilizam contratos estáveis de serviços para compartilhar capacidades de negócio, sem depender da implementação interna. Qual estilo melhor descreve essa organização?",
+      "lesson_id": "ima-2027-01-02",
+      "anchors": [
+        "aulas/ima-2027-01-02.html#d28-2-2"
+      ],
+      "question_id": "ima-d28-ti-soa-v1",
+      "question_href": "aulas/questoes-ima-2027-01-02.html",
+      "answer": "SOA, que organiza capacidades por serviços e contratos.",
+      "evidence": "SOA enfatiza contratos e interoperabilidade, não um protocolo obrigatório.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d29-ti-iaas-saas-v1",
+      "objective": "Um órgão quer administrar o sistema operacional de uma VM própria; outro quer apenas usar um software pronto por navegador. Quais modelos atendem mais diretamente?",
+      "lesson_id": "ima-2027-01-04",
+      "anchors": [
+        "aulas/ima-2027-01-04.html#d29-1-1"
+      ],
+      "question_id": "ima-d29-ti-iaas-saas-v1",
+      "question_href": "aulas/questoes-ima-2027-01-04.html",
+      "answer": "IaaS e SaaS.",
+      "evidence": "IaaS fornece recursos de infraestrutura; SaaS entrega a aplicação pronta.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d29-ti-deploy-v1",
+      "objective": "Uma organização integra nuvem de uso exclusivo com nuvem pública para absorver picos de demanda. Qual classificação é mais diretamente sustentada?",
+      "lesson_id": "ima-2027-01-04",
+      "anchors": [
+        "aulas/ima-2027-01-04.html#d29-1-2"
+      ],
+      "question_id": "ima-d29-ti-deploy-v1",
+      "question_href": "aulas/questoes-ima-2027-01-04.html",
+      "answer": "Nuvem híbrida.",
+      "evidence": "Há integração entre infraestruturas distintas, incluindo pública e privada.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d29-ti-cloudvm-v1",
+      "objective": "Qual conjunto contém serviços de máquinas virtuais de AWS, Azure e Google Cloud, respectivamente?",
+      "lesson_id": "ima-2027-01-04",
+      "anchors": [
+        "aulas/ima-2027-01-04.html#d29-1-2"
+      ],
+      "question_id": "ima-d29-ti-cloudvm-v1",
+      "question_href": "aulas/questoes-ima-2027-01-04.html",
+      "answer": "EC2, Azure Virtual Machines e Compute Engine.",
+      "evidence": "São ofertas de computação virtual.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d29-ti-clouddb-v1",
+      "objective": "Qual conjunto é associado a bancos relacionais gerenciados, não armazenamento de objetos?",
+      "lesson_id": "ima-2027-01-04",
+      "anchors": [
+        "aulas/ima-2027-01-04.html#d29-1-2"
+      ],
+      "question_id": "ima-d29-ti-clouddb-v1",
+      "question_href": "aulas/questoes-ima-2027-01-04.html",
+      "answer": "Amazon RDS, Azure SQL Database e Cloud SQL.",
+      "evidence": "Os três oferecem serviços de banco relacional, com diferenças de motores e operação.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d29-ti-hypervisor-v1",
+      "objective": "Qual distinção entre Hyper-V e KVM é correta?",
+      "lesson_id": "ima-2027-01-04",
+      "anchors": [
+        "aulas/ima-2027-01-04.html#d29-2-1"
+      ],
+      "question_id": "ima-d29-ti-hypervisor-v1",
+      "question_href": "aulas/questoes-ima-2027-01-04.html",
+      "answer": "Hyper-V é tecnologia Microsoft; KVM integra virtualização ao kernel Linux, frequentemente em conjunto com QEMU.",
+      "evidence": "Ambos permitem virtualização de máquinas; KVM fornece recursos no kernel Linux.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d29-ti-docker-v1",
+      "objective": "Uma equipe constrói uma imagem a partir do Dockerfile e a disponibiliza em um registry. Qual sequência é coerente?",
+      "lesson_id": "ima-2027-01-04",
+      "anchors": [
+        "aulas/ima-2027-01-04.html#d29-2-2"
+      ],
+      "question_id": "ima-d29-ti-docker-v1",
+      "question_href": "aulas/questoes-ima-2027-01-04.html",
+      "answer": "docker build, docker push para publicar, docker run para criar/iniciar instância conforme imagem.",
+      "evidence": "Build cria imagem; push distribui; run cria e inicia contêiner.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d29-ti-service-v1",
+      "objective": "Pods de uma aplicação são substituídos frequentemente. Qual recurso Kubernetes oferece acesso estável a um conjunto selecionado de endpoints?",
+      "lesson_id": "ima-2027-01-04",
+      "anchors": [
+        "aulas/ima-2027-01-04.html#d29-2-2"
+      ],
+      "question_id": "ima-d29-ti-service-v1",
+      "question_href": "aulas/questoes-ima-2027-01-04.html",
+      "answer": "Service.",
+      "evidence": "Service abstrai endpoints e oferece acesso estável conforme configuração.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d15-ti-http-versions-v1",
+      "objective": "Qual associação é correta sobre HTTP/1.1, HTTP/2 e HTTP/3?",
+      "lesson_id": "ima-2026-12-16",
+      "anchors": [
+        "aulas/ima-2026-12-16.html#d15-1-1"
+      ],
+      "question_id": "ima-d15-ti-http-versions-v1",
+      "question_href": "aulas/questoes-ima-2026-12-16.html",
+      "answer": "1.1 usa mensagens textuais; 2 usa frames binários e HPACK; 3 usa QUIC e QPACK.",
+      "evidence": "São diferenças de representação, multiplexação e transporte.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d15-ti-tls-v1",
+      "objective": "Um certificado apresentado por servidor tem cadeia confiável, mas o nome não corresponde ao domínio solicitado. Qual decisão é adequada?",
+      "lesson_id": "ima-2026-12-16",
+      "anchors": [
+        "aulas/ima-2026-12-16.html#d15-1-1"
+      ],
+      "question_id": "ima-d15-ti-tls-v1",
+      "question_href": "aulas/questoes-ima-2026-12-16.html",
+      "answer": "Rejeitar a identidade apresentada conforme política; cifragem não basta.",
+      "evidence": "Validação deve vincular a identidade esperada à chave certificada.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d15-ti-ntp-v1",
+      "objective": "Logs de servidores apresentam horários divergentes, comprometendo a correlação de incidentes. Qual serviço deve ser verificado?",
+      "lesson_id": "ima-2026-12-16",
+      "anchors": [
+        "aulas/ima-2026-12-16.html#d15-1-2"
+      ],
+      "question_id": "ima-d15-ti-ntp-v1",
+      "question_href": "aulas/questoes-ima-2026-12-16.html",
+      "answer": "NTP, normalmente UDP 123.",
+      "evidence": "NTP sincroniza relógios; compare também fontes de tempo e fusos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d15-ti-proxy-v1",
+      "objective": "Um componente recebe requisições públicas em nome de vários servidores internos. Qual função caracteriza mais diretamente esse componente?",
+      "lesson_id": "ima-2026-12-16",
+      "anchors": [
+        "aulas/ima-2026-12-16.html#d15-2-1"
+      ],
+      "question_id": "ima-d15-ti-proxy-v1",
+      "question_href": "aulas/questoes-ima-2026-12-16.html",
+      "answer": "Proxy reverso.",
+      "evidence": "Representa os serviços e intermedeia requisições externas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d15-ti-ipsec-v1",
+      "objective": "Qual afirmação distingue os modos túnel e transporte do IPsec?",
+      "lesson_id": "ima-2026-12-16",
+      "anchors": [
+        "aulas/ima-2026-12-16.html#d15-2-1"
+      ],
+      "question_id": "ima-d15-ti-ipsec-v1",
+      "question_href": "aulas/questoes-ima-2026-12-16.html",
+      "answer": "Túnel encapsula o pacote IP original; transporte protege principalmente sua carga.",
+      "evidence": "São modos distintos de proteção no nível IP.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d15-ti-openvpn-v1",
+      "objective": "Qual associação diferencia OpenVPN e IPsec?",
+      "lesson_id": "ima-2026-12-16",
+      "anchors": [
+        "aulas/ima-2026-12-16.html#d15-2-1"
+      ],
+      "question_id": "ima-d15-ti-openvpn-v1",
+      "question_href": "aulas/questoes-ima-2026-12-16.html",
+      "answer": "OpenVPN usa TLS no canal de controle e pode operar sobre UDP/TCP; IPsec protege tráfego IP.",
+      "evidence": "São tecnologias de VPN distintas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d15-ti-capture-v1",
+      "objective": "Uma captura autorizada deve restringir pacotes TCP 443 de um host; depois o analista quer filtrar quadros já registrados. Qual distinção é correta?",
+      "lesson_id": "ima-2026-12-16",
+      "anchors": [
+        "aulas/ima-2026-12-16.html#d15-2-2"
+      ],
+      "question_id": "ima-d15-ti-capture-v1",
+      "question_href": "aulas/questoes-ima-2026-12-16.html",
+      "answer": "tcpdump usa filtro de captura BPF; Wireshark pode aplicar filtro de exibição com sintaxe própria.",
+      "evidence": "O primeiro seleciona antes de gravar; o segundo seleciona dados já capturados.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    }
+  ]
+}

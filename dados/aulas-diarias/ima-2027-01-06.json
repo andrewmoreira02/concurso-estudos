@@ -319,6 +319,88 @@
                   "text": "Integre segurança a requisitos, revisão, build, testes, implantação e operação. Validação verifica se dados respeitam formato e regras; sanitização transforma ou remove conteúdo inadequado quando apropriado; codificação de saída depende do contexto. Controle de acesso deve ser aplicado no servidor a cada recurso. Segredos devem ficar fora do código e dos logs."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "OWASP Top 10:2025 — riscos e controles",
+              "paragraphs": [
+                "A edição 2025 é referência de conscientização para aplicações web; não é lista exaustiva nem teste de conformidade. A numeração varia por edição, e questões antigas podem mencionar 2021. A03 de 2025 amplia o foco em cadeia de suprimentos; A10 trata condições excepcionais. Classifique pela causa predominante, pois um incidente pode envolver vários riscos."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Dez categorias da edição 2025",
+              "headers": [
+                "Risco",
+                "Situação",
+                "Controle"
+              ],
+              "rows": [
+                [
+                  "A01 — Controle de acesso quebrado",
+                  "Usuário lê licença de outra unidade por troca de identificador.",
+                  "Autorizar cada objeto e operação no servidor, negar por padrão."
+                ],
+                [
+                  "A02 — Configuração de segurança inadequada",
+                  "Ambiente público mantém depuração ativa ou permissões padrão excessivas.",
+                  "Configuração mínima, hardening, revisão e automação de configuração."
+                ],
+                [
+                  "A03 — Falhas na cadeia de suprimentos de software",
+                  "Biblioteca ou pipeline de distribuição comprometido introduz código malicioso.",
+                  "Inventário/SBOM, procedência, atualização, controles de build e dependências."
+                ],
+                [
+                  "A04 — Falhas criptográficas",
+                  "Dados sensíveis são transmitidos sem proteção ou chaves são expostas.",
+                  "TLS configurado, algoritmos adequados e gestão de chaves."
+                ],
+                [
+                  "A05 — Injeção",
+                  "Entrada não confiável altera a estrutura de comando ou consulta.",
+                  "Parametrização, APIs seguras, validação e codificação contextual."
+                ],
+                [
+                  "A06 — Design inseguro",
+                  "Fluxo de recuperação de conta não prevê abuso de tentativas.",
+                  "Modelagem de ameaças, requisitos de segurança e controles no projeto."
+                ],
+                [
+                  "A07 — Falhas de autenticação",
+                  "Sessões persistem indevidamente após logout ou há credenciais fracas.",
+                  "MFA conforme risco, proteção de sessão, expiração e rate limiting."
+                ],
+                [
+                  "A08 — Falhas de integridade de software ou dados",
+                  "Atualização ou objeto serializado é aceito sem verificar sua integridade e origem.",
+                  "Verificar assinatura/procedência e restringir desserialização não confiável."
+                ],
+                [
+                  "A09 — Falhas de registro e alerta de segurança",
+                  "Tentativas anômalas de acesso não geram alerta nem trilha útil.",
+                  "Logs protegidos, correlação, alertas acionáveis e testes de detecção."
+                ],
+                [
+                  "A10 — Tratamento inadequado de condições excepcionais",
+                  "Erro de autorização faz o sistema liberar o recurso em vez de negar.",
+                  "Falhar de modo seguro, tratar exceções e testar falhas de recursos."
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "situation": "O serviço de licenças falha ao consultar a política de autorização. Uma versão anterior permitia acesso quando o banco de permissões não respondia.",
+              "steps": [
+                "Identifique a condição excepcional: não foi possível tomar decisão de autorização.",
+                "Negue acesso ou retorne erro controlado; não libere por ausência de informação.",
+                "Registre evento sem credenciais, alerte conforme risco e teste indisponibilidade da dependência."
+              ],
+              "conclusion": "A10 trata o comportamento inseguro diante de exceções; A01 também pode manifestar-se como acesso indevido."
+            },
+            {
+              "type": "warning",
+              "text": "Não confunda a categoria A03 (cadeia de fornecimento e dependências) com A08 (verificação da integridade e confiança em artefatos/dados). O cenário pode envolver ambas, mas a questão deve indicar qual mecanismo é predominante."
             }
           ]
         }
@@ -345,11 +427,15 @@
     {
       "label": "NIST SP 800-61 Rev. 3 — resposta a incidentes (2025)",
       "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    },
+    {
+      "label": "OWASP — Top 10:2025 (edição oficial)",
+      "url": "https://top10.owasp.org/2025/"
     }
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questionário diário — 31 questões autorais",
       "href": "questoes-ima-2027-01-06.html"
     }
   ]

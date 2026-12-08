@@ -817,6 +817,558 @@
       "section_ids": [
         "d32-2-2"
       ]
+    },
+    {
+      "id": "ima-d32-gof-1-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Criar família coerente de objetos, como componentes de interface por plataforma.",
+      "options": {
+        "a": "Builder — criacional",
+        "b": "Adapter — estrutural",
+        "c": "Abstract Factory — criacional",
+        "d": "Facade — estrutural",
+        "e": "Command — comportamental"
+      },
+      "correct": "c",
+      "explanation": "Abstract Factory pertence à família criacional. Sua intenção é: Criar família coerente de objetos, como componentes de interface por plataforma.",
+      "distractors": {
+        "a": "Construir objeto complexo em etapas, como relatório com partes opcionais.",
+        "b": "Converter interface existente para contrato esperado por um cliente.",
+        "d": "Oferecer interface simplificada a um subsistema complexo.",
+        "e": "Encapsular ação como objeto, permitindo fila ou histórico."
+      }
+    },
+    {
+      "id": "ima-d32-gof-2-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Construir objeto complexo em etapas, como relatório com partes opcionais.",
+      "options": {
+        "a": "Factory Method — criacional",
+        "b": "Bridge — estrutural",
+        "c": "Flyweight — estrutural",
+        "d": "Builder — criacional",
+        "e": "Interpreter — comportamental"
+      },
+      "correct": "d",
+      "explanation": "Builder pertence à família criacional. Sua intenção é: Construir objeto complexo em etapas, como relatório com partes opcionais.",
+      "distractors": {
+        "a": "Delegar a subclasses a decisão de qual produto concreto criar.",
+        "b": "Separar abstração e implementação para evoluírem independentemente.",
+        "c": "Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado.",
+        "e": "Representar gramática e interpretar expressões de linguagem pequena."
+      }
+    },
+    {
+      "id": "ima-d32-gof-3-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Delegar a subclasses a decisão de qual produto concreto criar.",
+      "options": {
+        "a": "Prototype — criacional",
+        "b": "Composite — estrutural",
+        "c": "Proxy — estrutural",
+        "d": "Iterator — comportamental",
+        "e": "Factory Method — criacional"
+      },
+      "correct": "e",
+      "explanation": "Factory Method pertence à família criacional. Sua intenção é: Delegar a subclasses a decisão de qual produto concreto criar.",
+      "distractors": {
+        "a": "Criar objetos por cópia de protótipo, definindo profundidade da cópia.",
+        "b": "Tratar folhas e composições de uma árvore por interface comum.",
+        "c": "Controlar acesso a objeto por substituto, por exemplo carregamento tardio.",
+        "d": "Percorrer coleção sem expor sua representação interna."
+      }
+    },
+    {
+      "id": "ima-d32-gof-4-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Criar objetos por cópia de protótipo, definindo profundidade da cópia.",
+      "options": {
+        "a": "Prototype — criacional",
+        "b": "Singleton — criacional",
+        "c": "Decorator — estrutural",
+        "d": "Chain of Responsibility — comportamental",
+        "e": "Mediator — comportamental"
+      },
+      "correct": "a",
+      "explanation": "Prototype pertence à família criacional. Sua intenção é: Criar objetos por cópia de protótipo, definindo profundidade da cópia.",
+      "distractors": {
+        "b": "Restringir instância e prover acesso controlado; não garante segurança concorrente.",
+        "c": "Adicionar responsabilidades por composição e invólucros compatíveis.",
+        "d": "Encadear responsáveis que decidem tratar ou encaminhar uma requisição.",
+        "e": "Centralizar coordenação entre colaboradores e reduzir acoplamento direto."
+      }
+    },
+    {
+      "id": "ima-d32-gof-5-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Restringir instância e prover acesso controlado; não garante segurança concorrente.",
+      "options": {
+        "a": "Adapter — estrutural",
+        "b": "Singleton — criacional",
+        "c": "Facade — estrutural",
+        "d": "Command — comportamental",
+        "e": "Memento — comportamental"
+      },
+      "correct": "b",
+      "explanation": "Singleton pertence à família criacional. Sua intenção é: Restringir instância e prover acesso controlado; não garante segurança concorrente.",
+      "distractors": {
+        "a": "Converter interface existente para contrato esperado por um cliente.",
+        "c": "Oferecer interface simplificada a um subsistema complexo.",
+        "d": "Encapsular ação como objeto, permitindo fila ou histórico.",
+        "e": "Capturar estado para restauração sem expor detalhes internos."
+      }
+    },
+    {
+      "id": "ima-d32-gof-6-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Converter interface existente para contrato esperado por um cliente.",
+      "options": {
+        "a": "Bridge — estrutural",
+        "b": "Flyweight — estrutural",
+        "c": "Adapter — estrutural",
+        "d": "Interpreter — comportamental",
+        "e": "Observer — comportamental"
+      },
+      "correct": "c",
+      "explanation": "Adapter pertence à família estrutural. Sua intenção é: Converter interface existente para contrato esperado por um cliente.",
+      "distractors": {
+        "a": "Separar abstração e implementação para evoluírem independentemente.",
+        "b": "Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado.",
+        "d": "Representar gramática e interpretar expressões de linguagem pequena.",
+        "e": "Notificar inscritos quando estado relevante muda."
+      }
+    },
+    {
+      "id": "ima-d32-gof-7-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Separar abstração e implementação para evoluírem independentemente.",
+      "options": {
+        "a": "Composite — estrutural",
+        "b": "Proxy — estrutural",
+        "c": "Iterator — comportamental",
+        "d": "Bridge — estrutural",
+        "e": "State — comportamental"
+      },
+      "correct": "d",
+      "explanation": "Bridge pertence à família estrutural. Sua intenção é: Separar abstração e implementação para evoluírem independentemente.",
+      "distractors": {
+        "a": "Tratar folhas e composições de uma árvore por interface comum.",
+        "b": "Controlar acesso a objeto por substituto, por exemplo carregamento tardio.",
+        "c": "Percorrer coleção sem expor sua representação interna.",
+        "e": "Variar comportamento conforme estado atual e transições."
+      }
+    },
+    {
+      "id": "ima-d32-gof-8-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Tratar folhas e composições de uma árvore por interface comum.",
+      "options": {
+        "a": "Decorator — estrutural",
+        "b": "Chain of Responsibility — comportamental",
+        "c": "Mediator — comportamental",
+        "d": "Strategy — comportamental",
+        "e": "Composite — estrutural"
+      },
+      "correct": "e",
+      "explanation": "Composite pertence à família estrutural. Sua intenção é: Tratar folhas e composições de uma árvore por interface comum.",
+      "distractors": {
+        "a": "Adicionar responsabilidades por composição e invólucros compatíveis.",
+        "b": "Encadear responsáveis que decidem tratar ou encaminhar uma requisição.",
+        "c": "Centralizar coordenação entre colaboradores e reduzir acoplamento direto.",
+        "d": "Trocar algoritmos intercambiáveis por contrato comum."
+      }
+    },
+    {
+      "id": "ima-d32-gof-9-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Adicionar responsabilidades por composição e invólucros compatíveis.",
+      "options": {
+        "a": "Decorator — estrutural",
+        "b": "Facade — estrutural",
+        "c": "Command — comportamental",
+        "d": "Memento — comportamental",
+        "e": "Template Method — comportamental"
+      },
+      "correct": "a",
+      "explanation": "Decorator pertence à família estrutural. Sua intenção é: Adicionar responsabilidades por composição e invólucros compatíveis.",
+      "distractors": {
+        "b": "Oferecer interface simplificada a um subsistema complexo.",
+        "c": "Encapsular ação como objeto, permitindo fila ou histórico.",
+        "d": "Capturar estado para restauração sem expor detalhes internos.",
+        "e": "Definir esqueleto de algoritmo e permitir especialização de etapas por herança."
+      }
+    },
+    {
+      "id": "ima-d32-gof-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Oferecer interface simplificada a um subsistema complexo.",
+      "options": {
+        "a": "Flyweight — estrutural",
+        "b": "Facade — estrutural",
+        "c": "Interpreter — comportamental",
+        "d": "Observer — comportamental",
+        "e": "Visitor — comportamental"
+      },
+      "correct": "b",
+      "explanation": "Facade pertence à família estrutural. Sua intenção é: Oferecer interface simplificada a um subsistema complexo.",
+      "distractors": {
+        "a": "Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado.",
+        "c": "Representar gramática e interpretar expressões de linguagem pequena.",
+        "d": "Notificar inscritos quando estado relevante muda.",
+        "e": "Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe."
+      }
+    },
+    {
+      "id": "ima-d32-gof-11-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado.",
+      "options": {
+        "a": "Proxy — estrutural",
+        "b": "Iterator — comportamental",
+        "c": "Flyweight — estrutural",
+        "d": "State — comportamental",
+        "e": "Abstract Factory — criacional"
+      },
+      "correct": "c",
+      "explanation": "Flyweight pertence à família estrutural. Sua intenção é: Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado.",
+      "distractors": {
+        "a": "Controlar acesso a objeto por substituto, por exemplo carregamento tardio.",
+        "b": "Percorrer coleção sem expor sua representação interna.",
+        "d": "Variar comportamento conforme estado atual e transições.",
+        "e": "Criar família coerente de objetos, como componentes de interface por plataforma."
+      }
+    },
+    {
+      "id": "ima-d32-gof-12-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Controlar acesso a objeto por substituto, por exemplo carregamento tardio.",
+      "options": {
+        "a": "Chain of Responsibility — comportamental",
+        "b": "Mediator — comportamental",
+        "c": "Strategy — comportamental",
+        "d": "Proxy — estrutural",
+        "e": "Builder — criacional"
+      },
+      "correct": "d",
+      "explanation": "Proxy pertence à família estrutural. Sua intenção é: Controlar acesso a objeto por substituto, por exemplo carregamento tardio.",
+      "distractors": {
+        "a": "Encadear responsáveis que decidem tratar ou encaminhar uma requisição.",
+        "b": "Centralizar coordenação entre colaboradores e reduzir acoplamento direto.",
+        "c": "Trocar algoritmos intercambiáveis por contrato comum.",
+        "e": "Construir objeto complexo em etapas, como relatório com partes opcionais."
+      }
+    },
+    {
+      "id": "ima-d32-gof-13-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Encadear responsáveis que decidem tratar ou encaminhar uma requisição.",
+      "options": {
+        "a": "Command — comportamental",
+        "b": "Memento — comportamental",
+        "c": "Template Method — comportamental",
+        "d": "Factory Method — criacional",
+        "e": "Chain of Responsibility — comportamental"
+      },
+      "correct": "e",
+      "explanation": "Chain of Responsibility pertence à família comportamental. Sua intenção é: Encadear responsáveis que decidem tratar ou encaminhar uma requisição.",
+      "distractors": {
+        "a": "Encapsular ação como objeto, permitindo fila ou histórico.",
+        "b": "Capturar estado para restauração sem expor detalhes internos.",
+        "c": "Definir esqueleto de algoritmo e permitir especialização de etapas por herança.",
+        "d": "Delegar a subclasses a decisão de qual produto concreto criar."
+      }
+    },
+    {
+      "id": "ima-d32-gof-14-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Encapsular ação como objeto, permitindo fila ou histórico.",
+      "options": {
+        "a": "Command — comportamental",
+        "b": "Interpreter — comportamental",
+        "c": "Observer — comportamental",
+        "d": "Visitor — comportamental",
+        "e": "Prototype — criacional"
+      },
+      "correct": "a",
+      "explanation": "Command pertence à família comportamental. Sua intenção é: Encapsular ação como objeto, permitindo fila ou histórico.",
+      "distractors": {
+        "b": "Representar gramática e interpretar expressões de linguagem pequena.",
+        "c": "Notificar inscritos quando estado relevante muda.",
+        "d": "Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe.",
+        "e": "Criar objetos por cópia de protótipo, definindo profundidade da cópia."
+      }
+    },
+    {
+      "id": "ima-d32-gof-15-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Representar gramática e interpretar expressões de linguagem pequena.",
+      "options": {
+        "a": "Iterator — comportamental",
+        "b": "Interpreter — comportamental",
+        "c": "State — comportamental",
+        "d": "Abstract Factory — criacional",
+        "e": "Singleton — criacional"
+      },
+      "correct": "b",
+      "explanation": "Interpreter pertence à família comportamental. Sua intenção é: Representar gramática e interpretar expressões de linguagem pequena.",
+      "distractors": {
+        "a": "Percorrer coleção sem expor sua representação interna.",
+        "c": "Variar comportamento conforme estado atual e transições.",
+        "d": "Criar família coerente de objetos, como componentes de interface por plataforma.",
+        "e": "Restringir instância e prover acesso controlado; não garante segurança concorrente."
+      }
+    },
+    {
+      "id": "ima-d32-gof-16-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Percorrer coleção sem expor sua representação interna.",
+      "options": {
+        "a": "Mediator — comportamental",
+        "b": "Strategy — comportamental",
+        "c": "Iterator — comportamental",
+        "d": "Builder — criacional",
+        "e": "Adapter — estrutural"
+      },
+      "correct": "c",
+      "explanation": "Iterator pertence à família comportamental. Sua intenção é: Percorrer coleção sem expor sua representação interna.",
+      "distractors": {
+        "a": "Centralizar coordenação entre colaboradores e reduzir acoplamento direto.",
+        "b": "Trocar algoritmos intercambiáveis por contrato comum.",
+        "d": "Construir objeto complexo em etapas, como relatório com partes opcionais.",
+        "e": "Converter interface existente para contrato esperado por um cliente."
+      }
+    },
+    {
+      "id": "ima-d32-gof-17-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Centralizar coordenação entre colaboradores e reduzir acoplamento direto.",
+      "options": {
+        "a": "Memento — comportamental",
+        "b": "Template Method — comportamental",
+        "c": "Factory Method — criacional",
+        "d": "Mediator — comportamental",
+        "e": "Bridge — estrutural"
+      },
+      "correct": "d",
+      "explanation": "Mediator pertence à família comportamental. Sua intenção é: Centralizar coordenação entre colaboradores e reduzir acoplamento direto.",
+      "distractors": {
+        "a": "Capturar estado para restauração sem expor detalhes internos.",
+        "b": "Definir esqueleto de algoritmo e permitir especialização de etapas por herança.",
+        "c": "Delegar a subclasses a decisão de qual produto concreto criar.",
+        "e": "Separar abstração e implementação para evoluírem independentemente."
+      }
+    },
+    {
+      "id": "ima-d32-gof-18-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Capturar estado para restauração sem expor detalhes internos.",
+      "options": {
+        "a": "Observer — comportamental",
+        "b": "Visitor — comportamental",
+        "c": "Prototype — criacional",
+        "d": "Composite — estrutural",
+        "e": "Memento — comportamental"
+      },
+      "correct": "e",
+      "explanation": "Memento pertence à família comportamental. Sua intenção é: Capturar estado para restauração sem expor detalhes internos.",
+      "distractors": {
+        "a": "Notificar inscritos quando estado relevante muda.",
+        "b": "Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe.",
+        "c": "Criar objetos por cópia de protótipo, definindo profundidade da cópia.",
+        "d": "Tratar folhas e composições de uma árvore por interface comum."
+      }
+    },
+    {
+      "id": "ima-d32-gof-19-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Notificar inscritos quando estado relevante muda.",
+      "options": {
+        "a": "Observer — comportamental",
+        "b": "State — comportamental",
+        "c": "Abstract Factory — criacional",
+        "d": "Singleton — criacional",
+        "e": "Decorator — estrutural"
+      },
+      "correct": "a",
+      "explanation": "Observer pertence à família comportamental. Sua intenção é: Notificar inscritos quando estado relevante muda.",
+      "distractors": {
+        "b": "Variar comportamento conforme estado atual e transições.",
+        "c": "Criar família coerente de objetos, como componentes de interface por plataforma.",
+        "d": "Restringir instância e prover acesso controlado; não garante segurança concorrente.",
+        "e": "Adicionar responsabilidades por composição e invólucros compatíveis."
+      }
+    },
+    {
+      "id": "ima-d32-gof-20-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Variar comportamento conforme estado atual e transições.",
+      "options": {
+        "a": "Strategy — comportamental",
+        "b": "State — comportamental",
+        "c": "Builder — criacional",
+        "d": "Adapter — estrutural",
+        "e": "Facade — estrutural"
+      },
+      "correct": "b",
+      "explanation": "State pertence à família comportamental. Sua intenção é: Variar comportamento conforme estado atual e transições.",
+      "distractors": {
+        "a": "Trocar algoritmos intercambiáveis por contrato comum.",
+        "c": "Construir objeto complexo em etapas, como relatório com partes opcionais.",
+        "d": "Converter interface existente para contrato esperado por um cliente.",
+        "e": "Oferecer interface simplificada a um subsistema complexo."
+      }
+    },
+    {
+      "id": "ima-d32-gof-21-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Trocar algoritmos intercambiáveis por contrato comum.",
+      "options": {
+        "a": "Template Method — comportamental",
+        "b": "Factory Method — criacional",
+        "c": "Strategy — comportamental",
+        "d": "Bridge — estrutural",
+        "e": "Flyweight — estrutural"
+      },
+      "correct": "c",
+      "explanation": "Strategy pertence à família comportamental. Sua intenção é: Trocar algoritmos intercambiáveis por contrato comum.",
+      "distractors": {
+        "a": "Definir esqueleto de algoritmo e permitir especialização de etapas por herança.",
+        "b": "Delegar a subclasses a decisão de qual produto concreto criar.",
+        "d": "Separar abstração e implementação para evoluírem independentemente.",
+        "e": "Compartilhar estado intrínseco para economizar memória, mantendo estado extrínseco separado."
+      }
+    },
+    {
+      "id": "ima-d32-gof-22-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Definir esqueleto de algoritmo e permitir especialização de etapas por herança.",
+      "options": {
+        "a": "Visitor — comportamental",
+        "b": "Prototype — criacional",
+        "c": "Composite — estrutural",
+        "d": "Template Method — comportamental",
+        "e": "Proxy — estrutural"
+      },
+      "correct": "d",
+      "explanation": "Template Method pertence à família comportamental. Sua intenção é: Definir esqueleto de algoritmo e permitir especialização de etapas por herança.",
+      "distractors": {
+        "a": "Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe.",
+        "b": "Criar objetos por cópia de protótipo, definindo profundidade da cópia.",
+        "c": "Tratar folhas e composições de uma árvore por interface comum.",
+        "e": "Controlar acesso a objeto por substituto, por exemplo carregamento tardio."
+      }
+    },
+    {
+      "id": "ima-d32-gof-23-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d32-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual padrão GoF corresponde mais diretamente à seguinte intenção: Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe.",
+      "options": {
+        "a": "Abstract Factory — criacional",
+        "b": "Singleton — criacional",
+        "c": "Decorator — estrutural",
+        "d": "Chain of Responsibility — comportamental",
+        "e": "Visitor — comportamental"
+      },
+      "correct": "e",
+      "explanation": "Visitor pertence à família comportamental. Sua intenção é: Adicionar operações a estrutura de tipos relativamente estável sem alterar cada classe.",
+      "distractors": {
+        "a": "Criar família coerente de objetos, como componentes de interface por plataforma.",
+        "b": "Restringir instância e prover acesso controlado; não garante segurança concorrente.",
+        "c": "Adicionar responsabilidades por composição e invólucros compatíveis.",
+        "d": "Encadear responsáveis que decidem tratar ou encaminhar uma requisição."
+      }
     }
   ]
 }

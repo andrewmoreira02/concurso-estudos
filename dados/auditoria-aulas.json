@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T01:47:09.046Z",
+  "updated_at": "2026-12-08T01:53:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7008,6 +7008,46 @@
       "curation": "docs/curadoria-furb-gerais-ima.md",
       "regular_question_planning": "Estimativa de 3 minutos por item; blocos de até 3 questões inéditas, após teoria da aula e respeitando capacidade e dias informados.",
       "final_reinforcements": 10
+    },
+    "ti_complements": {
+      "date": "2026-12-07",
+      "issue": 7,
+      "source_branch_commit": "d5eecff3bd82ed17e474d1577e47077b98a23d13",
+      "matrix_path": "dados/rastreabilidade-ti-complementos.json",
+      "new_questions": 52,
+      "lessons": [
+        {
+          "id": "ima-2027-01-06",
+          "old": 21,
+          "new": 31,
+          "added": 10
+        },
+        {
+          "id": "ima-2027-01-07",
+          "old": 36,
+          "new": 59,
+          "added": 23
+        },
+        {
+          "id": "ima-2027-01-02",
+          "old": 8,
+          "new": 13,
+          "added": 5
+        },
+        {
+          "id": "ima-2027-01-04",
+          "old": 8,
+          "new": 15,
+          "added": 7
+        },
+        {
+          "id": "ima-2026-12-16",
+          "old": 8,
+          "new": 15,
+          "added": 7
+        }
+      ],
+      "status": "integracao_editorial_aguardando_ci_e_aceite_semantico"
     }
   },
   "integrated_audit": {
@@ -7409,12 +7449,6 @@
         "execution_id": "audit-20261207-2246-ti33-34-7d90",
         "reserved_at": "2026-12-08T01:47:09.046Z",
         "expires_at": "2026-12-08T03:47:09.046Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-ti-20261207-2245-a91e7d",
-        "reserved_at": "2026-12-08T01:52:00Z",
-        "expires_at": "2026-12-08T03:52:00Z",
         "status": "reserved"
       }
     },

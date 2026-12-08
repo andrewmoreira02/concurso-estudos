@@ -60,6 +60,13 @@
                   "text": "Concorrência é progresso intercalado de tarefas; paralelismo é execução simultânea. Threads do mesmo processo compartilham heap e têm contextos próprios."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Escolha de recursos e diagnóstico",
+              "paragraphs": [
+                "CPU executa instruções; cache reduz latência de acesso; RAM mantém dados temporários; armazenamento persistente conserva dados sem energia. O sistema operacional e drivers são software, mesmo quando o driver controla hardware. Exemplo: se há paginação intensa por pressão de memória, aumentar capacidade de RAM pode ser mais pertinente do que aumentar espaço de disco. Se CPU permanece saturada com pouca espera de E/S, investigue carga computacional."
+              ]
             }
           ]
         },
@@ -172,6 +179,15 @@
                   "text": "Excluir arquivo depende das permissões do diretório pai e regras adicionais, não apenas do modo do arquivo. O sticky bit pode restringir remoção por terceiros."
                 }
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Administração comparada — Windows e Linux",
+              "paragraphs": [
+                "No Windows, Get-Process lista processos e Get-Service lista serviços; Stop-Process e Stop-Service atuam sobre objetos distintos. No Linux, ps/top observam processos e systemctl status consulta serviços gerenciados pelo systemd; journalctl consulta logs. Um processo pode existir sem ser um serviço.",
+                "NTFS permite ACLs com permissões explícitas e herdadas; permissões efetivas dependem do token, regras e contexto. No Linux, permissões tradicionais r/w/x e ACLs regulam acesso. chmod muda bits de modo; chown altera proprietário/grupo. A exclusão de arquivo em Linux depende principalmente do diretório pai, não só dos bits do arquivo.",
+                "Exemplo: um serviço Windows está parado, mas o processo de outro aplicativo utiliza RAM; Get-Service verifica o primeiro e Get-Process ajuda a investigar o segundo. Em ambos os sistemas, investigue antes de encerrar e preserve dependências."
+              ]
             }
           ]
         },
@@ -249,7 +265,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário",
+      "label": "Questionário diário — 13 itens",
       "href": "questoes-ima-2027-01-02.html"
     }
   ]

@@ -425,6 +425,246 @@
         "c": "TLS não impede execução de conteúdo inserido em HTML.",
         "e": "Codificação HTML não é defesa adequada contra injeção SQL."
       }
+    },
+    {
+      "id": "ima-d31-owasp2025-1-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Usuário lê licença de outra unidade por troca de identificador.",
+      "options": {
+        "a": "A01 — Controle de acesso quebrado",
+        "b": "A02 — Configuração de segurança inadequada",
+        "c": "A04 — Falhas criptográficas",
+        "d": "A06 — Design inseguro",
+        "e": "A08 — Falhas de integridade de software ou dados"
+      },
+      "correct": "a",
+      "explanation": "A01 — Controle de acesso quebrado é a categoria mais diretamente associada ao caso. Mitigação: Autorizar cada objeto e operação no servidor, negar por padrão.",
+      "distractors": {
+        "b": "Essa categoria tem como foco ambiente público mantém depuração ativa ou permissões padrão excessivas. O controle característico é configuração mínima, hardening, revisão e automação de configuração.",
+        "c": "Essa categoria tem como foco dados sensíveis são transmitidos sem proteção ou chaves são expostas. O controle característico é tLS configurado, algoritmos adequados e gestão de chaves.",
+        "d": "Essa categoria tem como foco fluxo de recuperação de conta não prevê abuso de tentativas. O controle característico é modelagem de ameaças, requisitos de segurança e controles no projeto.",
+        "e": "Essa categoria tem como foco atualização ou objeto serializado é aceito sem verificar sua integridade e origem. O controle característico é verificar assinatura/procedência e restringir desserialização não confiável."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-2-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Ambiente público mantém depuração ativa ou permissões padrão excessivas.",
+      "options": {
+        "a": "A03 — Falhas na cadeia de suprimentos de software",
+        "b": "A02 — Configuração de segurança inadequada",
+        "c": "A05 — Injeção",
+        "d": "A07 — Falhas de autenticação",
+        "e": "A09 — Falhas de registro e alerta de segurança"
+      },
+      "correct": "b",
+      "explanation": "A02 — Configuração de segurança inadequada é a categoria mais diretamente associada ao caso. Mitigação: Configuração mínima, hardening, revisão e automação de configuração.",
+      "distractors": {
+        "a": "Essa categoria tem como foco biblioteca ou pipeline de distribuição comprometido introduz código malicioso. O controle característico é inventário/SBOM, procedência, atualização, controles de build e dependências.",
+        "c": "Essa categoria tem como foco entrada não confiável altera a estrutura de comando ou consulta. O controle característico é parametrização, APIs seguras, validação e codificação contextual.",
+        "d": "Essa categoria tem como foco sessões persistem indevidamente após logout ou há credenciais fracas. O controle característico é mFA conforme risco, proteção de sessão, expiração e rate limiting.",
+        "e": "Essa categoria tem como foco tentativas anômalas de acesso não geram alerta nem trilha útil. O controle característico é logs protegidos, correlação, alertas acionáveis e testes de detecção."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-3-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Biblioteca ou pipeline de distribuição comprometido introduz código malicioso.",
+      "options": {
+        "a": "A04 — Falhas criptográficas",
+        "b": "A06 — Design inseguro",
+        "c": "A03 — Falhas na cadeia de suprimentos de software",
+        "d": "A08 — Falhas de integridade de software ou dados",
+        "e": "A10 — Tratamento inadequado de condições excepcionais"
+      },
+      "correct": "c",
+      "explanation": "A03 — Falhas na cadeia de suprimentos de software é a categoria mais diretamente associada ao caso. Mitigação: Inventário/SBOM, procedência, atualização, controles de build e dependências.",
+      "distractors": {
+        "a": "Essa categoria tem como foco dados sensíveis são transmitidos sem proteção ou chaves são expostas. O controle característico é tLS configurado, algoritmos adequados e gestão de chaves.",
+        "b": "Essa categoria tem como foco fluxo de recuperação de conta não prevê abuso de tentativas. O controle característico é modelagem de ameaças, requisitos de segurança e controles no projeto.",
+        "d": "Essa categoria tem como foco atualização ou objeto serializado é aceito sem verificar sua integridade e origem. O controle característico é verificar assinatura/procedência e restringir desserialização não confiável.",
+        "e": "Essa categoria tem como foco erro de autorização faz o sistema liberar o recurso em vez de negar. O controle característico é falhar de modo seguro, tratar exceções e testar falhas de recursos."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-4-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Dados sensíveis são transmitidos sem proteção ou chaves são expostas.",
+      "options": {
+        "a": "A05 — Injeção",
+        "b": "A07 — Falhas de autenticação",
+        "c": "A09 — Falhas de registro e alerta de segurança",
+        "d": "A04 — Falhas criptográficas",
+        "e": "A01 — Controle de acesso quebrado"
+      },
+      "correct": "d",
+      "explanation": "A04 — Falhas criptográficas é a categoria mais diretamente associada ao caso. Mitigação: TLS configurado, algoritmos adequados e gestão de chaves.",
+      "distractors": {
+        "a": "Essa categoria tem como foco entrada não confiável altera a estrutura de comando ou consulta. O controle característico é parametrização, APIs seguras, validação e codificação contextual.",
+        "b": "Essa categoria tem como foco sessões persistem indevidamente após logout ou há credenciais fracas. O controle característico é mFA conforme risco, proteção de sessão, expiração e rate limiting.",
+        "c": "Essa categoria tem como foco tentativas anômalas de acesso não geram alerta nem trilha útil. O controle característico é logs protegidos, correlação, alertas acionáveis e testes de detecção.",
+        "e": "Essa categoria tem como foco usuário lê licença de outra unidade por troca de identificador. O controle característico é autorizar cada objeto e operação no servidor, negar por padrão."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-5-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Entrada não confiável altera a estrutura de comando ou consulta.",
+      "options": {
+        "a": "A06 — Design inseguro",
+        "b": "A08 — Falhas de integridade de software ou dados",
+        "c": "A10 — Tratamento inadequado de condições excepcionais",
+        "d": "A02 — Configuração de segurança inadequada",
+        "e": "A05 — Injeção"
+      },
+      "correct": "e",
+      "explanation": "A05 — Injeção é a categoria mais diretamente associada ao caso. Mitigação: Parametrização, APIs seguras, validação e codificação contextual.",
+      "distractors": {
+        "a": "Essa categoria tem como foco fluxo de recuperação de conta não prevê abuso de tentativas. O controle característico é modelagem de ameaças, requisitos de segurança e controles no projeto.",
+        "b": "Essa categoria tem como foco atualização ou objeto serializado é aceito sem verificar sua integridade e origem. O controle característico é verificar assinatura/procedência e restringir desserialização não confiável.",
+        "c": "Essa categoria tem como foco erro de autorização faz o sistema liberar o recurso em vez de negar. O controle característico é falhar de modo seguro, tratar exceções e testar falhas de recursos.",
+        "d": "Essa categoria tem como foco ambiente público mantém depuração ativa ou permissões padrão excessivas. O controle característico é configuração mínima, hardening, revisão e automação de configuração."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-6-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Fluxo de recuperação de conta não prevê abuso de tentativas.",
+      "options": {
+        "a": "A06 — Design inseguro",
+        "b": "A07 — Falhas de autenticação",
+        "c": "A09 — Falhas de registro e alerta de segurança",
+        "d": "A01 — Controle de acesso quebrado",
+        "e": "A03 — Falhas na cadeia de suprimentos de software"
+      },
+      "correct": "a",
+      "explanation": "A06 — Design inseguro é a categoria mais diretamente associada ao caso. Mitigação: Modelagem de ameaças, requisitos de segurança e controles no projeto.",
+      "distractors": {
+        "b": "Essa categoria tem como foco sessões persistem indevidamente após logout ou há credenciais fracas. O controle característico é mFA conforme risco, proteção de sessão, expiração e rate limiting.",
+        "c": "Essa categoria tem como foco tentativas anômalas de acesso não geram alerta nem trilha útil. O controle característico é logs protegidos, correlação, alertas acionáveis e testes de detecção.",
+        "d": "Essa categoria tem como foco usuário lê licença de outra unidade por troca de identificador. O controle característico é autorizar cada objeto e operação no servidor, negar por padrão.",
+        "e": "Essa categoria tem como foco biblioteca ou pipeline de distribuição comprometido introduz código malicioso. O controle característico é inventário/SBOM, procedência, atualização, controles de build e dependências."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-7-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Sessões persistem indevidamente após logout ou há credenciais fracas.",
+      "options": {
+        "a": "A08 — Falhas de integridade de software ou dados",
+        "b": "A07 — Falhas de autenticação",
+        "c": "A10 — Tratamento inadequado de condições excepcionais",
+        "d": "A02 — Configuração de segurança inadequada",
+        "e": "A04 — Falhas criptográficas"
+      },
+      "correct": "b",
+      "explanation": "A07 — Falhas de autenticação é a categoria mais diretamente associada ao caso. Mitigação: MFA conforme risco, proteção de sessão, expiração e rate limiting.",
+      "distractors": {
+        "a": "Essa categoria tem como foco atualização ou objeto serializado é aceito sem verificar sua integridade e origem. O controle característico é verificar assinatura/procedência e restringir desserialização não confiável.",
+        "c": "Essa categoria tem como foco erro de autorização faz o sistema liberar o recurso em vez de negar. O controle característico é falhar de modo seguro, tratar exceções e testar falhas de recursos.",
+        "d": "Essa categoria tem como foco ambiente público mantém depuração ativa ou permissões padrão excessivas. O controle característico é configuração mínima, hardening, revisão e automação de configuração.",
+        "e": "Essa categoria tem como foco dados sensíveis são transmitidos sem proteção ou chaves são expostas. O controle característico é tLS configurado, algoritmos adequados e gestão de chaves."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-8-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Atualização ou objeto serializado é aceito sem verificar sua integridade e origem.",
+      "options": {
+        "a": "A09 — Falhas de registro e alerta de segurança",
+        "b": "A01 — Controle de acesso quebrado",
+        "c": "A08 — Falhas de integridade de software ou dados",
+        "d": "A03 — Falhas na cadeia de suprimentos de software",
+        "e": "A05 — Injeção"
+      },
+      "correct": "c",
+      "explanation": "A08 — Falhas de integridade de software ou dados é a categoria mais diretamente associada ao caso. Mitigação: Verificar assinatura/procedência e restringir desserialização não confiável.",
+      "distractors": {
+        "a": "Essa categoria tem como foco tentativas anômalas de acesso não geram alerta nem trilha útil. O controle característico é logs protegidos, correlação, alertas acionáveis e testes de detecção.",
+        "b": "Essa categoria tem como foco usuário lê licença de outra unidade por troca de identificador. O controle característico é autorizar cada objeto e operação no servidor, negar por padrão.",
+        "d": "Essa categoria tem como foco biblioteca ou pipeline de distribuição comprometido introduz código malicioso. O controle característico é inventário/SBOM, procedência, atualização, controles de build e dependências.",
+        "e": "Essa categoria tem como foco entrada não confiável altera a estrutura de comando ou consulta. O controle característico é parametrização, APIs seguras, validação e codificação contextual."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-9-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Tentativas anômalas de acesso não geram alerta nem trilha útil.",
+      "options": {
+        "a": "A10 — Tratamento inadequado de condições excepcionais",
+        "b": "A02 — Configuração de segurança inadequada",
+        "c": "A04 — Falhas criptográficas",
+        "d": "A09 — Falhas de registro e alerta de segurança",
+        "e": "A06 — Design inseguro"
+      },
+      "correct": "d",
+      "explanation": "A09 — Falhas de registro e alerta de segurança é a categoria mais diretamente associada ao caso. Mitigação: Logs protegidos, correlação, alertas acionáveis e testes de detecção.",
+      "distractors": {
+        "a": "Essa categoria tem como foco erro de autorização faz o sistema liberar o recurso em vez de negar. O controle característico é falhar de modo seguro, tratar exceções e testar falhas de recursos.",
+        "b": "Essa categoria tem como foco ambiente público mantém depuração ativa ou permissões padrão excessivas. O controle característico é configuração mínima, hardening, revisão e automação de configuração.",
+        "c": "Essa categoria tem como foco dados sensíveis são transmitidos sem proteção ou chaves são expostas. O controle característico é tLS configurado, algoritmos adequados e gestão de chaves.",
+        "e": "Essa categoria tem como foco fluxo de recuperação de conta não prevê abuso de tentativas. O controle característico é modelagem de ameaças, requisitos de segurança e controles no projeto."
+      }
+    },
+    {
+      "id": "ima-d31-owasp2025-10-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d31-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "No OWASP Top 10:2025, qual categoria corresponde mais diretamente ao caso: Erro de autorização faz o sistema liberar o recurso em vez de negar.",
+      "options": {
+        "a": "A01 — Controle de acesso quebrado",
+        "b": "A03 — Falhas na cadeia de suprimentos de software",
+        "c": "A05 — Injeção",
+        "d": "A07 — Falhas de autenticação",
+        "e": "A10 — Tratamento inadequado de condições excepcionais"
+      },
+      "correct": "e",
+      "explanation": "A10 — Tratamento inadequado de condições excepcionais é a categoria mais diretamente associada ao caso. Mitigação: Falhar de modo seguro, tratar exceções e testar falhas de recursos.",
+      "distractors": {
+        "a": "Essa categoria tem como foco usuário lê licença de outra unidade por troca de identificador. O controle característico é autorizar cada objeto e operação no servidor, negar por padrão.",
+        "b": "Essa categoria tem como foco biblioteca ou pipeline de distribuição comprometido introduz código malicioso. O controle característico é inventário/SBOM, procedência, atualização, controles de build e dependências.",
+        "c": "Essa categoria tem como foco entrada não confiável altera a estrutura de comando ou consulta. O controle característico é parametrização, APIs seguras, validação e codificação contextual.",
+        "d": "Essa categoria tem como foco sessões persistem indevidamente após logout ou há credenciais fracas. O controle característico é mFA conforme risco, proteção de sessão, expiração e rate limiting."
+      }
     }
   ]
 }
