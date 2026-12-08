@@ -7314,38 +7314,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2027-01-16": {
-        "execution_id": "audit-20261207-final-reconcile-40-43",
-        "reserved_at": "2026-12-08T01:22:32.435Z",
-        "expires_at": "2026-12-08T03:22:32.435Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-18": {
-        "execution_id": "audit-20261207-final-reconcile-40-43",
-        "reserved_at": "2026-12-08T01:22:32.435Z",
-        "expires_at": "2026-12-08T03:22:32.435Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-19": {
-        "execution_id": "audit-20261207-final-reconcile-40-43",
-        "reserved_at": "2026-12-08T01:22:32.435Z",
-        "expires_at": "2026-12-08T03:22:32.435Z",
-        "status": "reserved"
-      },
-      "ima-2027-01-20": {
-        "execution_id": "audit-20261207-final-reconcile-40-43",
-        "reserved_at": "2026-12-08T01:22:32.435Z",
-        "expires_at": "2026-12-08T03:22:32.435Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261207-final-reconcile-40-43",
-        "reserved_at": "2026-12-08T01:22:32.435Z",
-        "expires_at": "2026-12-08T03:22:32.435Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -7819,6 +7788,23 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "reconciliation_20261207": {
+          "execution_id": "audit-20261207-final-reconcile-40-43",
+          "at": "2026-12-08T01:26:59.198Z",
+          "status": "comparacao_concluida_integracao_nao_aplicada",
+          "source_commit": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
+          "comparison_head": "422d3f825ff74ed7f54f9d39b428024463a62bff",
+          "main_question_count": 37,
+          "candidate_ids": [
+            "ima-d40-aceite-26-v1",
+            "ima-d40-aceite-27-v1",
+            "ima-d40-aceite-28-v1",
+            "ima-d40-aceite-29-v1",
+            "ima-d40-aceite-30-v1"
+          ],
+          "note": "Comparação de enunciados e gabaritos da main com complementos isolados; alternativas e explicações dos candidatos examinadas. Operação atômica excedeu limite de chamadas antes de confirmar gravação. Não constitui aceite pedagógico.",
+          "next_action": "Reservar novamente. Reconfirmar HEAD; integrar apenas candidatos sem duplicação e ajustar enunciados/distratores, teoria e rastreabilidade. Preservar IDs publicados, regenerar HTML, sincronizar agenda/catálogo e executar testes por aula e deploy. Não incrementar sem aceite integral."
         }
       },
       "ima-2026-11-24": {
@@ -9316,6 +9302,24 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "reconciliation_20261207": {
+          "execution_id": "audit-20261207-final-reconcile-40-43",
+          "at": "2026-12-08T01:26:59.198Z",
+          "status": "comparacao_concluida_integracao_nao_aplicada",
+          "source_commit": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
+          "comparison_head": "422d3f825ff74ed7f54f9d39b428024463a62bff",
+          "main_question_count": 31,
+          "candidate_ids": [
+            "ima-d41-aceite-23-v1",
+            "ima-d41-aceite-24-v1",
+            "ima-d41-aceite-25-v1",
+            "ima-d41-aceite-26-v1",
+            "ima-d41-aceite-27-v1",
+            "ima-d41-aceite-28-v1"
+          ],
+          "note": "Comparação de enunciados e gabaritos da main com complementos isolados; alternativas e explicações dos candidatos examinadas. Operação atômica excedeu limite de chamadas antes de confirmar gravação. Não constitui aceite pedagógico.",
+          "next_action": "Reservar novamente. Reconfirmar HEAD; integrar apenas candidatos sem duplicação e ajustar enunciados/distratores, teoria e rastreabilidade. Preservar IDs publicados, regenerar HTML, sincronizar agenda/catálogo e executar testes por aula e deploy. Não incrementar sem aceite integral."
         }
       },
       "ima-2027-01-19": {
@@ -9718,6 +9722,21 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "reconciliation_20261207": {
+          "execution_id": "audit-20261207-final-reconcile-40-43",
+          "at": "2026-12-08T01:26:59.198Z",
+          "status": "comparacao_concluida_integracao_nao_aplicada",
+          "source_commit": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
+          "comparison_head": "422d3f825ff74ed7f54f9d39b428024463a62bff",
+          "main_question_count": 27,
+          "candidate_ids": [
+            "ima-d42-aceite-22-v1",
+            "ima-d42-aceite-23-v1",
+            "ima-d42-aceite-24-v1"
+          ],
+          "note": "Comparação de enunciados e gabaritos da main com complementos isolados; alternativas e explicações dos candidatos examinadas. Operação atômica excedeu limite de chamadas antes de confirmar gravação. Não constitui aceite pedagógico.",
+          "next_action": "Reservar novamente. Reconfirmar HEAD; integrar apenas candidatos sem duplicação e ajustar enunciados/distratores, teoria e rastreabilidade. Preservar IDs publicados, regenerar HTML, sincronizar agenda/catálogo e executar testes por aula e deploy. Não incrementar sem aceite integral."
         }
       },
       "ima-2027-01-20": {
@@ -10144,6 +10163,23 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
+        },
+        "reconciliation_20261207": {
+          "execution_id": "audit-20261207-final-reconcile-40-43",
+          "at": "2026-12-08T01:26:59.198Z",
+          "status": "comparacao_concluida_integracao_nao_aplicada",
+          "source_commit": "bddb4e8e33b29d885a44fcadaefcc97d5f5540f0",
+          "comparison_head": "422d3f825ff74ed7f54f9d39b428024463a62bff",
+          "main_question_count": 27,
+          "candidate_ids": [
+            "ima-d43-aceite-24-v1",
+            "ima-d43-aceite-25-v1",
+            "ima-d43-aceite-26-v1",
+            "ima-d43-aceite-28-v1",
+            "ima-d43-aceite-29-v1"
+          ],
+          "note": "Comparação de enunciados e gabaritos da main com complementos isolados; alternativas e explicações dos candidatos examinadas. Operação atômica excedeu limite de chamadas antes de confirmar gravação. Não constitui aceite pedagógico.",
+          "next_action": "Reservar novamente. Reconfirmar HEAD; integrar apenas candidatos sem duplicação e ajustar enunciados/distratores, teoria e rastreabilidade. Preservar IDs publicados, regenerar HTML, sincronizar agenda/catálogo e executar testes por aula e deploy. Não incrementar sem aceite integral."
         }
       },
       "revisao-casan-ima": {
@@ -11079,6 +11115,29 @@
           "status": "implementado_aguardando_ci",
           "scope": "prévia offline, candidatos explícitos e nove materiais legados com IDs verificados; narrativas ambíguas requerem revisão humana",
           "real_migration": false
+        },
+        "followup_final_20261207": {
+          "execution_id": "audit-20261207-final-reconcile-40-43",
+          "at": "2026-12-08T01:26:59.198Z",
+          "agenda_commit": "4e18a490db63184a658afb02fa08f9ae4eb87a05",
+          "agenda_tests": [
+            47960852463,
+            47960852424,
+            47960852338
+          ],
+          "agenda_deploy": 47960851487,
+          "importer_commit": "7a633fa9dd32d0a481631e18479ff7761723bceb",
+          "importer_tests": [
+            47961614691
+          ],
+          "importer_deploy": 47961613445,
+          "all_listed_jobs": "success",
+          "remaining": [
+            "Históricos narrativos ambíguos dependem de revisão explícita; migração privada real não executada.",
+            "Automação editorial ainda sem execução comprovada após alteração do prompt.",
+            "Documentos AOCP originais inconclusivos; backend real não autorizado.",
+            "Aceites pedagógicos individuais e cobertura semântica incompletos."
+          ]
         }
       }
     },
