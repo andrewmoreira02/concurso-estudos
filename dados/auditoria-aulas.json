@@ -7507,48 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "casan-curadoria-20261208-1330-d8c2",
-        "reserved_at": "2026-12-08T13:31:21.104Z",
-        "expires_at": "2026-12-08T15:31:21.104Z",
-        "status": "reserved"
-      },
-      "global:casan-removal": {
-        "execution_id": "casan-curadoria-20261208-1330-d8c2",
-        "reserved_at": "2026-12-08T13:31:21.104Z",
-        "expires_at": "2026-12-08T15:31:21.104Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-08": {
-        "execution_id": "casan-curadoria-20261208-1330-d8c2",
-        "reserved_at": "2026-12-08T13:31:21.104Z",
-        "expires_at": "2026-12-08T15:31:21.104Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-30": {
-        "execution_id": "casan-curadoria-20261208-1330-d8c2",
-        "reserved_at": "2026-12-08T13:31:21.104Z",
-        "expires_at": "2026-12-08T15:31:21.104Z",
-        "status": "reserved"
-      },
-      "portugues": {
-        "execution_id": "casan-curadoria-20261208-1330-d8c2",
-        "reserved_at": "2026-12-08T13:35:19.132Z",
-        "expires_at": "2026-12-08T15:35:19.132Z",
-        "status": "reserved"
-      },
-      "algoritmos-oo": {
-        "execution_id": "casan-curadoria-20261208-1330-d8c2",
-        "reserved_at": "2026-12-08T13:35:19.132Z",
-        "expires_at": "2026-12-08T15:35:19.132Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-19": {
-        "execution_id": "casan-curadoria-20261208-1330-d8c2",
-        "reserved_at": "2026-12-08T13:35:19.132Z",
-        "expires_at": "2026-12-08T15:35:19.132Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -14234,7 +14192,34 @@
         "pending": [
           "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador.",
+        "complementos_verificados": [
+          {
+            "execution_id": "casan-curadoria-20261208-1330-d8c2",
+            "question": "ima-comp-pt-33-v1",
+            "commit": "8e1876adbb1ee1522518beb2bdd839752f88912c",
+            "tests": [
+              {
+                "id": 48072857303,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279292,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279267,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072856984,
+                "step": "verificar-questoes-pontuais.mjs --published",
+                "conclusion": "success"
+              }
+            ],
+            "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
+          }
+        ]
       },
       "engenharia": {
         "execution_id": "audit-20261207-2243-legacy-8f3b5c21",
@@ -14414,7 +14399,34 @@
         "pending": [
           "Verificar CI, deploy e testes de revisão/persistência/navegação; aceite semântico integral, visual e exemplos de código quando aplicável."
         ],
-        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador."
+        "next_action": "Consultar execuções dos commits indicados; sanar eventuais falhas e só então incrementar contador.",
+        "complementos_verificados": [
+          {
+            "execution_id": "casan-curadoria-20261208-1330-d8c2",
+            "question": "ima-comp-alg-19-v1",
+            "commit": "8e1876adbb1ee1522518beb2bdd839752f88912c",
+            "tests": [
+              {
+                "id": 48072857303,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279292,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279267,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072856984,
+                "step": "verificar-questoes-pontuais.mjs --published",
+                "conclusion": "success"
+              }
+            ],
+            "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
+          }
+        ]
       },
       "global:curriculum-gerais": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -15322,7 +15334,34 @@
           "at": "2026-12-08T00:57:00Z",
           "reference_head": "8e61a678e5fe92d6d38b20c33cd2d7a6098a8e8c",
           "note": "Reserva vencida; checkpoint e contador preservados. Retomada exige conferir commits e conteúdo exato antes de editar."
-        }
+        },
+        "complementos_verificados": [
+          {
+            "execution_id": "casan-curadoria-20261208-1330-d8c2",
+            "question": "ima-d26-lgpd-protecao-vida-v1",
+            "commit": "8e1876adbb1ee1522518beb2bdd839752f88912c",
+            "tests": [
+              {
+                "id": 48072857303,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279292,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279267,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072856984,
+                "step": "verificar-questoes-pontuais.mjs --published",
+                "conclusion": "success"
+              }
+            ],
+            "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
+          }
+        ]
       },
       "ima-2026-12-29": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
@@ -15866,6 +15905,33 @@
         "published_commit": "14d457f8968ae4ac8fc5049979395361af408a60",
         "commits": [
           "14d457f8968ae4ac8fc5049979395361af408a60"
+        ],
+        "complementos_verificados": [
+          {
+            "execution_id": "casan-curadoria-20261208-1330-d8c2",
+            "question": "ima-d08-ti-guiding-principles-v1",
+            "commit": "8e1876adbb1ee1522518beb2bdd839752f88912c",
+            "tests": [
+              {
+                "id": 48072857303,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279292,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279267,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072856984,
+                "step": "verificar-questoes-pontuais.mjs --published",
+                "conclusion": "success"
+              }
+            ],
+            "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
+          }
         ]
       },
       "ima-2026-12-09": {
@@ -16010,7 +16076,34 @@
         "pending": [
           "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
         ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
+        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
+        "complementos_verificados": [
+          {
+            "execution_id": "casan-curadoria-20261208-1330-d8c2",
+            "question": "ima-d18-ti-html-table-v1",
+            "commit": "8e1876adbb1ee1522518beb2bdd839752f88912c",
+            "tests": [
+              {
+                "id": 48072857303,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279292,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072279267,
+                "conclusion": "success"
+              },
+              {
+                "id": 48072856984,
+                "step": "verificar-questoes-pontuais.mjs --published",
+                "conclusion": "success"
+              }
+            ],
+            "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
+          }
+        ]
       },
       "ima-2026-12-21": {
         "execution_id": "audit-ti-20261207-2300-d91fa2",
@@ -16177,14 +16270,20 @@
         "published_commit": "0547da8f09cf1e67effea9debda32b0bfc773d25"
       },
       "global:casan-removal": {
-        "execution_id": "casan-links-accept-20261208-1148-c72d",
-        "at": "2026-12-08T11:49:34.158Z",
-        "status": "atalhos_compartilhados_aceitos_curadoria_e_remocao_restantes",
-        "reference_head": "3e33740764d3d33b532f4fe22d2d97abd1364f8d",
+        "execution_id": "casan-curadoria-20261208-1330-d8c2",
+        "at": "2026-12-08T13:44:26.338Z",
+        "status": "curadoria_e_atalhos_aceitos_remocao_fisica_pendente",
+        "reference_head": "8e1876adbb1ee1522518beb2bdd839752f88912c",
         "commits": [
           "45144a9ebaf30178c16fc3a02ecc4eff78d74616",
           "cfe446f61fd5c87c2d940305f09d05ab50554b82",
-          "3e33740764d3d33b532f4fe22d2d97abd1364f8d"
+          "3e33740764d3d33b532f4fe22d2d97abd1364f8d",
+          "055dc55289aef48343a975c151b49e51be559eea",
+          "0423439ae63522593c1a75aaaf613360912c08e0",
+          "3248715c671b32eb94698817a82e8c1a6b9fb5a6",
+          "5c4f1798d109005b5928125655f652680d0b9a79",
+          "39ed8a904f6abffb21a576060ad733458745c558",
+          "8e1876adbb1ee1522518beb2bdd839752f88912c"
         ],
         "verified": [
           "Confronto do edital consolidado IMA Anexo V p.58–60 e errata 01; portal oficial consultado.",
@@ -16194,7 +16293,10 @@
           "Cinco materiais compartilhados sem atalho exclusivo CASAN, cada um com um link ao questionário complementar IMA; 191 atributos id preservados em comparação estrutural. RLM já sem links exclusivos.",
           "Sete itens do banco misto decididos individualmente com enunciados, gabarito, distratores e substitutos IMA quando pertinentes, documentação atualizada com fontes oficiais LGPD/ALESC. Não duplicar.",
           "Teste de links locais e comparação byte a byte de onze HTMLs públicos adicionado ao workflow de verificação já existente.",
-          "Passo verificar-questoes-pontuais.mjs --published do run 48053012891 aprovado: cinco aulas, cinco questionários de destino e RLM idênticos aos arquivos testados; teste local dirigido também aprovado no run 48053012841. Subtarefa de atalhos encerrada e escopo reduzido na fila."
+          "Passo verificar-questoes-pontuais.mjs --published do run 48053012891 aprovado: cinco aulas, cinco questionários de destino e RLM idênticos aos arquivos testados; teste local dirigido também aprovado no run 48053012841. Subtarefa de atalhos encerrada e escopo reduzido na fila.",
+          "45/45 decisões de oferta registradas: sete banco misto anteriores e 38 AOCP/extra agora. 24 substituições por avaliação IMA existente, cinco novos complementos, nove somente legado no lote de 38.",
+          "Novas questões: ima-d08-ti-guiding-principles-v1, ima-d26-lgpd-protecao-vida-v1, ima-d18-ti-html-table-v1, ima-comp-pt-33-v1, ima-comp-alg-19-v1. Aula 18 recebeu teoria de tabelas semânticas e fonte MDN; preservados IDs e contagens de progresso.",
+          "Geradores, catálogo, rastreabilidade, testes funcionais dos questionários e passo público das 20 páginas/recursos aprovados. Aceite separado em global:casan-curadoria-editorial."
         ],
         "sources": [
           "https://concursos.furb.br/informacoes/584",
@@ -16527,17 +16629,37 @@
             "id": 48053012841,
             "step": "Verificar questões pontuais e ausência de cadernos PDF no site",
             "conclusion": "success"
+          },
+          {
+            "id": 48072857303,
+            "conclusion": "success",
+            "scope": "geradores, catálogo, agenda, vínculos, anulação e backups"
+          },
+          {
+            "id": 48072279292,
+            "conclusion": "success",
+            "scope": "correção e envio sintético dos cinco questionários em navegador; logs 19, 33, 18, 15 e 23 válidas"
+          },
+          {
+            "id": 48072279267,
+            "conclusion": "success",
+            "scope": "backup/migração/planejamento"
+          },
+          {
+            "id": 48072856984,
+            "step": "verificar-questoes-pontuais.mjs --published",
+            "conclusion": "success",
+            "scope": "20 arquivos públicos byte a byte, 38 decisões, cinco complementos e navegação; demais passos independentes não são condição desta subtarefa"
           }
         ],
         "blockers": [
-          "global:integration reservado por outro agente; aulas relacionadas têm reservas concorrentes e/ou vencidas ainda não reconciliadas. Não modificar fontes em disputa.",
-          "MEL-REG-QUIZ tratada por execução distinta; preservar ti-bigo-08 e sua substituta versionada."
+          "Retirada física requer migração simultânea dos consumidores históricos e dos testes que reativam a CASAN sinteticamente; não apagar antes de ajustar."
         ],
         "pending": [
-          "Concluir revisão independente dos 38 itens exclusivos AOCP/extra e candidatos de substituição; conferir literalidade, fontes e lacunas restantes.",
-          "Retirar fisicamente os bancos e páginas exclusivamente CASAN após migrar/remover dependências de frontend, geradores, testes, workflows e recomendações; preservar histórico/backup e IDs. Aceite dos nove materiais e cobertura aplicável continuam separados."
+          "Remover bancos/páginas exclusivos e dependências de runtime/testes, preservando IDs de sessões/backup e dados históricos. Conferir Pages, testes IMA sem legado e comportamento de importação de históricos.",
+          "Aceite integral das aulas e cobertura aplicável segue em seus itens separados, sem repetir a curadoria."
         ],
-        "next_action": "Revisar 38 questões restantes e inventariar dependências antes da retirada física dos arquivos CASAN; manter IDs históricos. Atalhos já aceitos, não repetir.",
+        "next_action": "Usar inventário de dependências em docs/CURADORIA_CASAN_IMA.md e retirar runtime CASAN (practice-auto.js/adaptive.js/config), converter testes históricos a fixtures sintéticas sem reativar material real, retirar arquivos exclusivos na mesma integração e comprovar ausência em produção. Não repetir os 45 itens.",
         "prior_checkpoint": {
           "execution_id": "curadoria-casan-20261208-0052-5b8a",
           "at": "2026-12-08T03:56:48.218Z",
@@ -24452,6 +24574,60 @@
           ],
           "next_action": "Consultar job 147426021068 do run 48051479950, verificar logs do teste histórico, reconciliar HEAD e encerrar item se aprovado; não reimplementar microaula."
         }
+      },
+      "global:casan-curadoria-editorial": {
+        "execution_id": "casan-curadoria-20261208-1330-d8c2",
+        "at": "2026-12-08T13:44:26.338Z",
+        "status": "aceito",
+        "validated_commit": "8e1876adbb1ee1522518beb2bdd839752f88912c",
+        "commits": [
+          "055dc55289aef48343a975c151b49e51be559eea",
+          "0423439ae63522593c1a75aaaf613360912c08e0",
+          "3248715c671b32eb94698817a82e8c1a6b9fb5a6",
+          "5c4f1798d109005b5928125655f652680d0b9a79",
+          "39ed8a904f6abffb21a576060ad733458745c558",
+          "8e1876adbb1ee1522518beb2bdd839752f88912c"
+        ],
+        "tests": [
+          {
+            "id": 48072857303,
+            "conclusion": "success",
+            "scope": "geradores, catálogo, agenda, vínculos, anulação e backups"
+          },
+          {
+            "id": 48072279292,
+            "conclusion": "success",
+            "scope": "correção e envio sintético dos cinco questionários em navegador; logs 19, 33, 18, 15 e 23 válidas"
+          },
+          {
+            "id": 48072279267,
+            "conclusion": "success",
+            "scope": "backup/migração/planejamento"
+          },
+          {
+            "id": 48072856984,
+            "step": "verificar-questoes-pontuais.mjs --published",
+            "conclusion": "success",
+            "scope": "20 arquivos públicos byte a byte, 38 decisões, cinco complementos e navegação; demais passos independentes não são condição desta subtarefa"
+          }
+        ],
+        "counts": {
+          "historic_total": 45,
+          "previous_shared": 7,
+          "remaining_reviewed": 38,
+          "replaced_existing": 24,
+          "new_autoral": 5,
+          "historical_only": 9
+        },
+        "publication": {
+          "run": 48072856984,
+          "step": "verificar-questoes-pontuais.mjs --published",
+          "conclusion": "success",
+          "files": 20
+        },
+        "scope": "Decisões de oferta editorial dos 45 itens históricos, cinco complementos próprios IMA; não é aceite integral das aulas/objetivos nem retirada física dos arquivos.",
+        "evidence": "docs/CURADORIA_CASAN_IMA.md; 26 adaptações mantêm fonte histórica verificada no checkpoint e gabaritos próprios; 12 autorais extras. Anexo V pp. 58–60 e portal FURB conferidos. Não importar desempenho.",
+        "lesson_counters_changed": false
       }
     }
   }

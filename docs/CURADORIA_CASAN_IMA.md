@@ -120,3 +120,20 @@ Revisão dos enunciados, alternativas, explicações e gabaritos próprios de to
 | casan-extra-atu-clima-v1 | c | Somente legado | Drenagem/alerta reduz vulnerabilidade; renovável, eficiência e reduzir metano mitigam emissões. Tema pode contextualizar legislação ambiental, mas item genérico não substitui os dispositivos exigidos no IMA. |
 
 Cinco complementos integrados: ITIL 4 (aula 08, 18 questões), LGPD (aula 26, 23 questões), HTML5 (aula 18, 15 questões), Português complementar (33 questões), Algoritmos/OO complementar (19 questões). Preservados os IDs anteriores, catálogos e vínculos de planejamento; teoria de tabelas adicionada em d18-1-1. Verificação estrutural/funcional e publicação registradas no ledger após CI. A retirada física dos bancos/páginas exclusivos depende da migração de referências e dos testes históricos para fixtures sintéticas; não apagar os arquivos por antecipação.
+
+
+## Inventário técnico para a retirada física — 08/12/2026
+
+Curadoria aceita em `global:casan-curadoria-editorial`; não repetir. A etapa seguinte é técnica. A árvore de 8e1876a contém três bancos exclusivos e 13 páginas de questões CASAN (12 blocos temáticos/extra e o simulado 21-11). Não apagar os HTMLs compartilhados Português, revisão dirigida IMA ou diagramas de conteúdo reutilizado apenas por terem nome histórico.
+
+| Dependência verificada | Ação necessária |
+|---|---|
+| assets/practice-auto.js — AOCP, TOPIC_SETS, EXTRA, validAocp, loadCasanBanks, tipos saturday/topic e revisão | Retirar carregamento exclusivo e rotas históricas ativas; manter correção e histórico de sessões, revisão IMA, rejeição de registros inválidos. |
+| assets/adaptive.js — fetch blocos-questoes-casan.json (linha 571 na referência) | Remover oferta e dependência histórica, preservar cálculo da prioridade e recomendações IMA. |
+| dados/concursos.json — practice_policy.question_blocks_path | Remover referência exclusiva; preservar metadados de concurso arquivado necessários ao histórico, sem alterar IDs. |
+| scripts/verificar-cobrado-prova.mjs, verificar-questoes-pontuais.mjs, verificar-pratica-automatica.mjs | Migrar casos de faixa, anulação, idempotência e isolamento a fixtures sintéticas; não reduzir cobertura. |
+| scripts/verificar-todos-quizzes.mjs, verificar-adaptacao.mjs, verificar-backup-planejamento-browser.mjs | Remover reativação de páginas reais antigas no teste; manter casos de concurso arquivado e isolamento, corrigir cenários que dependem de URL física antiga. |
+| .github/workflows/validar-mobile.yml e verificar-codigo-publicado.yml | Atualizar filtros/execução de testes relacionados a bancos removidos, comprovar ausência no Pages. |
+| assets/planner.js, assets/quiz.js, scripts/verificar-quiz-anulacao.mjs, verificar-ima-ciclo.mjs, verificar-sincronizacao.mjs, verificar-mobile.mjs | Nenhum caminho literal dos três bancos/páginas exclusivas encontrado na consulta; ainda verificar referências indiretas e uso de fixtures. |
+
+Antes da remoção, executar busca recursiva por nomes e chaves de legado, inclusive arquivos de dados, HTML e workflows; tratar referências indiretas. O inventário acima é dirigido, não prova ausência total. Manter versão anterior dos bancos recuperável no histórico Git e não converter sessões privadas antigas para IMA. Evidência do lote: geradores 48072857303, todos os questionários 48072279292, publicação 48072856984 (passo dirigido aprovado).
