@@ -91,7 +91,7 @@ async function load(){
      if(!/^ima-[a-z0-9-]+$/.test(u.id)||!Array.isArray(u.question_ids)||
        u.question_ids.length<3||u.question_ids.length>5||
        new Set(u.question_ids).size!==u.question_ids.length||
-       !u.question_ids.every(id=>byId.has(id)&&byId.get(id).exams.includes('ima')&&
+       !u.question_ids.every(id=>byId.has(id)&&byId.get(id).annulled!==true&&byId.get(id).exams.includes('ima')&&
         (byId.get(id).subject===u.subject)))
        throw Error('Conjunto de microaula IMA com questão inválida: '+u.id);
    }
