@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "mel-close-editorial-20261208-1819-35ad",
-        "reserved_at": "2026-12-08T18:19:00.000Z",
-        "expires_at": "2026-12-08T20:19:00.000Z",
-        "status": "reserved"
-      },
-      "global:mobile-audit": {
-        "execution_id": "mel-close-editorial-20261208-1819-35ad",
-        "reserved_at": "2026-12-08T18:19:00.000Z",
-        "expires_at": "2026-12-08T20:19:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-close-editorial-20261208-1819-35ad",
-        "reserved_at": "2026-12-08T18:19:00.000Z",
-        "expires_at": "2026-12-08T20:19:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -14004,10 +13986,11 @@
         },
         "verified": [
           "Corrigida contradição documental: issue #2 efetivamente aberta, cabeçalho não deve anunciar encerramento nem aceite visual vigente.",
-          "Matriz 48125372320 (seis larguras e consolidação) e navegação 48125372462 aprovadas; deploy 48127238013 do lote 17–21 aprovado."
+          "Matriz 48125372320 (seis larguras e consolidação) e navegação 48125372462 aprovadas; deploy 48127238013 do lote 17–21 aprovado.",
+          "Run 48127240001 aprovado nos seis shards e consolidação, inclusive regressão de dependências/invalidação e captura real de requisições Playwright; não certifica inspeção visual individual. Run 48127240333 in_progress/null."
         ],
         "pending": [
-          "Centralizar perfil POCO F8 Pro, mantendo regressão nas seis larguras; inspecionar capturas e inconclusões axe individualmente conforme fila. Verificar matriz e navegação do lote 17–21."
+          "Centralizar perfil POCO F8 Pro, inspeção individual e inconclusões axe; conferir navegação 48127240333 se ainda pendente; avaliar casos de ciclos e refinamento do manifesto e inventário publicado, sem repetir regressões já comprovadas."
         ],
         "next_action": "Retomar MEL-MOBILE; não declarar aceite visual por sucesso automatizado."
       },
@@ -19888,7 +19871,7 @@
       "global:lesson-editorial-cleanup": {
         "execution_id": "mel-editorial-20261208-1810-f7b2",
         "at": "2026-12-08T18:12:00Z",
-        "status": "implementado_aguardando_validacao",
+        "status": "parcial",
         "reference_head": "ce2f2fcdeb41f00bbcdf46c6ed3193e73f3be96b",
         "implementation_commit": "ce2f2fcdeb41f00bbcdf46c6ed3193e73f3be96b",
         "prior_checkpoint": {
@@ -20306,7 +20289,8 @@
         "verified": [
           "12 arquivos alterados: apenas descrições de cinco fontes JSON, cinco HTMLs, cinco cartões e cinco exceções removidas. 20 IDs Lido preservados; conteúdo, quizzes, pesos e contadores intactos.",
           "Aulas 12–16: matriz de seis larguras e consolidação 48125372320 e navegação 48125372462 aprovadas; os outros testes e publicação já comprovados no checkpoint anterior. Aceite técnico editorial desse lote completo, não inspeção visual individual.",
-          "Lote 17–21: gerador e --check 48127240069, backup 48127240035 e deploy Pages do próprio commit 48127238013 aprovados; build/deploy/report-build-status confirmados. Demais runs: [{\"id\":48127240333,\"name\":\"Validar navegação e leitura mobile\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240075,\"name\":\"Aceite funcional integral dos questionários\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240047,\"name\":\"Verificar código no site publicado\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240001,\"name\":\"Auditoria mobile - conteudo completo sem rolagem lateral\",\"status\":\"in_progress\",\"conclusion\":null}]"
+          "Lote 17–21: gerador e --check 48127240069, backup 48127240035 e deploy Pages do próprio commit 48127238013 aprovados; build/deploy/report-build-status confirmados. Demais runs: [{\"id\":48127240333,\"name\":\"Validar navegação e leitura mobile\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240075,\"name\":\"Aceite funcional integral dos questionários\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240047,\"name\":\"Verificar código no site publicado\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":48127240001,\"name\":\"Auditoria mobile - conteudo completo sem rolagem lateral\",\"status\":\"in_progress\",\"conclusion\":null}]",
+          "Aceite editorial 17–21: seis workflows pertinentes aprovados (geradores e --check, backup, quizzes, matriz mobile/consolidação, deploy e comparação dos HTMLs/catálogo no site publicado). Diff de 12 arquivos confirma alteração exclusivamente textual e remoção de exceções; controles, IDs, scripts de navegação, estilos, questionários e pesos não alterados. Navegação global 48127240333 in_progress/null; regressão anterior 48125372462 aprovada, sem alteração da lógica ou dependências de navegação neste lote. A geometria atual foi testada na matriz 48127240001. Não tratar CI global em andamento como defeito ou como sucesso; transferir eventual falha à MEL-MOBILE."
         ],
         "tests": [
           {
@@ -20318,8 +20302,8 @@
           {
             "id": 48127240075,
             "name": "Aceite funcional integral dos questionários",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48127240069,
@@ -20330,8 +20314,8 @@
           {
             "id": 48127240047,
             "name": "Verificar código no site publicado",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48127240035,
@@ -20342,8 +20326,8 @@
           {
             "id": 48127240001,
             "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48127238013,
@@ -20374,10 +20358,30 @@
           "pending_review": 27
         },
         "pending": [
-          "Reconciliar somente runs não aprovados do lote 17–21; confirmar comparação no site publicado. Inspeção visual individual permanece em MEL-MOBILE.",
-          "Continuar aulas 22–26 e demais materiais conforme fila."
+          "Limpeza das aulas 22 em diante, microaulas, legados, modelos e geradores; inspeção visual individual e navegação global remanescente em MEL-MOBILE."
         ],
-        "next_action": "Conferir runs 48127240333, 48127240075, 48127240047, 48127240001; corrigir falhas concretas e aceitar escopo comprovado. Continuar aulas 22–26 sem repetir 01–21."
+        "next_action": "Selecionar aulas 22–26; não reabrir limpeza 01–21 sem regressão comprovada.",
+        "batch_acceptance": {
+          "status": "aceito",
+          "scope": "Limpeza editorial 17–21: fonte, HTML, catálogo, prevenção, testes pertinentes e publicação",
+          "commit": "ce2f2fcdeb41f00bbcdf46c6ed3193e73f3be96b",
+          "tests": [
+            48127240069,
+            48127240035,
+            48127238013,
+            48127240047,
+            48127240075,
+            48127240001
+          ],
+          "accepted_by": "mel-close-editorial-20261208-1819-35ad",
+          "visual_manual": false,
+          "global_navigation_run": {
+            "id": 48127240333,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        }
       },
       "global:editorial-automation": {
         "execution_id": "mel-auto-20261208-1805-c67e",
