@@ -35,12 +35,13 @@ export function renderLesson(d) {
  }).join("\n");
  return `<section class="nl-chapter" id="${mid}"><header><span class="nl-eyebrow">Módulo ${i+1} de ${modules.length}</span><h2>${mt}</h2></header>${subsections}</section>`;
  }).join("\n");
+ const demoAssets=modules.some(module=>module.sections.some(section=>section.blocks.some(block=>block.type==="demo")))?"<link rel=\"stylesheet\" href=\"../assets/demonstracoes.css\"><script src=\"../assets/demonstracoes.js\" defer></script>":"";
  const sources=list(d.sources,"sources").map(x=>`<li><a href="${sourceUrl(x.url)}">${str(x.label,"fonte")}</a></li>`).join("");
  const questions=d.questions?.length?`<section class="nl-chapter" id="questoes"><h2>Questões sugeridas</h2><p>Pratique em uma página separada, quando for oportuno.</p><ul>${d.questions.map(q=>`<li><a href="${quizUrl(q.href)}">${str(q.label,"questões")}</a></li>`).join("")}</ul></section>`:"";
  return `<!doctype html>
 <!-- GERADO POR scripts/gerar-aula.mjs. Edite apenas o JSON de origem. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09121d"><meta name="description" content="${desc}"><title>${title} | Concurso Estudos</title>
-<link rel="stylesheet" href="../assets/new-lesson.css"><link rel="stylesheet" href="../assets/lesson-unified.css?v=${lessonAssetVersion("css")}"><link rel="stylesheet" href="../assets/componentes-didaticos.css">
+<link rel="stylesheet" href="../assets/new-lesson.css"><link rel="stylesheet" href="../assets/lesson-unified.css?v=${lessonAssetVersion("css")}"><link rel="stylesheet" href="../assets/componentes-didaticos.css">${demoAssets}
 <script src="../assets/curriculum-study.js?v=20261130reading1" defer></script><script src="../assets/new-lesson.js?v=20261130reading1" defer></script><script src="../assets/lesson-unified.js?v=${lessonAssetVersion("js")}" defer></script><script src="../assets/sync-config.js" defer></script><script src="../assets/sync.js" defer></script><script src="../assets/reader-focus.js" defer></script></head>
 <body class="ce-lesson-page ce-new" data-ce-lesson="${slug}"><header class="nl-header"><a class="nl-brand" href="../index.html">CE · Concurso Estudos</a><nav aria-label="Navegação do site"><a href="../index.html">Painel</a><a href="../aulas.html">Aulas</a><a href="../planejamento.html">Plano</a><a href="../revisoes.html">Revisões</a><a href="../conta.html">Sincronização</a></nav></header>
 <div class="nl-layout"><aside class="nl-sidebar" aria-label="Índice da aula"><div class="nl-sticky"><span class="nl-side-head">Índice clicável</span><div class="nl-progress"><strong id="nl-count">0 de ${total} subseções</strong><meter id="nl-meter" min="0" max="${total}" value="0" aria-label="Subseções marcadas como Lido"></meter><small id="nl-global-status">Leitura não é avaliação.</small></div><nav>${nav}</nav></div></aside>

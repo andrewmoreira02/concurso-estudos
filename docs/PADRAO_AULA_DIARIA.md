@@ -24,6 +24,7 @@ Campos: schema_version=1, id, date (AAAA-MM-DD), title, contest, subject (uma ou
 | formula | title, expression, legend[{symbol,meaning}], explanation | cálculo violeta com justificativa |
 | table | title, headers[], rows[][] | comparação; usar cabeçalhos simples, conversão mobile pelo CSS/JS comum |
 | code | code | código com quebra de linha |
+| demo | title, description, steps[{title,state,explanation}] | demonstração automática com roteiro estático acessível |
 | diagram | file, alt, caption, explanation[] | SVG local em assets/diagramas/, com alternativa textual completa |
 
 Usar componentes conforme pertinência, não encher aula de cartões repetitivos. Diagramas UML/BPMN precisam mostrar notação real e legível, não mera descrição. SVG deve ser criado como conteúdo e revisado em mobile. Simuladores específicos que não existem nos componentes compartilhados exigem extensão reutilizável revisada, não scripts ad hoc em cada aula. O gerador escapa textos e não aceita HTML arbitrário.
@@ -78,3 +79,6 @@ Não inserir sugestões de duração, orientações genéricas de estudo/recuper
 
 ### Proteção contra recados editoriais em novos materiais
 O teste `scripts/verificar-gerador-aulas.mjs` enumera dinamicamente `dados/aulas-diarias/*.json` e verifica descrições, trechos e cartões contra recados de planejamento em `scripts/limpeza-editorial.mjs`. As exceções temporárias são exclusivamente os IDs existentes ainda aguardando limpeza. Nunca inserir IDs novos nessa lista. Remover a exceção de um material no mesmo commit de sua limpeza; o teste de publicação usa a mesma lista dinâmica. Quando a migração terminar, esvaziar a lista; manter a verificação automática. Minutos curriculares internos e conteúdo didático sobre planejamento não são proibidos.
+
+## Exemplos de código e demonstrações
+Usar identificadores descritivos, sem abreviações evitáveis. Preservar sintaxe de linguagens, nomes oficiais de APIs e símbolos convencionais explicados. Mostrar entrada, chamada e saída; testes `assert` ficam nos testes técnicos, salvo quando o assunto for asserções/testes. Sempre que o estado ou a sequência de operações for importante, oferecer `demo` com etapas reproduzíveis, resultados e explicações. O componente reproduz automaticamente quando visível, pausa fora da tela, respeita redução de movimento e oferece controles opcionais; o roteiro integral fica disponível sem JavaScript. Declarar explicitamente quando for simulação em vez de execução real. Não registrar reprodução como leitura, resposta ou domínio.

@@ -126,16 +126,43 @@
             },
             {
               "type": "code",
-              "code": "def busca_binaria(v, alvo):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = e + (d - e) // 2\n        if v[m] == alvo:\n            return m\n        if v[m] < alvo:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1\n\nassert busca_binaria([3,7,11,15,19,24,28,31],24) == 5\nassert busca_binaria([],24) == -1"
+              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11, 15, 19, 24, 28, 31]\nresultado = busca_binaria(vetor, 24)\nprint(resultado)  # 5"
+            },
+            {
+              "type": "demo",
+              "title": "Busca binária: execução demonstrada",
+              "description": "Simulação explicativa do código Python com entrada fixa e resultado conhecido.",
+              "steps": [
+                {
+                  "title": "Preparar a busca",
+                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7",
+                  "explanation": "O vetor está ordenado. Todos os índices ainda são candidatos."
+                },
+                {
+                  "title": "Inspecionar o índice 3",
+                  "state": "índices candidatos: 0 a 7\nmeio = 3 | vetor[meio] = 15\nalvo = 24 | sondagens = 1",
+                  "explanation": "O valor do meio é menor que o alvo. Descartamos o meio e todos os índices à esquerda."
+                },
+                {
+                  "title": "Inspecionar o índice 5",
+                  "state": "índices candidatos: 4 a 7\nmeio = 5 | vetor[meio] = 24\nalvo = 24 | sondagens = 2",
+                  "explanation": "O valor do meio é o alvo. A função retorna o índice imediatamente."
+                },
+                {
+                  "title": "Saída do programa",
+                  "state": "resultado = 5\nprint(resultado) → 5\nbusca binária: 2 sondagens\nbusca linear: 6 sondagens",
+                  "explanation": "O retorno é um índice, não o próprio valor procurado. A busca linear examinaria seis posições."
+                }
+              ]
             },
             {
               "type": "example",
               "situation": "Busca binária: justificar a correção, não apenas memorizar a complexidade.",
               "steps": [
-                "Invariante: se o alvo está no vetor e ainda não foi encontrado, alguma ocorrência permanece no intervalo inclusivo [e,d].",
-                "Se v[m] < alvo, a ordenação garante que nenhum índice até m contém o alvo; atualizar e = m + 1 preserva o invariante.",
-                "Se v[m] > alvo, nenhum índice a partir de m contém o alvo; atualizar d = m - 1 preserva o invariante.",
-                "A cada passo sem sucesso, o intervalo diminui. Quando e > d, não há candidato restante; retornar -1 é correto."
+                "Invariante: se o alvo está no vetor e ainda não foi encontrado, alguma ocorrência permanece no intervalo inclusivo [esquerda, direita].",
+                "Se vetor[meio] < alvo, a ordenação garante que nenhum índice até meio contém o alvo; atualizar esquerda = meio + 1 preserva o invariante.",
+                "Se vetor[meio] > alvo, nenhum índice a partir de meio contém o alvo; atualizar direita = meio - 1 preserva o invariante.",
+                "A cada passo sem sucesso, o intervalo diminui. Quando esquerda > direita, não há candidato restante; retornar -1 é correto."
               ],
               "conclusion": "A ordenação sustenta a correção; a redução geométrica sustenta Θ(log n) no pior caso. Com duplicatas, o código encontra uma ocorrência, não necessariamente a primeira."
             }
@@ -197,6 +224,33 @@
                 "Mapa {42: \"aberta\", 57: \"fechada\"} localiza o estado pela chave 42 sem percorrer uma lista inteira, em média se a implementação usar hash adequado."
               ],
               "conclusion": "Fila ordena atendimento; pilha desfaz ações; conjunto controla unicidade; mapa recupera valores por chave. O custo depende da implementação."
+            },
+            {
+              "type": "demo",
+              "title": "Pilha e fila: mesma entrada, saídas diferentes",
+              "description": "Simulação de inserção e retirada dos chamados A, B e C.",
+              "steps": [
+                {
+                  "title": "Inserir A, B e C",
+                  "state": "pilha (base → topo): [A, B, C]\nfila (frente → fim): [A, B, C]",
+                  "explanation": "As duas estruturas receberam os mesmos valores na mesma ordem."
+                },
+                {
+                  "title": "Retirar o primeiro elemento",
+                  "state": "pilha: retira C → [A, B]\nfila: retira A → [B, C]",
+                  "explanation": "Pilha retira o último inserido; fila retira o primeiro inserido."
+                },
+                {
+                  "title": "Retirar os demais",
+                  "state": "pilha: B, A\nfila: B, C",
+                  "explanation": "O comportamento determina a ordem de saída."
+                },
+                {
+                  "title": "Resultado",
+                  "state": "pilha: C, B, A\nfila: A, B, C",
+                  "explanation": "LIFO e FIFO representam regras diferentes de acesso."
+                }
+              ]
             },
             {
               "type": "text",
@@ -404,11 +458,105 @@
             },
             {
               "type": "code",
-              "code": "def soma_iterativa(n):\n    if not isinstance(n, int) or n < 0:\n        raise ValueError('n deve ser inteiro não negativo')\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n\nassert soma_iterativa(4) == 10"
+              "code": "def soma_iterativa(numero):\n    if not isinstance(numero, int) or numero < 0:\n        raise ValueError('numero deve ser inteiro não negativo')\n    total = 0\n    for valor in range(1, numero + 1):\n        total += valor\n    return total\n\nprint(soma_iterativa(4))  # 10"
+            },
+            {
+              "type": "demo",
+              "title": "Soma iterativa: acumulador em movimento",
+              "description": "Simulação explicativa do laço Python para numero = 4.",
+              "steps": [
+                {
+                  "title": "Inicializar",
+                  "state": "numero = 4\ntotal = 0",
+                  "explanation": "O acumulador começa em zero."
+                },
+                {
+                  "title": "Somar 1",
+                  "state": "valor = 1\ntotal = 0 + 1 = 1",
+                  "explanation": "O laço atualiza o acumulador sem criar uma chamada recursiva."
+                },
+                {
+                  "title": "Somar 2",
+                  "state": "valor = 2\ntotal = 1 + 2 = 3",
+                  "explanation": "O laço atualiza o acumulador sem criar uma chamada recursiva."
+                },
+                {
+                  "title": "Somar 3",
+                  "state": "valor = 3\ntotal = 3 + 3 = 6",
+                  "explanation": "O laço atualiza o acumulador sem criar uma chamada recursiva."
+                },
+                {
+                  "title": "Somar 4",
+                  "state": "valor = 4\ntotal = 6 + 4 = 10",
+                  "explanation": "O laço atualiza o acumulador sem criar uma chamada recursiva."
+                },
+                {
+                  "title": "Saída",
+                  "state": "print(soma_iterativa(4)) → 10",
+                  "explanation": "O acumulador contém a soma de 1 a 4."
+                }
+              ]
             },
             {
               "type": "code",
-              "code": "def soma_recursiva(n):\n    if not isinstance(n, int) or n < 0:\n        raise ValueError('n deve ser inteiro não negativo')\n    if n == 0:\n        return 0\n    return n + soma_recursiva(n - 1)\n\nassert soma_recursiva(4) == 10\nassert soma_recursiva(0) == 0"
+              "code": "def soma_recursiva(numero):\n    if not isinstance(numero, int) or numero < 0:\n        raise ValueError('numero deve ser inteiro não negativo')\n    if numero == 0:\n        return 0\n    return numero + soma_recursiva(numero - 1)\n\nprint(soma_recursiva(4))  # 10\nprint(soma_recursiva(0))  # 0"
+            },
+            {
+              "type": "demo",
+              "title": "Soma recursiva: construção e retorno da pilha",
+              "description": "Simulação explicativa das chamadas Python para numero = 4.",
+              "steps": [
+                {
+                  "title": "Criar chamada para 4",
+                  "state": "pilha (base → topo): [soma_recursiva(4)]",
+                  "explanation": "A chamada aguarda o resultado da chamada com numero - 1."
+                },
+                {
+                  "title": "Criar chamada para 3",
+                  "state": "pilha (base → topo): [soma_recursiva(4), soma_recursiva(3)]",
+                  "explanation": "A chamada aguarda o resultado da chamada com numero - 1."
+                },
+                {
+                  "title": "Criar chamada para 2",
+                  "state": "pilha (base → topo): [soma_recursiva(4), soma_recursiva(3), soma_recursiva(2)]",
+                  "explanation": "A chamada aguarda o resultado da chamada com numero - 1."
+                },
+                {
+                  "title": "Criar chamada para 1",
+                  "state": "pilha (base → topo): [soma_recursiva(4), soma_recursiva(3), soma_recursiva(2), soma_recursiva(1)]",
+                  "explanation": "A chamada aguarda o resultado da chamada com numero - 1."
+                },
+                {
+                  "title": "Chegar ao caso-base",
+                  "state": "pilha (base → topo): [soma_recursiva(4), soma_recursiva(3), soma_recursiva(2), soma_recursiva(1), soma_recursiva(0)]",
+                  "explanation": "O caso-base retorna zero e inicia o desempilhamento."
+                },
+                {
+                  "title": "Retornar da chamada 1",
+                  "state": "retorno = 1 + 0 = 1\npilha: [soma_recursiva(4), soma_recursiva(3), soma_recursiva(2)]",
+                  "explanation": "O quadro atual termina e devolve o resultado ao quadro anterior."
+                },
+                {
+                  "title": "Retornar da chamada 2",
+                  "state": "retorno = 2 + 1 = 3\npilha: [soma_recursiva(4), soma_recursiva(3)]",
+                  "explanation": "O quadro atual termina e devolve o resultado ao quadro anterior."
+                },
+                {
+                  "title": "Retornar da chamada 3",
+                  "state": "retorno = 3 + 3 = 6\npilha: [soma_recursiva(4)]",
+                  "explanation": "O quadro atual termina e devolve o resultado ao quadro anterior."
+                },
+                {
+                  "title": "Retornar da chamada 4",
+                  "state": "retorno = 4 + 6 = 10\npilha: []",
+                  "explanation": "O quadro atual termina e devolve o resultado ao quadro anterior."
+                },
+                {
+                  "title": "Saída do programa",
+                  "state": "print(soma_recursiva(4)) → 10",
+                  "explanation": "A pilha está vazia e o resultado final é 10."
+                }
+              ]
             },
             {
               "type": "concept",
@@ -640,10 +788,10 @@
             },
             {
               "type": "example",
-              "situation": "Considere Animal a = new Cao(); em Java, com Cao sobrescrevendo o método falar() de Animal.",
+              "situation": "Considere Animal animal = new Cao(); em Java, com Cao sobrescrevendo o método falar() de Animal.",
               "steps": [
-                "A variável a tem tipo estático Animal, que declara falar().",
-                "O objeto real é Cao. A chamada a.falar() executa a implementação sobrescrita em Cao, imprimindo au.",
+                "A variável animal tem tipo estático Animal, que declara falar().",
+                "O objeto real é Cao. A chamada animal.falar() executa a implementação sobrescrita em Cao, imprimindo au.",
                 "Isso é sobrescrita com polimorfismo por despacho dinâmico; não é sobrecarga."
               ],
               "conclusion": "A sobrecarga escolheria entre assinaturas como calcular(int) e calcular(int,int); a sobrescrita seleciona a implementação de instância do objeto real."
@@ -664,7 +812,7 @@
             },
             {
               "type": "code",
-              "code": "class Animal { void falar() {} }\nclass Cao extends Animal {\n  @Override void falar() { System.out.println(\"au\"); }\n}\nAnimal a = new Cao();\na.falar(); // au"
+              "code": "class Animal {\n    void falar() {}\n}\nclass Cao extends Animal {\n    @Override\n    void falar() { System.out.println(\"au\"); }\n}\n\nAnimal animal = new Cao();\nanimal.falar(); // au"
             },
             {
               "type": "text",
@@ -676,7 +824,7 @@
               "type": "concept",
               "title": "Aprofundamento para a prova",
               "paragraphs": [
-                "Em Java, com métodos f(Object) e f(String), uma variável Object x = \"a\" seleciona f(Object) por sobrecarga. Se o método escolhido estiver sobrescrito no tipo concreto do receptor, a implementação é determinada em execução."
+                "Em Java, com métodos identificarTipo(Object) e identificarTipo(String), uma variável Object conteudo = \"texto\" seleciona identificarTipo(Object) por sobrecarga. Se o método escolhido estiver sobrescrito no tipo concreto do receptor, a implementação é determinada em execução."
               ]
             },
             {
@@ -707,7 +855,34 @@
             },
             {
               "type": "code",
-              "code": "class Demo {\n    static class Animal { String falar() { return \"?\"; } }\n    static class Cao extends Animal {\n        @Override String falar() { return \"au\"; }\n    }\n    static String f(Object x) { return \"Object\"; }\n    static String f(String x) { return \"String\"; }\n    public static void main(String[] args) {\n        Animal a = new Cao();\n        Object x = \"texto\";\n        System.out.println(a.falar()); // au\n        System.out.println(f(x)); // Object\n    }\n}"
+              "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"?\"; }\n    }\n\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n    }\n\n    static String identificarTipo(Object conteudo) {\n        return \"Object\";\n    }\n\n    static String identificarTipo(String conteudo) {\n        return \"String\";\n    }\n\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n    }\n}"
+            },
+            {
+              "type": "demo",
+              "title": "Java: sobrescrita e sobrecarga",
+              "description": "Simulação explicativa da resolução de métodos; não é execução de uma JVM.",
+              "steps": [
+                {
+                  "title": "Criar o objeto",
+                  "state": "tipo estático de animal: Animal\ntipo real: Cao",
+                  "explanation": "A referência tem tipo Animal, mas aponta para um objeto Cao."
+                },
+                {
+                  "title": "Chamar animal.falar()",
+                  "state": "implementação selecionada: Cao.falar()\nsaída: au",
+                  "explanation": "Método de instância sobrescrito: o objeto real determina a implementação."
+                },
+                {
+                  "title": "Chamar identificarTipo(conteudo)",
+                  "state": "tipo estático: Object\nvalor real: \"texto\" (String)\nassinatura: identificarTipo(Object)",
+                  "explanation": "A resolução da sobrecarga usa o tipo estático do argumento."
+                },
+                {
+                  "title": "Saída completa",
+                  "state": "au\nObject",
+                  "explanation": "As duas linhas demonstram a diferença entre despacho dinâmico e sobrecarga."
+                }
+              ]
             },
             {
               "type": "concept",

@@ -1,0 +1,12 @@
+/* Demonstrações reutilizáveis, responsivas e sem rolagem horizontal. */
+.ce-demo { margin: 1rem 0; padding: .85rem; border: 1px solid var(--nl-stroke,#36506a); border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
+.ce-demo h4 { color: var(--nl-cyan,#7bd9e5); }
+.ce-demo [hidden] { display: none !important; }
+.ce-demo-steps { margin: .65rem 0; padding-inline-start: 1.4rem; }
+.ce-demo-steps li { min-width: 0; padding: .35rem; }
+.ce-demo .ce-demo-state { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; padding: .7rem; border: 1px solid var(--nl-stroke,#36506a); border-radius: 8px; color: #a5f3fc; background: #0b1825; font: inherit; font-family: ui-monospace,monospace; }
+.ce-demo-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ce-demo-controls button { min-height: 44px; max-width: 100%; flex: 1 1 7rem; padding: .5rem; border: 1px solid #578098; border-radius: 8px; color: #e8f5ff; background: #132b3b; font: inherit; cursor: pointer; }
+.ce-demo-controls button:disabled { opacity: .55; cursor: default; }
+.ce-demo-controls button:focus-visible { outline: 3px solid #7bd9e5; outline-offset: 2px; }
+.ce-demo-status:empty { display: none; }

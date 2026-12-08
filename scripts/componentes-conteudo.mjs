@@ -5,6 +5,11 @@ import {VISUAL_TYPES,renderVisual} from "./componentes-visuais.mjs";
  const list=(v,k)=>Array.isArray(v)&&v.length?v:fail("Lista vazia: "+k);
  const paragraphs=v=>list(v,"parágrafos").map(x=>typeof x==="string"?`<p>${str(x,"parágrafo")}</p>`:x&&typeof x==="object"&&!Array.isArray(x)?`<p><strong>${str(x.term,"termo")}:</strong> ${str(x.text,"explicação")}</p>`:fail("Parágrafo inválido")).join("");
  const items=(v,ordered=false)=>`<${ordered?"ol":"ul"}>${list(v,"itens").map(x=>`<li>${str(x,"item")}</li>`).join("")}</${ordered?"ol":"ul"}>`;
+function renderDemo(b){
+ const safe=value=>{if(typeof value!=="string"||!value.trim())throw Error("Texto de demonstração obrigatório");return esc(value)};
+ if(!Array.isArray(b.steps)||b.steps.length<2||b.steps.length>30)throw Error("Demonstração exige 2–30 etapas");
+ return `<section class="ce-demo" data-ce-demo aria-label="${safe(b.title)}"><h4>${safe(b.title)}</h4><p>${safe(b.description)}</p><p class="ce-demo-progress" data-demo-progress hidden></p><ol class="ce-demo-steps">${b.steps.map(step=>`<li><strong>${safe(step.title)}</strong><pre class="ce-demo-state">${safe(step.state)}</pre><p>${safe(step.explanation)}</p></li>`).join("")}</ol><div class="ce-demo-controls" hidden><button type="button" data-demo-action="previous">Anterior</button><button type="button" data-demo-action="pause">Pausar</button><button type="button" data-demo-action="next">Próxima</button><button type="button" data-demo-action="restart">Reiniciar</button></div><p class="ce-demo-status" data-demo-status role="status" hidden></p></section>`;
+}
 export function renderBlock(b,n=""){
  if(VISUAL_TYPES.has(b.type))return renderVisual(b);
  switch(b.type){
@@ -16,6 +21,7 @@ export function renderBlock(b,n=""){
  case "formula":return `<div class="nl-formula"><h4>${str(b.title,"fórmula")}</h4><span class="nl-equation">${str(b.expression,"expressão")}</span><dl class="nl-legend">${list(b.legend,"legenda").map(x=>`<div><dt>${str(x.symbol,"símbolo")}</dt><dd>${str(x.meaning,"significado")}</dd></div>`).join("")}</dl><p>${str(b.explanation,"justificativa")}</p></div>`;
  case "fraction-formula":return `<div class="nl-formula"><h4>${str(b.title,"título da fração")}</h4><div class="ce-fraction-formula" role="math" aria-label="${str(b.aria,"expressão acessível")}"><span class="ce-fraction-left">${str(b.left,"lado esquerdo")}</span><span class="ce-stacked-fraction"><span class="ce-fraction-num">${str(b.numerator,"numerador")}</span><span class="ce-fraction-den">${str(b.denominator,"denominador")}</span></span></div><dl class="nl-legend">${list(b.legend,"legenda").map(x=>`<div><dt>${str(x.symbol,"símbolo")}</dt><dd>${str(x.meaning,"significado")}</dd></div>`).join("")}</dl><p>${str(b.explanation,"condições")}</p></div>`;
  case "table":{const headers=list(b.headers,"cabeçalhos");return `<table class="nl-compare" aria-label="${str(b.title,"título tabela")}"><caption>${str(b.title,"título tabela")}</caption><thead><tr>${headers.map(h=>`<th scope="col">${str(h,"cabeçalho")}</th>`).join("")}</tr></thead><tbody>${list(b.rows,"linhas").map(row=>{if(!Array.isArray(row)||row.length!==headers.length)fail("Tabela irregular");return `<tr>${row.map(x=>`<td>${str(x,"célula")}</td>`).join("")}</tr>`}).join("")}</tbody></table>`;}
+ case "demo":return renderDemo(b);
  case "code":return `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible"><code>${str(b.code,"código")}</code></pre>`;
 
  default:fail("Tipo de bloco desconhecido: "+b.type);

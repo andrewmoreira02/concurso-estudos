@@ -29,3 +29,15 @@ for (const slug of editorialSlugs()) {
  const card=catalog.match(new RegExp('<article class="card course catalog-card" data-lesson-id="'+slug+'"[^]*?</article>'))?.[0];
  assert.ok(card,slug);assert.doesNotMatch(card,editorialDescriptionPattern,slug);
 }
+
+// Demonstrações: contrato, escape, dependências condicionais e preservação de leitura.
+const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
+const resultadoDemo=renderLesson(aulaComDemo);
+assert.equal((resultadoDemo.match(/data-ce-demo aria-label=/g)||[]).length,5);
+assert.equal((resultadoDemo.match(/data-ce-read=/g)||[]).length,6);
+assert.match(resultadoDemo,/assets\/demonstracoes\.js/);
+assert.doesNotMatch(html,/assets\/demonstracoes\.js/);
+assert.doesNotMatch(resultadoDemo,/<code>[^<]*assert /);
+assert.match(resultadoDemo,/busca binária: 2 sondagens/);
+assert.match(resultadoDemo,/print\(soma_recursiva\(4\)\) → 10/);
+const invalida=structuredClone(aulaComDemo);invalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps=[];assert.throws(()=>renderLesson(invalida),/2–30/);
