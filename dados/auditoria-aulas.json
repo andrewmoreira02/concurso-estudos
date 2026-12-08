@@ -7507,18 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-exemplos-20261208-1850-8f23",
-        "reserved_at": "2026-12-08T21:56:08.999Z",
-        "expires_at": "2026-12-08T23:56:08.999Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-exemplos-20261208-1850-8f23",
-        "reserved_at": "2026-12-08T21:56:08.999Z",
-        "expires_at": "2026-12-08T23:56:08.999Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -21121,6 +21109,27 @@
           "autonomous_acceptance": false,
           "issue_comment": 7532414812
         }
+      },
+      "global:automatic-didactic-examples": {
+        "execution_id": "mel-exemplos-20261208-1850-8f23",
+        "at": "2026-12-08T22:00:29.571Z",
+        "status": "implementado_aguardando_validacao",
+        "reference_head": "5cec1c24e6a4ea28eb1d166f586d857e36d4ce5f",
+        "content_commit": "98789580c4ace4e1f2fd872b73e5da633096578d",
+        "test_commit": "5cec1c24e6a4ea28eb1d166f586d857e36d4ce5f",
+        "materials": [
+          "ima-2026-11-24"
+        ],
+        "verified": [
+          "Cinco demonstrações declarativas; busca binária: índice 5 e duas sondagens; iteração e recursão: 10; seis IDs Lido preservados. Código com nomes descritivos e chamadas/saídas no lugar de assert didático.",
+          "Geradores didáticos 48171159293: sucesso; Pages 48171157793: implantação aprovada. Acesso HTTP direto à página não obtido nesta sessão.",
+          "Teste Playwright dirigido integrado ao workflow 48171402438: reprodução, pausa, retomada por reinício, saída, movimento reduzido e fallback sem JavaScript."
+        ],
+        "pending": [
+          "Conferir conclusão e logs do teste dirigido 48171402438, dos geradores 48171402499, mobile 48171159209/48171159246, verificação publicada 48171159539 e Pages 48171400970; confirmar HTML e assets servidos e inspeção mobile no perfil vigente. Corrigir falhas se houver.",
+          "Expandir a revisão de código e as demonstrações úteis por aula, em ordem curricular, conforme MEL-EXEMPLOS-INTERATIVOS. Não repetir a implementação da Aula 01; preservar registros."
+        ],
+        "next_action": "Reconciliar CI e validar a publicação e inspeção visual da Aula 01 antes de aceitar o material; em seguida revisar a Aula 02 e próximas conforme fila."
       }
     },
     "completed": {
