@@ -20124,7 +20124,8 @@
         "verified": [
           "12 arquivos: somente descrição temática de cinco fontes JSON e cinco HTMLs, cinco cartões de catálogo e retirada de cinco exceções. 20 IDs Lido, teoria, questões, minutos e contadores preservados.",
           "CI 48125372371: verificar-gerador-aulas, regerar-materiais --check e demais passos concluídos com sucesso.",
-          "Reconciliados mobile 48124132206 e publicação 48124652794 aprovados; Pages 48124651669 cancelado, mas 48124889678 aprovado em descendente com somente registro e fila alterados."
+          "Reconciliados mobile 48124132206 e publicação 48124652794 aprovados; Pages 48124651669 cancelado, mas 48124889678 aprovado em descendente com somente registro e fila alterados.",
+          "Navegação 48124131954 do lote 07–11 concluída com sucesso. Build e deploy de 8e0f247 confirmados no run 48125592787, versão editorial equivalente a c0009fa."
         ],
         "tests": [
           {
@@ -20154,8 +20155,8 @@
           {
             "id": 48125372271,
             "name": "Aceite funcional integral dos questionários",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48125372189,
@@ -20202,8 +20203,8 @@
           {
             "id": 48124131954,
             "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "head_sha": "75f377d44f01414ab1949c5fc6933dce61bc2273"
           }
         ],
@@ -20213,11 +20214,23 @@
           "pending_review": 32
         },
         "pending": [
-          "Reconciliar resultados deste lote e navegação 48124131954; inspeção visual pertinente individual ainda não certificada.",
-          "Limpar aulas 17 em diante, microaulas, materiais legados, modelos e geradores. Não repetir 01–11 nem implementação 12–16."
+          "Concluir a comparação automatizada dos HTMLs publicados (48125372276), mobile (48125372320) e navegação (48125372462) deste lote; inspeção visual individual ainda não certificada. Reutilizar evidência de questionários inalterados; acompanhar run 48125372271 sem reimplementar.",
+          "Limpar aulas 17 em diante, microaulas, legados, modelos e geradores; não repetir 01–16."
         ],
-        "next_action": "Reconciliar runs do commit c0009faccbad1958fb5131d8faab9b2a578a0ee8 e selecionar aulas 17–21 elegíveis em nova rodada.",
-        "last_ci_check": "2026-12-08T18:06:00Z"
+        "next_action": "Reconciliar os runs remanescentes do lote 12–16; selecionar aulas 17–21 na próxima rodada manual, respeitando reservas.",
+        "last_ci_check": "2026-12-08T18:08:00Z",
+        "deploy_reconciliation": {
+          "run_id": 48125592787,
+          "head_sha": "8e0f247b304fb3cdc3a356ed9bb1c84f95f027ca",
+          "conclusion": "success",
+          "steps": [
+            "build",
+            "deploy",
+            "report-build-status"
+          ],
+          "equivalence": "Diff c0009fa..8e0f247 somente dados/auditoria-aulas.json e melhorias.md; mesmos HTMLs, fontes e script preventivo do lote. O deploy original 48125370337 foi cancelado por sucessão.",
+          "direct_http": "Tentativa de abrir os cinco HTMLs no site publicado indisponível; aguardar comparação pública automatizada 48125372276."
+        }
       },
       "global:editorial-automation": {
         "execution_id": "mel-auto-20261208-1805-c67e",
@@ -20232,7 +20245,8 @@
           "Obter disparo agendado posterior com leitura real do GitHub, alteração editorial elegível, commit, testes, deploy e aceite. Não usar disparo manual como comprovação autônoma.",
           "Configuração externa não autorizada permanece fora do escopo."
         ],
-        "next_action": "Consultar histórico da automação existente e correlacionar resultado agendado com commits/runs/checkpoint do repositório. Não fechar issue #1."
+        "next_action": "Consultar histórico da automação existente e correlacionar resultado agendado com commits/runs/checkpoint do repositório. Não fechar issue #1.",
+        "issue_comment_id": 7526232552
       }
     },
     "completed": {
