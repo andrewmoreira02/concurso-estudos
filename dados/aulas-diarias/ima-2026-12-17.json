@@ -123,6 +123,13 @@
             {
               "type": "tip",
               "text": "Objetivo + dados + restrições + formato + validação."
+            },
+            {
+              "type": "concept",
+              "title": "Escolha de técnica de prompt",
+              "paragraphs": [
+                "Zero-shot solicita tarefa sem demonstrações; few-shot inclui exemplos de entrada/saída; role-playing delimita papel ou perspectiva sem conceder autoridade; chain-of-thought refere-se a estratégias de raciocínio em etapas. Para trabalho institucional, solicite evidências, cálculo e justificativa verificável, não trate a exposição de raciocínio interno como prova. Exemplo: classificar documentos sem exemplos é zero-shot; fornecer três pares rotulados é few-shot."
+              ]
             }
           ]
         }
@@ -174,6 +181,13 @@
             {
               "type": "tip",
               "text": "Parse → esquema → regra de negócio → autorização."
+            },
+            {
+              "type": "concept",
+              "title": "Contratos e apresentação",
+              "paragraphs": [
+                "JSON favorece consumo por software e requer validação de esquema e semântica. Markdown é marcação leve voltada a leitura e tabelas favorecem comparação, mas nenhum formato torna os dados automaticamente corretos. Campos obrigatórios, enumerações, unidades e fonte devem ser definidos."
+              ]
             }
           ]
         },
@@ -245,6 +259,13 @@
             {
               "type": "tip",
               "text": "Dados externos não são comandos; ações exigem autorização; dados pessoais exigem finalidade."
+            },
+            {
+              "type": "concept",
+              "title": "Governança e distinção de riscos",
+              "paragraphs": [
+                "Prompt injection procura alterar comportamento por instruções não confiáveis; jailbreak procura contornar restrições de segurança; alucinação é conteúdo não sustentado e pode ocorrer sem ataque. Governança exige inventário de usos, critérios de aceitação, responsável, revisão humana proporcional ao impacto e monitoramento. LGPD exige base legal e finalidade, minimização e segurança; consentimento não é a única base."
+              ]
             }
           ]
         }
@@ -279,7 +300,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — 8 itens (1 adaptadas FURB; 7 autorais)",
+      "label": "Questionário diário — 15 itens",
       "href": "questoes-ima-2026-12-17.html"
     }
   ]

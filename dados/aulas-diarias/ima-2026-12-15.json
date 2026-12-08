@@ -56,6 +56,13 @@
               "paragraphs": [
                 "Pydantic pode converter string numérica em inteiro em modo permissivo; se o contrato exigir inteiro JSON sem coerção, configure validação estrita. Quantidade positiva exige restrição adicional. Dependências FastAPI permitem aplicar controles de autenticação e autorização."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "ASGI e concorrência de I/O",
+              "paragraphs": [
+                "ASGI é interface assíncrona entre servidor e aplicação, capaz de representar conexões e eventos; FastAPI é framework que a utiliza. async def deve aguardar I/O não bloqueante; chamada bloqueante direta pode travar o event loop. Um trabalho CPU-bound requer estratégia apropriada, como execução fora do loop. Pydantic valida estrutura, não autorização nem regras de negócio automaticamente."
+              ]
             }
           ]
         },
@@ -127,6 +134,13 @@
               "type": "text",
               "paragraphs": [
                 "QuerySet preguiçoso geralmente executa consulta somente quando avaliado. Para ForeignKey ou OneToOne, select_related é frequentemente adequado; para relações reversas um-para-muitos ou muitos-para-muitos, prefetch_related é apropriado. Verifique a quantidade de consultas."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Fluxo Django MVT",
+              "paragraphs": [
+                "URLconf associa caminho a uma View; a View coordena requisição, Model e resposta; Template representa apresentação. Model define dados e relacionamentos. makemigrations cria arquivos de migração; migrate os aplica. QuerySet pode ser preguiçoso; select_related atende relações de valor único via join e prefetch_related carrega conjuntos relacionados separadamente."
               ]
             }
           ]
@@ -285,7 +299,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 8 questões autorais",
+      "label": "Questionário diário — 13 itens",
       "href": "questoes-ima-2026-12-15.html"
     }
   ]

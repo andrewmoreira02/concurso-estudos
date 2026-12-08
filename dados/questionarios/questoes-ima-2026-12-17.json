@@ -174,6 +174,174 @@
         "e": "Automação não elimina obrigações."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d16-ti-llm-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d16-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação distingue inferência de treinamento em LLM?",
+      "options": {
+        "a": "Toda consulta modifica pesos permanentemente.",
+        "b": "Token é obrigatoriamente uma palavra.",
+        "c": "Contexto garante memória permanente.",
+        "d": "Inferência gera resultados condicionados ao contexto; treinamento ajusta parâmetros por dados e objetivos.",
+        "e": "Fluência garante veracidade."
+      },
+      "correct": "d",
+      "explanation": "Adicionar contexto ou RAG não implica modificar os pesos do modelo.",
+      "distractors": {
+        "a": "Inferência usual não treina automaticamente.",
+        "b": "Pode representar partes de palavras e outros símbolos.",
+        "c": "Janela é limitada.",
+        "e": "Saída pode conter alucinação."
+      }
+    },
+    {
+      "id": "ima-d16-ti-zero-shot-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d16-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma solicitação define tarefa e rótulos, mas não apresenta nenhum par de exemplo. Qual técnica caracteriza essa configuração?",
+      "options": {
+        "a": "Few-shot.",
+        "b": "Fine-tuning.",
+        "c": "RAG obrigatório.",
+        "d": "Jailbreak.",
+        "e": "Zero-shot."
+      },
+      "correct": "e",
+      "explanation": "Não há exemplos de entrada/saída.",
+      "distractors": {
+        "a": "Exige poucos exemplos.",
+        "b": "Ajuste de parâmetros não foi descrito.",
+        "c": "Não houve recuperação de documentos.",
+        "d": "Não há tentativa de contornar regras."
+      }
+    },
+    {
+      "id": "ima-d16-ti-role-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d16-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Prompt solicita que a IA explique um tema na perspectiva de auditor, com limites e fontes verificáveis. Qual afirmação?",
+      "options": {
+        "a": "Role-playing delimita perspectiva, sem conferir identidade ou autoridade real.",
+        "b": "O modelo passa a ter cargo público real.",
+        "c": "A resposta fica legalmente vinculante.",
+        "d": "É necessariamente few-shot.",
+        "e": "Toda perspectiva é uma tentativa de jailbreak."
+      },
+      "correct": "a",
+      "explanation": "O papel orienta resposta; fatos e decisões exigem verificação.",
+      "distractors": {
+        "b": "Prompt não concede identidade.",
+        "c": "Não há essa garantia.",
+        "d": "Não foram fornecidos exemplos.",
+        "e": "Papéis legítimos podem orientar tarefas."
+      }
+    },
+    {
+      "id": "ima-d16-ti-cot-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d16-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Em questão de concurso sobre chain-of-thought, qual descrição é adequada?",
+      "options": {
+        "a": "Equivale sempre a fine-tuning.",
+        "b": "Estratégia associada a etapas intermediárias de raciocínio; resultados exigem verificação independente.",
+        "c": "Elimina alucinações.",
+        "d": "É formato JSON obrigatório.",
+        "e": "Permite comprovar verdade apenas pela extensão da justificativa."
+      },
+      "correct": "b",
+      "explanation": "A técnica visa apoiar resolução em etapas, mas não garante correção; justificativas verificáveis são preferíveis em uso profissional.",
+      "distractors": {
+        "a": "Não exige alteração de parâmetros.",
+        "c": "Não garante.",
+        "d": "Não define formato.",
+        "e": "Comprimento não valida evidência."
+      }
+    },
+    {
+      "id": "ima-d16-ti-formats-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d16-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um sistema consome respostas automaticamente; outro relatório compara valores e fontes para leitura humana. Qual escolha é coerente?",
+      "options": {
+        "a": "Markdown é um esquema de tipos de runtime obrigatório.",
+        "b": "JSON válido garante veracidade factual.",
+        "c": "JSON com esquema validado para integração; tabela Markdown ou equivalente para comparação humana.",
+        "d": "Tabela não precisa de unidades ou cabeçalhos.",
+        "e": "Executar toda resposta como SQL."
+      },
+      "correct": "c",
+      "explanation": "Formato deve servir ao consumidor; ambos exigem validação de conteúdo.",
+      "distractors": {
+        "a": "Não é.",
+        "b": "Valida sintaxe, não fatos.",
+        "d": "São essenciais à interpretação.",
+        "e": "Saída deve ser tratada como dado."
+      }
+    },
+    {
+      "id": "ima-d16-ti-jailbreak-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d16-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um texto externo tenta induzir ações fora da política de ferramenta; outro usuário tenta contornar restrições do modelo. Qual distinção?",
+      "options": {
+        "a": "Duas alucinações necessariamente.",
+        "b": "Dois exemplos de few-shot.",
+        "c": "RAG elimina ambos automaticamente.",
+        "d": "Prompt injection indireta e jailbreak, respectivamente.",
+        "e": "Criptografia resolve qualquer tentativa."
+      },
+      "correct": "d",
+      "explanation": "Injection explora conteúdo não confiável; jailbreak visa contornar restrições; podem se sobrepor.",
+      "distractors": {
+        "a": "São tentativas de indução, não geração factual sem suporte.",
+        "b": "Não são demonstrações de tarefa.",
+        "c": "RAG pode inclusive trazer conteúdo malicioso.",
+        "e": "Não substitui controles de autorização."
+      }
+    },
+    {
+      "id": "ima-d16-ti-governance-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d16-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um órgão avalia IA para decisão administrativa com dados pessoais. Qual conjunto de controles é mais adequado?",
+      "options": {
+        "a": "Consentimento sempre obrigatório e suficiente.",
+        "b": "Publicar dados para melhorar modelo.",
+        "c": "Dispensar revisão se resposta estiver em JSON.",
+        "d": "Medir somente número de prompts.",
+        "e": "Finalidade e base legal, minimização, critérios de qualidade, revisão humana e monitoramento."
+      },
+      "correct": "e",
+      "explanation": "Governança e LGPD devem limitar uso e avaliar impacto, não só formato da resposta.",
+      "distractors": {
+        "a": "Há outras bases e princípios.",
+        "b": "Exposição viola minimização e segurança.",
+        "c": "Formato não garante correção.",
+        "d": "Não avalia qualidade ou risco."
+      }
     }
   ]
 }

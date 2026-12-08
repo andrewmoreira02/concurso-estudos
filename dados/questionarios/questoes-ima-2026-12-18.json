@@ -203,6 +203,102 @@
         "e": "Não decorre da contagem."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d17-ti-elk-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d17-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual sequência representa o papel típico de Logstash, Elasticsearch e Kibana na ELK Stack?",
+      "options": {
+        "a": "Visualizar, processar e indexar, nessa ordem.",
+        "b": "Armazenar traces, métricas e objetos.",
+        "c": "Executar jobs SQL, aplicar migrations e fazer backup.",
+        "d": "Resolver DNS, encaminhar pacotes e criptografar.",
+        "e": "Processar eventos, indexar/pesquisar dados e explorar/visualizar."
+      },
+      "correct": "e",
+      "explanation": "São responsabilidades complementares; agentes podem participar da coleta.",
+      "distractors": {
+        "a": "Inverte os papéis.",
+        "b": "Não corresponde às funções ELK.",
+        "c": "Não define ELK.",
+        "d": "São funções de rede."
+      }
+    },
+    {
+      "id": "ima-d17-ti-grafana-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d17-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma equipe deseja visualizar métricas armazenadas em Prometheus e correlacionar logs de outro backend. Qual descrição de Grafana é correta?",
+      "options": {
+        "a": "Consulta fontes de dados e cria dashboards/alertas; não substitui necessariamente os backends.",
+        "b": "É sempre banco de séries temporais exclusivo.",
+        "c": "Elimina instrumentação da aplicação.",
+        "d": "Substitui todo mecanismo de logging.",
+        "e": "Prometheus é apenas um plug-in visual do Grafana."
+      },
+      "correct": "a",
+      "explanation": "Grafana apresenta e consulta dados por integrações; Prometheus mantém suas séries.",
+      "distractors": {
+        "b": "Não é seu papel principal.",
+        "c": "Depende de sinais coletados.",
+        "d": "Não armazena automaticamente todos os logs.",
+        "e": "Prometheus é sistema de métricas independente."
+      }
+    },
+    {
+      "id": "ima-d17-ti-histogram-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d17-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual distinção entre histogram e summary Prometheus é adequada?",
+      "options": {
+        "a": "Gauge sempre produz quantis históricos por definição.",
+        "b": "Histogram clássico usa buckets e permite estimar quantis agregados; quantis de summary não devem ser simplesmente promediados.",
+        "c": "Counter nunca reinicia.",
+        "d": "Histogram só registra uma única amostra sem buckets.",
+        "e": "Summary e histogram são sempre idênticos."
+      },
+      "correct": "b",
+      "explanation": "Histogramas permitem agregação coerente de buckets; quantis de summaries não são diretamente agregáveis.",
+      "distractors": {
+        "a": "Gauge representa valor atual.",
+        "c": "Pode reiniciar com processo.",
+        "d": "Histogram clássico utiliza buckets.",
+        "e": "Propriedades de agregação diferem."
+      }
+    },
+    {
+      "id": "ima-d17-ti-alertmanager-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d17-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual responsabilidade do Alertmanager no ecossistema Prometheus?",
+      "options": {
+        "a": "Substituir todo scraper de métricas.",
+        "b": "Armazenar arquivos Parquet.",
+        "c": "Agrupar, deduplicar, silenciar e encaminhar alertas conforme configuração.",
+        "d": "Executar spans distribuídos.",
+        "e": "Gerar automaticamente métricas que nunca foram coletadas."
+      },
+      "correct": "c",
+      "explanation": "Recebe alertas e gerencia notificações; regras podem ser avaliadas no Prometheus.",
+      "distractors": {
+        "a": "Scraping é função do Prometheus.",
+        "b": "Não é sua finalidade.",
+        "d": "Instrumentação/trace têm componentes próprios.",
+        "e": "Não inventa dados."
+      }
     }
   ]
 }
