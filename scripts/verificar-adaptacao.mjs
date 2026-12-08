@@ -249,6 +249,24 @@ try{
   'Catálogo pulou apresentação do módulo 2 de Engenharia');
  console.log('OK: 71 Lido RLM, 5 Lido Engenharia => Engenharia módulo 2 desde a introdução.');
 
+ // Cenário IMA isolado: os bancos exclusivamente CASAN podem estar ausentes.
+ const imaContext=await browser.newContext({viewport:{width:390,height:780}});
+ try{
+  await imaContext.addInitScript(()=>{
+   const NativeDate=window.Date;
+   class ImaDate extends NativeDate{constructor(...args){super(...(args.length?args:['2026-12-07T14:00:00Z']));}static now(){return new NativeDate('2026-12-07T14:00:00Z').getTime();}}
+   window.Date=ImaDate;
+  });
+  const legacyRequests=[];
+  await imaContext.route(/\/dados\/(?:questoes-casan-aocp|blocos-questoes-casan|questoes-casan-extra)\.json(?:\?.*)?$/,route=>{legacyRequests.push(route.request().url());return route.fulfill({status:404,body:'Banco histórico ausente'});});
+  const imaPage=await imaContext.newPage();
+  for(const path of ['index.html','aulas.html']){
+   await imaPage.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
+   await imaPage.waitForFunction(()=>window.ConcursoAdaptive?.model()?.exam==='ima'&&window.ConcursoAdaptive.model().picks.length>0,{timeout:20000});
+   assert(legacyRequests.length===0,path+': recomendação IMA requisitou banco CASAN');
+  }
+  console.log('OK: recomendações IMA independentes dos três bancos CASAN.');
+ }finally{await imaContext.close();}
  assert(errors.length===0,'Erros JS: '+errors.join('; '));
  console.log('SUCESSO: recomendações apenas no painel e plano, aulas sem banner, revisão e mobile, sem dados privados.');
 }catch(e){failed=true;console.error(e);}

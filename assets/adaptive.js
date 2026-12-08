@@ -561,14 +561,20 @@ function statusText(now,message=''){
  return base;
 }
 async function getConfig(){
- const [response,setsResponse]=await Promise.all([
-  fetch(localHref('dados/concursos.json'),{cache:'no-store'}),
-  fetch(localHref('dados/blocos-questoes-casan.json'),{cache:'no-store'})
- ]);
- if(!response.ok||!setsResponse.ok)throw Error('Dados do edital ou blocos de questões indisponíveis');
- const next=await response.json(),sets=await setsResponse.json();
- if(sets.schema_version!==1||!Array.isArray(sets.sets)||sets.sets.length<5)throw Error('Reserva de questões insuficiente');
- questionSets=sets.sets;
+ const response=await fetch(localHref('dados/concursos.json'),{cache:'no-store'});
+ if(!response.ok)throw Error('Dados do edital indisponíveis');
+ const next=await response.json();
+ if(next.schema_version!==1||next.adaptive_study?.schema_version!==1||
+ !Array.isArray(next.adaptive_study.lessons)||!next.exams||!Array.isArray(next.priority_windows)||!next.calendar)throw Error('Configuração adaptativa incompleta');
+ const day=isoToday(),activeWindow=next.priority_windows.find(w=>w.from<=day&&day<=w.through)||next.after_last_window;
+ let nextQuestionSets=[];
+ if(activeWindow?.exam==='casan'&&next.exams.casan){
+  const setsResponse=await fetch(localHref('dados/blocos-questoes-casan.json'),{cache:'no-store'});
+  if(!setsResponse.ok)throw Error('Blocos históricos CASAN indisponíveis');
+  const sets=await setsResponse.json();
+  if(sets.schema_version!==1||!Array.isArray(sets.sets)||sets.sets.length<5)throw Error('Reserva de questões insuficiente');
+  nextQuestionSets=sets.sets;
+ }
  // Manifesto editorial público: não inclui estado nem respostas pessoais.
  try{
    const response=await fetch(localHref('dados/microaulas-ima.json'),{cache:'no-store'});
@@ -578,13 +584,12 @@ async function getConfig(){
       new Set(manifest.units.map(u=>u.id)).size!==25)throw Error('Catálogo IMA inválido');
    imaMicroUnits=manifest.units;
  }catch{imaMicroUnits=[];}
- if(next.schema_version!==1||next.adaptive_study?.schema_version!==1||
- !Array.isArray(next.adaptive_study.lessons)||!next.exams||!next.priority_windows||!next.calendar)throw Error('Configuração adaptativa incompleta');
  for(const lesson of next.adaptive_study.lessons){
    if(!Array.isArray(lesson.sections_per_module)||lesson.sections_per_module.length>20||lesson.sections_per_module.some(n=>!Number.isInteger(n)||n<1||n>40)||
       !/^aulas\/[a-z0-9-]+\.html$/.test(lesson.url)||!/^[a-z][a-z0-9-]{2,40}$/.test(lesson.id))throw Error('Catálogo de aulas inválido');
  }
  try{curriculum=window.CECurriculum?await window.CECurriculum.load(prefix,next):null;}catch{curriculum=null;}
+ questionSets=nextQuestionSets;
  config=next;
  return config;
 }
