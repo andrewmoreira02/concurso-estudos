@@ -2,10 +2,10 @@
   "schema_version": 1,
   "id": "revisao-casan-ima",
   "date": "2026-11-24",
-  "title": "Revisão dirigida CASAN → IMA — questões comentadas",
-  "contest": "CASAN 2026 · AOCP · Cargo 404 · Prova 03",
+  "title": "Revisão dirigida IMA — conceitos de Português e TI",
+  "contest": "IMA-SC · Revisão complementar",
   "subject": "Português e Tecnologia da Informação",
-  "description": "19 questões selecionadas na revisão anterior por relação com o edital IMA. Leia a questão reconstruída, a letra registrada, a teoria, o exemplo e as armadilhas. O caderno original e o gabarito oficial não puderam ser recuperados nesta edição; enunciados e explicações são reconstruções didáticas, não transcrições, e as letras são as da revisão anterior, ainda sujeitas à conferência e recursos. A leitura não registra avaliação. Para o IMA, aproveite os conceitos previstos no Anexo V e faça questionários próprios do IMA. Nenhuma letra histórica ou diagnóstico CASAN equivale a avaliação FURB. SOAP e Heroku são referências complementares, não exigências nominais do edital IMA.",
+  "description": "19 conceitos complementares ao edital IMA, com enunciados didáticos reconstruídos, teoria, exemplos e armadilhas. A referência histórica dos títulos e IDs é a prova CASAN tipo 03; a numeração e a letra indicadas em cada seção foram confrontadas com a cópia disponível do caderno tipo 01 e sua tabela de respostas. O tipo 03 e a situação definitiva do gabarito oficial não foram confirmados. Não são transcrições de prova nem avaliação IMA. Use questionários próprios do IMA para registrar aprendizagem. SOAP e Heroku são exemplos complementares, não exigências nominais do edital IMA.",
   "modules": [
     {
       "id": "rev-mod-1",
@@ -18,12 +18,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual verbo admite a construção com crase antes de «saúde pública» no contexto de regência verbal?"
+                "Reconstrução didática (não transcrição): Qual verbo admite a construção com crase antes de «saúde pública» no contexto de regência verbal? Referência: caderno AOCP tipo 01, questão 5, alternativa C na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: C — Chegar: chegar à saúde pública.",
+              "title": "Resposta conceitual — Chegar: chegar à saúde pública.",
               "paragraphs": [
                 {
                   "term": "Crase",
@@ -64,12 +64,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual relação semântica é expressa pela construção tão… que?"
+                "Reconstrução didática (não transcrição): Qual relação semântica é expressa pela construção tão… que? Referência: caderno AOCP tipo 01, questão 10, alternativa C na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: C — Consequência.",
+              "title": "Resposta conceitual — Consequência.",
               "paragraphs": [
                 {
                   "term": "Oração consecutiva",
@@ -110,12 +110,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual é a função dos parênteses ao apresentar uma sigla depois do nome por extenso?"
+                "Reconstrução didática (não transcrição): Qual é a função dos parênteses ao apresentar uma sigla depois do nome por extenso? Referência: caderno AOCP tipo 01, questão 2, alternativa A na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: A — Introduzir a sigla correspondente ao nome da instituição.",
+              "title": "Resposta conceitual — Introduzir a sigla correspondente ao nome da instituição.",
               "paragraphs": [
                 {
                   "term": "Nome expandido",
@@ -162,12 +162,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual descrição distingue corretamente rebase, cherry-pick, reset e stash no Git?"
+                "Reconstrução didática (não transcrição): Qual descrição distingue corretamente rebase, cherry-pick, reset e stash no Git? Referência: caderno AOCP tipo 01, questão 28, alternativa A na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: A — A alternativa que caracteriza corretamente os comandos, conforme o gabarito registrado.",
+              "title": "Resposta conceitual — V–V–F–F no tipo 01.",
               "paragraphs": [
                 {
                   "term": "Rebase",
@@ -233,12 +233,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual conceito de OO descreve métodos de mesmo nome com listas de parâmetros diferentes?"
+                "Reconstrução didática (não transcrição): Qual conceito de OO descreve métodos de mesmo nome com listas de parâmetros diferentes? Referência: caderno AOCP tipo 01, questão 31, alternativa C na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: C — Sobrecarga (overloading).",
+              "title": "Resposta conceitual — Sobrecarga (overloading).",
               "paragraphs": [
                 {
                   "term": "Sobrecarga",
@@ -268,7 +268,7 @@
             },
             {
               "type": "warning",
-              "text": "Alterar apenas o tipo de retorno não é suficiente para sobrecarregar em Java. Interface não é sinônimo de sobrecarga."
+              "text": "Alterar apenas o tipo de retorno não é suficiente para sobrecarregar em Java. Interface não é sinônimo de sobrecarga. Herança estabelece relação entre tipos; composição associa objetos; nenhuma delas define sobrecarga."
             },
             {
               "type": "tip",
@@ -283,12 +283,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Como classificar afirmações sobre REST, SOAP, gRPC, Protobuf e microsserviços?"
+                "Reconstrução didática (não transcrição): Como classificar afirmações sobre REST, SOAP, gRPC, Protobuf e microsserviços? Referência: caderno AOCP tipo 01, questão 32, alternativa B na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: B — Sequência V–F–F–F, conforme o registro do caderno 03.",
+              "title": "Resposta conceitual — V–F–F–F no tipo 01.",
               "paragraphs": [
                 {
                   "term": "REST",
@@ -318,11 +318,11 @@
               "steps": [
                 "Uma API REST pode expor GET /clientes/42; um serviço gRPC pode declarar rpc BuscarCliente; Protobuf define a mensagem Cliente, não a arquitetura do sistema."
               ],
-              "conclusion": "REST é estilo arquitetural; SOAP é protocolo de mensagens; gRPC é framework de RPC; Protobuf serializa mensagens; microsserviços buscam baixo acoplamento. V–F–F–F é apenas registro histórico, não gabarito verificável sem as assertivas originais."
+              "conclusion": "REST é estilo arquitetural; SOAP é protocolo de mensagens; gRPC é framework de RPC; Protobuf serializa mensagens; microsserviços buscam baixo acoplamento. Essas distinções sustentam V–F–F–F na questão 32 do tipo 01."
             },
             {
               "type": "warning",
-              "text": "Não troque formato de serialização por protocolo ou estilo arquitetural. A sequência depende das afirmações originais, não recuperadas nesta consulta."
+              "text": "Não troque formato de serialização por protocolo ou estilo arquitetural. A sequência conferida pertence ao tipo 01, não comprova a ordem das assertivas do tipo 03."
             },
             {
               "type": "tip",
@@ -337,12 +337,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual técnica de elicitação de requisitos envolve observar o trabalho real dos usuários em seu ambiente?"
+                "Reconstrução didática (não transcrição): Qual técnica de elicitação de requisitos envolve observar o trabalho real dos usuários em seu ambiente? Referência: caderno AOCP tipo 01, questão 41, alternativa D na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: D — Etnografia.",
+              "title": "Resposta conceitual — Etnografia.",
               "paragraphs": [
                 {
                   "term": "Observação etnográfica",
@@ -372,7 +372,7 @@
             },
             {
               "type": "warning",
-              "text": "Observar o trabalho real não equivale a apenas pedir ao usuário uma lista de requisitos."
+              "text": "Observar o trabalho real não equivale a apenas pedir ao usuário uma lista de requisitos. Questionários coletam respostas estruturadas; não substituem observação contextual."
             },
             {
               "type": "tip",
@@ -387,12 +387,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual diagrama UML representa a troca de mensagens entre participantes ao longo do tempo?"
+                "Reconstrução didática (não transcrição): Qual diagrama UML representa a troca de mensagens entre participantes ao longo do tempo? Referência: caderno AOCP tipo 01, questão 47, alternativa D na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: D — Diagrama de sequência.",
+              "title": "Resposta conceitual — Diagrama de sequência.",
               "paragraphs": [
                 {
                   "term": "Linhas de vida",
@@ -439,7 +439,7 @@
             },
             {
               "type": "warning",
-              "text": "Uma sequência de mensagens não é simplesmente um diagrama de atividades, mesmo quando ambos descrevem comportamento."
+              "text": "Uma sequência de mensagens não é simplesmente um diagrama de atividades, mesmo quando ambos descrevem comportamento. Estados descrevem transições; componentes descrevem módulos e dependências."
             },
             {
               "type": "tip",
@@ -454,12 +454,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual elemento BPMN controla a divergência e convergência de caminhos de um processo?"
+                "Reconstrução didática (não transcrição): Qual elemento BPMN controla a divergência e convergência de caminhos de um processo? Referência: caderno AOCP tipo 01, questão 50, alternativa C na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: C — Gateway.",
+              "title": "Resposta conceitual — Gateway.",
               "paragraphs": [
                 {
                   "term": "Gateway",
@@ -519,12 +519,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual elemento HTML5 representa o progresso da execução de uma tarefa?"
+                "Reconstrução didática (não transcrição): Qual elemento HTML5 representa o progresso da execução de uma tarefa? Referência: caderno AOCP tipo 01, questão 29, alternativa B na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: B — <progress>.",
+              "title": "Resposta conceitual — <progress>.",
               "paragraphs": [
                 {
                   "term": "progress",
@@ -603,12 +603,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual metacaractere de expressão regular JavaScript corresponde a caracteres de palavra?"
+                "Reconstrução didática (não transcrição): Qual metacaractere de expressão regular JavaScript corresponde a caracteres de palavra? Referência: caderno AOCP tipo 01, questão 37, alternativa B na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: B — \\w.",
+              "title": "Resposta conceitual — \\w.",
               "paragraphs": [
                 {
                   "term": "\\w",
@@ -663,12 +663,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual denominação não pertence ao OWASP Top 10:2025 entre as categorias abordadas?"
+                "Reconstrução didática (não transcrição): Qual denominação não pertence ao OWASP Top 10:2025 entre as categorias abordadas? Referência: caderno AOCP tipo 01, questão 30, alternativa E na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: E — Network Configuration Failures.",
+              "title": "Resposta conceitual — Network Configuration Failures.",
               "paragraphs": [
                 {
                   "term": "Broken Access Control",
@@ -713,12 +713,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual dupla é formada exclusivamente por algoritmos de criptografia simétrica?"
+                "Reconstrução didática (não transcrição): Qual dupla é formada exclusivamente por algoritmos de criptografia simétrica? Referência: caderno AOCP tipo 01, questão 39, alternativa B na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: B — AES e ChaCha20.",
+              "title": "Resposta conceitual — AES e ChaCha20.",
               "paragraphs": [
                 {
                   "term": "Criptografia simétrica",
@@ -793,12 +793,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual estratégia de DevSecOps antecipa testes e verificações de segurança para fases iniciais do desenvolvimento?"
+                "Reconstrução didática (não transcrição): Qual estratégia de DevSecOps antecipa testes e verificações de segurança para fases iniciais do desenvolvimento? Referência: caderno AOCP tipo 01, questão 45, alternativa D na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: D — Shift Left.",
+              "title": "Resposta conceitual — Shift Left.",
               "paragraphs": [
                 {
                   "term": "Shift left",
@@ -832,7 +832,7 @@
             },
             {
               "type": "warning",
-              "text": "Blue-Green é estratégia de implantação; Shift Left não significa abandonar testes e monitoramento posteriores."
+              "text": "Blue-Green é estratégia de implantação; Shift Left não significa abandonar testes e monitoramento posteriores. Entrega contínua mantém software pronto para implantação; infraestrutura como código automatiza configuração; monitoramento contínuo observa o sistema."
             },
             {
               "type": "tip",
@@ -853,12 +853,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual serviço exemplifica o modelo de nuvem PaaS?"
+                "Reconstrução didática (não transcrição): Qual serviço exemplifica o modelo de nuvem PaaS? Referência: caderno AOCP tipo 01, questão 34, alternativa E na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: E — Heroku.",
+              "title": "Resposta conceitual — Heroku.",
               "paragraphs": [
                 {
                   "term": "IaaS",
@@ -925,12 +925,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual instrução de Dockerfile documenta a porta em que um contêiner pretende escutar?"
+                "Reconstrução didática (não transcrição): Qual instrução de Dockerfile documenta a porta em que um contêiner pretende escutar? Referência: caderno AOCP tipo 01, questão 43, alternativa C na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: C — EXPOSE.",
+              "title": "Resposta conceitual — EXPOSE.",
               "paragraphs": [
                 {
                   "term": "EXPOSE",
@@ -964,7 +964,7 @@
             },
             {
               "type": "warning",
-              "text": "EXPOSE não é firewall nem substitui -p. A aplicação precisa efetivamente escutar a porta."
+              "text": "EXPOSE não é firewall nem substitui -p. A aplicação precisa efetivamente escutar a porta. FROM seleciona a imagem-base; WORKDIR define o diretório de trabalho."
             },
             {
               "type": "tip",
@@ -985,12 +985,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Qual par de comandos pertence respectivamente a DML e DCL?"
+                "Reconstrução didática (não transcrição): Qual par de comandos pertence respectivamente a DML e DCL? Referência: caderno AOCP tipo 01, questão 38, alternativa A na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: A — INSERT e REVOKE.",
+              "title": "Resposta conceitual — INSERT e REVOKE.",
               "paragraphs": [
                 {
                   "term": "DML",
@@ -1057,12 +1057,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Como se chama a situação em que duas transações esperam indefinidamente pelos recursos bloqueados uma pela outra?"
+                "Reconstrução didática (não transcrição): Como se chama a situação em que duas transações esperam indefinidamente pelos recursos bloqueados uma pela outra? Referência: caderno AOCP tipo 01, questão 40, alternativa C na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: C — Deadlock (impasse).",
+              "title": "Resposta conceitual — Deadlock (impasse).",
               "paragraphs": [
                 {
                   "term": "Transação T1",
@@ -1113,7 +1113,7 @@
             },
             {
               "type": "warning",
-              "text": "Um bloqueio simples pode ser resolvido quando a outra transação termina; o impasse exige dependência circular."
+              "text": "Um bloqueio simples pode ser resolvido quando a outra transação termina; o impasse exige dependência circular. Controle de concorrência coordena acessos; consistência preserva invariantes; cache reduz latência; nenhum desses termos designa especificamente a espera circular."
             },
             {
               "type": "tip",
@@ -1134,12 +1134,12 @@
             {
               "type": "text",
               "paragraphs": [
-                "Questão em formato de estudo (enunciado reconstruído, não transcrição literal): Quais hipóteses legais permitem conservar dados pessoais após o término do tratamento, segundo a LGPD?"
+                "Reconstrução didática (não transcrição): Quais hipóteses legais permitem conservar dados pessoais após o término do tratamento, segundo a LGPD? Referência: caderno AOCP tipo 01, questão 44, alternativa E na tabela consultada."
               ]
             },
             {
               "type": "concept",
-              "title": "Gabarito registrado: E — Letra E no gabarito registrado; a revisão anterior aponta I, II e III como hipóteses corretas.",
+              "title": "Resposta conceitual — I, II e III na questão 44 do tipo 01.",
               "paragraphs": [
                 {
                   "term": "Obrigação legal ou regulatória",
@@ -1165,11 +1165,11 @@
               "steps": [
                 "Uma obrigação legal de guarda pode impedir exclusão imediata. Já conservar dados identificados indefinidamente por mera conveniência não se enquadra automaticamente nas exceções."
               ],
-              "conclusion": "O art. 16 admite quatro finalidades de conservação: obrigação legal ou regulatória; estudo por órgão de pesquisa, com anonimização sempre que possível; transferência a terceiro conforme a LGPD; e uso exclusivo do controlador, sem acesso por terceiro e com dados anonimizados. Não é possível decidir se a assertiva IV original era verdadeira sem seu texto."
+              "conclusion": "O art. 16 admite quatro finalidades de conservação: obrigação legal ou regulatória; estudo por órgão de pesquisa, com anonimização sempre que possível; transferência a terceiro conforme a LGPD; e uso exclusivo do controlador, sem acesso por terceiro e com dados anonimizados. Na questão 44 do tipo 01, a assertiva IV atribui à ANPD uma hipótese de conservação por violação da lei que não consta do art. 16; por isso somente I, II e III são corretas."
             },
             {
               "type": "warning",
-              "text": "O inciso IV da lei existe. Não confunda com a assertiva IV da questão original, cujo texto não está disponível; a combinação de assertivas precisa ser conferida no caderno."
+              "text": "Não confunda a assertiva IV do tipo 01 com o inciso IV do art. 16: a lei prevê uso exclusivo do controlador, dados anonimizados e vedação de acesso por terceiro."
             },
             {
               "type": "tip",
@@ -1182,8 +1182,16 @@
   ],
   "sources": [
     {
-      "label": "Instituto AOCP — portal do concurso CASAN; consultar caderno 03 e gabarito oficial",
+      "label": "Instituto AOCP — portal oficial; conferir publicação definitiva e tipo 03",
       "url": "https://www.institutoaocp.org.br/concursos/711"
+    },
+    {
+      "label": "Cópia do caderno AOCP tipo 01 — referência dos 19 conceitos",
+      "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/165782/instituto-aocp-2026-casan-sc-analista-de-sistemas-desenvolvimento-de-sistemas-prova.pdf"
+    },
+    {
+      "label": "Tabela de respostas disponível para o tipo 01 — situação definitiva não confirmada",
+      "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/165782/instituto-aocp-2026-casan-sc-analista-de-sistemas-desenvolvimento-de-sistemas-gabarito.pdf"
     },
     {
       "label": "Revisão dirigida anterior — diagnóstico e marcações locais",
