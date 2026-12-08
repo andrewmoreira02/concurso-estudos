@@ -29,6 +29,8 @@ Campos: schema_version=1, id, date (AAAA-MM-DD), title, contest, subject (uma ou
 
 Usar componentes conforme pertinência, não encher aula de cartões repetitivos. Diagramas UML/BPMN precisam mostrar notação real e legível, não mera descrição. SVG deve ser criado como conteúdo e revisado em mobile. Simuladores específicos que não existem nos componentes compartilhados exigem extensão reutilizável revisada, não scripts ad hoc em cada aula. O gerador escapa textos e não aceita HTML arbitrário.
  
+**Depuradores integrados:** o painel de código rolável deve receber foco pelo teclado, ter nome acessível contextual e permitir rolagem por teclado; manter linha executada visível, preservar fallback estático e testar em 320 px, sem reduzir as verificações axe. Roteiros declarativos são simulações, não interpretadores.
+
 ## Validação e limites
 O padrão reaproveita assets/new-lesson.css, assets/lesson-unified.css, assets/new-lesson.js, assets/lesson-unified.js, assets/sync-config.js, assets/sync.js e assets/reader-focus.js. As regras de Lido, backup e navegação são as do código existente; não há novo armazenamento. Não confundir leitura com estudo ou avaliação. Se houver alteração visual ou funcional, alterar componentes compartilhados e testar as dependências. Em 24/11 a validação estrutural foi feita com o modelo demonstrativo; a auditoria de navegador e a adaptação da fila de recomendações diárias permanecem pendentes. O padrão não migra aulas antigas, nem altera automaticamente a tarefa agendada ou a Biblioteca privada.
 

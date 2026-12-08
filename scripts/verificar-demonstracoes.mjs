@@ -68,6 +68,22 @@ try {
   const exemplo = reduzida.locator('[data-ce-demo]').first();
   await exemplo.scrollIntoViewIfNeeded();
   assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(), 'Reproduzir');
+  // Painéis roláveis precisam ser alcançáveis pelo teclado também em 320 px.
+  const paineis = reduzida.locator('[data-ce-debugger] > pre');
+  assert.equal(await paineis.count(), 15);
+  for (const painel of await paineis.all()) {
+    assert.equal(await painel.getAttribute('tabindex'), '0');
+    assert.match(await painel.getAttribute('aria-label'), /^Código do exemplo: /);
+    await painel.focus();
+    assert.equal(await painel.evaluate(elemento => document.activeElement === elemento), true);
+    const rolavel = await painel.evaluate(elemento => elemento.scrollHeight > elemento.clientHeight + 2);
+    if (rolavel) {
+      await painel.evaluate(elemento => { elemento.scrollTop = 0; });
+      await painel.press('ArrowDown');
+      await reduzida.waitForFunction(elemento => elemento.scrollTop > 0, await painel.elementHandle(), {timeout: 2500});
+    }
+  }
+  await exemplo.scrollIntoViewIfNeeded();
   await reduzida.waitForTimeout(9500);
   assert.match(await exemplo.locator('[data-demo-progress]').textContent(), /^Etapa 1 /);
   await exemplo.locator('[data-demo-action="next"]').click();
