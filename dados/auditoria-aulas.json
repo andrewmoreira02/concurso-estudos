@@ -7427,12 +7427,6 @@
         "reserved_at": "2026-12-07T19:32:00Z",
         "expires_at": "2026-12-07T21:32:00Z",
         "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "visual-reconcile-20261208-0006-b41e",
-        "reserved_at": "2026-12-08T00:06:14.100Z",
-        "expires_at": "2026-12-08T02:06:14.100Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -10495,9 +10489,12 @@
         ],
         "pending": [],
         "remaining_scope": [
-          "Inspeção humana exaustiva de todas as capturas em escala nativa, leitores de tela, dispositivos físicos e certificação WCAG integral não executados."
+          "Não foi realizada inspeção humana exaustiva de todas as 2.274 imagens em escala nativa, nem teste em aparelho físico ou com leitor de tela; não se alega certificação WCAG integral."
         ],
-        "next_action": "Nenhuma pendência técnica concreta desta rodada; somente novos requisitos ou regressões comprovadas. Preservar limites de evidência."
+        "next_action": "Nenhuma pendência técnica concreta desta rodada; somente novos requisitos ou regressões comprovadas. Preservar limites de evidência.",
+        "registry_reconciled_at": "2026-12-08T00:06:42.218Z",
+        "registry_execution_id": "visual-reconcile-20261208-0006-b41e",
+        "latest_verified_deploy": 47924452044
       },
       "legislacao-casan": {
         "execution_id": "audit-20261207-1010-8e6d2a4b",
@@ -17423,10 +17420,11 @@
         "pending_functional_regressions": []
       },
       "global:mobile-audit": {
-        "execution_id": "visual-aceite-20261207-final",
-        "at": "2026-12-07T20:58:18.417Z",
-        "status": "aceite_responsividade_matriz_completa_concluido",
-        "validated_commit": "a7a1440af94875f8c951a4197f86278d4f088619",
+        "execution_id": "visual-reconcile-20261208-0006-b41e",
+        "at": "2026-12-08T00:06:42.218Z",
+        "status": "aceite_visual_tecnico_concluido_contraste_individual",
+        "validated_commit": "b7e8e7927784c43f97d1f5ef5e1b6e17c598740d",
+        "production_reference": "69dac2e742291111c9620f9ab0a21d63c3b1936b",
         "issue": 2,
         "html_files": 128,
         "urls": 180,
@@ -17439,51 +17437,57 @@
           1280
         ],
         "geometry": {
-          "run": 47914993258,
-          "checks": 6053,
+          "run": 47922751639,
+          "checks": 6203,
           "analyses": 1080,
           "overflow": 0
         },
         "visual": {
-          "run": 47914993258,
-          "artifact": 16102823511,
+          "run": 47922751639,
+          "artifact": 16107350538,
           "pngs": 2274,
-          "zip_sha256": "4de2655c7385dce3aaa27840930e6641abbf521591466348d1c8072074aff951",
+          "isolated_component_captures": 1192,
+          "zip_sha256": "fe636484a41239f66fbed568725e05e43abacb89b408f5d060dbb794a7a25f56",
           "all_shards_success": true
         },
         "accessibility": {
           "automated_analyses": 360,
           "violations": 0,
-          "inconclusive_nodes": {
-            "320": 135,
-            "1280": 414
-          },
-          "manual_group_review": true,
-          "exhaustive_manual_review": false,
+          "inconclusive_nodes_final": 547,
+          "initial_nodes_individually_measured": 549,
+          "initial_nodes_passed": 545,
+          "initial_findings_corrected": 4,
+          "new_or_changed_selectors_retested_and_passed": 7,
+          "final_inconclusive_nodes_covered_by_measurements": true,
+          "exhaustive_human_image_review": false,
           "wcag_certification": false
         },
-        "deploy": 47915063856,
-        "pages_artifact": 16101318018,
-        "matched_files": 159,
+        "additional_checks": {
+          "inline_svg_texts": 1006,
+          "external_svg_texts": 156,
+          "simulator_states": 444
+        },
+        "deploy": 47924452044,
+        "verified_content_deploy": 47921259849,
+        "pages_artifact": 16103673579,
+        "matched_files": 165,
         "tests": [
-          47914993030,
-          47914993261,
-          47914523729,
-          47914523618,
-          47914523556,
-          47914523510
+          47922751639,
+          47922751752,
+          47922751612
         ],
         "lesson_counters_changed": false,
         "pending_mobile_responsiveness": [],
+        "pending_confirmed_visual_defects": [],
         "remaining_scope": [
-          "Inspeção individual dos 549 nós inconclusivos, leitores de tela e dispositivos físicos não concluída; não é certificação WCAG."
+          "Não foi realizada inspeção humana exaustiva de todas as 2.274 imagens em escala nativa, nem teste em aparelho físico ou com leitor de tela; não se alega certificação WCAG integral."
         ],
         "documentation": "docs/AUDITORIA_MOBILE.md",
         "prior_acceptance": {
-          "execution_id": "visual-accept-20261207-9c1da2ef",
-          "at": "2026-12-07T19:22:11.129Z",
-          "status": "aceite_responsividade_e_visual_mobile_concluido",
-          "validated_commit": "f670623c23043457dafb81c82b9b736992243b4a",
+          "execution_id": "visual-aceite-20261207-final",
+          "at": "2026-12-07T20:58:18.417Z",
+          "status": "aceite_responsividade_matriz_completa_concluido",
+          "validated_commit": "a7a1440af94875f8c951a4197f86278d4f088619",
           "issue": 2,
           "html_files": 128,
           "urls": 180,
@@ -17496,47 +17500,105 @@
             1280
           ],
           "geometry": {
-            "run": 47894517361,
-            "checks": 4973,
+            "run": 47914993258,
+            "checks": 6053,
             "analyses": 1080,
             "overflow": 0
           },
-          "mobile_visual": {
-            "run": 47894517390,
+          "visual": {
+            "run": 47914993258,
+            "artifact": 16102823511,
+            "pngs": 2274,
+            "zip_sha256": "4de2655c7385dce3aaa27840930e6641abbf521591466348d1c8072074aff951",
+            "all_shards_success": true
+          },
+          "accessibility": {
+            "automated_analyses": 360,
+            "violations": 0,
+            "inconclusive_nodes": {
+              "320": 135,
+              "1280": 414
+            },
+            "manual_group_review": true,
+            "exhaustive_manual_review": false,
+            "wcag_certification": false
+          },
+          "deploy": 47915063856,
+          "pages_artifact": 16101318018,
+          "matched_files": 159,
+          "tests": [
+            47914993030,
+            47914993261,
+            47914523729,
+            47914523618,
+            47914523556,
+            47914523510
+          ],
+          "lesson_counters_changed": false,
+          "pending_mobile_responsiveness": [],
+          "remaining_scope": [
+            "Inspeção individual dos 549 nós inconclusivos, leitores de tela e dispositivos físicos não concluída; não é certificação WCAG."
+          ],
+          "documentation": "docs/AUDITORIA_MOBILE.md",
+          "prior_acceptance": {
+            "execution_id": "visual-accept-20261207-9c1da2ef",
+            "at": "2026-12-07T19:22:11.129Z",
+            "status": "aceite_responsividade_e_visual_mobile_concluido",
+            "validated_commit": "f670623c23043457dafb81c82b9b736992243b4a",
+            "issue": 2,
+            "html_files": 128,
+            "urls": 180,
             "widths": [
               320,
               360,
               390,
               430,
-              768
+              768,
+              1280
             ],
-            "checks": 5216,
-            "analyses": 900,
-            "pngs": 1684,
-            "artifacts": [
-              16093093110,
-              16091594143,
-              16094118144,
-              16093386685,
-              16092992835
+            "geometry": {
+              "run": 47894517361,
+              "checks": 4973,
+              "analyses": 1080,
+              "overflow": 0
+            },
+            "mobile_visual": {
+              "run": 47894517390,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768
+              ],
+              "checks": 5216,
+              "analyses": 900,
+              "pngs": 1684,
+              "artifacts": [
+                16093093110,
+                16091594143,
+                16094118144,
+                16093386685,
+                16092992835
+              ],
+              "inspected_initial": 900,
+              "inspected_component_overviews": 784
+            },
+            "deploy": 47894609017,
+            "tests": [
+              47894517361,
+              47894517535,
+              47894517679,
+              47894517650
             ],
-            "inspected_initial": 900,
-            "inspected_component_overviews": 784
-          },
-          "deploy": 47894609017,
-          "tests": [
-            47894517361,
-            47894517535,
-            47894517679,
-            47894517650
-          ],
-          "lesson_counters_changed": false,
-          "pending_mobile_responsiveness": [],
-          "remaining_scope": [
-            "Captura desktop complementar: shard 1280 cancelado na captura RLM, artefato parcial 16096460902; ajuste de infraestrutura 2345c19 ainda não validado.",
-            "Alertas axe inconclusivos não constituem certificação WCAG integral."
-          ],
-          "documentation": "docs/AUDITORIA_MOBILE.md"
+            "lesson_counters_changed": false,
+            "pending_mobile_responsiveness": [],
+            "remaining_scope": [
+              "Captura desktop complementar: shard 1280 cancelado na captura RLM, artefato parcial 16096460902; ajuste de infraestrutura 2345c19 ainda não validado.",
+              "Alertas axe inconclusivos não constituem certificação WCAG integral."
+            ],
+            "documentation": "docs/AUDITORIA_MOBILE.md"
+          }
         }
       }
     }

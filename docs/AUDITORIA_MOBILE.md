@@ -1,5 +1,7 @@
 # Auditoria mobile — Projeto Concurso
 
+> **Estado vigente — aceite técnico de 07/12/2026:** issue #2 encerrada. Matriz final [47922751639](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47922751639) aprovada nas seis larguras, 6.203 verificações, 2.274 capturas, zero overflow e zero violações automatizadas. Os 549 nós inicialmente inconclusivos foram individualmente medidos e os achados concretos corrigidos; 547 inconclusões finais continuam sinalizadas pelo axe, cobertas pelas medições descritas no aceite complementar. Consulte a última seção e o inventário final; as seções anteriores são históricas. Último deploy confirmado [47924452044](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/47924452044), sem mudança em HTML, CSS, JS ou dados didáticos desde a matriz. Não é certificação WCAG integral nem teste físico/com leitor de tela.
+
 **Atualização: 21/11/2026.** Inspeção estática de fontes e alterações no repositório. Não houve confirmação de teste Playwright, inspeção de capturas em todos os tamanhos ou implantação pública neste atendimento. Nenhum registro de leitura ou desempenho pessoal foi publicado.
 
 ## Regra e retomada sem trabalho duplicado
