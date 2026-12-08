@@ -257,6 +257,13 @@
             {
               "type": "tip",
               "text": "Loki Logs; Grafana visualiza; Tempo Traces; Mimir Métricas."
+            },
+            {
+              "type": "concept",
+              "title": "ELK, Grafana e LGTM na prática",
+              "paragraphs": [
+                "ELK: Elasticsearch indexa/pesquisa, Logstash processa eventos, Kibana explora/visualiza. Grafana consulta diferentes backends e visualiza/alerta; não é, por si só, o banco de métricas. LGTM: Loki (logs), Grafana (visualização), Tempo (traces) e Mimir (métricas). OpenTelemetry Collector recebe, processa e exporta sinais. Exemplo: Logstash transforma logs JSON, Elasticsearch indexa e Kibana apresenta a busca; em outro desenho, Grafana visualiza métricas Prometheus e correlaciona trace_id com Loki/Tempo."
+              ]
             }
           ]
         },
@@ -348,7 +355,7 @@
   ],
   "questions": [
     {
-      "label": "Questões da aula — 9 itens (2 adaptadas FURB; 7 autorais)",
+      "label": "Questionário diário — 13 itens",
       "href": "questoes-ima-2026-12-18.html"
     }
   ]

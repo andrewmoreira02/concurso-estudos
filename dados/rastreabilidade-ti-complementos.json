@@ -9,7 +9,8 @@
     "branch_commit": "d5eecff3bd82ed17e474d1577e47077b98a23d13",
     "branch_commits": [
       "d5eecff3bd82ed17e474d1577e47077b98a23d13",
-      "2bdd13d68b5cf9406c576f13d3dfc3e3d7b5af42"
+      "2bdd13d68b5cf9406c576f13d3dfc3e3d7b5af42",
+      "ab4346082ab1027206ea5dffc7048e61585856c7"
     ]
   },
   "summary": [
@@ -72,6 +73,36 @@
       "old": 8,
       "new": 14,
       "added": 6
+    },
+    {
+      "id": "ima-2026-12-12",
+      "old": 9,
+      "new": 14,
+      "added": 5
+    },
+    {
+      "id": "ima-2026-12-14",
+      "old": 8,
+      "new": 13,
+      "added": 5
+    },
+    {
+      "id": "ima-2026-12-15",
+      "old": 8,
+      "new": 13,
+      "added": 5
+    },
+    {
+      "id": "ima-2026-12-17",
+      "old": 8,
+      "new": 15,
+      "added": 7
+    },
+    {
+      "id": "ima-2026-12-18",
+      "old": 9,
+      "new": 13,
+      "added": 4
     }
   ],
   "objectives": [
@@ -1234,6 +1265,370 @@
       "question_href": "aulas/questoes-ima-2026-12-11.html",
       "answer": "Não; assertSame exige mesmo tipo e valor.",
       "evidence": "Inteiro e string têm tipos distintos, mesmo se comparáveis por coerção.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d12-ti-nosql-model-v1",
+      "objective": "Um sistema precisa consultar cadeias de relações entre entidades, outro registra documentos com campos variáveis, outro exige acesso por chave. Quais modelos são candidatos mais naturais?",
+      "lesson_id": "ima-2026-12-12",
+      "anchors": [
+        "aulas/ima-2026-12-12.html#d12-1-1"
+      ],
+      "question_id": "ima-d12-ti-nosql-model-v1",
+      "question_href": "aulas/questoes-ima-2026-12-12.html",
+      "answer": "Grafo, documental e chave-valor.",
+      "evidence": "Grafos favorecem travessias; documentos agrupam atributos; chave-valor atende busca direta.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d12-ti-redis-types-v1",
+      "objective": "Qual sequência de estruturas Redis atende fila ordenada, membros sem duplicação e classificação por pontuação?",
+      "lesson_id": "ima-2026-12-12",
+      "anchors": [
+        "aulas/ima-2026-12-12.html#d12-1-2"
+      ],
+      "question_id": "ima-d12-ti-redis-types-v1",
+      "question_href": "aulas/questoes-ima-2026-12-12.html",
+      "answer": "List, set, sorted set.",
+      "evidence": "List preserva sequência, set unicidade e sorted set associa score.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d12-ti-redis-expiration-v1",
+      "objective": "Uma chave ainda não atingiu TTL, mas o servidor está sob limite de memória com política de remoção. Qual distinção é correta?",
+      "lesson_id": "ima-2026-12-12",
+      "anchors": [
+        "aulas/ima-2026-12-12.html#d12-1-2"
+      ],
+      "question_id": "ima-d12-ti-redis-expiration-v1",
+      "question_href": "aulas/questoes-ima-2026-12-12.html",
+      "answer": "Eviction pode remover chaves conforme política; expiração é determinada pelo TTL.",
+      "evidence": "São mecanismos distintos; a política depende da configuração.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d12-ti-mongo-index-v1",
+      "objective": "Consulta filtra municipio por igualdade e ordena data decrescente. Qual índice composto é candidato adequado no MongoDB?",
+      "lesson_id": "ima-2026-12-12",
+      "anchors": [
+        "aulas/ima-2026-12-12.html#d12-2-1"
+      ],
+      "question_id": "ima-d12-ti-mongo-index-v1",
+      "question_href": "aulas/questoes-ima-2026-12-12.html",
+      "answer": "{municipio:1,data:-1}.",
+      "evidence": "A ordem das chaves combina igualdade no prefixo e ordenação por data.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d12-ti-mongo-atomic-v1",
+      "objective": "Uma atualização modifica dois campos de um documento; outra operação deve modificar dois documentos de forma indivisível. Qual afirmação?",
+      "lesson_id": "ima-2026-12-12",
+      "anchors": [
+        "aulas/ima-2026-12-12.html#d12-2-1"
+      ],
+      "question_id": "ima-d12-ti-mongo-atomic-v1",
+      "question_href": "aulas/questoes-ima-2026-12-12.html",
+      "answer": "Atualização de documento é atômica; operação entre documentos pode exigir transação.",
+      "evidence": "Atomicidade de um documento não implica atomicidade de conjunto de documentos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d13-ti-boot-v1",
+      "objective": "Qual afirmação sobre Spring Boot é correta?",
+      "lesson_id": "ima-2026-12-14",
+      "anchors": [
+        "aulas/ima-2026-12-14.html#d13-1-1"
+      ],
+      "question_id": "ima-d13-ti-boot-v1",
+      "question_href": "aulas/questoes-ima-2026-12-14.html",
+      "answer": "Autoconfiguração condicional, starters e convenções reduzem configuração explícita.",
+      "evidence": "Boot integra recursos Spring conforme dependências e configuração, sem substituir MVC ou ORM.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d13-ti-mvc-v1",
+      "objective": "Uma rota /vistorias/{id} recebe também JSON de atualização. Quais anotações vinculam segmento de rota e corpo, respectivamente?",
+      "lesson_id": "ima-2026-12-14",
+      "anchors": [
+        "aulas/ima-2026-12-14.html#d13-1-1"
+      ],
+      "question_id": "ima-d13-ti-mvc-v1",
+      "question_href": "aulas/questoes-ima-2026-12-14.html",
+      "answer": "@PathVariable e @RequestBody.",
+      "evidence": "PathVariable extrai valor da rota; RequestBody desserializa corpo conforme conversores.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d13-ti-gradle-v1",
+      "objective": "Qual comparação entre Maven e Gradle é correta?",
+      "lesson_id": "ima-2026-12-14",
+      "anchors": [
+        "aulas/ima-2026-12-14.html#d13-2-2"
+      ],
+      "question_id": "ima-d13-ti-gradle-v1",
+      "question_href": "aulas/questoes-ima-2026-12-14.html",
+      "answer": "Maven usa pom.xml e fases; Gradle organiza tarefas e dependências em DSL.",
+      "evidence": "Ambos automatizam build, dependências e testes, com modelos diferentes.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d13-ti-junit-v1",
+      "objective": "Um método deve lançar IllegalArgumentException para valor negativo. Qual recurso JUnit 5 testa diretamente essa expectativa?",
+      "lesson_id": "ima-2026-12-14",
+      "anchors": [
+        "aulas/ima-2026-12-14.html#d13-2-2"
+      ],
+      "question_id": "ima-d13-ti-junit-v1",
+      "question_href": "aulas/questoes-ima-2026-12-14.html",
+      "answer": "assertThrows(IllegalArgumentException.class, () -> metodo(-1)).",
+      "evidence": "assertThrows verifica que a execução lança exceção compatível.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d13-ti-mock-v1",
+      "objective": "Um serviço deve chamar repositório uma vez; o teste também precisa fornecer retorno simulado. Qual associação Mockito?",
+      "lesson_id": "ima-2026-12-14",
+      "anchors": [
+        "aulas/ima-2026-12-14.html#d13-2-2"
+      ],
+      "question_id": "ima-d13-ti-mock-v1",
+      "question_href": "aulas/questoes-ima-2026-12-14.html",
+      "answer": "when(...).thenReturn(...) para stub; verify(...) para interação.",
+      "evidence": "Stub configura comportamento; verify inspeciona chamada ao mock.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d14-ti-asgi-v1",
+      "objective": "Qual relação entre FastAPI, ASGI e servidor de aplicação é correta?",
+      "lesson_id": "ima-2026-12-15",
+      "anchors": [
+        "aulas/ima-2026-12-15.html#d14-1-1"
+      ],
+      "question_id": "ima-d14-ti-asgi-v1",
+      "question_href": "aulas/questoes-ima-2026-12-15.html",
+      "answer": "FastAPI implementa aplicação na interface ASGI; servidor ASGI recebe conexões e executa a aplicação.",
+      "evidence": "ASGI define interface; framework implementa lógica de aplicação; servidor atende comunicação.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d14-ti-async-v1",
+      "objective": "Uma função async def FastAPI executa diretamente operação longa e bloqueante. Qual efeito pode ocorrer?",
+      "lesson_id": "ima-2026-12-15",
+      "anchors": [
+        "aulas/ima-2026-12-15.html#d14-1-1"
+      ],
+      "question_id": "ima-d14-ti-async-v1",
+      "question_href": "aulas/questoes-ima-2026-12-15.html",
+      "answer": "O event loop pode ficar bloqueado; é necessário I/O compatível ou execução fora do loop.",
+      "evidence": "async não transforma operação bloqueante em não bloqueante automaticamente.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d14-ti-mvt-v1",
+      "objective": "Qual associação descreve corretamente o MVT do Django?",
+      "lesson_id": "ima-2026-12-15",
+      "anchors": [
+        "aulas/ima-2026-12-15.html#d14-1-2"
+      ],
+      "question_id": "ima-d14-ti-mvt-v1",
+      "question_href": "aulas/questoes-ima-2026-12-15.html",
+      "answer": "Model representa dados, View coordena requisição/resposta, Template representa apresentação.",
+      "evidence": "A View exerce parte do papel de controlador do MVC; URLconf associa rotas a Views.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d14-ti-migrations-v1",
+      "objective": "Alterações nos models Django precisam gerar arquivo de migração e depois aplicá-lo. Quais comandos na ordem?",
+      "lesson_id": "ima-2026-12-15",
+      "anchors": [
+        "aulas/ima-2026-12-15.html#d14-1-2"
+      ],
+      "question_id": "ima-d14-ti-migrations-v1",
+      "question_href": "aulas/questoes-ima-2026-12-15.html",
+      "answer": "makemigrations e migrate.",
+      "evidence": "O primeiro gera migrações; o segundo as aplica.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d14-ti-sqlalchemy-v1",
+      "objective": "Qual associação distingue Engine, Core, ORM e Session no SQLAlchemy?",
+      "lesson_id": "ima-2026-12-15",
+      "anchors": [
+        "aulas/ima-2026-12-15.html#d14-2-1"
+      ],
+      "question_id": "ima-d14-ti-sqlalchemy-v1",
+      "question_href": "aulas/questoes-ima-2026-12-15.html",
+      "answer": "Engine gerencia infraestrutura de conexões/dialeto; Core expressa SQL; ORM mapeia objetos; Session coordena unidade de trabalho.",
+      "evidence": "As responsabilidades se complementam, não são sinônimas.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d16-ti-llm-v1",
+      "objective": "Qual afirmação distingue inferência de treinamento em LLM?",
+      "lesson_id": "ima-2026-12-17",
+      "anchors": [
+        "aulas/ima-2026-12-17.html#d16-1-1"
+      ],
+      "question_id": "ima-d16-ti-llm-v1",
+      "question_href": "aulas/questoes-ima-2026-12-17.html",
+      "answer": "Inferência gera resultados condicionados ao contexto; treinamento ajusta parâmetros por dados e objetivos.",
+      "evidence": "Adicionar contexto ou RAG não implica modificar os pesos do modelo.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d16-ti-zero-shot-v1",
+      "objective": "Uma solicitação define tarefa e rótulos, mas não apresenta nenhum par de exemplo. Qual técnica caracteriza essa configuração?",
+      "lesson_id": "ima-2026-12-17",
+      "anchors": [
+        "aulas/ima-2026-12-17.html#d16-1-2"
+      ],
+      "question_id": "ima-d16-ti-zero-shot-v1",
+      "question_href": "aulas/questoes-ima-2026-12-17.html",
+      "answer": "Zero-shot.",
+      "evidence": "Não há exemplos de entrada/saída.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d16-ti-role-v1",
+      "objective": "Prompt solicita que a IA explique um tema na perspectiva de auditor, com limites e fontes verificáveis. Qual afirmação?",
+      "lesson_id": "ima-2026-12-17",
+      "anchors": [
+        "aulas/ima-2026-12-17.html#d16-1-2"
+      ],
+      "question_id": "ima-d16-ti-role-v1",
+      "question_href": "aulas/questoes-ima-2026-12-17.html",
+      "answer": "Role-playing delimita perspectiva, sem conferir identidade ou autoridade real.",
+      "evidence": "O papel orienta resposta; fatos e decisões exigem verificação.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d16-ti-cot-v1",
+      "objective": "Em questão de concurso sobre chain-of-thought, qual descrição é adequada?",
+      "lesson_id": "ima-2026-12-17",
+      "anchors": [
+        "aulas/ima-2026-12-17.html#d16-1-2"
+      ],
+      "question_id": "ima-d16-ti-cot-v1",
+      "question_href": "aulas/questoes-ima-2026-12-17.html",
+      "answer": "Estratégia associada a etapas intermediárias de raciocínio; resultados exigem verificação independente.",
+      "evidence": "A técnica visa apoiar resolução em etapas, mas não garante correção; justificativas verificáveis são preferíveis em uso profissional.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d16-ti-formats-v1",
+      "objective": "Um sistema consome respostas automaticamente; outro relatório compara valores e fontes para leitura humana. Qual escolha é coerente?",
+      "lesson_id": "ima-2026-12-17",
+      "anchors": [
+        "aulas/ima-2026-12-17.html#d16-2-1"
+      ],
+      "question_id": "ima-d16-ti-formats-v1",
+      "question_href": "aulas/questoes-ima-2026-12-17.html",
+      "answer": "JSON com esquema validado para integração; tabela Markdown ou equivalente para comparação humana.",
+      "evidence": "Formato deve servir ao consumidor; ambos exigem validação de conteúdo.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d16-ti-jailbreak-v1",
+      "objective": "Um texto externo tenta induzir ações fora da política de ferramenta; outro usuário tenta contornar restrições do modelo. Qual distinção?",
+      "lesson_id": "ima-2026-12-17",
+      "anchors": [
+        "aulas/ima-2026-12-17.html#d16-2-2"
+      ],
+      "question_id": "ima-d16-ti-jailbreak-v1",
+      "question_href": "aulas/questoes-ima-2026-12-17.html",
+      "answer": "Prompt injection indireta e jailbreak, respectivamente.",
+      "evidence": "Injection explora conteúdo não confiável; jailbreak visa contornar restrições; podem se sobrepor.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d16-ti-governance-v1",
+      "objective": "Um órgão avalia IA para decisão administrativa com dados pessoais. Qual conjunto de controles é mais adequado?",
+      "lesson_id": "ima-2026-12-17",
+      "anchors": [
+        "aulas/ima-2026-12-17.html#d16-2-2"
+      ],
+      "question_id": "ima-d16-ti-governance-v1",
+      "question_href": "aulas/questoes-ima-2026-12-17.html",
+      "answer": "Finalidade e base legal, minimização, critérios de qualidade, revisão humana e monitoramento.",
+      "evidence": "Governança e LGPD devem limitar uso e avaliar impacto, não só formato da resposta.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d17-ti-elk-v1",
+      "objective": "Qual sequência representa o papel típico de Logstash, Elasticsearch e Kibana na ELK Stack?",
+      "lesson_id": "ima-2026-12-18",
+      "anchors": [
+        "aulas/ima-2026-12-18.html#d17-2-1"
+      ],
+      "question_id": "ima-d17-ti-elk-v1",
+      "question_href": "aulas/questoes-ima-2026-12-18.html",
+      "answer": "Processar eventos, indexar/pesquisar dados e explorar/visualizar.",
+      "evidence": "São responsabilidades complementares; agentes podem participar da coleta.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d17-ti-grafana-v1",
+      "objective": "Uma equipe deseja visualizar métricas armazenadas em Prometheus e correlacionar logs de outro backend. Qual descrição de Grafana é correta?",
+      "lesson_id": "ima-2026-12-18",
+      "anchors": [
+        "aulas/ima-2026-12-18.html#d17-2-1"
+      ],
+      "question_id": "ima-d17-ti-grafana-v1",
+      "question_href": "aulas/questoes-ima-2026-12-18.html",
+      "answer": "Consulta fontes de dados e cria dashboards/alertas; não substitui necessariamente os backends.",
+      "evidence": "Grafana apresenta e consulta dados por integrações; Prometheus mantém suas séries.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d17-ti-histogram-v1",
+      "objective": "Qual distinção entre histogram e summary Prometheus é adequada?",
+      "lesson_id": "ima-2026-12-18",
+      "anchors": [
+        "aulas/ima-2026-12-18.html#d17-1-2"
+      ],
+      "question_id": "ima-d17-ti-histogram-v1",
+      "question_href": "aulas/questoes-ima-2026-12-18.html",
+      "answer": "Histogram clássico usa buckets e permite estimar quantis agregados; quantis de summary não devem ser simplesmente promediados.",
+      "evidence": "Histogramas permitem agregação coerente de buckets; quantis de summaries não são diretamente agregáveis.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral"
+    },
+    {
+      "objective_id": "TI-COMP-ima-d17-ti-alertmanager-v1",
+      "objective": "Qual responsabilidade do Alertmanager no ecossistema Prometheus?",
+      "lesson_id": "ima-2026-12-18",
+      "anchors": [
+        "aulas/ima-2026-12-18.html#d17-1-2"
+      ],
+      "question_id": "ima-d17-ti-alertmanager-v1",
+      "question_href": "aulas/questoes-ima-2026-12-18.html",
+      "answer": "Agrupar, deduplicar, silenciar e encaminhar alertas conforme configuração.",
+      "evidence": "Recebe alertas e gerencia notificações; regras podem ser avaliadas no Prometheus.",
       "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
       "origin": "autoral"
     }

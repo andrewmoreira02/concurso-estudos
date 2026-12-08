@@ -204,6 +204,126 @@
         "c": "Alteração sem fundamento."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d12-ti-nosql-model-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d12-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um sistema precisa consultar cadeias de relações entre entidades, outro registra documentos com campos variáveis, outro exige acesso por chave. Quais modelos são candidatos mais naturais?",
+      "options": {
+        "a": "Documental, grafo e wide-column.",
+        "b": "Chave-valor, grafo e documental.",
+        "c": "Wide-column, relacional obrigatório e grafo.",
+        "d": "Todos são necessariamente Redis.",
+        "e": "Grafo, documental e chave-valor."
+      },
+      "correct": "e",
+      "explanation": "Grafos favorecem travessias; documentos agrupam atributos; chave-valor atende busca direta.",
+      "distractors": {
+        "a": "Inverte os dois primeiros usos.",
+        "b": "Não prioriza travessias no primeiro cenário.",
+        "c": "O segundo não exige relacional e o terceiro é acesso por chave.",
+        "d": "Os modelos têm implementações e requisitos distintos."
+      }
+    },
+    {
+      "id": "ima-d12-ti-redis-types-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d12-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual sequência de estruturas Redis atende fila ordenada, membros sem duplicação e classificação por pontuação?",
+      "options": {
+        "a": "List, set, sorted set.",
+        "b": "Hash, string, list.",
+        "c": "Sorted set, list, set.",
+        "d": "String, hash, list.",
+        "e": "Set, sorted set, hash."
+      },
+      "correct": "a",
+      "explanation": "List preserva sequência, set unicidade e sorted set associa score.",
+      "distractors": {
+        "b": "Não correspondem às necessidades.",
+        "c": "Set não ordena por score.",
+        "d": "Não oferecem diretamente os três contratos.",
+        "e": "O primeiro não preserva fila."
+      }
+    },
+    {
+      "id": "ima-d12-ti-redis-expiration-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d12-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma chave ainda não atingiu TTL, mas o servidor está sob limite de memória com política de remoção. Qual distinção é correta?",
+      "options": {
+        "a": "TTL impede toda remoção antes do prazo.",
+        "b": "Eviction pode remover chaves conforme política; expiração é determinada pelo TTL.",
+        "c": "AOF garante retenção de toda chave no cache.",
+        "d": "RDB é algoritmo de expiração.",
+        "e": "TTL e eviction são obrigatoriamente sinônimos."
+      },
+      "correct": "b",
+      "explanation": "São mecanismos distintos; a política depende da configuração.",
+      "distractors": {
+        "a": "Eviction pode atuar antes.",
+        "c": "Persistência não elimina eviction.",
+        "d": "RDB cria snapshots.",
+        "e": "Têm causas e políticas distintas."
+      }
+    },
+    {
+      "id": "ima-d12-ti-mongo-index-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d12-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Consulta filtra municipio por igualdade e ordena data decrescente. Qual índice composto é candidato adequado no MongoDB?",
+      "options": {
+        "a": "{status:1}.",
+        "b": "{nome:1}.",
+        "c": "{municipio:1,data:-1}.",
+        "d": "{data:1} garante sempre o plano ótimo.",
+        "e": "Não existem índices compostos em MongoDB."
+      },
+      "correct": "c",
+      "explanation": "A ordem das chaves combina igualdade no prefixo e ordenação por data.",
+      "distractors": {
+        "a": "Não corresponde ao filtro nem à ordenação.",
+        "b": "Nome não participa da consulta.",
+        "d": "Não garante filtragem eficiente por município.",
+        "e": "Existem."
+      }
+    },
+    {
+      "id": "ima-d12-ti-mongo-atomic-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d12-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma atualização modifica dois campos de um documento; outra operação deve modificar dois documentos de forma indivisível. Qual afirmação?",
+      "options": {
+        "a": "MongoDB não oferece atomicidade.",
+        "b": "Toda sequência de operações é automaticamente uma transação.",
+        "c": "Índice garante atomicidade multidocumento.",
+        "d": "Atualização de documento é atômica; operação entre documentos pode exigir transação.",
+        "e": "BSON impede transações."
+      },
+      "correct": "d",
+      "explanation": "Atomicidade de um documento não implica atomicidade de conjunto de documentos.",
+      "distractors": {
+        "a": "Operações individuais têm garantias.",
+        "b": "Não é.",
+        "c": "Índice trata acesso/restrições.",
+        "e": "É formato de representação."
+      }
     }
   ]
 }

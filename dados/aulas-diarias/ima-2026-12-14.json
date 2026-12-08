@@ -85,6 +85,13 @@
               "paragraphs": [
                 "Beans podem ser registrados por estereótipos como @Component, @Service e @Repository ou por métodos @Bean. A injeção por construtor permite substituir colaboradores em testes. @RequestBody lê o corpo; @PathVariable lê parte da rota."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Configuração Spring Boot e MVC",
+              "paragraphs": [
+                "@SpringBootApplication combina configuração, component scan e autoconfiguração; autoconfiguração é condicional a classpath e configuração, não substitui decisão de arquitetura. @RestController combina controlador e resposta serializada; @RequestBody vincula corpo, @PathVariable segmento de rota e @RequestParam parâmetro da requisição. Bean singleton é escopo, não garantia de thread safety."
+              ]
             }
           ]
         },
@@ -285,6 +292,13 @@
               "paragraphs": [
                 "Maven test executa a fase de testes e as anteriores do ciclo padrão; verify executa etapas adicionais configuradas. Gradle test executa uma tarefa e suas dependências. JUnit verifica resultados; Mockito verifica interações pertinentes ao contrato."
               ]
+            },
+            {
+              "type": "concept",
+              "title": "Build e testes: tarefas, fases e asserções",
+              "paragraphs": [
+                "Maven usa pom.xml e fases de ciclo de vida; Gradle usa tarefas e dependências configuradas em DSL. ./gradlew test solicita a tarefa de testes; ./gradlew build solicita build conforme grafo do projeto. JUnit fornece @Test, assertEquals e assertThrows. Mockito simula colaboradores com when/thenReturn e verifica interações com verify. Mock não substitui teste de integração."
+              ]
             }
           ]
         }
@@ -331,7 +345,7 @@
   ],
   "questions": [
     {
-      "label": "Questionário diário — 8 questões autorais",
+      "label": "Questionário diário — 13 itens",
       "href": "questoes-ima-2026-12-14.html"
     }
   ]

@@ -157,6 +157,126 @@
         "c": "Produção não é ambiente de teste."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d14-ti-asgi-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d14-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual relação entre FastAPI, ASGI e servidor de aplicação é correta?",
+      "options": {
+        "a": "ASGI é ORM relacional.",
+        "b": "FastAPI é banco de dados.",
+        "c": "Pydantic substitui servidor ASGI.",
+        "d": "FastAPI implementa aplicação na interface ASGI; servidor ASGI recebe conexões e executa a aplicação.",
+        "e": "ASGI é sinônimo de HTTP/3."
+      },
+      "correct": "d",
+      "explanation": "ASGI define interface; framework implementa lógica de aplicação; servidor atende comunicação.",
+      "distractors": {
+        "a": "É interface de aplicação/servidor.",
+        "b": "É framework web.",
+        "c": "Valida dados e modelos.",
+        "e": "Não é versão HTTP."
+      }
+    },
+    {
+      "id": "ima-d14-ti-async-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d14-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma função async def FastAPI executa diretamente operação longa e bloqueante. Qual efeito pode ocorrer?",
+      "options": {
+        "a": "async garante paralelismo de CPU automático.",
+        "b": "await elimina qualquer latência externa.",
+        "c": "ASGI impede todo bloqueio por design.",
+        "d": "A validação Pydantic torna qualquer chamada assíncrona.",
+        "e": "O event loop pode ficar bloqueado; é necessário I/O compatível ou execução fora do loop."
+      },
+      "correct": "e",
+      "explanation": "async não transforma operação bloqueante em não bloqueante automaticamente.",
+      "distractors": {
+        "a": "Não garante.",
+        "b": "A espera ainda existe.",
+        "c": "Código bloqueante pode prejudicar execução.",
+        "d": "Validação não altera natureza de I/O."
+      }
+    },
+    {
+      "id": "ima-d14-ti-mvt-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d14-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação descreve corretamente o MVT do Django?",
+      "options": {
+        "a": "Model representa dados, View coordena requisição/resposta, Template representa apresentação.",
+        "b": "Template acessa exclusivamente banco e Model renderiza HTML.",
+        "c": "URLconf é camada de persistência.",
+        "d": "View é sinônimo obrigatório de tabela SQL.",
+        "e": "MVT elimina a necessidade de autorização."
+      },
+      "correct": "a",
+      "explanation": "A View exerce parte do papel de controlador do MVC; URLconf associa rotas a Views.",
+      "distractors": {
+        "b": "Inverte responsabilidades.",
+        "c": "Mapeia URLs.",
+        "d": "Coordena requisição e resposta.",
+        "e": "Não elimina segurança."
+      }
+    },
+    {
+      "id": "ima-d14-ti-migrations-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d14-1-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Alterações nos models Django precisam gerar arquivo de migração e depois aplicá-lo. Quais comandos na ordem?",
+      "options": {
+        "a": "migrate e makemigrations.",
+        "b": "makemigrations e migrate.",
+        "c": "runserver e shell.",
+        "d": "collectstatic e createsuperuser.",
+        "e": "pytest e pip install."
+      },
+      "correct": "b",
+      "explanation": "O primeiro gera migrações; o segundo as aplica.",
+      "distractors": {
+        "a": "Ordem invertida.",
+        "c": "Não executam esse ciclo.",
+        "d": "Tratam arquivos estáticos e conta administrativa.",
+        "e": "Teste e instalação não geram/aplicam migrações Django."
+      }
+    },
+    {
+      "id": "ima-d14-ti-sqlalchemy-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d14-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual associação distingue Engine, Core, ORM e Session no SQLAlchemy?",
+      "options": {
+        "a": "Session é banco físico de dados.",
+        "b": "Core é apenas servidor web.",
+        "c": "Engine gerencia infraestrutura de conexões/dialeto; Core expressa SQL; ORM mapeia objetos; Session coordena unidade de trabalho.",
+        "d": "ORM elimina transações.",
+        "e": "Engine substitui todos os modelos de domínio."
+      },
+      "correct": "c",
+      "explanation": "As responsabilidades se complementam, não são sinônimas.",
+      "distractors": {
+        "a": "É objeto de unidade de trabalho.",
+        "b": "É camada de expressões e SQL.",
+        "d": "Persistência precisa de transações.",
+        "e": "Gerencia infraestrutura de conexão."
+      }
     }
   ]
 }

@@ -157,6 +157,126 @@
         "c": "Exibe dependências."
       },
       "kind": "autoral"
+    },
+    {
+      "id": "ima-d13-ti-boot-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d13-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual afirmação sobre Spring Boot é correta?",
+      "options": {
+        "a": "Boot é implementação obrigatória da JPA.",
+        "b": "Todo bean singleton é thread-safe.",
+        "c": "Boot 3 funciona com Java 11 sem restrição.",
+        "d": "Autoconfiguração condicional, starters e convenções reduzem configuração explícita.",
+        "e": "Boot dispensa testes e configuração de segurança."
+      },
+      "correct": "d",
+      "explanation": "Boot integra recursos Spring conforme dependências e configuração, sem substituir MVC ou ORM.",
+      "distractors": {
+        "a": "Hibernate é uma implementação; Boot não é ORM.",
+        "b": "Escopo não garante segurança concorrente.",
+        "c": "Requer Java 17 ou superior.",
+        "e": "Não elimina essas responsabilidades."
+      }
+    },
+    {
+      "id": "ima-d13-ti-mvc-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d13-1-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma rota /vistorias/{id} recebe também JSON de atualização. Quais anotações vinculam segmento de rota e corpo, respectivamente?",
+      "options": {
+        "a": "@RequestBody e @PathVariable.",
+        "b": "@Entity e @Id.",
+        "c": "@Test e @Mock.",
+        "d": "@Transactional e @Service.",
+        "e": "@PathVariable e @RequestBody."
+      },
+      "correct": "e",
+      "explanation": "PathVariable extrai valor da rota; RequestBody desserializa corpo conforme conversores.",
+      "distractors": {
+        "a": "Ordem invertida.",
+        "b": "Mapeamento de persistência.",
+        "c": "Recursos de teste.",
+        "d": "Transação e componente de serviço."
+      }
+    },
+    {
+      "id": "ima-d13-ti-gradle-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d13-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Qual comparação entre Maven e Gradle é correta?",
+      "options": {
+        "a": "Maven usa pom.xml e fases; Gradle organiza tarefas e dependências em DSL.",
+        "b": "Gradle é ORM e Maven servidor HTTP.",
+        "c": "Maven só executa testes e não empacota.",
+        "d": "Gradle não permite execução por wrapper.",
+        "e": "Gradle exige XML pom.xml como configuração principal."
+      },
+      "correct": "a",
+      "explanation": "Ambos automatizam build, dependências e testes, com modelos diferentes.",
+      "distractors": {
+        "b": "São ferramentas de build.",
+        "c": "Tem fases como package.",
+        "d": "Gradle Wrapper existe.",
+        "e": "Usa DSL Groovy/Kotlin em projetos típicos."
+      }
+    },
+    {
+      "id": "ima-d13-ti-junit-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d13-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um método deve lançar IllegalArgumentException para valor negativo. Qual recurso JUnit 5 testa diretamente essa expectativa?",
+      "options": {
+        "a": "Mockito.verify(metodo(-1)).",
+        "b": "assertThrows(IllegalArgumentException.class, () -> metodo(-1)).",
+        "c": "assertEquals(null, metodo(-1)).",
+        "d": "mvn package substitui a asserção.",
+        "e": "@Entity."
+      },
+      "correct": "b",
+      "explanation": "assertThrows verifica que a execução lança exceção compatível.",
+      "distractors": {
+        "a": "verify verifica interação em mock, não essa expectativa.",
+        "c": "Uma exceção interrompe a chamada.",
+        "d": "Build não expressa comportamento esperado.",
+        "e": "Anotação ORM."
+      }
+    },
+    {
+      "id": "ima-d13-ti-mock-v1",
+      "kind": "autoral",
+      "section_ids": [
+        "d13-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Um serviço deve chamar repositório uma vez; o teste também precisa fornecer retorno simulado. Qual associação Mockito?",
+      "options": {
+        "a": "assertThrows configura retorno de mock.",
+        "b": "@Transactional substitui mock.",
+        "c": "when(...).thenReturn(...) para stub; verify(...) para interação.",
+        "d": "verify sempre executa banco real.",
+        "e": "JUnit e Mockito são a mesma biblioteca."
+      },
+      "correct": "c",
+      "explanation": "Stub configura comportamento; verify inspeciona chamada ao mock.",
+      "distractors": {
+        "a": "É asserção de exceção.",
+        "b": "Controla transação.",
+        "d": "Pode verificar objeto simulado.",
+        "e": "São ferramentas complementares."
+      }
     }
   ]
 }

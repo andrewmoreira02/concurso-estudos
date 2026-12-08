@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:10:00Z",
+  "updated_at": "2026-12-08T02:10:30Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7014,7 +7014,7 @@
       "issue": 7,
       "source_branch_commit": "d5eecff3bd82ed17e474d1577e47077b98a23d13",
       "matrix_path": "dados/rastreabilidade-ti-complementos.json",
-      "new_questions": 83,
+      "new_questions": 109,
       "lessons": [
         {
           "id": "ima-2027-01-06",
@@ -7075,12 +7075,43 @@
           "old": 8,
           "new": 14,
           "added": 6
+        },
+        {
+          "id": "ima-2026-12-12",
+          "old": 9,
+          "new": 14,
+          "added": 5
+        },
+        {
+          "id": "ima-2026-12-14",
+          "old": 8,
+          "new": 13,
+          "added": 5
+        },
+        {
+          "id": "ima-2026-12-15",
+          "old": 8,
+          "new": 13,
+          "added": 5
+        },
+        {
+          "id": "ima-2026-12-17",
+          "old": 8,
+          "new": 15,
+          "added": 7
+        },
+        {
+          "id": "ima-2026-12-18",
+          "old": 9,
+          "new": 13,
+          "added": 4
         }
       ],
       "status": "integracao_editorial_aguardando_ci_e_aceite_semantico",
       "source_branch_commits": [
         "d5eecff3bd82ed17e474d1577e47077b98a23d13",
-        "2bdd13d68b5cf9406c576f13d3dfc3e3d7b5af42"
+        "2bdd13d68b5cf9406c576f13d3dfc3e3d7b5af42",
+        "ab4346082ab1027206ea5dffc7048e61585856c7"
       ]
     }
   },
@@ -7577,12 +7608,6 @@
       },
       "ima-2027-01-20": {
         "execution_id": "audit-20261207-2310-9c72f4a1",
-        "reserved_at": "2026-12-08T02:10:00Z",
-        "expires_at": "2026-12-08T04:10:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-ti-20261207-2258-c8e45a",
         "reserved_at": "2026-12-08T02:10:00Z",
         "expires_at": "2026-12-08T04:10:00Z",
         "status": "reserved"
