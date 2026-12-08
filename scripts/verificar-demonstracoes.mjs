@@ -11,8 +11,8 @@ const url = pathToFileURL(resolve('aulas/ima-2026-11-24.html')).href;
 try {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'no-preference' });
   await pagina.goto(url);
-  assert.equal(await pagina.locator('[data-ce-demo]').count(), 8);
-  assert.equal(await pagina.locator('[data-ce-debugger]').count(), 8);
+  assert.equal(await pagina.locator('[data-ce-demo]').count(), 15);
+  assert.equal(await pagina.locator('[data-ce-debugger]').count(), 15);
   await pagina.locator('.ce-debug-code-line.ce-debug-active').first().waitFor();
   assert.equal(await pagina.locator('[data-ce-debugger]').first().locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '16');
   const demonstracao = pagina.locator('[data-ce-demo]').first();

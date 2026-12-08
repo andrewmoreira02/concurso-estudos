@@ -944,6 +944,102 @@
                 }
               ],
               "integrate_code": true
+            },
+            {
+              "type": "code",
+              "code": "baldes = [[], [], []]\nfor chave in [2, 5, 8]:\n    indice = chave % len(baldes)\n    baldes[indice].append(chave)\nprint(baldes)\nalvo = 5\nindice = alvo % len(baldes)\nprint(alvo in baldes[indice])"
+            },
+            {
+              "type": "demo",
+              "title": "Colisões de hash: encadeamento em baldes",
+              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "steps": [
+                {
+                  "line": 1,
+                  "title": "Inicializar baldes",
+                  "state": "baldes = [[], [], []]",
+                  "explanation": "Cada índice representa uma posição da tabela."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar chave",
+                  "state": "chave = 2",
+                  "explanation": "A primeira chave será distribuída."
+                },
+                {
+                  "line": 3,
+                  "title": "Calcular índice",
+                  "state": "2 % 3 = 2",
+                  "explanation": "O resto da divisão define o balde."
+                },
+                {
+                  "line": 4,
+                  "title": "Inserir",
+                  "state": "baldes = [[], [], [2]]",
+                  "explanation": "O balde contém a primeira chave."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar chave",
+                  "state": "chave = 5",
+                  "explanation": "Uma chave distinta pode gerar o mesmo índice."
+                },
+                {
+                  "line": 3,
+                  "title": "Calcular índice",
+                  "state": "5 % 3 = 2",
+                  "explanation": "Colisão: 2 e 5 têm o mesmo índice."
+                },
+                {
+                  "line": 4,
+                  "title": "Encadear",
+                  "state": "baldes = [[], [], [2, 5]]",
+                  "explanation": "O encadeamento preserva ambas."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar chave",
+                  "state": "chave = 8",
+                  "explanation": "Terceira chave."
+                },
+                {
+                  "line": 3,
+                  "title": "Calcular índice",
+                  "state": "8 % 3 = 2",
+                  "explanation": "Ocorre outra colisão."
+                },
+                {
+                  "line": 4,
+                  "title": "Encadear",
+                  "state": "baldes = [[], [], [2, 5, 8]]",
+                  "explanation": "O balde guarda as três chaves."
+                },
+                {
+                  "line": 5,
+                  "title": "Imprimir tabela",
+                  "state": "saída: [[], [], [2, 5, 8]]",
+                  "explanation": "Modelo simplificado de tabela hash, não a implementação interna de dict."
+                },
+                {
+                  "line": 6,
+                  "title": "Definir alvo",
+                  "state": "alvo = 5",
+                  "explanation": "Será consultada a chave 5."
+                },
+                {
+                  "line": 7,
+                  "title": "Selecionar balde",
+                  "state": "indice = 5 % 3 = 2",
+                  "explanation": "O hash escolhe onde procurar, não garante igualdade."
+                },
+                {
+                  "line": 8,
+                  "title": "Comparar e imprimir",
+                  "state": "2 != 5; 5 == 5\nsaída: True",
+                  "explanation": "A busca no balde encontra a chave. Muitas colisões degradam o desempenho."
+                }
+              ],
+              "integrate_code": true
             }
           ],
           "legacy_source": {
@@ -1465,6 +1561,90 @@
               "explanation": [
                 "Linha tracejada com triângulo vazio apontando para a interface. Generalização tem linha contínua."
               ]
+            },
+            {
+              "type": "code",
+              "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() { return super.total() - 2; }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}"
+            },
+            {
+              "type": "demo",
+              "title": "Java: encapsulamento, herança e composição",
+              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "steps": [
+                {
+                  "line": 15,
+                  "title": "Criar pedido especial",
+                  "state": "pedido: tipo declarado Pedido\ntipo real: PedidoEspecial",
+                  "explanation": "O subtipo herda operações de Pedido."
+                },
+                {
+                  "line": 3,
+                  "title": "Criar parte",
+                  "state": "item: novo Item\npreco = 10",
+                  "explanation": "Pedido cria uma parte própria e mantém referência privada final. O modelo expressa composição; final por si só não prova ciclo de vida UML."
+                },
+                {
+                  "line": 4,
+                  "title": "Inicializar estado",
+                  "state": "quantidade = 0",
+                  "explanation": "O campo privado impede alteração direta por consumidores externos."
+                },
+                {
+                  "line": 16,
+                  "title": "Solicitar adição",
+                  "state": "valor = 3",
+                  "explanation": "O consumidor chama uma operação controlada."
+                },
+                {
+                  "line": 6,
+                  "title": "Validar e alterar",
+                  "state": "3 > 0 → verdadeiro\nquantidade = 3",
+                  "explanation": "O método preserva a quantidade não negativa."
+                },
+                {
+                  "line": 17,
+                  "title": "Tentar valor inválido",
+                  "state": "valor = -1\nquantidade = 3",
+                  "explanation": "A entrada inválida não muda o estado."
+                },
+                {
+                  "line": 6,
+                  "title": "Rejeitar alteração",
+                  "state": "-1 > 0 → falso\nquantidade = 3",
+                  "explanation": "Encapsulamento protege a invariante, não apenas a visibilidade."
+                },
+                {
+                  "line": 18,
+                  "title": "Invocar total",
+                  "state": "tipo real: PedidoEspecial",
+                  "explanation": "O método sobrescrito é selecionado dinamicamente."
+                },
+                {
+                  "line": 12,
+                  "title": "Calcular total especial",
+                  "state": "super.total() - 2",
+                  "explanation": "O subtipo reaproveita a operação do tipo-base."
+                },
+                {
+                  "line": 8,
+                  "title": "Calcular total base",
+                  "state": "quantidade = 3\nitem.preco = 10\nretorno = 30",
+                  "explanation": "A operação usa a parte composta."
+                },
+                {
+                  "line": 12,
+                  "title": "Aplicar desconto",
+                  "state": "retorno = 28",
+                  "explanation": "O contrato exemplificado permite desconto no total."
+                },
+                {
+                  "line": 18,
+                  "title": "Imprimir",
+                  "state": "saída: 28",
+                  "explanation": "Estado final: quantidade 3; valor inválido ignorado."
+                }
+              ],
+              "integrate_code": true
             }
           ],
           "legacy_source": {
@@ -1767,6 +1947,402 @@
                   "text": "Orientar dependências para abstrações. Injeção de dependência é uma técnica de fornecer colaboradores, não sinônimo de DIP."
                 }
               ]
+            },
+            {
+              "type": "code",
+              "code": "def calcular_e_formatar(preco, quantidade):\n    return f'Total: {preco * quantidade}'\nprint(calcular_e_formatar(10, 3))\n\ndef calcular_total(preco, quantidade):\n    return preco * quantidade\ndef formatar_total(total):\n    return f'Total: {total}'\ntotal = calcular_total(10, 3)\nprint(formatar_total(total))"
+            },
+            {
+              "type": "demo",
+              "title": "SRP: separar cálculo e apresentação",
+              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "steps": [
+                {
+                  "line": 3,
+                  "title": "Antes: chamar operação dupla",
+                  "state": "preco = 10 | quantidade = 3",
+                  "explanation": "A função mistura cálculo e apresentação."
+                },
+                {
+                  "line": 2,
+                  "title": "Calcular e formatar",
+                  "state": "retorno = 'Total: 30'",
+                  "explanation": "Alterar regra comercial ou formato exige revisar a mesma função."
+                },
+                {
+                  "line": 3,
+                  "title": "Imprimir antes",
+                  "state": "saída: Total: 30",
+                  "explanation": "A saída funciona, apesar do acoplamento."
+                },
+                {
+                  "line": 9,
+                  "title": "Depois: chamar cálculo",
+                  "state": "preco = 10 | quantidade = 3",
+                  "explanation": "A regra comercial tem responsabilidade própria."
+                },
+                {
+                  "line": 6,
+                  "title": "Retornar cálculo",
+                  "state": "retorno = 30",
+                  "explanation": "A função retorna número, sem impor formato."
+                },
+                {
+                  "line": 9,
+                  "title": "Guardar resultado",
+                  "state": "total = 30",
+                  "explanation": "O cálculo pode ser reutilizado."
+                },
+                {
+                  "line": 10,
+                  "title": "Chamar apresentação",
+                  "state": "total = 30",
+                  "explanation": "A mudança no formato fica isolada."
+                },
+                {
+                  "line": 8,
+                  "title": "Formatar",
+                  "state": "retorno = 'Total: 30'",
+                  "explanation": "A apresentação não recalcula a regra."
+                },
+                {
+                  "line": 10,
+                  "title": "Imprimir depois",
+                  "state": "saída: Total: 30",
+                  "explanation": "Mesmo resultado; duas responsabilidades separadas."
+                }
+              ],
+              "integrate_code": true
+            },
+            {
+              "type": "code",
+              "code": "def frete_antes(tipo, valor):\n    if tipo == 'normal': return valor + 5\n    if tipo == 'expresso': return valor + 10\n    raise ValueError('tipo desconhecido')\nprint(frete_antes('normal', 20))\n\ndef frete(valor, estrategia):\n    return estrategia(valor)\ndef normal(valor): return valor + 5\ndef retirada(valor): return valor\nprint(frete(20, normal))\nprint(frete(20, retirada))"
+            },
+            {
+              "type": "demo",
+              "title": "OCP: extensão por estratégia",
+              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "steps": [
+                {
+                  "line": 5,
+                  "title": "Antes: chamar regra central",
+                  "state": "tipo = 'normal' | valor = 20",
+                  "explanation": "O núcleo conhece cada tipo de frete."
+                },
+                {
+                  "line": 2,
+                  "title": "Selecionar condição",
+                  "state": "tipo == 'normal' → verdadeiro\nretorno = 25",
+                  "explanation": "Uma modalidade nova exige editar o núcleo."
+                },
+                {
+                  "line": 5,
+                  "title": "Imprimir",
+                  "state": "saída: 25",
+                  "explanation": "Comportamento atual."
+                },
+                {
+                  "line": 11,
+                  "title": "Depois: fornecer estratégia",
+                  "state": "valor = 20\nestrategia = normal",
+                  "explanation": "A função frete não escolhe tipos concretos."
+                },
+                {
+                  "line": 8,
+                  "title": "Delegar",
+                  "state": "estrategia(20)",
+                  "explanation": "O núcleo está fechado para essa modificação."
+                },
+                {
+                  "line": 9,
+                  "title": "Aplicar normal",
+                  "state": "retorno = 25",
+                  "explanation": "A estratégia define o comportamento."
+                },
+                {
+                  "line": 11,
+                  "title": "Imprimir",
+                  "state": "saída: 25",
+                  "explanation": "A regra existente é preservada."
+                },
+                {
+                  "line": 12,
+                  "title": "Adicionar retirada",
+                  "state": "estrategia = retirada",
+                  "explanation": "Nova modalidade é uma função adicional."
+                },
+                {
+                  "line": 8,
+                  "title": "Delegar sem modificar núcleo",
+                  "state": "estrategia(20)",
+                  "explanation": "O código de frete permanece igual."
+                },
+                {
+                  "line": 10,
+                  "title": "Aplicar nova estratégia",
+                  "state": "retorno = 20",
+                  "explanation": "Retirada não cobra acréscimo."
+                },
+                {
+                  "line": 12,
+                  "title": "Imprimir",
+                  "state": "saída: 20",
+                  "explanation": "Extensão sem alterar o núcleo."
+                }
+              ],
+              "integrate_code": true
+            },
+            {
+              "type": "code",
+              "code": "class Conta:\n    def sacar(self, valor): return valor\nclass ContaBloqueada(Conta):\n    def sacar(self, valor): raise ValueError('bloqueada')\ndef usar_conta(conta): return conta.sacar(10)\nprint(usar_conta(Conta()))\ntry:\n    print(usar_conta(ContaBloqueada()))\nexcept ValueError: print('contrato violado')\n\nclass ContaComSaque(Conta):\n    def sacar(self, valor): return valor\nclass ContaSomenteConsulta:\n    def saldo(self): return 100\nprint(usar_conta(ContaComSaque()))\nprint(ContaSomenteConsulta().saldo())"
+            },
+            {
+              "type": "demo",
+              "title": "LSP: preservar o contrato de substituição",
+              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "steps": [
+                {
+                  "line": 6,
+                  "title": "Definir contrato do exemplo",
+                  "state": "sacar(10) deve devolver 10",
+                  "explanation": "Contrato simplificado: saque de valor positivo retorna o valor."
+                },
+                {
+                  "line": 5,
+                  "title": "Consumir conta-base",
+                  "state": "conta = Conta",
+                  "explanation": "O cliente usa a operação prevista."
+                },
+                {
+                  "line": 2,
+                  "title": "Executar saque",
+                  "state": "retorno = 10",
+                  "explanation": "O contrato é cumprido."
+                },
+                {
+                  "line": 6,
+                  "title": "Imprimir",
+                  "state": "saída: 10",
+                  "explanation": "A operação foi bem-sucedida."
+                },
+                {
+                  "line": 8,
+                  "title": "Substituir por subtipo",
+                  "state": "conta = ContaBloqueada",
+                  "explanation": "O cliente não deveria precisar conhecer a classe concreta."
+                },
+                {
+                  "line": 4,
+                  "title": "Executar sobrescrita",
+                  "state": "ValueError('bloqueada')",
+                  "explanation": "O subtipo viola a garantia explícita deste contrato."
+                },
+                {
+                  "line": 9,
+                  "title": "Capturar falha",
+                  "state": "saída: contrato violado",
+                  "explanation": "Compila e herda, mas não é substituível comportamentalmente."
+                },
+                {
+                  "line": 15,
+                  "title": "Depois: usar subtipo compatível",
+                  "state": "conta = ContaComSaque",
+                  "explanation": "O subtipo preserva a operação."
+                },
+                {
+                  "line": 12,
+                  "title": "Cumprir contrato",
+                  "state": "retorno = 10",
+                  "explanation": "O retorno continua válido."
+                },
+                {
+                  "line": 15,
+                  "title": "Imprimir",
+                  "state": "saída: 10",
+                  "explanation": "Substituição funciona."
+                },
+                {
+                  "line": 16,
+                  "title": "Usar conta de consulta separada",
+                  "state": "retorno = 100",
+                  "explanation": "Quem não permite saque tem outro contrato, não herda o contrato de saque."
+                },
+                {
+                  "line": 16,
+                  "title": "Imprimir consulta",
+                  "state": "saída: 100",
+                  "explanation": "Modelagem evita prometer operação indisponível."
+                }
+              ],
+              "integrate_code": true
+            },
+            {
+              "type": "code",
+              "code": "class Multifuncional:\n    def imprimir(self): return 'impresso'\n    def digitalizar(self): raise NotImplementedError()\ndispositivo = Multifuncional()\nprint(dispositivo.imprimir())\ntry: dispositivo.digitalizar()\nexcept NotImplementedError: print('sem scanner')\n\nclass Impressora:\n    def imprimir(self): return 'impresso'\nclass Scanner:\n    def digitalizar(self): return 'digitalizado'\ndef emitir_documento(impressora): return impressora.imprimir()\nprint(emitir_documento(Impressora()))\nprint(Scanner().digitalizar())"
+            },
+            {
+              "type": "demo",
+              "title": "ISP: não impor operações irrelevantes",
+              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "steps": [
+                {
+                  "line": 4,
+                  "title": "Antes: criar dispositivo",
+                  "state": "dispositivo = Multifuncional",
+                  "explanation": "A interface mistura impressão e digitalização."
+                },
+                {
+                  "line": 5,
+                  "title": "Solicitar impressão",
+                  "state": "retorno = 'impresso'",
+                  "explanation": "Esta operação é suportada."
+                },
+                {
+                  "line": 5,
+                  "title": "Imprimir saída",
+                  "state": "saída: impresso",
+                  "explanation": "O consumidor tem acesso a outras operações desnecessárias."
+                },
+                {
+                  "line": 6,
+                  "title": "Solicitar digitalização",
+                  "state": "NotImplementedError",
+                  "explanation": "O dispositivo não possui scanner, embora anuncie a operação."
+                },
+                {
+                  "line": 7,
+                  "title": "Capturar falha",
+                  "state": "saída: sem scanner",
+                  "explanation": "Exemplo de contrato imposto sem necessidade."
+                },
+                {
+                  "line": 14,
+                  "title": "Depois: fornecer impressora",
+                  "state": "impressora = Impressora",
+                  "explanation": "O consumidor de impressão só depende da capacidade que usa."
+                },
+                {
+                  "line": 13,
+                  "title": "Delegar",
+                  "state": "impressora.imprimir()",
+                  "explanation": "A interface de impressão não exige digitalização."
+                },
+                {
+                  "line": 10,
+                  "title": "Imprimir documento",
+                  "state": "retorno = 'impresso'",
+                  "explanation": "A responsabilidade é suficiente."
+                },
+                {
+                  "line": 14,
+                  "title": "Exibir resultado",
+                  "state": "saída: impresso",
+                  "explanation": "Contrato pequeno."
+                },
+                {
+                  "line": 15,
+                  "title": "Usar capacidade separada",
+                  "state": "Scanner().digitalizar()",
+                  "explanation": "Quem precisa digitalizar usa outro contrato."
+                },
+                {
+                  "line": 12,
+                  "title": "Digitalizar",
+                  "state": "retorno = 'digitalizado'",
+                  "explanation": "A implementação suporta a operação."
+                },
+                {
+                  "line": 15,
+                  "title": "Exibir resultado",
+                  "state": "saída: digitalizado",
+                  "explanation": "As capacidades podem ser combinadas quando necessárias."
+                }
+              ],
+              "integrate_code": true
+            },
+            {
+              "type": "code",
+              "code": "class Email:\n    def enviar(self, mensagem): return 'email: ' + mensagem\ndef avisar_antes(mensagem):\n    return Email().enviar(mensagem)\nprint(avisar_antes('feito'))\n\nfrom typing import Protocol\nclass Notificador(Protocol):\n    def enviar(self, mensagem: str) -> str: ...\nclass Mensagem:\n    def enviar(self, mensagem): return 'mensagem: ' + mensagem\ndef avisar(mensagem: str, notificador: Notificador) -> str:\n    return notificador.enviar(mensagem)\nprint(avisar('feito', Email()))\nprint(avisar('feito', Mensagem()))"
+            },
+            {
+              "type": "demo",
+              "title": "DIP: política depende de contrato",
+              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "steps": [
+                {
+                  "line": 5,
+                  "title": "Antes: chamar política",
+                  "state": "mensagem = 'feito'",
+                  "explanation": "A política precisa enviar uma notificação."
+                },
+                {
+                  "line": 4,
+                  "title": "Criar detalhe concreto",
+                  "state": "Email().enviar('feito')",
+                  "explanation": "A política depende diretamente da implementação Email."
+                },
+                {
+                  "line": 2,
+                  "title": "Enviar",
+                  "state": "retorno = 'email: feito'",
+                  "explanation": "Trocar o meio exige mudar avisar_antes."
+                },
+                {
+                  "line": 5,
+                  "title": "Imprimir",
+                  "state": "saída: email: feito",
+                  "explanation": "Resultado antes da inversão."
+                },
+                {
+                  "line": 14,
+                  "title": "Depois: fornecer colaborador",
+                  "state": "notificador = Email()\ncontrato = Notificador",
+                  "explanation": "O Protocol expressa a abstração de envio para tipagem estrutural."
+                },
+                {
+                  "line": 13,
+                  "title": "Delegar ao contrato",
+                  "state": "notificador.enviar('feito')",
+                  "explanation": "A política não instancia um detalhe."
+                },
+                {
+                  "line": 2,
+                  "title": "Enviar por e-mail",
+                  "state": "retorno = 'email: feito'",
+                  "explanation": "Email satisfaz estruturalmente o contrato."
+                },
+                {
+                  "line": 14,
+                  "title": "Imprimir",
+                  "state": "saída: email: feito",
+                  "explanation": "Comportamento preservado."
+                },
+                {
+                  "line": 15,
+                  "title": "Fornecer outra implementação",
+                  "state": "notificador = Mensagem()",
+                  "explanation": "A injeção é a técnica usada para fornecer o colaborador."
+                },
+                {
+                  "line": 13,
+                  "title": "Delegar sem editar política",
+                  "state": "notificador.enviar('feito')",
+                  "explanation": "A política depende da abstração, não do meio concreto."
+                },
+                {
+                  "line": 11,
+                  "title": "Enviar por mensagem",
+                  "state": "retorno = 'mensagem: feito'",
+                  "explanation": "Outra implementação respeita o contrato."
+                },
+                {
+                  "line": 15,
+                  "title": "Imprimir",
+                  "state": "saída: mensagem: feito",
+                  "explanation": "DIP orienta dependências; injeção de dependência apenas fornece o objeto."
+                }
+              ],
+              "integrate_code": true
             }
           ],
           "legacy_source": {

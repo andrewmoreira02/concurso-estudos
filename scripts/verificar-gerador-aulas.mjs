@@ -33,7 +33,7 @@ for (const slug of editorialSlugs()) {
 // Demonstrações: contrato, escape, dependências condicionais e preservação de leitura.
 const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
 const resultadoDemo=renderLesson(aulaComDemo);
-assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,8);
+assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,15);
 assert.equal((resultadoDemo.match(/data-ce-read=/g)||[]).length,6);
 assert.match(resultadoDemo,/assets\/demonstracoes\.js/);
 assert.doesNotMatch(html,/assets\/demonstracoes\.js/);
@@ -49,6 +49,13 @@ import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const expectedOutputs={
+"Colisões de hash: encadeamento em baldes":"[[], [], [2, 5, 8]]\nTrue",
+"Java: encapsulamento, herança e composição":"28",
+"SRP: separar cálculo e apresentação":"Total: 30\nTotal: 30",
+"OCP: extensão por estratégia":"25\n25\n20",
+"LSP: preservar o contrato de substituição":"10\ncontrato violado\n10\n100",
+"ISP: não impor operações irrelevantes":"impresso\nsem scanner\nimpresso\ndigitalizado",
+"DIP: política depende de contrato":"email: feito\nemail: feito\nmensagem: feito",
 "Busca linear: sucesso e ausência":"2\n-1",
 "Busca binária: alvo ausente":"-1",
 "Lista, conjunto e mapa: operações":"[1, 2, 3]\n[1, 2, 3]\n12 12\n{'Ana': 12}",
