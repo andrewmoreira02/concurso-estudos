@@ -122,10 +122,26 @@ function syntaxTokens(source,lang){
  const comment=lang==="python"||lang==="shell"?"#[^\\r\\n]*":lang==="sql"?"--[^\\r\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$)":lang==="json"?"(?!)":"\\/\\/[^\\r\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$)";
  const quotes=lang==="python"?"\\x22\\x22\\x22[\\s\\S]*?(?:\\x22\\x22\\x22|$)|\\x27{3}[\\s\\S]*?(?:\\x27{3}|$)|":lang==="javascript"?"\\x60(?:\\\\[\\s\\S]|[^\\x60\\\\])*\\x60|":"";
  const strings=quotes+(lang==="sql"?"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"":"\"(?:\\\\[\\s\\S]|[^\"\\\\\\r\\n])*\"|'(?:\\\\[\\s\\S]|[^'\\\\\\r\\n])*'");
- const re=new RegExp("(?<comment>"+comment+")|(?<string>"+strings+")|(?<number>\\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d[\\d_]*(?:\\.[\\d_]*)?(?:[eE][+-]?[\\d_]+)?)\\b)|(?<operator>===|!==|==|!=|<=|>=|:=|\\+=|-=|\\*=|\\/=|\\/\\/=|\\*\\*|\\/\\/|&&|\\|\\||\\+\\+|--|=>|::|\\?\\?|\\?\\.|\\?=|->|[=+*/%<>!&|^~?:])|(?<name>[\\p{L}_$][\\p{L}\\p{N}_$]*)","gu");
- const declaredTypes=new Set(Array.from(source.matchAll(/\b(?:class|interface|enum|record|struct)\s+([\p{L}_$][\p{L}\p{N}_$]*)/gu),match=>match[1]));
+ const baseOperators=["==","!=","<=",">=","+=","-=","*=","/=","%=","&=","|=","^=","<<=",">>=","<<",">>","=","+","-","*","/","%","<",">","!","&","|","^","~","?",":"];
+ const extraOperators={
+  python:["//=","**=","@=","//","**",":=","@"],
+  javascript:["===","!==",">>>=",">>>","**=","**","&&=","||=","??=","&&","||","++","--","=>","??","?."],
+  java:[">>>=",">>>","&&","||","++","--","->","::"],
+  c:["&&","||","++","--","->","::"],
+  sql:["<>","||","::","->>","->","!~","~*","!~*"],
+  shell:["&&","||",";;",";&",";;&","++","--","**"],
+  json:[]
+ };
+ const operatorPattern=[...new Set([...baseOperators,...(extraOperators[lang]||[])])].sort((a,b)=>b.length-a.length).map(op=>op.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&")).join("|");
+ const re=new RegExp("(?<comment>"+comment+")|(?<string>"+strings+")|(?<number>\\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d[\\d_]*(?:\\.[\\d_]*)?(?:[eE][+-]?[\\d_]+)?)\\b)|(?<operator>"+operatorPattern+")|(?<name>[\\p{L}_$][\\p{L}\\p{N}_$]*)","gu");
+ const matches=[...source.matchAll(re)];
+ const declaredTypes=new Set();
+ for(let i=1;i<matches.length;i++){
+   const a=matches[i-1],b=matches[i];
+   if(a.groups.name!==undefined&&b.groups.name!==undefined&&/^(?:class|interface|enum|record|struct)$/.test(a[0])&&/^\s+$/.test(source.slice(a.index+a[0].length,b.index)))declaredTypes.add(b[0]);
+ }
   const tokens=[];let last=0;
- for(const m of source.matchAll(re)){
+ for(const m of matches){
   if(m.index>last)tokens.push({kind:"",value:source.slice(last,m.index)});
   let kind=m.groups.comment!==undefined?"comment":m.groups.string!==undefined?"string":m.groups.number!==undefined?"number":m.groups.operator!==undefined?"operator":"variable";
   if(m.groups.name!==undefined){
@@ -135,7 +151,7 @@ function syntaxTokens(source,lang){
    else if(lang==="python"&&pythonTypes.has(name)||lang==="java"&&javaTypes.has(name)||declaredTypes.has(name))kind="type";
    else if(key.has(normalized))kind="keyword";
    else if(lang==="python"&&pythonBuiltins.has(name)&&call)kind="builtin";
-   else if(method)kind="method";
+   else if(method||lang==="java"&&call)kind="method";
    else if(call)kind="function";
    else if(/^[A-Z][A-Z0-9_]{1,}$/.test(name))kind="constant";
   }

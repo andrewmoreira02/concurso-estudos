@@ -53,8 +53,8 @@ try{
     const syntaxProbe=await page.evaluate(()=>{
  const root=document.querySelector('.ce-lesson-page');
  const criar=(linguagem,codigo)=>{const pre=document.createElement('pre');pre.className='ce-code-block';pre.style.cssText='position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden';const code=document.createElement('code');code.dataset.language=linguagem;code.textContent=codigo;pre.append(code);root.append(pre);return {pre,code};};
- const python=criar('python',"def exemplo(valor):\n    if valor is None:\n        return False\n    return True\nlista = list()\nconjunto = set()\nmapa = dict()\nlista.append(1)\nconjunto.add(1)\nCAPACIDADE = 5\nresultado = 2 == 2\nprint('ok', lista, conjunto, mapa) # comentário");
- const java=criar('java',"class Animal {\n    int idade;\n    void falar() {}\n}\nclass Cao extends Animal {}\n");
+ const python=criar('python',"def exemplo(valor):\n    if valor is None:\n        return False\n    return True\nlista = list()\nconjunto = set()\nmapa = dict()\nlista.append(1)\nconjunto.add(1)\nCAPACIDADE = 5\nresultado = 2 == 2\nresultado -= 1\nresultado = -resultado - 2 // 3 ** 2\nprint('ok-a', lista, conjunto, mapa) # comentário");
+ const java=criar('java',"class Animal {\n    int idade;\n    int falar() { return idade > 0 ? idade - 1 : 0; }\n    void limpar() {}\n}\nclass Cao extends Animal {}\n");
  window.CEHighlightLessonCode(root);
  const textos=(code,classe)=>Array.from(code.querySelectorAll('.ce-syntax-'+classe)).map(el=>el.textContent.trim());
  const names=['keyword','type','builtin','function','method','variable','constant','number','string','literal','operator','comment'];
@@ -65,7 +65,7 @@ try{
   activeLine.textContent='linha ativa';
   root.append(activeLine);
   const activeBackground=getComputedStyle(activeLine).backgroundColor;
-  const resultado={python:{keyword:textos(python.code,'keyword'),type:textos(python.code,'type'),builtin:textos(python.code,'builtin'),function:textos(python.code,'function'),method:textos(python.code,'method'),constant:textos(python.code,'constant'),literal:textos(python.code,'literal'),operator:textos(python.code,'operator'),string:textos(python.code,'string'),number:textos(python.code,'number'),comment:textos(python.code,'comment')},java:{type:textos(java.code,'type')},colors,background,activeBackground};
+  const resultado={python:{keyword:textos(python.code,'keyword'),type:textos(python.code,'type'),builtin:textos(python.code,'builtin'),function:textos(python.code,'function'),method:textos(python.code,'method'),constant:textos(python.code,'constant'),literal:textos(python.code,'literal'),operator:textos(python.code,'operator'),string:textos(python.code,'string'),number:textos(python.code,'number'),comment:textos(python.code,'comment')},java:{type:textos(java.code,'type'),method:textos(java.code,'method'),variable:textos(java.code,'variable'),operator:textos(java.code,'operator')},colors,background,activeBackground};
  python.pre.remove();java.pre.remove();activeLine.remove();return resultado;
 });
 assert.ok(syntaxProbe.python.keyword.includes('def')&&syntaxProbe.python.function.includes('exemplo'),'Palavras reservadas e funções devem ter classes próprias.');
@@ -74,8 +74,11 @@ assert.ok(['append','add'].every(x=>syntaxProbe.python.method.includes(x)),'appe
 assert.ok(syntaxProbe.python.builtin.includes('print'),'print deve ser função nativa.');
 assert.ok(syntaxProbe.python.constant.includes('CAPACIDADE'),'Constantes devem ter classe própria.');
 assert.ok(['True','False','None'].every(x=>syntaxProbe.python.literal.includes(x)),'True, False e None devem ser literais.');
-assert.ok(syntaxProbe.python.operator.includes('==')&&syntaxProbe.python.string.includes("'ok'")&&syntaxProbe.python.comment.some(x=>x.includes('comentário')),'Operadores, strings e comentários devem ser destacados.');
+assert.ok(syntaxProbe.python.operator.includes('==')&&syntaxProbe.python.string.includes("'ok-a'")&&syntaxProbe.python.comment.some(x=>x.includes('comentário')),'Operadores, strings e comentários devem ser destacados.');
 assert.ok(['Animal','Cao','int','void'].every(x=>syntaxProbe.java.type.includes(x)),'Tipos declarados e primitivos Java devem ser reconhecidos como tipos.');
+assert.ok(['-','-=','//','**'].every(x=>syntaxProbe.python.operator.includes(x)),'Operadores Python simples e compostos devem receber destaque.');
+assert.ok(['-','?',':','>'].every(x=>syntaxProbe.java.operator.includes(x)),'Operadores Java simples e ternários devem receber destaque.');
+assert.ok(syntaxProbe.java.method.includes('falar')&&syntaxProbe.java.variable.includes('idade'),'Métodos e variáveis Java devem ter destaque distinto.');
 assert.equal(new Set(Object.values(syntaxProbe.colors)).size,Object.keys(syntaxProbe.colors).length,'Cada categoria sintática presente deve ter cor própria.');
 const rgb = value => (value.match(/[0-9]+(?:\.[0-9]+)?/g)||[]).slice(0,3).map(Number);
 const linear = value => { const c=value/255; return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4; };
