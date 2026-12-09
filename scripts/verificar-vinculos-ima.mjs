@@ -41,7 +41,7 @@ const aula01=cfg.adaptive_study.lessons.find(l=>l.id==='ima-2026-11-24');
 assert(aula01,'Aula 01 ausente do catálogo');
 const aula01Dados=json('dados/aulas-diarias/ima-2026-11-24.json');
 const aula01Html=read(aula01.url);
-const quiz01Path=aula01.question_href.replace(/^aulas\\/questoes-/,'dados/questionarios/questoes-').replace(/\\.html$/i,'.json');
+const quiz01Path=aula01.question_href.replace(/^aulas\/questoes-/,'dados/questionarios/questoes-').replace(/\.html$/i,'.json');
 const quiz01=json(quiz01Path);
 const questoes01=new Map(quiz01.questions.map(q=>[q.id,q]));
 const secoes01=new Set(aula01Dados.modules.flatMap(m=>m.sections.map(s=>s.id)));
