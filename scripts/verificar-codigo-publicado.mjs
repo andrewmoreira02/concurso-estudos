@@ -45,6 +45,22 @@ try{
     assert(result.css.endsWith('?v='+lessonAssetVersion('css')), 'CSS publicado ainda não corresponde: '+result.css);
     assert(result.js.endsWith('?v='+lessonAssetVersion('js')), 'JS publicado ainda não corresponde: '+result.js);
     await page.locator('#d24-1-1 [data-ce-debugger] > pre:has(> code)').first().screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
+    // Comparações simples: cabeçalhos uma vez, tabela nativa e sem cartões repetidos.
+    const tables=page.locator('.nl-section table.nl-compare');
+    assert.equal(await tables.count(),4,'Quatro comparações da Aula 01');
+    for(const table of await tables.all()){
+      await table.waitFor({state:'visible',timeout:5000});
+      const info=await table.evaluate(el=>{const rect=el.getBoundingClientRect();const style=getComputedStyle(el);const cards=el.nextElementSibling;
+        return {title:el.caption.textContent,display:style.display,font:parseFloat(style.fontSize),width:rect.width,height:rect.height,overflow:el.scrollWidth-el.clientWidth,viewport:document.documentElement.clientWidth,headers:[...el.tHead.rows[0].cells].map(c=>c.textContent),rows:[...el.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent)),rowHeights:[...el.tBodies[0].rows].map(r=>r.getBoundingClientRect().height),cardsVisible:cards?.classList.contains('ce-mobile-table-cards')&&getComputedStyle(cards).display!=='none',cellOverflow:[...el.querySelectorAll('td,th')].some(c=>c.scrollWidth-c.clientWidth>2)}});
+      assert.equal(info.display,'table',info.title);assert.ok(info.width<=info.viewport+2&&info.overflow<=2&&!info.cellOverflow,JSON.stringify(info));
+      assert.ok(!info.cardsVisible&&info.font>=13,JSON.stringify(info));
+      if(info.title==='Estruturas e operações'){
+        assert.deepEqual(info.headers,['Estrutura','Regra','Aplicação']);
+        assert.deepEqual(info.rows,[['Pilha','LIFO','Desfazer'],['Fila','FIFO','Atendimento'],['Conjunto','Sem duplicatas','IDs únicos'],['Mapa','Chave → valor','Cadastro']]);
+        if(width<=430){assert.ok(info.height<=260&&Math.max(...info.rowHeights)<=64,JSON.stringify(info));}
+      }
+      if(width===320||poco||width===1280)await table.screenshot({path:'artifacts/codigo-publicado/tabela-'+width+'-'+(await table.getAttribute('aria-label')).replace(/[^a-zA-Z0-9]+/g,'-')+'.png',scale:'css'});
+    }
     const demos=page.locator('[data-ce-debugger]');
 
  // A navegação da aula não pode encobrir a área didática. Medir colisões reais
@@ -142,12 +158,12 @@ for(const path of [...editorialSlugs().map(slug=>'aulas/'+slug+'.html'),'aulas.h
  if(error)throw error;
 }
 
-for(const path of ['assets/demonstracoes.js','assets/demonstracoes.css']){
+for(const path of ['assets/demonstracoes.js','assets/demonstracoes.css','assets/new-lesson.css']){
  const expectedAsset=readFileSync(path,'utf8');
  let error;
  for(let attempt=0;attempt<12;attempt++){
   try{
-   const response=await fetch(base+path+'?v='+demoAssetVersion(path.endsWith('.js')?'js':'css'),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   const response=await fetch(base+path+'?v='+(path==='assets/new-lesson.css'?Date.now():demoAssetVersion(path.endsWith('.js')?'js':'css')),{cache:'no-store',signal:AbortSignal.timeout(20000)});
    assert(response.ok,'HTTP '+response.status+' em '+path);
    assert.equal(await response.text(),expectedAsset,'Asset publicado diverge: '+path);
    console.log('Asset publicado idêntico: '+path);

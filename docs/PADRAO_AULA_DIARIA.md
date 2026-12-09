@@ -22,7 +22,7 @@ Campos: schema_version=1, id, date (AAAA-MM-DD), title, contest, subject (uma ou
 | tip | text | memorização verde |
 | warning | text | armadilha âmbar |
 | formula | title, expression, legend[{symbol,meaning}], explanation | cálculo violeta com justificativa |
-| table | title, headers[], rows[][] | comparação; usar cabeçalhos simples, conversão mobile pelo CSS/JS comum |
+| table | title, headers[], rows[][] | comparação; tabelas simples de 2–3 colunas mantêm cabeçalhos únicos e linhas compactas no celular; tabelas complexas mantêm alternativa vertical pelo CSS/JS comum |
 | code | code | código com quebra de linha |
 | demo | title, description, steps[{title,state,explanation,tip?}] | demonstração iniciada pelo estudante com roteiro estático acessível; opcionalmente integrate_code=true e steps[].line para integrar o bloco code imediatamente anterior, com numeração, linha ativa, velocidade e resultado final |
 | diagram | file, alt, caption, explanation[] | SVG local em assets/diagramas/, com alternativa textual completa |
@@ -86,3 +86,5 @@ O teste `scripts/verificar-gerador-aulas.mjs` enumera dinamicamente `dados/aulas
 
 ## Exemplos de código e demonstrações
 Usar identificadores descritivos, sem abreviações evitáveis. Preservar sintaxe de linguagens, nomes oficiais de APIs e símbolos convencionais explicados. Mostrar entrada, chamada e saída; testes `assert` ficam nos testes técnicos, salvo quando o assunto for asserções/testes. Sempre que o estado ou a sequência de operações for importante, oferecer `demo` com etapas reproduzíveis, resultados e explicações. O componente reproduz automaticamente quando visível, pausa fora da tela, respeita redução de movimento e oferece controles opcionais; o roteiro integral fica disponível sem JavaScript. Declarar explicitamente quando for simulação em vez de execução real. Não registrar reprodução como leitura, resposta ou domínio.
+
+**Comparações compactas no celular:** evitar cartões verticais que repetem Estrutura/Regra/Aplicação em cada linha. Nas aulas diárias, tabelas de 2–3 colunas com cabeçalho simples e sem células mescladas mantêm tabela HTML nativa, título e cabeçalhos únicos, espaçamento curto, quebra natural e fonte legível; preservar fallback vertical das tabelas complexas. Validar a largura mínima, ausência de overflow e legibilidade, sem alterar o código/depuradores.

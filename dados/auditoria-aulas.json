@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-a01-compact-tables-20261208-2251-e7c4",
-        "reserved_at": "2026-12-09T01:51:03Z",
-        "expires_at": "2026-12-09T03:51:03Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-a01-compact-tables-20261208-2251-e7c4",
-        "reserved_at": "2026-12-09T01:51:03Z",
-        "expires_at": "2026-12-09T03:51:03Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-a01-compact-tables-20261208-2251-e7c4",
-        "reserved_at": "2026-12-09T01:51:03Z",
-        "expires_at": "2026-12-09T03:51:03Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8984,12 +8966,11 @@
           ]
         },
         "pending": [
-          "Inspecionar os recortes restantes do artefato 16234060714: início/intermediário/fim e viewport 385 CSS DPR3 e 1280 conforme escopo. Recortes intermediários 02 e 06 em 385 têm título parcialmente encoberto; viewport correspondente 02/06/08 mostra título, código e controles livres; investigar efeito de scroll/foco na captura e reproduzir antes de declarar aceite visual. Não esconder barras só para capturas.",
-          "Completar rastreabilidade semântica BASE-TI busca/estruturas/recursão e sincronizar evidências da matriz literal/complementos conforme edital/erratas oficiais atuais. Seis objetivos TI-LIT-151–156 tiveram teoria e 11 questões conferidas; correções de vínculos integradas nesta rodada, classificação candidata preservada até validação pertinente e aceite integral.",
-          "Reconciliar workflows pertinentes do commit de reserva e do commit que integra este checkpoint/matriz/fila; verificar resultados e equivalência do conteúdo público. Não repetir testes da versão bbc4609 sem dependências afetadas.",
-          "Não avançar Aula 02 até aceite integral da Aula 01."
+          "Reconciliar CI e Pages da nova integração; verificar tabelas compactas e capturas 320/385/1280, confirmar ausência de regressão global.",
+          "Investigar recortes de depurador anteriores conforme issue 2; manter aceite visual e semântico BASE-TI pendentes.",
+          "Não avançar Aula 02 até aceite integral A01."
         ],
-        "next_action": "Concluir inspeção visual da versão aprovada, investigar recortes com título encoberto, concluir rastreabilidade BASE-TI e reconciliar novos workflows antes de aceitar Aula 01 ou emitir prompt.",
+        "next_action": "Conferir os workflows do commit integrador e a publicação de new-lesson.css; inspecionar capturas de tabela e corrigir problemas reproduzidos.",
         "count_before": 1,
         "count_after": 1,
         "questions": 32,
@@ -9548,6 +9529,46 @@
           "questions": 32,
           "valid_questions": 31,
           "history_queue": "https://github.com/andrewmoreira02/concurso-estudos/blob/bbc460951d0729071ae6c21ac7ccfc3c307d5b33/melhorias.md"
+        },
+        "followup_compact_tables_20261208": {
+          "execution_id": "mel-a01-compact-tables-20261208-2251-e7c4",
+          "at": "2026-12-09T01:51:03Z",
+          "reference_head": "9418645532c8d0ad5b327823a2ef537d3377496b",
+          "reservation_commit": "5862218f878e8330f197717b7cb38d90b80b9c62",
+          "status": "implementado_aguardando_validacao",
+          "files": [
+            "assets/new-lesson.css",
+            "scripts/verificar-codigo-publicado.mjs",
+            "docs/PADRAO_AULA_DIARIA.md",
+            "melhorias.md"
+          ],
+          "prior_ci": {
+            "head": "9418645532c8d0ad5b327823a2ef537d3377496b",
+            "passed": [
+              48197321609,
+              48197320286,
+              48196911120
+            ],
+            "all_mobile_jobs": "success"
+          },
+          "user_feedback": "Código da Aula 01 aprovado; campos Estrutura, Regra, Aplicação e tabelas após Armadilha desperdiçam espaço ao repetir cabeçalhos em cartões.",
+          "change": "CSS compartilhado das aulas diárias mantém tabela nativa para 2–3 colunas simples, compacta células, oculta cartões duplicados; tabelas complexas preservam comportamento. HTML, conteúdo, depuradores e quiz intactos. Teste publicado ampliado para quatro tabelas, seis larguras, geometria e conteúdo, capturas e identidade CSS.",
+          "visual_prior": {
+            "artifact": 16234060714,
+            "mobile_recortes": 45,
+            "viewports": [
+              2,
+              6,
+              8
+            ],
+            "issue_comment": 7536053290
+          },
+          "pending": [
+            "Reconciliar CI e Pages da nova integração; verificar tabelas compactas e capturas 320/385/1280, confirmar ausência de regressão global.",
+            "Investigar recortes de depurador anteriores conforme issue 2; manter aceite visual e semântico BASE-TI pendentes.",
+            "Não avançar Aula 02 até aceite integral A01."
+          ],
+          "next_action": "Conferir os workflows do commit integrador e a publicação de new-lesson.css; inspecionar capturas de tabela e corrigir problemas reproduzidos."
         }
       },
       "ima-2026-11-25": {
@@ -21801,12 +21822,11 @@
           ]
         },
         "pending": [
-          "Inspecionar os recortes restantes do artefato 16234060714: início/intermediário/fim e viewport 385 CSS DPR3 e 1280 conforme escopo. Recortes intermediários 02 e 06 em 385 têm título parcialmente encoberto; viewport correspondente 02/06/08 mostra título, código e controles livres; investigar efeito de scroll/foco na captura e reproduzir antes de declarar aceite visual. Não esconder barras só para capturas.",
-          "Completar rastreabilidade semântica BASE-TI busca/estruturas/recursão e sincronizar evidências da matriz literal/complementos conforme edital/erratas oficiais atuais. Seis objetivos TI-LIT-151–156 tiveram teoria e 11 questões conferidas; correções de vínculos integradas nesta rodada, classificação candidata preservada até validação pertinente e aceite integral.",
-          "Reconciliar workflows pertinentes do commit de reserva e do commit que integra este checkpoint/matriz/fila; verificar resultados e equivalência do conteúdo público. Não repetir testes da versão bbc4609 sem dependências afetadas.",
-          "Não avançar Aula 02 até aceite integral da Aula 01."
+          "Reconciliar CI e Pages da nova integração; verificar tabelas compactas e capturas 320/385/1280, confirmar ausência de regressão global.",
+          "Investigar recortes de depurador anteriores conforme issue 2; manter aceite visual e semântico BASE-TI pendentes.",
+          "Não avançar Aula 02 até aceite integral A01."
         ],
-        "next_action": "Concluir inspeção visual da versão aprovada, investigar recortes com título encoberto, concluir rastreabilidade BASE-TI e reconciliar novos workflows antes de aceitar Aula 01 ou emitir prompt.",
+        "next_action": "Conferir os workflows do commit integrador e a publicação de new-lesson.css; inspecionar capturas de tabela e corrigir problemas reproduzidos.",
         "prior_checkpoint": {
           "execution_id": "mel-exemplos-20261208-1850-8f23",
           "at": "2026-12-08T22:00:29.571Z",
@@ -22124,6 +22144,46 @@
           "questions": 32,
           "valid_questions": 31,
           "history_queue": "https://github.com/andrewmoreira02/concurso-estudos/blob/bbc460951d0729071ae6c21ac7ccfc3c307d5b33/melhorias.md"
+        },
+        "followup_compact_tables_20261208": {
+          "execution_id": "mel-a01-compact-tables-20261208-2251-e7c4",
+          "at": "2026-12-09T01:51:03Z",
+          "reference_head": "9418645532c8d0ad5b327823a2ef537d3377496b",
+          "reservation_commit": "5862218f878e8330f197717b7cb38d90b80b9c62",
+          "status": "implementado_aguardando_validacao",
+          "files": [
+            "assets/new-lesson.css",
+            "scripts/verificar-codigo-publicado.mjs",
+            "docs/PADRAO_AULA_DIARIA.md",
+            "melhorias.md"
+          ],
+          "prior_ci": {
+            "head": "9418645532c8d0ad5b327823a2ef537d3377496b",
+            "passed": [
+              48197321609,
+              48197320286,
+              48196911120
+            ],
+            "all_mobile_jobs": "success"
+          },
+          "user_feedback": "Código da Aula 01 aprovado; campos Estrutura, Regra, Aplicação e tabelas após Armadilha desperdiçam espaço ao repetir cabeçalhos em cartões.",
+          "change": "CSS compartilhado das aulas diárias mantém tabela nativa para 2–3 colunas simples, compacta células, oculta cartões duplicados; tabelas complexas preservam comportamento. HTML, conteúdo, depuradores e quiz intactos. Teste publicado ampliado para quatro tabelas, seis larguras, geometria e conteúdo, capturas e identidade CSS.",
+          "visual_prior": {
+            "artifact": 16234060714,
+            "mobile_recortes": 45,
+            "viewports": [
+              2,
+              6,
+              8
+            ],
+            "issue_comment": 7536053290
+          },
+          "pending": [
+            "Reconciliar CI e Pages da nova integração; verificar tabelas compactas e capturas 320/385/1280, confirmar ausência de regressão global.",
+            "Investigar recortes de depurador anteriores conforme issue 2; manter aceite visual e semântico BASE-TI pendentes.",
+            "Não avançar Aula 02 até aceite integral A01."
+          ],
+          "next_action": "Conferir os workflows do commit integrador e a publicação de new-lesson.css; inspecionar capturas de tabela e corrigir problemas reproduzidos."
         }
       }
     },
