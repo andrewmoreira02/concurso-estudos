@@ -53,24 +53,48 @@
     {
       "id": "ima-alg-2-1-q1",
       "kind": "autoral",
-      "prompt": "Um objeto Pedido usa uma classe Pagamento como um atributo, sem ser um tipo de Pagamento. A relação mais apropriada é:",
+      "prompt": "Um objeto Pedido mantém um atributo que referencia um objeto Pagamento. O Pagamento pode existir independentemente do pedido e ser compartilhado por outros objetos. Em um diagrama de classes UML, qual relação representa esse vínculo?",
       "options": {
-        "a": "Sobrescrita",
-        "b": "Generalização",
-        "c": "Herança",
-        "d": "Composição ou associação, conforme ciclo de vida"
+        "a": "Generalização.",
+        "b": "Composição.",
+        "c": "Associação.",
+        "d": "Dependência.",
+        "e": "Realização."
       },
-      "correct": "d",
-      "explanation": "O atributo representa um vínculo estrutural de Pedido com Pagamento, portanto associação. Pode ser especificamente composição se o modelo estabelecer relação todo-parte forte, com propriedade exclusiva da parte enquanto vinculada e destruição com o todo. A referência, por si só, não prova composição.",
+      "correct": "c",
+      "explanation": "A referência persistente entre Pedido e Pagamento representa uma associação. O enunciado informa que Pagamento existe independentemente e pode ser compartilhado; portanto, não há propriedade exclusiva nem ciclo de vida controlado pelo pedido. Composição exige justamente esse vínculo forte entre o todo e a parte.",
       "distractors": {
-        "a": "Sobrescrita é redefinição de método.",
-        "b": "Generalização é relação é-um.",
-        "c": "Pedido não é tipo de Pagamento."
+        "a": "Generalização representa uma relação de especialização entre tipos; Pedido não é um tipo de Pagamento.",
+        "b": "Composição exigiria que o ciclo de vida de Pagamento fosse controlado pelo Pedido e que a parte não fosse compartilhada.",
+        "d": "Dependência representa uso pontual; o atributo indica uma relação estrutural persistente.",
+        "e": "Realização relaciona uma classe a um contrato que ela implementa."
       },
       "section_ids": [
         "d24-2-1"
       ],
-      "difficulty": "básica"
+      "difficulty": "básica",
+      "revision_history": [
+        {
+          "revision": 1,
+          "prompt": "Um objeto Pedido usa uma classe Pagamento como um atributo, sem ser um tipo de Pagamento. A relação mais apropriada é:",
+          "options": {
+            "a": "Sobrescrita",
+            "b": "Generalização",
+            "c": "Herança",
+            "d": "Composição ou associação, conforme ciclo de vida"
+          },
+          "correct": "d",
+          "explanation": "O atributo representa um vínculo estrutural de Pedido com Pagamento, portanto associação. Pode ser especificamente composição se o modelo estabelecer relação todo-parte forte, com propriedade exclusiva da parte enquanto vinculada e destruição com o todo. A referência, por si só, não prova composição.",
+          "distractors": {
+            "a": "Sobrescrita é redefinição de método.",
+            "b": "Generalização é relação é-um.",
+            "c": "Pedido não é tipo de Pagamento."
+          },
+          "reason": "Versão anterior preservada antes da revisão editorial."
+        }
+      ],
+      "revision": 2,
+      "revision_note": "Revisão 2: torna a distinção entre associação e composição inequívoca ao explicitar a independência e o compartilhamento do objeto Pagamento."
     },
     {
       "id": "ima-alg-2-1-q2",
@@ -172,7 +196,8 @@
         "year": 2023,
         "question": "Questão 26",
         "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf",
-        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/282/anexos/EJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf"
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/282/anexos/EJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf",
+        "answer_key_official": true
       }
     },
     {
@@ -248,26 +273,50 @@
     {
       "id": "ima-d24-revisao-20261207-1",
       "kind": "autoral",
-      "prompt": "Uma central atende chamados por ordem de chegada e consulta seu estado pelo identificador único. Quais estruturas atendem, respectivamente, a esses requisitos?",
+      "prompt": "Uma fila inicialmente vazia recebe A, B e C, nessa ordem. Uma operação remove um elemento e, em seguida, D é inserido. Se todos os elementos restantes forem removidos até a fila ficar vazia, qual será a ordem de saída?",
       "options": {
-        "a": "Pilha e lista ligada.",
-        "b": "Fila e mapa por chave.",
-        "c": "Conjunto e pilha.",
-        "d": "Mapa e fila.",
-        "e": "Pilha e conjunto."
+        "a": "A, B, C, D.",
+        "b": "C, B, D.",
+        "c": "B, C, D.",
+        "d": "B, D, C.",
+        "e": "D, B, C."
       },
-      "correct": "b",
-      "explanation": "Fila preserva FIFO; mapa associa identificador a estado. Hash costuma permitir acesso médio O(1), não garantido no pior caso.",
+      "correct": "c",
+      "explanation": "A fila segue FIFO: o primeiro elemento inserido é o primeiro removido. A é retirado; B e C permanecem; D entra no final. As remoções seguintes produzem B, C e D.",
       "distractors": {
-        "a": "Pilha retira o último inserido.",
-        "c": "Conjunto controla unicidade, não FIFO.",
-        "d": "Mapa não garante ordem de chegada.",
-        "e": "Pilha não é FIFO; conjunto não associa chaves a estados."
+        "a": "Inclui A, que já foi removido na operação intermediária.",
+        "b": "Inverte a ordem dos elementos restantes, comportamento incompatível com FIFO.",
+        "d": "Coloca D antes de C, embora D tenha sido inserido depois.",
+        "e": "Coloca D na frente, como se a estrutura fosse uma pilha ou uma fila com prioridade."
       },
       "section_ids": [
         "d24-1-2"
       ],
-      "difficulty": "intermediária"
+      "difficulty": "intermediária",
+      "revision_history": [
+        {
+          "revision": 1,
+          "prompt": "Uma central atende chamados por ordem de chegada e consulta seu estado pelo identificador único. Quais estruturas atendem, respectivamente, a esses requisitos?",
+          "options": {
+            "a": "Pilha e lista ligada.",
+            "b": "Fila e mapa por chave.",
+            "c": "Conjunto e pilha.",
+            "d": "Mapa e fila.",
+            "e": "Pilha e conjunto."
+          },
+          "correct": "b",
+          "explanation": "Fila preserva FIFO; mapa associa identificador a estado. Hash costuma permitir acesso médio O(1), não garantido no pior caso.",
+          "distractors": {
+            "a": "Pilha retira o último inserido.",
+            "c": "Conjunto controla unicidade, não FIFO.",
+            "d": "Mapa não garante ordem de chegada.",
+            "e": "Pilha não é FIFO; conjunto não associa chaves a estados."
+          },
+          "reason": "Versão anterior preservada antes da revisão editorial."
+        }
+      ],
+      "revision": 2,
+      "revision_note": "Revisão 2: remove a sobreposição com a questão de conjunto/mapa e isola a propriedade FIFO da fila."
     },
     {
       "id": "ima-d24-revisao-20261207-2",
@@ -821,10 +870,13 @@
         "organ": "Universidade Regional de Blumenau",
         "role": "Técnico em Assuntos de Informática",
         "year": 2026,
-        "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
-        "official_url": "https://concursos.furb.br/concurso/511",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-prova.pdf#page=12",
+        "official_url": "https://concursos.furb.br/informacoes/511/",
         "question": "Questão 36",
-        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12"
+        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
+        "answer_key_official": false,
+        "official_material": "Consulta Pública: Prova Objetiva com Gabarito Oficial",
+        "answer_key_note": "Cópia de consulta; o portal oficial da FURB disponibiliza a prova objetiva com gabarito oficial."
       }
     },
     {
@@ -855,10 +907,13 @@
         "organ": "Universidade Regional de Blumenau",
         "role": "Técnico em Assuntos de Informática",
         "year": 2026,
-        "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
-        "official_url": "https://concursos.furb.br/concurso/511",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-prova.pdf#page=12",
+        "official_url": "https://concursos.furb.br/informacoes/511/",
         "question": "Questão 38",
-        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12"
+        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
+        "answer_key_official": false,
+        "official_material": "Consulta Pública: Prova Objetiva com Gabarito Oficial",
+        "answer_key_note": "Cópia de consulta; o portal oficial da FURB disponibiliza a prova objetiva com gabarito oficial."
       }
     },
     {
