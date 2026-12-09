@@ -1,9 +1,13 @@
 name: Validar geradores didáticos
 on:
   push:
-    paths: ['scripts/**','modelos/**','dados/aulas-diarias/**','dados/questionarios/**','aulas/**','assets/quiz.js','assets/site.js','assets/planner.js','assets/practice-auto.js','assets/adaptive.js','assets/componentes-didaticos.css','assets/curriculum-study.js','assets/edital-pace.js','dados/cobertura-ima.json','dados/rastreabilidade-gerais-ima.json','dados/concursos.json','aulas.html','.github/workflows/validar-geradores.yml']
+    branches: [main]
+    paths: ['scripts/**','modelos/**','dados/aulas-diarias/**','dados/questionarios/**','aulas/**','assets/quiz.js','assets/lesson-unified.js','assets/lesson-unified.css','assets/demonstracoes.js','assets/demonstracoes.css','assets/diagramas/**','scripts/regerar-materiais.mjs','assets/site.js','assets/planner.js','assets/practice-auto.js','assets/adaptive.js','assets/componentes-didaticos.css','assets/curriculum-study.js','assets/edital-pace.js','dados/cobertura-ima.json','dados/rastreabilidade-gerais-ima.json','dados/concursos.json','aulas.html','.github/workflows/validar-geradores.yml']
   pull_request:
-    paths: ['scripts/**','modelos/**','dados/aulas-diarias/**','dados/questionarios/**','aulas/**','assets/quiz.js','assets/site.js','assets/planner.js','assets/practice-auto.js','assets/adaptive.js','assets/componentes-didaticos.css','assets/curriculum-study.js','assets/edital-pace.js','dados/cobertura-ima.json','dados/rastreabilidade-gerais-ima.json','dados/concursos.json','aulas.html','.github/workflows/validar-geradores.yml']
+    paths: ['scripts/**','modelos/**','dados/aulas-diarias/**','dados/questionarios/**','aulas/**','assets/quiz.js','assets/lesson-unified.js','assets/lesson-unified.css','assets/demonstracoes.js','assets/demonstracoes.css','assets/diagramas/**','scripts/regerar-materiais.mjs','assets/site.js','assets/planner.js','assets/practice-auto.js','assets/adaptive.js','assets/componentes-didaticos.css','assets/curriculum-study.js','assets/edital-pace.js','dados/cobertura-ima.json','dados/rastreabilidade-gerais-ima.json','dados/concursos.json','aulas.html','.github/workflows/validar-geradores.yml']
+permissions:
+  contents: write
+
 jobs:
   generated:
     runs-on: ubuntu-latest
@@ -12,6 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Regenerar páginas geradas antes das validações
+        run: node scripts/regerar-materiais.mjs
       - run: node scripts/verificar-gerador-aulas.mjs
       - run: node scripts/verificar-componentes-didaticos.mjs
       - run: node scripts/regerar-materiais.mjs --check
@@ -27,3 +33,18 @@ jobs:
       - run: node scripts/verificar-planejamento-capacidade.mjs
       - run: node scripts/verificar-fontes-oficiais.mjs --test
       - run: node scripts/verificar-vinculos-ima.mjs
+      - name: Publicar HTML gerado no push de main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aulas/
+          if git diff --cached --quiet; then
+            echo "Nenhuma página gerada mudou."
+          else
+            git commit -m "chore(site): regenerate generated lesson and quiz pages"
+            git push origin HEAD:main
+          fi
+      - name: Exigir HTML gerado no pull request
+        if: github.event_name == 'pull_request'
+        run: git diff --exit-code -- aulas/

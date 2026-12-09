@@ -46,6 +46,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Gerar páginas didáticas a partir dos dados
+        run: node scripts/regerar-materiais.mjs
       - name: Regressão de dependências e invalidação de evidência
         run: node scripts/testar-auditoria-mobile-dependencias.mjs
       - name: Instalar ferramentas de navegador
