@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "a01-final-20261209-r10",
-        "reserved_at": "2026-12-09T20:57:58.413Z",
-        "expires_at": "2026-12-09T22:57:58.413Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "a01-final-20261209-r10",
-        "reserved_at": "2026-12-09T20:57:58.413Z",
-        "expires_at": "2026-12-09T22:57:58.413Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-final-20261209-r10",
-        "reserved_at": "2026-12-09T20:57:58.413Z",
-        "expires_at": "2026-12-09T22:57:58.413Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -11908,6 +11890,69 @@
               "inspected": false
             }
           ]
+        },
+        "followup_finalizacao_20261209": {
+          "schema_version": 2,
+          "cycle_id": "a01-final-20261209-r10",
+          "status": "implementado_aguardando_validacao",
+          "head": "2c1d8369aa15095a91d5e3e496d501735ec169b9",
+          "branch": "a01-svg-legibilidade-20261209",
+          "prior_checkpoint_ref": "1c13f58abaee08df3506aeb8cce64e4e7a1e8a7b",
+          "files": [
+            "assets/demonstracoes.js",
+            "assets/diagramas/busca-binaria-intervalo.svg",
+            "assets/diagramas/complexidade-linear-log.svg",
+            "assets/diagramas/pilha-fila-lifo-fifo.svg",
+            "assets/diagramas/recursao-fibonacci-ramificada.svg",
+            "aulas/ima-2026-11-24.html",
+            "dados/aulas-diarias/ima-2026-11-24.json",
+            "dados/rastreabilidade-ti-literal.json",
+            "melhorias.md",
+            "scripts/verificar-demonstracoes.mjs",
+            "scripts/verificar-gerador-aulas.mjs"
+          ],
+          "commits": [
+            "2c1d8369aa15095a91d5e3e496d501735ec169b9"
+          ],
+          "runs": [
+            {
+              "id": 48405706632,
+              "name": "Validar geradores didáticos",
+              "status": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48405706632"
+            },
+            {
+              "id": 48405706601,
+              "name": "Auditoria mobile",
+              "status": "in_progress",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48405706601"
+            },
+            {
+              "id": 48405706516,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48405706516"
+            }
+          ],
+          "verified": [
+            "Tabela de custos reestruturada em duas colunas, com amortizado, pior caso, esperado e busca por intervalo preservados.",
+            "Exemplo de fatorial incluído sem criar novo depurador; 4! = 24 e 0! = 1.",
+            "SRP explicita motivos independentes; ISP mostra cliente que só imprime dependente de contrato que exige digitalizar antes de qualquer chamada ou exceção.",
+            "Células dinâmicas com aria-label recebem role=group; teste de semântica acrescentado.",
+            "16 depuradores preservados; contagem corrigida na fila.",
+            "Análise semântica dos objetivos TI-LIT-151–156 e TI-LIT-195 registrada, mantendo evidência candidata e sem certificar cobertura integral.",
+            "Inspeção manual dos recortes dos depuradores 02, 06 e 12 em 320, 390 e 1280 px; sem cortes ou overflow."
+          ],
+          "pending": [
+            "Aguardar os workflows 48405706601 e 48405706516 terminarem.",
+            "Inspecionar os novos artefatos mobile, incluindo axe e recortes 320/390 px após a tabela e ISP.",
+            "Reconciliar a fila e a homologação técnica somente após os workflows terminais.",
+            "Re-reservar Aula 01 e integração por CAS antes do merge; verificar Pages e assets publicados depois."
+          ],
+          "next_action": "Consultar os runs 48405706601 e 48405706516 até estado terminal; inspecionar capturas/relatórios; corrigir falhas recuperáveis sem enfraquecer testes; depois reservar novamente e integrar por CAS.",
+          "count_before": 1,
+          "count_after": 1,
+          "reservations_released": true
         }
       },
       "ima-2026-11-25": {
