@@ -35,12 +35,31 @@
             },
             {
               "type": "diagram",
+              "file": "assets/diagramas/complexidade-linear-log.svg",
+              "alt": "Dois gráficos com o pior caso: a busca linear cresce na mesma proporção do número de elementos, enquanto a busca binária cresce lentamente, acrescentando uma sondagem quando o tamanho do vetor dobra.",
+              "caption": "O crescimento importa mais que o tempo de uma execução isolada.",
+              "explanation": [
+                "A busca linear pode examinar n elementos; a busca binária, em vetor ordenado e com acesso por índice, examina até piso(log₂ n)+1 posições.",
+                "Os painéis usam escalas verticais próprias para tornar comparáveis as tendências, não os valores absolutos entre os dois métodos."
+              ]
+            },
+            {
+              "type": "diagram",
               "file": "assets/diagramas/busca-binaria-intervalo.svg",
               "alt": "Vetor ordenado com índices de zero a sete; o alvo 24 está à direita do meio, no índice cinco.",
               "caption": "A busca binária calcula o meio e descarta metade do intervalo a cada comparação.",
               "explanation": [
                 "O vetor precisa estar ordenado.",
                 "Neste primeiro passo, o meio é o índice 3 e o valor 15 é menor que 24; os índices 0 a 3 deixam de ser candidatos."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Invariante do intervalo",
+              "paragraphs": [
+                "Antes de cada iteração, se o alvo existir no vetor, seu índice permanece dentro do intervalo inclusivo [esquerda, direita]. Essa propriedade é o invariante que torna seguro descartar metade dos candidatos.",
+                "Inicialização: [0, n − 1] contém todos os índices. Manutenção: se vetor[meio] < alvo, o alvo só pode estar à direita e esquerda = meio + 1; se vetor[meio] > alvo, só pode estar à esquerda e direita = meio − 1. Se houver igualdade, a função retorna meio.",
+                "Término: quando esquerda > direita, o intervalo fica vazio. Como o invariante garantia que todo alvo possível permaneceria dentro dele, o alvo não existe no vetor."
               ]
             },
             {

@@ -989,6 +989,33 @@
       "correct": "b",
       "number": 36,
       "coverage_classification": "candidata_literal"
+    },
+    {
+      "id": "ima-d24-audit3-invariante",
+      "kind": "autoral",
+      "prompt": "Na busca binária sobre um vetor ordenado, os limites esquerda e direita são inclusivos. Qual afirmação descreve corretamente o invariante mantido antes de cada iteração?",
+      "options": {
+        "a": "Se o alvo existir, sua posição permanece dentro de [esquerda, direita]; as posições descartadas não podem conter o alvo.",
+        "b": "O intervalo sempre contém exatamente metade dos elementos do vetor original.",
+        "c": "O índice meio já contém o alvo antes da comparação.",
+        "d": "É seguro descartar metade do vetor mesmo quando ele não está ordenado.",
+        "e": "Os limites esquerda e direita devem permanecer iguais até o alvo ser encontrado."
+      },
+      "correct": "a",
+      "explanation": "Na inicialização, [0, n − 1] contém todos os índices. Se vetor[meio] < alvo, a ordenação prova que nenhuma posição até meio pode conter o alvo, então esquerda recebe meio + 1. Se vetor[meio] > alvo, nenhuma posição a partir de meio pode conter o alvo, então direita recebe meio − 1. Se houver igualdade, a busca termina com sucesso. Quando esquerda > direita, o intervalo está vazio e o alvo não existe.",
+      "distractors": {
+        "b": "O intervalo pode ter tamanhos diferentes após cada divisão, especialmente quando a quantidade de elementos é ímpar.",
+        "c": "meio é apenas a posição escolhida para comparação; o valor pode ser menor, maior ou igual ao alvo.",
+        "d": "Sem ordenação, a comparação com o meio não permite descartar nenhum dos lados com segurança.",
+        "e": "Os limites mudam a cada iteração para reduzir o intervalo e garantir progresso."
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "intermediária",
+      "objectives": [
+        "BASE-TI-ALGORITMOS-INVARIANTE"
+      ]
     }
   ]
 }

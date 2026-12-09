@@ -4690,7 +4690,8 @@
       "objective": "Escolher set/dict e interpretar comprehension",
       "mandatory_theory_candidates": [
         "aulas/ima-2026-12-10.html#d10-1-1",
-        "aulas/ima-2026-12-10.html#d10-1-2"
+        "aulas/ima-2026-12-10.html#d10-1-2",
+        "aulas/ima-2026-11-24.html#d24-1-2"
       ],
       "question_candidates": [
         {
@@ -4708,10 +4709,50 @@
           "anchor_verified_in_complement": [
             "aulas/ima-2026-12-10.html#d10-1-2"
           ]
+        },
+        {
+          "id": "ima-d24-audit3-conjunto",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão aplica unicidade de set e associação chave-valor de dict, cobrindo a parte de coleções do objetivo.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-custos",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão compara custos de operações em estruturas sequenciais e lista ligada.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-hash",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão avalia colisões, baldes e encadeamento no uso de estruturas baseadas em hash.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-prioridade",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão distingue fila de prioridade e fila FIFO, aplicando estruturas de dados.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-circular",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão aplica índices circulares, capacidade e estado de uma fila.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aula 01 (d24-1-2) oferece evidência de apoio para listas, conjuntos, mapas, hashing, pilhas e filas; suas questões avaliam operações e custos dessas estruturas. Aula 10 permanece como âncora principal para comprehensions e demais construções específicas de Python. A cobertura é candidata e não constitui aceite semântico."
     },
     {
       "id": "TI-LIT-196",

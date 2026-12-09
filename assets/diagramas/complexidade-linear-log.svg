@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Crescimento das sondagens em busca linear e binária</title>
+  <desc id="descricao">Dois painéis com o pior caso para vetores de 8, 16, 32, 64 e 128 elementos. Na busca linear, as sondagens máximas são 8, 16, 32, 64 e 128. Na busca binária em vetor ordenado, são 4, 5, 6, 7 e 8.</desc>
+  <rect width="960" height="430" rx="18" fill="#0b1724"/>
+  <text x="480" y="36" fill="#e8f5ff" font-size="23" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Sondagens no pior caso conforme o tamanho da entrada</text>
+  <g font-family="system-ui,sans-serif">
+    <text x="250" y="78" fill="#8ee5f3" font-size="19" font-weight="700" text-anchor="middle">Busca linear</text>
+    <text x="710" y="78" fill="#a8edc2" font-size="19" font-weight="700" text-anchor="middle">Busca binária</text>
+    <text x="250" y="100" fill="#b7c9d5" font-size="12" text-anchor="middle">até n sondagens</text>
+    <text x="710" y="100" fill="#b7c9d5" font-size="12" text-anchor="middle">até piso(log₂ n) + 1</text>
+    <g stroke="#294356" stroke-width="1">
+      <path d="M80 125H430 M80 170H430 M80 215H430 M80 260H430 M80 305H430"/>
+      <path d="M540 125H890 M540 170H890 M540 215H890 M540 260H890 M540 305H890"/>
+    </g>
+    <g fill="#b7c9d5" font-size="12" text-anchor="end">
+      <text x="70" y="309">0</text><text x="70" y="264">32</text><text x="70" y="219">64</text><text x="70" y="174">96</text><text x="70" y="129">128</text>
+    </g>
+    <g fill="#b7c9d5" font-size="12" text-anchor="end">
+      <text x="530" y="309">0</text><text x="530" y="264">2</text><text x="530" y="219">4</text><text x="530" y="174">6</text><text x="530" y="129">8</text>
+    </g>
+    <g fill="#65c5df">
+      <rect x="104" y="296" width="42" height="9" rx="4"/><rect x="171" y="287" width="42" height="18" rx="4"/>
+      <rect x="238" y="269" width="42" height="36" rx="4"/><rect x="305" y="233" width="42" height="72" rx="4"/>
+      <rect x="372" y="125" width="42" height="180" rx="4"/>
+    </g>
+    <g fill="#8ee5f3" font-size="13" font-weight="700" text-anchor="middle">
+      <text x="125" y="287">8</text><text x="192" y="278">16</text><text x="259" y="260">32</text><text x="326" y="224">64</text><text x="393" y="116">128</text>
+    </g>
+    <g fill="#8fe0b2">
+      <rect x="564" y="215" width="42" height="90" rx="4"/><rect x="631" y="192.5" width="42" height="112.5" rx="4"/>
+      <rect x="698" y="170" width="42" height="135" rx="4"/><rect x="765" y="147.5" width="42" height="157.5" rx="4"/>
+      <rect x="832" y="125" width="42" height="180" rx="4"/>
+    </g>
+    <g fill="#baf3ce" font-size="13" font-weight="700" text-anchor="middle">
+      <text x="585" y="206">4</text><text x="652" y="184">5</text><text x="719" y="161">6</text><text x="786" y="139">7</text><text x="853" y="116">8</text>
+    </g>
+    <g fill="#d3e3ed" font-size="13" text-anchor="middle">
+      <text x="125" y="328">8</text><text x="192" y="328">16</text><text x="259" y="328">32</text><text x="326" y="328">64</text><text x="393" y="328">128</text>
+      <text x="585" y="328">8</text><text x="652" y="328">16</text><text x="719" y="328">32</text><text x="786" y="328">64</text><text x="853" y="328">128</text>
+    </g>
+    <text x="250" y="354" fill="#b7c9d5" font-size="12" text-anchor="middle">Quantidade de elementos (n)</text>
+    <text x="710" y="354" fill="#b7c9d5" font-size="12" text-anchor="middle">Quantidade de elementos (n)</text>
+    <rect x="70" y="374" width="820" height="36" rx="8" fill="#142b3c"/>
+    <text x="480" y="397" fill="#e8f5ff" font-size="14" text-anchor="middle">Cada dobra de n dobra o limite linear; na busca binária, acrescenta uma sondagem.</text>
+  </g>
+</svg>

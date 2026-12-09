@@ -24,6 +24,20 @@ try {
   assert.equal(await demonstracao.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
   await pagina.waitForTimeout(9500);
   assert.match(await progresso.textContent(),/^Etapa 1 /,'Não iniciar ao entrar na área visível');
+  const vetor=demonstracao.locator('[data-debug-collection="vetor"]');
+  assert.equal(await vetor.locator('.ce-debug-cell').count(),8,'Vetor deve expor todos os índices');
+  for(let passo=0;passo<3;passo++)await demonstracao.locator('[data-demo-action="next"]').click();
+  const meioSelecionado=vetor.locator('.ce-debug-cell.ce-debug-selected');
+  assert.equal(await meioSelecionado.count(),1,'Resultado numérico de meio deve selecionar a célula central');
+  assert.equal((await meioSelecionado.locator('small').textContent()).trim(),'3');
+  assert.equal((await meioSelecionado.locator('span').textContent()).trim(),'15');
+  for(let passo=0;passo<2;passo++)await demonstracao.locator('[data-demo-action="next"]').click();
+  const descartados=vetor.locator('.ce-debug-cell.ce-debug-discarded');
+  assert.equal(await descartados.count(),4,'esquerda = meio + 1 deve descartar os quatro primeiros candidatos');
+  assert.deepEqual((await descartados.locator('small').allTextContents()).map(x=>x.trim()),['0','1','2','3']);
+  assert.deepEqual((await descartados.locator('span').allTextContents()).map(x=>x.trim()),['3','7','11','15']);
+  for(let passo=0;passo<5;passo++)await demonstracao.locator('[data-demo-action="previous"]').click();
+  assert.match(await progresso.textContent(),/^Etapa 1 /,'O teste do vetor deve restaurar o estado inicial');
   const dica=demonstracao.locator('.ce-demo-steps > li:not([hidden]) [data-demo-tip]');
   assert.ok(await dica.isVisible());
   await demonstracao.locator('[data-demo-tip-toggle]').click();
@@ -63,8 +77,18 @@ try {
   assert.equal(await demonstracao.evaluate(elemento => elemento.scrollWidth <= elemento.clientWidth + 2), true);
 
   // Os estados de conjuntos, mapas e hash têm representação visual com semântica distinta.
+  const lista=pagina.locator('[data-debug-collection="lista"]').first();
+  assert.ok(await lista.count()>0,'Lista deve receber identidade semântica própria');
   const conjunto = pagina.locator('[data-debug-collection="conjunto"]').first();
   assert.equal(await conjunto.locator('.ce-debug-cell').count(), 3);
+  const corLista=await lista.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).borderTopColor);
+  const corConjunto=await conjunto.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).borderTopColor);
+  assert.notEqual(corLista,corConjunto,'Lista e conjunto devem ter cores distintas');
+  const fundoLista=await lista.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+  const fundoConjunto=await conjunto.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+  assert.notEqual(fundoLista,fundoConjunto,'A distinção não pode depender apenas da borda');
+  const codigoColecoes=pagina.locator('pre code').filter({hasText:'conjunto = set(lista)'}).first();
+  assert.equal(await codigoColecoes.locator('.ce-syntax-type').filter({hasText:/^set$/}).count(),1,'set deve ser classificado como tipo Python');
   assert.equal(await conjunto.locator('.ce-debug-cell small').count(), 0);
   const mapas = pagina.locator('[data-debug-collection="mapa"]');
   assert.ok(await mapas.filter({hasText:'Chave: Bia'}).count()>0);
