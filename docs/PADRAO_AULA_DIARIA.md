@@ -101,3 +101,13 @@ Usar identificadores descritivos, sem abreviações evitáveis. Preservar sintax
 - O gerador valida a linguagem e a publica como data-language no elemento code; o realce compartilhado diferencia palavras reservadas, variáveis, funções, métodos, tipos, literais, constantes, operadores, números, strings e comentários.
 - Grupos visuais do tipo collection podem declarar collection para identificar lista, pilha, fila, conjunto, mapa, hash, vetor ou fila-circular. A identificação permite testes semânticos e evita duplicação com projeções automáticas do depurador.
 - Quando uma figura ou visualização sincronizada explicar melhor a estrutura que um parágrafo, use o componente declarativo compartilhado e mantenha uma explicação textual curta para acessibilidade e compreensão sem animação.
+
+
+## Visualizações didáticas e código (padrão reutilizável)
+
+- Todo bloco de código declara explicitamente `language`; não depender de inferência textual.
+- Usar o realce compartilhado de `assets/lesson-unified.js`: palavras reservadas, variáveis, constantes, tipos (inclusive classes declaradas), funções, funções nativas, métodos, números, strings, literais booleanos/nulos, operadores e comentários.
+- Em depuradores, separar três camadas: **variáveis reais do programa** (`variables`), **saída efetivamente impressa** (`output`) e **métricas didáticas** (`metrics`). Métricas como sondagens, profundidade e custo não devem aparecer como se fossem variáveis ou saída do código.
+- Usar SVG acessível quando a relação espacial/estrutural for mais clara em figura (vetor, pilha/fila, árvore de chamadas, referências e dependências). Manter texto de apoio e descrição alternativa; não substituir a teoria por imagem.
+- Demonstrações começam pausadas, avançam por controles explícitos e mantêm código, estado, saída e dicas compreensíveis sem narração.
+- Evitar repetir o mesmo programa para demonstrar sucesso e ausência: preferir uma implementação e um roteiro que percorra ambos os casos.

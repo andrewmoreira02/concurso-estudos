@@ -154,3 +154,13 @@ Aplicar também a qualquer novo simulador com sequência temporal; fornecer coma
 ## Linguagem de código e diagramas de estado
 
 Nos blocos de código, declare language sempre que a linguagem não for inequívoca pelo conteúdo. Não dependa apenas de heurística para trechos de atribuição, coleções ou expressões curtas. Em depuradores, prefira visuais declarativos sincronizados com cada etapa, identificando explicitamente a coleção representada; evite duplicar a mesma projeção automática e a visualização declarada.
+
+
+## Roteiro de exemplos e depuradores
+
+1. Declarar a linguagem em todo bloco de código e usar nomes completos e sem abreviações didaticamente opacas.
+2. Manter um único código-fonte por algoritmo; cobrir caminhos alternativos no mesmo depurador sempre que isso não prejudicar a compreensão.
+3. Separar estado de variáveis, saída real do programa e métricas de análise. Métricas devem ser identificadas como didáticas quando não forem impressas pelo programa.
+4. Em recursão, mostrar caso-base, chamadas pendentes, pilha e retornos; se houver ramificação, mostrar a árvore e subproblemas repetidos.
+5. Em orientação a objetos, demonstrar referências/tipos estático e dinâmico, despacho, sobrecarga, sobrescrita e retorno covariante com código executável.
+6. Usar diagramas SVG para relações e estruturas difíceis de inferir em parágrafos; manter alt text, legenda, contraste e conteúdo textual essencial.
