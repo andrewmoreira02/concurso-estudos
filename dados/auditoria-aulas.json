@@ -7507,30 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-a01-reconcile-20261208-2130-8d72",
-        "reserved_at": "2026-12-09T00:30:00Z",
-        "expires_at": "2026-12-09T02:30:00Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-a01-reconcile-20261208-2130-8d72",
-        "reserved_at": "2026-12-09T00:30:00Z",
-        "expires_at": "2026-12-09T02:30:00Z",
-        "status": "reserved"
-      },
-      "global:ti-literal": {
-        "execution_id": "mel-a01-reconcile-20261208-2130-8d72",
-        "reserved_at": "2026-12-09T00:30:00Z",
-        "expires_at": "2026-12-09T02:30:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-a01-reconcile-20261208-2130-8d72",
-        "reserved_at": "2026-12-09T00:30:00Z",
-        "expires_at": "2026-12-09T02:30:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8936,70 +8912,66 @@
           "Padrão compartilhado aprovado pelo usuário: iniciar animações somente após Reproduzir; Reiniciar permanece pausado; sair da região do código ou ocultar aba pausa sem retomar automaticamente; dicas opcionais em fluxo normal preservam explicação principal, sem hover nem sobreposição. Commit 1f5d2bf18bb9045f6d410d74bdbe332f037038a4 modifica motor/CSS/gerador/documentação/testes e origem JSON da Aula 01 com 86 dicas em 15 depuradores; HTML correspondente. Geradores 48185760852 aprovados inclusive reconstituição de todos os derivados com --check, 15 programas executados e validação do contrato/escape. Pages 48185758638 aprovado. Layout mobile anterior 396af5f8 teve geradores, publicação, regressão, mobile e quiz aprovados; nova versão precisa comprovação própria."
         ],
         "ci_observation": {
-          "head": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-          "checked_at": "2026-12-08T23:22:14.317Z",
+          "head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
           "runs": [
             {
-              "id": 48185760852,
+              "id": 48194397905,
               "name": "Validar geradores didáticos",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48185760831,
-              "name": "Verificar código no site publicado",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760936,
-              "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760903,
-              "name": "Aceite funcional integral dos questionários",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760875,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760861,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185758638,
+              "id": 48194397398,
               "name": "pages build and deployment",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397949,
+              "name": "Aceite funcional integral dos questionários",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397903,
+              "name": "Verificar código no site publicado",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194398063,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397972,
+              "name": "Regressão dirigida IMA 32–34",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397990,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
               "status": "completed",
               "conclusion": "success"
             }
           ]
         },
         "pending": [
-          "Reconciliar CI de 1f5d2bf18bb9045f6d410d74bdbe332f037038a4: 48185760852 completed/success; 48185760831 in_progress/pendente; 48185760936 in_progress/pendente; 48185760903 in_progress/pendente; 48185760875 in_progress/pendente; 48185760861 in_progress/pendente; 48185758638 completed/success. Inspecionar capturas finais, validar ausência de autoplay, pausa e reinício, dicas visíveis/ocultas e explicação preservada, largura no perfil POCO aproximado, foco, sobreposição e fallback. Não considerar Aula 01 integralmente aceita.",
-          "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
-          "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
-          "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
-          "Refinar fidelidade dos estados por linha: ISP linhas 5/6 chamam os métodos das linhas 2/3; explicitar chamada/retorno/exceção sem atribuir execução a instrução errada; verificar LSP e inicialização Java, estados omitidos e diagramas de objetos/crescimento quando necessários. Não reimplementar exemplos aprovados.",
-          "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
-          "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
+          "Inspecionar os recortes restantes do artefato 16234060714: início/intermediário/fim e viewport 385 CSS DPR3 e 1280 conforme escopo. Recortes intermediários 02 e 06 em 385 têm título parcialmente encoberto; viewport correspondente 02/06/08 mostra título, código e controles livres; investigar efeito de scroll/foco na captura e reproduzir antes de declarar aceite visual. Não esconder barras só para capturas.",
+          "Completar rastreabilidade semântica BASE-TI busca/estruturas/recursão e sincronizar evidências da matriz literal/complementos conforme edital/erratas oficiais atuais. Seis objetivos TI-LIT-151–156 tiveram teoria e 11 questões conferidas; correções de vínculos integradas nesta rodada, classificação candidata preservada até validação pertinente e aceite integral.",
+          "Reconciliar workflows pertinentes do commit de reserva e do commit que integra este checkpoint/matriz/fila; verificar resultados e equivalência do conteúdo público. Não repetir testes da versão bbc4609 sem dependências afetadas.",
+          "Não avançar Aula 02 até aceite integral da Aula 01."
         ],
-        "next_action": "Concluir validação funcional/visual do padrão compartilhado, manter pendências pedagógicas e de edital e não avançar Aula 02 antes de aceite integral.",
+        "next_action": "Concluir inspeção visual da versão aprovada, investigar recortes com título encoberto, concluir rastreabilidade BASE-TI e reconciliar novos workflows antes de aceitar Aula 01 ou emitir prompt.",
         "count_before": 1,
         "count_after": 1,
         "questions": 32,
@@ -9458,6 +9430,106 @@
               "head_sha": "bda22585f4abac0b3938fbce811720fc8f77500e"
             }
           }
+        },
+        "previous_pending_before_reconciliation_20261208": [
+          "Reconciliar CI de 1f5d2bf18bb9045f6d410d74bdbe332f037038a4: 48185760852 completed/success; 48185760831 in_progress/pendente; 48185760936 in_progress/pendente; 48185760903 in_progress/pendente; 48185760875 in_progress/pendente; 48185760861 in_progress/pendente; 48185758638 completed/success. Inspecionar capturas finais, validar ausência de autoplay, pausa e reinício, dicas visíveis/ocultas e explicação preservada, largura no perfil POCO aproximado, foco, sobreposição e fallback. Não considerar Aula 01 integralmente aceita.",
+          "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
+          "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
+          "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
+          "Refinar fidelidade dos estados por linha: ISP linhas 5/6 chamam os métodos das linhas 2/3; explicitar chamada/retorno/exceção sem atribuir execução a instrução errada; verificar LSP e inicialização Java, estados omitidos e diagramas de objetos/crescimento quando necessários. Não reimplementar exemplos aprovados.",
+          "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
+          "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
+        ],
+        "followup_reconciliation_bbc4609_20261208": {
+          "execution_id": "mel-a01-reconcile-20261208-2130-8d72",
+          "at": "2026-12-09T00:33:00Z",
+          "reference_head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+          "status": "implementado_aguardando_validacao",
+          "scope": "Reconciliação dos sete workflows da versão bbc4609; correção de rastreabilidade curricular; inspeção visual parcial",
+          "ci_observation": {
+            "head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+            "runs": [
+              {
+                "id": 48194397905,
+                "name": "Validar geradores didáticos",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397398,
+                "name": "pages build and deployment",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397949,
+                "name": "Aceite funcional integral dos questionários",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397903,
+                "name": "Verificar código no site publicado",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194398063,
+                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397972,
+                "name": "Regressão dirigida IMA 32–34",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397990,
+                "name": "Validar navegação e leitura mobile",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "verified": [
+            "Todos os sete workflows e respectivos jobs/passos consultados concluídos com sucesso. Gerador --check, componentes, backup e quiz; Pages build/deploy/report; publicação; matriz nas seis larguras e consolidação; navegação smoke-mobile e smoke-adaptive; regressão IMA 32–34.",
+            "Log 147930242794 (run 48194397903): seis larguras dirigidas 320/360/385/390/430/1280, 192 colisões exercitadas (31+30+33+29+29+40), assets demonstracoes.js/css publicados idênticos, asserts de altura natural, legibilidade e duas linhas centrais preservadas. Artefato 16234060714 baixado (171 PNG).",
+            "Reprodução natural e acessibilidade das demonstrações aprovadas no job 147930242994; 15 depuradores, 234 etapas e 87 dicas conforme gerador/padrão; falhas históricas de temporizador e contagem superadas pela versão aprovada, sem alterar seus resultados históricos.",
+            "Inspeção real de 12 recortes (01, 02, 06, 09 em início/intermediário/fim) e 3 viewports (02, 06, 08) em 385 CSS DPR3 aproximado. Busca binária legível com cálculo central em linha única; Java programa completo com quebras em espaços; dicas em fluxo e botões presentes. Recortes intermediários 02/06 apresentam título parcialmente encoberto, mas os viewports correspondentes não; ainda não é aceite visual.",
+            "Conferidos HTML da aula SHA 51367e492fe05815ac15a0d1f6f1e1247264cc22, fonte JSON 95e732c183aa34842ba32520a808fb55da03226a e HTML do quiz bcdacece2b491e81b8ec958a7e9ac576c08ff5fc. Seis objetivos OO/SOLID, 11 questões válidas revisadas com distratores e teoria; vínculos de composição adicionados, LSP/DIP corrigidos e DI versus DIP incluído. Nenhuma questão, ID ou contador alterado."
+          ],
+          "artifacts": [
+            16234060714
+          ],
+          "matrix_objectives": {
+            "TI-LIT-151": "d24-2-1/d24-2-2: abstração, invariantes, associação/composição UML e despacho dinâmico; Q3 D, Q4 B, Q7 A, Q15 D, Q24 A.",
+            "TI-LIT-152": "d24-2-3: motivos independentes de mudança, exemplo cálculo/formatação; Q27 A.",
+            "TI-LIT-153": "d24-2-3: extensão por estratégia sem alterar núcleo; Q28 C.",
+            "TI-LIT-154": "d24-2-3: pré/pós-condições e substituibilidade; Q10 D.",
+            "TI-LIT-155": "d24-2-3: operações irrelevantes e contratos segregados; Q16 E.",
+            "TI-LIT-156": "d24-2-3: política depende de abstração, DI não garante DIP; Q8 D e Q32 D."
+          },
+          "pending": [
+            "Inspecionar os recortes restantes do artefato 16234060714: início/intermediário/fim e viewport 385 CSS DPR3 e 1280 conforme escopo. Recortes intermediários 02 e 06 em 385 têm título parcialmente encoberto; viewport correspondente 02/06/08 mostra título, código e controles livres; investigar efeito de scroll/foco na captura e reproduzir antes de declarar aceite visual. Não esconder barras só para capturas.",
+            "Completar rastreabilidade semântica BASE-TI busca/estruturas/recursão e sincronizar evidências da matriz literal/complementos conforme edital/erratas oficiais atuais. Seis objetivos TI-LIT-151–156 tiveram teoria e 11 questões conferidas; correções de vínculos integradas nesta rodada, classificação candidata preservada até validação pertinente e aceite integral.",
+            "Reconciliar workflows pertinentes do commit de reserva e do commit que integra este checkpoint/matriz/fila; verificar resultados e equivalência do conteúdo público. Não repetir testes da versão bbc4609 sem dependências afetadas.",
+            "Não avançar Aula 02 até aceite integral da Aula 01."
+          ],
+          "next_action": "Concluir inspeção visual da versão aprovada, investigar recortes com título encoberto, concluir rastreabilidade BASE-TI e reconciliar novos workflows antes de aceitar Aula 01 ou emitir prompt.",
+          "count_before": 1,
+          "count_after": 1,
+          "questions": 32,
+          "valid_questions": 31,
+          "history_queue": "https://github.com/andrewmoreira02/concurso-estudos/blob/bbc460951d0729071ae6c21ac7ccfc3c307d5b33/melhorias.md"
         }
       },
       "ima-2026-11-25": {
@@ -20199,6 +20271,25 @@
             "latest_published_workflow": 48122265449
           },
           "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        },
+        "followup_a01_matrix_20261208": {
+          "execution_id": "mel-a01-reconcile-20261208-2130-8d72",
+          "reference_head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+          "status": "implementado_aguardando_validacao",
+          "objectives": {
+            "TI-LIT-151": "d24-2-1/d24-2-2: abstração, invariantes, associação/composição UML e despacho dinâmico; Q3 D, Q4 B, Q7 A, Q15 D, Q24 A.",
+            "TI-LIT-152": "d24-2-3: motivos independentes de mudança, exemplo cálculo/formatação; Q27 A.",
+            "TI-LIT-153": "d24-2-3: extensão por estratégia sem alterar núcleo; Q28 C.",
+            "TI-LIT-154": "d24-2-3: pré/pós-condições e substituibilidade; Q10 D.",
+            "TI-LIT-155": "d24-2-3: operações irrelevantes e contratos segregados; Q16 E.",
+            "TI-LIT-156": "d24-2-3: política depende de abstração, DI não garante DIP; Q8 D e Q32 D."
+          },
+          "files": [
+            "dados/rastreabilidade-ti-literal.json"
+          ],
+          "pending": [
+            "Reconciliar CI da matriz corrigida e BASE-TI, sem alterar classificação global."
+          ]
         }
       },
       "global:matrix-count-reconciliation": {
@@ -21638,70 +21729,66 @@
           "Padrão compartilhado aprovado pelo usuário: iniciar animações somente após Reproduzir; Reiniciar permanece pausado; sair da região do código ou ocultar aba pausa sem retomar automaticamente; dicas opcionais em fluxo normal preservam explicação principal, sem hover nem sobreposição. Commit 1f5d2bf18bb9045f6d410d74bdbe332f037038a4 modifica motor/CSS/gerador/documentação/testes e origem JSON da Aula 01 com 86 dicas em 15 depuradores; HTML correspondente. Geradores 48185760852 aprovados inclusive reconstituição de todos os derivados com --check, 15 programas executados e validação do contrato/escape. Pages 48185758638 aprovado. Layout mobile anterior 396af5f8 teve geradores, publicação, regressão, mobile e quiz aprovados; nova versão precisa comprovação própria."
         ],
         "ci_observation": {
-          "head": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-          "checked_at": "2026-12-08T23:22:14.317Z",
+          "head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
           "runs": [
             {
-              "id": 48185760852,
+              "id": 48194397905,
               "name": "Validar geradores didáticos",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48185760831,
-              "name": "Verificar código no site publicado",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760936,
-              "name": "Regressão dirigida IMA 32–34",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760903,
-              "name": "Aceite funcional integral dos questionários",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760875,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185760861,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48185758638,
+              "id": 48194397398,
               "name": "pages build and deployment",
-              "head_sha": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397949,
+              "name": "Aceite funcional integral dos questionários",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397903,
+              "name": "Verificar código no site publicado",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194398063,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397972,
+              "name": "Regressão dirigida IMA 32–34",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 48194397990,
+              "name": "Validar navegação e leitura mobile",
+              "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
               "status": "completed",
               "conclusion": "success"
             }
           ]
         },
         "pending": [
-          "Reconciliar CI de 1f5d2bf18bb9045f6d410d74bdbe332f037038a4: 48185760852 completed/success; 48185760831 in_progress/pendente; 48185760936 in_progress/pendente; 48185760903 in_progress/pendente; 48185760875 in_progress/pendente; 48185760861 in_progress/pendente; 48185758638 completed/success. Inspecionar capturas finais, validar ausência de autoplay, pausa e reinício, dicas visíveis/ocultas e explicação preservada, largura no perfil POCO aproximado, foco, sobreposição e fallback. Não considerar Aula 01 integralmente aceita.",
-          "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
-          "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
-          "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
-          "Refinar fidelidade dos estados por linha: ISP linhas 5/6 chamam os métodos das linhas 2/3; explicitar chamada/retorno/exceção sem atribuir execução a instrução errada; verificar LSP e inicialização Java, estados omitidos e diagramas de objetos/crescimento quando necessários. Não reimplementar exemplos aprovados.",
-          "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
-          "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
+          "Inspecionar os recortes restantes do artefato 16234060714: início/intermediário/fim e viewport 385 CSS DPR3 e 1280 conforme escopo. Recortes intermediários 02 e 06 em 385 têm título parcialmente encoberto; viewport correspondente 02/06/08 mostra título, código e controles livres; investigar efeito de scroll/foco na captura e reproduzir antes de declarar aceite visual. Não esconder barras só para capturas.",
+          "Completar rastreabilidade semântica BASE-TI busca/estruturas/recursão e sincronizar evidências da matriz literal/complementos conforme edital/erratas oficiais atuais. Seis objetivos TI-LIT-151–156 tiveram teoria e 11 questões conferidas; correções de vínculos integradas nesta rodada, classificação candidata preservada até validação pertinente e aceite integral.",
+          "Reconciliar workflows pertinentes do commit de reserva e do commit que integra este checkpoint/matriz/fila; verificar resultados e equivalência do conteúdo público. Não repetir testes da versão bbc4609 sem dependências afetadas.",
+          "Não avançar Aula 02 até aceite integral da Aula 01."
         ],
-        "next_action": "Concluir validação funcional/visual do padrão compartilhado, manter pendências pedagógicas e de edital e não avançar Aula 02 antes de aceite integral.",
+        "next_action": "Concluir inspeção visual da versão aprovada, investigar recortes com título encoberto, concluir rastreabilidade BASE-TI e reconciliar novos workflows antes de aceitar Aula 01 ou emitir prompt.",
         "prior_checkpoint": {
           "execution_id": "mel-exemplos-20261208-1850-8f23",
           "at": "2026-12-08T22:00:29.571Z",
@@ -21904,7 +21991,121 @@
             "Inspeção visual final dos 15 exemplos e confirmação de foco/navegação",
             "Aceite semântico restante da Aula 01"
           ],
-          "next_action": "Reconciliar workflows do commit integrador e sucessores; inspecionar capturas atuais, corrigir falhas recuperáveis e remover subtarefas aceitas."
+          "next_action": "Reconciliar workflows do commit integrador e sucessores; inspecionar capturas atuais, corrigir falhas recuperáveis e remover subtarefas aceitas.",
+          "ci_reconciled": {
+            "head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+            "runs": [
+              48194397905,
+              48194397398,
+              48194397949,
+              48194397903,
+              48194398063,
+              48194397972,
+              48194397990
+            ],
+            "status": "success",
+            "scope": "Implementação, CI e publicação aprovados; inspeção visual/semântica remanescentes."
+          }
+        },
+        "previous_pending_before_reconciliation_20261208": [
+          "Reconciliar CI de 1f5d2bf18bb9045f6d410d74bdbe332f037038a4: 48185760852 completed/success; 48185760831 in_progress/pendente; 48185760936 in_progress/pendente; 48185760903 in_progress/pendente; 48185760875 in_progress/pendente; 48185760861 in_progress/pendente; 48185758638 completed/success. Inspecionar capturas finais, validar ausência de autoplay, pausa e reinício, dicas visíveis/ocultas e explicação preservada, largura no perfil POCO aproximado, foco, sobreposição e fallback. Não considerar Aula 01 integralmente aceita.",
+          "Relato direto do usuário: depurador no celular não permite ver corretamente. Aceite mobile exige legibilidade e proximidade real entre linha ativa, controles e estado, sem rolagem constante; aprovação de geometria/axe isolada não basta.",
+          "Consultar conclusão e passos de 48179618545 (teste dirigido corrigido), 48179432017 e 48179432193; corrigir falhas aplicáveis e repetir somente testes afetados. Confirmar equivalência da versão pública após cada alteração.",
+          "Inspecionar os 60 recortes de início/fim ainda não inspecionados no artefato 16225068201, restantes variantes e estados relevantes; investigar barra fixa sobre código/estado nos recortes 6/8 mobile e desktop. Confirmar no viewport de uso real com teste de geometria/elementFromPoint e interação, não ocultar defeito para captura. Melhorar quebras de identificadores se ilegíveis. Confirmar auto-pausa em aba real e fallback/reduced-motion com evidência. Perfil POCO aproximado, não teste físico.",
+          "Refinar fidelidade dos estados por linha: ISP linhas 5/6 chamam os métodos das linhas 2/3; explicitar chamada/retorno/exceção sem atribuir execução a instrução errada; verificar LSP e inicialização Java, estados omitidos e diagramas de objetos/crescimento quando necessários. Não reimplementar exemplos aprovados.",
+          "Reservar global:ti-literal antes de alterar matriz. TI-LIT-151 acrescentar candidatos de composição ima-alg-2-1-q1 e ima-d24-aprofundamento-20261207-3; TI-LIT-154 manter LSP ima-alg-audit2-d24-2-v1, remover DIP ima-alg-d24-23-v1; TI-LIT-156 usar DIP ima-alg-d24-23-v1 e ima-d24-audit3-di-dip, remover LSP. Conferir 152 SRP, 153 OCP, 155 ISP. Rastrear BASE-TI busca/estruturas/recursão, não aceitar Python de aulas posteriores por associação. Registrar evidência semântica e preservar contadores. Fonte Q26 já verificada na cópia oficial; não repetir sem mudança.",
+          "Não iniciar Aula 02 até aceite integral da Aula 01. Biblioteca privada geral/índice/histórico consultados por trechos; estado/plano específicos não integralmente acessados. Não presumir sincronização."
+        ],
+        "followup_reconciliation_bbc4609_20261208": {
+          "execution_id": "mel-a01-reconcile-20261208-2130-8d72",
+          "at": "2026-12-09T00:33:00Z",
+          "reference_head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+          "status": "implementado_aguardando_validacao",
+          "scope": "Reconciliação dos sete workflows da versão bbc4609; correção de rastreabilidade curricular; inspeção visual parcial",
+          "ci_observation": {
+            "head": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+            "runs": [
+              {
+                "id": 48194397905,
+                "name": "Validar geradores didáticos",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397398,
+                "name": "pages build and deployment",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397949,
+                "name": "Aceite funcional integral dos questionários",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397903,
+                "name": "Verificar código no site publicado",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194398063,
+                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397972,
+                "name": "Regressão dirigida IMA 32–34",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48194397990,
+                "name": "Validar navegação e leitura mobile",
+                "head_sha": "bbc460951d0729071ae6c21ac7ccfc3c307d5b33",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "verified": [
+            "Todos os sete workflows e respectivos jobs/passos consultados concluídos com sucesso. Gerador --check, componentes, backup e quiz; Pages build/deploy/report; publicação; matriz nas seis larguras e consolidação; navegação smoke-mobile e smoke-adaptive; regressão IMA 32–34.",
+            "Log 147930242794 (run 48194397903): seis larguras dirigidas 320/360/385/390/430/1280, 192 colisões exercitadas (31+30+33+29+29+40), assets demonstracoes.js/css publicados idênticos, asserts de altura natural, legibilidade e duas linhas centrais preservadas. Artefato 16234060714 baixado (171 PNG).",
+            "Reprodução natural e acessibilidade das demonstrações aprovadas no job 147930242994; 15 depuradores, 234 etapas e 87 dicas conforme gerador/padrão; falhas históricas de temporizador e contagem superadas pela versão aprovada, sem alterar seus resultados históricos.",
+            "Inspeção real de 12 recortes (01, 02, 06, 09 em início/intermediário/fim) e 3 viewports (02, 06, 08) em 385 CSS DPR3 aproximado. Busca binária legível com cálculo central em linha única; Java programa completo com quebras em espaços; dicas em fluxo e botões presentes. Recortes intermediários 02/06 apresentam título parcialmente encoberto, mas os viewports correspondentes não; ainda não é aceite visual.",
+            "Conferidos HTML da aula SHA 51367e492fe05815ac15a0d1f6f1e1247264cc22, fonte JSON 95e732c183aa34842ba32520a808fb55da03226a e HTML do quiz bcdacece2b491e81b8ec958a7e9ac576c08ff5fc. Seis objetivos OO/SOLID, 11 questões válidas revisadas com distratores e teoria; vínculos de composição adicionados, LSP/DIP corrigidos e DI versus DIP incluído. Nenhuma questão, ID ou contador alterado."
+          ],
+          "artifacts": [
+            16234060714
+          ],
+          "matrix_objectives": {
+            "TI-LIT-151": "d24-2-1/d24-2-2: abstração, invariantes, associação/composição UML e despacho dinâmico; Q3 D, Q4 B, Q7 A, Q15 D, Q24 A.",
+            "TI-LIT-152": "d24-2-3: motivos independentes de mudança, exemplo cálculo/formatação; Q27 A.",
+            "TI-LIT-153": "d24-2-3: extensão por estratégia sem alterar núcleo; Q28 C.",
+            "TI-LIT-154": "d24-2-3: pré/pós-condições e substituibilidade; Q10 D.",
+            "TI-LIT-155": "d24-2-3: operações irrelevantes e contratos segregados; Q16 E.",
+            "TI-LIT-156": "d24-2-3: política depende de abstração, DI não garante DIP; Q8 D e Q32 D."
+          },
+          "pending": [
+            "Inspecionar os recortes restantes do artefato 16234060714: início/intermediário/fim e viewport 385 CSS DPR3 e 1280 conforme escopo. Recortes intermediários 02 e 06 em 385 têm título parcialmente encoberto; viewport correspondente 02/06/08 mostra título, código e controles livres; investigar efeito de scroll/foco na captura e reproduzir antes de declarar aceite visual. Não esconder barras só para capturas.",
+            "Completar rastreabilidade semântica BASE-TI busca/estruturas/recursão e sincronizar evidências da matriz literal/complementos conforme edital/erratas oficiais atuais. Seis objetivos TI-LIT-151–156 tiveram teoria e 11 questões conferidas; correções de vínculos integradas nesta rodada, classificação candidata preservada até validação pertinente e aceite integral.",
+            "Reconciliar workflows pertinentes do commit de reserva e do commit que integra este checkpoint/matriz/fila; verificar resultados e equivalência do conteúdo público. Não repetir testes da versão bbc4609 sem dependências afetadas.",
+            "Não avançar Aula 02 até aceite integral da Aula 01."
+          ],
+          "next_action": "Concluir inspeção visual da versão aprovada, investigar recortes com título encoberto, concluir rastreabilidade BASE-TI e reconciliar novos workflows antes de aceitar Aula 01 ou emitir prompt.",
+          "count_before": 1,
+          "count_after": 1,
+          "questions": 32,
+          "valid_questions": 31,
+          "history_queue": "https://github.com/andrewmoreira02/concurso-estudos/blob/bbc460951d0729071ae6c21ac7ccfc3c307d5b33/melhorias.md"
         }
       }
     },
