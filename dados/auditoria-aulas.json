@@ -7507,6 +7507,24 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
+      },
+      "ima-2026-11-24": {
+        "execution_id": "a01-final-20261209-r10",
+        "reserved_at": "2026-12-09T21:21:54.092Z",
+        "expires_at": "2026-12-09T23:21:54.092Z",
+        "status": "reserved"
+      },
+      "global:automatic-didactic-examples": {
+        "execution_id": "a01-final-20261209-r10",
+        "reserved_at": "2026-12-09T21:21:54.092Z",
+        "expires_at": "2026-12-09T23:21:54.092Z",
+        "status": "reserved"
+      },
+      "global:integration": {
+        "execution_id": "a01-final-20261209-r10",
+        "reserved_at": "2026-12-09T21:21:54.092Z",
+        "expires_at": "2026-12-09T23:21:54.092Z",
+        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -11897,7 +11915,7 @@
           "status": "implementado_aguardando_validacao",
           "head": "2c1d8369aa15095a91d5e3e496d501735ec169b9",
           "branch": "a01-svg-legibilidade-20261209",
-          "prior_checkpoint_ref": "1c13f58abaee08df3506aeb8cce64e4e7a1e8a7b",
+          "prior_checkpoint_ref": "077a49cb96c33251e255bf9b7247997d3a36589e",
           "files": [
             "assets/demonstracoes.js",
             "assets/diagramas/busca-binaria-intervalo.svg",
@@ -11924,13 +11942,13 @@
             {
               "id": 48405706601,
               "name": "Auditoria mobile",
-              "status": "in_progress",
+              "status": "success",
               "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48405706601"
             },
             {
               "id": 48405706516,
               "name": "Validar navegação e leitura mobile",
-              "status": "in_progress",
+              "status": "success",
               "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48405706516"
             }
           ],
@@ -11941,18 +11959,28 @@
             "Células dinâmicas com aria-label recebem role=group; teste de semântica acrescentado.",
             "16 depuradores preservados; contagem corrigida na fila.",
             "Análise semântica dos objetivos TI-LIT-151–156 e TI-LIT-195 registrada, mantendo evidência candidata e sem certificar cobertura integral.",
-            "Inspeção manual dos recortes dos depuradores 02, 06 e 12 em 320, 390 e 1280 px; sem cortes ou overflow."
+            "Inspeção manual dos recortes dos depuradores 02, 06 e 12 em 320, 390 e 1280 px; sem cortes ou overflow.",
+            "Run mobile 48405706601 aprovado: 7.053 verificações, 1.026 análises, 2.356 capturas, 171 URLs e seis larguras; 0 violações e 0 incompletos axe.",
+            "Run navegação 48405706516 aprovado: 16 depuradores com reprodução sob comando, 39 cenários IMA, navegação e marcação Lido nas oito aulas.",
+            "Capturas finais da Aula 01 inspecionadas em 320, 390 e 1280 px; tabela, fatorial, depuradores 02/06/12 e ISP sem cortes ou overflow."
           ],
           "pending": [
-            "Aguardar os workflows 48405706601 e 48405706516 terminarem.",
-            "Inspecionar os novos artefatos mobile, incluindo axe e recortes 320/390 px após a tabela e ISP.",
-            "Reconciliar a fila e a homologação técnica somente após os workflows terminais.",
-            "Re-reservar Aula 01 e integração por CAS antes do merge; verificar Pages e assets publicados depois."
+            "Item 04 das 25 melhorias permanece parcial: estados/variáveis e visualizações existem, e as saídas são executadas e verificadas nos testes, mas saída e métricas ainda não estão em painéis independentes. Manter na fila; não declarar 100%.",
+            "TI-LIT-151–156 e TI-LIT-195 permanecem evidências candidatas; a análise semântica está registrada, mas o aceite final de cobertura depende de homologação explícita.",
+            "Integrar PR #10 por CAS e verificar workflows posteriores ao merge.",
+            "Confirmar publicação no GitHub Pages e identidade do HTML/assets servidos.",
+            "Solicitar aprovação explícita do usuário; não iniciar Aula 02."
           ],
-          "next_action": "Consultar os runs 48405706601 e 48405706516 até estado terminal; inspecionar capturas/relatórios; corrigir falhas recuperáveis sem enfraquecer testes; depois reservar novamente e integrar por CAS.",
+          "next_action": "Com as três famílias de workflows aprovadas e capturas inspecionadas, re-reservar Aula 01 e recursos globais por CAS, integrar PR #10 com expected_head_sha, verificar workflows pós-merge e GitHub Pages; então solicitar homologação explícita.",
           "count_before": 1,
           "count_after": 1,
-          "reservations_released": true
+          "reservations_released": false,
+          "reserved_resources": [
+            "ima-2026-11-24",
+            "global:automatic-didactic-examples",
+            "global:integration"
+          ],
+          "merge_ready": true
         }
       },
       "ima-2026-11-25": {
