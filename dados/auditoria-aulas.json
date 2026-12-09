@@ -7483,7 +7483,26 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "ima-2026-11-24": {
+        "execution_id": "a01-20261209-2014-f5c2",
+        "reserved_at": "2026-12-09T23:32:29.226Z",
+        "expires_at": "2026-12-10T01:32:29.226Z",
+        "status": "reserved"
+      },
+      "global:automatic-didactic-examples": {
+        "execution_id": "a01-20261209-2014-f5c2",
+        "reserved_at": "2026-12-09T23:32:29.226Z",
+        "expires_at": "2026-12-10T01:32:29.226Z",
+        "status": "reserved"
+      },
+      "global:integration": {
+        "execution_id": "a01-20261209-2014-f5c2",
+        "reserved_at": "2026-12-09T23:32:29.226Z",
+        "expires_at": "2026-12-10T01:32:29.226Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
