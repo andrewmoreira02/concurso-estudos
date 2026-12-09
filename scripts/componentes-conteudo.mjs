@@ -11,7 +11,7 @@ function renderDemo(b,code){
  if(code&&b.steps.some(step=>!Number.isInteger(step.line)||!code.code.split("\n")[step.line-1]?.trim()))throw Error("Linha de depuração inválida");
  return `<section class="ce-demo" data-ce-demo${code?' data-ce-debugger':''} aria-label="${safe(b.title)}"><h4>${safe(b.title)}</h4><p>${safe(b.description)}</p><p class="ce-demo-progress" data-demo-progress hidden></p>${code?renderBlock(code).replace("<pre ",`<pre tabindex="0" role="region" aria-label="Código do exemplo: ${safe(b.title)}" `):""}<div class="ce-demo-controls" hidden><button type="button" data-demo-action="previous">Anterior</button><button type="button" data-demo-action="pause">Reproduzir</button><button type="button" data-demo-action="next">Próxima</button><button type="button" data-demo-action="restart">Reiniciar</button>${code?'<button type="button" data-demo-action="finish">Resultado final</button><label>Velocidade <select data-demo-speed><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="2">Rápida</option></select></label>':''}</div>${b.steps.some(step=>step.tip!==undefined)?`<button class="ce-demo-tip-toggle" type="button" data-demo-tip-toggle aria-pressed="true" hidden>Ocultar dicas</button>`:""}<ol class="ce-demo-steps">${b.steps.map(step=>`<li${code?` data-demo-line="${step.line}"`:''}><strong>${safe(step.title)}</strong>${code?`<span class="ce-debug-line-label">Linha ${step.line}</span>`:''}<pre class="ce-demo-state">${safe(step.state)}</pre><p class="ce-demo-explanation">${safe(step.explanation)}</p>${step.tip===undefined?"":`<p class="ce-demo-tip" data-demo-tip><strong>Dica de estudo:</strong> ${safe(step.tip)}</p>`}</li>`).join("")}</ol><p class="ce-demo-status" data-demo-status role="status" hidden></p></section>`;
 }
-export function renderBlock(b,n=""){
+export function renderBlock(b,n="",{compactTables=false}={}){
  if(VISUAL_TYPES.has(b.type))return renderVisual(b);
  switch(b.type){
  case "text":return paragraphs(b.paragraphs);
@@ -21,7 +21,7 @@ export function renderBlock(b,n=""){
  case "tip":case "warning":return `<div class="${b.type==="tip"?"nl-tip":"nl-trap"}"><strong>${b.type==="tip"?"Para lembrar":"Armadilha de prova"}:</strong> ${str(b.text,b.type)}</div>`;
  case "formula":return `<div class="nl-formula"><h4>${str(b.title,"fórmula")}</h4><span class="nl-equation">${str(b.expression,"expressão")}</span><dl class="nl-legend">${list(b.legend,"legenda").map(x=>`<div><dt>${str(x.symbol,"símbolo")}</dt><dd>${str(x.meaning,"significado")}</dd></div>`).join("")}</dl><p>${str(b.explanation,"justificativa")}</p></div>`;
  case "fraction-formula":return `<div class="nl-formula"><h4>${str(b.title,"título da fração")}</h4><div class="ce-fraction-formula" role="math" aria-label="${str(b.aria,"expressão acessível")}"><span class="ce-fraction-left">${str(b.left,"lado esquerdo")}</span><span class="ce-stacked-fraction"><span class="ce-fraction-num">${str(b.numerator,"numerador")}</span><span class="ce-fraction-den">${str(b.denominator,"denominador")}</span></span></div><dl class="nl-legend">${list(b.legend,"legenda").map(x=>`<div><dt>${str(x.symbol,"símbolo")}</dt><dd>${str(x.meaning,"significado")}</dd></div>`).join("")}</dl><p>${str(b.explanation,"condições")}</p></div>`;
- case "table":{const headers=list(b.headers,"cabeçalhos");return `<table class="nl-compare"${headers.length>=2&&headers.length<=3?' data-ce-mobile-table="compact"':''} aria-label="${str(b.title,"título tabela")}"><caption>${str(b.title,"título tabela")}</caption><thead><tr>${headers.map(h=>`<th scope="col">${str(h,"cabeçalho")}</th>`).join("")}</tr></thead><tbody>${list(b.rows,"linhas").map(row=>{if(!Array.isArray(row)||row.length!==headers.length)fail("Tabela irregular");return `<tr>${row.map(x=>`<td>${str(x,"célula")}</td>`).join("")}</tr>`}).join("")}</tbody></table>`;}
+ case "table":{const headers=list(b.headers,"cabeçalhos");return `<table class="nl-compare"${compactTables&&headers.length>=2&&headers.length<=3?' data-ce-mobile-table="compact"':''} aria-label="${str(b.title,"título tabela")}"><caption>${str(b.title,"título tabela")}</caption><thead><tr>${headers.map(h=>`<th scope="col">${str(h,"cabeçalho")}</th>`).join("")}</tr></thead><tbody>${list(b.rows,"linhas").map(row=>{if(!Array.isArray(row)||row.length!==headers.length)fail("Tabela irregular");return `<tr>${row.map(x=>`<td>${str(x,"célula")}</td>`).join("")}</tr>`}).join("")}</tbody></table>`;}
  case "demo":return renderDemo(b);
  case "code":return `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible"><code>${str(b.code,"código")}</code></pre>`;
 
@@ -33,6 +33,6 @@ export function renderBlocks(blocks,n=""){
  return blocks.map((block,index)=>{
   if(block.type==="code"&&blocks[index+1]?.type==="demo"&&blocks[index+1].integrate_code===true)return "";
   if(block.type==="demo"&&block.integrate_code===true){const code=blocks[index-1];if(code?.type!=="code")throw Error("Depurador exige código imediatamente anterior");return renderDemo(block,code);}
-  return renderBlock(block,n);
+  return renderBlock(block,n,{compactTables:true});
  }).join("");
 }

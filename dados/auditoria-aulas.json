@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-a01-cache-scope-20261208-2307-b8e2",
-        "reserved_at": "2026-12-09T02:07:00Z",
-        "expires_at": "2026-12-09T04:07:00Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-a01-cache-scope-20261208-2307-b8e2",
-        "reserved_at": "2026-12-09T02:07:00Z",
-        "expires_at": "2026-12-09T04:07:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-a01-cache-scope-20261208-2307-b8e2",
-        "reserved_at": "2026-12-09T02:07:00Z",
-        "expires_at": "2026-12-09T04:07:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -9610,7 +9592,15 @@
             "Confirmar visualmente junto ao usuário; tradução automática mitigada, não comprovada como causa.",
             "Manter aceite semântico BASE-TI e inspeção visual anterior não encerrados."
           ],
-          "next_action": "Conferir resultados e capturas da versão corrigida; investigar qualquer falha recuperável, sem refazer código aprovado."
+          "next_action": "Conferir resultados e capturas da versão corrigida; investigar qualquer falha recuperável, sem refazer código aprovado.",
+          "scope_fix": {
+            "execution_id": "mel-a01-cache-scope-20261208-2307-b8e2",
+            "reference_head": "959752e7f3809cfc0d927b95957b79303b14dfde",
+            "failed_run": 48210377365,
+            "job": 147984761541,
+            "reason": "Quiz desatualizado: questoes-ima-2026-11-29.html; renderBlock compartilhado",
+            "fix": "Compactação habilitada explicitamente apenas por renderBlocks; renderBlock isolado dos questionários conserva HTML anterior; teste de escopo."
+          }
         }
       },
       "ima-2026-11-25": {
@@ -22249,7 +22239,15 @@
             "Confirmar visualmente junto ao usuário; tradução automática mitigada, não comprovada como causa.",
             "Manter aceite semântico BASE-TI e inspeção visual anterior não encerrados."
           ],
-          "next_action": "Conferir resultados e capturas da versão corrigida; investigar qualquer falha recuperável, sem refazer código aprovado."
+          "next_action": "Conferir resultados e capturas da versão corrigida; investigar qualquer falha recuperável, sem refazer código aprovado.",
+          "scope_fix": {
+            "execution_id": "mel-a01-cache-scope-20261208-2307-b8e2",
+            "reference_head": "959752e7f3809cfc0d927b95957b79303b14dfde",
+            "failed_run": 48210377365,
+            "job": 147984761541,
+            "reason": "Quiz desatualizado: questoes-ima-2026-11-29.html; renderBlock compartilhado",
+            "fix": "Compactação habilitada explicitamente apenas por renderBlocks; renderBlock isolado dos questionários conserva HTML anterior; teste de escopo."
+          }
         }
       }
     },
