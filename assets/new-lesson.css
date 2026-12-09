@@ -43,11 +43,11 @@ a{color:#9fe7f1}button,input,select{font:inherit}button,select,input{accent-colo
 /* Títulos longos no viewport mínimo: preservar palavras e tamanho legível. */
 @media(max-width:440px){ .ce-lesson-page.ce-new .nl-hero h1{font-size:clamp(1.35rem,5.5vw,1.8rem)!important;overflow-wrap:anywhere;word-break:normal}}
 
-/* Comparações simples das aulas diárias: manter semântica de tabela e mostrar
-   cabeçalhos uma vez. O fallback vertical comum continua nas tabelas complexas. */
+/* Comparações simples: o gerador marca a tabela nativa, sem conversão em cartões.
+   Cabeçalhos únicos, texto completo e quebra natural também no celular. */
 @media screen and (max-width:900px){
- .ce-lesson-page.ce-new .nl-section table.nl-compare:has(>thead>tr:only-child>th:nth-child(2)):not(:has(>thead>tr>th:nth-child(4),[rowspan],[colspan])){display:table!important;width:100%;min-width:0;max-width:100%;table-layout:auto;border-collapse:collapse;margin:10px 0;font-size:.875rem;line-height:1.35}
- .ce-lesson-page.ce-new .nl-section table.nl-compare:has(>thead>tr:only-child>th:nth-child(2)):not(:has(>thead>tr>th:nth-child(4),[rowspan],[colspan])) > caption{padding:0 2px 5px;font-weight:700;text-align:left;color:var(--nl-cyan);line-height:1.3}
- .ce-lesson-page.ce-new .nl-section table.nl-compare:has(>thead>tr:only-child>th:nth-child(2)):not(:has(>thead>tr>th:nth-child(4),[rowspan],[colspan])) :is(th,td){padding:5px 5px;vertical-align:top;white-space:normal;overflow-wrap:anywhere;word-break:normal}
- .ce-lesson-page.ce-new .nl-section table.nl-compare:has(>thead>tr:only-child>th:nth-child(2)):not(:has(>thead>tr>th:nth-child(4),[rowspan],[colspan])) + .ce-mobile-table-cards{display:none!important}
+ .ce-lesson-page.ce-new .nl-section table.nl-compare[data-ce-mobile-table="compact"]{display:table!important;width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0;font-size:.875rem;line-height:1.35}
+ .ce-lesson-page.ce-new .nl-section table.nl-compare[data-ce-mobile-table="compact"] > caption{padding:0 2px 5px;font-weight:700;text-align:left;color:var(--nl-cyan);line-height:1.3}
+ .ce-lesson-page.ce-new .nl-section table.nl-compare[data-ce-mobile-table="compact"] :is(th,td){padding:5px;vertical-align:top;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+ .ce-lesson-page.ce-new .nl-section table.nl-compare[data-ce-mobile-table="compact"]:has(>thead>tr>th:last-child:nth-child(2)) th:first-child{width:30%}
 }

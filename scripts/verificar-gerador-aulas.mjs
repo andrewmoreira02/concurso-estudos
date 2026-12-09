@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {renderLesson} from "./gerar-aula.mjs";
+import {newLessonAssetVersion} from "./versao-assets-aula.mjs";
 import {editorialSlugs,editorialDescriptionPattern,editorialBodyPattern} from "./limpeza-editorial.mjs";
 const d=JSON.parse(readFileSync(new URL("../modelos/aula-diaria.exemplo.json",import.meta.url),"utf8"));
 const html=renderLesson(d);
+assert.ok(html.includes('<html lang="pt-BR" translate="no" class="notranslate">'));
+assert.ok(html.includes('<meta name="google" content="notranslate">'));
+assert.ok(html.includes('../assets/new-lesson.css?v='+newLessonAssetVersion()));
 assert.equal((html.match(/data-ce-read=/g)||[]).length,2);
 assert.equal((html.match(/data-ce-nav=/g)||[]).length,2);
 assert.match(html,/max="2"/);
@@ -33,6 +37,7 @@ for (const slug of editorialSlugs()) {
 // Demonstrações: contrato, escape, dependências condicionais e preservação de leitura.
 const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
 const resultadoDemo=renderLesson(aulaComDemo);
+assert.equal((resultadoDemo.match(/data-ce-mobile-table="compact"/g)||[]).length,4);
 assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,15);
 assert.equal((resultadoDemo.match(/data-ce-read=/g)||[]).length,6);
 assert.match(resultadoDemo,/assets\/demonstracoes\.js/);

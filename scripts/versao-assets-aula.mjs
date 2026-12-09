@@ -6,3 +6,4 @@ function assetVersion(name,ext){
 }
 export function lessonAssetVersion(ext){return assetVersion("lesson-unified",ext);}
 export function demoAssetVersion(ext){return assetVersion("demonstracoes",ext);}
+export function newLessonAssetVersion(){return assetVersion("new-lesson","css");}

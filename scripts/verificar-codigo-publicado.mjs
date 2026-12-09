@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core';
 import { existsSync, readFileSync, mkdirSync } from 'node:fs';
-import { lessonAssetVersion, demoAssetVersion } from './versao-assets-aula.mjs';
+import { lessonAssetVersion, demoAssetVersion, newLessonAssetVersion } from './versao-assets-aula.mjs';
 import assert from 'node:assert/strict';
 import {editorialSlugs,editorialBodyPattern} from './limpeza-editorial.mjs';
 const base='https://andrewmoreira02.github.io/concurso-estudos/';
@@ -23,6 +23,10 @@ try{
     await page.goto('about:blank');
     const response=await page.goto(url.replace('#', '&tentativa='+attempt+'-'+Date.now()+'#'),{waitUntil:'domcontentloaded',timeout:20000});
     assert(response?.ok(),'HTTP '+response?.status());
+    assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+    assert.equal(await page.locator('html').getAttribute('translate'),'no');
+    assert.equal(await page.locator('meta[name="google"]').getAttribute('content'),'notranslate');
+    assert.equal(await page.locator('link[href*="new-lesson.css"]').getAttribute('href'),'../assets/new-lesson.css?v='+newLessonAssetVersion());
     const firstDebugger=page.locator('#d24-1-1 [data-ce-debugger]').first();
     const firstCode=firstDebugger.locator(':scope > pre > code');
     const keyword=firstCode.locator('.ce-syntax-keyword').first();
@@ -49,11 +53,13 @@ try{
     const tables=page.locator('.nl-section table.nl-compare');
     assert.equal(await tables.count(),4,'Quatro comparações da Aula 01');
     for(const table of await tables.all()){
+      assert.equal(await table.getAttribute('data-ce-mobile-table'),'compact');
       await table.waitFor({state:'visible',timeout:5000});
       const info=await table.evaluate(el=>{const rect=el.getBoundingClientRect();const style=getComputedStyle(el);const cards=el.nextElementSibling;
         return {title:el.caption.textContent,display:style.display,font:parseFloat(style.fontSize),width:rect.width,height:rect.height,overflow:el.scrollWidth-el.clientWidth,viewport:document.documentElement.clientWidth,headers:[...el.tHead.rows[0].cells].map(c=>c.textContent),rows:[...el.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent)),rowHeights:[...el.tBodies[0].rows].map(r=>r.getBoundingClientRect().height),cardsVisible:cards?.classList.contains('ce-mobile-table-cards')&&getComputedStyle(cards).display!=='none',cellOverflow:[...el.querySelectorAll('td,th')].some(c=>c.scrollWidth-c.clientWidth>2)}});
       assert.equal(info.display,'table',info.title);assert.ok(info.width<=info.viewport+2&&info.overflow<=2&&!info.cellOverflow,JSON.stringify(info));
       assert.ok(!info.cardsVisible&&info.font>=13,JSON.stringify(info));
+      assert.equal(await table.evaluate(el=>el.nextElementSibling?.classList.contains('ce-mobile-table-cards')||false),false,'Tabela compacta não deve gerar cartões');
       if(info.title==='Estruturas e operações'){
         assert.deepEqual(info.headers,['Estrutura','Regra','Aplicação']);
         assert.deepEqual(info.rows,[['Pilha','LIFO','Desfazer'],['Fila','FIFO','Atendimento'],['Conjunto','Sem duplicatas','IDs únicos'],['Mapa','Chave → valor','Cadastro']]);
@@ -163,7 +169,7 @@ for(const path of ['assets/demonstracoes.js','assets/demonstracoes.css','assets/
  let error;
  for(let attempt=0;attempt<12;attempt++){
   try{
-   const response=await fetch(base+path+'?v='+(path==='assets/new-lesson.css'?Date.now():demoAssetVersion(path.endsWith('.js')?'js':'css')),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   const response=await fetch(base+path+'?v='+(path==='assets/new-lesson.css'?newLessonAssetVersion():demoAssetVersion(path.endsWith('.js')?'js':'css')),{cache:'no-store',signal:AbortSignal.timeout(20000)});
    assert(response.ok,'HTTP '+response.status+' em '+path);
    assert.equal(await response.text(),expectedAsset,'Asset publicado diverge: '+path);
    console.log('Asset publicado idêntico: '+path);
