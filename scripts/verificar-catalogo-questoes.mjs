@@ -38,6 +38,9 @@ for(const l of lessons){
  }
  const marker='href="'+href+'">Questões ('+ids.length+')';
  if(!catalog.includes(marker))errors.push(l.id+': contagem/link do catálogo divergente');
+ const card=catalog.split('<article').find(x=>x.includes('data-lesson-id="'+l.id+'"'))?.split('</article>')[0]||'';
+ const summary=card.match(/(\d+)\s+válid[oa]s?\s*·\s*(\d+)\s+anulad[oa]s?/i);
+ if((annulled>0&&!summary)||(summary&&(Number(summary[1])!==ids.length-annulled||Number(summary[2])!==annulled)))errors.push(l.id+': resumo de válidas/anuladas do catálogo divergente');
 }
 
 const a01=json('dados/questionarios/questoes-ima-2026-11-24.json');
@@ -61,13 +64,14 @@ for(const id of ['ima-alg-furb26-q36-modulo-adapt-v1','ima-alg-furb26-q38-recurs
 }
 const quizHtml=read('aulas/questoes-ima-2026-11-24.html');
 const quizIds=[...quizHtml.matchAll(/data-ce-question="([^"]+)"/g)].map(x=>x[1]);
-if(JSON.stringify(quizIds)!==JSON.stringify(a01.questions.map(q=>q.id)))errors.push('Aula 01: HTML do questionário não corresponde aos 36 IDs do JSON');
+if(JSON.stringify(quizIds)!==JSON.stringify(a01.questions.map(q=>q.id)))errors.push('Aula 01: HTML do questionário não corresponde aos IDs do JSON');
 if(!quizHtml.includes('Página oficial do concurso')||!quizHtml.includes('Caderno e gabarito oficiais (ZIP)')||!quizHtml.includes('Gabarito de referência')||!quizHtml.includes('Gabarito oficial'))errors.push('Aula 01: links de fonte e gabaritos não estão visíveis no HTML');
 const literal=json('dados/rastreabilidade-ti-literal.json');
 for(const id of ['TI-LIT-151','TI-LIT-152','TI-LIT-153','TI-LIT-154','TI-LIT-155','TI-LIT-156'])if(!literal.objectives.some(x=>x.id===id))errors.push('Matriz literal sem objetivo '+id);
 const complements=json('dados/rastreabilidade-ti-complementos.json');
 if(!complements.objectives.some(x=>x.objective_id==='BASE-TI'&&x.lesson_id==='ima-2026-11-24'))errors.push('BASE-TI complementar da Aula 01 não está registrado separadamente da matriz literal');
-if(a01.questions.length!==36||a01.questions.filter(q=>!q.annulled).length!==35||a01.questions.filter(q=>q.annulled).length!==1)errors.push('Aula 01: contagem deve ser 36 itens, 35 válidos e 1 anulado');
+if(a01.questions.length!==37||a01.questions.filter(q=>!q.annulled).length!==36||a01.questions.filter(q=>q.annulled).length!==1)errors.push('Aula 01: versão atual exige 37 itens, 36 válidos e 1 anulado');
+if(!a01.questions.some(q=>q.id==='ima-d24-audit3-invariante'&&!q.annulled))errors.push('Aula 01: questão de invariante ausente');
 if(!a01.questions.some(q=>q.id==='ima-d24-audit3-recursao-ramificada'&&q.kind==='autoral'&&q.objectives?.includes('BASE-TI')))errors.push('Aula 01: questão autoral de recursão ramificada sem classificação complementar');
 if(!a01.questions.some(q=>q.id==='ima-d24-audit3-polimorfismo-integrado'&&q.kind==='autoral'&&q.objectives?.includes('TI-LIT-151')))errors.push('Aula 01: questão integradora de polimorfismo ausente');
 
