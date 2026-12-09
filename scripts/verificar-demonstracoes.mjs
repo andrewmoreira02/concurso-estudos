@@ -112,15 +112,20 @@ try {
   // Reprodução sob comando das quinze sequências com relógio controlado, sem esperar
   // minutos reais de animação. A pausa por aba oculta é testada com evento simulado.
   const auto = await browser.newPage({viewport:{width:385,height:780},deviceScaleFactor:3,isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
-  await auto.clock.install();
+  const inicioRelogio = new Date('2026-12-08T00:00:00Z');
+  await auto.clock.install({time:inicioRelogio});
+  // Congelar o relógio para que chamadas de automação e carga do runner não avancem etapas.
+  await auto.clock.pauseAt(new Date(+inicioRelogio+1000));
   await auto.goto(url);
+  await auto.clock.runFor(100);
   await auto.locator('.ce-debug-active').first().waitFor();
   const todas=auto.locator('[data-ce-debugger]');
   const primeira=todas.first();
   const estadoAuto=primeira.locator('[data-demo-progress]');
   async function mostrarCodigo(exemplo){
     await exemplo.locator(':scope > pre').evaluate(elemento=>elemento.scrollIntoView({block:'center',behavior:'instant'}));
-    // IntersectionObserver é assíncrono; só avançar o relógio após a observação.
+    // IntersectionObserver é assíncrono; drenar quadros com o relógio congelado.
+    await auto.clock.runFor(100);
     await exemplo.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached',timeout:10000});
   }
   await mostrarCodigo(primeira);
@@ -130,6 +135,7 @@ try {
   await auto.clock.fastForward(10000);
   assert.doesNotMatch(await estadoAuto.textContent(), /^Etapa 1 /);
   await auto.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await auto.clock.runFor(100);
   await primeira.locator(':scope[data-demo-in-view="false"]').waitFor({state:'attached',timeout:10000});
   const fora=await estadoAuto.textContent();
   await auto.clock.fastForward(10000);
@@ -145,7 +151,9 @@ try {
   await auto.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
   for(const exemplo of await todas.all()){
     await exemplo.locator('[data-demo-speed]').selectOption('2');
-    await mostrarCodigo(exemplo);
+    // No painel alto, iniciar pelos próprios controles, mesmo com parte do código fora do viewport.
+    await exemplo.locator('.ce-demo-controls').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    await auto.clock.runFor(100);
     await exemplo.locator('[data-demo-action="restart"]').evaluate(botao=>botao.click());
     assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
     // Drenar quadros e notificações assíncronas de geometria antes de iniciar o relógio.
@@ -155,8 +163,12 @@ try {
     const etapas=await exemplo.locator('.ce-demo-steps > li').count();
     const titulo=await exemplo.locator('h4').textContent();
     for(let passo=1;passo<etapas;passo++){
-      await auto.clock.fastForward(5000);
-      await auto.clock.runFor(50);
+      // Executar todos os callbacks (não fastForward, que pode descartar timers).
+      // Cada etapa precisa avançar em até 5 s a 2x, sem saltar etapas.
+      for(let bloco=0;bloco<10;bloco++){
+        await auto.clock.runFor(500);
+        if(await exemplo.locator('[data-demo-progress]').textContent()!=='Etapa '+passo+' de '+etapas)break;
+      }
       assert.equal(await exemplo.locator('[data-demo-progress]').textContent(),'Etapa '+(passo+1)+' de '+etapas,
         'Reprodução sob comando: '+titulo+'; etapa '+(passo+1)+'; código visível='+await exemplo.getAttribute('data-demo-in-view')+'; botão='+await exemplo.locator('[data-demo-action="pause"]').textContent());
     }
@@ -169,8 +181,8 @@ try {
   const exemplo = reduzida.locator('[data-ce-demo]').first();
   await exemplo.scrollIntoViewIfNeeded();
   assert.equal(await exemplo.locator('[data-demo-action="pause"]').textContent(), 'Reproduzir');
-  // Painéis roláveis precisam ser alcançáveis pelo teclado também em 320 px.
-  // Largura útil do painel e todas as linhas presentes desde o início.
+  // O painel de altura natural permanece alcançável pelo teclado em 320 px.
+  // Largura útil, todas as linhas disponíveis e sem rolagem interna.
   await reduzida.locator('.ce-debug-active').first().waitFor();
   for (const depurador of await reduzida.locator('[data-ce-debugger]').all()) {
     const codigo = depurador.locator(':scope > pre > code');
@@ -189,11 +201,8 @@ try {
     await painel.focus();
     assert.equal(await painel.evaluate(elemento => document.activeElement === elemento), true);
     const rolavel = await painel.evaluate(elemento => elemento.scrollHeight > elemento.clientHeight + 2);
-    if (rolavel) {
-      await painel.evaluate(elemento => { elemento.scrollTop = 0; });
-      await painel.press('ArrowDown');
-      await reduzida.waitForFunction(elemento => elemento.scrollTop > 0, await painel.elementHandle(), {timeout: 2500});
-    }
+    assert.equal(rolavel,false,'Painel mobile não pode ter rolagem vertical interna');
+    assert.equal(await painel.evaluate(el=>getComputedStyle(el).maxHeight),'none');
   }
   await exemplo.scrollIntoViewIfNeeded();
   await reduzida.waitForTimeout(9500);

@@ -38,7 +38,7 @@
    Escopo: somente aulas com depuradores; desktop mantém os cartões existentes. */
 @media screen and (max-width: 600px) {
   .ce-lesson-page .nl-layout:has([data-ce-debugger]) { padding-inline: 0 !important; }
-  .ce-lesson-page .nl-main:has([data-ce-debugger]) { padding-inline: 8px !important; }
+  .ce-lesson-page .nl-main:has([data-ce-debugger]) { padding-inline: 5px !important; }
   .ce-lesson-page .nl-chapter:has([data-ce-debugger]),
   .ce-lesson-page .nl-section:has([data-ce-debugger]) {
     padding-inline: 0 !important; border: 0 !important; border-radius: 0 !important;
@@ -56,10 +56,9 @@
   .ce-demo[data-ce-debugger] > h4 + p { margin: .3rem 0; font-size: .88rem; line-height: 1.4; }
   .ce-demo[data-ce-debugger] .ce-demo-progress { margin: .35rem 0; font-size: .9rem; }
   .ce-lesson-page main .ce-demo[data-ce-debugger] > pre {
-    width: 100%; max-width: 100%; padding: 8px !important; margin: .35rem 0 .5rem;
-    max-height: min(43vh, 23rem); max-height: min(43svh, 23rem);
-    overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior-y: contain;
-    font-size: .88rem; line-height: 1.5; tab-size: 4;
+    width: 100%; max-width: 100%; padding: 4px !important; margin: .35rem 0 .5rem;
+    height: auto !important; max-height: none !important; overflow: visible !important;
+    font-size: clamp(12px, 3.4vw, 14px) !important; letter-spacing: -.25px; line-height: 1.5; tab-size: 4;
   }
   /* Uma linha lógica por bloco, preservando espaços e quebras no texto copiável.
      O recuo da numeração é menor e a linha ativa tem destaque de largura inteira. */
@@ -67,7 +66,7 @@
     white-space: normal !important;
   }
   .ce-demo[data-ce-debugger] .ce-debug-code-line {
-    display: block; position: relative; padding-inline-start: 2.5ch;
+    display: block; position: relative; padding-inline-start: 2.6ch;
     white-space: pre-wrap !important; word-break: normal; overflow-wrap: anywhere;
     min-height: 1.5em;
   }

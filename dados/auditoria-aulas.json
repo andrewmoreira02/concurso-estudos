@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-debug-altura-natural-20261208-a921",
-        "reserved_at": "2026-12-09T00:10:45.784Z",
-        "expires_at": "2026-12-09T02:10:45.784Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-debug-altura-natural-20261208-a921",
-        "reserved_at": "2026-12-09T00:10:45.784Z",
-        "expires_at": "2026-12-09T02:10:45.784Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-debug-altura-natural-20261208-a921",
-        "reserved_at": "2026-12-09T00:10:45.784Z",
-        "expires_at": "2026-12-09T02:10:45.784Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -21842,6 +21824,63 @@
             "pages_passed": 48188513000,
             "at": "2026-12-08T23:40:33.662Z"
           }
+        },
+        "followup_natural_height_20261208": {
+          "execution_id": "mel-debug-altura-natural-20261208-a921",
+          "reference_head": "9df5546122492a57c76566306c0c2b3fd6691687",
+          "at": "2026-12-09T00:15:32.235Z",
+          "status": "implementado_aguardando_validacao",
+          "assets": {
+            "css": "66f549f09208360b8933dc8f41118bc6872c138a",
+            "js": "a2ad987ed71af065467e6fae53a548c924d11103",
+            "html": "51367e492fe05815ac15a0d1f6f1e1247264cc22"
+          },
+          "previous": {
+            "passed": [
+              48188966786,
+              48188966173,
+              48188513182,
+              48188513357,
+              48188513224,
+              48188513201
+            ],
+            "failed_run": 48188513168,
+            "failed_job": 147909847341,
+            "actual": "Etapa 18 de 26",
+            "expected": "Etapa 19 de 26",
+            "visible": true,
+            "button": "Pausar"
+          },
+          "local": {
+            "artifact": 16230177205,
+            "environment": "Chromium local HTML e assets injetados; armazenamento sintético, sem rede",
+            "widths": [
+              320,
+              360,
+              385,
+              390,
+              430,
+              1280
+            ],
+            "panels": 15,
+            "mobile_formula_occurrences_per_width": 2,
+            "mobile_internal_scroll": false,
+            "mobile_font_px": [
+              12,
+              14
+            ],
+            "generator_check": true,
+            "clock_frozen": true,
+            "sequences": 15,
+            "steps": 234,
+            "queue_stack": "26/26"
+          },
+          "pending": [
+            "CI e publicação da versão integrada",
+            "Inspeção visual final dos 15 exemplos e confirmação de foco/navegação",
+            "Aceite semântico restante da Aula 01"
+          ],
+          "next_action": "Reconciliar workflows do commit integrador e sucessores; inspecionar capturas atuais, corrigir falhas recuperáveis e remover subtarefas aceitas."
         }
       }
     },

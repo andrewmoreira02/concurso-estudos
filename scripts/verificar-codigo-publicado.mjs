@@ -10,7 +10,7 @@ assert(chrome,'Chromium indisponível');
 const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox']});
 mkdirSync('artifacts/codigo-publicado',{recursive:true});
 try{
- for(const width of [320,385,390,1280]){
+ for(const width of [320,360,385,390,430,1280]){
   // Aproximação POCO F8 Pro: 1156 px físicos / DPR 3 ≈ 385 CSS px;
   // altura CSS 780 estima a área útil com barras do navegador. Não é aparelho físico.
   const poco=width===385;
@@ -65,6 +65,7 @@ try{
    return await page.locator('.ce-demo-navigation-obscuring').count();
  }
  let colisoesObservadas=0;
+ let linhasCentro=0;
 
     for(let indice=0;indice<await demos.count();indice++){
       const demo=demos.nth(indice);
@@ -74,7 +75,22 @@ try{
         assert.ok(geometria.painel>=geometria.viewport*.92,JSON.stringify(geometria));
         assert.ok(geometria.code>=geometria.viewport*.85,JSON.stringify(geometria));
         assert.ok(geometria.overflow<=3,JSON.stringify(geometria));
+        const dimensoes=await demo.locator(':scope > pre').evaluate(painel=>({
+          scrollVertical:painel.scrollHeight-painel.clientHeight,
+          scrollHorizontal:painel.scrollWidth-painel.clientWidth,
+          maxHeight:getComputedStyle(painel).maxHeight,
+          fontSize:parseFloat(getComputedStyle(painel.querySelector('code')).fontSize)
+        }));
+        assert.ok(dimensoes.scrollVertical<=2&&dimensoes.scrollHorizontal<=2&&dimensoes.maxHeight==='none'&&dimensoes.fontSize>=12,JSON.stringify(dimensoes));
         assert.ok(await demo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.length>1&&linhas.every(linha=>getComputedStyle(linha).display!=='none')));
+        const centros=await demo.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.filter(l=>l.textContent.trim()==='meio = (esquerda + direita) // 2').map(l=>({
+          texto:l.textContent,altura:l.getBoundingClientRect().height,linha:parseFloat(getComputedStyle(l).lineHeight)
+        })));
+        for(const centro of centros){
+          assert.equal(centro.texto,'        meio = (esquerda + direita) // 2','Indentação original preservada');
+          assert.ok(centro.altura<=centro.linha+2,'Cálculo central quebrado em '+width+'px: '+JSON.stringify(centro));
+          linhasCentro++;
+        }
       }
       await demo.locator('[data-demo-action="restart"]').click();
       for(const alvo of [demo.locator(':scope > pre'),demo.locator('.ce-demo-controls'),demo.locator('.ce-demo-steps > li:not([hidden])')]){
@@ -96,6 +112,7 @@ try{
       await demo.locator('[data-demo-action="finish"]').click();
       await demo.screenshot({path:nome+'.png',scale:'css'});
     }
+    if(width<=600)assert.equal(linhasCentro,2,'Conferir os dois exemplos de busca binária');
     assert.ok(colisoesObservadas>0,'Nenhuma colisão exercitada em '+width+'px');
     console.log('Colisões de navegação verificadas: '+width+'px; '+colisoesObservadas);
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));

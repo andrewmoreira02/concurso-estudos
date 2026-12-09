@@ -146,7 +146,6 @@
     }
     const codigo = demonstracao.querySelector(":scope > pre > code");
     let linhas = [];
-    const telaPequena = window.matchMedia("(max-width: 600px)");
     function prepararLinhas(){
       if(!codigo||linhas.length)return;
       const fragmento=document.createDocumentFragment();
@@ -168,12 +167,6 @@
       progresso.textContent = "Etapa " + (etapaAtual + 1) + " de " + etapas.length;
       const linhaAtual = etapas[etapaAtual].dataset.demoLine;
       for(const linha of linhas){const ativa=linha.dataset.line===linhaAtual;linha.classList.toggle("ce-debug-active",ativa);if(ativa)linha.setAttribute("aria-current","step");else linha.removeAttribute("aria-current");}
-      const ativa=linhas.find(linha=>linha.classList.contains("ce-debug-active"));
-      if(ativa&&codigo?.parentElement&&telaPequena.matches){
-        const painel=codigo.parentElement;
-        const limite=painel.getBoundingClientRect(), alvo=ativa.getBoundingClientRect();
-        if(alvo.top<limite.top||alvo.bottom>limite.bottom)painel.scrollTop+=alvo.top-limite.top-painel.clientHeight/3;
-      }
       controles.querySelector('[data-demo-action="previous"]').disabled = etapaAtual === 0;
       controles.querySelector('[data-demo-action="next"]').disabled = etapaAtual === etapas.length - 1;
       botaoPausa.disabled = etapaAtual === etapas.length - 1;
@@ -209,16 +202,20 @@
     controles.hidden = progresso.hidden = status.hidden = false;
     renderizar();
     if ("IntersectionObserver" in window) {
+      const alvos = [codigo?.parentElement, controles, demonstracao.querySelector(".ce-demo-steps")].filter(Boolean);
+      const visibilidade = new Map(alvos.map(alvo => [alvo, false]));
       const observador = new IntersectionObserver(entradas => {
         const estavaVisivel = visivel;
-        visivel = entradas.some(entrada => entrada.isIntersecting && entrada.intersectionRatio >= .1);
+        for (const entrada of entradas) visibilidade.set(entrada.target, entrada.isIntersecting && entrada.intersectionRatio >= .1);
+        visivel = [...visibilidade.values()].some(Boolean);
         if (estavaVisivel && !visivel) { pausado = true; renderizar(); }
         demonstracao.dataset.demoInView = String(visivel);
         // Não reiniciar o relógio por notificações que mantêm o mesmo estado.
         if (visivel !== estavaVisivel) programar();
       }, {threshold: [0, .1]});
-      // Estar com o fim do cartão visível não significa estar vendo o código.
-      observador.observe(codigo?.parentElement || demonstracao);
+      // Com altura natural, a região útil inclui código, controles e explicação ativa.
+      // Não reproduzir apenas porque o título ou um cartão vizinho está visível.
+      alvos.forEach(alvo => observador.observe(alvo));
     } else {
       pausado = true; visivel = true; renderizar();
     }
