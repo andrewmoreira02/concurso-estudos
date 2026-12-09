@@ -752,7 +752,20 @@
       "blocks": [
         {
           "type": "code",
-          "code": "def busca(v, x):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = (e + d) // 2\n        if v[m] == x:\n            return m\n        if v[m] < x:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1"
+          "code": "def busca(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        if vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n    return -1\n\nprint(busca([2, 4, 6, 8, 10], 7))",
+          "language": "python"
+        }
+      ],
+      "revision": 2,
+      "revision_history": [
+        {
+          "revision": 1,
+          "code": "def busca(v, x):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = (e + d) // 2\n        if v[m] == x:\n            return m\n        if v[m] < x:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1",
+          "reason": "Versão anterior usava abreviações e não declarava explicitamente a linguagem; preservada para histórico."
+        },
+        {
+          "revision": 2,
+          "reason": "Código completo com nomes descritivos e linguagem Python explícita; enunciado e gabarito preservados."
         }
       ]
     },
@@ -846,6 +859,98 @@
         "official_url": "https://concursos.furb.br/concurso/511",
         "question": "Questão 38",
         "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12"
+      }
+    },
+    {
+      "id": "ima-d24-audit3-recursao-ramificada",
+      "kind": "autoral",
+      "section_ids": [
+        "d24-1-3"
+      ],
+      "difficulty": "intermediaria",
+      "prompt": "Considere a função recursiva abaixo, sem memorização. Qual alternativa descreve corretamente o custo de tempo e o espaço auxiliar máximo da pilha ao calcular fibonacci(n)?",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def fibonacci(numero):\n    if numero <= 1:\n        return numero\n    return fibonacci(numero - 1) + fibonacci(numero - 2)\n\nprint(fibonacci(4))"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Tempo Θ(n) e espaço auxiliar Θ(1), pois existe apenas uma função."
+        },
+        {
+          "id": "b",
+          "text": "Tempo exponencial Θ(φⁿ) (limitado superiormente por O(2ⁿ)) e espaço auxiliar O(n), pela profundidade da pilha."
+        },
+        {
+          "id": "c",
+          "text": "Tempo Θ(n log n) e espaço auxiliar Θ(log n), pois cada chamada divide o problema em duas metades independentes."
+        },
+        {
+          "id": "d",
+          "text": "Tempo Θ(n²) e espaço auxiliar Θ(n²), pois cada chamada guarda uma matriz de resultados."
+        },
+        {
+          "id": "e",
+          "text": "A função não termina, porque toda chamada recursiva gera duas novas chamadas."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Cada chamada com numero maior que 1 abre duas chamadas. A árvore repete subproblemas, como fibonacci(2), produzindo crescimento exponencial do total de chamadas. A profundidade máxima segue a cadeia numero, numero-1, ... até o caso-base, portanto a pilha auxiliar é O(n). Para a recorrência ingênua de Fibonacci, o crescimento exato é Θ(φⁿ), com φ=(1+√5)/2; O(2ⁿ) é um limite superior mais simples.",
+      "distractors": {
+        "a": "Confunde recursão ramificada com uma solução iterativa ou com uma recursão linear que mantém apenas um estado.",
+        "c": "A divisão em duas chamadas não reduz o tamanho para n/2; ela chama n-1 e n-2 e repete subproblemas.",
+        "d": "Não há matriz de tamanho n por n; o espaço é dominado pela profundidade da pilha, não pelo total de nós da árvore.",
+        "e": "O caso-base numero <= 1 encerra os ramos. A existência de duas chamadas não impede a terminação."
+      }
+    },
+    {
+      "id": "ima-d24-audit3-polimorfismo-integrado",
+      "kind": "autoral",
+      "section_ids": [
+        "d24-2-2"
+      ],
+      "difficulty": "intermediaria",
+      "prompt": "Considere o código Java abaixo. Qual alternativa explica corretamente o despacho de falar(), a seleção da sobrecarga identificarTipo() e a validade do retorno covariante em copiar()?",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "java",
+          "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"animal\"; }\n        Animal copiar() { return new Animal(); }\n    }\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n        @Override\n        Cao copiar() { return new Cao(); }\n    }\n    static String identificarTipo(Object conteudo) { return \"Object\"; }\n    static String identificarTipo(String conteudo) { return \"String\"; }\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n        Cao copia = new Cao().copiar();\n        System.out.println(copia.getClass().getSimpleName());\n    }\n}"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "animal.falar() executa Animal.falar(); identificarTipo(conteudo) seleciona String pelo objeto real; Cao.copiar() é inválido porque o retorno precisa ser exatamente Animal."
+        },
+        {
+          "id": "b",
+          "text": "animal.falar() executa Cao.falar(); identificarTipo(conteudo) seleciona Object pelo tipo estático da expressão; Cao.copiar() é válido porque Cao é subtipo de Animal."
+        },
+        {
+          "id": "c",
+          "text": "Sobrecarga e sobrescrita são sempre resolvidas em execução pelo tipo dinâmico do objeto."
+        },
+        {
+          "id": "d",
+          "text": "Métodos static participam do despacho dinâmico e métodos private são herdados normalmente."
+        },
+        {
+          "id": "e",
+          "text": "Retorno covariante permite alterar os parâmetros do método, mas exige manter exatamente o tipo de retorno da classe-base."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "A sobrescrita é resolvida em execução pelo objeto concreto, então animal.falar() chama Cao.falar(). A sobrecarga é escolhida em compilação usando o tipo estático Object de conteudo, portanto identificarTipo(Object) é selecionado. Cao.copiar() pode retornar Cao porque esse tipo é subtipo de Animal e os parâmetros continuam iguais.",
+      "distractors": {
+        "a": "Troca tipo estático por dinâmico na sobrecarga e rejeita incorretamente o retorno covariante.",
+        "c": "A sobrecarga é resolvida em compilação; apenas a sobrescrita depende do objeto real em execução.",
+        "d": "Métodos static são ocultados, não despachados polimorficamente; métodos private não são sobrescritos.",
+        "e": "Retorno covariante especializa o tipo devolvido; não altera a lista de parâmetros."
       }
     }
   ]
