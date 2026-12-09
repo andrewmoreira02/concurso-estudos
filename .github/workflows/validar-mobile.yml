@@ -8,6 +8,7 @@ on:
       - 'assets/**'
       - 'scripts/verificar-mobile.mjs'
       - 'scripts/verificar-demonstracoes.mjs'
+      - 'scripts/verificar-saidas-depuradores.mjs'
       - 'scripts/verificar-sincronizacao.mjs'
       - 'scripts/verificar-adaptacao.mjs'
       - 'scripts/verificar-lido-final.mjs'
@@ -45,6 +46,7 @@ on:
       - 'assets/**'
       - 'scripts/verificar-mobile.mjs'
       - 'scripts/verificar-demonstracoes.mjs'
+      - 'scripts/verificar-saidas-depuradores.mjs'
       - 'scripts/verificar-sincronizacao.mjs'
       - 'scripts/verificar-adaptacao.mjs'
       - 'scripts/verificar-lido-final.mjs'
@@ -84,6 +86,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Gerar páginas didáticas a partir dos dados
         run: node scripts/regerar-materiais.mjs
       - name: Instalar dependência de navegador de teste
