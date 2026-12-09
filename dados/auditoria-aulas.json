@@ -7507,12 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "global:editorial-automation": {
-        "execution_id": "mel-auto-hourly-20261209-2048-r9",
-        "reserved_at": "2026-12-09T20:48:35Z",
-        "expires_at": "2026-12-09T22:48:35Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -23981,10 +23975,10 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "mel-auto-rules-20261209-1842-f2c7",
-        "at": "2026-12-09T18:42:00Z",
+        "execution_id": "mel-auto-hourly-20261209-2048-r9",
+        "at": "2026-12-09T20:48:35Z",
         "status": "implementado_aguardando_validacao",
-        "head": "740cb35ce8c9fb880e3233ca98e796546b3761d3",
+        "head": "958aa2be8e96662b7eebd3b50657896e574cd0eb",
         "branch": "main",
         "files": [
           "AGENTS.md",
@@ -24000,9 +23994,8 @@
         "runs": [
           {
             "id": 48377806543,
-            "name": "Validar geradores didáticos",
-            "status": "completed",
             "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377806543",
+            "status": "completed",
             "jobs": [
               {
                 "id": 148567219137,
@@ -24011,19 +24004,10 @@
                 "conclusion": "success",
                 "steps": [
                   {
-                    "name": "Regenerar páginas geradas antes das validações",
-                    "status": "completed",
-                    "conclusion": "success"
-                  },
-                  {
                     "name": "Run node scripts/verificar-auditoria-paralela.mjs",
                     "status": "completed",
-                    "conclusion": "success"
-                  },
-                  {
-                    "name": "Publicar HTML gerado no push de main",
-                    "status": "completed",
-                    "conclusion": "success"
+                    "conclusion": "success",
+                    "number": 13
                   }
                 ]
               }
@@ -24031,9 +24015,8 @@
           },
           {
             "id": 48377804626,
-            "name": "pages build and deployment",
-            "status": "completed",
             "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377804626",
+            "status": "completed",
             "jobs": [
               {
                 "id": 148567224715,
@@ -24057,28 +24040,61 @@
                 "steps": []
               }
             ]
+          },
+          {
+            "id": 48377976688,
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377976688",
+            "status": "completed",
+            "jobs": [
+              {
+                "id": 148567845679,
+                "name": "build",
+                "status": "completed",
+                "conclusion": "success",
+                "steps": []
+              },
+              {
+                "id": 148568208090,
+                "name": "report-build-status",
+                "status": "completed",
+                "conclusion": "success",
+                "steps": []
+              },
+              {
+                "id": 148568208257,
+                "name": "deploy",
+                "status": "completed",
+                "conclusion": "success",
+                "steps": []
+              }
+            ]
           }
         ],
-        "prior_checkpoint_ref": "740cb35ce8c9fb880e3233ca98e796546b3761d3",
+        "prior_checkpoint_ref": "958aa2be8e96662b7eebd3b50657896e574cd0eb",
         "verified": [
           "Atualização da automação existente retornou success=true; cadência FREQ=HOURLY preservada.",
           "Reserva MEL-AUTO e integração por CAS confirmada; PRs abertos consultados (zero).",
           "Integração por ref sem force e expected_sha; diff conferido de seis arquivos.",
           "Regras de homologação, continuidade e checkpoints atualizadas; suíte existente ampliada sem retirar asserts.",
-          "Workflows do commit de implementação localizados; jobs consultados."
+          "Workflows do commit de implementação localizados; jobs consultados.",
+          "Reconsulta direta de 7 jobs dos três workflows: todos success, incluindo teste de auditoria paralela e deploy de encerramento."
         ],
         "pending": [
-          "Confirmar teste verificar-auditoria-paralela.mjs no workflow 48377806543 e demais passos pertinentes; corrigir falhas recuperáveis.",
-          "Confirmar Pages 48377804626 e eventuais sucessores pertinentes.",
-          "Verificar três disparos horários consecutivos reais após a mudança, com evidência do agendador e commits/checkpoints de avanço; nenhum comprovado nesta execução manual.",
-          "Investigar causa das interrupções caso persistam; consulta detalhada anterior ao agendador retornou 404."
+          "Comprovar três ocorrências horárias consecutivas por histórico do agendador e evidência durável; não contar sem identificador confirmado.",
+          "Investigar interrupções recorrentes e reconciliar eventuais sucessores pertinentes."
         ],
-        "next_action": "Consultar jobs dos runs 48377806543 e 48377804626 pelo SHA 740cb35ce8c9fb880e3233ca98e796546b3761d3; se falha, obter logs e corrigir. Registrar três ocorrências agendadas consecutivas com IDs/horários e evidência verificável de avanço, sem contar execução manual; manter MEL-AUTO e issue #1 até aceite integral.",
+        "next_action": "Consultar histórico do agendador para identificar a ocorrência de 09/12 17:48 BRT e vincular ao commit deste checkpoint; reconsultar CI do fechamento e continuar primeira tarefa elegível.",
         "scheduled_verification": {
           "required_consecutive": 3,
           "verified": [],
           "configuration_updated": true,
-          "manual_execution_excluded": true
+          "manual_execution_excluded": true,
+          "observed_candidate": {
+            "at": "2026-12-09T20:48:35Z",
+            "execution_id": "mel-auto-hourly-20261209-2048-r9",
+            "reservation_commit": "958aa2be8e96662b7eebd3b50657896e574cd0eb",
+            "scheduler_id_confirmed": false
+          }
         }
       },
       "global:automatic-didactic-examples": {
