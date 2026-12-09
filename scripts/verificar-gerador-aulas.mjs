@@ -59,6 +59,23 @@ assert.match(resultadoDemo,/saída:\n10\n0/);
 const invalida=structuredClone(aulaComDemo);invalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps=[];assert.throws(()=>renderLesson(invalida),/2–30/);
 
 
+// Contrato visual declarativo: renderização estática, escape e rejeição de dados inválidos.
+const visualModel=JSON.parse(readFileSync(new URL("../modelos/depurador-visual.exemplo.json",import.meta.url),"utf8"));
+const withVisual=structuredClone(aulaComDemo);
+const visualStep=withVisual.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps[0];
+visualStep.visuals=visualModel.visuals;
+assert.match(renderLesson(withVisual),/data-demo-visual-kind="frames"/);
+assert.match(renderLesson(withVisual),/Nada impresso até esta etapa/);
+visualStep.visuals[0].cells[0].value="<script>visual</script>";
+assert.match(renderLesson(withVisual),/&lt;script&gt;visual&lt;\/script&gt;/);
+visualStep.visuals[0].cells[0].active="sim";
+assert.throws(()=>renderLesson(withVisual),/Célula visual inválida/);
+visualStep.visuals=[{kind:"inexistente",title:"x",cells:[]}];
+assert.throws(()=>renderLesson(withVisual),/Grupo visual inválido/);
+assert.match(resultadoDemo,/data-demo-visual-kind="references"/);
+assert.match(resultadoDemo,/data-demo-visual-kind="dependencies"/);
+assert.match(resultadoDemo,/data-demo-visual-kind="frames"/);
+
 // Executar programas completos e confrontar suas saídas com o roteiro.
 import {execFileSync} from "node:child_process";
 import {mkdtempSync,writeFileSync,rmSync} from "node:fs";

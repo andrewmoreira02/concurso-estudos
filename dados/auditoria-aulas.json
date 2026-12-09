@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "mel-a01-visual-20261208-e4b7",
-        "reserved_at": "2026-12-09T02:46:00.000Z",
-        "expires_at": "2026-12-09T04:46:00.000Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "mel-a01-visual-20261208-e4b7",
-        "reserved_at": "2026-12-09T02:46:00.000Z",
-        "expires_at": "2026-12-09T04:46:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-a01-visual-20261208-e4b7",
-        "reserved_at": "2026-12-09T02:46:00.000Z",
-        "expires_at": "2026-12-09T04:46:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -9619,6 +9601,39 @@
             "reason": "Quiz desatualizado: questoes-ima-2026-11-29.html; renderBlock compartilhado",
             "fix": "Compactação habilitada explicitamente apenas por renderBlocks; renderBlock isolado dos questionários conserva HTML anterior; teste de escopo."
           }
+        },
+        "followup_visual_declarativo_20261208": {
+          "execution_id": "mel-a01-visual-20261208-e4b7",
+          "status": "implementado_aguardando_validacao",
+          "reference_head": "7e0214ede7886be04da174d9772ef2d6c5b7927e",
+          "materials": [
+            "ima-2026-11-24"
+          ],
+          "count_before": 1,
+          "count_after": 1,
+          "verified": [
+            "Gerador original reproduz HTML anterior byte a byte em avaliação JavaScript com hashes atuais injetados; novo HTML produzido pelo mesmo renderizador com extensão declarativa.",
+            "15 depuradores, 6 IDs Lido, 4 tabelas compactas e todas as linhas/dicas dos roteiros preservados; fontes de questões inalteradas.",
+            "Portal FURB 584 consultado; conferência atômica integral do edital ainda pendente."
+          ],
+          "implemented_candidates": [
+            1,
+            2,
+            10,
+            12,
+            13,
+            15,
+            18
+          ],
+          "partial": [
+            19,
+            23
+          ],
+          "pending": [
+            "Confirmar CI e Pages do commit de implementação; inspecionar capturas e validar todas as visualizações e estados.",
+            "Concluir demais recomendações da tabela de 25 e mapear evidências antes de remover linhas. Não homologar nem iniciar Aula 02."
+          ],
+          "next_action": "Consultar HEAD, identificar commit desta implementação e runs push associados; corrigir falhas, executar regressão e continuar Aula 01."
         }
       },
       "ima-2026-11-25": {

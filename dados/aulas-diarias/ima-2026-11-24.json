@@ -18,6 +18,7 @@
             {
               "type": "text",
               "paragraphs": [
+                "Imagine procurar um nome entre 8, 16 e 32 registros. Se for necessário examinar todos, dobrar a entrada dobra o trabalho máximo; se cada passo elimina metade dos candidatos, dobrar a entrada acrescenta apenas uma sondagem no pior caso. Complexidade descreve como o trabalho cresce à medida que a entrada aumenta.",
                 {
                   "term": "Busca linear",
                   "text": "Percorre elementos em sequência. Melhor caso Θ(1), pior caso Θ(n)."
@@ -121,6 +122,23 @@
                 {
                   "term": "Limite ajustado versus limite superior frouxo",
                   "text": "Para n≥2, log₂(n)≤n≤n². Uma função de custo Θ(log n) também pertence a O(n) e O(n²); esses limites superiores são verdadeiros, porém menos informativos. Se a pergunta exigir a ordem de crescimento, procure o limite ajustado Θ ou o menor limite superior entre as opções."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "Índices e tamanho",
+                  "text": "Python inicia a numeração em zero. len(vetor) devolve a quantidade de elementos; para um vetor de oito posições, os índices válidos vão de 0 a 7. vetor[meio] acessa o elemento nessa posição."
+                },
+                {
+                  "term": "Operadores",
+                  "text": "= atribui um valor; == testa igualdade; <= testa se o limite esquerdo não ultrapassou o direito; < compara valores; // calcula a divisão inteira arredondada para baixo. Com limites não negativos, (0 + 7) // 2 resulta em 3."
+                },
+                {
+                  "term": "Retorno",
+                  "text": "return encerra a chamada e entrega o resultado a quem chamou. O índice -1 é uma convenção deste algoritmo para ausência; não é o índice encontrado. Em Python, acessar vetor[-1] normalmente lê o último elemento, portanto teste o retorno antes de usá-lo."
                 }
               ]
             },
@@ -1169,64 +1187,194 @@
                   "title": "Inicializar total",
                   "state": "numero = 4\ntotal = 0",
                   "explanation": "O acumulador começa em zero.",
-                  "tip": "Zero é o elemento neutro da adição."
+                  "tip": "Zero é o elemento neutro da adição.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "0",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Selecionar valor",
                   "state": "valor = 1\ntotal = 0",
                   "explanation": "O laço obtém o próximo valor.",
-                  "tip": "range(1, numero + 1) inclui numero porque o limite superior é exclusivo."
+                  "tip": "range(1, numero + 1) inclui numero porque o limite superior é exclusivo.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "0",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Somar",
                   "state": "valor = 1\ntotal = 0 + 1 = 1",
                   "explanation": "O acumulador é atualizado.",
-                  "tip": "O novo total usa o valor antigo antes de receber a soma."
+                  "tip": "O novo total usa o valor antigo antes de receber a soma.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "1",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Selecionar valor",
                   "state": "valor = 2\ntotal = 1",
-                  "explanation": "O laço obtém o próximo valor."
+                  "explanation": "O laço obtém o próximo valor.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "1",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Somar",
                   "state": "valor = 2\ntotal = 1 + 2 = 3",
-                  "explanation": "O acumulador é atualizado."
+                  "explanation": "O acumulador é atualizado.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "3",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Selecionar valor",
                   "state": "valor = 3\ntotal = 3",
-                  "explanation": "O laço obtém o próximo valor."
+                  "explanation": "O laço obtém o próximo valor.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "3",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Somar",
                   "state": "valor = 3\ntotal = 3 + 3 = 6",
-                  "explanation": "O acumulador é atualizado."
+                  "explanation": "O acumulador é atualizado.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "6",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Selecionar valor",
                   "state": "valor = 4\ntotal = 6",
-                  "explanation": "O laço obtém o próximo valor."
+                  "explanation": "O laço obtém o próximo valor.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "6",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Somar",
                   "state": "valor = 4\ntotal = 6 + 4 = 10",
                   "explanation": "O acumulador é atualizado.",
-                  "tip": "O acumulador contém a soma de todos os valores já visitados."
+                  "tip": "O acumulador contém a soma de todos os valores já visitados.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "10",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Encerrar laço",
                   "state": "range esgotado\ntotal = 10",
-                  "explanation": "Não há mais valores."
+                  "explanation": "Não há mais valores.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Acumulador — um único quadro da função",
+                      "cells": [
+                        {
+                          "label": "total",
+                          "value": "10",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 7,
@@ -1258,163 +1406,636 @@
                   "title": "Chamar função",
                   "state": "numero = 4",
                   "explanation": "A chamada externa inicia a recursão.",
-                  "tip": "Recursão divide o trabalho em chamadas menores da própria função."
+                  "tip": "Recursão divide o trabalho em chamadas menores da própria função.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [],
+                      "empty": "A chamada ainda não entrou na função."
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Validar argumento",
-                  "state": "numero = 4\npilha: [4]\ncondição de erro → falso",
-                  "explanation": "O argumento é válido."
+                  "state": "numero = 4\ncondição de erro → falso",
+                  "explanation": "O argumento é válido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(4)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Testar caso-base",
-                  "state": "numero = 4\npilha: [4]\nnumero == 0 → falso",
+                  "state": "numero = 4\nnumero == 0 → falso",
                   "explanation": "Somente zero é o caso-base.",
-                  "tip": "Caso-base encerra a expansão recursiva."
+                  "tip": "Caso-base encerra a expansão recursiva.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(4)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Chamar função novamente",
-                  "state": "numero = 4\npilha: [4]\naguarda soma_recursiva(3)",
+                  "state": "numero = 4\naguarda soma_recursiva(3)",
                   "explanation": "O quadro atual fica suspenso.",
-                  "tip": "Cada chamada tem seu próprio argumento e aguarda a seguinte."
+                  "tip": "Cada chamada tem seu próprio argumento e aguarda a seguinte.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Validar argumento",
-                  "state": "numero = 3\npilha: [4,3]\ncondição de erro → falso",
-                  "explanation": "O argumento é válido."
+                  "state": "numero = 3\ncondição de erro → falso",
+                  "explanation": "O argumento é válido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(3)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Testar caso-base",
-                  "state": "numero = 3\npilha: [4,3]\nnumero == 0 → falso",
-                  "explanation": "Somente zero é o caso-base."
-                },
-                {
-                  "line": 6,
-                  "title": "Chamar função novamente",
-                  "state": "numero = 3\npilha: [4,3]\naguarda soma_recursiva(2)",
-                  "explanation": "O quadro atual fica suspenso."
-                },
-                {
-                  "line": 2,
-                  "title": "Validar argumento",
-                  "state": "numero = 2\npilha: [4,3,2]\ncondição de erro → falso",
-                  "explanation": "O argumento é válido."
-                },
-                {
-                  "line": 4,
-                  "title": "Testar caso-base",
-                  "state": "numero = 2\npilha: [4,3,2]\nnumero == 0 → falso",
+                  "state": "numero = 3\nnumero == 0 → falso",
                   "explanation": "Somente zero é o caso-base.",
-                  "tip": "Sem reduzir o argumento em direção a zero, a recursão não termina normalmente."
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(3)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Chamar função novamente",
-                  "state": "numero = 2\npilha: [4,3,2]\naguarda soma_recursiva(1)",
-                  "explanation": "O quadro atual fica suspenso."
+                  "state": "numero = 3\naguarda soma_recursiva(2)",
+                  "explanation": "O quadro atual fica suspenso.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Validar argumento",
-                  "state": "numero = 1\npilha: [4,3,2,1]\ncondição de erro → falso",
-                  "explanation": "O argumento é válido."
+                  "state": "numero = 2\ncondição de erro → falso",
+                  "explanation": "O argumento é válido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(2)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Testar caso-base",
-                  "state": "numero = 1\npilha: [4,3,2,1]\nnumero == 0 → falso",
-                  "explanation": "Somente zero é o caso-base."
-                },
-                {
-                  "line": 6,
-                  "title": "Chamar função novamente",
-                  "state": "numero = 1\npilha: [4,3,2,1]\naguarda soma_recursiva(0)",
-                  "explanation": "O quadro atual fica suspenso."
-                },
-                {
-                  "line": 2,
-                  "title": "Validar argumento",
-                  "state": "numero = 0\npilha: [4,3,2,1,0]\ncondição de erro → falso",
-                  "explanation": "O argumento é válido."
-                },
-                {
-                  "line": 4,
-                  "title": "Testar caso-base",
-                  "state": "numero = 0\npilha: [4,3,2,1,0]\nnumero == 0 → verdadeiro",
+                  "state": "numero = 2\nnumero == 0 → falso",
                   "explanation": "Somente zero é o caso-base.",
-                  "tip": "Ao alcançar zero, começa a fase de retorno."
+                  "tip": "Sem reduzir o argumento em direção a zero, a recursão não termina normalmente.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(2)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 6,
+                  "title": "Chamar função novamente",
+                  "state": "numero = 2\naguarda soma_recursiva(1)",
+                  "explanation": "O quadro atual fica suspenso.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(2)",
+                          "value": "2 + soma_recursiva(1) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 2,
+                  "title": "Validar argumento",
+                  "state": "numero = 1\ncondição de erro → falso",
+                  "explanation": "O argumento é válido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(1)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(2)",
+                          "value": "2 + soma_recursiva(1) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Testar caso-base",
+                  "state": "numero = 1\nnumero == 0 → falso",
+                  "explanation": "Somente zero é o caso-base.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(1)",
+                          "value": "Executa o corpo da função",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(2)",
+                          "value": "2 + soma_recursiva(1) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 6,
+                  "title": "Chamar função novamente",
+                  "state": "numero = 1\naguarda soma_recursiva(0)",
+                  "explanation": "O quadro atual fica suspenso.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(1)",
+                          "value": "1 + soma_recursiva(0) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(2)",
+                          "value": "2 + soma_recursiva(1) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 2,
+                  "title": "Validar argumento",
+                  "state": "numero = 0\ncondição de erro → falso",
+                  "explanation": "O argumento é válido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(0)",
+                          "value": "Caso-base: devolver 0",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(1)",
+                          "value": "1 + soma_recursiva(0) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(2)",
+                          "value": "2 + soma_recursiva(1) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Testar caso-base",
+                  "state": "numero = 0\nnumero == 0 → verdadeiro",
+                  "explanation": "Somente zero é o caso-base.",
+                  "tip": "Ao alcançar zero, começa a fase de retorno.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(0)",
+                          "value": "Caso-base: devolver 0",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(1)",
+                          "value": "1 + soma_recursiva(0) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(2)",
+                          "value": "2 + soma_recursiva(1) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Retornar caso-base",
-                  "state": "retorno = 0\npilha: [4,3,2,1]",
-                  "explanation": "O quadro de zero termina."
+                  "state": "retorno = 0",
+                  "explanation": "O quadro de zero termina.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(1)",
+                          "value": "Recebe o retorno 0",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(2)",
+                          "value": "2 + soma_recursiva(1) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Retornar chamada 1",
-                  "state": "retorno = 1 + 0 = 1\npilha: [4,3,2]",
+                  "state": "retorno = 1 + 0 = 1",
                   "explanation": "O quadro atual soma o próprio argumento ao retorno recebido.",
-                  "tip": "Os quadros são liberados na ordem inversa à criação."
+                  "tip": "Os quadros são liberados na ordem inversa à criação.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(2)",
+                          "value": "Recebe o retorno 1",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(3)",
+                          "value": "3 + soma_recursiva(2) — soma pendente",
+                          "active": false
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Retornar chamada 2",
-                  "state": "retorno = 2 + 1 = 3\npilha: [4,3]",
-                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido."
+                  "state": "retorno = 2 + 1 = 3",
+                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(3)",
+                          "value": "Recebe o retorno 3",
+                          "active": true
+                        },
+                        {
+                          "label": "Suspenso · soma_recursiva(4)",
+                          "value": "4 + soma_recursiva(3) — soma pendente",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Retornar chamada 3",
-                  "state": "retorno = 3 + 3 = 6\npilha: [4]",
-                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido."
+                  "state": "retorno = 3 + 3 = 6",
+                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(4)",
+                          "value": "Recebe o retorno 6",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Retornar chamada 4",
-                  "state": "retorno = 4 + 6 = 10\npilha: []",
-                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido."
+                  "state": "retorno = 4 + 6 = 10",
+                  "explanation": "O quadro atual soma o próprio argumento ao retorno recebido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [],
+                      "empty": "Nenhum quadro ativo."
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Imprimir resultado",
-                  "state": "saída: 10\npilha: []",
-                  "explanation": "A chamada terminou."
+                  "state": "saída: 10",
+                  "explanation": "A chamada terminou.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [],
+                      "empty": "Nenhum quadro ativo."
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Chamar com zero",
-                  "state": "numero = 0\npilha: [0]",
-                  "explanation": "A entrada já é o caso-base."
+                  "state": "numero = 0",
+                  "explanation": "A entrada já é o caso-base.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(0)",
+                          "value": "Caso-base: devolver 0",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Validar zero",
                   "state": "numero = 0\ncondição de erro → falso",
-                  "explanation": "Zero é permitido."
+                  "explanation": "Zero é permitido.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(0)",
+                          "value": "Caso-base: devolver 0",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Testar caso-base",
                   "state": "numero == 0 → verdadeiro",
-                  "explanation": "Não haverá nova chamada."
+                  "explanation": "Não haverá nova chamada.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "Topo · soma_recursiva(0)",
+                          "value": "Caso-base: devolver 0",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Retornar zero",
-                  "state": "retorno = 0\npilha: []",
-                  "explanation": "A função retorna imediatamente."
+                  "state": "retorno = 0",
+                  "explanation": "A função retorna imediatamente.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [],
+                      "empty": "Nenhum quadro ativo."
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Imprimir saídas",
                   "state": "saída:\n10\n0",
                   "explanation": "O programa imprime os dois resultados.",
-                  "tip": "A versão recursiva usa O(n) de pilha; a iterativa, O(1) de espaço auxiliar."
+                  "tip": "A versão recursiva usa O(n) de pilha; a iterativa, O(1) de espaço auxiliar.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [],
+                      "empty": "Nenhum quadro ativo."
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -1461,6 +2082,14 @@
             {
               "type": "text",
               "paragraphs": [
+                {
+                  "term": "Classe",
+                  "text": "Define o tipo, os atributos (estado) e os métodos (operações) de seus objetos. Pedido é uma classe; adicionar e total são métodos; quantidade é um atributo."
+                },
+                {
+                  "term": "Objeto ou instância",
+                  "text": "É uma ocorrência concreta de uma classe, com estado próprio. Dois pedidos podem ter quantidades diferentes, mesmo executando os mesmos métodos. Uma variável de referência aponta para um objeto, não contém automaticamente uma cópia de todos os atributos."
+                },
                 {
                   "term": "Encapsulamento",
                   "text": "Protege invariantes por meio de operações controladas."
@@ -1612,6 +2241,31 @@
               ]
             },
             {
+              "type": "text",
+              "paragraphs": [
+                {
+                  "term": "private",
+                  "text": "Restringe o acesso direto ao membro; o método adicionar controla as alterações da quantidade."
+                },
+                {
+                  "term": "final",
+                  "text": "No campo item, impede reatribuição da referência após inicialização; não torna o objeto Item imutável."
+                },
+                {
+                  "term": "new",
+                  "text": "Cria e inicializa uma instância; a expressão devolve uma referência ao objeto construído."
+                },
+                {
+                  "term": "extends",
+                  "text": "Declara PedidoEspecial como subtipo de Pedido."
+                },
+                {
+                  "term": "super",
+                  "text": "Em super.total(), chama a implementação da superclasse sobre o mesmo objeto; não cria um segundo Pedido."
+                }
+              ]
+            },
+            {
               "type": "code",
               "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() { return super.total() - 2; }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}"
             },
@@ -1644,90 +2298,410 @@
                   "title": "Associar a parte ao todo",
                   "state": "item: referência ao Item criado\npreco = 10",
                   "explanation": "Pedido armazena a referência privada final para a parte.",
-                  "tip": "Composição modela todo-parte; final impede reatribuir a referência, não torna o objeto imutável."
+                  "tip": "Composição modela todo-parte; final impede reatribuir a referência, não torna o objeto imutável.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido",
+                          "value": "Ainda não atribuída"
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "Em construção",
+                          "active": false
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Inicializar estado",
                   "state": "quantidade = 0",
-                  "explanation": "O campo privado impede alteração direta por consumidores externos."
+                  "explanation": "O campo privado impede alteração direta por consumidores externos.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido",
+                          "value": "Ainda não atribuída"
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "Em construção",
+                          "active": false
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 15,
                   "title": "Atribuir referência construída",
                   "state": "pedido: tipo declarado Pedido\ntipo real: PedidoEspecial\nquantidade = 0",
                   "explanation": "Com a construção concluída, a variável recebe a referência ao subtipo.",
-                  "tip": "Uma referência do tipo-base pode apontar para uma instância de subtipo."
+                  "tip": "Uma referência do tipo-base pode apontar para uma instância de subtipo.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": true
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 0",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 16,
                   "title": "Chamar adição",
                   "state": "pedido.adicionar(3)\nquantidade = 0",
-                  "explanation": "O consumidor solicita a operação sem acessar diretamente o campo privado."
+                  "explanation": "O consumidor solicita a operação sem acessar diretamente o campo privado.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 0",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Receber argumento no método",
                   "state": "valor = 3\nquantidade = 0",
-                  "explanation": "O parâmetro valor recebe o argumento desta chamada."
+                  "explanation": "O parâmetro valor recebe o argumento desta chamada.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 0",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Validar e alterar",
                   "state": "3 > 0 → verdadeiro\nquantidade = 3",
                   "explanation": "O método preserva a quantidade não negativa.",
-                  "tip": "O método público pode impor uma regra de validade."
+                  "tip": "O método público pode impor uma regra de validade.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 17,
                   "title": "Chamar com valor inválido",
                   "state": "pedido.adicionar(-1)\nquantidade = 3",
-                  "explanation": "Uma nova chamada fornece um argumento que deve ser validado."
+                  "explanation": "Uma nova chamada fornece um argumento que deve ser validado.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Receber argumento inválido",
                   "state": "valor = -1\nquantidade = 3",
-                  "explanation": "O método recebe o argumento antes de testar a condição."
+                  "explanation": "O método recebe o argumento antes de testar a condição.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Rejeitar alteração",
                   "state": "-1 > 0 → falso\nquantidade = 3",
                   "explanation": "Encapsulamento protege a invariante, não apenas a visibilidade.",
-                  "tip": "private sozinho não garante invariantes; é necessária validação."
+                  "tip": "private sozinho não garante invariantes; é necessária validação.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 18,
                   "title": "Invocar total",
                   "state": "tipo real: PedidoEspecial",
                   "explanation": "O método sobrescrito é selecionado dinamicamente.",
-                  "tip": "A sobrescrita depende do tipo real do objeto."
+                  "tip": "A sobrescrita depende do tipo real do objeto.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 12,
                   "title": "Chamar implementação da superclasse",
                   "state": "super.total()",
-                  "explanation": "A expressão invoca a implementação de Pedido sobre o mesmo objeto, antes de subtrair dois."
+                  "explanation": "A expressão invoca a implementação de Pedido sobre o mesmo objeto, antes de subtrair dois.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": true
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Calcular total base",
                   "state": "quantidade = 3\nitem.preco = 10\nretorno = 30",
-                  "explanation": "A operação usa a parte composta."
+                  "explanation": "A operação usa a parte composta.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": false
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 12,
                   "title": "Aplicar desconto",
                   "state": "retorno = 28",
-                  "explanation": "O contrato exemplificado permite desconto no total."
+                  "explanation": "O contrato exemplificado permite desconto no total.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": false
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 18,
                   "title": "Imprimir",
                   "state": "saída: 28",
                   "explanation": "Estado final: quantidade 3; valor inválido ignorado.",
-                  "tip": "O total 28 decorre de 3 × 10 − 2; o valor inválido foi ignorado."
+                  "tip": "O total 28 decorre de 3 × 10 − 2; o valor inválido foi ignorado.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referências e objetos — A e B são identificadores didáticos",
+                      "cells": [
+                        {
+                          "label": "Variável pedido (tipo Pedido)",
+                          "value": "Referência → objeto A",
+                          "active": false
+                        },
+                        {
+                          "label": "Objeto A · PedidoEspecial",
+                          "value": "quantidade = 3",
+                          "active": false
+                        },
+                        {
+                          "label": "A.item → objeto B · Item",
+                          "value": "preco = 10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -1785,22 +2759,6 @@
             {
               "type": "warning",
               "text": "Mudar apenas tipo de retorno não caracteriza uma sobrecarga válida em Java; o conjunto de parâmetros deve distinguir as assinaturas."
-            },
-            {
-              "type": "text",
-              "paragraphs": [
-                "Trecho ilustrativo: as duas últimas instruções devem estar dentro de um método, como main; o programa completo aparece abaixo."
-              ]
-            },
-            {
-              "type": "code",
-              "code": "class Animal {\n    void falar() {}\n}\nclass Cao extends Animal {\n    @Override\n    void falar() { System.out.println(\"au\"); }\n}\n\nAnimal animal = new Cao();\nanimal.falar(); // au"
-            },
-            {
-              "type": "text",
-              "paragraphs": [
-                "Sobrecarga é resolvida pelos tipos estáticos em Java; métodos de instância sobrescritos usam despacho dinâmico."
-              ]
             },
             {
               "type": "concept",
@@ -1998,12 +2956,6 @@
                   "DIP",
                   "Política depende de detalhe concreto?"
                 ]
-              ]
-            },
-            {
-              "type": "text",
-              "paragraphs": [
-                "Fechamento: reconstrua os conceitos e os exemplos de memória, confira as lacunas e abra as questões separadas. Extensão opcional: aprofundar dificuldades, sem preencher tempo artificialmente."
               ]
             },
             {
@@ -2427,78 +3379,298 @@
                   "title": "Antes: chamar política",
                   "state": "mensagem = 'feito'",
                   "explanation": "A política precisa enviar uma notificação.",
-                  "tip": "DIP: políticas de alto nível e detalhes dependem de abstrações adequadas."
+                  "tip": "DIP: políticas de alto nível e detalhes dependem de abstrações adequadas.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Antes — dependência direta",
+                      "cells": [
+                        {
+                          "label": "Política avisar_antes",
+                          "value": "→ Email (implementação concreta)",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Criar detalhe concreto",
                   "state": "Email().enviar('feito')",
                   "explanation": "A política depende diretamente da implementação Email.",
-                  "tip": "Instanciar Email diretamente acopla a política ao detalhe."
+                  "tip": "Instanciar Email diretamente acopla a política ao detalhe.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Antes — dependência direta",
+                      "cells": [
+                        {
+                          "label": "Política avisar_antes",
+                          "value": "→ Email (implementação concreta)",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Enviar",
                   "state": "retorno = 'email: feito'",
-                  "explanation": "Trocar o meio exige mudar avisar_antes."
+                  "explanation": "Trocar o meio exige mudar avisar_antes.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Antes — dependência direta",
+                      "cells": [
+                        {
+                          "label": "Política avisar_antes",
+                          "value": "→ Email (implementação concreta)",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Imprimir",
                   "state": "saída: email: feito",
-                  "explanation": "Resultado antes da inversão."
+                  "explanation": "Resultado antes da inversão.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Antes — dependência direta",
+                      "cells": [
+                        {
+                          "label": "Política avisar_antes",
+                          "value": "→ Email (implementação concreta)",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 14,
                   "title": "Depois: fornecer colaborador",
                   "state": "notificador = Email()\ncontrato = Notificador",
                   "explanation": "O Protocol expressa a abstração de envio para tipagem estrutural.",
-                  "tip": "Protocol expressa um contrato estrutural em Python."
+                  "tip": "Protocol expressa um contrato estrutural em Python.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Email",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Email() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 13,
                   "title": "Delegar ao contrato",
                   "state": "notificador.enviar('feito')",
                   "explanation": "A política não instancia um detalhe.",
-                  "tip": "O colaborador chega de fora; a política usa a operação contratada."
+                  "tip": "O colaborador chega de fora; a política usa a operação contratada.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Email",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Email() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Enviar por e-mail",
                   "state": "retorno = 'email: feito'",
-                  "explanation": "Email satisfaz estruturalmente o contrato."
+                  "explanation": "Email satisfaz estruturalmente o contrato.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Email",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Email() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 14,
                   "title": "Imprimir",
                   "state": "saída: email: feito",
-                  "explanation": "Comportamento preservado."
+                  "explanation": "Comportamento preservado.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Email",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Email() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 15,
                   "title": "Fornecer outra implementação",
                   "state": "notificador = Mensagem()",
                   "explanation": "A injeção é a técnica usada para fornecer o colaborador.",
-                  "tip": "Injeção fornece o objeto; DIP orienta a direção das dependências."
+                  "tip": "Injeção fornece o objeto; DIP orienta a direção das dependências.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Mensagem",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Mensagem() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 13,
                   "title": "Delegar sem editar política",
                   "state": "notificador.enviar('feito')",
-                  "explanation": "A política depende da abstração, não do meio concreto."
+                  "explanation": "A política depende da abstração, não do meio concreto.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Mensagem",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Mensagem() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 11,
                   "title": "Enviar por mensagem",
                   "state": "retorno = 'mensagem: feito'",
-                  "explanation": "Outra implementação respeita o contrato."
+                  "explanation": "Outra implementação respeita o contrato.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Mensagem",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Mensagem() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 15,
                   "title": "Imprimir",
                   "state": "saída: mensagem: feito",
                   "explanation": "DIP orienta dependências; injeção de dependência apenas fornece o objeto.",
-                  "tip": "Trocar o canal sem editar a política mostra o benefício da inversão."
+                  "tip": "Trocar o canal sem editar a política mostra o benefício da inversão.",
+                  "visuals": [
+                    {
+                      "kind": "dependencies",
+                      "title": "Depois — dependências para a abstração",
+                      "cells": [
+                        {
+                          "label": "Política avisar",
+                          "value": "→ Notificador (contrato)",
+                          "active": true
+                        },
+                        {
+                          "label": "Mensagem",
+                          "value": "→ Notificador (conformidade estrutural)"
+                        },
+                        {
+                          "label": "Injeção no ponto de chamada",
+                          "value": "Mensagem() → parâmetro notificador"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
