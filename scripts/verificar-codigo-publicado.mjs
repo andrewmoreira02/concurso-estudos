@@ -72,7 +72,7 @@ assert.ok(['True','False','None'].every(x=>syntaxProbe.python.literal.includes(x
 assert.ok(syntaxProbe.python.operator.includes('==')&&syntaxProbe.python.string.includes("'ok'")&&syntaxProbe.python.comment.some(x=>x.includes('comentário')),'Operadores, strings e comentários devem ser destacados.');
 assert.ok(['Animal','Cao','int','void'].every(x=>syntaxProbe.java.type.includes(x)),'Tipos declarados e primitivos Java devem ser reconhecidos como tipos.');
 assert.equal(new Set(Object.values(syntaxProbe.colors)).size,Object.keys(syntaxProbe.colors).length,'Cada categoria sintática presente deve ter cor própria.');
-const rgb = value => (value.match(/[0-9]+(?:\\.[0-9]+)?/g)||[]).slice(0,3).map(Number);
+const rgb = value => (value.match(/[0-9]+(?:\.[0-9]+)?/g)||[]).slice(0,3).map(Number);
 const linear = value => { const c=value/255; return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4; };
 const luminance = color => { const [r,g,b]=rgb(color); return 0.2126*linear(r)+0.7152*linear(g)+0.0722*linear(b); };
 const contraste = (a,b) => { const x=luminance(a),y=luminance(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
