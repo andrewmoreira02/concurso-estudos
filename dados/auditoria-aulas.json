@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T12:44:44.000Z",
+  "updated_at": "2026-12-09T23:08:36Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7483,50 +7483,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "revisao-casan-ima": {
-        "execution_id": "mel-legacy-20261208-0052-c9b1",
-        "reserved_at": "2026-12-08T03:52:27.398Z",
-        "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "legislacao-ambiental-ima": {
-        "execution_id": "mel-legacy-20261208-0052-c9b1",
-        "reserved_at": "2026-12-08T03:52:27.398Z",
-        "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "administracao-publica-ima": {
-        "execution_id": "mel-legacy-20261208-0052-c9b1",
-        "reserved_at": "2026-12-08T03:52:27.398Z",
-        "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "rlm": {
-        "execution_id": "mel-legacy-20261208-0052-c9b1",
-        "reserved_at": "2026-12-08T03:52:27.398Z",
-        "expires_at": "2026-12-08T05:52:27.398Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "a01-final-20261209-r10",
-        "reserved_at": "2026-12-09T21:21:54.092Z",
-        "expires_at": "2026-12-09T23:21:54.092Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "a01-final-20261209-r10",
-        "reserved_at": "2026-12-09T21:21:54.092Z",
-        "expires_at": "2026-12-09T23:21:54.092Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-final-20261209-r10",
-        "reserved_at": "2026-12-09T21:21:54.092Z",
-        "expires_at": "2026-12-09T23:21:54.092Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -11981,6 +11938,50 @@
             "global:integration"
           ],
           "merge_ready": true
+        },
+        "administrative_release_20261209": {
+          "head_before": "b68253507365ac17258d7edc2beab59bf2e0918b",
+          "reason": "Encerramento das execuções confirmado expressamente pelo responsável do projeto. Revogação administrativa das reservas residuais, sem aceite técnico nem novo contador.",
+          "recorded_at": "2026-12-09T23:08:36Z",
+          "released_resources": [
+            {
+              "id": "revisao-casan-ima",
+              "execution_id": "mel-legacy-20261208-0052-c9b1",
+              "expires_at": "2026-12-08T05:52:27.398Z"
+            },
+            {
+              "id": "legislacao-ambiental-ima",
+              "execution_id": "mel-legacy-20261208-0052-c9b1",
+              "expires_at": "2026-12-08T05:52:27.398Z"
+            },
+            {
+              "id": "administracao-publica-ima",
+              "execution_id": "mel-legacy-20261208-0052-c9b1",
+              "expires_at": "2026-12-08T05:52:27.398Z"
+            },
+            {
+              "id": "rlm",
+              "execution_id": "mel-legacy-20261208-0052-c9b1",
+              "expires_at": "2026-12-08T05:52:27.398Z"
+            },
+            {
+              "id": "ima-2026-11-24",
+              "execution_id": "a01-final-20261209-r10",
+              "expires_at": "2026-12-09T23:21:54.092Z"
+            },
+            {
+              "id": "global:automatic-didactic-examples",
+              "execution_id": "a01-final-20261209-r10",
+              "expires_at": "2026-12-09T23:21:54.092Z"
+            },
+            {
+              "id": "global:integration",
+              "execution_id": "a01-final-20261209-r10",
+              "expires_at": "2026-12-09T23:21:54.092Z"
+            }
+          ],
+          "prior_evidence": "https://github.com/andrewmoreira02/concurso-estudos/pull/10#issuecomment-7568832100",
+          "next_action": "Adquirir reservas necessárias via CAS imediatamente, implementar 04/23 e concluir 24/25; não iniciar Aula 02."
         }
       },
       "ima-2026-11-25": {
