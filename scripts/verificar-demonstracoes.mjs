@@ -14,7 +14,7 @@ try {
   assert.equal(await pagina.locator('[data-ce-demo]').count(), 16);
   assert.equal(await pagina.locator('[data-ce-debugger]').count(), 16);
   await pagina.locator('.ce-debug-code-line.ce-debug-active').first().waitFor();
-  assert.equal(await pagina.locator('[data-ce-debugger]').first().locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '16');
+  assert.equal(await pagina.locator('[data-ce-debugger]').first().locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '14');
   const demonstracao = pagina.locator('[data-ce-demo]').first();
   const progresso = demonstracao.locator('[data-demo-progress]');
   const etapas = demonstracao.locator('.ce-demo-steps > li');
@@ -52,7 +52,9 @@ try {
   await demonstracao.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached'});
   await demonstracao.locator('[data-demo-action="pause"]').evaluate(b=>b.click());
   await pagina.waitForFunction(({elemento, total}) => elemento.textContent === 'Etapa ' + total + ' de ' + total, {elemento: await progresso.elementHandle(), total}, {timeout: total * 10000});
-  assert.match(await etapas.last().textContent(), /resultado = 5/);
+  const saidaReal = await etapas.last().locator('[data-demo-visual-kind="output"]').textContent();
+  assert.match(saidaReal, /primeira linha\s*5/);
+  assert.match(saidaReal, /segunda linha\s*-1/);
   assert.ok(await demonstracao.locator('.ce-debug-cell').count() > 0);
   assert.ok(await demonstracao.locator('.ce-debug-discarded').count() > 0);
   assert.ok(await demonstracao.locator('.ce-debug-changed').count() > 0);
@@ -113,7 +115,7 @@ try {
 
   await pagina.close();
 
-  // Reprodução sob comando das quinze sequências com relógio controlado, sem esperar
+  // Reprodução sob comando das dezesseis sequências com relógio controlado, sem esperar
   // minutos reais de animação. A pausa por aba oculta é testada com evento simulado.
   const auto = await browser.newPage({viewport:{width:385,height:780},deviceScaleFactor:3,isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
   const inicioRelogio = new Date('2026-12-08T00:00:00Z');

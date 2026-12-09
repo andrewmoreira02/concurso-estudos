@@ -37,7 +37,7 @@ for (const slug of editorialSlugs()) {
 // Demonstrações: contrato, escape, dependências condicionais e preservação de leitura.
 const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
 const resultadoDemo=renderLesson(aulaComDemo);
-assert.equal((resultadoDemo.match(/data-ce-mobile-table="compact"/g)||[]).length,4);
+assert.equal((resultadoDemo.match(/data-ce-mobile-table="compact"/g)||[]).length,5);
 assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,16);
 assert.equal((resultadoDemo.match(/data-ce-read=/g)||[]).length,6);
 assert.match(resultadoDemo,/assets\/demonstracoes\.js/);
@@ -98,13 +98,13 @@ const expectedOutputs={
 "ISP: não impor operações irrelevantes":"impresso\nsem scanner\nimpresso\ndigitalizado",
 "DIP: política depende de contrato":"email: feito\nemail: feito\nmensagem: feito",
 "Busca linear: sucesso e ausência":"2\n-1",
-"Busca binária: alvo ausente":"-1",
 "Lista, conjunto e mapa: operações":"[1, 2, 3]\n[1, 2, 3]\n12 12\n{'Ana': 12}",
- "Busca binária: execução demonstrada":"5",
+  "Busca binária: sucesso e ausência":"5\n-1",
  "Pilha e fila: mesma entrada, saídas diferentes":"pilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
  "Soma iterativa: acumulador em movimento":"10",
- "Soma recursiva: construção e retorno da pilha":"10\n0",
- "Java: sobrescrita e sobrecarga":"au\nObject",
+  "Soma recursiva: construção e retorno da pilha":"10\n0",
+  "Fibonacci: recursão ramificada e chamadas repetidas":"3",
+  "Sobrecarga, sobrescrita e retorno covariante":"au\nObject\nCao",
   "Fila circular: índices, retorno e estados cheio/vazio":"Removidos: A B\nPróxima remoção: C\nCheia: True | Vazia: True"
 };
 const tmp=mkdtempSync(join(tmpdir(),"ce-demo-"));

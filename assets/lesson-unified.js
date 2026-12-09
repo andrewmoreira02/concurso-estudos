@@ -123,7 +123,7 @@ function syntaxTokens(source,lang){
  const quotes=lang==="python"?"\\x22\\x22\\x22[\\s\\S]*?(?:\\x22\\x22\\x22|$)|\\x27{3}[\\s\\S]*?(?:\\x27{3}|$)|":lang==="javascript"?"\\x60(?:\\\\[\\s\\S]|[^\\x60\\\\])*\\x60|":"";
  const strings=quotes+(lang==="sql"?"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"":"\"(?:\\\\[\\s\\S]|[^\"\\\\\\r\\n])*\"|'(?:\\\\[\\s\\S]|[^'\\\\\\r\\n])*'");
  const re=new RegExp("(?<comment>"+comment+")|(?<string>"+strings+")|(?<number>\\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d[\\d_]*(?:\\.[\\d_]*)?(?:[eE][+-]?[\\d_]+)?)\\b)|(?<operator>===|!==|==|!=|<=|>=|:=|\\+=|-=|\\*=|\\/=|\\/\\/=|\\*\\*|\\/\\/|&&|\\|\\||\\+\\+|--|=>|::|\\?\\?|\\?\\.|\\?=|->|[=+*/%<>!&|^~?:])|(?<name>[\\p{L}_$][\\p{L}\\p{N}_$]*)","gu");
- const declaredTypes=new Set(Array.from(source.matchAll(/\\b(?:class|interface|enum|record|struct)\\s+([\\p{L}_$][\\p{L}\\p{N}_$]*)/gu),match=>match[1]));
+ const declaredTypes=new Set(Array.from(source.matchAll(/\b(?:class|interface|enum|record|struct)\s+([\p{L}_$][\p{L}\p{N}_$]*)/gu),match=>match[1]));
   const tokens=[];let last=0;
  for(const m of source.matchAll(re)){
   if(m.index>last)tokens.push({kind:"",value:source.slice(last,m.index)});

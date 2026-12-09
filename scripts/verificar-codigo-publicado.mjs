@@ -53,13 +53,14 @@ try{
     const syntaxProbe=await page.evaluate(()=>{
  const root=document.querySelector('.ce-lesson-page');
  const criar=(linguagem,codigo)=>{const pre=document.createElement('pre');pre.className='ce-code-block';pre.style.cssText='position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden';const code=document.createElement('code');code.dataset.language=linguagem;code.textContent=codigo;pre.append(code);root.append(pre);return {pre,code};};
- const python=criar('python',"def exemplo(valor):\\n    if valor is None:\\n        return False\\n    return True\\nlista = list()\\nconjunto = set()\\nmapa = dict()\\nlista.append(1)\\nconjunto.add(1)\\nCAPACIDADE = 5\\nresultado = 2 == 2\\nprint('ok', lista, conjunto, mapa) # comentário");
- const java=criar('java',"class Animal {\\n    int idade;\\n    void falar() {}\\n}\\nclass Cao extends Animal {}\\n");
+ const python=criar('python',"def exemplo(valor):\n    if valor is None:\n        return False\n    return True\nlista = list()\nconjunto = set()\nmapa = dict()\nlista.append(1)\nconjunto.add(1)\nCAPACIDADE = 5\nresultado = 2 == 2\nprint('ok', lista, conjunto, mapa) # comentário");
+ const java=criar('java',"class Animal {\n    int idade;\n    void falar() {}\n}\nclass Cao extends Animal {}\n");
  window.CEHighlightLessonCode(root);
  const textos=(code,classe)=>Array.from(code.querySelectorAll('.ce-syntax-'+classe)).map(el=>el.textContent.trim());
  const names=['keyword','type','builtin','function','method','variable','constant','number','string','literal','operator','comment'];
  const colors=Object.fromEntries(names.map(name=>{const el=python.code.querySelector('.ce-syntax-'+name)||java.code.querySelector('.ce-syntax-'+name);return [name,el?getComputedStyle(el).color:null];}).filter(([,color])=>color));
- const resultado={python:{keyword:textos(python.code,'keyword'),type:textos(python.code,'type'),builtin:textos(python.code,'builtin'),function:textos(python.code,'function'),method:textos(python.code,'method'),constant:textos(python.code,'constant'),literal:textos(python.code,'literal'),operator:textos(python.code,'operator'),string:textos(python.code,'string'),number:textos(python.code,'number'),comment:textos(python.code,'comment')},java:{type:textos(java.code,'type')},colors};
+  const background=getComputedStyle(python.pre).backgroundColor;
+  const resultado={python:{keyword:textos(python.code,'keyword'),type:textos(python.code,'type'),builtin:textos(python.code,'builtin'),function:textos(python.code,'function'),method:textos(python.code,'method'),constant:textos(python.code,'constant'),literal:textos(python.code,'literal'),operator:textos(python.code,'operator'),string:textos(python.code,'string'),number:textos(python.code,'number'),comment:textos(python.code,'comment')},java:{type:textos(java.code,'type')},colors,background};
  python.pre.remove();java.pre.remove();return resultado;
 });
 assert.ok(syntaxProbe.python.keyword.includes('def')&&syntaxProbe.python.function.includes('exemplo'),'Palavras reservadas e funções devem ter classes próprias.');
@@ -71,14 +72,23 @@ assert.ok(['True','False','None'].every(x=>syntaxProbe.python.literal.includes(x
 assert.ok(syntaxProbe.python.operator.includes('==')&&syntaxProbe.python.string.includes("'ok'")&&syntaxProbe.python.comment.some(x=>x.includes('comentário')),'Operadores, strings e comentários devem ser destacados.');
 assert.ok(['Animal','Cao','int','void'].every(x=>syntaxProbe.java.type.includes(x)),'Tipos declarados e primitivos Java devem ser reconhecidos como tipos.');
 assert.equal(new Set(Object.values(syntaxProbe.colors)).size,Object.keys(syntaxProbe.colors).length,'Cada categoria sintática presente deve ter cor própria.');
+const rgb = value => (value.match(/[0-9]+(?:\\.[0-9]+)?/g)||[]).slice(0,3).map(Number);
+const linear = value => { const c=value/255; return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4; };
+const luminance = color => { const [r,g,b]=rgb(color); return 0.2126*linear(r)+0.7152*linear(g)+0.0722*linear(b); };
+const contraste = (a,b) => { const x=luminance(a),y=luminance(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+for(const [category,color] of Object.entries(syntaxProbe.colors))assert.ok(contraste(color,syntaxProbe.background)>=4.5,`Contraste insuficiente para ${category}: ${color} sobre ${syntaxProbe.background}`);
 
 const circularCode=page.locator('[data-ce-debugger][aria-label="Fila circular: índices, retorno e estados cheio/vazio"] > pre > code');
     assert.equal(await circularCode.getAttribute('data-language'),'python');
     assert.ok(await circularCode.locator('.ce-syntax-literal').count()>0,'Literais True, False e None devem receber destaque próprio');
-    const circularImage=page.locator('img[src="../assets/diagramas/fila-circular-indices.svg"]');
-    assert.equal(await circularImage.count(),1);
-    await circularImage.scrollIntoViewIfNeeded();
-    assert.ok(await circularImage.evaluate(img=>img.complete&&img.naturalWidth>0),'Diagrama de fila circular não carregou');
+    for(const diagram of ['busca-binaria-intervalo.svg','pilha-fila-lifo-fifo.svg','fila-circular-indices.svg','recursao-fibonacci-ramificada.svg']){
+      const image=page.locator(`img[src="../assets/diagramas/${diagram}"]`);
+      assert.equal(await image.count(),1,`Diagrama ausente: ${diagram}`);
+      assert.ok((await image.getAttribute('alt'))?.trim(),`Texto alternativo ausente: ${diagram}`);
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img=>img.decode());
+      assert.ok(await image.evaluate(img=>img.complete&&img.naturalWidth>0),`Diagrama não carregou: ${diagram}`);
+    }
     assert.ok(await page.locator('.ce-debug-cell').count()>0,'Visualização do vetor indisponível');
     const result=await page.locator('#d24-1-1 [data-ce-debugger] > pre > code').first().evaluate(el=>{
       const s=getComputedStyle(el),p=getComputedStyle(el.parentElement);
@@ -92,7 +102,7 @@ const circularCode=page.locator('[data-ce-debugger][aria-label="Fila circular: �
     await page.locator('#d24-1-1 [data-ce-debugger] > pre:has(> code)').first().screenshot({path:'artifacts/codigo-publicado/'+width+'.png'});
     // Comparações simples: cabeçalhos uma vez, tabela nativa e sem cartões repetidos.
     const tables=page.locator('.nl-section table.nl-compare');
-    assert.equal(await tables.count(),4,'Quatro comparações da Aula 01');
+    assert.equal(await tables.count(),5,'Cinco tabelas compactas da Aula 01');
     for(const table of await tables.all()){
       assert.equal(await table.getAttribute('data-ce-mobile-table'),'compact');
       await table.waitFor({state:'visible',timeout:5000});
