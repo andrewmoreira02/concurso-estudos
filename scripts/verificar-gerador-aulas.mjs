@@ -127,6 +127,12 @@ try {
     const file=join(tmp,"Demonstracao.java");
     writeFileSync(file,code.code);
     output=execFileSync("java",[file],{encoding:"utf8",timeout:20000});
+    if(demo.title==="Java: encapsulamento, herança e composição"){
+      const casoVazio=code.code.replace("Pedido pedido = new PedidoEspecial();","System.out.println(new PedidoEspecial().total());\n        Pedido pedido = new PedidoEspecial();");
+      assert.notEqual(casoVazio,code.code,"Cenário de pedido vazio não inserido");
+      writeFileSync(file,casoVazio);
+      assert.equal(execFileSync("java",[file],{encoding:"utf8",timeout:20000}).trimEnd(),"0\n28","Pedido vazio não pode ter total negativo");
+    }
    }else if(code.language==="python"){
     output=execFileSync("python3",["-c",code.code],{encoding:"utf8",timeout:10000});
    }else{

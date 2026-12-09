@@ -89,13 +89,14 @@ for(const [category,color] of Object.entries(syntaxProbe.colors)){
 const circularCode=page.locator('[data-ce-debugger][aria-label="Fila circular: índices, retorno e estados cheio/vazio"] > pre > code');
     assert.equal(await circularCode.getAttribute('data-language'),'python');
     assert.ok(await circularCode.locator('.ce-syntax-literal').count()>0,'Literais True, False e None devem receber destaque próprio');
-    for(const diagram of ['busca-binaria-intervalo.svg','pilha-fila-lifo-fifo.svg','fila-circular-indices.svg','recursao-fibonacci-ramificada.svg']){
+    for(const diagram of ['busca-binaria-intervalo.svg','pilha-fila-lifo-fifo.svg','fila-circular-indices.svg','recursao-fibonacci-ramificada.svg','lista-encadeada-simples.svg','oo-classe-objeto-referencia.svg','java-compilacao-execucao.svg','solid-dip-dependencias.svg']){
       const image=page.locator(`img[src="../assets/diagramas/${diagram}"]`);
       assert.equal(await image.count(),1,`Diagrama ausente: ${diagram}`);
       assert.ok((await image.getAttribute('alt'))?.trim(),`Texto alternativo ausente: ${diagram}`);
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(img=>img.decode());
       assert.ok(await image.evaluate(img=>img.complete&&img.naturalWidth>0),`Diagrama não carregou: ${diagram}`);
+      if(width===385||width===1280)await image.locator('..').screenshot({path:'artifacts/codigo-publicado/diagrama-'+width+'-'+diagram+'.png',scale:'css'});
     }
     assert.ok(await page.locator('.ce-debug-cell').count()>0,'Visualização do vetor indisponível');
     const result=await page.locator('#d24-1-1 [data-ce-debugger] > pre > code').first().evaluate(el=>{

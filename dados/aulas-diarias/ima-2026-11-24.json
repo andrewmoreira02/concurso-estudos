@@ -767,6 +767,15 @@
             },
             {
               "type": "diagram",
+              "file": "assets/diagramas/lista-encadeada-simples.svg",
+              "caption": "Lista encadeada simples",
+              "alt": "A referência início aponta ao nó A, cujo próximo aponta a B, depois C e null.",
+              "explanation": [
+                "Cada nó guarda um valor e uma referência para o próximo nó. Para encontrar C, siga A → B → C; não há acesso direto por índice. A referência null marca o fim."
+              ]
+            },
+            {
+              "type": "diagram",
               "file": "assets/diagramas/pilha-fila-lifo-fifo.svg",
               "alt": "Comparação visual: a pilha remove C, o último inserido; a fila remove A, o primeiro inserido.",
               "caption": "Pilha aplica LIFO; fila aplica FIFO. A posição de remoção é diferente.",
@@ -1759,7 +1768,7 @@
             {
               "type": "text",
               "paragraphs": [
-                "Como ler: elementos A, B e C chegam nessa ordem. Na pilha, o topo é C, então C sai primeiro (LIFO). Na fila, A está na frente e sai primeiro (FIFO). O desenho não significa que uma fila precisa ser implementada como um vetor."
+                "Pilha e fila são abstrações: podem usar vetores ou nós encadeados."
               ]
             },
             {
@@ -4923,6 +4932,15 @@
               ]
             },
             {
+              "type": "diagram",
+              "file": "assets/diagramas/oo-classe-objeto-referencia.svg",
+              "caption": "Classe, referência e instância",
+              "alt": "Pedido define o tipo. A variável pedido, de tipo Pedido, referencia uma instância PedidoEspecial que contém uma referência a Item.",
+              "explanation": [
+                "A variável não é uma cópia do objeto. O tipo declarado é Pedido; o objeto real é PedidoEspecial, e o campo item aponta para outra instância."
+              ]
+            },
+            {
               "type": "example",
               "situation": "Modelar uma ordem que preserva regras de fechamento e permite trocar a forma de notificação.",
               "steps": [
@@ -5058,6 +5076,10 @@
                   "text": "Restringe o acesso direto ao membro; o método adicionar controla as alterações da quantidade."
                 },
                 {
+                  "term": "Outros acessos em Java",
+                  "text": "public permite acesso de outros tipos quando o tipo é acessível; protected permite acesso no pacote e, com restrições, em subclasses de outros pacotes. Sem modificador, o acesso é restrito ao mesmo pacote. O método adicionar usa acesso de pacote."
+                },
+                {
                   "term": "final",
                   "text": "No campo item, impede reatribuição da referência após inicialização; não torna o objeto Item imutável."
                 },
@@ -5076,8 +5098,14 @@
               ]
             },
             {
+              "type": "text",
+              "paragraphs": [
+                "O desconto é limitado pelo valor do pedido: Math.max(0, total base − 2) preserva a invariante de total não negativo. Um pedido vazio tem total zero."
+              ]
+            },
+            {
               "type": "code",
-              "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() { return super.total() - 2; }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}",
+              "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() {\n            return Math.max(0, super.total() - 2);\n        }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}",
               "language": "java"
             },
             {
@@ -5086,7 +5114,7 @@
               "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
               "steps": [
                 {
-                  "line": 15,
+                  "line": 17,
                   "title": "Iniciar construção do objeto",
                   "state": "PedidoEspecial: construção iniciada\npedido: referência ainda não atribuída",
                   "explanation": "A expressão new inicia a construção do subtipo e a inicialização da parte herdada de Pedido.",
@@ -5162,7 +5190,7 @@
                   ]
                 },
                 {
-                  "line": 15,
+                  "line": 17,
                   "title": "Atribuir referência construída",
                   "state": "pedido: tipo declarado Pedido\ntipo real: PedidoEspecial\nquantidade = 0",
                   "explanation": "Com a construção concluída, a variável recebe a referência ao subtipo.",
@@ -5192,7 +5220,7 @@
                   ]
                 },
                 {
-                  "line": 16,
+                  "line": 18,
                   "title": "Chamar adição",
                   "state": "pedido.adicionar(3)\nquantidade = 0",
                   "explanation": "O consumidor solicita a operação sem acessar diretamente o campo privado.",
@@ -5280,7 +5308,7 @@
                   ]
                 },
                 {
-                  "line": 17,
+                  "line": 19,
                   "title": "Chamar com valor inválido",
                   "state": "pedido.adicionar(-1)\nquantidade = 3",
                   "explanation": "Uma nova chamada fornece um argumento que deve ser validado.",
@@ -5368,7 +5396,7 @@
                   ]
                 },
                 {
-                  "line": 18,
+                  "line": 20,
                   "title": "Invocar total",
                   "state": "tipo real: PedidoEspecial",
                   "explanation": "O método sobrescrito é selecionado dinamicamente.",
@@ -5398,7 +5426,7 @@
                   ]
                 },
                 {
-                  "line": 12,
+                  "line": 13,
                   "title": "Chamar implementação da superclasse",
                   "state": "super.total()",
                   "explanation": "A expressão invoca a implementação de Pedido sobre o mesmo objeto, antes de subtrair dois.",
@@ -5456,10 +5484,10 @@
                   ]
                 },
                 {
-                  "line": 12,
+                  "line": 13,
                   "title": "Aplicar desconto",
                   "state": "retorno = 28",
-                  "explanation": "O contrato exemplificado permite desconto no total.",
+                  "explanation": "Math.max devolve o maior entre zero e o total base menos dois. Assim, um pedido vazio custa zero, nunca −2.",
                   "visuals": [
                     {
                       "kind": "references",
@@ -5482,10 +5510,11 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "Com quantidade 3, max(0, 30 − 2) = 28. Com quantidade 0, max(0, 0 − 2) = 0."
                 },
                 {
-                  "line": 18,
+                  "line": 20,
                   "title": "Imprimir",
                   "state": "saída: 28",
                   "explanation": "Estado final: quantidade 3; valor inválido ignorado.",
@@ -5555,6 +5584,15 @@
                   "term": "Retorno covariante",
                   "text": "Ao sobrescrever um método, a subclasse pode devolver um tipo mais específico, desde que seja subtipo do retorno declarado na classe-base. Os parâmetros permanecem compatíveis."
                 }
+              ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/java-compilacao-execucao.svg",
+              "caption": "Sobrecarga em compilação × sobrescrita em execução",
+              "alt": "Na chamada identificarTipo(conteudo), o tipo estático Object seleciona a sobrecarga Object. Na chamada animal.falar(), Animal é o tipo declarado, mas Cao é a instância e sua implementação retorna au.",
+              "explanation": [
+                "O compilador resolve a assinatura usando o tipo Object, mesmo com conteúdo String. Na segunda chamada, a assinatura é reconhecida pelo tipo Animal e a implementação de Cao é escolhida em execução."
               ]
             },
             {
@@ -5759,7 +5797,8 @@
               "title": "Polimorfismo e exceções",
               "paragraphs": [
                 "Declarar subclasses de uma mesma base permite substituição, mas a declaração isolada não demonstra uma chamada com despacho dinâmico. Uma referência de tipo-base ou interface pode receber objetos de diferentes implementações.",
-                "O despacho dinâmico não proíbe exceções. Em Java, métodos sobrescritos respeitam as restrições de exceções verificadas da assinatura herdada; exceções não verificadas ainda podem ocorrer. A JVM pode otimizar chamadas, mas isso não define o polimorfismo."
+                "O despacho dinâmico não proíbe exceções. Em Java, métodos sobrescritos respeitam as restrições de exceções verificadas da assinatura herdada; exceções não verificadas ainda podem ocorrer. A JVM pode otimizar chamadas, mas isso não define o polimorfismo.",
+                "Em Java, a sobrescrita não pode tornar o método menos acessível que o herdado: por exemplo, um método public não pode tornar-se protected. Mudar apenas o retorno não cria uma sobrecarga."
               ]
             }
           ],
@@ -6239,6 +6278,15 @@
                 }
               ],
               "integrate_code": true
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/solid-dip-dependencias.svg",
+              "caption": "DIP: direção das dependências",
+              "alt": "Antes, avisar_antes depende diretamente de Email. Depois, avisar depende de Notificador e as implementações Email e Mensagem satisfazem seu contrato.",
+              "explanation": [
+                "As setas indicam dependências de código ou conformidade ao contrato, não ordem de execução. A função recebe o colaborador por injeção; a política conhece a abstração Notificador, não os detalhes concretos."
+              ]
             },
             {
               "type": "code",
