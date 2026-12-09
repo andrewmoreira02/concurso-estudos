@@ -7507,12 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "a01-visual-polish-20261209-2001-9fd3",
-        "reserved_at": "2026-12-09T20:01:00Z",
-        "expires_at": "2026-12-09T22:01:00Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -11821,8 +11815,8 @@
         },
         "followup_homologacao_visual_20261209": {
           "execution_id": "a01-homologacao-20261209-1844-b83d",
-          "status": "implementado_aguardando_validacao",
-          "reference_head": "78a93ef24a4c38d6bad1fef8df7a2efa1bef0ffc",
+          "status": "validado_com_ressalvas",
+          "reference_head": "9e6d8703bd98ed9dbb84e27bf78e4137202d0694",
           "reservation_commit": "9a1186accd1d668b40f7a6519ea71a947fc25738",
           "candidate_head": "a658b26cc90da1bb1261849cc782ad946dfd0409",
           "branch": "a01-svg-legibilidade-20261209",
@@ -11830,34 +11824,72 @@
           "count_before": 1,
           "count_after": 1,
           "verified": [
-            "Edital consolidado p.60 e portal de erratas: OO e SOLID literais; estruturas Python em TI-LIT-195, com A01 apoio e Aula 10 principal para comprehensions; busca, complexidade e recursão como BASE-TI.",
-            "Leitura das seis subseções e dos 37 itens (36 válidos, um anulado), 34 autorais incluindo anulado, três adaptados. Distratores preenchidos. Mapeamento candidato TI-LIT-151: 2.1/2.2 Q3,4,7,15,24,36; 152–156: 2.3 Q27,28,10,16,8/32; 195: 1.2 Q20,21,22,23,29. Não constitui aceite integral.",
-            "Inspeção parcial do artefato publicado 16317798536, run 48373491798: 16 capturas viewport-cabecalho 385 CSS, oito capturas de diagramas, cinco de tabelas, recortes intermediários 01–12 dos depuradores. Títulos 02,06,12 parcialmente encobertos no recorte, visíveis no viewport correspondente; investigar a origem sem alterar captura artificialmente. Não é inspeção física nem validação integral.",
-            "Quatro SVGs corrigidos no candidato: Fibonacci tinha 11 nós em vez de nove e descendentes indevidos de caso-base; novo grafo tem 9 nós/8 arestas, dois filhos n-1/n-2 só nos não-base. Gráfico linear tinha alturas desproporcionais; corrigidas para 112*v/max. Layouts busca binária e pilha/fila reorganizados em 360 unidades de largura, fonte maior. Validação estrutural em memória durante geração; falta renderização candidata e CI.",
-            "PR10 aberto como draft para validar candidato sem misturar alteração concorrente de automação."
+            "PR10 contém quatro SVGs corrigidos, JSON da aula e HTML gerado; branch atualizada sobre main 23cb271, sem divergência de base. PR aberto como draft, mergeable=true, ainda não integrado.",
+            "Árvore Fibonacci validada estruturalmente: nove chamadas e oito arestas; somente nós n>1 têm filhos n-1/n-2. Casos-base são folhas.",
+            "Busca binária, pilha/fila e Fibonacci inspecionados em capturas 320 e 390 CSS; legíveis. Gráfico linear/log sem sobreposição após remoção do rodapé redundante.",
+            "Tabelas de custos e polimorfismo reorganizadas em duas colunas; Java legível em 320 e 390. A tabela de custos ainda divide palavras na primeira coluna em 320, requerendo rótulos curtos e naturais.",
+            "Dica Java do exemplo de encapsulamento corrigida: adicionar tem acesso de pacote porque não declara public.",
+            "HTML gerado pelo JSON confirmado pelo blob SHA ab3b4b054d3c9633db147675e83842988ca83734, idêntico ao resultado do gerador na CI.",
+            "CI geradores 48395819241 concluída com sucesso: 100 arquivos gerados/verificados; 264 vínculos em 53 páginas; 37 IDs de questões conferidos. O teste estrutural não certifica cobertura semântica.",
+            "Auditoria mobile 48395819240 concluída com sucesso: 7053 verificações, 1026 análises e 2353 capturas em 171 URLs; seis larguras 320,360,390,430,768,1280. A01 sem overflow externo/interno nas capturas 320 e 390; bodyWidth igual ao viewport.",
+            "Navegação/leitura 48395819306 concluída com sucesso; smoke-adaptive e smoke-mobile aprovados, incluindo autoplay, acessibilidade das demonstrações, seis larguras, índice, leitura, 39 cenários de faixas/anulações/registros e sincronização simulada.",
+            "Capturas A01 dos artefatos 16331006547 (320px) e 16332285447 (390px) inspecionadas; chart e tabelas melhoraram, com a ressalva da primeira coluna da tabela de custos.",
+            "A axe reportou zero violações, mas 11 ocorrências incompletas de aria-label em span.ce-debug-cell sem role; revisão manual pendente. Não classificar como falha automatizada nem ignorar.",
+            "Aula contém 16 depuradores e 37 questões (34 autorais, 3 adaptadas; 36 válidas e 1 anulada). Q31 e Q36 têm blocos de código. Revisão manual integral de todas as etapas/fontes ainda não concluída.",
+            "Rastreabilidade literal TI-LIT-151 a 156 e TI-LIT-195 permanece como evidencia_candidata_aceite_pendente. Aula 01 apoia TI-LIT-195; Aula 10 é âncora principal para comprehensions. Não declarar aceite semântico.",
+            "A busca binária explica índice zero, operadores e retorno -1 antes do bloco de código. A introdução intuitiva à complexidade está presente."
           ],
           "runs": [
             {
-              "id": 48378169884,
+              "id": 48395819241,
               "name": "Validar geradores didáticos",
-              "status": "queued"
+              "status": "completed",
+              "conclusion": "success"
             },
             {
-              "id": 48378170142,
+              "id": 48395819240,
+              "name": "Auditoria mobile - conteúdo completo sem rolagem lateral",
+              "status": "completed",
+              "conclusion": "success",
+              "summary": "7053 verificações, 1026 análises, 2353 capturas, 171 URLs; seis larguras"
+            },
+            {
+              "id": 48395819306,
               "name": "Validar navegação e leitura mobile",
-              "status": "queued"
+              "status": "completed",
+              "conclusion": "success"
             }
           ],
           "pending": [
-            "Reconsultar todos os workflows pertinentes do PR10, inclusive auditoria mobile se disparada. Não integrar enquanto não terminais e aprovados.",
-            "Renderizar e inspecionar os quatro SVGs candidatos e confirmar legibilidade/ausência de sobreposição em 320–430 CSS e desktop; gráfico: atenção ao espaçamento de rótulos e rodapé. Verificar identidade dos SVGs publicados após integração.",
-            "Revisar tabelas de custos e polimorfismo Java em mobile: quebras de palavras; solução compartilhada sem regredir tabelas compactas.",
-            "Investigar recortes intermediários de depuradores 02,06,12 e concluir inspeção visual restante, com prioridade viewport POCO aproximado, desktop e estados interativos; não alegar aparelho físico.",
-            "Conferir dica Java estágio 9: descrição de adicionar como público pode contradizer assinatura package-private. Conferir e corrigir se confirmado. Verificar fidelidade dos 16 depuradores, exemplos e blocos de código Q31,35,36; fontes oficiais das três adaptações e todos distratores, complementar lacunas avaliativas sem duplicação.",
-            "Reavaliar linhas remanescentes 01,02,05,07,09,11,12,13,14,15,16,17,20,21,22,25 de melhorias.md; preservar já implementadas e distinguir aceitação de implementação; revisar fatorial complementar e ISP com foco em dependência de cliente.",
-            "Reservar A01 e integração por CAS, reler HEAD e mudanças concorrentes, integrar apenas versão aprovada, verificar CI pós-integração, deploy e identidade pública. Remover somente critérios aceitos da fila, preservar histórico e contador 1. Solicitar aprovação explícita do usuário ao final; não iniciar Aula 02."
+            "Ajustar a tabela Custos típicos das operações: primeira coluna ainda quebra termos como inserir/remover em 320px. Usar a estrutura como primeira coluna e colocar operação, custo e condição na segunda; regenerar HTML e revalidar.",
+            "Implementar o complemento aprovado de fatorial breve na seção d24-1-3, sem criar um 17º depurador: exemplo recursivo pequeno, caso-base fatorial(0)=1, fatorial(4)=24, tempo e pilha Θ(n).",
+            "Fortalecer a explicação SRP com dois motivos independentes para mudança (regra de negócio e apresentação) e ISP explicando que o cliente que só imprime não deve depender de digitalizar; a violação existe antes de qualquer exceção.",
+            "Revisar acessibilidade dos 11 axe incomplete em span.ce-debug-cell com aria-label sem role. Investigar solução compartilhada (role=group ou remoção de aria-label redundante), avaliar impacto de cache-busting e regeneração de HTML em todas as aulas; não enfraquecer axe.",
+            "Inspecionar estados interativos e capturas intermediárias dos depuradores 02, 06 e 12, além da fidelidade das 16 demonstrações; não inferir uso de aparelho físico. Perfil POCO F8 Pro é apenas aproximação por viewport.",
+            "Revisar todas as 25 melhorias aprovadas e seus complementos, distinguindo implementação de aceite; conferir SRP/ISP, exemplos, fatorial, fontes FURB, distratores e as questões integradoras Q31/Q35/Q36.",
+            "Concluir aceite semântico de TI-LIT-151 a TI-LIT-156 com evidência por subitem; manter TI-LIT-195 como cobertura parcial de A01 e âncora principal Aula 10 para comprehensions.",
+            "Após correções, regenerar o HTML e executar todos os workflows pertinentes. Inspecionar novamente 320/390/desktop e axe. Só então reconsultar HEAD, reservas e mudanças concorrentes; reservar integração por CAS, marcar PR10 pronto, integrar e confirmar workflows pós-merge, GitHub Pages e identidade pública.",
+            "Atualizar melhorias.md somente retirando subtarefas efetivamente aceitas; preservar pendências pedagógicas/visuais, histórico e contador 1. Solicitar aprovação explícita do usuário. Não iniciar Aula 02."
           ],
-          "next_action": "Retomar PR10 e pendências acima; confirmar workflows terminais antes de continuidade manual, respeitar reserva de integração e preservar checkpoint técnico aceito do PR9. A01 permanece sem homologação."
+          "next_action": "Retomar PR10 draft 9e6d8703bd98ed9dbb84e27bf78e4137202d0694. Todos os workflows desse HEAD estão aprovados; antes de integrar, corrigir a tabela de custos em 320px e completar os itens pedagógicos/acessibilidade pendentes. Não homologar Aula 01 nem iniciar Aula 02.",
+          "base_head": "23cb271d4f7efdfbe0b708ecdae0c536dfd01993",
+          "artifacts": [
+            {
+              "id": 16331006547,
+              "name": "auditoria-mobile-320",
+              "inspected": true
+            },
+            {
+              "id": 16332285447,
+              "name": "auditoria-mobile-390",
+              "inspected": true
+            },
+            {
+              "id": 16332771366,
+              "name": "auditoria-mobile-consolidada",
+              "inspected": false
+            }
+          ]
         }
       },
       "ima-2026-11-25": {
