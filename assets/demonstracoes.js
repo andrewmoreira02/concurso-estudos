@@ -120,7 +120,7 @@
         const celulas=document.createElement("div");celulas.className="ce-debug-cells";
         if(!valores.length){const vazio=document.createElement("span");vazio.textContent="Vazia";celulas.append(vazio);}
         valores.forEach((valor,posicao)=>{
-          const celula=document.createElement("span");celula.className="ce-debug-cell";
+          const celula=document.createElement("span");celula.className="ce-debug-cell";celula.setAttribute("role","group");
           const descartado=intervalo&&(posicao<intervalo[0]||posicao>intervalo[1]);
           const selecionado=posicao===centro;
           celula.classList.toggle("ce-debug-discarded",Boolean(descartado));

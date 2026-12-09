@@ -95,13 +95,16 @@ import {execFileSync} from "node:child_process";
 import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+const fatorialCode=aulaComDemo.modules.flatMap(m=>m.sections).flatMap(s=>s.blocks).find(b=>b.type==="code"&&b.code.includes("def fatorial("));
+assert.ok(fatorialCode,"Exemplo de fatorial deve existir sem criar outro depurador");
+assert.equal(execFileSync("python3",["-c",fatorialCode.code],{encoding:"utf8",timeout:10000}).trimEnd(),"24\n1","Fatorial deve demonstrar fatorial(4)=24 e fatorial(0)=1");
 const expectedOutputs={
 "Colisões de hash: encadeamento em baldes":"[[], [], [2, 5, 8]]\nTrue",
 "Java: encapsulamento, herança e composição":"28",
 "SRP: separar cálculo e apresentação":"Total: 30\nTotal: 30",
 "OCP: extensão por estratégia":"25\n25\n20",
 "LSP: preservar o contrato de substituição":"10\ncontrato violado\n10\n100",
-"ISP: não impor operações irrelevantes":"impresso\nsem scanner\nimpresso\ndigitalizado",
+"ISP: não impor operações irrelevantes":"impresso\nimpresso\ndigitalizado",
 "DIP: política depende de contrato":"email: feito\nemail: feito\nmensagem: feito",
 "Busca linear: sucesso e ausência":"2\n-1",
 "Lista, conjunto e mapa: operações":"[1, 2, 3]\n[1, 2, 3]\n12 12\n{'Ana': 12}",

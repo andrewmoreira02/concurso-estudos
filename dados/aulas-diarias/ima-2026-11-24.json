@@ -1814,60 +1814,37 @@
               "type": "table",
               "title": "Custos típicos das operações",
               "headers": [
-                "Estrutura e operação",
-                "Custo usual",
-                "Condição ou pior caso"
+                "Estrutura",
+                "Operação, custo e condição"
               ],
               "rows": [
                 [
-                  "Vetor dinâmico · acesso por índice",
-                  "Θ(1)",
-                  "Acesso direto."
+                  "Vetor dinâmico",
+                  "Acesso por índice: Θ(1), acesso direto. Inserir/remover no meio: Θ(n), desloca os elementos seguintes. Anexar ao fim: O(1) amortizado; pior caso Θ(n) em uma realocação."
                 ],
                 [
-                  "Vetor dinâmico · inserir/remover no meio",
-                  "Θ(n)",
-                  "Desloca os elementos seguintes."
+                  "Lista ligada",
+                  "Localizar posição: Θ(n), percorre os nós. Inserir após nó localizado: Θ(1); localizar o nó pode custar Θ(n)."
                 ],
                 [
-                  "Vetor dinâmico · anexar ao fim",
-                  "O(1) amortizado",
-                  "Uma realocação isolada pode custar Θ(n)."
+                  "Pilha",
+                  "Empilhar/desempilhar no topo: O(1) amortizado; pior caso Θ(n) se o vetor redimensionar."
                 ],
                 [
-                  "Lista ligada · localizar posição",
-                  "Θ(n)",
-                  "É necessário percorrer os nós."
+                  "Fila circular",
+                  "Inserir/remover: Θ(1), atualiza índices e contador sem deslocar elementos."
                 ],
                 [
-                  "Lista ligada · inserir após nó localizado",
-                  "Θ(1)",
-                  "Localizar o nó pode custar Θ(n)."
+                  "Tabela hash",
+                  "Buscar/inserir/remover: O(1) esperado; pior caso Θ(n) com muitas colisões."
                 ],
                 [
-                  "Pilha · inserir/remover no topo",
-                  "O(1) amortizado",
-                  "O redimensionamento do vetor pode custar Θ(n)."
+                  "Árvore balanceada",
+                  "Buscar/inserir/remover: O(log n). Busca por intervalo: O(log n + k)."
                 ],
                 [
-                  "Fila circular · inserir/remover",
-                  "Θ(1)",
-                  "Atualiza índices e contador; não desloca elementos."
-                ],
-                [
-                  "Tabela hash · buscar/inserir/remover",
-                  "O(1) esperado",
-                  "Θ(n) no pior caso, com muitas colisões."
-                ],
-                [
-                  "Árvore balanceada · buscar/inserir/remover",
-                  "O(log n)",
-                  "Busca por intervalo: O(log n + k)."
-                ],
-                [
-                  "Fila de prioridade (heap binário)",
-                  "Consultar topo: O(1); inserir/remover: O(log n)",
-                  "A ordem é por prioridade, não FIFO; inserir/remover percorre a altura do heap."
+                  "Fila de prioridade",
+                  "Consultar topo: O(1); inserir/remover: O(log n) em heap binário. Ordena por prioridade, não FIFO."
                 ]
               ]
             },
@@ -4505,6 +4482,19 @@
               ]
             },
             {
+              "type": "concept",
+              "title": "Fatorial: caso-base e redução",
+              "paragraphs": [
+                "fatorial(0) = 1 é o caso-base. Em fatorial(4), as chamadas reduzem 4 → 3 → 2 → 1 → 0; no retorno, 4 × 3 × 2 × 1 × 1 = 24.",
+                "Há uma chamada por nível: tempo Θ(n) e pilha Θ(n), o mesmo custo da recursão linear explicada acima."
+              ]
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "code": "def fatorial(numero):\n    if not isinstance(numero, int) or numero < 0:\n        raise ValueError('numero deve ser inteiro não negativo')\n    if numero == 0:\n        return 1\n    return numero * fatorial(numero - 1)\n\nprint(fatorial(4))  # 24\nprint(fatorial(0))  # 1"
+            },
+            {
               "type": "diagram",
               "file": "assets/diagramas/recursao-fibonacci-ramificada.svg",
               "alt": "Árvore de chamadas de fibonacci(4), com duas ocorrências de fibonacci(2) destacadas para mostrar recomputação.",
@@ -5282,7 +5272,7 @@
                   "title": "Validar e alterar",
                   "state": "3 > 0 → verdadeiro\nquantidade = 3",
                   "explanation": "O método preserva a quantidade não negativa.",
-                  "tip": "O método público pode impor uma regra de validade.",
+                  "tip": "A validação no método de entrada protege a invariante. Neste exemplo, adicionar tem acesso de pacote porque não declara public.",
                   "visuals": [
                     {
                       "kind": "references",
@@ -5600,39 +5590,32 @@
               "title": "Polimorfismo em Java: como a chamada é resolvida",
               "headers": [
                 "Regra",
-                "Resolução",
-                "Armadilha"
+                "Como funciona e cuidado"
               ],
               "rows": [
                 [
                   "Sobrecarga (overload)",
-                  "Mesmo nome e parâmetros diferentes; escolha em compilação, considerando tipos estáticos.",
-                  "O tipo dinâmico do objeto não escolhe a sobrecarga."
+                  "Escolhida em compilação pelos tipos estáticos dos argumentos. Cuidado: o tipo dinâmico do objeto não escolhe a sobrecarga."
                 ],
                 [
                   "Sobrescrita (override)",
-                  "Mesma assinatura redefinida na subclasse; implementação escolhida em execução pelo objeto real.",
-                  "A referência pode ser Animal e o objeto ser Cao."
+                  "Mesma assinatura redefinida na subclasse; a implementação é escolhida em execução pelo objeto real. Exemplo: a referência pode ser Animal e o objeto, Cao."
                 ],
                 [
                   "Método static",
-                  "Associado à classe; pode ser ocultado, não sobrescrito por despacho dinâmico.",
-                  "Não confundir ocultação com override."
+                  "Associado à classe e ocultável, não sobrescrito por despacho dinâmico. Cuidado: não confundir ocultação com override."
                 ],
                 [
                   "Método private",
-                  "Não é herdado como método sobrescrevível.",
-                  "Uma declaração de mesmo nome na subclasse não sobrescreve o método privado."
+                  "Não é herdado como método sobrescrevível. Uma declaração de mesmo nome na subclasse não sobrescreve o método privado."
                 ],
                 [
                   "Método final",
-                  "Não pode ser sobrescrito na subclasse.",
-                  "A implementação não pode ser substituída."
+                  "Não pode ser sobrescrito na subclasse."
                 ],
                 [
                   "Retorno covariante",
-                  "A sobrescrita pode retornar um subtipo do retorno original, sem alterar os parâmetros.",
-                  "Não é sobrecarga: não depende de mudar a lista de parâmetros."
+                  "A sobrescrita pode retornar um subtipo do retorno original sem alterar os parâmetros. Não é sobrecarga."
                 ]
               ]
             },
@@ -5821,7 +5804,7 @@
               "paragraphs": [
                 {
                   "term": "SRP — responsabilidade única",
-                  "text": "Uma razão para mudar, associada a uma responsabilidade ou ator."
+                  "text": "Uma razão independente para mudar. Ex.: a regra de prioridade muda por política do negócio; a apresentação do aviso muda por formato ou canal. São causas distintas, mesmo quando hoje estão no mesmo método."
                 },
                 {
                   "term": "OCP — aberto/fechado",
@@ -5833,7 +5816,7 @@
                 },
                 {
                   "term": "ISP — segregação de interfaces",
-                  "text": "Clientes não dependem de operações de que não precisam."
+                  "text": "Um cliente que só imprime deve depender de um contrato de impressão, não de uma operação de digitalização que não usa. A violação já existe se o tipo exigido pelo cliente inclui digitalizar, mesmo sem chamar o método; uma exceção posterior é apenas um sintoma."
                 },
                 {
                   "term": "DIP — inversão de dependência",
@@ -5846,12 +5829,12 @@
               "type": "example",
               "situation": "Reorganizar um controlador responsável por regras de prioridade, notificação e persistência.",
               "steps": [
-                "Um controlador calcula prioridade, envia e-mail e grava logs. Três motivos diferentes podem exigir mudança.",
+                "A regra de negócio (prioridade), a apresentação (mensagem) e a persistência podem mudar por motivos independentes.",
                 "Separe políticas de prioridade, notificação e persistência conforme fronteiras reais de responsabilidade.",
                 "O controlador depende de uma interface de notificação, não diretamente de uma classe SMTP específica: DIP.",
                 "Nova implementação de notificação pode entrar sem alterar o fluxo central: OCP.",
                 "Se implementar um subtipo, ele deve cumprir pré e pós-condições esperadas: LSP.",
-                "Uma interface de notificação não deve exigir métodos de persistência que o notificador não usa: ISP."
+                "O cliente que só imprime deve depender apenas de Imprimir; exigir Digitalizar no contrato já viola ISP, antes de qualquer chamada ou exceção."
               ],
               "conclusion": "Separar políticas e detalhes por responsabilidade, abstrações e contratos torna a extensão mais segura, sem criar interfaces sem necessidade."
             },
@@ -5921,7 +5904,7 @@
                   "line": 2,
                   "title": "Calcular e formatar",
                   "state": "retorno = 'Total: 30'",
-                  "explanation": "Alterar regra comercial ou formato exige revisar a mesma função.",
+                  "explanation": "A regra de negócio pode mudar por política; a apresentação, por formato ou canal. São razões independentes.",
                   "tip": "Regras comerciais e apresentação podem mudar por razões diferentes."
                 },
                 {
@@ -6173,107 +6156,68 @@
             },
             {
               "type": "code",
-              "code": "class Multifuncional:\n    def imprimir(self): return 'impresso'\n    def digitalizar(self): raise NotImplementedError()\ndispositivo = Multifuncional()\nprint(dispositivo.imprimir())\ntry: dispositivo.digitalizar()\nexcept NotImplementedError: print('sem scanner')\n\nclass Impressora:\n    def imprimir(self): return 'impresso'\nclass Scanner:\n    def digitalizar(self): return 'digitalizado'\ndef emitir_documento(impressora): return impressora.imprimir()\nprint(emitir_documento(Impressora()))\nprint(Scanner().digitalizar())",
+              "code": "from typing import Protocol\n\nclass Dispositivo(Protocol):\n    def imprimir(self) -> str: ...\n    def digitalizar(self) -> str: ...\n\nclass ImpressoraSemScanner:\n    def imprimir(self) -> str: return 'impresso'\n    def digitalizar(self) -> str: raise NotImplementedError\n\ndef emitir_documento(dispositivo: Dispositivo) -> str:\n    return dispositivo.imprimir()\n\nprint(emitir_documento(ImpressoraSemScanner()))\n\nclass Impressora(Protocol):\n    def imprimir(self) -> str: ...\n\nclass Scanner(Protocol):\n    def digitalizar(self) -> str: ...\n\nclass ImpressoraSimples:\n    def imprimir(self) -> str: return 'impresso'\n\nclass ScannerReal:\n    def digitalizar(self) -> str: return 'digitalizado'\n\ndef emitir_documento(impressora: Impressora) -> str:\n    return impressora.imprimir()\n\nprint(emitir_documento(ImpressoraSimples()))\nprint(ScannerReal().digitalizar())",
               "language": "python"
             },
             {
               "type": "demo",
               "title": "ISP: não impor operações irrelevantes",
-              "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
+              "description": "Compare um contrato amplo com contratos por capacidade. O cliente de impressão nunca chama digitalizar; a violação aparece na dependência do tipo, não em uma exceção.",
               "steps": [
                 {
-                  "line": 4,
-                  "title": "Antes: criar dispositivo",
-                  "state": "dispositivo = Multifuncional",
-                  "explanation": "A interface mistura impressão e digitalização.",
-                  "tip": "ISP: clientes não devem depender de operações que não utilizam."
-                },
-                {
                   "line": 5,
-                  "title": "Chamar impressão",
-                  "state": "dispositivo.imprimir()",
-                  "explanation": "O consumidor chama a operação de impressão."
+                  "title": "Contrato amplo",
+                  "state": "Dispositivo = {imprimir, digitalizar}",
+                  "explanation": "O contrato exige as duas capacidades, mesmo quando o cliente só imprime.",
+                  "tip": "ISP: segregar por capacidade."
                 },
                 {
-                  "line": 2,
-                  "title": "Retornar impressão",
-                  "state": "retorno = 'impresso'",
-                  "explanation": "A implementação suporta impressão e devolve a mensagem."
+                  "line": 9,
+                  "title": "Impressora sem scanner",
+                  "state": "digitalizar() -> NotImplementedError",
+                  "explanation": "A implementação precisa declarar o método que não oferece para satisfazer o contrato amplo."
                 },
                 {
-                  "line": 5,
-                  "title": "Imprimir saída",
-                  "state": "saída: impresso",
-                  "explanation": "O consumidor tem acesso a outras operações desnecessárias."
-                },
-                {
-                  "line": 6,
-                  "title": "Chamar digitalização",
-                  "state": "dispositivo.digitalizar()",
-                  "explanation": "O consumidor tenta uma capacidade que o dispositivo anuncia, mas não implementa."
-                },
-                {
-                  "line": 3,
-                  "title": "Lançar exceção",
-                  "state": "NotImplementedError",
-                  "explanation": "A implementação não oferece digitalização.",
-                  "tip": "Um método que sempre falha para este cliente sinaliza um contrato inadequado."
-                },
-                {
-                  "line": 7,
-                  "title": "Capturar falha",
-                  "state": "saída: sem scanner",
-                  "explanation": "Exemplo de contrato imposto sem necessidade."
-                },
-                {
-                  "line": 14,
-                  "title": "Depois: fornecer impressora",
-                  "state": "impressora = Impressora",
-                  "explanation": "O consumidor de impressão só depende da capacidade que usa.",
-                  "tip": "Interfaces por capacidade reduzem dependências desnecessárias."
-                },
-                {
-                  "line": 13,
-                  "title": "Delegar",
-                  "state": "impressora.imprimir()",
-                  "explanation": "A interface de impressão não exige digitalização."
-                },
-                {
-                  "line": 10,
-                  "title": "Imprimir documento",
-                  "state": "retorno = 'impresso'",
-                  "explanation": "A responsabilidade é suficiente."
-                },
-                {
-                  "line": 13,
-                  "title": "Retornar ao consumidor",
-                  "state": "retorno = 'impresso'",
-                  "explanation": "emitir_documento devolve o resultado da capacidade de impressão sem depender de um scanner."
-                },
-                {
-                  "line": 14,
-                  "title": "Exibir resultado",
-                  "state": "saída: impresso",
-                  "explanation": "Contrato pequeno."
-                },
-                {
-                  "line": 15,
-                  "title": "Usar capacidade separada",
-                  "state": "Scanner().digitalizar()",
-                  "explanation": "Quem precisa digitalizar usa outro contrato.",
-                  "tip": "Um cliente de digitalização pode usar seu próprio contrato."
+                  "line": 11,
+                  "title": "Cliente recebe o contrato amplo",
+                  "state": "emitir_documento(dispositivo: Dispositivo)",
+                  "explanation": "A assinatura exige digitalizar, embora a função não precise dessa operação."
                 },
                 {
                   "line": 12,
-                  "title": "Digitalizar",
-                  "state": "retorno = 'digitalizado'",
-                  "explanation": "A implementação suporta a operação."
+                  "title": "Cliente chama apenas imprimir",
+                  "state": "return dispositivo.imprimir()",
+                  "explanation": "O corpo usa somente a capacidade de impressão."
                 },
                 {
-                  "line": 15,
-                  "title": "Exibir resultado",
+                  "line": 14,
+                  "title": "Executar sem digitalizar",
+                  "state": "saída: impresso",
+                  "explanation": "Nenhuma exceção ocorre. A dependência inadequada já existe no tipo exigido pelo cliente."
+                },
+                {
+                  "line": 16,
+                  "title": "Separar contratos",
+                  "state": "Impressora: imprimir | Scanner: digitalizar",
+                  "explanation": "Cada protocolo descreve uma capacidade coesa."
+                },
+                {
+                  "line": 28,
+                  "title": "Cliente depende de Impressora",
+                  "state": "emitir_documento(impressora: Impressora)",
+                  "explanation": "A assinatura exige apenas imprimir; não depende de digitalizar."
+                },
+                {
+                  "line": 31,
+                  "title": "Imprimir documento",
+                  "state": "saída: impresso",
+                  "explanation": "A impressora simples não precisa declarar digitalizar."
+                },
+                {
+                  "line": 32,
+                  "title": "Digitalizar separadamente",
                   "state": "saída: digitalizado",
-                  "explanation": "As capacidades podem ser combinadas quando necessárias.",
+                  "explanation": "Somente o cliente que precisa digitalizar usa o contrato Scanner.",
                   "tip": "ISP não exige uma interface por método: agrupe operações coesas."
                 }
               ],
