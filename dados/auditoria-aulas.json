@@ -7508,18 +7508,6 @@
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
       },
-      "global:editorial-automation": {
-        "execution_id": "mel-auto-rules-20261209-1842-f2c7",
-        "reserved_at": "2026-12-09T18:42:00.000Z",
-        "expires_at": "2026-12-09T20:42:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-auto-rules-20261209-1842-f2c7",
-        "reserved_at": "2026-12-09T18:42:00.000Z",
-        "expires_at": "2026-12-09T20:42:00.000Z",
-        "status": "reserved"
-      },
       "ima-2026-11-24": {
         "execution_id": "a01-homologacao-20261209-1844-b83d",
         "reserved_at": "2026-12-09T18:44:10Z",
@@ -23913,72 +23901,106 @@
         }
       },
       "global:editorial-automation": {
-        "execution_id": "mel-reconcile-20261208-1826-72c9",
-        "at": "2026-12-08T18:30:00Z",
-        "status": "parcial",
+        "schema_version": 2,
+        "cycle_id": "mel-reconcile-20261208-1826-72c9",
+        "execution_id": "mel-auto-rules-20261209-1842-f2c7",
+        "at": "2026-12-09T18:42:00Z",
+        "status": "implementado_aguardando_validacao",
+        "head": "740cb35ce8c9fb880e3233ca98e796546b3761d3",
+        "branch": "main",
+        "files": [
+          "AGENTS.md",
+          "docs/CONTINUIDADE_E_AUTOMACOES.md",
+          "docs/REGRA_AUDITORIA_PARALELA.md",
+          "melhorias.md",
+          "scripts/auditoria-paralela.mjs",
+          "scripts/verificar-auditoria-paralela.mjs"
+        ],
+        "commits": [
+          "740cb35ce8c9fb880e3233ca98e796546b3761d3"
+        ],
+        "runs": [
+          {
+            "id": 48377806543,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377806543",
+            "jobs": [
+              {
+                "id": 148567219137,
+                "name": "generated",
+                "status": "completed",
+                "conclusion": "success",
+                "steps": [
+                  {
+                    "name": "Regenerar páginas geradas antes das validações",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "name": "Run node scripts/verificar-auditoria-paralela.mjs",
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "name": "Publicar HTML gerado no push de main",
+                    "status": "completed",
+                    "conclusion": "success"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 48377804626,
+            "name": "pages build and deployment",
+            "status": "completed",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377804626",
+            "jobs": [
+              {
+                "id": 148567224715,
+                "name": "build",
+                "status": "completed",
+                "conclusion": "success",
+                "steps": []
+              },
+              {
+                "id": 148567488756,
+                "name": "deploy",
+                "status": "completed",
+                "conclusion": "success",
+                "steps": []
+              },
+              {
+                "id": 148567488866,
+                "name": "report-build-status",
+                "status": "completed",
+                "conclusion": "success",
+                "steps": []
+              }
+            ]
+          }
+        ],
+        "prior_checkpoint_ref": "740cb35ce8c9fb880e3233ca98e796546b3761d3",
         "verified": [
-          "Automação existente ativa, periodicidade horária; histórico de disparos reais consultado. Último resultado agendado de 08/12 às 14h44–14h45 BRT relata que não executou consultas ao GitHub após identificar ferramentas, zero commits/aceites. Status do disparo completed não comprova manutenção.",
-          "Instruções salvas foram atualizadas às 15h04 BRT, depois da rodada acima, já exigem fetch_file como primeira ação, reconciliação CI, reserva, uma tarefa e commit. Próximo disparo previsto 15h50 BRT; não foi disparado manualmente nesta rodada para não confundir evidência.",
-          "Disparo posterior às 16h26 BRT voltou a encerrar sem consulta real, conforme histórico da automação. Configuração existente atualizada com prioridade de execução imediata, menor correção editorial viável de um material, consultas secundárias somente após entrega, silêncio sem interromper manutenção; retorno confirma sucesso da atualização e RRULE horária preservada.",
-          "Disparo agendado 08/12 às 17h49 BRT, posterior à alteração da instrução, relata que fetch_file estava disponível mas não foi executado; nenhum erro GitHub, reserva, commit ou aceite. Configuração existente segue ativa e contém a instrução de execução mínima. Falha de execução recorrente, não bloqueio externo demonstrado.",
-          "08/12/2026: execução de 17h49 BRT durou 7,70 s e terminou como completed sem chamada GitHub, sem erro GitHub. Configuração existente estava em condition_watch; alterada e confirmada para exact_schedule, frequência horária e instruções preservadas. Hipótese corretiva, causa-raiz não demonstrada: histórico não fornece rastreamento interno do executor. Nenhuma nova automação ou disparo manual. Consulta após horário previsto de 18h50 ainda não mostrou novo resultado. Issue #1 comentário 7532414812.",
-          "Disparo previsto 18h50:25 BRT, realizado 18h53:25–18h53:38 em 08/12 após alteração para exact_schedule. Relatório indica uma leitura GitHub e SHA blob 306fe7d5751dd5ee01e6dc51a5012b8b8005d845, confirmado em 3d3db66 e f524575; não é HEAD. Zero reservas, commits e aceites; não revalidou HEAD, CI ou checkpoints. Sem erro do conector. Leitura inicial retomada, autonomia editorial ainda incompleta. Issue #1 comentário 7532455779."
+          "Atualização da automação existente retornou success=true; cadência FREQ=HOURLY preservada.",
+          "Reserva MEL-AUTO e integração por CAS confirmada; PRs abertos consultados (zero).",
+          "Integração por ref sem force e expected_sha; diff conferido de seis arquivos.",
+          "Regras de homologação, continuidade e checkpoints atualizadas; suíte existente ampliada sem retirar asserts.",
+          "Workflows do commit de implementação localizados; jobs consultados."
         ],
         "pending": [
-          "Investigar interrupção após leitura efetiva, sem erro do conector, por telemetria do executor/contexto se disponível; comprovar disparo agendado com HEAD, reserva, alteração, CI, publicação e aceite."
+          "Confirmar teste verificar-auditoria-paralela.mjs no workflow 48377806543 e demais passos pertinentes; corrigir falhas recuperáveis.",
+          "Confirmar Pages 48377804626 e eventuais sucessores pertinentes.",
+          "Verificar três disparos horários consecutivos reais após a mudança, com evidência do agendador e commits/checkpoints de avanço; nenhum comprovado nesta execução manual.",
+          "Investigar causa das interrupções caso persistam; consulta detalhada anterior ao agendador retornou 404."
         ],
-        "next_action": "Investigar interrupção após leitura efetiva, sem erro do conector, por telemetria do executor/contexto se disponível; comprovar disparo agendado com HEAD, reserva, alteração, CI, publicação e aceite.",
-        "prior_checkpoint": {
-          "execution_id": "mel-auto-20261208-1805-c67e",
-          "at": "2026-12-08T18:06:00Z",
-          "status": "bloqueio_externo",
-          "verified": [
-            "Automação horária existente ativa; RRULE FREQ=HOURLY, configuração preservada.",
-            "Último disparo agendado de 08/12 às 14h50 BRT (executado 14h44–14h45), estado técnico completed; relatório declara zero consultas efetivas, zero correções e zero aceites. Não confundir conclusão da execução com manutenção comprovada.",
-            "Instruções da automação atualizadas e relidas: primeira ação obrigatória fetch_file de melhorias.md, alternativa fetch por URL em caso de falha, registro de erro concreto, execução e reconciliação efetivas. Nenhuma segunda automação criada."
-          ],
-          "pending": [
-            "Obter disparo agendado posterior com leitura real do GitHub, alteração editorial elegível, commit, testes, deploy e aceite. Não usar disparo manual como comprovação autônoma.",
-            "Configuração externa não autorizada permanece fora do escopo."
-          ],
-          "next_action": "Consultar histórico da automação existente e correlacionar resultado agendado com commits/runs/checkpoint do repositório. Não fechar issue #1.",
-          "issue_comment_id": 7526232552
-        },
-        "latest_scheduled_verification": {
-          "scheduled_at": "2026-12-08T21:50:25Z",
-          "started_at": "2026-12-08T21:53:25.962856Z",
-          "completed_at": "2026-12-08T21:53:38.538234Z",
-          "status": "completed",
-          "reported_github_reads": 1,
-          "verified_blob_sha": "306fe7d5751dd5ee01e6dc51a5012b8b8005d845",
-          "reservations": 0,
-          "commits": 0,
-          "acceptances": 0,
-          "autonomous_acceptance": false
-        },
-        "configuration_change": {
-          "date": "2026-12-08T21:53:41.029Z",
-          "from": "condition_watch",
-          "to": "exact_schedule",
-          "frequency": "hourly",
-          "verified": true,
-          "autonomous_acceptance": false,
-          "issue_comment": 7532414812
-        },
-        "latest_investigation": {
-          "execution_id": "mel-editorial-42-46-20261208-bc27",
-          "at": "2026-12-08T22:20:50.277Z",
-          "issue_comment": 7533044812,
-          "mode": "exact_schedule",
-          "frequency": "hourly",
-          "thread_mode": "existing_chat",
-          "environment": "inherited",
-          "last_run": "2026-12-08T21:53:25.962856Z",
-          "duration_seconds": 12.575,
-          "history_query": "success",
-          "definition_query": "HTTP 404 Action not found antes da invocação",
-          "configuration_changed": false,
-          "conclusion": "Não há rastreamento detalhado do executor nem ação disponível para ajustar contexto/modelo/esforço; erro da consulta não estabelece causa-raiz do disparo. Zero reservas/commits/aceites no último agendamento; manter pendência sem reescrever prompt ou criar tarefa."
+        "next_action": "Consultar jobs dos runs 48377806543 e 48377804626 pelo SHA 740cb35ce8c9fb880e3233ca98e796546b3761d3; se falha, obter logs e corrigir. Registrar três ocorrências agendadas consecutivas com IDs/horários e evidência verificável de avanço, sem contar execução manual; manter MEL-AUTO e issue #1 até aceite integral.",
+        "scheduled_verification": {
+          "required_consecutive": 3,
+          "verified": [],
+          "configuration_updated": true,
+          "manual_execution_excluded": true
         }
       },
       "global:automatic-didactic-examples": {
