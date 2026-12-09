@@ -54,7 +54,13 @@ dicaEscape.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps[0].tip="
 assert.match(renderLesson(dicaEscape),/&lt;script&gt;teste&lt;\/script&gt;/);
 assert.doesNotMatch(html,/assets\/demonstracoes\.js/);
 assert.doesNotMatch(resultadoDemo,/<code>[^<]*assert /);
-assert.match(resultadoDemo,/busca binária: 2 sondagens/);
+assert.match(resultadoDemo,/data-demo-visual-kind="metrics"/);
+assert.match(resultadoDemo,/Sondagens na busca bem-sucedida/);
+assert.match(resultadoDemo,/Sondagens na busca sem alvo/);
+assert.match(resultadoDemo,/resultado_encontrado/);
+assert.match(resultadoDemo,/resultado_ausente/);
+assert.match(resultadoDemo,/primeira linha/);
+assert.match(resultadoDemo,/segunda linha/);
 assert.match(resultadoDemo,/saída:\n10\n0/);
 const invalida=structuredClone(aulaComDemo);invalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps=[];assert.throws(()=>renderLesson(invalida),/2–30/);
 
