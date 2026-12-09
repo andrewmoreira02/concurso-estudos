@@ -132,8 +132,8 @@ function syntaxTokens(source,lang){
    const name=m[0],normalized=lang==="sql"?name.toUpperCase():name;
    const before=source.slice(0,m.index),after=source.slice(m.index+name.length),call=/^\s*\(/.test(after),method=call&&/\.\s*$/.test(before);
    if(constants.has(name)||lang==="sql"&&constants.has(normalized))kind="literal";
+   else if(lang==="python"&&pythonTypes.has(name)||lang==="java"&&javaTypes.has(name)||declaredTypes.has(name))kind="type";
    else if(key.has(normalized))kind="keyword";
-   else if(lang==="python"&&pythonTypes.has(name)||lang==="java"&&javaTypes.has(name))kind="type";
    else if(lang==="python"&&pythonBuiltins.has(name)&&call)kind="builtin";
    else if(method)kind="method";
    else if(call)kind="function";

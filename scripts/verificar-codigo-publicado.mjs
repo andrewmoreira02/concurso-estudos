@@ -16,7 +16,7 @@ try{
   const poco=width===385;
   const page=await browser.newPage({viewport:{width,height:poco?780:900},...(poco?{deviceScaleFactor:3,isMobile:true,hasTouch:true}:{})});
   let last;
-  for(let attempt=0;attempt<12;attempt++){
+  for(let attempt=0;attempt<24;attempt++){
    try{
     const url=base+'aulas/ima-2026-11-24.html?verificacao='+lessonAssetVersion('js')+'#d24-1-1';
     // Navegação completa a cada tentativa: repetir URL com fragmento pode retornar null.
@@ -186,7 +186,7 @@ const circularCode=page.locator('[data-ce-debugger][aria-label="Fila circular: �
     console.log('Colisões de navegação verificadas: '+width+'px; '+colisoesObservadas);
     console.log('URL pública verificada: '+width+'px; '+JSON.stringify({...result,text:undefined}));
     last=null;break;
-   }catch(e){last=e;console.log('Tentativa '+(attempt+1)+': '+e.message);if(attempt<11)await new Promise(r=>setTimeout(r,10000));}
+   }catch(e){last=e;console.log('Tentativa '+(attempt+1)+': '+e.message);if(attempt<23)await new Promise(r=>setTimeout(r,10000));}
   }
   await page.close();if(last)throw last;
  }
