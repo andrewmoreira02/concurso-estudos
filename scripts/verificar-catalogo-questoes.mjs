@@ -56,12 +56,12 @@ const q7=byId('ima-alg-furb23-q26-v2');
 if(q7?.source?.answer_key_official!==true)errors.push('Aula 01: gabarito oficial da adaptação FURB 2023 não identificado');
 for(const id of ['ima-alg-furb26-q36-modulo-adapt-v1','ima-alg-furb26-q38-recursion-adapt-v1']){
  const q=byId(id);
- if(q?.kind!=='adaptada'||q.source?.bank!=='FURB'||!q.source.url?.includes('/arquivo_prova/')||!q.source.answer_key_url?.includes('/arquivo_gabarito/')||q.source.official_url!=='https://concursos.furb.br/informacoes/511/'||q.source.answer_key_official!==false)errors.push('Aula 01: fonte/gabarito/página oficial da adaptação FURB 2026 incompletos ('+id+')');
+ if(q?.kind!=='adaptada'||q.source?.bank!=='FURB'||!q.source.url?.includes('/arquivo_prova/')||!q.source.answer_key_url?.includes('/arquivo_gabarito/')||q.source.official_url!=='https://concursos.furb.br/informacoes/511/'||!q.source.official_document_url?.endsWith('.zip')||q.source.answer_key_official!==false)errors.push('Aula 01: fonte/gabarito/página/documento oficial da adaptação FURB 2026 incompletos ('+id+')');
 }
 const quizHtml=read('aulas/questoes-ima-2026-11-24.html');
 const quizIds=[...quizHtml.matchAll(/data-ce-question="([^"]+)"/g)].map(x=>x[1]);
 if(JSON.stringify(quizIds)!==JSON.stringify(a01.questions.map(q=>q.id)))errors.push('Aula 01: HTML do questionário não corresponde aos 36 IDs do JSON');
-if(!quizHtml.includes('Página oficial do concurso')||!quizHtml.includes('Gabarito de referência')||!quizHtml.includes('Gabarito oficial'))errors.push('Aula 01: links de fonte e gabaritos não estão visíveis no HTML');
+if(!quizHtml.includes('Página oficial do concurso')||!quizHtml.includes('Caderno e gabarito oficiais (ZIP)')||!quizHtml.includes('Gabarito de referência')||!quizHtml.includes('Gabarito oficial'))errors.push('Aula 01: links de fonte e gabaritos não estão visíveis no HTML');
 const literal=json('dados/rastreabilidade-ti-literal.json');
 for(const id of ['TI-LIT-151','TI-LIT-152','TI-LIT-153','TI-LIT-154','TI-LIT-155','TI-LIT-156'])if(!literal.objectives.some(x=>x.id===id))errors.push('Matriz literal sem objetivo '+id);
 const complements=json('dados/rastreabilidade-ti-complementos.json');

@@ -1938,7 +1938,8 @@
                       ]
                     }
                   ],
-                  "title": "Estado inicial"
+                  "title": "Estado inicial",
+                  "tip": "Quando início e fim coincidem, consulte quantidade: zero significa vazia; capacidade significa cheia."
                 },
                 {
                   "line": 17,
@@ -2008,7 +2009,8 @@
                       ]
                     }
                   ],
-                  "title": "Inserir A, B e C"
+                  "title": "Inserir A, B e C",
+                  "tip": "A fila circular não desloca os valores: cada inserção grava apenas na posição indicada por fim."
                 },
                 {
                   "line": 18,
@@ -2289,7 +2291,8 @@
                       ]
                     }
                   ],
-                  "title": "Remover C"
+                  "title": "Remover C",
+                  "tip": "A ordem lógica começa em início; a posição física no vetor não determina sozinha quem será removido."
                 },
                 {
                   "line": 24,
@@ -4525,7 +4528,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "Desenhe a árvore: cada chamada que não é caso-base abre dois ramos e aguarda os dois retornos."
                 },
                 {
                   "line": 2,
@@ -4581,7 +4585,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "A chamada fibonacci(3) permanece pendente enquanto resolve fibonacci(2) e fibonacci(1)."
                 },
                 {
                   "line": 4,
@@ -4653,7 +4658,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "Um caso-base encerra aquele ramo imediatamente; ele não cria novas chamadas."
                 },
                 {
                   "line": 2,
@@ -4722,7 +4728,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "O mesmo subproblema fibonacci(1) aparece em ramos diferentes: a repetição aumenta o trabalho."
                 },
                 {
                   "line": 4,
@@ -5607,7 +5614,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "Tipo estático orienta a escolha da sobrecarga; tipo dinâmico orienta qual implementação sobrescrita será executada."
                 },
                 {
                   "line": 16,
@@ -5632,7 +5640,8 @@
                   "line": 17,
                   "title": "Invocar animal.falar()",
                   "state": "animal.falar()\nO objeto real é Cao.",
-                  "explanation": "A sobrescrita é resolvida em execução: a implementação de Cao será executada."
+                  "explanation": "A sobrescrita é resolvida em execução: a implementação de Cao será executada.",
+                  "tip": "Sobrescrita escolhe a implementação pelo objeto real; sobrecarga escolhe a assinatura pelo tipo estático."
                 },
                 {
                   "line": 8,
@@ -6054,7 +6063,8 @@
                   "line": 9,
                   "title": "Capturar a exceção",
                   "state": "saída: contrato violado",
-                  "explanation": "O tratador captura ValueError e imprime a falha observada. O subtipo não preserva o contrato."
+                  "explanation": "O tratador captura ValueError e imprime a falha observada. O subtipo não preserva o contrato.",
+                  "tip": "Avalie o comportamento observado pelo cliente: herdar da classe-base não basta para garantir substituição."
                 },
                 {
                   "line": 15,
@@ -6462,7 +6472,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "A política conhece a operação do contrato, não precisa conhecer a classe concreta que a implementa."
                 },
                 {
                   "line": 11,
