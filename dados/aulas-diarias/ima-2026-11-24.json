@@ -390,8 +390,8 @@
                   "explanation": "O retorno é a posição do elemento, não o próprio valor.",
                   "visuals": [
                     {
-                      "kind": "output",
-                      "title": "Saída real — primeira chamada",
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
                       "cells": [
                         {
                           "label": "resultado_encontrado",
@@ -526,8 +526,8 @@
                   "explanation": "A segunda chamada devolve -1 porque o valor 8 não existe no vetor.",
                   "visuals": [
                     {
-                      "kind": "output",
-                      "title": "Saída real — segunda chamada",
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
                       "cells": [
                         {
                           "label": "resultado_ausente",
@@ -538,10 +538,10 @@
                   ]
                 },
                 {
-                  "line": 18,
-                  "title": "Exibir as duas saídas reais",
-                  "state": "print(resultado_encontrado)\nprint(resultado_ausente)",
-                  "explanation": "O programa imprime 5 e -1, em linhas separadas. As contagens de sondagens são métricas didáticas, não fazem parte da saída do programa.",
+                  "line": 17,
+                  "title": "Imprimir o índice encontrado",
+                  "state": "print(resultado_encontrado)",
+                  "explanation": "O índice 5, armazenado no primeiro resultado, é impresso. A segunda impressão ainda não ocorreu.",
                   "tip": "Para n elementos, a busca binária realiza O(log n) sondagens no pior caso.",
                   "visuals": [
                     {
@@ -551,16 +551,21 @@
                         {
                           "label": "primeira linha",
                           "value": "5"
-                        },
-                        {
-                          "label": "segunda linha",
-                          "value": "-1"
                         }
                       ]
-                    },
+                    }
+                  ]
+                },
+                {
+                  "line": 18,
+                  "title": "Imprimir o marcador de ausência",
+                  "state": "print(resultado_ausente)",
+                  "explanation": "O marcador -1 é impresso na segunda linha. As sondagens são métricas didáticas, não linhas impressas.",
+                  "tip": "Para n elementos, a busca binária realiza O(log n) sondagens no pior caso.",
+                  "visuals": [
                     {
                       "kind": "metrics",
-                      "title": "Métricas didáticas — separadas da saída",
+                      "title": "Métricas didáticas",
                       "cells": [
                         {
                           "label": "Sondagens na busca bem-sucedida",
@@ -573,6 +578,20 @@
                         {
                           "label": "Pior caso para 8 elementos",
                           "value": "até 4"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "5"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "-1"
                         }
                       ]
                     }
@@ -596,119 +615,647 @@
                   "title": "Criar vetor",
                   "state": "vetor = [15, 7, 24]",
                   "explanation": "A busca linear não exige ordenação.",
-                  "tip": "A busca linear funciona com dados desordenados, ao contrário da binária."
+                  "tip": "A busca linear funciona com dados desordenados, ao contrário da binária.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "vetor",
+                          "value": "[15, 7, 24]"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Chamar função",
                   "state": "alvo = 24",
-                  "explanation": "A função examina elementos em sequência."
+                  "explanation": "A função examina elementos em sequência.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar elemento",
-                  "state": "alvo = 24\nindice = 0\nelemento = 15\nsondagens = 1",
+                  "state": "alvo = 24\nindice = 0\nelemento = 15",
                   "explanation": "enumerate fornece o índice e o elemento.",
-                  "tip": "enumerate produz pares (índice, elemento); dispensa contador manual."
+                  "tip": "enumerate produz pares (índice, elemento); dispensa contador manual.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "0"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "15"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Comparar",
-                  "state": "alvo = 24\nindice = 0\nelemento = 15\nsondagens = 1\n15 == 24 → falso",
-                  "explanation": "Continua para o próximo elemento."
+                  "state": "alvo = 24\nindice = 0\nelemento = 15\n15 == 24 → falso",
+                  "explanation": "Continua para o próximo elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "0"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "15"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar elemento",
-                  "state": "alvo = 24\nindice = 1\nelemento = 7\nsondagens = 2",
-                  "explanation": "enumerate fornece o índice e o elemento."
+                  "state": "alvo = 24\nindice = 1\nelemento = 7",
+                  "explanation": "enumerate fornece o índice e o elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "1"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "7"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Comparar",
-                  "state": "alvo = 24\nindice = 1\nelemento = 7\nsondagens = 2\n7 == 24 → falso",
-                  "explanation": "Continua para o próximo elemento."
+                  "state": "alvo = 24\nindice = 1\nelemento = 7\n7 == 24 → falso",
+                  "explanation": "Continua para o próximo elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "1"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "7"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar elemento",
-                  "state": "alvo = 24\nindice = 2\nelemento = 24\nsondagens = 3",
-                  "explanation": "enumerate fornece o índice e o elemento."
+                  "state": "alvo = 24\nindice = 2\nelemento = 24",
+                  "explanation": "enumerate fornece o índice e o elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "2"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "24"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Comparar",
-                  "state": "alvo = 24\nindice = 2\nelemento = 24\nsondagens = 3\n24 == 24 → verdadeiro",
+                  "state": "alvo = 24\nindice = 2\nelemento = 24\n24 == 24 → verdadeiro",
                   "explanation": "Encontrou o alvo.",
-                  "tip": "Se houver repetidos, retornar imediatamente encontra a primeira ocorrência."
+                  "tip": "Se houver repetidos, retornar imediatamente encontra a primeira ocorrência.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "2"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "24"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Retornar índice",
                   "state": "retorno = 2",
-                  "explanation": "Encerra imediatamente."
+                  "explanation": "Encerra imediatamente.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "retorno",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Imprimir retorno",
-                  "state": "saída: 2",
-                  "explanation": "O alvo está no índice 2."
+                  "state": "print(busca_linear(vetor, 24))",
+                  "explanation": "O alvo está no índice 2.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Chamar função",
                   "state": "alvo = 8",
-                  "explanation": "A função examina elementos em sequência."
+                  "explanation": "A função examina elementos em sequência.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar elemento",
-                  "state": "alvo = 8\nindice = 0\nelemento = 15\nsondagens = 1",
-                  "explanation": "enumerate fornece o índice e o elemento."
+                  "state": "alvo = 8\nindice = 0\nelemento = 15",
+                  "explanation": "enumerate fornece o índice e o elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "0"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "15"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Comparar",
-                  "state": "alvo = 8\nindice = 0\nelemento = 15\nsondagens = 1\n15 == 8 → falso",
-                  "explanation": "Continua para o próximo elemento."
+                  "state": "alvo = 8\nindice = 0\nelemento = 15\n15 == 8 → falso",
+                  "explanation": "Continua para o próximo elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "0"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "15"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar elemento",
-                  "state": "alvo = 8\nindice = 1\nelemento = 7\nsondagens = 2",
-                  "explanation": "enumerate fornece o índice e o elemento."
+                  "state": "alvo = 8\nindice = 1\nelemento = 7",
+                  "explanation": "enumerate fornece o índice e o elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "1"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "7"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Comparar",
-                  "state": "alvo = 8\nindice = 1\nelemento = 7\nsondagens = 2\n7 == 8 → falso",
-                  "explanation": "Continua para o próximo elemento."
+                  "state": "alvo = 8\nindice = 1\nelemento = 7\n7 == 8 → falso",
+                  "explanation": "Continua para o próximo elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "1"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "7"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar elemento",
-                  "state": "alvo = 8\nindice = 2\nelemento = 24\nsondagens = 3",
-                  "explanation": "enumerate fornece o índice e o elemento."
+                  "state": "alvo = 8\nindice = 2\nelemento = 24",
+                  "explanation": "enumerate fornece o índice e o elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "2"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "24"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Comparar",
-                  "state": "alvo = 8\nindice = 2\nelemento = 24\nsondagens = 3\n24 == 8 → falso",
-                  "explanation": "Continua para o próximo elemento."
+                  "state": "alvo = 8\nindice = 2\nelemento = 24\n24 == 8 → falso",
+                  "explanation": "Continua para o próximo elemento.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "indice",
+                          "value": "2"
+                        },
+                        {
+                          "label": "elemento",
+                          "value": "24"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens nesta chamada",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Retornar ausência",
                   "state": "retorno = -1",
                   "explanation": "Todos os elementos foram examinados.",
-                  "tip": "Só retorne -1 depois do laço: uma comparação falsa não prova ausência."
+                  "tip": "Só retorne -1 depois do laço: uma comparação falsa não prova ausência.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis e retornos",
+                      "cells": [
+                        {
+                          "label": "retorno",
+                          "value": "-1"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Imprimir retorno",
-                  "state": "saída acumulada:\n2\n-1",
+                  "state": "print(busca_linear(vetor, 8))",
                   "explanation": "O valor -1 sinaliza ausência; foram três sondagens.",
-                  "tip": "Melhor caso: uma sondagem. Pior caso: n. Espaço auxiliar constante."
+                  "tip": "Melhor caso: uma sondagem. Pior caso: n. Espaço auxiliar constante.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "2"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "-1"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -1268,7 +1815,7 @@
                 {
                   "line": 8,
                   "title": "Retirar topo",
-                  "state": "pilha = [A,B]\nsaída:\npilha: C",
+                  "state": "pilha = [A,B]",
                   "explanation": "pop retira o último inserido.",
                   "tip": "C sai antes de A na pilha, embora A tenha chegado primeiro.",
                   "visuals": [
@@ -1312,6 +1859,16 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1361,13 +1918,23 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 8,
                   "title": "Retirar topo",
-                  "state": "pilha = [A]\nsaída:\npilha: C\npilha: B",
+                  "state": "pilha = [A]",
                   "explanation": "pop retira o último inserido.",
                   "visuals": [
                     {
@@ -1405,6 +1972,20 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1449,13 +2030,27 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 8,
                   "title": "Retirar topo",
-                  "state": "pilha = []\nsaída:\npilha: C\npilha: B\npilha: A",
+                  "state": "pilha = []",
                   "explanation": "pop retira o último inserido.",
                   "visuals": [
                     {
@@ -1487,6 +2082,24 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1525,6 +2138,24 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1563,13 +2194,31 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 10,
                   "title": "Retirar frente",
-                  "state": "fila = [B,C]\nsaída:\npilha: C\npilha: B\npilha: A\nfila: A",
+                  "state": "fila = [B,C]",
                   "explanation": "popleft retira o primeiro inserido.",
                   "tip": "Na fila, A sai primeiro; depois B e C.",
                   "visuals": [
@@ -1597,6 +2246,28 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "fila: A"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1630,13 +2301,35 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "fila: A"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 10,
                   "title": "Retirar frente",
-                  "state": "fila = [C]\nsaída:\npilha: C\npilha: B\npilha: A\nfila: A\nfila: B",
+                  "state": "fila = [C]",
                   "explanation": "popleft retira o primeiro inserido.",
                   "visuals": [
                     {
@@ -1658,6 +2351,32 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "fila: A"
+                        },
+                        {
+                          "label": "quinta linha",
+                          "value": "fila: B"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1686,13 +2405,39 @@
                         }
                       ],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "fila: A"
+                        },
+                        {
+                          "label": "quinta linha",
+                          "value": "fila: B"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 10,
                   "title": "Retirar frente",
-                  "state": "fila = []\nsaída:\npilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
+                  "state": "fila = []",
                   "explanation": "popleft retira o primeiro inserido.",
                   "visuals": [
                     {
@@ -1708,14 +2453,44 @@
                       "title": "Fila · frente → fim",
                       "cells": [],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "pilha: C"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "pilha: B"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "fila: A"
+                        },
+                        {
+                          "label": "quinta linha",
+                          "value": "fila: B"
+                        },
+                        {
+                          "label": "sexta linha",
+                          "value": "fila: C"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 9,
                   "title": "Encerrar fila",
-                  "state": "fila = []\ncondição → falsa\nsaída completa:\npilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
-                  "explanation": "As saídas demonstram LIFO e FIFO.",
+                  "state": "fila = []\ncondição → falsa",
+                  "explanation": "As saídas demonstram LIFO e FIFO. LIFO e FIFO são regras de remoção, não contadores.",
                   "tip": "A mesma sequência de entradas gera saídas distintas conforme a estrutura.",
                   "visuals": [
                     {
@@ -1734,29 +2509,31 @@
                     },
                     {
                       "kind": "output",
-                      "title": "Saída real das remoções",
+                      "title": "Saída real do programa",
                       "cells": [
                         {
-                          "label": "Pilha · pop()",
-                          "value": "C"
+                          "label": "primeira linha",
+                          "value": "pilha: C"
                         },
                         {
-                          "label": "Fila · retirar()",
-                          "value": "A"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "metrics",
-                      "title": "Métrica didática",
-                      "cells": [
-                        {
-                          "label": "Fila circular",
-                          "value": "remove sem deslocar os demais elementos"
+                          "label": "segunda linha",
+                          "value": "pilha: B"
                         },
                         {
-                          "label": "Regra",
-                          "value": "LIFO ≠ FIFO"
+                          "label": "terceira linha",
+                          "value": "pilha: A"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "fila: A"
+                        },
+                        {
+                          "label": "quinta linha",
+                          "value": "fila: B"
+                        },
+                        {
+                          "label": "sexta linha",
+                          "value": "fila: C"
                         }
                       ]
                     }
@@ -2582,7 +3359,7 @@
                   "title": "Confirmar o estado vazio"
                 },
                 {
-                  "line": 31,
+                  "line": 29,
                   "values": [
                     null,
                     null,
@@ -2593,8 +3370,8 @@
                   "start": 3,
                   "end": 3,
                   "count": 0,
-                  "state": "saída: removidos A, B; próxima remoção C; cheia=True; vazia=True",
-                  "explanation": "A saída confirma a ordem FIFO e mostra que a mesma posição dos ponteiros pode representar estados diferentes.",
+                  "state": "print(\"Removidos:\", primeiro, segundo)",
+                  "explanation": "As primeiras remoções retornaram A e B, nessa ordem.",
                   "visuals": [
                     {
                       "kind": "collection",
@@ -2645,11 +3422,253 @@
                         {
                           "label": "Quantidade",
                           "value": "0 / 5"
+                        },
+                        {
+                          "label": "primeiro",
+                          "value": "A"
+                        },
+                        {
+                          "label": "segundo",
+                          "value": "B"
+                        },
+                        {
+                          "label": "proxima",
+                          "value": "C"
+                        },
+                        {
+                          "label": "cheia",
+                          "value": "True"
+                        },
+                        {
+                          "label": "vazia",
+                          "value": "True"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Removidos: A B"
                         }
                       ]
                     }
                   ],
-                  "title": "Conferir a saída"
+                  "title": "Imprimir as primeiras remoções"
+                },
+                {
+                  "line": 30,
+                  "values": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "start": 3,
+                  "end": 3,
+                  "count": 0,
+                  "state": "print(\"Próxima remoção:\", proxima)",
+                  "explanation": "A próxima remoção retornou C; a ordem FIFO foi preservada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "0 / 5"
+                        },
+                        {
+                          "label": "primeiro",
+                          "value": "A"
+                        },
+                        {
+                          "label": "segundo",
+                          "value": "B"
+                        },
+                        {
+                          "label": "proxima",
+                          "value": "C"
+                        },
+                        {
+                          "label": "cheia",
+                          "value": "True"
+                        },
+                        {
+                          "label": "vazia",
+                          "value": "True"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Removidos: A B"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "Próxima remoção: C"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Imprimir a próxima remoção"
+                },
+                {
+                  "line": 31,
+                  "values": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "start": 3,
+                  "end": 3,
+                  "count": 0,
+                  "state": "print(\"Cheia:\", cheia, \"| Vazia:\", vazia)",
+                  "explanation": "Os valores booleanos foram armazenados em momentos diferentes: cheia antes de esvaziar; vazia após remover todos os elementos.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "0 / 5"
+                        },
+                        {
+                          "label": "primeiro",
+                          "value": "A"
+                        },
+                        {
+                          "label": "segundo",
+                          "value": "B"
+                        },
+                        {
+                          "label": "proxima",
+                          "value": "C"
+                        },
+                        {
+                          "label": "cheia",
+                          "value": "True"
+                        },
+                        {
+                          "label": "vazia",
+                          "value": "True"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Removidos: A B"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "Próxima remoção: C"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "Cheia: True | Vazia: True"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Imprimir os estados cheio e vazio"
                 }
               ]
             },
@@ -2794,7 +3813,7 @@
                 {
                   "line": 5,
                   "title": "Imprimir lista",
-                  "state": "saída: [1, 2, 3]",
+                  "state": "print(lista)",
                   "explanation": "A lista agora está ordenada.",
                   "visuals": [
                     {
@@ -2816,6 +3835,16 @@
                           "label": "Índice 2",
                           "value": "3",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
                         }
                       ]
                     }
@@ -2843,6 +3872,16 @@
                         {
                           "value": "3",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
                         }
                       ]
                     }
@@ -2873,13 +3912,23 @@
                           "active": true
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 8,
                   "title": "Imprimir ordenadamente",
-                  "state": "saída: [1, 2, 3]",
+                  "state": "print(sorted(conjunto))",
                   "explanation": "sorted cria uma lista ordenada para exibição; não ordena o conjunto.",
                   "visuals": [
                     {
@@ -2898,6 +3947,20 @@
                         {
                           "value": "3",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "[1, 2, 3]"
                         }
                       ]
                     }
@@ -2920,6 +3983,20 @@
                           "active": false
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "[1, 2, 3]"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -2939,6 +4016,20 @@
                           "label": "Chave: Ana",
                           "value": "12",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "[1, 2, 3]"
                         }
                       ]
                     }
@@ -2966,13 +4057,27 @@
                           "active": true
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "[1, 2, 3]"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 12,
                   "title": "Consultar valores",
-                  "state": "saída: 12 12",
+                  "state": "print(mapa['Ana'], mapa['Bia'])",
                   "explanation": "O acesso usa as chaves, não uma posição.",
                   "tip": "A unicidade vale para as chaves, não para os valores.",
                   "visuals": [
@@ -2990,6 +4095,24 @@
                           "label": "Chave: Bia",
                           "value": "12",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "12 12"
                         }
                       ]
                     }
@@ -3012,13 +4135,31 @@
                           "active": false
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "12 12"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 14,
                   "title": "Imprimir mapa",
-                  "state": "saída: {'Ana': 12}",
+                  "state": "print(mapa)",
                   "explanation": "A chave Bia não existe mais.",
                   "tip": "A exclusão remove o par inteiro, não somente o valor.",
                   "visuals": [
@@ -3031,6 +4172,28 @@
                           "label": "Chave: Ana",
                           "value": "12",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "[1, 2, 3]"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "12 12"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "{'Ana': 12}"
                         }
                       ]
                     }
@@ -3355,7 +4518,7 @@
                 {
                   "line": 5,
                   "title": "Imprimir tabela",
-                  "state": "saída: [[], [], [2, 5, 8]]",
+                  "state": "print(baldes)",
                   "explanation": "Modelo simplificado de tabela hash, não a implementação interna de dict.",
                   "tip": "Este modelo didático não reproduz exatamente a implementação de dict.",
                   "visuals": [
@@ -3378,6 +4541,16 @@
                           "label": "Balde 2",
                           "value": "2 → 5 → 8",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[[], [], [2, 5, 8]]"
                         }
                       ]
                     }
@@ -3408,6 +4581,16 @@
                           "label": "Balde 2",
                           "value": "2 → 5 → 8",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[[], [], [2, 5, 8]]"
                         }
                       ]
                     }
@@ -3441,13 +4624,23 @@
                           "active": true
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[[], [], [2, 5, 8]]"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 8,
                   "title": "Comparar e imprimir",
-                  "state": "2 != 5; 5 == 5\nsaída: True",
+                  "state": "2 != 5; 5 == 5",
                   "explanation": "A busca no balde encontra a chave. Muitas colisões degradam o desempenho.",
                   "tip": "Muitas colisões podem degradar a busca para O(n).",
                   "visuals": [
@@ -3470,6 +4663,20 @@
                           "label": "Balde 2",
                           "value": "2 → 5 → 8",
                           "active": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "[[], [], [2, 5, 8]]"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "True"
                         }
                       ]
                     }
@@ -3741,20 +4948,10 @@
                 {
                   "line": 9,
                   "title": "Imprimir",
-                  "state": "saída: 10",
+                  "state": "print(soma_iterativa(4))",
                   "explanation": "O valor retornado é impresso.",
                   "tip": "Tempo O(n), espaço auxiliar O(1) para esta versão.",
                   "visuals": [
-                    {
-                      "kind": "output",
-                      "title": "Saída real do programa",
-                      "cells": [
-                        {
-                          "label": "print(resultado)",
-                          "value": "10"
-                        }
-                      ]
-                    },
                     {
                       "kind": "metrics",
                       "title": "Métricas didáticas",
@@ -3770,6 +4967,16 @@
                         {
                           "label": "Espaço auxiliar",
                           "value": "Θ(1)"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
                         }
                       ]
                     }
@@ -4327,7 +5534,7 @@
                 {
                   "line": 8,
                   "title": "Imprimir resultado",
-                  "state": "saída: 10",
+                  "state": "print(soma_recursiva(4))",
                   "explanation": "A chamada terminou.",
                   "visuals": [
                     {
@@ -4335,6 +5542,30 @@
                       "title": "Pilha de chamadas — topo primeiro",
                       "cells": [],
                       "empty": "Nenhum quadro ativo."
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Chamadas para argumento 4",
+                          "value": "5"
+                        },
+                        {
+                          "label": "Profundidade máxima",
+                          "value": "5"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -4352,6 +5583,16 @@
                           "label": "Topo · soma_recursiva(0)",
                           "value": "Caso-base: devolver 0",
                           "active": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
                         }
                       ]
                     }
@@ -4373,6 +5614,16 @@
                           "active": true
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -4392,6 +5643,16 @@
                           "active": true
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -4406,13 +5667,23 @@
                       "title": "Pilha de chamadas — topo primeiro",
                       "cells": [],
                       "empty": "Nenhum quadro ativo."
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 9,
                   "title": "Imprimir saídas",
-                  "state": "saída:\n10\n0",
+                  "state": "print(soma_recursiva(0))",
                   "explanation": "O programa imprime os dois resultados.",
                   "tip": "A versão recursiva usa O(n) de pilha; a iterativa, O(1) de espaço auxiliar.",
                   "visuals": [
@@ -4423,22 +5694,20 @@
                       "empty": "Nenhum quadro ativo."
                     },
                     {
-                      "kind": "output",
-                      "title": "Saída real do programa",
-                      "cells": [
-                        {
-                          "label": "print(resultado)",
-                          "value": "10"
-                        }
-                      ]
-                    },
-                    {
                       "kind": "metrics",
                       "title": "Métricas didáticas",
                       "cells": [
                         {
-                          "label": "Chamadas",
+                          "label": "Chamadas para argumento 4",
                           "value": "5"
+                        },
+                        {
+                          "label": "Chamadas para argumento 0",
+                          "value": "1"
+                        },
+                        {
+                          "label": "Chamadas no programa",
+                          "value": "6"
                         },
                         {
                           "label": "Profundidade máxima",
@@ -4451,6 +5720,20 @@
                         {
                           "label": "Pilha auxiliar",
                           "value": "Θ(n)"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "0"
                         }
                       ]
                     }
@@ -4772,7 +6055,7 @@
                   "line": 4,
                   "title": "Recalcular fibonacci(2) no segundo ramo",
                   "state": "fibonacci(4) chama fibonacci(2) novamente\nfibonacci(1) retorna 1; fibonacci(0) retorna 0.",
-                  "explanation": "O mesmo subproblema fibonacci(2) aparece em dois ramos e é calculado novamente.",
+                  "explanation": "O mesmo subproblema fibonacci(2) aparece em dois ramos e é calculado novamente. O subproblema fibonacci(2) é recalculado; isso explica o crescimento do número de chamadas.",
                   "tip": "Memorização (memoization) ou programação dinâmica evita recalcular resultados já conhecidos.",
                   "visuals": [
                     {
@@ -4797,10 +6080,6 @@
                         {
                           "label": "Chamadas totais ao final",
                           "value": "9"
-                        },
-                        {
-                          "label": "Subproblema repetido",
-                          "value": "fibonacci(2)"
                         }
                       ]
                     }
@@ -4850,7 +6129,7 @@
                 {
                   "line": 7,
                   "title": "Exibir a saída real",
-                  "state": "print(resultado)\n3",
+                  "state": "print(resultado)",
                   "explanation": "A saída real do programa é 3. As contagens e a profundidade são métricas de análise, não linhas impressas.",
                   "visuals": [
                     {
@@ -4858,7 +6137,7 @@
                       "title": "Saída real do programa",
                       "cells": [
                         {
-                          "label": "print(resultado)",
+                          "label": "primeira linha",
                           "value": "3"
                         }
                       ]
@@ -5506,7 +6785,7 @@
                 {
                   "line": 20,
                   "title": "Imprimir",
-                  "state": "saída: 28",
+                  "state": "System.out.println(pedido.total());",
                   "explanation": "Estado final: quantidade 3; valor inválido ignorado.",
                   "tip": "O total 28 decorre de 3 × 10 − 2; o valor inválido foi ignorado.",
                   "visuals": [
@@ -5528,6 +6807,16 @@
                           "label": "A.item → objeto B · Item",
                           "value": "preco = 10",
                           "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "28"
                         }
                       ]
                     }
@@ -5692,40 +6981,124 @@
                 {
                   "line": 17,
                   "title": "Exibir o primeiro resultado",
-                  "state": "saída parcial: au",
-                  "explanation": "O programa imprime o retorno do método sobrescrito."
+                  "state": "System.out.println(animal.falar());",
+                  "explanation": "O programa imprime o retorno do método sobrescrito.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "au"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 18,
                   "title": "Resolver identificarTipo(conteudo)",
                   "state": "conteudo tem tipo estático Object\nsobrecarga escolhida: identificarTipo(Object)",
                   "explanation": "A sobrecarga é selecionada em compilação pelo tipo estático da expressão.",
-                  "tip": "Mesmo que o objeto seja String, a variável declarada como Object direciona a chamada para a sobrecarga Object."
+                  "tip": "Mesmo que o objeto seja String, a variável declarada como Object direciona a chamada para a sobrecarga Object.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "au"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 12,
                   "title": "Executar a sobrecarga Object",
                   "state": "identificarTipo(Object) → \"Object\"",
-                  "explanation": "A implementação escolhida devolve Object."
+                  "explanation": "A implementação escolhida devolve Object.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "au"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 18,
                   "title": "Exibir o segundo resultado",
-                  "state": "saída parcial: Object",
-                  "explanation": "A segunda linha impressa confirma a escolha da sobrecarga."
+                  "state": "System.out.println(identificarTipo(conteudo));",
+                  "explanation": "A segunda linha impressa confirma a escolha da sobrecarga.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "au"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "Object"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 19,
                   "title": "Chamar Cao.copiar()",
                   "state": "Cao copia = new Cao().copiar()",
-                  "explanation": "A subclasse sobrescreve copiar() com retorno Cao, subtipo do retorno Animal."
+                  "explanation": "A subclasse sobrescreve copiar() com retorno Cao, subtipo do retorno Animal.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "au"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "Object"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Executar o retorno covariante",
                   "state": "Cao.copiar() → new Cao()",
                   "explanation": "O método sobrescrito pode devolver Cao no lugar de Animal.",
-                  "tip": "O retorno covariante não muda os parâmetros; ele especializa apenas o tipo devolvido."
+                  "tip": "O retorno covariante não muda os parâmetros; ele especializa apenas o tipo devolvido.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "au"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "Object"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 19,
@@ -5743,13 +7116,27 @@
                           "active": true
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "au"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "Object"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 20,
                   "title": "Exibir a classe do objeto copiado",
-                  "state": "saída real: Cao",
+                  "state": "System.out.println(copia.getClass().getSimpleName());",
                   "explanation": "O programa termina imprimindo o nome da classe concreta.",
                   "visuals": [
                     {
@@ -5757,15 +7144,15 @@
                       "title": "Saída real do programa",
                       "cells": [
                         {
-                          "label": "linha 1",
+                          "label": "primeira linha",
                           "value": "au"
                         },
                         {
-                          "label": "linha 2",
+                          "label": "segunda linha",
                           "value": "Object"
                         },
                         {
-                          "label": "linha 3",
+                          "label": "terceira linha",
                           "value": "Cao"
                         }
                       ]
@@ -5910,47 +7297,135 @@
                 {
                   "line": 3,
                   "title": "Imprimir antes",
-                  "state": "saída: Total: 30",
-                  "explanation": "A saída funciona, apesar do acoplamento."
+                  "state": "print(calcular_e_formatar(10, 3))",
+                  "explanation": "A saída funciona, apesar do acoplamento.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Total: 30"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Depois: chamar cálculo",
                   "state": "preco = 10 | quantidade = 3",
-                  "explanation": "A regra comercial tem responsabilidade própria."
+                  "explanation": "A regra comercial tem responsabilidade própria.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Total: 30"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Retornar cálculo",
                   "state": "retorno = 30",
                   "explanation": "A função retorna número, sem impor formato.",
-                  "tip": "O retorno numérico pode servir a diferentes interfaces."
+                  "tip": "O retorno numérico pode servir a diferentes interfaces.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Total: 30"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Guardar resultado",
                   "state": "total = 30",
-                  "explanation": "O cálculo pode ser reutilizado."
+                  "explanation": "O cálculo pode ser reutilizado.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Total: 30"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Chamar apresentação",
                   "state": "total = 30",
-                  "explanation": "A mudança no formato fica isolada."
+                  "explanation": "A mudança no formato fica isolada.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Total: 30"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Formatar",
                   "state": "retorno = 'Total: 30'",
                   "explanation": "A apresentação não recalcula a regra.",
-                  "tip": "A apresentação usa o resultado pronto."
+                  "tip": "A apresentação usa o resultado pronto.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Total: 30"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Imprimir depois",
-                  "state": "saída: Total: 30",
+                  "state": "print(formatar_total(total))",
                   "explanation": "Mesmo resultado; duas responsabilidades separadas.",
-                  "tip": "Mesma saída, arquitetura distinta: o ganho está no isolamento de mudanças."
+                  "tip": "Mesma saída, arquitetura distinta: o ganho está no isolamento de mudanças.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "Total: 30"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "Total: 30"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -5982,59 +7457,191 @@
                 {
                   "line": 5,
                   "title": "Imprimir",
-                  "state": "saída: 25",
-                  "explanation": "Comportamento atual."
+                  "state": "print(frete_antes('normal', 20))",
+                  "explanation": "Comportamento atual.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 11,
                   "title": "Depois: fornecer estratégia",
                   "state": "valor = 20\nestrategia = normal",
-                  "explanation": "A função frete não escolhe tipos concretos."
+                  "explanation": "A função frete não escolhe tipos concretos.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Delegar",
                   "state": "estrategia(20)",
                   "explanation": "O núcleo está fechado para essa modificação.",
-                  "tip": "Delegar para estratégia separa o núcleo da modalidade."
+                  "tip": "Delegar para estratégia separa o núcleo da modalidade.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Aplicar normal",
                   "state": "retorno = 25",
-                  "explanation": "A estratégia define o comportamento."
+                  "explanation": "A estratégia define o comportamento.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 11,
                   "title": "Imprimir",
-                  "state": "saída: 25",
-                  "explanation": "A regra existente é preservada."
+                  "state": "print(frete(20, normal))",
+                  "explanation": "A regra existente é preservada.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 12,
                   "title": "Adicionar retirada",
                   "state": "estrategia = retirada",
                   "explanation": "Nova modalidade é uma função adicional.",
-                  "tip": "A nova estratégia mantém o contrato: recebe valor e retorna frete."
+                  "tip": "A nova estratégia mantém o contrato: recebe valor e retorna frete.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Delegar sem modificar núcleo",
                   "state": "estrategia(20)",
-                  "explanation": "O código de frete permanece igual."
+                  "explanation": "O código de frete permanece igual.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Aplicar nova estratégia",
                   "state": "retorno = 20",
-                  "explanation": "Retirada não cobra acréscimo."
+                  "explanation": "Retirada não cobra acréscimo.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "25"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 12,
                   "title": "Imprimir",
-                  "state": "saída: 20",
+                  "state": "print(frete(20, retirada))",
                   "explanation": "Extensão sem alterar o núcleo.",
-                  "tip": "OCP não proíbe qualquer mudança; evita alterar o núcleo para extensões previstas."
+                  "tip": "OCP não proíbe qualquer mudança; evita alterar o núcleo para extensões previstas.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "25"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "25"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "20"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -6071,85 +7678,293 @@
                 {
                   "line": 6,
                   "title": "Imprimir",
-                  "state": "saída: 10",
-                  "explanation": "A operação foi bem-sucedida."
+                  "state": "print(usar_conta(Conta()))",
+                  "explanation": "A operação foi bem-sucedida.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Chamar cliente com o subtipo incompatível",
                   "state": "ContaBloqueada criada\nusar_conta(ContaBloqueada())",
                   "explanation": "A chamada ocorre no bloco try.",
-                  "tip": "Herança sintática não demonstra substituição comportamental."
+                  "tip": "Herança sintática não demonstra substituição comportamental.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Despachar a operação",
                   "state": "conta: ContaBloqueada\nconta.sacar(10)",
-                  "explanation": "A implementação sobrescrita é selecionada no objeto recebido."
+                  "explanation": "A implementação sobrescrita é selecionada no objeto recebido.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Lançar exceção na sobrescrita",
                   "state": "ValueError('bloqueada')",
                   "explanation": "O subtipo não cumpre a garantia de retorno definida para este exemplo.",
-                  "tip": "Uma exceção não viola LSP por si só: a violação depende do contrato prometido."
+                  "tip": "Uma exceção não viola LSP por si só: a violação depende do contrato prometido.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Propagar a exceção",
                   "state": "usar_conta: terminou com ValueError\nsem retorno normal",
-                  "explanation": "A chamada sacar(10) não retorna; a função não captura a exceção."
+                  "explanation": "A chamada sacar(10) não retorna; a função não captura a exceção.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Capturar a exceção",
-                  "state": "saída: contrato violado",
+                  "state": "except ValueError: print('contrato violado')",
                   "explanation": "O tratador captura ValueError e imprime a falha observada. O subtipo não preserva o contrato.",
-                  "tip": "Avalie o comportamento observado pelo cliente: herdar da classe-base não basta para garantir substituição."
+                  "tip": "Avalie o comportamento observado pelo cliente: herdar da classe-base não basta para garantir substituição.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 15,
                   "title": "Depois: usar subtipo compatível",
                   "state": "conta = ContaComSaque",
-                  "explanation": "O subtipo preserva a operação."
+                  "explanation": "O subtipo preserva a operação.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Despachar para o subtipo compatível",
                   "state": "conta: ContaComSaque\nconta.sacar(10)",
-                  "explanation": "O mesmo cliente invoca a mesma operação sem testar a classe concreta."
+                  "explanation": "O mesmo cliente invoca a mesma operação sem testar a classe concreta.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 12,
                   "title": "Cumprir contrato",
                   "state": "retorno = 10",
                   "explanation": "O retorno continua válido.",
-                  "tip": "O subtipo compatível mantém as garantias do tipo-base."
+                  "tip": "O subtipo compatível mantém as garantias do tipo-base.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 15,
                   "title": "Imprimir",
-                  "state": "saída: 10",
-                  "explanation": "Substituição funciona."
+                  "state": "print(usar_conta(ContaComSaque()))",
+                  "explanation": "Substituição funciona.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 16,
                   "title": "Chamar capacidade de consulta",
                   "state": "ContaSomenteConsulta().saldo()",
-                  "explanation": "A classe de consulta tem contrato próprio, sem prometer saque."
+                  "explanation": "A classe de consulta tem contrato próprio, sem prometer saque.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 14,
                   "title": "Retornar saldo",
                   "state": "retorno = 100",
-                  "explanation": "A implementação da capacidade de consulta retorna o saldo."
+                  "explanation": "A implementação da capacidade de consulta retorna o saldo.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 16,
                   "title": "Imprimir consulta",
-                  "state": "saída: 100",
+                  "state": "print(ContaSomenteConsulta().saldo())",
                   "explanation": "Modelagem evita prometer operação indisponível.",
-                  "tip": "Separar contratos evita obrigar uma conta de consulta a oferecer saque."
+                  "tip": "Separar contratos evita obrigar uma conta de consulta a oferecer saque.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "contrato violado"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "10"
+                        },
+                        {
+                          "label": "quarta linha",
+                          "value": "100"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -6192,33 +8007,105 @@
                 {
                   "line": 14,
                   "title": "Executar sem digitalizar",
-                  "state": "saída: impresso",
-                  "explanation": "Nenhuma exceção ocorre. A dependência inadequada já existe no tipo exigido pelo cliente."
+                  "state": "print(emitir_documento(ImpressoraSemScanner()))",
+                  "explanation": "Nenhuma exceção ocorre. A dependência inadequada já existe no tipo exigido pelo cliente.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "impresso"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 16,
                   "title": "Separar contratos",
                   "state": "Impressora: imprimir | Scanner: digitalizar",
-                  "explanation": "Cada protocolo descreve uma capacidade coesa."
+                  "explanation": "Cada protocolo descreve uma capacidade coesa.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "impresso"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 28,
                   "title": "Cliente depende de Impressora",
                   "state": "emitir_documento(impressora: Impressora)",
-                  "explanation": "A assinatura exige apenas imprimir; não depende de digitalizar."
+                  "explanation": "A assinatura exige apenas imprimir; não depende de digitalizar.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "impresso"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 31,
                   "title": "Imprimir documento",
-                  "state": "saída: impresso",
-                  "explanation": "A impressora simples não precisa declarar digitalizar."
+                  "state": "print(emitir_documento(ImpressoraSimples()))",
+                  "explanation": "A impressora simples não precisa declarar digitalizar.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "impresso"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "impresso"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 32,
                   "title": "Digitalizar separadamente",
-                  "state": "saída: digitalizado",
+                  "state": "print(ScannerReal().digitalizar())",
                   "explanation": "Somente o cliente que precisa digitalizar usa o contrato Scanner.",
-                  "tip": "ISP não exige uma interface por método: agrupe operações coesas."
+                  "tip": "ISP não exige uma interface por método: agrupe operações coesas.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "impresso"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "impresso"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "digitalizado"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -6304,7 +8191,7 @@
                 {
                   "line": 5,
                   "title": "Imprimir",
-                  "state": "saída: email: feito",
+                  "state": "print(avisar_antes('feito'))",
                   "explanation": "Resultado antes da inversão.",
                   "visuals": [
                     {
@@ -6315,6 +8202,16 @@
                           "label": "Política avisar_antes",
                           "value": "→ Email (implementação concreta)",
                           "active": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
                         }
                       ]
                     }
@@ -6345,6 +8242,16 @@
                           "value": "Email() → parâmetro notificador"
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -6371,6 +8278,16 @@
                         {
                           "label": "Injeção no ponto de chamada",
                           "value": "Email() → parâmetro notificador"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
                         }
                       ]
                     }
@@ -6400,13 +8317,23 @@
                           "value": "Email() → parâmetro notificador"
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 14,
                   "title": "Imprimir",
-                  "state": "saída: email: feito",
+                  "state": "print(avisar('feito', Email()))",
                   "explanation": "Comportamento preservado.",
                   "visuals": [
                     {
@@ -6425,6 +8352,20 @@
                         {
                           "label": "Injeção no ponto de chamada",
                           "value": "Email() → parâmetro notificador"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "email: feito"
                         }
                       ]
                     }
@@ -6455,6 +8396,20 @@
                           "value": "Mensagem() → parâmetro notificador"
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "email: feito"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -6480,6 +8435,20 @@
                         {
                           "label": "Injeção no ponto de chamada",
                           "value": "Mensagem() → parâmetro notificador"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "email: feito"
                         }
                       ]
                     }
@@ -6510,13 +8479,27 @@
                           "value": "Mensagem() → parâmetro notificador"
                         }
                       ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "email: feito"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "line": 15,
                   "title": "Imprimir",
-                  "state": "saída: mensagem: feito",
+                  "state": "print(avisar('feito', Mensagem()))",
                   "explanation": "DIP orienta dependências; injeção de dependência apenas fornece o objeto.",
                   "tip": "Trocar o canal sem editar a política mostra o benefício da inversão.",
                   "visuals": [
@@ -6536,6 +8519,24 @@
                         {
                           "label": "Injeção no ponto de chamada",
                           "value": "Mensagem() → parâmetro notificador"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "email: feito"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "email: feito"
+                        },
+                        {
+                          "label": "terceira linha",
+                          "value": "mensagem: feito"
                         }
                       ]
                     }
