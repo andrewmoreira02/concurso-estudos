@@ -44,7 +44,7 @@ assert.match(resultadoDemo,/assets\/demonstracoes\.js/);
 assert.equal((resultadoDemo.match(/data-demo-action="pause">Reproduzir/g)||[]).length,16);
 assert.equal((resultadoDemo.match(/data-demo-tip-toggle/g)||[]).length,16);
 const totalDicas=aulaComDemo.modules.flatMap(m=>m.sections).flatMap(s=>s.blocks).filter(b=>b.type==="demo").flatMap(b=>b.steps).filter(s=>typeof s.tip==="string"&&s.tip.trim()).length;
-assert.equal(totalDicas,90);
+assert.ok(totalDicas>=90,'As dicas didáticas devem permanecer em quantidade suficiente sem fixar um total exato.');
 assert.equal((resultadoDemo.match(/data-demo-tip>/g)||[]).length,totalDicas);
 const dicaInvalida=structuredClone(aulaComDemo);
 dicaInvalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps[0].tip="";

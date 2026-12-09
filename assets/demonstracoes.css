@@ -99,3 +99,11 @@
   visibility: hidden;
   pointer-events: none;
 }
+
+
+/* Saída real e métricas didáticas ficam separadas das variáveis do programa. */
+.ce-debug-collection[data-demo-visual-kind="output"] { border-left: 3px solid #8fd3a9; background: #102b23; padding: .45rem; border-radius: 8px; }
+.ce-debug-collection[data-demo-visual-kind="output"] .ce-debug-cell { border-color: #62b58a; background: #15392c; color: #d8ffe7; }
+.ce-debug-collection[data-demo-visual-kind="metrics"] { border-left: 3px solid #b8a0ff; background: #241e3a; padding: .45rem; border-radius: 8px; }
+.ce-debug-collection[data-demo-visual-kind="metrics"] .ce-debug-cell { border-color: #8d78cf; background: #30274b; color: #eee7ff; }
+.ce-debug-collection[data-demo-visual-kind="variables"] { border-left: 3px solid #70d8ee; padding-left: .45rem; }
