@@ -867,7 +867,7 @@
       "section_ids": [
         "d24-1-3"
       ],
-      "difficulty": "intermediaria",
+      "difficulty": "intermediária",
       "prompt": "Considere a função recursiva abaixo, sem memorização. Qual alternativa descreve corretamente o custo de tempo e o espaço auxiliar máximo da pilha ao calcular fibonacci(n)?",
       "blocks": [
         {
@@ -876,29 +876,13 @@
           "code": "def fibonacci(numero):\n    if numero <= 1:\n        return numero\n    return fibonacci(numero - 1) + fibonacci(numero - 2)\n\nprint(fibonacci(4))"
         }
       ],
-      "options": [
-        {
-          "id": "a",
-          "text": "Tempo Θ(n) e espaço auxiliar Θ(1), pois existe apenas uma função."
-        },
-        {
-          "id": "b",
-          "text": "Tempo exponencial Θ(φⁿ) (limitado superiormente por O(2ⁿ)) e espaço auxiliar O(n), pela profundidade da pilha."
-        },
-        {
-          "id": "c",
-          "text": "Tempo Θ(n log n) e espaço auxiliar Θ(log n), pois cada chamada divide o problema em duas metades independentes."
-        },
-        {
-          "id": "d",
-          "text": "Tempo Θ(n²) e espaço auxiliar Θ(n²), pois cada chamada guarda uma matriz de resultados."
-        },
-        {
-          "id": "e",
-          "text": "A função não termina, porque toda chamada recursiva gera duas novas chamadas."
-        }
-      ],
-      "correct_option_id": "b",
+      "options": {
+        "a": "Tempo Θ(n) e espaço auxiliar Θ(1), pois existe apenas uma função.",
+        "b": "Tempo exponencial Θ(φⁿ) (limitado superiormente por O(2ⁿ)) e espaço auxiliar O(n), pela profundidade da pilha.",
+        "c": "Tempo Θ(n log n) e espaço auxiliar Θ(log n), pois cada chamada divide o problema em duas metades independentes.",
+        "d": "Tempo Θ(n²) e espaço auxiliar Θ(n²), pois cada chamada guarda uma matriz de resultados.",
+        "e": "A função não termina, porque toda chamada recursiva gera duas novas chamadas."
+      },
       "explanation": "Cada chamada com numero maior que 1 abre duas chamadas. A árvore repete subproblemas, como fibonacci(2), produzindo crescimento exponencial do total de chamadas. A profundidade máxima segue a cadeia numero, numero-1, ... até o caso-base, portanto a pilha auxiliar é O(n). Para a recorrência ingênua de Fibonacci, o crescimento exato é Θ(φⁿ), com φ=(1+√5)/2; O(2ⁿ) é um limite superior mais simples.",
       "distractors": {
         "a": "Confunde recursão ramificada com uma solução iterativa ou com uma recursão linear que mantém apenas um estado.",
@@ -908,7 +892,10 @@
       },
       "objectives": [
         "BASE-TI"
-      ]
+      ],
+      "correct": "b",
+      "number": 35,
+      "coverage_classification": "complementar"
     },
     {
       "id": "ima-d24-audit3-polimorfismo-integrado",
@@ -916,7 +903,7 @@
       "section_ids": [
         "d24-2-2"
       ],
-      "difficulty": "intermediaria",
+      "difficulty": "intermediária",
       "prompt": "Considere o código Java abaixo. Qual alternativa explica corretamente o despacho de falar(), a seleção da sobrecarga identificarTipo() e a validade do retorno covariante em copiar()?",
       "blocks": [
         {
@@ -925,29 +912,13 @@
           "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"animal\"; }\n        Animal copiar() { return new Animal(); }\n    }\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n        @Override\n        Cao copiar() { return new Cao(); }\n    }\n    static String identificarTipo(Object conteudo) { return \"Object\"; }\n    static String identificarTipo(String conteudo) { return \"String\"; }\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n        Cao copia = new Cao().copiar();\n        System.out.println(copia.getClass().getSimpleName());\n    }\n}"
         }
       ],
-      "options": [
-        {
-          "id": "a",
-          "text": "animal.falar() executa Animal.falar(); identificarTipo(conteudo) seleciona String pelo objeto real; Cao.copiar() é inválido porque o retorno precisa ser exatamente Animal."
-        },
-        {
-          "id": "b",
-          "text": "animal.falar() executa Cao.falar(); identificarTipo(conteudo) seleciona Object pelo tipo estático da expressão; Cao.copiar() é válido porque Cao é subtipo de Animal."
-        },
-        {
-          "id": "c",
-          "text": "Sobrecarga e sobrescrita são sempre resolvidas em execução pelo tipo dinâmico do objeto."
-        },
-        {
-          "id": "d",
-          "text": "Métodos static participam do despacho dinâmico e métodos private são herdados normalmente."
-        },
-        {
-          "id": "e",
-          "text": "Retorno covariante permite alterar os parâmetros do método, mas exige manter exatamente o tipo de retorno da classe-base."
-        }
-      ],
-      "correct_option_id": "b",
+      "options": {
+        "a": "animal.falar() executa Animal.falar(); identificarTipo(conteudo) seleciona String pelo objeto real; Cao.copiar() é inválido porque o retorno precisa ser exatamente Animal.",
+        "b": "animal.falar() executa Cao.falar(); identificarTipo(conteudo) seleciona Object pelo tipo estático da expressão; Cao.copiar() é válido porque Cao é subtipo de Animal.",
+        "c": "Sobrecarga e sobrescrita são sempre resolvidas em execução pelo tipo dinâmico do objeto.",
+        "d": "Métodos static participam do despacho dinâmico e métodos private são herdados normalmente.",
+        "e": "Retorno covariante permite alterar os parâmetros do método, mas exige manter exatamente o tipo de retorno da classe-base."
+      },
       "explanation": "A sobrescrita é resolvida em execução pelo objeto concreto, então animal.falar() chama Cao.falar(). A sobrecarga é escolhida em compilação usando o tipo estático Object de conteudo, portanto identificarTipo(Object) é selecionado. Cao.copiar() pode retornar Cao porque esse tipo é subtipo de Animal e os parâmetros continuam iguais.",
       "distractors": {
         "a": "Troca tipo estático por dinâmico na sobrecarga e rejeita incorretamente o retorno covariante.",
@@ -957,7 +928,10 @@
       },
       "objectives": [
         "TI-LIT-151"
-      ]
+      ],
+      "correct": "b",
+      "number": 36,
+      "coverage_classification": "candidata_literal"
     }
   ]
 }

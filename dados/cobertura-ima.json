@@ -1759,17 +1759,37 @@
     "support": [
       {
         "id": "BASE-TI",
-        "title": "Fundamentos de algoritmos e estruturas (pré-requisito de programação; pertinência literal ao edital ainda a auditar)",
+        "title": "Fundamentos de algoritmos e estruturas — apoio complementar",
         "effort_minutes": 55,
-        "scope_note": "Classificação auditada: Python 3 e estruturas de dados são conteúdos literais do edital; análise de complexidade, buscas e recursão são fundamentos complementares usados para explicar esses conteúdos, não objetivos literais autônomos.",
+        "scope_note": "BASE-TI é um agrupamento pedagógico interno, não um código literal autônomo do edital. No Anexo V, para Analista de Informática, o edital enumera Python 3 e estruturas de dados. Busca linear/binária, análise de complexidade, recursão e estruturas específicas são aprofundamentos de apoio para explicar esses conteúdos, não requisitos literais independentes. A Errata nº 01 foi conferida e retifica vagas/requisitos/prova de títulos, sem alterar o Anexo V.",
         "question_ids": [
           "ima-alg-furb26-q36-modulo-adapt-v1",
           "ima-alg-furb26-q38-recursion-adapt-v1",
           "ima-d24-audit3-recursao-ramificada"
         ],
-        "literal_objectives": [
+        "classification": "complementar",
+        "explicit_edital_terms": [
           "Python 3",
           "Estruturas de dados"
+        ],
+        "complementary_topics": [
+          "Análise de complexidade",
+          "Busca linear e busca binária",
+          "Recursão",
+          "Pilha e fila",
+          "Tabela hash"
+        ],
+        "official_source_evidence": [
+          {
+            "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf",
+            "location": "Edital nº 001/2026, Anexo V, Analista de Informática, página 60 do PDF",
+            "supports": "Enumera Python 3 e estruturas de dados no conteúdo programático."
+          },
+          {
+            "url": "https://concursos.furb.br/informacoes/584/",
+            "location": "Página oficial do concurso; Errata nº 01, publicada em 12/11/2026",
+            "supports": "Errata conferida; retificações de vagas, requisitos e prova de títulos, sem alteração do conteúdo programático do Anexo V."
+          }
         ]
       }
     ]
