@@ -11580,13 +11580,14 @@
         },
         "followup_integracao_20261209": {
           "execution_id": "a01-integracao-20261209-1808-f27c",
-          "status": "implementado_aguardando_validacao",
+          "status": "aceito",
           "reference_head": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c",
           "base_head": "aa0c4c3c655e24e00a6093e30993dc35022ef715",
           "pull_request": 9,
           "verified": [
             "Todos os três workflows do candidato concluídos com sucesso; main divergente somente no registro de auditoria, preservado.",
-            "Integração por árvore validada do candidato com registro reconciliado, pais main e PR, atualização de ref com expected_sha, sem force. Reservas próprias liberadas atomicamente; contador 1 preservado."
+            "Integração por árvore validada do candidato com registro reconciliado, pais main e PR, atualização de ref com expected_sha, sem force. Reservas próprias liberadas atomicamente; contador 1 preservado.",
+            "Sete workflows do integrador aprovados; falha do oitavo superada pelo corretivo f0040dc e workflow 48373491798 aprovado com identidade pública. Correção específica documentada no followup_codigo_publicado_20261209."
           ],
           "runs": [
             {
@@ -11611,11 +11612,7 @@
               "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
             }
           ],
-          "pending": [
-            "Reconciliar o workflow corretivo de código publicado e os sucessores pertinentes; os outros sete runs do integrador estão aprovados.",
-            "Aceite visual/semântico e homologação explícita do usuário continuam pendentes."
-          ],
-          "next_action": "Localizar commit integrador (pais aa0c4c3c655e24e00a6093e30993dc35022ef715 e ad1df6b374fc2fe4eac66a3e24866182b7f3418c), consultar todos os runs de push/Pages, corrigir somente falhas recuperáveis e confirmar publicação; manter homologação visual/semântica pendente.",
+          "next_action": "Integração e publicação técnicas reconciliadas; não repetir. Permanecem critérios de homologação visual/semântica e aprovação explícita, fora deste aceite.",
           "push_runs": [
             {
               "id": 48370512725,
@@ -11673,11 +11670,38 @@
               "conclusion": "failure",
               "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
             }
+          ],
+          "corrective_head": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982",
+          "corrective_runs": [
+            {
+              "id": 48373490146,
+              "name": "pages build and deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982"
+            },
+            {
+              "id": 48373491922,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982"
+            },
+            {
+              "id": 48373491798,
+              "name": "Verificar código no site publicado",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982"
+            }
+          ],
+          "out_of_scope": [
+            "Aceite visual individual (não inspecionado nesta rodada), rastreabilidade semântica integral e homologação explícita do usuário são escopos distintos e continuam na fila. Não iniciar Aula 02."
           ]
         },
         "followup_codigo_publicado_20261209": {
           "execution_id": "a01-publicado-fix-20261209-1823-b4e2",
-          "status": "implementado_aguardando_validacao",
+          "status": "aceito",
           "reference_head": "8452d0fb75883c224b02e593957ad5dc05263e26",
           "reservation_commit": "e30b58ca6e866e8f7b4569ff57dc4a8a3530bcc5",
           "files": [
@@ -11752,11 +11776,42 @@
           ],
           "count_before": 1,
           "count_after": 1,
-          "pending": [
-            "Identificar commit corretivo pelo pai de reserva e runs push/Pages; reconciliar resultados pertinentes e confirmar HTML/CSS/JS publicados byte a byte pelo validador, sem repetir evidência equivalente.",
-            "Homologação visual e semântica não faz parte desta correção e permanece pendente."
+          "next_action": "Correção e publicação técnica aceitas; não repetir. Manter somente pendências de homologação da Aula 01 na fila, sem iniciar Aula 02.",
+          "corrective_head": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982",
+          "runs": [
+            {
+              "id": 48373490146,
+              "name": "pages build and deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982"
+            },
+            {
+              "id": 48373491922,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982"
+            },
+            {
+              "id": 48373491798,
+              "name": "Verificar código no site publicado",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "f0040dcf52b1468aaa302d5c34b4a6b67fc26982"
+            }
           ],
-          "next_action": "Consultar HEAD e runs do commit corretivo; em falha ler logs e corrigir, em sucesso reconciliar identidade pública e manter Aula 02 bloqueada até aprovação explícita."
+          "verified": [
+            "Job 148551814149 concluído: 63 asserções do validador preservadas; sucesso em 320/360/385/390/430/1280 px, 216 colisões de navegação exercitadas, overflow de código zero.",
+            "HTML da Aula 01 e cinco assets compartilhados idênticos ao checkout; GitHub Pages 48373490146, build/deploy/report concluídos.",
+            "Microaulas, questões pontuais e 39 blocos IMA mobile aprovados; artefato 16317798536 gerado, não inspecionado visualmente.",
+            "Geradores 48373491922/job 148551814656 aprovados; 264 vínculos, 53 páginas, 37 IDs e nenhum HTML regenerado alterado.",
+            "Comparação 8452d0f...f0040dc: apenas validador e registros de controle mudaram; evidências dos sete workflows anteriores reaproveitáveis, nenhuma reserva própria ativa."
+          ],
+          "checkpoint_comment": "https://github.com/andrewmoreira02/concurso-estudos/pull/9#issuecomment-7561572976",
+          "out_of_scope": [
+            "Aceite visual individual (não inspecionado nesta rodada), rastreabilidade semântica integral e homologação explícita do usuário são escopos distintos e continuam na fila. Não iniciar Aula 02."
+          ]
         }
       },
       "ima-2026-11-25": {
