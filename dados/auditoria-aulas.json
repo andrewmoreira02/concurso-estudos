@@ -7483,14 +7483,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-24": {
-        "execution_id": "a01-reconcile-20261209-2046-c91f",
-        "reserved_at": "2026-12-09T23:50:43.591Z",
-        "expires_at": "2026-12-10T01:50:43.591Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -8849,13 +8842,14 @@
       "ima-2026-11-24": {
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
-        "execution_id": "a01-20261209-2014-f5c2",
-        "at": "2026-12-09T23:41:43.277Z",
+        "execution_id": "a01-reconcile-20261209-2046-c91f",
+        "at": "2026-12-09T23:52:23.408Z",
         "status": "implementado_aguardando_validacao",
-        "head": "2deca072c535a7e0ada65d495a29ffe800abcff9",
+        "head": "56ce60162d937cffc597377ba0197e4b41a4b029",
         "branch": "a01-saidas-cumulativas-20261209",
         "commits": [
-          "1a15745207d691831b42bd5017e15e753520971c"
+          "1a15745207d691831b42bd5017e15e753520971c",
+          "0cce4a80c4e7088ad969ca7073356eb6344e90f1"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -8865,58 +8859,85 @@
           "scripts/verificar-gerador-aulas.mjs",
           "assets/demonstracoes.css",
           "docs/PADRAO_AULA_DIARIA.md",
-          ".github/workflows/validar-mobile.yml"
+          ".github/workflows/validar-mobile.yml",
+          "dados/questionarios/questoes-ima-2026-11-24.json",
+          "aulas/questoes-ima-2026-11-24.html"
         ],
-        "prior_checkpoint_ref": "2deca072c535a7e0ada65d495a29ffe800abcff9",
+        "prior_checkpoint_ref": "6dc068807cb02dc5c279ec506dc2896ec1de7f1e",
         "pull_request": 11,
         "runs": [
           {
             "id": 48432569180,
+            "name": "Validar geradores didáticos",
             "status": "completed",
-            "conclusion": "failure",
-            "head": "1f3b9317aed886a245003dd927202be2c7bf4caa",
-            "job": 148762820851,
-            "reason": "assert antigo procurava stdout misturado ao estado; substituído por assert de todos os prefixos da recursão no HTML, sem retirar testes dos programas."
-          },
-          {
-            "id": 48432569552,
-            "status": "in_progress",
-            "head": "1f3b9317aed886a245003dd927202be2c7bf4caa"
+            "conclusion": "failure"
           },
           {
             "id": 48432569266,
-            "status": "in_progress",
-            "head": "1f3b9317aed886a245003dd927202be2c7bf4caa"
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "completed",
+            "conclusion": "success"
           },
           {
-            "id": 48432766189,
-            "status": "in_progress",
-            "head": "1a15745207d691831b42bd5017e15e753520971c"
-          },
-          {
-            "id": 48432766104,
-            "status": "in_progress",
-            "head": "1a15745207d691831b42bd5017e15e753520971c"
+            "id": 48432569552,
+            "name": "Validar navegação e leitura mobile",
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48432766217,
+            "name": "Validar navegação e leitura mobile",
             "status": "in_progress",
-            "head": "1a15745207d691831b42bd5017e15e753520971c"
+            "conclusion": null
+          },
+          {
+            "id": 48432766104,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48432766189,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48434372986,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48434373076,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48434372750,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "in_progress",
+            "conclusion": null
           }
         ],
         "verified": [
           "PR #11 aberto, candidato 1a157452. Saídas cumulativas estruturadas nos 16 depuradores (243 etapas), impressões 01/04 subdivididas, retornos separados e métricas corrigidas; os 16 programas e conteúdo não-demo idênticos ao anterior, seis subseções e IDs de leitura preservados.",
           "16 fragmentos antigos reproduzidos pelo renderer antes de regenerar; todas as 16 saídas finais iguais às referências da execução anterior. CSS compartilhado compacto com hash 4ecdafe77fef confirmado no HTML. 48 fontes diárias conferidas; apenas Aula 01 contém demos.",
           "Teste reutilizável implementado para execução Python/Java, rastreio das chamadas print Python, comparação de todos os prefixos e DOM. Java usa ordem de println incondicional no main; execução do novo teste pendente.",
-          "Fonte FURB consultada em 09/12/2026: Edital 001/2026 consolidado e Errata 01, sem errata posterior na lista oficial. Aceite semântico 25 não encerrado."
+          "Fonte FURB consultada em 09/12/2026: Edital 001/2026 consolidado e Errata 01, sem errata posterior na lista oficial. Aceite semântico 25 não encerrado.",
+          "Candidato anterior 1a157452: geradores 48432766189 e auditoria mobile 48432766104 aprovados integralmente; seis larguras 320/360/390/430/768/1280 e consolidação. Navegação 48432766217: etapa de reprodução/acessibilidade dos depuradores aprovada; consultar resultado terminal.",
+          "Inspeção visual efetiva parcial: artefatos 16346709427 (390 × 780 CSS) e 16348617253 (1280 × 900), do candidato 1a157452. Em 390, abertura e recortes 1/2/3/4/6/46/49/95/140/167/168/169/183/189/195/197/215/216/217/218; em 1280, abertura e recortes 1/2/3/4/6/26. Diagramas de busca, recursão, estruturas e UML, tabela de polimorfismo, índice, cores sintáticas e cálculo central legíveis nas amostras. Código Java no recorte 218 quebra getSimpleName entre linhas; investigar no perfil 385, sem reduzir fonte indiscriminadamente. Capturas estáticas não comprovam saídas/controles em todos os estados; 390 não equivale a 385 DPR3. A aula HTML e seus assets não mudaram no sucessor; apenas o texto da questão 31 mudou.",
+          "Questionário: 37 itens, 36 válidos, 1 anulado, 34 autorais, 3 adaptados; todos possuem justificativas para distratores. Conferidos enunciados, alternativas e gabaritos; Q31, Q35 e Q36 também com código completo. Q3 ima-alg-2-1-q1 é C (associação), não A como indicado no comentário anterior. Q31 corrigida no candidato 0cce4a80: enunciado agora usa busca_binaria como no programa, sem alteração de resposta/ID/opções. Diff confirmado exclusivamente nos dois arquivos de questionário. Referências de adaptações presentes; verificação integral das fontes oficiais e explicações de todos os distratores ainda pendente.",
+          "Matrizes abertas: TI-LIT-151–156 têm revisão candidata; TI-LIT-195 distribui set/dict em A01 e comprehensions em A10; BASE-TI e invariante são complementares. Não alterar classificações globais antes do aceite técnico conforme contrato. Evidência anterior: comentário 7569653267, corrigindo Q3 para C. Biblioteca privada localizada e consultada por trechos das regras, índice, estado e plano IMA e histórico; não houve atualização privada nem inferência de estudo."
         ],
         "pending": [
-          "Reconciliar jobs do candidato 1a157452 e predecessor; corrigir eventuais falhas recuperáveis, sem repetir implementação. Geradores, navegação e mobile em execução na última consulta.",
-          "Inspecionar as evidências visuais pertinentes do candidato no perfil POCO F8 Pro aproximado e desktop; confirmar compactação, variáveis, outputs, métricas, foco e ausência de corte (24).",
-          "Concluir aceite semântico técnico (25) com rastreabilidade TI-LIT-151–156, BASE-TI e TI-LIT-195; preservar distribuição curricular da A10 e não depender da homologação humana para aceite técnico.",
-          "Antes da integração re-reservar os recursos, conferir HEAD e PR, integrar somente após aprovação pertinente, verificar CI pós-merge e Pages. Não incrementar contador; não iniciar A02; solicitar homologação explícita apenas depois dos critérios."
+          "Reconciliar todos os runs do sucessor 0cce4a80 e predecessores, sem repetir testes equivalentes; o novo candidato modifica só o enunciado Q31 e seu HTML gerado. Conferir gerador e quiz, depois validar dependências e resultados pertinentes; não enfraquecer testes.",
+          "Melhoria 24: completar inspeção visual efetiva, inclusive os 16 depuradores em início/intermediário/fim, saídas cumulativas, métricas, tooltips, foco, fallback, controles e viewport 385 × 780 DPR3 e desktop; investigar quebra do identificador getSimpleName e confirmar ausência de sobreposição. Reusar recortes já inspecionados da aula inalterada. Não considerar screenshot gerado como inspecionado.",
+          "Melhoria 25: terminar revisão das justificativas individuais e das fontes FURB de três adaptações; reconciliar formalmente TI-LIT-151–156, BASE-TI e contribuição parcial TI-LIT-195, sem auditar A10 nem depender da homologação humana.",
+          "Integrar PR 11 somente após critérios pertinentes, com reserva e fencing, confirmar CI pós-merge/Pages e identidade pública; atualizar fila e rastreabilidade, manter contador 1 e pedir homologação explícita. Não iniciar A02."
         ],
-        "next_action": "Ler este checkpoint e PR #11. Reconciliar 48432766189, 48432766104, 48432766217; investigar falhas, se houver. Aproveitar evidência equivalente dos predecessores. Executar inspeção visual e aceite semântico restantes; re-reservar antes de editar/integrar. Não recriar 04/23 nem iniciar Aula 02.",
+        "next_action": "Consultar HEAD PR 11 e os runs do sucessor 0cce4a80; aproveitar evidência equivalente do candidato anterior. Concluir 24/25, integrar, verificar Pages, manter contador 1; não iniciar A02.",
         "reservations_released": true,
         "count_before": 1,
         "count_after": 1
