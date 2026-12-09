@@ -123,12 +123,14 @@ try {
    assert.equal(code.type,"code");
    assert.ok(Object.hasOwn(expectedOutputs,demo.title),demo.title);
    let output;
-   if(demo.title.startsWith("Java:")){
+   if(code.language==="java"){
     const file=join(tmp,"Demonstracao.java");
     writeFileSync(file,code.code);
     output=execFileSync("java",[file],{encoding:"utf8",timeout:20000});
-   }else{
+   }else if(code.language==="python"){
     output=execFileSync("python3",["-c",code.code],{encoding:"utf8",timeout:10000});
+   }else{
+    throw new Error("Linguagem de execução não suportada: "+code.language);
    }
    assert.equal(output.trimEnd(),expectedOutputs[demo.title],demo.title);
    checked++;

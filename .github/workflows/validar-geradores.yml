@@ -16,6 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Configurar Java para executar exemplos
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Regenerar páginas geradas antes das validações
         run: node scripts/regerar-materiais.mjs
       - run: node scripts/verificar-gerador-aulas.mjs

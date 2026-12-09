@@ -60,8 +60,13 @@ try{
  const names=['keyword','type','builtin','function','method','variable','constant','number','string','literal','operator','comment'];
  const colors=Object.fromEntries(names.map(name=>{const el=python.code.querySelector('.ce-syntax-'+name)||java.code.querySelector('.ce-syntax-'+name);return [name,el?getComputedStyle(el).color:null];}).filter(([,color])=>color));
   const background=getComputedStyle(python.pre).backgroundColor;
-  const resultado={python:{keyword:textos(python.code,'keyword'),type:textos(python.code,'type'),builtin:textos(python.code,'builtin'),function:textos(python.code,'function'),method:textos(python.code,'method'),constant:textos(python.code,'constant'),literal:textos(python.code,'literal'),operator:textos(python.code,'operator'),string:textos(python.code,'string'),number:textos(python.code,'number'),comment:textos(python.code,'comment')},java:{type:textos(java.code,'type')},colors,background};
- python.pre.remove();java.pre.remove();return resultado;
+  const activeLine=document.createElement('span');
+  activeLine.className='ce-debug-code-line ce-debug-active';
+  activeLine.textContent='linha ativa';
+  root.append(activeLine);
+  const activeBackground=getComputedStyle(activeLine).backgroundColor;
+  const resultado={python:{keyword:textos(python.code,'keyword'),type:textos(python.code,'type'),builtin:textos(python.code,'builtin'),function:textos(python.code,'function'),method:textos(python.code,'method'),constant:textos(python.code,'constant'),literal:textos(python.code,'literal'),operator:textos(python.code,'operator'),string:textos(python.code,'string'),number:textos(python.code,'number'),comment:textos(python.code,'comment')},java:{type:textos(java.code,'type')},colors,background,activeBackground};
+ python.pre.remove();java.pre.remove();activeLine.remove();return resultado;
 });
 assert.ok(syntaxProbe.python.keyword.includes('def')&&syntaxProbe.python.function.includes('exemplo'),'Palavras reservadas e funções devem ter classes próprias.');
 assert.ok(['list','set','dict'].every(x=>syntaxProbe.python.type.includes(x)),'list, set e dict devem ser tipos.');
@@ -76,7 +81,10 @@ const rgb = value => (value.match(/[0-9]+(?:\.[0-9]+)?/g)||[]).slice(0,3).map(Nu
 const linear = value => { const c=value/255; return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4; };
 const luminance = color => { const [r,g,b]=rgb(color); return 0.2126*linear(r)+0.7152*linear(g)+0.0722*linear(b); };
 const contraste = (a,b) => { const x=luminance(a),y=luminance(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
-for(const [category,color] of Object.entries(syntaxProbe.colors))assert.ok(contraste(color,syntaxProbe.background)>=4.5,`Contraste insuficiente para ${category}: ${color} sobre ${syntaxProbe.background}`);
+for(const [category,color] of Object.entries(syntaxProbe.colors)){
+ assert.ok(contraste(color,syntaxProbe.background)>=4.5,`Contraste insuficiente para ${category}: ${color} sobre ${syntaxProbe.background}`);
+ assert.ok(contraste(color,syntaxProbe.activeBackground)>=4.5,`Contraste insuficiente na linha ativa para ${category}: ${color} sobre ${syntaxProbe.activeBackground}`);
+}
 
 const circularCode=page.locator('[data-ce-debugger][aria-label="Fila circular: índices, retorno e estados cheio/vazio"] > pre > code');
     assert.equal(await circularCode.getAttribute('data-language'),'python');
