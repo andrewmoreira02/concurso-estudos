@@ -34,10 +34,29 @@ try{
     assert.equal(await firstDebugger.locator('[data-demo-code-toggle]').count(),0,'Código completo sem alternância');
     assert.ok(await firstCode.locator('.ce-debug-code-line').evaluateAll(linhas=>linhas.length>1&&linhas.every(linha=>getComputedStyle(linha).display!=='none')),'Todas as linhas devem permanecer disponíveis');
     await keyword.waitFor({state:'visible',timeout:5000});
-    assert.equal(await page.locator('[data-ce-debugger]').count(),15,'Quantidade de depuradores no site');
+    assert.equal(await page.locator('[data-ce-debugger]').count(),16,'Quantidade de depuradores no site');
     assert.equal(await page.locator('link[href*="demonstracoes.css"]').getAttribute('href'),'../assets/demonstracoes.css?v='+demoAssetVersion('css'));
     assert.equal(await page.locator('script[src*="demonstracoes.js"]').getAttribute('src'),'../assets/demonstracoes.js?v='+demoAssetVersion('js'));
-    assert.equal(await page.locator('[data-ce-debugger] > pre[tabindex="0"]').count(),15,'Foco dos painéis na publicação');
+    assert.equal(await page.locator('[data-ce-debugger] > pre[tabindex="0"]').count(),16,'Foco dos painéis na publicação');
+    const colecoesDebugger=page.locator('[data-ce-debugger][aria-label="Lista, conjunto e mapa: operações"]');
+    assert.equal(await colecoesDebugger.count(),1);
+    const colecoesCode=colecoesDebugger.locator(':scope > pre > code');
+    await colecoesCode.waitFor({state:'visible',timeout:5000});
+    assert.equal(await colecoesCode.getAttribute('data-language'),'python');
+    const tokens=await colecoesCode.evaluate(el=>{
+      const names=['keyword','type','builtin','method','variable','string','number','operator'];
+      return Object.fromEntries(names.map(name=>{const token=el.querySelector('.ce-syntax-'+name);return [name,token?{text:token.textContent,color:getComputedStyle(token).color}:null];}));
+    });
+    for(const name of ['keyword','type','builtin','method','variable','string','number','operator'])assert.ok(tokens[name],`Destaque sintático ausente: ${name}`);
+    assert.notEqual(tokens.type.color,tokens.variable.color);
+    assert.notEqual(tokens.string.color,tokens.number.color);
+    const circularCode=page.locator('[data-ce-debugger][aria-label="Fila circular: índices, retorno e estados cheio/vazio"] > pre > code');
+    assert.equal(await circularCode.getAttribute('data-language'),'python');
+    assert.ok(await circularCode.locator('.ce-syntax-literal').count()>0,'Literais True, False e None devem receber destaque próprio');
+    const circularImage=page.locator('img[src="../assets/diagramas/fila-circular-indices.svg"]');
+    assert.equal(await circularImage.count(),1);
+    await circularImage.scrollIntoViewIfNeeded();
+    assert.ok(await circularImage.evaluate(img=>img.complete&&img.naturalWidth>0),'Diagrama de fila circular não carregou');
     assert.ok(await page.locator('.ce-debug-cell').count()>0,'Visualização do vetor indisponível');
     const result=await page.locator('#d24-1-1 [data-ce-debugger] > pre > code').first().evaluate(el=>{
       const s=getComputedStyle(el),p=getComputedStyle(el.parentElement);
@@ -164,12 +183,13 @@ for(const path of [...editorialSlugs().map(slug=>'aulas/'+slug+'.html'),'aulas.h
  if(error)throw error;
 }
 
-for(const path of ['assets/demonstracoes.js','assets/demonstracoes.css','assets/new-lesson.css']){
+for(const path of ['assets/demonstracoes.js','assets/demonstracoes.css','assets/new-lesson.css','assets/lesson-unified.js','assets/lesson-unified.css']){
  const expectedAsset=readFileSync(path,'utf8');
+ const version=path==='assets/new-lesson.css'?newLessonAssetVersion():path.includes('lesson-unified')?lessonAssetVersion(path.endsWith('.js')?'js':'css'):demoAssetVersion(path.endsWith('.js')?'js':'css');
  let error;
  for(let attempt=0;attempt<12;attempt++){
   try{
-   const response=await fetch(base+path+'?v='+(path==='assets/new-lesson.css'?newLessonAssetVersion():demoAssetVersion(path.endsWith('.js')?'js':'css')),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   const response=await fetch(base+path+'?v='+version,{cache:'no-store',signal:AbortSignal.timeout(20000)});
    assert(response.ok,'HTTP '+response.status+' em '+path);
    assert.equal(await response.text(),expectedAsset,'Asset publicado diverge: '+path);
    console.log('Asset publicado idêntico: '+path);

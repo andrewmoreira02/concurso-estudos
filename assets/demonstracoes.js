@@ -126,7 +126,7 @@
         });
         grupo.append(celulas);visual.append(grupo);
       }
-      if(colecoes.length)quadro.before(visual);
+      if(colecoes.length&&!etapa.querySelector('[data-demo-visual-kind="collection"]'))quadro.before(visual);
     }
 
     const controles = demonstracao.querySelector(".ce-demo-controls");

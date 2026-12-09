@@ -144,7 +144,8 @@
             },
             {
               "type": "code",
-              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11, 15, 19, 24, 28, 31]\nresultado = busca_binaria(vetor, 24)\nprint(resultado)  # 5"
+              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11, 15, 19, 24, 28, 31]\nresultado = busca_binaria(vetor, 24)\nprint(resultado)  # 5",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -263,7 +264,8 @@
             },
             {
               "type": "code",
-              "code": "def busca_linear(vetor, alvo):\n    for indice, elemento in enumerate(vetor):\n        if elemento == alvo:\n            return indice\n    return -1\n\nvetor = [15, 7, 24]\nprint(busca_linear(vetor, 24))\nprint(busca_linear(vetor, 8))"
+              "code": "def busca_linear(vetor, alvo):\n    for indice, elemento in enumerate(vetor):\n        if elemento == alvo:\n            return indice\n    return -1\n\nvetor = [15, 7, 24]\nprint(busca_linear(vetor, 24))\nprint(busca_linear(vetor, 8))",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -394,7 +396,8 @@
             },
             {
               "type": "code",
-              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11]\nresultado = busca_binaria(vetor, 8)\nprint(resultado)  # -1"
+              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11]\nresultado = busca_binaria(vetor, 8)\nprint(resultado)  # -1",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -579,7 +582,8 @@
             },
             {
               "type": "code",
-              "code": "from collections import deque\npilha = []\nfila = deque()\nfor chamado in ['A', 'B', 'C']:\n    pilha.append(chamado)\n    fila.append(chamado)\nwhile pilha:\n    print('pilha:', pilha.pop())\nwhile fila:\n    print('fila:', fila.popleft())"
+              "code": "from collections import deque\npilha = []\nfila = deque()\nfor chamado in ['A', 'B', 'C']:\n    pilha.append(chamado)\n    fila.append(chamado)\nwhile pilha:\n    print('pilha:', pilha.pop())\nwhile fila:\n    print('fila:', fila.popleft())",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -591,162 +595,940 @@
                   "title": "Importar deque",
                   "state": "deque disponível",
                   "explanation": "Permite retirada eficiente da frente.",
-                  "tip": "deque permite retirar da frente em tempo constante; retirar lista[0] exige deslocamentos."
+                  "tip": "deque permite retirar da frente em tempo constante; retirar lista[0] exige deslocamentos.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Criar pilha",
                   "state": "pilha = []",
-                  "explanation": "A lista começa vazia."
+                  "explanation": "A lista começa vazia.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Criar fila",
                   "state": "pilha = []\nfila = []",
-                  "explanation": "A fila também começa vazia."
+                  "explanation": "A fila também começa vazia.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Selecionar chamado",
                   "state": "chamado = A\npilha = []\nfila = []",
-                  "explanation": "O laço percorre os chamados na ordem de chegada."
+                  "explanation": "O laço percorre os chamados na ordem de chegada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Inserir na pilha",
                   "state": "pilha = [A]\nfila = []",
                   "explanation": "append insere no topo.",
-                  "tip": "Pilha: último a entrar, primeiro a sair (LIFO)."
+                  "tip": "Pilha: último a entrar, primeiro a sair (LIFO).",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base / topo",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Inserir na fila",
                   "state": "pilha = [A]\nfila = [A]",
                   "explanation": "append insere no fim.",
-                  "tip": "Fila: primeiro a entrar, primeiro a sair (FIFO)."
+                  "tip": "Fila: primeiro a entrar, primeiro a sair (FIFO).",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base / topo",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente / fim",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Selecionar chamado",
                   "state": "chamado = B\npilha = [A]\nfila = [A]",
-                  "explanation": "O laço percorre os chamados na ordem de chegada."
+                  "explanation": "O laço percorre os chamados na ordem de chegada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base / topo",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente / fim",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Inserir na pilha",
                   "state": "pilha = [A,B]\nfila = [A]",
-                  "explanation": "append insere no topo."
+                  "explanation": "append insere no topo.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "B",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente / fim",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Inserir na fila",
                   "state": "pilha = [A,B]\nfila = [A,B]",
-                  "explanation": "append insere no fim."
+                  "explanation": "append insere no fim.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "B",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "B",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Selecionar chamado",
                   "state": "chamado = C\npilha = [A,B]\nfila = [A,B]",
-                  "explanation": "O laço percorre os chamados na ordem de chegada."
+                  "explanation": "O laço percorre os chamados na ordem de chegada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "B",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "B",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Inserir na pilha",
                   "state": "pilha = [A,B,C]\nfila = [A,B]",
-                  "explanation": "append insere no topo."
+                  "explanation": "append insere no topo.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "C",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "B",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Inserir na fila",
                   "state": "pilha = [A,B,C]\nfila = [A,B,C]",
-                  "explanation": "append insere no fim."
+                  "explanation": "append insere no fim.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "C",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 7,
                   "title": "Testar pilha",
                   "state": "pilha = [A,B,C]\ncondição → verdadeira",
-                  "explanation": "Ainda há chamados na pilha."
+                  "explanation": "Ainda há chamados na pilha.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "C",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Retirar topo",
                   "state": "pilha = [A,B]\nsaída:\npilha: C",
                   "explanation": "pop retira o último inserido.",
-                  "tip": "C sai antes de A na pilha, embora A tenha chegado primeiro."
+                  "tip": "C sai antes de A na pilha, embora A tenha chegado primeiro.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "B",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 7,
                   "title": "Testar pilha",
                   "state": "pilha = [A,B]\ncondição → verdadeira",
-                  "explanation": "Ainda há chamados na pilha."
+                  "explanation": "Ainda há chamados na pilha.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base",
+                          "value": "A",
+                          "active": false
+                        },
+                        {
+                          "label": "Topo",
+                          "value": "B",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Retirar topo",
                   "state": "pilha = [A]\nsaída:\npilha: C\npilha: B",
-                  "explanation": "pop retira o último inserido."
+                  "explanation": "pop retira o último inserido.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base / topo",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 7,
                   "title": "Testar pilha",
                   "state": "pilha = [A]\ncondição → verdadeira",
-                  "explanation": "Ainda há chamados na pilha."
+                  "explanation": "Ainda há chamados na pilha.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [
+                        {
+                          "label": "Base / topo",
+                          "value": "A",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Retirar topo",
                   "state": "pilha = []\nsaída:\npilha: C\npilha: B\npilha: A",
-                  "explanation": "pop retira o último inserido."
+                  "explanation": "pop retira o último inserido.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 7,
                   "title": "Encerrar pilha",
                   "state": "pilha = []\ncondição → falsa",
-                  "explanation": "A pilha está vazia."
+                  "explanation": "A pilha está vazia.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Testar fila",
                   "state": "fila = [A,B,C]\ncondição → verdadeira",
-                  "explanation": "Ainda há chamados na fila."
+                  "explanation": "Ainda há chamados na fila.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "posição 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Retirar frente",
                   "state": "fila = [B,C]\nsaída:\npilha: C\npilha: B\npilha: A\nfila: A",
                   "explanation": "popleft retira o primeiro inserido.",
-                  "tip": "Na fila, A sai primeiro; depois B e C."
+                  "tip": "Na fila, A sai primeiro; depois B e C.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "B",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Testar fila",
                   "state": "fila = [B,C]\ncondição → verdadeira",
-                  "explanation": "Ainda há chamados na fila."
+                  "explanation": "Ainda há chamados na fila.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente",
+                          "value": "B",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "C",
+                          "active": false
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Retirar frente",
                   "state": "fila = [C]\nsaída:\npilha: C\npilha: B\npilha: A\nfila: A\nfila: B",
-                  "explanation": "popleft retira o primeiro inserido."
+                  "explanation": "popleft retira o primeiro inserido.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente / fim",
+                          "value": "C",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Testar fila",
                   "state": "fila = [C]\ncondição → verdadeira",
-                  "explanation": "Ainda há chamados na fila."
+                  "explanation": "Ainda há chamados na fila.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [
+                        {
+                          "label": "Frente / fim",
+                          "value": "C",
+                          "active": true
+                        }
+                      ],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Retirar frente",
                   "state": "fila = []\nsaída:\npilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
-                  "explanation": "popleft retira o primeiro inserido."
+                  "explanation": "popleft retira o primeiro inserido.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Encerrar fila",
                   "state": "fila = []\ncondição → falsa\nsaída completa:\npilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
                   "explanation": "As saídas demonstram LIFO e FIFO.",
-                  "tip": "A mesma sequência de entradas gera saídas distintas conforme a estrutura."
+                  "tip": "A mesma sequência de entradas gera saídas distintas conforme a estrutura.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "pilha",
+                      "title": "Pilha · base → topo",
+                      "cells": [],
+                      "empty": "Pilha vazia"
+                    },
+                    {
+                      "kind": "collection",
+                      "collection": "fila",
+                      "title": "Fila · frente → fim",
+                      "cells": [],
+                      "empty": "Fila vazia"
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -797,102 +1579,867 @@
               ]
             },
             {
-              "type": "flow",
-              "title": "Pilha versus fila",
-              "steps": [
-                {
-                  "label": "Inserir",
-                  "detail": "A, B e C, nessa ordem."
-                },
-                {
-                  "label": "Pilha",
-                  "detail": "Retirar C, B, A."
-                },
-                {
-                  "label": "Fila",
-                  "detail": "Retirar A, B, C."
-                }
-              ],
-              "explanation": [
-                "A ordem de remoção distingue as estruturas."
-              ]
-            },
-            {
-              "type": "concept",
-              "title": "Aprofundamento para a prova",
-              "paragraphs": [
-                "Em vetor dinâmico, inserir ao fim costuma custar O(1) amortizado; realocações isoladas custam O(n). Em lista ligada, inserir depois de nó já localizado pode custar O(1); localizar o nó pode custar O(n)."
-              ]
-            },
-            {
-              "type": "concept",
-              "title": "Custo por operação",
-              "paragraphs": [
-                {
-                  "term": "Vetor dinâmico",
-                  "text": "Acesso por índice Θ(1); inserção no meio Θ(n) no pior caso; anexar ao fim O(1) amortizado, realocação isolada Θ(n)."
-                },
-                {
-                  "term": "Lista ligada",
-                  "text": "Acesso posicional Θ(n) no pior caso; inserir após nó já localizado Θ(1). Localização pode custar Θ(n)."
-                },
-                {
-                  "term": "Fila circular",
-                  "text": "Índices de início e fim permitem remover sem deslocar elementos, em Θ(1), sem redimensionamentos."
-                },
-                {
-                  "term": "Fila de prioridade",
-                  "text": "Remove o item de maior prioridade segundo a política adotada. Empates não implicam FIFO a menos que o contrato determine."
-                },
-                {
-                  "term": "Tabela hash",
-                  "text": "Colisões entre chaves diferentes podem ser tratadas com encadeamento ou endereçamento aberto. No pior caso, busca pode ser Θ(n)."
-                },
-                {
-                  "term": "Árvore balanceada",
-                  "text": "Mantém altura O(log n) e permite operações por intervalo em O(log n + k), com k resultados, em implementações apropriadas."
-                }
-              ]
-            },
-            {
               "type": "table",
-              "title": "Estado das estruturas após cada operação",
+              "title": "Custos típicos das operações",
               "headers": [
-                "Operação",
-                "Pilha (base → topo)",
-                "Fila (frente → fim)"
+                "Estrutura e operação",
+                "Custo usual",
+                "Condição ou pior caso"
               ],
               "rows": [
                 [
-                  "Inserir A",
-                  "A",
-                  "A"
+                  "Vetor dinâmico · acesso por índice",
+                  "Θ(1)",
+                  "Acesso direto."
                 ],
                 [
-                  "Inserir B",
-                  "A, B",
-                  "A, B"
+                  "Vetor dinâmico · inserir/remover no meio",
+                  "Θ(n)",
+                  "Desloca os elementos seguintes."
                 ],
                 [
-                  "Inserir C",
-                  "A, B, C",
-                  "A, B, C"
+                  "Vetor dinâmico · anexar ao fim",
+                  "O(1) amortizado",
+                  "Uma realocação isolada pode custar Θ(n)."
                 ],
                 [
-                  "Remover",
-                  "Sai C; A, B",
-                  "Sai A; B, C"
+                  "Lista ligada · localizar posição",
+                  "Θ(n)",
+                  "É necessário percorrer os nós."
                 ],
                 [
-                  "Remover",
-                  "Sai B; A",
-                  "Sai B; C"
+                  "Lista ligada · inserir após nó localizado",
+                  "Θ(1)",
+                  "Localizar o nó pode custar Θ(n)."
+                ],
+                [
+                  "Pilha · inserir/remover no topo",
+                  "O(1) amortizado",
+                  "O redimensionamento do vetor pode custar Θ(n)."
+                ],
+                [
+                  "Fila circular · inserir/remover",
+                  "Θ(1)",
+                  "Atualiza índices e contador; não desloca elementos."
+                ],
+                [
+                  "Tabela hash · buscar/inserir/remover",
+                  "O(1) esperado",
+                  "Θ(n) no pior caso, com muitas colisões."
+                ],
+                [
+                  "Árvore balanceada · buscar/inserir/remover",
+                  "O(log n)",
+                  "Busca por intervalo: O(log n + k)."
                 ]
               ]
             },
             {
+              "type": "text",
+              "paragraphs": [
+                "Na fila circular, o próximo índice é calculado por (índice + 1) % capacidade. O contador quantidade distingue fila vazia (0) de fila cheia (capacidade), mesmo quando início e fim coincidem."
+              ]
+            },
+            {
+              "type": "diagram",
+              "title": "Fila circular após reutilizar posições do vetor",
+              "file": "assets/diagramas/fila-circular-indices.svg",
+              "alt": "Vetor circular de cinco posições com os valores F, vazio, C, D e E. O início aponta para o índice 2, o fim para o índice 1, e a quantidade é quatro de cinco.",
+              "explanation": [
+                "A leitura começa no índice 2 e segue C, D, E, F, mesmo que F esteja fisicamente no índice 0.",
+                "O fim aponta para o próximo espaço de escrita. Ao avançar, o índice usa módulo da capacidade e retorna a zero."
+              ]
+            },
+            {
               "type": "code",
-              "code": "lista = [3, 1, 3]\nlista.append(2)\nlista.remove(3)\nlista.sort()\nprint(lista)\nconjunto = set(lista)\nconjunto.add(3)\nprint(sorted(conjunto))\nmapa = {'Ana': 10}\nmapa['Ana'] = 12\nmapa['Bia'] = 12\nprint(mapa['Ana'], mapa['Bia'])\ndel mapa['Bia']\nprint(mapa)"
+              "language": "python",
+              "code": "def inserir(dados, fim, quantidade, valor):\n    if quantidade == len(dados):\n        raise OverflowError(\"Fila cheia\")\n    dados[fim] = valor\n    return (fim + 1) % len(dados), quantidade + 1\n\ndef remover(dados, inicio, quantidade):\n    if quantidade == 0:\n        raise IndexError(\"Fila vazia\")\n    valor = dados[inicio]\n    dados[inicio] = None\n    return valor, (inicio + 1) % len(dados), quantidade - 1\n\ndados = [None] * 5\ninicio = fim = quantidade = 0\nfor valor in [\"A\", \"B\", \"C\"]:\n    fim, quantidade = inserir(dados, fim, quantidade, valor)\nprimeiro, inicio, quantidade = remover(dados, inicio, quantidade)\nsegundo, inicio, quantidade = remover(dados, inicio, quantidade)\nfor valor in [\"D\", \"E\", \"F\"]:\n    fim, quantidade = inserir(dados, fim, quantidade, valor)\nproxima, inicio, quantidade = remover(dados, inicio, quantidade)\nfor valor in [\"G\", \"H\"]:\n    fim, quantidade = inserir(dados, fim, quantidade, valor)\ncheia = quantidade == len(dados)\nwhile quantidade:\n    _, inicio, quantidade = remover(dados, inicio, quantidade)\nvazia = quantidade == 0\nprint(\"Removidos:\", primeiro, segundo)\nprint(\"Próxima remoção:\", proxima)\nprint(\"Cheia:\", cheia, \"| Vazia:\", vazia)"
+            },
+            {
+              "type": "demo",
+              "title": "Fila circular: índices, retorno e estados cheio/vazio",
+              "description": "Acompanhe os ponteiros em um vetor de cinco posições. A demonstração mostra o retorno ao início, a ordem FIFO e como o contador distingue uma fila cheia de uma vazia.",
+              "integrate_code": true,
+              "steps": [
+                {
+                  "line": 15,
+                  "values": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "start": 0,
+                  "end": 0,
+                  "count": 0,
+                  "state": "início = fim = 0; quantidade = 0",
+                  "explanation": "A fila começa vazia. Os dois índices coincidem, e o contador confirma que nenhuma posição está ocupada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0 · início · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "0",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "0",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "0 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Estado inicial"
+                },
+                {
+                  "line": 17,
+                  "values": [
+                    "A",
+                    "B",
+                    "C",
+                    null,
+                    null
+                  ],
+                  "start": 0,
+                  "end": 3,
+                  "count": 3,
+                  "state": "A, B e C ocupam os índices 0, 1 e 2",
+                  "explanation": "As inserções avançam fim. O próximo espaço disponível é o índice 3.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0 · início",
+                          "value": "A",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "B",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "C",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "0",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "3 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Inserir A, B e C"
+                },
+                {
+                  "line": 18,
+                  "values": [
+                    null,
+                    "B",
+                    "C",
+                    null,
+                    null
+                  ],
+                  "start": 1,
+                  "end": 3,
+                  "count": 2,
+                  "state": "Remoção de A; início avança para 1",
+                  "explanation": "A remoção limpa a posição antiga e move apenas início. Os demais elementos não são deslocados.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1 · início",
+                          "value": "B",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "C",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "1",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "2 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Remover A"
+                },
+                {
+                  "line": 19,
+                  "values": [
+                    null,
+                    null,
+                    "C",
+                    null,
+                    null
+                  ],
+                  "start": 2,
+                  "end": 3,
+                  "count": 1,
+                  "state": "Remoção de B; início avança para 2",
+                  "explanation": "A próxima remoção será C, pois a fila preserva a ordem de chegada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2 · início",
+                          "value": "C",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 3 · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "2",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "1 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Remover B"
+                },
+                {
+                  "line": 21,
+                  "values": [
+                    "F",
+                    null,
+                    "C",
+                    "D",
+                    "E"
+                  ],
+                  "start": 2,
+                  "end": 1,
+                  "count": 4,
+                  "state": "D, E e F entram nos índices 3, 4 e 0; fim retorna a 1",
+                  "explanation": "O índice fim alcança a última posição e retorna ao início do vetor. A ordem lógica continua C, D, E, F.",
+                  "tip": "O módulo reaproveita posições livres no começo do vetor sem deslocar os elementos restantes.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "F",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1 · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 2 · início",
+                          "value": "C",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 3",
+                          "value": "D",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "E",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "2",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "1",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "4 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Reaproveitar posições no início do vetor"
+                },
+                {
+                  "line": 22,
+                  "values": [
+                    "F",
+                    null,
+                    null,
+                    "D",
+                    "E"
+                  ],
+                  "start": 3,
+                  "end": 1,
+                  "count": 3,
+                  "state": "C é removido; início avança para 3",
+                  "explanation": "A próxima leitura passa a ser D. O valor C foi removido mesmo estando antes de D no vetor físico.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "F",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1 · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início",
+                          "value": "D",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "E",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "1",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "3 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Remover C"
+                },
+                {
+                  "line": 24,
+                  "values": [
+                    "F",
+                    "G",
+                    "H",
+                    "D",
+                    "E"
+                  ],
+                  "start": 3,
+                  "end": 3,
+                  "count": 5,
+                  "state": "G e H completam as cinco posições",
+                  "explanation": "A fila está cheia. Início e fim coincidem em 3, mas quantidade vale 5.",
+                  "tip": "início == fim pode representar fila cheia ou vazia. O contador quantidade elimina a ambiguidade.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "F",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "G",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "H",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início · fim",
+                          "value": "D",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "E",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "5 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Completar a fila"
+                },
+                {
+                  "line": 25,
+                  "values": [
+                    "F",
+                    "G",
+                    "H",
+                    "D",
+                    "E"
+                  ],
+                  "start": 3,
+                  "end": 3,
+                  "count": 5,
+                  "state": "cheia = quantidade == capacidade → True",
+                  "explanation": "A comparação confirma que todas as cinco posições estão ocupadas.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "F",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "G",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "H",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início · fim",
+                          "value": "D",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "E",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "5 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Confirmar o estado cheio"
+                },
+                {
+                  "line": 27,
+                  "values": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "start": 3,
+                  "end": 3,
+                  "count": 0,
+                  "state": "Todas as remoções terminaram; quantidade = 0",
+                  "explanation": "A fila foi esvaziada sem mover elementos entre posições. Os índices continuam coincidentes.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "0 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Esvaziar a fila"
+                },
+                {
+                  "line": 28,
+                  "values": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "start": 3,
+                  "end": 3,
+                  "count": 0,
+                  "state": "vazia = quantidade == 0 → True",
+                  "explanation": "A fila está vazia. Os índices são iguais aos do estado cheio, mas o contador agora vale zero.",
+                  "tip": "Uma fila circular de capacidade fixa mantém inserção e remoção em Θ(1): apenas atualiza posições e contador.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "0 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Confirmar o estado vazio"
+                },
+                {
+                  "line": 31,
+                  "values": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "start": 3,
+                  "end": 3,
+                  "count": 0,
+                  "state": "saída: removidos A, B; próxima remoção C; cheia=True; vazia=True",
+                  "explanation": "A saída confirma a ordem FIFO e mostra que a mesma posição dos ponteiros pode representar estados diferentes.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "fila-circular",
+                      "title": "Fila circular · índices e posições",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3 · início · fim",
+                          "value": "Vazio",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 4",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "variables",
+                      "title": "Ponteiros e ocupação",
+                      "cells": [
+                        {
+                          "label": "Início",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Fim",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Quantidade",
+                          "value": "0 / 5"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Conferir a saída"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "code": "lista = [3, 1, 3]\nlista.append(2)\nlista.remove(3)\nlista.sort()\nprint(lista)\nconjunto = set(lista)\nconjunto.add(3)\nprint(sorted(conjunto))\nmapa = {'Ana': 10}\nmapa['Ana'] = 12\nmapa['Bia'] = 12\nprint(mapa['Ana'], mapa['Bia'])\ndel mapa['Bia']\nprint(mapa)",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -904,98 +2451,381 @@
                   "title": "Criar lista",
                   "state": "lista = [3, 1, 3]",
                   "explanation": "Listas admitem repetição e preservam a ordem.",
-                  "tip": "Uma lista aceita valores repetidos, mas um conjunto não."
+                  "tip": "Uma lista aceita valores repetidos, mas um conjunto não.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "lista",
+                      "title": "Lista · posições e valores",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "3",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "3",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Inserir elemento",
                   "state": "lista = [3, 1, 3, 2]",
-                  "explanation": "append acrescenta ao final."
+                  "explanation": "append acrescenta ao final.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "lista",
+                      "title": "Lista · posições e valores",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "3",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "3",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 3",
+                          "value": "2",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Remover ocorrência",
                   "state": "lista = [1, 3, 2]",
                   "explanation": "remove exclui a primeira ocorrência do valor 3.",
-                  "tip": "remove recebe um valor; pop recebe um índice."
+                  "tip": "remove recebe um valor; pop recebe um índice.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "lista",
+                      "title": "Lista · posições e valores",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "3",
+                          "active": true
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "2",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Ordenar",
                   "state": "lista = [1, 2, 3]",
                   "explanation": "sort altera a própria lista.",
-                  "tip": "sort modifica a lista e retorna None; sorted produz uma nova lista."
+                  "tip": "sort modifica a lista e retorna None; sorted produz uma nova lista.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "lista",
+                      "title": "Lista · posições e valores",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "2",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "3",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Imprimir lista",
                   "state": "saída: [1, 2, 3]",
-                  "explanation": "A lista agora está ordenada."
+                  "explanation": "A lista agora está ordenada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "lista",
+                      "title": "Lista · posições e valores",
+                      "cells": [
+                        {
+                          "label": "Índice 0",
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 1",
+                          "value": "2",
+                          "active": false
+                        },
+                        {
+                          "label": "Índice 2",
+                          "value": "3",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Criar conjunto",
                   "state": "conjunto contém 1, 2 e 3",
-                  "explanation": "Conjuntos representam elementos distintos, sem garantia de ordenação."
+                  "explanation": "Conjuntos representam elementos distintos, sem garantia de ordenação.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "conjunto",
+                      "title": "Conjunto · elementos únicos",
+                      "cells": [
+                        {
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "value": "2",
+                          "active": false
+                        },
+                        {
+                          "value": "3",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 7,
                   "title": "Tentar inserir duplicata",
                   "state": "conjunto contém 1, 2 e 3",
                   "explanation": "O elemento 3 já existe e não é duplicado.",
-                  "tip": "Adicionar valor já presente não aumenta o tamanho do conjunto."
+                  "tip": "Adicionar valor já presente não aumenta o tamanho do conjunto.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "conjunto",
+                      "title": "Conjunto · elementos únicos",
+                      "cells": [
+                        {
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "value": "2",
+                          "active": false
+                        },
+                        {
+                          "value": "3",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Imprimir ordenadamente",
                   "state": "saída: [1, 2, 3]",
-                  "explanation": "sorted cria uma lista ordenada para exibição; não ordena o conjunto."
+                  "explanation": "sorted cria uma lista ordenada para exibição; não ordena o conjunto.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "conjunto",
+                      "title": "Conjunto · elementos únicos",
+                      "cells": [
+                        {
+                          "value": "1",
+                          "active": false
+                        },
+                        {
+                          "value": "2",
+                          "active": false
+                        },
+                        {
+                          "value": "3",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 9,
                   "title": "Criar mapa",
                   "state": "mapa = {'Ana': 10}",
-                  "explanation": "Um mapa associa uma chave a um valor."
+                  "explanation": "Um mapa associa uma chave a um valor.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "mapa",
+                      "title": "Mapa · chave → valor",
+                      "cells": [
+                        {
+                          "label": "Chave: Ana",
+                          "value": "10",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 10,
                   "title": "Atualizar chave existente",
                   "state": "mapa = {'Ana': 12}",
                   "explanation": "A atribuição substitui o valor anterior da mesma chave.",
-                  "tip": "Uma chave existente recebe novo valor; não cria uma segunda entrada."
+                  "tip": "Uma chave existente recebe novo valor; não cria uma segunda entrada.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "mapa",
+                      "title": "Mapa · chave → valor",
+                      "cells": [
+                        {
+                          "label": "Chave: Ana",
+                          "value": "12",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 11,
                   "title": "Inserir outra chave",
                   "state": "mapa = {'Ana': 12, 'Bia': 12}",
-                  "explanation": "Chaves são únicas, mas valores podem se repetir."
+                  "explanation": "Chaves são únicas, mas valores podem se repetir.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "mapa",
+                      "title": "Mapa · chave → valor",
+                      "cells": [
+                        {
+                          "label": "Chave: Ana",
+                          "value": "12",
+                          "active": false
+                        },
+                        {
+                          "label": "Chave: Bia",
+                          "value": "12",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 12,
                   "title": "Consultar valores",
                   "state": "saída: 12 12",
                   "explanation": "O acesso usa as chaves, não uma posição.",
-                  "tip": "A unicidade vale para as chaves, não para os valores."
+                  "tip": "A unicidade vale para as chaves, não para os valores.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "mapa",
+                      "title": "Mapa · chave → valor",
+                      "cells": [
+                        {
+                          "label": "Chave: Ana",
+                          "value": "12",
+                          "active": false
+                        },
+                        {
+                          "label": "Chave: Bia",
+                          "value": "12",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 13,
                   "title": "Remover chave",
                   "state": "mapa = {'Ana': 12}",
-                  "explanation": "del remove o par chave-valor."
+                  "explanation": "del remove o par chave-valor.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "mapa",
+                      "title": "Mapa · chave → valor",
+                      "cells": [
+                        {
+                          "label": "Chave: Ana",
+                          "value": "12",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 14,
                   "title": "Imprimir mapa",
                   "state": "saída: {'Ana': 12}",
                   "explanation": "A chave Bia não existe mais.",
-                  "tip": "A exclusão remove o par inteiro, não somente o valor."
+                  "tip": "A exclusão remove o par inteiro, não somente o valor.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "mapa",
+                      "title": "Mapa · chave → valor",
+                      "cells": [
+                        {
+                          "label": "Chave: Ana",
+                          "value": "12",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
             },
             {
               "type": "code",
-              "code": "baldes = [[], [], []]\nfor chave in [2, 5, 8]:\n    indice = chave % len(baldes)\n    baldes[indice].append(chave)\nprint(baldes)\nalvo = 5\nindice = alvo % len(baldes)\nprint(alvo in baldes[indice])"
+              "code": "baldes = [[], [], []]\nfor chave in [2, 5, 8]:\n    indice = chave % len(baldes)\n    baldes[indice].append(chave)\nprint(baldes)\nalvo = 5\nindice = alvo % len(baldes)\nprint(alvo in baldes[indice])",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -1007,90 +2837,426 @@
                   "title": "Inicializar baldes",
                   "state": "baldes = [[], [], []]",
                   "explanation": "Cada índice representa uma posição da tabela.",
-                  "tip": "O índice do balde organiza candidatos, não identifica sozinho uma chave."
+                  "tip": "O índice do balde organiza candidatos, não identifica sozinho uma chave.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar chave",
                   "state": "chave = 2",
-                  "explanation": "A primeira chave será distribuída."
+                  "explanation": "A primeira chave será distribuída.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "Vazio",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Calcular índice",
                   "state": "2 % 3 = 2",
-                  "explanation": "O resto da divisão define o balde."
+                  "explanation": "O resto da divisão define o balde.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "Vazio",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Inserir",
                   "state": "baldes = [[], [], [2]]",
-                  "explanation": "O balde contém a primeira chave."
+                  "explanation": "O balde contém a primeira chave.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar chave",
                   "state": "chave = 5",
-                  "explanation": "Uma chave distinta pode gerar o mesmo índice."
+                  "explanation": "Uma chave distinta pode gerar o mesmo índice.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Calcular índice",
                   "state": "5 % 3 = 2",
                   "explanation": "Colisão: 2 e 5 têm o mesmo índice.",
-                  "tip": "Colisão não significa que 2 e 5 sejam a mesma chave."
+                  "tip": "Colisão não significa que 2 e 5 sejam a mesma chave.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Encadear",
                   "state": "baldes = [[], [], [2, 5]]",
                   "explanation": "O encadeamento preserva ambas.",
-                  "tip": "Encadeamento guarda ambas as chaves no mesmo balde."
+                  "tip": "Encadeamento guarda ambas as chaves no mesmo balde.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
                   "title": "Selecionar chave",
                   "state": "chave = 8",
-                  "explanation": "Terceira chave."
+                  "explanation": "Terceira chave.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 3,
                   "title": "Calcular índice",
                   "state": "8 % 3 = 2",
-                  "explanation": "Ocorre outra colisão."
+                  "explanation": "Ocorre outra colisão.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 4,
                   "title": "Encadear",
                   "state": "baldes = [[], [], [2, 5, 8]]",
-                  "explanation": "O balde guarda as três chaves."
+                  "explanation": "O balde guarda as três chaves.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5 → 8",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
                   "title": "Imprimir tabela",
                   "state": "saída: [[], [], [2, 5, 8]]",
                   "explanation": "Modelo simplificado de tabela hash, não a implementação interna de dict.",
-                  "tip": "Este modelo didático não reproduz exatamente a implementação de dict."
+                  "tip": "Este modelo didático não reproduz exatamente a implementação de dict.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5 → 8",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 6,
                   "title": "Definir alvo",
                   "state": "alvo = 5",
-                  "explanation": "Será consultada a chave 5."
+                  "explanation": "Será consultada a chave 5.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5 → 8",
+                          "active": false
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 7,
                   "title": "Selecionar balde",
                   "state": "indice = 5 % 3 = 2",
                   "explanation": "O hash escolhe onde procurar, não garante igualdade.",
-                  "tip": "Calcular o hash localiza candidatos; ainda é preciso verificar igualdade."
+                  "tip": "Calcular o hash localiza candidatos; ainda é preciso verificar igualdade.",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5 → 8",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
                   "title": "Comparar e imprimir",
                   "state": "2 != 5; 5 == 5\nsaída: True",
                   "explanation": "A busca no balde encontra a chave. Muitas colisões degradam o desempenho.",
-                  "tip": "Muitas colisões podem degradar a busca para O(n)."
+                  "tip": "Muitas colisões podem degradar a busca para O(n).",
+                  "visuals": [
+                    {
+                      "kind": "collection",
+                      "collection": "hash",
+                      "title": "Tabela hash · baldes e colisões",
+                      "cells": [
+                        {
+                          "label": "Balde 0",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 1",
+                          "value": "Vazio",
+                          "active": false
+                        },
+                        {
+                          "label": "Balde 2",
+                          "value": "2 → 5 → 8",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -1162,7 +3328,8 @@
             },
             {
               "type": "code",
-              "code": "def soma_iterativa(numero):\n    if not isinstance(numero, int) or numero < 0:\n        raise ValueError('numero deve ser inteiro não negativo')\n    total = 0\n    for valor in range(1, numero + 1):\n        total += valor\n    return total\n\nprint(soma_iterativa(4))  # 10"
+              "code": "def soma_iterativa(numero):\n    if not isinstance(numero, int) or numero < 0:\n        raise ValueError('numero deve ser inteiro não negativo')\n    total = 0\n    for valor in range(1, numero + 1):\n        total += valor\n    return total\n\nprint(soma_iterativa(4))  # 10",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -1394,7 +3561,8 @@
             },
             {
               "type": "code",
-              "code": "def soma_recursiva(numero):\n    if not isinstance(numero, int) or numero < 0:\n        raise ValueError('numero deve ser inteiro não negativo')\n    if numero == 0:\n        return 0\n    return numero + soma_recursiva(numero - 1)\n\nprint(soma_recursiva(4))  # 10\nprint(soma_recursiva(0))  # 0"
+              "code": "def soma_recursiva(numero):\n    if not isinstance(numero, int) or numero < 0:\n        raise ValueError('numero deve ser inteiro não negativo')\n    if numero == 0:\n        return 0\n    return numero + soma_recursiva(numero - 1)\n\nprint(soma_recursiva(4))  # 10\nprint(soma_recursiva(0))  # 0",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -2267,7 +4435,8 @@
             },
             {
               "type": "code",
-              "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() { return super.total() - 2; }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}"
+              "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() { return super.total() - 2; }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}",
+              "language": "java"
             },
             {
               "type": "demo",
@@ -2795,7 +4964,8 @@
             },
             {
               "type": "code",
-              "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"?\"; }\n    }\n\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n    }\n\n    static String identificarTipo(Object conteudo) {\n        return \"Object\";\n    }\n\n    static String identificarTipo(String conteudo) {\n        return \"String\";\n    }\n\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n    }\n}"
+              "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"?\"; }\n    }\n\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n    }\n\n    static String identificarTipo(Object conteudo) {\n        return \"Object\";\n    }\n\n    static String identificarTipo(String conteudo) {\n        return \"String\";\n    }\n\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n    }\n}",
+              "language": "java"
             },
             {
               "type": "demo",
@@ -2993,7 +5163,8 @@
             },
             {
               "type": "code",
-              "code": "def calcular_e_formatar(preco, quantidade):\n    return f'Total: {preco * quantidade}'\nprint(calcular_e_formatar(10, 3))\n\ndef calcular_total(preco, quantidade):\n    return preco * quantidade\ndef formatar_total(total):\n    return f'Total: {total}'\ntotal = calcular_total(10, 3)\nprint(formatar_total(total))"
+              "code": "def calcular_e_formatar(preco, quantidade):\n    return f'Total: {preco * quantidade}'\nprint(calcular_e_formatar(10, 3))\n\ndef calcular_total(preco, quantidade):\n    return preco * quantidade\ndef formatar_total(total):\n    return f'Total: {total}'\ntotal = calcular_total(10, 3)\nprint(formatar_total(total))",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -3064,7 +5235,8 @@
             },
             {
               "type": "code",
-              "code": "def frete_antes(tipo, valor):\n    if tipo == 'normal': return valor + 5\n    if tipo == 'expresso': return valor + 10\n    raise ValueError('tipo desconhecido')\nprint(frete_antes('normal', 20))\n\ndef frete(valor, estrategia):\n    return estrategia(valor)\ndef normal(valor): return valor + 5\ndef retirada(valor): return valor\nprint(frete(20, normal))\nprint(frete(20, retirada))"
+              "code": "def frete_antes(tipo, valor):\n    if tipo == 'normal': return valor + 5\n    if tipo == 'expresso': return valor + 10\n    raise ValueError('tipo desconhecido')\nprint(frete_antes('normal', 20))\n\ndef frete(valor, estrategia):\n    return estrategia(valor)\ndef normal(valor): return valor + 5\ndef retirada(valor): return valor\nprint(frete(20, normal))\nprint(frete(20, retirada))",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -3147,7 +5319,8 @@
             },
             {
               "type": "code",
-              "code": "class Conta:\n    def sacar(self, valor): return valor\nclass ContaBloqueada(Conta):\n    def sacar(self, valor): raise ValueError('bloqueada')\ndef usar_conta(conta): return conta.sacar(10)\nprint(usar_conta(Conta()))\ntry:\n    print(usar_conta(ContaBloqueada()))\nexcept ValueError: print('contrato violado')\n\nclass ContaComSaque(Conta):\n    def sacar(self, valor): return valor\nclass ContaSomenteConsulta:\n    def saldo(self): return 100\nprint(usar_conta(ContaComSaque()))\nprint(ContaSomenteConsulta().saldo())"
+              "code": "class Conta:\n    def sacar(self, valor): return valor\nclass ContaBloqueada(Conta):\n    def sacar(self, valor): raise ValueError('bloqueada')\ndef usar_conta(conta): return conta.sacar(10)\nprint(usar_conta(Conta()))\ntry:\n    print(usar_conta(ContaBloqueada()))\nexcept ValueError: print('contrato violado')\n\nclass ContaComSaque(Conta):\n    def sacar(self, valor): return valor\nclass ContaSomenteConsulta:\n    def saldo(self): return 100\nprint(usar_conta(ContaComSaque()))\nprint(ContaSomenteConsulta().saldo())",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -3260,7 +5433,8 @@
             },
             {
               "type": "code",
-              "code": "class Multifuncional:\n    def imprimir(self): return 'impresso'\n    def digitalizar(self): raise NotImplementedError()\ndispositivo = Multifuncional()\nprint(dispositivo.imprimir())\ntry: dispositivo.digitalizar()\nexcept NotImplementedError: print('sem scanner')\n\nclass Impressora:\n    def imprimir(self): return 'impresso'\nclass Scanner:\n    def digitalizar(self): return 'digitalizado'\ndef emitir_documento(impressora): return impressora.imprimir()\nprint(emitir_documento(Impressora()))\nprint(Scanner().digitalizar())"
+              "code": "class Multifuncional:\n    def imprimir(self): return 'impresso'\n    def digitalizar(self): raise NotImplementedError()\ndispositivo = Multifuncional()\nprint(dispositivo.imprimir())\ntry: dispositivo.digitalizar()\nexcept NotImplementedError: print('sem scanner')\n\nclass Impressora:\n    def imprimir(self): return 'impresso'\nclass Scanner:\n    def digitalizar(self): return 'digitalizado'\ndef emitir_documento(impressora): return impressora.imprimir()\nprint(emitir_documento(Impressora()))\nprint(Scanner().digitalizar())",
+              "language": "python"
             },
             {
               "type": "demo",
@@ -3367,7 +5541,8 @@
             },
             {
               "type": "code",
-              "code": "class Email:\n    def enviar(self, mensagem): return 'email: ' + mensagem\ndef avisar_antes(mensagem):\n    return Email().enviar(mensagem)\nprint(avisar_antes('feito'))\n\nfrom typing import Protocol\nclass Notificador(Protocol):\n    def enviar(self, mensagem: str) -> str: ...\nclass Mensagem:\n    def enviar(self, mensagem): return 'mensagem: ' + mensagem\ndef avisar(mensagem: str, notificador: Notificador) -> str:\n    return notificador.enviar(mensagem)\nprint(avisar('feito', Email()))\nprint(avisar('feito', Mensagem()))"
+              "code": "class Email:\n    def enviar(self, mensagem): return 'email: ' + mensagem\ndef avisar_antes(mensagem):\n    return Email().enviar(mensagem)\nprint(avisar_antes('feito'))\n\nfrom typing import Protocol\nclass Notificador(Protocol):\n    def enviar(self, mensagem: str) -> str: ...\nclass Mensagem:\n    def enviar(self, mensagem): return 'mensagem: ' + mensagem\ndef avisar(mensagem: str, notificador: Notificador) -> str:\n    return notificador.enviar(mensagem)\nprint(avisar('feito', Email()))\nprint(avisar('feito', Mensagem()))",
+              "language": "python"
             },
             {
               "type": "demo",

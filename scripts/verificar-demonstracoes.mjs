@@ -11,8 +11,8 @@ const url = pathToFileURL(resolve('aulas/ima-2026-11-24.html')).href;
 try {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'no-preference' });
   await pagina.goto(url);
-  assert.equal(await pagina.locator('[data-ce-demo]').count(), 15);
-  assert.equal(await pagina.locator('[data-ce-debugger]').count(), 15);
+  assert.equal(await pagina.locator('[data-ce-demo]').count(), 16);
+  assert.equal(await pagina.locator('[data-ce-debugger]').count(), 16);
   await pagina.locator('.ce-debug-code-line.ce-debug-active').first().waitFor();
   assert.equal(await pagina.locator('[data-ce-debugger]').first().locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '16');
   const demonstracao = pagina.locator('[data-ce-demo]').first();
@@ -70,6 +70,10 @@ try {
   const hash = pagina.locator('[data-debug-collection="hash"]').filter({hasText:'2 → 5 → 8'}).first();
   assert.equal(await hash.locator('.ce-debug-cell').count(),3);
   assert.match(await hash.locator('.ce-debug-cell').nth(2).textContent(),/Balde 2.*2 → 5 → 8/s);
+  const filaCircular=pagina.locator('[data-ce-debugger][aria-label="Fila circular: índices, retorno e estados cheio/vazio"]');
+  assert.equal(await filaCircular.count(),1);
+  assert.ok(await filaCircular.locator('[data-debug-collection="fila-circular"]').count()>=10);
+  assert.ok(await filaCircular.locator('.ce-demo-steps > li').count()>=10);
   // Verificar o mapeamento de todas as etapas de todos os depuradores.
   const depuradores=pagina.locator('[data-ce-debugger]');
   for(let numero=0;numero<await depuradores.count();numero++){
@@ -194,7 +198,7 @@ try {
     assert.ok(geometria.overflow<=3,JSON.stringify(geometria));
   }
   const paineis = reduzida.locator('[data-ce-debugger] > pre');
-  assert.equal(await paineis.count(), 15);
+  assert.equal(await paineis.count(), 16);
   for (const painel of await paineis.all()) {
     assert.equal(await painel.getAttribute('tabindex'), '0');
     assert.match(await painel.getAttribute('aria-label'), /^Código do exemplo: /);

@@ -93,3 +93,11 @@ Usar identificadores descritivos, sem abreviações evitáveis. Preservar sintax
 
 
 **Visualizações declarativas por etapa:** `steps[].visuals` aceita 1–8 grupos `{kind,title,cells:[{label,value,active?}],empty?}`; tipos registrados: frames, references, dependencies, collection, interval, variables, metrics, output. Cada grupo tem nome acessível, até 24 células, textos escapados e estado vazio explícito. Em frames, ordenar do topo para a base e distinguir quadros suspensos; em referências, usar identificadores didáticos e indicar destino; em dependências, nomear origem e destino, separando direção de dependência de injeção. Usar o mesmo roteiro e os estilos do depurador, sem execução automática ou motor paralelo. A representação estática permanece acessível sem JS; remover do campo state somente conteúdo que já esteja integralmente representado. Exemplo de contrato em `modelos/depurador-visual.exemplo.json`. Não inferir dados não declarados.
+
+
+## Blocos de código e visualizações declarativas — 09/12/2026
+
+- Blocos de código aceitam o campo opcional language: python, java, javascript, c, sql, shell ou json. Declare a linguagem sempre que o trecho puder ser ambíguo, sobretudo em atribuições isoladas, literais de coleção e exemplos curtos. A detecção automática é apenas fallback.
+- O gerador valida a linguagem e a publica como data-language no elemento code; o realce compartilhado diferencia palavras reservadas, variáveis, funções, métodos, tipos, literais, constantes, operadores, números, strings e comentários.
+- Grupos visuais do tipo collection podem declarar collection para identificar lista, pilha, fila, conjunto, mapa, hash, vetor ou fila-circular. A identificação permite testes semânticos e evita duplicação com projeções automáticas do depurador.
+- Quando uma figura ou visualização sincronizada explicar melhor a estrutura que um parágrafo, use o componente declarativo compartilhado e mantenha uma explicação textual curta para acessibilidade e compreensão sem animação.

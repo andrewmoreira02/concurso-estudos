@@ -690,7 +690,7 @@
         "e": "F"
       },
       "correct": "c",
-      "explanation": "A e B já foram retirados. A fila lógica é C, D, E, F; o retorno circular dos índices não altera FIFO.",
+      "explanation": "Após inserir A, B e C: início=0, fim=3 e quantidade=3. Remover A e B move início para 2. Inserir D, E e F usa os índices 3, 4 e 0; fim retorna a 1, e a ordem lógica fica C, D, E, F. A próxima remoção retorna C. O módulo permite circular sem deslocar os demais elementos.",
       "distractors": {
         "a": "A já saiu.",
         "b": "B já saiu.",
@@ -779,6 +779,74 @@
         "d24-2-3"
       ],
       "difficulty": "intermediária"
+    },
+    {
+      "id": "ima-alg-furb26-q36-modulo-adapt-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d24-1-2"
+      ],
+      "difficulty": "básica",
+      "prompt": "Uma variável i começa em zero e aumenta uma unidade a cada repetição. Em quais valores a condição i % 3 == 0 será verdadeira?",
+      "options": {
+        "a": "Em 0, 3, 6, 9 e nos demais múltiplos de 3.",
+        "b": "Em todos os valores pares.",
+        "c": "Em todos os valores ímpares.",
+        "d": "Somente nas potências de 3.",
+        "e": "Apenas na primeira repetição."
+      },
+      "correct": "a",
+      "explanation": "O operador % retorna o resto da divisão inteira. O resto de i por 3 é zero quando i é múltiplo de 3: 0, 3, 6, 9 e assim por diante. Na fila circular, a mesma operação é usada com a capacidade para fazer o índice retornar ao início.",
+      "distractors": {
+        "b": "Paridade depende do resto da divisão por 2, não por 3.",
+        "c": "Números ímpares não são os únicos múltiplos de 3.",
+        "d": "Todo múltiplo de 3 satisfaz a condição, não apenas potências de 3.",
+        "e": "A condição também será verdadeira em 3, 6, 9 e nos próximos múltiplos."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Universidade Regional de Blumenau",
+        "role": "Técnico em Assuntos de Informática",
+        "year": 2026,
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
+        "official_url": "https://concursos.furb.br/concurso/511",
+        "question": "Questão 36",
+        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12"
+      }
+    },
+    {
+      "id": "ima-alg-furb26-q38-recursion-adapt-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d24-1-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Uma função recursiva chama outra versão de si mesma com um argumento menor, mas não possui uma condição que encerre as chamadas. Qual consequência é mais provável?",
+      "options": {
+        "a": "Uma condição de corrida entre threads que acessam a função.",
+        "b": "Esgotamento da memória heap usada para alocar objetos.",
+        "c": "Estouro da pilha de chamadas por ausência de caso-base.",
+        "d": "Falha do compilador ao otimizar laços de repetição.",
+        "e": "Acúmulo de variáveis globais dentro da função."
+      },
+      "correct": "c",
+      "explanation": "Cada chamada recursiva acrescenta um quadro à pilha de chamadas. Sem um caso-base alcançável, a sequência não termina e a pilha pode esgotar sua capacidade, causando Stack Overflow. A questão original da FURB também associa esse risco à ausência ou falha da condição de parada.",
+      "distractors": {
+        "a": "Não há concorrência descrita; o problema é a profundidade das chamadas.",
+        "b": "A pilha de chamadas e a heap são regiões distintas.",
+        "d": "A ausência do caso-base não é uma falha de otimização de laços.",
+        "e": "Variáveis globais não explicam o crescimento contínuo da pilha de chamadas."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "Universidade Regional de Blumenau",
+        "role": "Técnico em Assuntos de Informática",
+        "year": 2026,
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
+        "official_url": "https://concursos.furb.br/concurso/511",
+        "question": "Questão 38",
+        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12"
+      }
     }
   ]
 }

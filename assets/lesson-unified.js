@@ -93,7 +93,9 @@ function portugueseHeader(){
 function codeLanguage(source, hint=""){
  const aliases={py:"python",python:"python",js:"javascript",jsx:"javascript",javascript:"javascript",ts:"javascript",typescript:"javascript",java:"java",c:"c",cpp:"c",csharp:"c",cs:"c",sql:"sql",postgresql:"sql",mysql:"sql",sh:"shell",bash:"shell",shell:"shell",json:"json"};
  if(hint)return aliases[hint.toLowerCase()]||"plain";
- if(/^\s*(?:def\s+\w+\s*\(|from\s+\S+\s+import\s+|import\s+\w+\s*$|(?:elif|except)\b)|\b(?:None|True|False)\b|^\s*(?:for|while|if)\s+[^;\n]+:\s*$/m.test(source))return "python";
+ if(/^\s*(?:def\s+\w+\s*\(|class\s+\w+\s*[:(]|from\s+\S+\s+import\s+|import\s+\w+\s*$|(?:elif|except)\b|del\s+\w+)|\b(?:None|True|False)\b|^\s*(?:for|while|if)\s+[^;\n]+:\s*$/m.test(source) ||
+    /\b(?:set|dict|list|tuple|deque|sorted|enumerate|range|len|print|isinstance)\s*\(/.test(source) ||
+    /^\s*[A-Za-z_]\w*\s*=\s*(?:\[[^\n]*\]|\{[^{}\n]*\})/m.test(source))return "python";
  if(/\b(?:SELECT\b[\s\S]+\bFROM|INSERT\s+INTO|UPDATE\s+\S+\s+SET|CREATE\s+TABLE|DELETE\s+FROM|ALTER\s+TABLE|WITH\s+\w+\s+AS\s*\()/i.test(source))return "sql";
  if(/\b(?:public\s+(?:class|static|interface)|System\.out|private\s+\w+\s+\w+|import\s+java\.)/.test(source))return "java";
  if(/^\s*#include\b|\b(?:printf|scanf|malloc)\s*\(|\b(?:int|void|char)\s+\w+\s*\([^)]*\)\s*\{/m.test(source))return "c";
@@ -103,36 +105,45 @@ function codeLanguage(source, hint=""){
  return "plain";
 }
 function syntaxTokens(source,lang){
- const common="if else for while return break continue switch case default try catch finally throw class new this super public private protected static final void int float double char boolean bool long short byte abstract interface extends implements enum import package namespace using struct typedef const let var function async await yield export from in of do delete typeof instanceof with pass assert def elif except raise lambda nonlocal global del is not and or as match";
  const keywords={
- python:"False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield",
- javascript:"break case catch class const continue debugger default delete do else export extends finally for function if import in instanceof let new return super switch this throw try typeof var void while with yield async await of",
- java:common,c:common,sql:"SELECT FROM WHERE JOIN INNER LEFT RIGHT FULL OUTER CROSS ON AS GROUP BY HAVING ORDER ASC DESC LIMIT OFFSET DISTINCT UNION ALL INTERSECT EXCEPT INSERT INTO VALUES UPDATE SET DELETE CREATE ALTER DROP TABLE VIEW INDEX PRIMARY KEY FOREIGN REFERENCES NOT NULL IS IN BETWEEN LIKE AND OR EXISTS CASE WHEN THEN ELSE END WITH RECURSIVE OVER PARTITION ROWS RANGE BEGIN COMMIT ROLLBACK GRANT REVOKE",
- shell:"if then elif else fi for while until do done case esac function in export local readonly return exit",json:""
+  python:"False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield",
+  javascript:"break case catch class const continue debugger default delete do else export extends finally for function if import in instanceof let new return super switch this throw try typeof var void while with yield async await of",
+  java:"abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while record sealed permits var",
+  c:"_Alignas _Alignof _Atomic _Bool _Complex _Generic _Imaginary _Noreturn _Static_assert _Thread_local auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while",
+  sql:"SELECT FROM WHERE JOIN INNER LEFT RIGHT FULL OUTER CROSS ON AS GROUP BY HAVING ORDER ASC DESC LIMIT OFFSET DISTINCT UNION ALL INTERSECT EXCEPT INSERT INTO VALUES UPDATE SET DELETE CREATE ALTER DROP TABLE VIEW INDEX PRIMARY KEY FOREIGN REFERENCES NOT NULL IS IN BETWEEN LIKE AND OR EXISTS CASE WHEN THEN ELSE END WITH RECURSIVE OVER PARTITION ROWS RANGE BEGIN COMMIT ROLLBACK GRANT REVOKE",
+  shell:"if then elif else fi for while until do done case esac function in export local readonly return exit",json:""
  };
  if(lang==="plain"||!Object.hasOwn(keywords,lang))return [{kind:"",value:source}];
  const key=new Set(keywords[lang].split(" "));
  const constants=new Set(["True","False","None","true","false","null","NULL","TRUE","FALSE","undefined","NaN","Infinity"]);
- const comment=lang==="python"||lang==="shell"?String.raw`#[^\r\n]*`:lang==="sql"?String.raw`--[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)`:lang==="json"?"(?!)":String.raw`\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)`;
- const quotes=lang==="python"?String.raw`"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|`:lang==="javascript"?String.raw`(?:`+"`"+String.raw`(?:\\[\s\S]|[^`+"`"+String.raw`\\])*`+"`"+String.raw`)|`:"";
- const strings=quotes+(lang==="sql"?String.raw`'(?:''|[^'])*'|"(?:""|[^"])*"`:String.raw`"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'`);
- const re=new RegExp(String.raw`(?<comment>${comment})|(?<string>${strings})|(?<number>\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\d[\d_]*(?:\.[\d_]*)?(?:[eE][+-]?[\d_]+)?)\b)|(?<name>[\p{L}_$][\p{L}\p{N}_$]*)`,"gu");
+ const pythonTypes=new Set(["list","tuple","dict","set","str","int","float","bool","bytes","bytearray","complex","object","type","deque","ValueError","TypeError","IndexError","KeyError","OverflowError","NotImplementedError","Exception","RuntimeError","StopIteration"]);
+ const pythonBuiltins=new Set(["print","len","range","enumerate","sorted","sum","min","max","abs","all","any","zip","map","filter","reversed","iter","next","isinstance","issubclass","super","open","input","round","divmod","hash","id","repr","ord","chr","getattr","setattr","hasattr","delattr","callable","property","classmethod","staticmethod"]);
+ const javaTypes=new Set(["String","Object","Integer","Long","Double","Float","Boolean","Character","List","Set","Map","ArrayList","HashMap","HashSet","Deque","Queue","Stack","System","Math","BigDecimal","BigInteger","LocalDate","LocalDateTime","Optional","StringBuilder","Collections","Override"]);
+ const comment=lang==="python"||lang==="shell"?"#[^\\r\\n]*":lang==="sql"?"--[^\\r\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$)":lang==="json"?"(?!)":"\\/\\/[^\\r\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$)";
+ const quotes=lang==="python"?"\\x22\\x22\\x22[\\s\\S]*?(?:\\x22\\x22\\x22|$)|\\x27{3}[\\s\\S]*?(?:\\x27{3}|$)|":lang==="javascript"?"\\x60(?:\\\\[\\s\\S]|[^\\x60\\\\])*\\x60|":"";
+ const strings=quotes+(lang==="sql"?"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"":"\"(?:\\\\[\\s\\S]|[^\"\\\\\\r\\n])*\"|'(?:\\\\[\\s\\S]|[^'\\\\\\r\\n])*'");
+ const re=new RegExp("(?<comment>"+comment+")|(?<string>"+strings+")|(?<number>\\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d[\\d_]*(?:\\.[\\d_]*)?(?:[eE][+-]?[\\d_]+)?)\\b)|(?<operator>===|!==|==|!=|<=|>=|:=|\\+=|-=|\\*=|\\/=|\\/\\/=|\\*\\*|\\/\\/|->|[=+*/%<>!&|^~])|(?<name>[\\p{L}_$][\\p{L}\\p{N}_$]*)","gu");
  const tokens=[];let last=0;
  for(const m of source.matchAll(re)){
-   if(m.index>last)tokens.push({kind:"",value:source.slice(last,m.index)});
-   let kind=m.groups.comment!==undefined?"comment":m.groups.string!==undefined?"string":m.groups.number!==undefined?"number":"variable";
-   if(m.groups.name!==undefined){
-     const name=m[0], normalized=lang==="sql"?name.toUpperCase():name;
-     if(constants.has(name)||lang==="sql"&&constants.has(normalized))kind="number";
-     else if(key.has(normalized))kind="keyword";
-     else if(/^\s*\(/.test(source.slice(m.index+name.length)))kind="function";
-     else if(/^[A-Z][A-Z0-9_]{1,}$/.test(name))kind="number";
-   }
-   tokens.push({kind,value:m[0]});last=m.index+m[0].length;
+  if(m.index>last)tokens.push({kind:"",value:source.slice(last,m.index)});
+  let kind=m.groups.comment!==undefined?"comment":m.groups.string!==undefined?"string":m.groups.number!==undefined?"number":m.groups.operator!==undefined?"operator":"variable";
+  if(m.groups.name!==undefined){
+   const name=m[0],normalized=lang==="sql"?name.toUpperCase():name;
+   const before=source.slice(0,m.index),after=source.slice(m.index+name.length),call=/^\s*\(/.test(after),method=call&&/\.\s*$/.test(before);
+   if(constants.has(name)||lang==="sql"&&constants.has(normalized))kind="literal";
+   else if(key.has(normalized))kind="keyword";
+   else if(lang==="python"&&pythonTypes.has(name)||lang==="java"&&javaTypes.has(name))kind="type";
+   else if(lang==="python"&&pythonBuiltins.has(name)&&call)kind="builtin";
+   else if(method)kind="method";
+   else if(call)kind="function";
+   else if(/^[A-Z][A-Z0-9_]{1,}$/.test(name))kind="constant";
+  }
+  tokens.push({kind,value:m[0]});last=m.index+m[0].length;
  }
  if(last<source.length)tokens.push({kind:"",value:source.slice(last)});
  return tokens;
 }
+
 function highlightLessonCode(root){
  for(const code of root.querySelectorAll("pre > code:not([data-ce-syntax])")){
    if(code.children.length||code.closest("[contenteditable],textarea"))continue;

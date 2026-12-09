@@ -149,3 +149,8 @@ Aplicar também a qualquer novo simulador com sequência temporal; fornecer coma
 
 
 **Visualizações declarativas por etapa:** `steps[].visuals` aceita 1–8 grupos `{kind,title,cells:[{label,value,active?}],empty?}`; tipos registrados: frames, references, dependencies, collection, interval, variables, metrics, output. Cada grupo tem nome acessível, até 24 células, textos escapados e estado vazio explícito. Em frames, ordenar do topo para a base e distinguir quadros suspensos; em referências, usar identificadores didáticos e indicar destino; em dependências, nomear origem e destino, separando direção de dependência de injeção. Usar o mesmo roteiro e os estilos do depurador, sem execução automática ou motor paralelo. A representação estática permanece acessível sem JS; remover do campo state somente conteúdo que já esteja integralmente representado. Exemplo de contrato em `modelos/depurador-visual.exemplo.json`. Não inferir dados não declarados.
+
+
+## Linguagem de código e diagramas de estado
+
+Nos blocos de código, declare language sempre que a linguagem não for inequívoca pelo conteúdo. Não dependa apenas de heurística para trechos de atribuição, coleções ou expressões curtas. Em depuradores, prefira visuais declarativos sincronizados com cada etapa, identificando explicitamente a coleção representada; evite duplicar a mesma projeção automática e a visualização declarada.

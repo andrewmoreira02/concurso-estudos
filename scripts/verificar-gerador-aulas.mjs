@@ -38,13 +38,13 @@ for (const slug of editorialSlugs()) {
 const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
 const resultadoDemo=renderLesson(aulaComDemo);
 assert.equal((resultadoDemo.match(/data-ce-mobile-table="compact"/g)||[]).length,4);
-assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,15);
+assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,16);
 assert.equal((resultadoDemo.match(/data-ce-read=/g)||[]).length,6);
 assert.match(resultadoDemo,/assets\/demonstracoes\.js/);
-assert.equal((resultadoDemo.match(/data-demo-action="pause">Reproduzir/g)||[]).length,15);
-assert.equal((resultadoDemo.match(/data-demo-tip-toggle/g)||[]).length,15);
+assert.equal((resultadoDemo.match(/data-demo-action="pause">Reproduzir/g)||[]).length,16);
+assert.equal((resultadoDemo.match(/data-demo-tip-toggle/g)||[]).length,16);
 const totalDicas=aulaComDemo.modules.flatMap(m=>m.sections).flatMap(s=>s.blocks).filter(b=>b.type==="demo").flatMap(b=>b.steps).filter(s=>typeof s.tip==="string"&&s.tip.trim()).length;
-assert.equal(totalDicas,87);
+assert.equal(totalDicas,90);
 assert.equal((resultadoDemo.match(/data-demo-tip>/g)||[]).length,totalDicas);
 const dicaInvalida=structuredClone(aulaComDemo);
 dicaInvalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps[0].tip="";
@@ -74,6 +74,14 @@ visualStep.visuals=[{kind:"inexistente",title:"x",cells:[]}];
 assert.throws(()=>renderLesson(withVisual),/Grupo visual inválido/);
 assert.match(resultadoDemo,/data-demo-visual-kind="references"/);
 assert.match(resultadoDemo,/data-demo-visual-kind="dependencies"/);
+assert.match(resultadoDemo,/data-demo-visual-kind="collection"/);
+assert.match(resultadoDemo,/data-debug-collection="fila-circular"/);
+const codigosDaAula=aulaComDemo.modules.flatMap(m=>m.sections).flatMap(s=>s.blocks).filter(b=>b.type==="code");
+assert.ok(codigosDaAula.every(b=>["python","java"].includes(b.language)),"Todos os blocos de código da Aula 01 devem declarar a linguagem");
+assert.match(resultadoDemo,/data-language="python"/);
+const linguagemInvalida=structuredClone(aulaComDemo);
+linguagemInvalida.modules.flatMap(m=>m.sections).flatMap(s=>s.blocks).find(b=>b.type==="code").language="ruby";
+assert.throws(()=>renderLesson(linguagemInvalida),/Linguagem de código inválida/);
 assert.match(resultadoDemo,/data-demo-visual-kind="frames"/);
 
 // Executar programas completos e confrontar suas saídas com o roteiro.
@@ -96,7 +104,8 @@ const expectedOutputs={
  "Pilha e fila: mesma entrada, saídas diferentes":"pilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
  "Soma iterativa: acumulador em movimento":"10",
  "Soma recursiva: construção e retorno da pilha":"10\n0",
- "Java: sobrescrita e sobrecarga":"au\nObject"
+ "Java: sobrescrita e sobrecarga":"au\nObject",
+  "Fila circular: índices, retorno e estados cheio/vazio":"Removidos: A B\nPróxima remoção: C\nCheia: True | Vazia: True"
 };
 const tmp=mkdtempSync(join(tmpdir(),"ce-demo-"));
 try {

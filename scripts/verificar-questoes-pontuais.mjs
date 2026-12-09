@@ -159,4 +159,15 @@ for(const [lesson,quizId,questionId,section] of [
  assert(l.question_ids.includes(questionId)&&read(l.url).includes('id="'+section+'"')&&read(l.question_href).includes('data-ce-question="'+questionId+'"'),'Vínculo ausente: '+questionId);
  assert(curadoria.includes(questionId),'Complemento sem decisão: '+questionId);
 }
+const furb26=JSON.parse(read('dados/questionarios/questoes-ima-2026-11-24.json'));
+for(const [id,question,correct,section] of [
+ ['ima-alg-furb26-q36-modulo-adapt-v1','Questão 36','a','d24-1-2'],
+ ['ima-alg-furb26-q38-recursion-adapt-v1','Questão 38','c','d24-1-3']
+]){
+ const q=furb26.questions.find(x=>x.id===id);
+ assert(q&&q.kind==='adaptada'&&q.correct===correct&&q.section_ids.includes(section),'Adaptação FURB ausente/inválida: '+id);
+ assert(q.source?.bank==='FURB'&&q.source.year===2026&&q.source.question===question,'Procedência FURB incorreta: '+id);
+ assert(/^https:\/\/arquivos\.qconcursos\.com\/prova\/arquivo_gabarito\/151047\//.test(q.source.url),'Caderno/gabarito não verificável: '+id);
+ assert(q.source.answer_key_url===q.source.url&&q.source.official_url==='https://concursos.furb.br/concurso/511','Referências oficiais incompletas: '+id);
+}
 console.log('SUCESSO: 38 decisões históricas e cinco complementos IMA conferidos, sem importar resultados.');
