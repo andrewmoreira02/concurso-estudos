@@ -7507,12 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "a01-homologacao-20261209-1844-b83d",
-        "reserved_at": "2026-12-09T18:44:10Z",
-        "expires_at": "2026-12-09T20:44:10Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -11818,6 +11812,46 @@
           "out_of_scope": [
             "Aceite visual individual (não inspecionado nesta rodada), rastreabilidade semântica integral e homologação explícita do usuário são escopos distintos e continuam na fila. Não iniciar Aula 02."
           ]
+        },
+        "followup_homologacao_visual_20261209": {
+          "execution_id": "a01-homologacao-20261209-1844-b83d",
+          "status": "implementado_aguardando_validacao",
+          "reference_head": "78a93ef24a4c38d6bad1fef8df7a2efa1bef0ffc",
+          "reservation_commit": "9a1186accd1d668b40f7a6519ea71a947fc25738",
+          "candidate_head": "a658b26cc90da1bb1261849cc782ad946dfd0409",
+          "branch": "a01-svg-legibilidade-20261209",
+          "pull_request": 10,
+          "count_before": 1,
+          "count_after": 1,
+          "verified": [
+            "Edital consolidado p.60 e portal de erratas: OO e SOLID literais; estruturas Python em TI-LIT-195, com A01 apoio e Aula 10 principal para comprehensions; busca, complexidade e recursão como BASE-TI.",
+            "Leitura das seis subseções e dos 37 itens (36 válidos, um anulado), 34 autorais incluindo anulado, três adaptados. Distratores preenchidos. Mapeamento candidato TI-LIT-151: 2.1/2.2 Q3,4,7,15,24,36; 152–156: 2.3 Q27,28,10,16,8/32; 195: 1.2 Q20,21,22,23,29. Não constitui aceite integral.",
+            "Inspeção parcial do artefato publicado 16317798536, run 48373491798: 16 capturas viewport-cabecalho 385 CSS, oito capturas de diagramas, cinco de tabelas, recortes intermediários 01–12 dos depuradores. Títulos 02,06,12 parcialmente encobertos no recorte, visíveis no viewport correspondente; investigar a origem sem alterar captura artificialmente. Não é inspeção física nem validação integral.",
+            "Quatro SVGs corrigidos no candidato: Fibonacci tinha 11 nós em vez de nove e descendentes indevidos de caso-base; novo grafo tem 9 nós/8 arestas, dois filhos n-1/n-2 só nos não-base. Gráfico linear tinha alturas desproporcionais; corrigidas para 112*v/max. Layouts busca binária e pilha/fila reorganizados em 360 unidades de largura, fonte maior. Validação estrutural em memória durante geração; falta renderização candidata e CI.",
+            "PR10 aberto como draft para validar candidato sem misturar alteração concorrente de automação."
+          ],
+          "runs": [
+            {
+              "id": 48378169884,
+              "name": "Validar geradores didáticos",
+              "status": "queued"
+            },
+            {
+              "id": 48378170142,
+              "name": "Validar navegação e leitura mobile",
+              "status": "queued"
+            }
+          ],
+          "pending": [
+            "Reconsultar todos os workflows pertinentes do PR10, inclusive auditoria mobile se disparada. Não integrar enquanto não terminais e aprovados.",
+            "Renderizar e inspecionar os quatro SVGs candidatos e confirmar legibilidade/ausência de sobreposição em 320–430 CSS e desktop; gráfico: atenção ao espaçamento de rótulos e rodapé. Verificar identidade dos SVGs publicados após integração.",
+            "Revisar tabelas de custos e polimorfismo Java em mobile: quebras de palavras; solução compartilhada sem regredir tabelas compactas.",
+            "Investigar recortes intermediários de depuradores 02,06,12 e concluir inspeção visual restante, com prioridade viewport POCO aproximado, desktop e estados interativos; não alegar aparelho físico.",
+            "Conferir dica Java estágio 9: descrição de adicionar como público pode contradizer assinatura package-private. Conferir e corrigir se confirmado. Verificar fidelidade dos 16 depuradores, exemplos e blocos de código Q31,35,36; fontes oficiais das três adaptações e todos distratores, complementar lacunas avaliativas sem duplicação.",
+            "Reavaliar linhas remanescentes 01,02,05,07,09,11,12,13,14,15,16,17,20,21,22,25 de melhorias.md; preservar já implementadas e distinguir aceitação de implementação; revisar fatorial complementar e ISP com foco em dependência de cliente.",
+            "Reservar A01 e integração por CAS, reler HEAD e mudanças concorrentes, integrar apenas versão aprovada, verificar CI pós-integração, deploy e identidade pública. Remover somente critérios aceitos da fila, preservar histórico e contador 1. Solicitar aprovação explícita do usuário ao final; não iniciar Aula 02."
+          ],
+          "next_action": "Retomar PR10 e pendências acima; confirmar workflows terminais antes de continuidade manual, respeitar reserva de integração e preservar checkpoint técnico aceito do PR9. A01 permanece sem homologação."
         }
       },
       "ima-2026-11-25": {
