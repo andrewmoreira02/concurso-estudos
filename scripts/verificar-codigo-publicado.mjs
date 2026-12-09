@@ -193,8 +193,8 @@ const circularCode=page.locator('[data-ce-debugger][aria-label="Fila circular: �
           const titulo=demo.locator(':scope > h4');
           await titulo.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
           await verificarBarras(titulo);
-          const tituloEstado=await titulo.evaluate(el=>{const r=el.getBoundingClientRect();const x=Math.min(window.innerWidth-1,Math.max(0,r.left+8));const y=Math.min(window.innerHeight-1,Math.max(0,r.top+8));return {top:r.top,bottom:r.bottom,visible:r.bottom>0&&r.top<window.innerHeight,hit:document.elementFromPoint(x,y)?.closest('h4')===el};});
-          assert.ok(tituloEstado.visible&&tituloEstado.top>=0&&tituloEstado.bottom<=window.innerHeight&&tituloEstado.hit,`Título fora do viewport ou encoberto: ${nome}`);
+          const tituloEstado=await titulo.evaluate(el=>{const r=el.getBoundingClientRect();const x=Math.min(window.innerWidth-1,Math.max(0,r.left+8));const y=Math.min(window.innerHeight-1,Math.max(0,r.top+8));return {top:r.top,bottom:r.bottom,viewportHeight:window.innerHeight,visible:r.bottom>0&&r.top<window.innerHeight,hit:document.elementFromPoint(x,y)?.closest('h4')===el};});
+          assert.ok(tituloEstado.visible&&tituloEstado.top>=0&&tituloEstado.bottom<=tituloEstado.viewportHeight&&tituloEstado.hit,`Título fora do viewport ou encoberto: ${nome}`);
           await page.screenshot({path:nome+'-viewport-cabecalho.png',scale:'css'});
           await demo.locator(':scope > pre').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
           await page.screenshot({path:nome+'-viewport-codigo.png',scale:'css'});

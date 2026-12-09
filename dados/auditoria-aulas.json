@@ -7507,24 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "a01-publicado-fix-20261209-1823-b4e2",
-        "reserved_at": "2026-12-09T18:23:00.000Z",
-        "expires_at": "2026-12-09T20:23:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-publicado-fix-20261209-1823-b4e2",
-        "reserved_at": "2026-12-09T18:23:00.000Z",
-        "expires_at": "2026-12-09T20:23:00.000Z",
-        "status": "reserved"
-      },
-      "global:codigo-publicado": {
-        "execution_id": "a01-publicado-fix-20261209-1823-b4e2",
-        "reserved_at": "2026-12-09T18:23:00.000Z",
-        "expires_at": "2026-12-09T20:23:00.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -11630,10 +11612,151 @@
             }
           ],
           "pending": [
-            "Verificar execução de push/Pages do commit integrador, código e quiz publicados; reconciliar estado terminal.",
+            "Reconciliar o workflow corretivo de código publicado e os sucessores pertinentes; os outros sete runs do integrador estão aprovados.",
             "Aceite visual/semântico e homologação explícita do usuário continuam pendentes."
           ],
-          "next_action": "Localizar commit integrador (pais aa0c4c3c655e24e00a6093e30993dc35022ef715 e ad1df6b374fc2fe4eac66a3e24866182b7f3418c), consultar todos os runs de push/Pages, corrigir somente falhas recuperáveis e confirmar publicação; manter homologação visual/semântica pendente."
+          "next_action": "Localizar commit integrador (pais aa0c4c3c655e24e00a6093e30993dc35022ef715 e ad1df6b374fc2fe4eac66a3e24866182b7f3418c), consultar todos os runs de push/Pages, corrigir somente falhas recuperáveis e confirmar publicação; manter homologação visual/semântica pendente.",
+          "push_runs": [
+            {
+              "id": 48370512725,
+              "name": "Geradores didáticos",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512598,
+              "name": "Backup e planejamento",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370513630,
+              "name": "Regressão IMA 32–34",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512471,
+              "name": "Questionários",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512457,
+              "name": "Auditoria mobile",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370505862,
+              "name": "GitHub Pages",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512819,
+              "name": "Navegação e leitura mobile",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512473,
+              "name": "Código no site publicado",
+              "status": "completed",
+              "conclusion": "failure",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            }
+          ]
+        },
+        "followup_codigo_publicado_20261209": {
+          "execution_id": "a01-publicado-fix-20261209-1823-b4e2",
+          "status": "implementado_aguardando_validacao",
+          "reference_head": "8452d0fb75883c224b02e593957ad5dc05263e26",
+          "reservation_commit": "e30b58ca6e866e8f7b4569ff57dc4a8a3530bcc5",
+          "files": [
+            "scripts/verificar-codigo-publicado.mjs",
+            "dados/auditoria-aulas.json",
+            "melhorias.md"
+          ],
+          "failure": {
+            "run": 48370512473,
+            "job": 148541171249,
+            "line": 197,
+            "reason": "ReferenceError: window is not defined; asserção Node.js lia window.innerHeight fora de locator.evaluate"
+          },
+          "change": "Retornar viewportHeight real do contexto do navegador em tituloEstado e usar esse valor na mesma asserção; nenhuma asserção removida ou cobertura reduzida. Arquivos públicos não modificados.",
+          "previous_runs": [
+            {
+              "id": 48370512725,
+              "name": "Geradores didáticos",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512598,
+              "name": "Backup e planejamento",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370513630,
+              "name": "Regressão IMA 32–34",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512471,
+              "name": "Questionários",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512457,
+              "name": "Auditoria mobile",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370505862,
+              "name": "GitHub Pages",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512819,
+              "name": "Navegação e leitura mobile",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            },
+            {
+              "id": 48370512473,
+              "name": "Código no site publicado",
+              "status": "completed",
+              "conclusion": "failure",
+              "head_sha": "8452d0fb75883c224b02e593957ad5dc05263e26"
+            }
+          ],
+          "count_before": 1,
+          "count_after": 1,
+          "pending": [
+            "Identificar commit corretivo pelo pai de reserva e runs push/Pages; reconciliar resultados pertinentes e confirmar HTML/CSS/JS publicados byte a byte pelo validador, sem repetir evidência equivalente.",
+            "Homologação visual e semântica não faz parte desta correção e permanece pendente."
+          ],
+          "next_action": "Consultar HEAD e runs do commit corretivo; em falha ler logs e corrigir, em sucesso reconciliar identidade pública e manter Aula 02 bloqueada até aprovação explícita."
         }
       },
       "ima-2026-11-25": {
