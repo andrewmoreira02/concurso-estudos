@@ -40,6 +40,15 @@ for(const l of lessons){
  if(!catalog.includes(marker))errors.push(l.id+': contagem/link do catálogo divergente');
 }
 
+const a01=json('dados/questionarios/questoes-ima-2026-11-24.json');
+const q31=a01.questions.find(q=>q.id==='ima-d24-audit3-rastreio');
+const q31code=q31?.blocks?.find(b=>b.type==='code');
+if(!q31code||q31code.language!=='python'||!['esquerda','direita','meio','vetor_ordenado','valor_procurado'].every(w=>q31code.code.includes(w))||/\\b(?:e|d|m)\\s*=/.test(q31code.code))errors.push('Aula 01: Q31 precisa usar Python explícito e nomes descritivos');
+if(q31?.revision!==2)errors.push('Aula 01: histórico de revisão da Q31 ausente');
+if(a01.questions.length!==36||a01.questions.filter(q=>!q.annulled).length!==35||a01.questions.filter(q=>q.annulled).length!==1)errors.push('Aula 01: contagem deve ser 36 itens, 35 válidos e 1 anulado');
+if(!a01.questions.some(q=>q.id==='ima-d24-audit3-recursao-ramificada'&&q.kind==='autoral'&&q.objectives?.includes('BASE-TI')))errors.push('Aula 01: questão autoral de recursão ramificada sem classificação complementar');
+if(!a01.questions.some(q=>q.id==='ima-d24-audit3-polimorfismo-integrado'&&q.kind==='autoral'&&q.objectives?.includes('TI-LIT-151')))errors.push('Aula 01: questão integradora de polimorfismo ausente');
+
 const complementary=conf.adaptive_study.lessons.filter(l=>l.question_scope==='ima-complementar');
 const optional=conf.calendar.complementary_practice||[];
 const seen=new Set(lessons.flatMap(l=>l.question_ids||[]));

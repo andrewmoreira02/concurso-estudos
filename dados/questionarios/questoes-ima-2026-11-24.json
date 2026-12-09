@@ -752,7 +752,7 @@
       "blocks": [
         {
           "type": "code",
-          "code": "def busca(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        if vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n    return -1\n\nprint(busca([2, 4, 6, 8, 10], 7))",
+          "code": "def busca_binaria(vetor_ordenado, valor_procurado):\n    esquerda = 0\n    direita = len(vetor_ordenado) - 1\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor_ordenado[meio] == valor_procurado:\n            return meio\n        if vetor_ordenado[meio] < valor_procurado:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n    return -1\n\nprint(busca_binaria([2, 4, 6, 8, 10], 7))",
           "language": "python"
         }
       ],
@@ -905,7 +905,10 @@
         "c": "A divisão em duas chamadas não reduz o tamanho para n/2; ela chama n-1 e n-2 e repete subproblemas.",
         "d": "Não há matriz de tamanho n por n; o espaço é dominado pela profundidade da pilha, não pelo total de nós da árvore.",
         "e": "O caso-base numero <= 1 encerra os ramos. A existência de duas chamadas não impede a terminação."
-      }
+      },
+      "objectives": [
+        "BASE-TI"
+      ]
     },
     {
       "id": "ima-d24-audit3-polimorfismo-integrado",
@@ -951,7 +954,10 @@
         "c": "A sobrecarga é resolvida em compilação; apenas a sobrescrita depende do objeto real em execução.",
         "d": "Métodos static são ocultados, não despachados polimorficamente; métodos private não são sobrescritos.",
         "e": "Retorno covariante especializa o tipo devolvido; não altera a lista de parâmetros."
-      }
+      },
+      "objectives": [
+        "TI-LIT-151"
+      ]
     }
   ]
 }
