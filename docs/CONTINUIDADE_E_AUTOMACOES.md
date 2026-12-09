@@ -777,3 +777,11 @@ O estado parcial anterior está superado pela seção final de [CURADORIA_CASAN_
 
 - Sete workflows de `3d3db66d9a1858e0c87054f854761557247d2db3` aprovados: 48168837845, 48168837753, 48168838110, 48168838027, 48168838086, 48168837886, 48168835819. Navegação 48168837886: ambos os jobs e passos efetivos aprovados. Igualdade dos cinco HTMLs e catálogo publicada confirmada; commit documental 3246d1e com deploy 48170326064 aprovado. Aceite técnico editorial 41/48 encerrado; 7 exceções restantes, próxima Aula 42. Sem incremento pedagógico ou aceite visual individual.
 - Disparo autônomo após alteração do modo: 18h53 BRT, uma leitura GitHub informada e SHA do blob confirmado em 3d3db66/f524575; zero reservas, commits ou aceites. Interrupção persiste após primeira consulta, sem erro do conector. Não declarar manutenção autônoma corrigida. [Issue #1](https://github.com/andrewmoreira02/concurso-estudos/issues/1#issuecomment-7532455779).
+
+
+## Regeneração automática de páginas didáticas
+
+- `validar-geradores.yml` executa `node scripts/regerar-materiais.mjs` antes das validações. Em push para `main`, publica por commit automático apenas os HTMLs gerados em `aulas/`; em pull request, exige que o HTML gerado esteja incluído no próprio PR.
+- Os workflows de navegação, auditoria mobile, regressão e questionários regeneram localmente antes de testar, para que nunca validem HTML obsoleto em relação aos JSONs e componentes compartilhados.
+- A verificação pública espera a versão gerada e publicada, comparando os arquivos efetivos do Pages; iniciar uma geração ou um workflow não equivale a aprovação.
+- Alterar um componente compartilhado deve atualizar todas as aulas geradas sem edição manual de HTML. Preservar IDs e estados pessoais locais; nunca publicar progresso individual.

@@ -34,6 +34,35 @@
               ]
             },
             {
+              "type": "diagram",
+              "file": "assets/diagramas/complexidade-linear-log.svg",
+              "alt": "Dois gráficos com o pior caso: a busca linear cresce na mesma proporção do número de elementos, enquanto a busca binária cresce lentamente, acrescentando uma sondagem quando o tamanho do vetor dobra.",
+              "caption": "O crescimento importa mais que o tempo de uma execução isolada.",
+              "explanation": [
+                "A busca linear pode examinar n elementos; a busca binária, em vetor ordenado e com acesso por índice, examina até piso(log₂ n)+1 posições.",
+                "Os painéis usam escalas verticais próprias para tornar comparáveis as tendências, não os valores absolutos entre os dois métodos."
+              ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/busca-binaria-intervalo.svg",
+              "alt": "Vetor ordenado com índices de zero a sete; o alvo 24 está à direita do meio, no índice cinco.",
+              "caption": "A busca binária calcula o meio e descarta metade do intervalo a cada comparação.",
+              "explanation": [
+                "O vetor precisa estar ordenado.",
+                "Neste primeiro passo, o meio é o índice 3 e o valor 15 é menor que 24; os índices 0 a 3 deixam de ser candidatos."
+              ]
+            },
+            {
+              "type": "concept",
+              "title": "Invariante do intervalo",
+              "paragraphs": [
+                "Antes de cada iteração, se o alvo existir no vetor, seu índice permanece dentro do intervalo inclusivo [esquerda, direita]. Essa propriedade é o invariante que torna seguro descartar metade dos candidatos.",
+                "Inicialização: [0, n − 1] contém todos os índices. Manutenção: se vetor[meio] < alvo, o alvo só pode estar à direita e esquerda = meio + 1; se vetor[meio] > alvo, só pode estar à esquerda e direita = meio − 1. Se houver igualdade, a função retorna meio.",
+                "Término: quando esquerda > direita, o intervalo fica vazio. Como o invariante garantia que todo alvo possível permaneceria dentro dele, o alvo não existe no vetor."
+              ]
+            },
+            {
               "type": "example",
               "situation": "Encontrar 24 em um vetor ordenado de oito valores, usando índices iniciados em zero e meio arredondado para baixo.",
               "steps": [
@@ -144,123 +173,413 @@
             },
             {
               "type": "code",
-              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11, 15, 19, 24, 28, 31]\nresultado = busca_binaria(vetor, 24)\nprint(resultado)  # 5",
+              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        if vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n    return -1\n\nvetor = [3, 7, 11, 15, 19, 24, 28, 31]\nresultado_encontrado = busca_binaria(vetor, 24)\nresultado_ausente = busca_binaria([3, 7, 11], 8)\nprint(resultado_encontrado)\nprint(resultado_ausente)",
               "language": "python"
             },
             {
               "type": "demo",
-              "title": "Busca binária: execução demonstrada",
-              "description": "Simulação didática do código exibido; os estados representam a instrução indicada. Não executa um interpretador no navegador.",
+              "title": "Busca binária: sucesso e ausência",
+              "description": "A mesma implementação encontra um elemento e devolve -1 quando ele não existe. Acompanhe variáveis, sondagens didáticas e saída real em painéis separados.",
               "steps": [
                 {
-                  "line": 16,
-                  "title": "Criar vetor",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]",
-                  "explanation": "A entrada está ordenada.",
-                  "tip": "Pré-condição de prova: a busca binária exige dados ordenados. Ordenar tem custo próprio."
-                },
-                {
-                  "line": 17,
-                  "title": "Chamar função",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24",
-                  "explanation": "O argumento indica o valor procurado."
+                  "line": 14,
+                  "title": "Preparar o vetor ordenado e iniciar a busca bem-sucedida",
+                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0\ndireita = 7",
+                  "explanation": "A busca binária exige dados ordenados. O intervalo inicial inclui os índices 0 a 7.",
+                  "tip": "A pré-condição é a ordenação; sem ela, descartar metade do intervalo não é seguro.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "24"
+                        },
+                        {
+                          "label": "esquerda",
+                          "value": "0"
+                        },
+                        {
+                          "label": "direita",
+                          "value": "7"
+                        },
+                        {
+                          "label": "meio",
+                          "value": "ainda não calculado"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas — não são variáveis do código",
+                      "cells": [
+                        {
+                          "label": "Sondagens",
+                          "value": "0"
+                        },
+                        {
+                          "label": "Limite para 8 elementos",
+                          "value": "4"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 2,
-                  "title": "Inicializar esquerda",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0",
-                  "explanation": "Primeiro índice do vetor."
+                  "title": "Manter os limites inclusivos",
+                  "state": "esquerda = 0\ndireita = 7",
+                  "explanation": "Os dois extremos ainda são candidatos. O laço continua enquanto esquerda for menor ou igual a direita.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "esquerda",
+                          "value": "0"
+                        },
+                        {
+                          "label": "direita",
+                          "value": "7"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "line": 3,
-                  "title": "Inicializar direita",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7\nsondagens = 0",
-                  "explanation": "Último índice: tamanho menos um.",
-                  "tip": "Limites inclusivos: o último índice é 7, não 8."
-                },
-                {
-                  "line": 5,
-                  "title": "Testar laço",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7\nsondagens = 0\n0 <= 7 → verdadeiro",
-                  "explanation": "O intervalo ainda contém candidatos."
-                },
-                {
-                  "line": 6,
-                  "title": "Calcular meio",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7\nmeio = 3 | vetor[meio] = 15\nsondagens = 0\n(0 + 7) // 2 = 3",
-                  "explanation": "Divisão inteira calcula a posição central.",
-                  "tip": "A divisão inteira transforma 3,5 em 3."
-                },
-                {
-                  "line": 7,
-                  "title": "Primeira sondagem",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7\nmeio = 3 | vetor[meio] = 15\nsondagens = 1\n15 == 24 → falso",
-                  "explanation": "A posição central não contém o alvo."
-                },
-                {
-                  "line": 9,
-                  "title": "Escolher intervalo",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 0 | direita = 7\nmeio = 3 | vetor[meio] = 15\nsondagens = 1\n15 < 24 → verdadeiro",
-                  "explanation": "O alvo, se existir, fica à direita."
-                },
-                {
-                  "line": 10,
-                  "title": "Atualizar esquerda",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 4 | direita = 7\nmeio = 3 | vetor[meio] = 15\nsondagens = 1\ndescartados: índices 0 a 3",
-                  "explanation": "O novo intervalo inclusivo é [4, 7].",
-                  "tip": "Use meio + 1: o índice central já foi examinado. Mantê-lo pode impedir o término."
+                  "line": 4,
+                  "title": "Verificar se ainda existe intervalo",
+                  "state": "0 <= 7\nO intervalo não está vazio.",
+                  "explanation": "Como esquerda é menor que direita, existe ao menos uma posição candidata.",
+                  "visuals": [
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Verificações do laço",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 5,
-                  "title": "Testar laço novamente",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 4 | direita = 7\nmeio = 3 | vetor[meio] = 15\nsondagens = 1\n4 <= 7 → verdadeiro",
-                  "explanation": "Ainda há candidatos."
-                },
-                {
-                  "line": 6,
-                  "title": "Calcular novo meio",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 4 | direita = 7\nmeio = 5 | vetor[meio] = 24\nsondagens = 1\n(4 + 7) // 2 = 5",
-                  "explanation": "A nova posição central é 5."
-                },
-                {
-                  "line": 7,
-                  "title": "Segunda sondagem",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 4 | direita = 7\nmeio = 5 | vetor[meio] = 24\nsondagens = 2\n24 == 24 → verdadeiro",
-                  "explanation": "O alvo foi encontrado."
+                  "title": "Calcular a posição central",
+                  "state": "meio = (0 + 7) // 2 = 3\nvetor[3] = 15",
+                  "explanation": "A divisão inteira escolhe o índice central do intervalo atual.",
+                  "tip": "O operador // descarta a parte decimal e mantém um índice inteiro.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "esquerda",
+                          "value": "0"
+                        },
+                        {
+                          "label": "direita",
+                          "value": "7"
+                        },
+                        {
+                          "label": "meio",
+                          "value": "3",
+                          "active": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 8,
-                  "title": "Retornar índice",
-                  "state": "vetor = [3, 7, 11, 15, 19, 24, 28, 31]\nalvo = 24\nesquerda = 4 | direita = 7\nmeio = 5 | vetor[meio] = 24\nsondagens = 2\nretorno = 5",
-                  "explanation": "A função termina.",
-                  "tip": "Índice 5 significa sexto elemento."
+                  "title": "Comparar o valor central com o alvo",
+                  "state": "15 < 24\nO alvo só pode estar à direita.",
+                  "explanation": "O vetor está ordenado; por isso, todos os valores até o índice 3 podem ser descartados."
                 },
                 {
-                  "line": 17,
-                  "title": "Guardar retorno",
-                  "state": "resultado = 5",
-                  "explanation": "O retorno é o índice, não o valor procurado."
+                  "line": 9,
+                  "title": "Descartar a metade esquerda",
+                  "state": "esquerda = meio + 1 = 4\ndireita = 7",
+                  "explanation": "O índice 3 já foi comparado. A próxima busca começa no índice 4.",
+                  "tip": "Atualizar para meio + 1 ou meio - 1 garante progresso e evita repetir a mesma posição.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "esquerda",
+                          "value": "4",
+                          "active": true
+                        },
+                        {
+                          "label": "direita",
+                          "value": "7"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Verificar o intervalo restante",
+                  "state": "4 <= 7\nO intervalo continua válido.",
+                  "explanation": "Restam os índices 4, 5, 6 e 7."
+                },
+                {
+                  "line": 5,
+                  "title": "Calcular o novo meio",
+                  "state": "meio = (4 + 7) // 2 = 5\nvetor[5] = 24",
+                  "explanation": "O índice central do intervalo restante contém o alvo.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "esquerda",
+                          "value": "4"
+                        },
+                        {
+                          "label": "direita",
+                          "value": "7"
+                        },
+                        {
+                          "label": "meio",
+                          "value": "5",
+                          "active": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 6,
+                  "title": "Confirmar a igualdade",
+                  "state": "vetor[5] == alvo\n24 == 24 → verdadeiro",
+                  "explanation": "A busca encontrou o valor e pode devolver o índice 5."
+                },
+                {
+                  "line": 7,
+                  "title": "Retornar o índice encontrado",
+                  "state": "resultado_encontrado = 5",
+                  "explanation": "O retorno é a posição do elemento, não o próprio valor.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real — primeira chamada",
+                      "cells": [
+                        {
+                          "label": "resultado_encontrado",
+                          "value": "5"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 16,
+                  "title": "Iniciar uma segunda busca com alvo ausente",
+                  "state": "vetor = [3, 7, 11]\nalvo = 8\nesquerda = 0\ndireita = 2",
+                  "explanation": "A mesma função recebe outro vetor ordenado. Desta vez, o alvo não está presente.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "esquerda",
+                          "value": "0"
+                        },
+                        {
+                          "label": "direita",
+                          "value": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens desta chamada",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 5,
+                  "title": "Calcular o meio do novo intervalo",
+                  "state": "meio = (0 + 2) // 2 = 1\nvetor[1] = 7",
+                  "explanation": "O valor central é menor que 8.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "alvo",
+                          "value": "8"
+                        },
+                        {
+                          "label": "esquerda",
+                          "value": "0"
+                        },
+                        {
+                          "label": "direita",
+                          "value": "2"
+                        },
+                        {
+                          "label": "meio",
+                          "value": "1",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 9,
+                  "title": "Avançar a esquerda",
+                  "state": "7 < 8\nesquerda = 1 + 1 = 2",
+                  "explanation": "Os índices 0 e 1 não podem conter o alvo."
+                },
+                {
+                  "line": 5,
+                  "title": "Examinar a última posição candidata",
+                  "state": "meio = (2 + 2) // 2 = 2\nvetor[2] = 11",
+                  "explanation": "O último candidato é maior que o alvo."
+                },
+                {
+                  "line": 11,
+                  "title": "Recuar a direita",
+                  "state": "11 > 8\ndireita = 2 - 1 = 1",
+                  "explanation": "O índice 2 também é descartado. Agora esquerda vale 2 e direita vale 1.",
+                  "visuals": [
+                    {
+                      "kind": "variables",
+                      "title": "Variáveis do programa",
+                      "cells": [
+                        {
+                          "label": "esquerda",
+                          "value": "2"
+                        },
+                        {
+                          "label": "direita",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Sondagens desta chamada",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Detectar que o intervalo ficou vazio",
+                  "state": "esquerda = 2\ndireita = 1\n2 <= 1 → falso",
+                  "explanation": "Não restam posições candidatas. A função encerra sem encontrar o alvo.",
+                  "tip": "O retorno -1 é um marcador de ausência; não é um índice válido do vetor."
+                },
+                {
+                  "line": 12,
+                  "title": "Retornar o marcador de ausência",
+                  "state": "resultado_ausente = -1",
+                  "explanation": "A segunda chamada devolve -1 porque o valor 8 não existe no vetor.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real — segunda chamada",
+                      "cells": [
+                        {
+                          "label": "resultado_ausente",
+                          "value": "-1"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "line": 18,
-                  "title": "Imprimir saída",
-                  "state": "resultado = 5\nsaída: 5\nbusca binária: 2 sondagens\nbusca linear: 6 sondagens",
-                  "explanation": "A busca linear examinaria seis posições.",
-                  "tip": "Duas sondagens neste exemplo; o pior caso com oito elementos chega a quatro."
+                  "title": "Exibir as duas saídas reais",
+                  "state": "print(resultado_encontrado)\nprint(resultado_ausente)",
+                  "explanation": "O programa imprime 5 e -1, em linhas separadas. As contagens de sondagens são métricas didáticas, não fazem parte da saída do programa.",
+                  "tip": "Para n elementos, a busca binária realiza O(log n) sondagens no pior caso.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "primeira linha",
+                          "value": "5"
+                        },
+                        {
+                          "label": "segunda linha",
+                          "value": "-1"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas — separadas da saída",
+                      "cells": [
+                        {
+                          "label": "Sondagens na busca bem-sucedida",
+                          "value": "2"
+                        },
+                        {
+                          "label": "Sondagens na busca sem alvo",
+                          "value": "2"
+                        },
+                        {
+                          "label": "Pior caso para 8 elementos",
+                          "value": "até 4"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
-            },
-            {
-              "type": "example",
-              "situation": "Busca binária: justificar a correção, não apenas memorizar a complexidade.",
-              "steps": [
-                "Invariante: se o alvo está no vetor e ainda não foi encontrado, alguma ocorrência permanece no intervalo inclusivo [esquerda, direita].",
-                "Se vetor[meio] < alvo, a ordenação garante que nenhum índice até meio contém o alvo; atualizar esquerda = meio + 1 preserva o invariante.",
-                "Se vetor[meio] > alvo, nenhum índice a partir de meio contém o alvo; atualizar direita = meio - 1 preserva o invariante.",
-                "A cada passo sem sucesso, o intervalo diminui. Quando esquerda > direita, não há candidato restante; retornar -1 é correto."
-              ],
-              "conclusion": "A ordenação sustenta a correção; a redução geométrica sustenta Θ(log n) no pior caso. Com duplicatas, o código encontra uma ocorrência, não necessariamente a primeira."
             },
             {
               "type": "code",
@@ -393,133 +712,6 @@
                 }
               ],
               "integrate_code": true
-            },
-            {
-              "type": "code",
-              "code": "def busca_binaria(vetor, alvo):\n    esquerda = 0\n    direita = len(vetor) - 1\n\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor[meio] == alvo:\n            return meio\n        elif vetor[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n\n    return -1\n\nvetor = [3, 7, 11]\nresultado = busca_binaria(vetor, 8)\nprint(resultado)  # -1",
-              "language": "python"
-            },
-            {
-              "type": "demo",
-              "title": "Busca binária: alvo ausente",
-              "description": "Simulação didática do programa exibido, com entradas fixas. A linha e os estados representam a execução indicada; não é um interpretador no navegador.",
-              "steps": [
-                {
-                  "line": 16,
-                  "title": "Criar vetor",
-                  "state": "vetor = [3, 7, 11]",
-                  "explanation": "A entrada está ordenada.",
-                  "tip": "Mesmo ordenado, o vetor pode não conter o alvo."
-                },
-                {
-                  "line": 17,
-                  "title": "Chamar função",
-                  "state": "alvo = 8",
-                  "explanation": "Procuraremos um valor ausente."
-                },
-                {
-                  "line": 2,
-                  "title": "Inicializar esquerda",
-                  "state": "esquerda = 0",
-                  "explanation": "Primeiro índice."
-                },
-                {
-                  "line": 3,
-                  "title": "Inicializar direita",
-                  "state": "esquerda = 0 | direita = 2\nsondagens = 0",
-                  "explanation": "Último índice."
-                },
-                {
-                  "line": 5,
-                  "title": "Testar intervalo",
-                  "state": "alvo = 8\nesquerda = 0 | direita = 2\n0 <= 2 → verdadeiro",
-                  "explanation": "Ainda há candidatos."
-                },
-                {
-                  "line": 6,
-                  "title": "Calcular posição central",
-                  "state": "alvo = 8\nesquerda = 0 | direita = 2\nmeio = 1 | vetor[meio] = 7",
-                  "explanation": "A divisão inteira seleciona o meio.",
-                  "tip": "O meio é um índice; 7 é o elemento nessa posição."
-                },
-                {
-                  "line": 7,
-                  "title": "Testar igualdade",
-                  "state": "alvo = 8\nesquerda = 0 | direita = 2\n7 == 8 → falso\nsondagens = 1",
-                  "explanation": "A posição central não contém o alvo."
-                },
-                {
-                  "line": 9,
-                  "title": "Escolher direção",
-                  "state": "7 < 8 → verdadeiro",
-                  "explanation": "A ordenação permite descartar metade do intervalo."
-                },
-                {
-                  "line": 10,
-                  "title": "Atualizar esquerda",
-                  "state": "esquerda = 2 | direita = 2",
-                  "explanation": "Exclui a posição central e as anteriores."
-                },
-                {
-                  "line": 5,
-                  "title": "Testar intervalo",
-                  "state": "alvo = 8\nesquerda = 2 | direita = 2\n2 <= 2 → verdadeiro",
-                  "explanation": "Ainda há candidatos.",
-                  "tip": "Com limites iguais ainda existe um candidato. Usar < em vez de <= perderia essa posição."
-                },
-                {
-                  "line": 6,
-                  "title": "Calcular posição central",
-                  "state": "alvo = 8\nesquerda = 2 | direita = 2\nmeio = 2 | vetor[meio] = 11",
-                  "explanation": "A divisão inteira seleciona o meio."
-                },
-                {
-                  "line": 7,
-                  "title": "Testar igualdade",
-                  "state": "alvo = 8\nesquerda = 2 | direita = 2\n11 == 8 → falso\nsondagens = 2",
-                  "explanation": "A posição central não contém o alvo."
-                },
-                {
-                  "line": 9,
-                  "title": "Escolher direção",
-                  "state": "11 < 8 → falso",
-                  "explanation": "A ordenação permite descartar metade do intervalo."
-                },
-                {
-                  "line": 12,
-                  "title": "Atualizar direita",
-                  "state": "esquerda = 2 | direita = 1",
-                  "explanation": "Exclui a posição central e as posteriores.",
-                  "tip": "Subtrair um evita examinar novamente a posição central."
-                },
-                {
-                  "line": 5,
-                  "title": "Testar intervalo vazio",
-                  "state": "esquerda = 2 | direita = 1\n2 <= 1 → falso",
-                  "explanation": "Não restam candidatos.",
-                  "tip": "Esquerda maior que direita: intervalo vazio, não acesse o vetor."
-                },
-                {
-                  "line": 14,
-                  "title": "Retornar ausência",
-                  "state": "retorno = -1",
-                  "explanation": "Sai do laço sem encontrar o alvo."
-                },
-                {
-                  "line": 17,
-                  "title": "Guardar retorno",
-                  "state": "resultado = -1",
-                  "explanation": "A função retornou o indicador de ausência."
-                },
-                {
-                  "line": 18,
-                  "title": "Imprimir resultado",
-                  "state": "saída: -1\nsondagens = 2",
-                  "explanation": "O alvo não existe no vetor.",
-                  "tip": "A ausência também pode ser detectada em tempo logarítmico."
-                }
-              ],
-              "integrate_code": true
             }
           ],
           "legacy_source": {
@@ -566,19 +758,31 @@
                 {
                   "term": "Árvore balanceada de busca",
                   "text": "Busca, inserção e remoção por chave em O(log n) em implementações usuais; suporta ordem e intervalos."
+                },
+                {
+                  "term": "Fila de prioridade",
+                  "text": "Remove primeiro o elemento de maior prioridade, não necessariamente o mais antigo. Um heap binário permite consultar o topo em O(1) e inserir/remover em O(log n)."
                 }
               ]
             },
             {
-              "type": "example",
-              "situation": "Escolher estruturas para uma central de atendimento.",
-              "steps": [
-                "Chamados recebidos na ordem A, B, C: uma fila FIFO atende A primeiro.",
-                "Histórico de desfazer uma edição: uma pilha LIFO reverte primeiro a alteração C, mais recente.",
-                "Conjunto de IDs visitados evita processar o mesmo chamado duas vezes.",
-                "Mapa {42: \"aberta\", 57: \"fechada\"} localiza o estado pela chave 42 sem percorrer uma lista inteira, em média se a implementação usar hash adequado."
-              ],
-              "conclusion": "Fila ordena atendimento; pilha desfaz ações; conjunto controla unicidade; mapa recupera valores por chave. O custo depende da implementação."
+              "type": "diagram",
+              "file": "assets/diagramas/lista-encadeada-simples.svg",
+              "caption": "Lista encadeada simples",
+              "alt": "A referência início aponta ao nó A, cujo próximo aponta a B, depois C e null.",
+              "explanation": [
+                "Cada nó guarda um valor e uma referência para o próximo nó. Para encontrar C, siga A → B → C; não há acesso direto por índice. A referência null marca o fim."
+              ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/pilha-fila-lifo-fifo.svg",
+              "alt": "Comparação visual: a pilha remove C, o último inserido; a fila remove A, o primeiro inserido.",
+              "caption": "Pilha aplica LIFO; fila aplica FIFO. A posição de remoção é diferente.",
+              "explanation": [
+                "Pilha: inserir e remover pelo topo.",
+                "Fila: inserir no fim e remover pela frente."
+              ]
             },
             {
               "type": "code",
@@ -1527,6 +1731,34 @@
                       "title": "Fila · frente → fim",
                       "cells": [],
                       "empty": "Fila vazia"
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real das remoções",
+                      "cells": [
+                        {
+                          "label": "Pilha · pop()",
+                          "value": "C"
+                        },
+                        {
+                          "label": "Fila · retirar()",
+                          "value": "A"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métrica didática",
+                      "cells": [
+                        {
+                          "label": "Fila circular",
+                          "value": "remove sem deslocar os demais elementos"
+                        },
+                        {
+                          "label": "Regra",
+                          "value": "LIFO ≠ FIFO"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1536,7 +1768,7 @@
             {
               "type": "text",
               "paragraphs": [
-                "Como ler: elementos A, B e C chegam nessa ordem. Na pilha, o topo é C, então C sai primeiro (LIFO). Na fila, A está na frente e sai primeiro (FIFO). O desenho não significa que uma fila precisa ser implementada como um vetor."
+                "Pilha e fila são abstrações: podem usar vetores ou nós encadeados."
               ]
             },
             {
@@ -1631,6 +1863,11 @@
                   "Árvore balanceada · buscar/inserir/remover",
                   "O(log n)",
                   "Busca por intervalo: O(log n + k)."
+                ],
+                [
+                  "Fila de prioridade (heap binário)",
+                  "Consultar topo: O(1); inserir/remover: O(log n)",
+                  "A ordem é por prioridade, não FIFO; inserir/remover percorre a altura do heap."
                 ]
               ]
             },
@@ -1729,7 +1966,8 @@
                       ]
                     }
                   ],
-                  "title": "Estado inicial"
+                  "title": "Estado inicial",
+                  "tip": "Quando início e fim coincidem, consulte quantidade: zero significa vazia; capacidade significa cheia."
                 },
                 {
                   "line": 17,
@@ -1799,7 +2037,8 @@
                       ]
                     }
                   ],
-                  "title": "Inserir A, B e C"
+                  "title": "Inserir A, B e C",
+                  "tip": "A fila circular não desloca os valores: cada inserção grava apenas na posição indicada por fim."
                 },
                 {
                   "line": 18,
@@ -2080,7 +2319,8 @@
                       ]
                     }
                   ],
-                  "title": "Remover C"
+                  "title": "Remover C",
+                  "tip": "A ordem lógica começa em início; a posição física no vetor não determina sozinha quem será removido."
                 },
                 {
                   "line": 24,
@@ -3284,17 +3524,6 @@
               ]
             },
             {
-              "type": "example",
-              "situation": "Somar os inteiros de 1 até 3 por chamadas recursivas.",
-              "steps": [
-                "somaAte(3) retorna 3 + somaAte(2).",
-                "somaAte(2) retorna 2 + somaAte(1).",
-                "somaAte(1) retorna 1 + somaAte(0).",
-                "somaAte(0) é 0. Resultado: 3+2+1+0 = 6."
-              ],
-              "conclusion": "Para n grande, considere uma solução iterativa ou a fórmula aritmética, observadas as condições do domínio."
-            },
-            {
               "type": "tip",
               "text": "Recursão saudável = caso-base + problema menor + progresso garantido para o caso-base."
             },
@@ -3303,27 +3532,10 @@
               "text": "Esquecer um caso-base alcançável ou não progredir até ele pode impedir o término lógico; em ambientes com pilha limitada, a execução costuma falhar por estouro de pilha."
             },
             {
-              "type": "example",
-              "situation": "Calcular fatorial de 4.",
-              "steps": [
-                "f(0)=1.",
-                "f(4)=4×f(3); f(3)=3×f(2); f(2)=2×f(1); f(1)=1×f(0).",
-                "Na volta: 1, 1, 2, 6, 24."
-              ],
-              "conclusion": "O resultado é 24; cada chamada ocupa espaço na pilha."
-            },
-            {
               "type": "concept",
               "title": "Aprofundamento para a prova",
               "paragraphs": [
                 "A recursão linear que reduz n em uma unidade faz n+1 chamadas incluindo o caso-base n=0; sua pilha costuma crescer O(n). Uma implementação iterativa equivalente pode usar O(1) espaço auxiliar. Não suponha otimização de cauda."
-              ]
-            },
-            {
-              "type": "concept",
-              "title": "Recursão e domínio",
-              "paragraphs": [
-                "Para somar de 1 a n, restrinja n a inteiro não negativo. A função recursiva faz n+1 chamadas; uma solução iterativa com acumulador usa espaço auxiliar O(1). Ambas percorrem n valores; a fórmula n(n+1)/2 evita percorrê-los sob aritmética de custo constante."
               ]
             },
             {
@@ -3554,7 +3766,37 @@
                   "title": "Imprimir",
                   "state": "saída: 10",
                   "explanation": "O valor retornado é impresso.",
-                  "tip": "Tempo O(n), espaço auxiliar O(1) para esta versão."
+                  "tip": "Tempo O(n), espaço auxiliar O(1) para esta versão.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "print(resultado)",
+                          "value": "10"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Iterações",
+                          "value": "4"
+                        },
+                        {
+                          "label": "Tempo",
+                          "value": "Θ(n)"
+                        },
+                        {
+                          "label": "Espaço auxiliar",
+                          "value": "Θ(1)"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -4202,6 +4444,38 @@
                       "title": "Pilha de chamadas — topo primeiro",
                       "cells": [],
                       "empty": "Nenhum quadro ativo."
+                    },
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "print(resultado)",
+                          "value": "10"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Chamadas",
+                          "value": "5"
+                        },
+                        {
+                          "label": "Profundidade máxima",
+                          "value": "5"
+                        },
+                        {
+                          "label": "Tempo",
+                          "value": "Θ(n)"
+                        },
+                        {
+                          "label": "Pilha auxiliar",
+                          "value": "Θ(n)"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -4210,19 +4484,396 @@
             },
             {
               "type": "concept",
-              "title": "Execução da recursão",
+              "title": "Término, pilha e custo da recursão",
               "paragraphs": [
                 {
-                  "term": "Descida",
-                  "text": "As chamadas f(4), f(3), f(2), f(1) e f(0) empilham cinco quadros."
+                  "term": "Caso-base",
+                  "text": "É a condição que encerra as chamadas. Cada chamada recursiva precisa aproximar a entrada desse caso."
                 },
                 {
-                  "term": "Retorno",
-                  "text": "O caso-base retorna zero; os quadros retornam 1, 3, 6 e 10."
+                  "term": "Recursão linear",
+                  "text": "Cada chamada cria uma chamada seguinte. Para n níveis, o tempo é Θ(n) e a pilha auxiliar é Θ(n)."
                 },
                 {
-                  "term": "Limite",
-                  "text": "Sob aritmética de custo constante, tempo Θ(n) e espaço auxiliar Θ(n). A versão iterativa com acumulador custa Θ(n) de tempo e Θ(1) de espaço."
+                  "term": "Recursão ramificada",
+                  "text": "Cada chamada cria duas ou mais chamadas. Na versão ingênua de Fibonacci, subproblemas se repetem: o tempo é Θ(φⁿ) (portanto O(2ⁿ)) e a profundidade máxima da pilha é O(n)."
+                },
+                {
+                  "term": "Versão iterativa",
+                  "text": "Pode manter o mesmo tempo Θ(n) com espaço auxiliar Θ(1), quando o problema permite acumular o resultado sem guardar chamadas pendentes."
+                }
+              ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/recursao-fibonacci-ramificada.svg",
+              "alt": "Árvore de chamadas de fibonacci(4), com duas ocorrências de fibonacci(2) destacadas para mostrar recomputação.",
+              "caption": "A recursão ramificada repete subproblemas: fibonacci(2) é calculada em dois ramos.",
+              "explanation": [
+                "Cada nó não-base cria duas chamadas.",
+                "A pilha cresce pela profundidade, enquanto o número total de chamadas cresce exponencialmente."
+              ]
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "code": "def fibonacci(numero):\n    if numero <= 1:\n        return numero\n    return fibonacci(numero - 1) + fibonacci(numero - 2)\n\nresultado = fibonacci(4)\nprint(resultado)"
+            },
+            {
+              "type": "demo",
+              "title": "Fibonacci: recursão ramificada e chamadas repetidas",
+              "description": "Acompanhe a pilha, os cálculos pendentes, os retornos e a repetição de fibonacci(2). A demonstração começa pausada.",
+              "integrate_code": true,
+              "steps": [
+                {
+                  "line": 6,
+                  "title": "Iniciar fibonacci(4)",
+                  "state": "fibonacci(4)\nA chamada aguarda fibonacci(3) + fibonacci(2).",
+                  "explanation": "A função ainda não conhece o resultado; precisa concluir os dois ramos.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda f(3) + f(2)",
+                          "active": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Chamadas iniciadas",
+                          "value": "1"
+                        },
+                        {
+                          "label": "Profundidade atual",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ],
+                  "tip": "Desenhe a árvore: cada chamada que não é caso-base abre dois ramos e aguarda os dois retornos."
+                },
+                {
+                  "line": 2,
+                  "title": "Verificar o caso-base de 4",
+                  "state": "4 <= 1 → falso",
+                  "explanation": "A chamada não termina aqui; executa as duas chamadas recursivas.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Chamadas pendentes",
+                      "cells": [
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "f(3) + f(2)",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Abrir o ramo fibonacci(3)",
+                  "state": "fibonacci(4) aguarda\nfibonacci(3) inicia e aguarda f(2) + f(1).",
+                  "explanation": "A primeira chamada filha também precisa resolver dois ramos.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "fibonacci(3)",
+                          "value": "aguarda f(2) + f(1)",
+                          "active": true
+                        },
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda f(3) + f(2)"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Chamadas iniciadas",
+                          "value": "2"
+                        },
+                        {
+                          "label": "Profundidade atual",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ],
+                  "tip": "A chamada fibonacci(3) permanece pendente enquanto resolve fibonacci(2) e fibonacci(1)."
+                },
+                {
+                  "line": 4,
+                  "title": "Abrir fibonacci(2)",
+                  "state": "fibonacci(3) aguarda\nfibonacci(2) inicia e aguarda f(1) + f(0).",
+                  "explanation": "A pilha cresce enquanto as chamadas descem até o caso-base.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "fibonacci(2)",
+                          "value": "aguarda f(1) + f(0)",
+                          "active": true
+                        },
+                        {
+                          "label": "fibonacci(3)",
+                          "value": "aguarda f(2) + f(1)"
+                        },
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda f(3) + f(2)"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Chamadas iniciadas",
+                          "value": "3"
+                        },
+                        {
+                          "label": "Profundidade atual",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 2,
+                  "title": "Chegar ao caso-base fibonacci(1)",
+                  "state": "1 <= 1 → verdadeiro\nretorna 1",
+                  "explanation": "O caso-base devolve um valor sem abrir novas chamadas.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — topo primeiro",
+                      "cells": [
+                        {
+                          "label": "fibonacci(1)",
+                          "value": "retorna 1",
+                          "active": true
+                        },
+                        {
+                          "label": "fibonacci(2)",
+                          "value": "aguarda f(0)"
+                        },
+                        {
+                          "label": "fibonacci(3)",
+                          "value": "aguarda f(1)"
+                        },
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda f(2)"
+                        }
+                      ]
+                    }
+                  ],
+                  "tip": "Um caso-base encerra aquele ramo imediatamente; ele não cria novas chamadas."
+                },
+                {
+                  "line": 2,
+                  "title": "Chegar ao caso-base fibonacci(0)",
+                  "state": "0 <= 1 → verdadeiro\nretorna 0",
+                  "explanation": "O segundo ramo de fibonacci(2) termina imediatamente.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Retorno da chamada",
+                      "cells": [
+                        {
+                          "label": "fibonacci(0)",
+                          "value": "retorna 0",
+                          "active": true
+                        },
+                        {
+                          "label": "fibonacci(2)",
+                          "value": "1 + 0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Retornar fibonacci(2) = 1",
+                  "state": "fibonacci(2) = 1 + 0 = 1",
+                  "explanation": "Os dois resultados filhos são somados e devolvidos ao chamador.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas",
+                      "cells": [
+                        {
+                          "label": "fibonacci(3)",
+                          "value": "aguarda f(1)",
+                          "active": true
+                        },
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda f(2)"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Resolver o outro ramo de fibonacci(3)",
+                  "state": "fibonacci(1) retorna 1\nfibonacci(3) = 1 + 1 = 2",
+                  "explanation": "O segundo ramo de fibonacci(3) também chega ao caso-base.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Retorno ao chamador",
+                      "cells": [
+                        {
+                          "label": "fibonacci(3)",
+                          "value": "retorna 2",
+                          "active": true
+                        },
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda f(2)"
+                        }
+                      ]
+                    }
+                  ],
+                  "tip": "O mesmo subproblema fibonacci(1) aparece em ramos diferentes: a repetição aumenta o trabalho."
+                },
+                {
+                  "line": 4,
+                  "title": "Retornar fibonacci(3) = 2",
+                  "state": "fibonacci(3) = 2\nfibonacci(4) ainda aguarda seu segundo ramo.",
+                  "explanation": "A primeira metade da árvore foi concluída; o ramo direito de fibonacci(4) ainda será executado.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas",
+                      "cells": [
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda o segundo f(2)",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Recalcular fibonacci(2) no segundo ramo",
+                  "state": "fibonacci(4) chama fibonacci(2) novamente\nfibonacci(1) retorna 1; fibonacci(0) retorna 0.",
+                  "explanation": "O mesmo subproblema fibonacci(2) aparece em dois ramos e é calculado novamente.",
+                  "tip": "Memorização (memoization) ou programação dinâmica evita recalcular resultados já conhecidos.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas — segundo ramo",
+                      "cells": [
+                        {
+                          "label": "fibonacci(2)",
+                          "value": "recalculado",
+                          "active": true
+                        },
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "aguarda retorno"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas",
+                      "cells": [
+                        {
+                          "label": "Chamadas totais ao final",
+                          "value": "9"
+                        },
+                        {
+                          "label": "Subproblema repetido",
+                          "value": "fibonacci(2)"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "title": "Concluir fibonacci(4)",
+                  "state": "fibonacci(4) = 2 + 1 = 3",
+                  "explanation": "O resultado dos dois ramos é somado e retornado à chamada inicial.",
+                  "visuals": [
+                    {
+                      "kind": "frames",
+                      "title": "Pilha de chamadas",
+                      "cells": [
+                        {
+                          "label": "fibonacci(4)",
+                          "value": "retorna 3",
+                          "active": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "metrics",
+                      "title": "Métricas didáticas — não são saída do programa",
+                      "cells": [
+                        {
+                          "label": "Chamadas realizadas",
+                          "value": "9"
+                        },
+                        {
+                          "label": "Profundidade máxima",
+                          "value": "4"
+                        },
+                        {
+                          "label": "Tempo",
+                          "value": "exponencial"
+                        },
+                        {
+                          "label": "Pilha auxiliar",
+                          "value": "O(n)"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 7,
+                  "title": "Exibir a saída real",
+                  "state": "print(resultado)\n3",
+                  "explanation": "A saída real do programa é 3. As contagens e a profundidade são métricas de análise, não linhas impressas.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "print(resultado)",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -4278,6 +4929,15 @@
                   "term": "Preferência por composição",
                   "text": "Compor colaboradores pode reduzir acoplamento; herança é adequada quando existe uma especialização consistente."
                 }
+              ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/oo-classe-objeto-referencia.svg",
+              "caption": "Classe, referência e instância",
+              "alt": "Pedido define o tipo. A variável pedido, de tipo Pedido, referencia uma instância PedidoEspecial que contém uma referência a Item.",
+              "explanation": [
+                "A variável não é uma cópia do objeto. O tipo declarado é Pedido; o objeto real é PedidoEspecial, e o campo item aponta para outra instância."
               ]
             },
             {
@@ -4416,6 +5076,10 @@
                   "text": "Restringe o acesso direto ao membro; o método adicionar controla as alterações da quantidade."
                 },
                 {
+                  "term": "Outros acessos em Java",
+                  "text": "public permite acesso de outros tipos quando o tipo é acessível; protected permite acesso no pacote e, com restrições, em subclasses de outros pacotes. Sem modificador, o acesso é restrito ao mesmo pacote. O método adicionar usa acesso de pacote."
+                },
+                {
                   "term": "final",
                   "text": "No campo item, impede reatribuição da referência após inicialização; não torna o objeto Item imutável."
                 },
@@ -4434,8 +5098,14 @@
               ]
             },
             {
+              "type": "text",
+              "paragraphs": [
+                "O desconto é limitado pelo valor do pedido: Math.max(0, total base − 2) preserva a invariante de total não negativo. Um pedido vazio tem total zero."
+              ]
+            },
+            {
               "type": "code",
-              "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() { return super.total() - 2; }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}",
+              "code": "class Demonstracao {\n    static class Pedido {\n        private final Item item = new Item();\n        private int quantidade = 0;\n        void adicionar(int valor) {\n            if (valor > 0) quantidade += valor;\n        }\n        int total() { return quantidade * item.preco; }\n    }\n    static class Item { int preco = 10; }\n    static class PedidoEspecial extends Pedido {\n        int total() {\n            return Math.max(0, super.total() - 2);\n        }\n    }\n    public static void main(String[] argumentos) {\n        Pedido pedido = new PedidoEspecial();\n        pedido.adicionar(3);\n        pedido.adicionar(-1);\n        System.out.println(pedido.total());\n    }\n}",
               "language": "java"
             },
             {
@@ -4444,7 +5114,7 @@
               "description": "Simulação didática de instruções relevantes do programa completo; a execução real é validada em teste automatizado.",
               "steps": [
                 {
-                  "line": 15,
+                  "line": 17,
                   "title": "Iniciar construção do objeto",
                   "state": "PedidoEspecial: construção iniciada\npedido: referência ainda não atribuída",
                   "explanation": "A expressão new inicia a construção do subtipo e a inicialização da parte herdada de Pedido.",
@@ -4520,7 +5190,7 @@
                   ]
                 },
                 {
-                  "line": 15,
+                  "line": 17,
                   "title": "Atribuir referência construída",
                   "state": "pedido: tipo declarado Pedido\ntipo real: PedidoEspecial\nquantidade = 0",
                   "explanation": "Com a construção concluída, a variável recebe a referência ao subtipo.",
@@ -4550,7 +5220,7 @@
                   ]
                 },
                 {
-                  "line": 16,
+                  "line": 18,
                   "title": "Chamar adição",
                   "state": "pedido.adicionar(3)\nquantidade = 0",
                   "explanation": "O consumidor solicita a operação sem acessar diretamente o campo privado.",
@@ -4638,7 +5308,7 @@
                   ]
                 },
                 {
-                  "line": 17,
+                  "line": 19,
                   "title": "Chamar com valor inválido",
                   "state": "pedido.adicionar(-1)\nquantidade = 3",
                   "explanation": "Uma nova chamada fornece um argumento que deve ser validado.",
@@ -4726,7 +5396,7 @@
                   ]
                 },
                 {
-                  "line": 18,
+                  "line": 20,
                   "title": "Invocar total",
                   "state": "tipo real: PedidoEspecial",
                   "explanation": "O método sobrescrito é selecionado dinamicamente.",
@@ -4756,7 +5426,7 @@
                   ]
                 },
                 {
-                  "line": 12,
+                  "line": 13,
                   "title": "Chamar implementação da superclasse",
                   "state": "super.total()",
                   "explanation": "A expressão invoca a implementação de Pedido sobre o mesmo objeto, antes de subtrair dois.",
@@ -4814,10 +5484,10 @@
                   ]
                 },
                 {
-                  "line": 12,
+                  "line": 13,
                   "title": "Aplicar desconto",
                   "state": "retorno = 28",
-                  "explanation": "O contrato exemplificado permite desconto no total.",
+                  "explanation": "Math.max devolve o maior entre zero e o total base menos dois. Assim, um pedido vazio custa zero, nunca −2.",
                   "visuals": [
                     {
                       "kind": "references",
@@ -4840,10 +5510,11 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "Com quantidade 3, max(0, 30 − 2) = 28. Com quantidade 0, max(0, 0 − 2) = 0."
                 },
                 {
-                  "line": 18,
+                  "line": 20,
                   "title": "Imprimir",
                   "state": "saída: 28",
                   "explanation": "Estado final: quantidade 3; valor inválido ignorado.",
@@ -4908,18 +5579,62 @@
                 {
                   "term": "Tipo dinâmico",
                   "text": "Determina a implementação de instância sobrescrita que será executada."
+                },
+                {
+                  "term": "Retorno covariante",
+                  "text": "Ao sobrescrever um método, a subclasse pode devolver um tipo mais específico, desde que seja subtipo do retorno declarado na classe-base. Os parâmetros permanecem compatíveis."
                 }
               ]
             },
             {
-              "type": "example",
-              "situation": "Considere Animal animal = new Cao(); em Java, com Cao sobrescrevendo o método falar() de Animal.",
-              "steps": [
-                "A variável animal tem tipo estático Animal, que declara falar().",
-                "O objeto real é Cao. A chamada animal.falar() executa a implementação sobrescrita em Cao, imprimindo au.",
-                "Isso é sobrescrita com polimorfismo por despacho dinâmico; não é sobrecarga."
+              "type": "diagram",
+              "file": "assets/diagramas/java-compilacao-execucao.svg",
+              "caption": "Sobrecarga em compilação × sobrescrita em execução",
+              "alt": "Na chamada identificarTipo(conteudo), o tipo estático Object seleciona a sobrecarga Object. Na chamada animal.falar(), Animal é o tipo declarado, mas Cao é a instância e sua implementação retorna au.",
+              "explanation": [
+                "O compilador resolve a assinatura usando o tipo Object, mesmo com conteúdo String. Na segunda chamada, a assinatura é reconhecida pelo tipo Animal e a implementação de Cao é escolhida em execução."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Polimorfismo em Java: como a chamada é resolvida",
+              "headers": [
+                "Regra",
+                "Resolução",
+                "Armadilha"
               ],
-              "conclusion": "A sobrecarga escolheria entre assinaturas como calcular(int) e calcular(int,int); a sobrescrita seleciona a implementação de instância do objeto real."
+              "rows": [
+                [
+                  "Sobrecarga (overload)",
+                  "Mesmo nome e parâmetros diferentes; escolha em compilação, considerando tipos estáticos.",
+                  "O tipo dinâmico do objeto não escolhe a sobrecarga."
+                ],
+                [
+                  "Sobrescrita (override)",
+                  "Mesma assinatura redefinida na subclasse; implementação escolhida em execução pelo objeto real.",
+                  "A referência pode ser Animal e o objeto ser Cao."
+                ],
+                [
+                  "Método static",
+                  "Associado à classe; pode ser ocultado, não sobrescrito por despacho dinâmico.",
+                  "Não confundir ocultação com override."
+                ],
+                [
+                  "Método private",
+                  "Não é herdado como método sobrescrevível.",
+                  "Uma declaração de mesmo nome na subclasse não sobrescreve o método privado."
+                ],
+                [
+                  "Método final",
+                  "Não pode ser sobrescrito na subclasse.",
+                  "A implementação não pode ser substituída."
+                ],
+                [
+                  "Retorno covariante",
+                  "A sobrescrita pode retornar um subtipo do retorno original, sem alterar os parâmetros.",
+                  "Não é sobrecarga: não depende de mudar a lista de parâmetros."
+                ]
+              ]
             },
             {
               "type": "tip",
@@ -4930,100 +5645,149 @@
               "text": "Mudar apenas tipo de retorno não caracteriza uma sobrecarga válida em Java; o conjunto de parâmetros deve distinguir as assinaturas."
             },
             {
-              "type": "concept",
-              "title": "Aprofundamento para a prova",
-              "paragraphs": [
-                "Em Java, com métodos identificarTipo(Object) e identificarTipo(String), uma variável Object conteudo = \"texto\" seleciona identificarTipo(Object) por sobrecarga. Se o método escolhido estiver sobrescrito no tipo concreto do receptor, a implementação é determinada em execução."
-              ]
-            },
-            {
-              "type": "concept",
-              "title": "Regras de despacho em Java",
-              "paragraphs": [
-                {
-                  "term": "Sobrecarga",
-                  "text": "Usa assinaturas aplicáveis e tipos estáticos."
-                },
-                {
-                  "term": "Sobrescrita",
-                  "text": "Métodos de instância sobrescritos permitem despacho dinâmico."
-                },
-                {
-                  "term": "static",
-                  "text": "Métodos estáticos são ocultados, não sobrescritos polimorficamente."
-                },
-                {
-                  "term": "private",
-                  "text": "Métodos privados não são herdados."
-                },
-                {
-                  "term": "final",
-                  "text": "Métodos finais não podem ser sobrescritos."
-                }
-              ]
-            },
-            {
               "type": "code",
-              "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"?\"; }\n    }\n\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n    }\n\n    static String identificarTipo(Object conteudo) {\n        return \"Object\";\n    }\n\n    static String identificarTipo(String conteudo) {\n        return \"String\";\n    }\n\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n    }\n}",
+              "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"animal\"; }\n        Animal copiar() { return new Animal(); }\n    }\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n        @Override\n        Cao copiar() { return new Cao(); }\n    }\n    static String identificarTipo(Object conteudo) { return \"Object\"; }\n    static String identificarTipo(String conteudo) { return \"String\"; }\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n        Cao copia = new Cao().copiar();\n        System.out.println(copia.getClass().getSimpleName());\n    }\n}",
               "language": "java"
             },
             {
               "type": "demo",
-              "title": "Java: sobrescrita e sobrecarga",
-              "description": "Simulação didática do código exibido; os estados representam a instrução indicada. Não executa um interpretador no navegador.",
+              "title": "Sobrecarga, sobrescrita e retorno covariante",
+              "description": "Compare a escolha em compilação, o despacho pelo objeto real e o retorno covariante. A saída real fica separada das referências didáticas.",
               "steps": [
                 {
-                  "line": 20,
-                  "title": "Criar objeto",
-                  "state": "animal: tipo estático Animal\ntipo dinâmico Cao",
-                  "explanation": "A referência aponta para a subclasse.",
-                  "tip": "Tipo estático: Animal. Tipo dinâmico: Cao."
+                  "line": 15,
+                  "title": "Criar uma referência Animal para um objeto Cao",
+                  "state": "tipo estático da referência = Animal\ntipo dinâmico do objeto = Cao",
+                  "explanation": "A declaração da variável determina o tipo estático; o objeto criado determina o tipo dinâmico.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referência e objeto",
+                      "cells": [
+                        {
+                          "label": "animal",
+                          "value": "Animal → objeto Cao",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ],
+                  "tip": "Tipo estático orienta a escolha da sobrecarga; tipo dinâmico orienta qual implementação sobrescrita será executada."
                 },
                 {
-                  "line": 21,
-                  "title": "Criar referência",
-                  "state": "conteudo: tipo estático Object\nvalor real: \"texto\" (String)",
-                  "explanation": "A declaração determina o tipo estático."
+                  "line": 16,
+                  "title": "Guardar uma String em uma referência Object",
+                  "state": "tipo estático da referência = Object\ntipo dinâmico do objeto = String",
+                  "explanation": "A sobrecarga considera o tipo estático declarado.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referência e objeto",
+                      "cells": [
+                        {
+                          "label": "conteudo",
+                          "value": "Object → objeto String",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "line": 22,
-                  "title": "Chamar falar",
-                  "state": "animal.falar() → despacho dinâmico",
-                  "explanation": "O tipo real seleciona a implementação.",
-                  "tip": "Sobrescrita escolhe a implementação de instância em tempo de execução."
+                  "line": 17,
+                  "title": "Invocar animal.falar()",
+                  "state": "animal.falar()\nO objeto real é Cao.",
+                  "explanation": "A sobrescrita é resolvida em execução: a implementação de Cao será executada.",
+                  "tip": "Sobrescrita escolhe a implementação pelo objeto real; sobrecarga escolhe a assinatura pelo tipo estático."
                 },
                 {
                   "line": 8,
-                  "title": "Executar Cao.falar",
-                  "state": "retorno = \"au\"",
-                  "explanation": "A implementação sobrescrita é usada."
+                  "title": "Executar Cao.falar()",
+                  "state": "Cao.falar() → \"au\"",
+                  "explanation": "A implementação sobrescrita devolve au."
                 },
                 {
-                  "line": 22,
-                  "title": "Imprimir retorno",
-                  "state": "saída: au",
-                  "explanation": "Primeira linha."
+                  "line": 17,
+                  "title": "Exibir o primeiro resultado",
+                  "state": "saída parcial: au",
+                  "explanation": "O programa imprime o retorno do método sobrescrito."
                 },
                 {
-                  "line": 23,
-                  "title": "Chamar identificarTipo",
-                  "state": "assinatura: identificarTipo(Object)\nargumento estático: Object",
-                  "explanation": "A compilação já selecionou identificarTipo(Object) pelo tipo estático. Nesta etapa de execução, a chamada usa essa assinatura.",
-                  "tip": "Sobrecarga seleciona assinatura pelos tipos conhecidos em compilação."
+                  "line": 18,
+                  "title": "Resolver identificarTipo(conteudo)",
+                  "state": "conteudo tem tipo estático Object\nsobrecarga escolhida: identificarTipo(Object)",
+                  "explanation": "A sobrecarga é selecionada em compilação pelo tipo estático da expressão.",
+                  "tip": "Mesmo que o objeto seja String, a variável declarada como Object direciona a chamada para a sobrecarga Object."
                 },
                 {
                   "line": 12,
-                  "title": "Executar método escolhido",
-                  "state": "retorno = \"Object\"",
-                  "explanation": "O tipo real não modifica a seleção de sobrecarga.",
-                  "tip": "O conteúdo é String, mas a referência Object seleciona identificarTipo(Object)."
+                  "title": "Executar a sobrecarga Object",
+                  "state": "identificarTipo(Object) → \"Object\"",
+                  "explanation": "A implementação escolhida devolve Object."
                 },
                 {
-                  "line": 23,
-                  "title": "Imprimir saída",
-                  "state": "saída:\nau\nObject",
-                  "explanation": "Segunda linha.",
-                  "tip": "Não confunda despacho dinâmico com resolução de sobrecarga."
+                  "line": 18,
+                  "title": "Exibir o segundo resultado",
+                  "state": "saída parcial: Object",
+                  "explanation": "A segunda linha impressa confirma a escolha da sobrecarga."
+                },
+                {
+                  "line": 19,
+                  "title": "Chamar Cao.copiar()",
+                  "state": "Cao copia = new Cao().copiar()",
+                  "explanation": "A subclasse sobrescreve copiar() com retorno Cao, subtipo do retorno Animal."
+                },
+                {
+                  "line": 10,
+                  "title": "Executar o retorno covariante",
+                  "state": "Cao.copiar() → new Cao()",
+                  "explanation": "O método sobrescrito pode devolver Cao no lugar de Animal.",
+                  "tip": "O retorno covariante não muda os parâmetros; ele especializa apenas o tipo devolvido."
+                },
+                {
+                  "line": 19,
+                  "title": "Atribuir sem conversão explícita",
+                  "state": "copia tem tipo Cao\nNenhum cast é necessário.",
+                  "explanation": "O compilador conhece o retorno mais específico declarado na sobrescrita.",
+                  "visuals": [
+                    {
+                      "kind": "references",
+                      "title": "Referência e objeto",
+                      "cells": [
+                        {
+                          "label": "copia",
+                          "value": "Cao → novo objeto Cao",
+                          "active": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 20,
+                  "title": "Exibir a classe do objeto copiado",
+                  "state": "saída real: Cao",
+                  "explanation": "O programa termina imprimindo o nome da classe concreta.",
+                  "visuals": [
+                    {
+                      "kind": "output",
+                      "title": "Saída real do programa",
+                      "cells": [
+                        {
+                          "label": "linha 1",
+                          "value": "au"
+                        },
+                        {
+                          "label": "linha 2",
+                          "value": "Object"
+                        },
+                        {
+                          "label": "linha 3",
+                          "value": "Cao"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "integrate_code": true
@@ -5033,7 +5797,8 @@
               "title": "Polimorfismo e exceções",
               "paragraphs": [
                 "Declarar subclasses de uma mesma base permite substituição, mas a declaração isolada não demonstra uma chamada com despacho dinâmico. Uma referência de tipo-base ou interface pode receber objetos de diferentes implementações.",
-                "O despacho dinâmico não proíbe exceções. Em Java, métodos sobrescritos respeitam as restrições de exceções verificadas da assinatura herdada; exceções não verificadas ainda podem ocorrer. A JVM pode otimizar chamadas, mas isso não define o polimorfismo."
+                "O despacho dinâmico não proíbe exceções. Em Java, métodos sobrescritos respeitam as restrições de exceções verificadas da assinatura herdada; exceções não verificadas ainda podem ocorrer. A JVM pode otimizar chamadas, mas isso não define o polimorfismo.",
+                "Em Java, a sobrescrita não pode tornar o método menos acessível que o herdado: por exemplo, um método public não pode tornar-se protected. Mudar apenas o retorno não cria uma sobrecarga."
               ]
             }
           ],
@@ -5133,32 +5898,6 @@
               "title": "Aprofundamento para a prova",
               "paragraphs": [
                 "DIP não se confunde com injeção de dependência: DIP orienta dependências para abstrações; injeção é uma técnica de fornecer colaboradores. LSP exige preservar o contrato observável, inclusive pré e pós-condições."
-              ]
-            },
-            {
-              "type": "concept",
-              "title": "Diagnóstico SOLID",
-              "paragraphs": [
-                {
-                  "term": "SRP",
-                  "text": "Separar responsabilidades que mudam por razões distintas."
-                },
-                {
-                  "term": "OCP",
-                  "text": "Incorporar estratégias sem reescrever regras estáveis."
-                },
-                {
-                  "term": "LSP",
-                  "text": "Preservar contratos, sem fortalecer pré-condições nem enfraquecer pós-condições."
-                },
-                {
-                  "term": "ISP",
-                  "text": "Evitar impor operações irrelevantes."
-                },
-                {
-                  "term": "DIP",
-                  "text": "Orientar dependências para abstrações. Injeção de dependência é uma técnica de fornecer colaboradores, não sinônimo de DIP."
-                }
               ]
             },
             {
@@ -5382,7 +6121,8 @@
                   "line": 9,
                   "title": "Capturar a exceção",
                   "state": "saída: contrato violado",
-                  "explanation": "O tratador captura ValueError e imprime a falha observada. O subtipo não preserva o contrato."
+                  "explanation": "O tratador captura ValueError e imprime a falha observada. O subtipo não preserva o contrato.",
+                  "tip": "Avalie o comportamento observado pelo cliente: herdar da classe-base não basta para garantir substituição."
                 },
                 {
                   "line": 15,
@@ -5538,6 +6278,15 @@
                 }
               ],
               "integrate_code": true
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/solid-dip-dependencias.svg",
+              "caption": "DIP: direção das dependências",
+              "alt": "Antes, avisar_antes depende diretamente de Email. Depois, avisar depende de Notificador e as implementações Email e Mensagem satisfazem seu contrato.",
+              "explanation": [
+                "As setas indicam dependências de código ou conformidade ao contrato, não ordem de execução. A função recebe o colaborador por injeção; a política conhece a abstração Notificador, não os detalhes concretos."
+              ]
             },
             {
               "type": "code",
@@ -5790,7 +6539,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "tip": "A política conhece a operação do contrato, não precisa conhecer a classe concreta que a implementa."
                 },
                 {
                   "line": 11,

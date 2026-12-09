@@ -7507,34 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "a01-integracao-20261209-1808-f27c",
-        "fence_token": "a01-integracao-20261209-1808-f27c",
-        "reserved_at": "2026-12-09T18:08:32.000Z",
-        "expires_at": "2026-12-09T20:08:32.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-integracao-20261209-1808-f27c",
-        "fence_token": "a01-integracao-20261209-1808-f27c",
-        "reserved_at": "2026-12-09T18:08:32.000Z",
-        "expires_at": "2026-12-09T20:08:32.000Z",
-        "status": "reserved"
-      },
-      "global:ti-literal": {
-        "execution_id": "a01-integracao-20261209-1808-f27c",
-        "fence_token": "a01-integracao-20261209-1808-f27c",
-        "reserved_at": "2026-12-09T18:08:32.000Z",
-        "expires_at": "2026-12-09T20:08:32.000Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "a01-integracao-20261209-1808-f27c",
-        "fence_token": "a01-integracao-20261209-1808-f27c",
-        "reserved_at": "2026-12-09T18:08:32.000Z",
-        "expires_at": "2026-12-09T20:08:32.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8913,86 +8885,111 @@
           "PR voltou a ser integrável após reconciliar main de reserva. Workflow 48361485876 falhou apenas na falta de resumo de anulações em duas outras aulas; catálogo corrigido em d1134de (15/14/1 e 28/27/1), teste intacto."
         ],
         "ci_observation": {
+          "head": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c",
           "runs": [
             {
-              "id": 48361806398,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48361806467,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48361806536,
+              "id": 48363210491,
               "name": "Validar geradores didáticos",
-              "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
               "status": "completed",
-              "conclusion": "failure"
+              "conclusion": "success",
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
             },
             {
-              "id": 48361789358,
-              "name": "Backup, migrações e planejamento no navegador",
-              "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48361485870,
-              "name": "Validar navegação e leitura mobile",
-              "head_sha": "2a17aae3f7871178059866929c7358a30937ccf1",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48361485792,
+              "id": 48363210456,
               "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "2a17aae3f7871178059866929c7358a30937ccf1",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 48361485876,
-              "name": "Validar geradores didáticos",
-              "head_sha": "2a17aae3f7871178059866929c7358a30937ccf1",
               "status": "completed",
-              "conclusion": "failure"
+              "conclusion": "success",
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
             },
             {
-              "id": 48319223225,
-              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "head_sha": "592c4a354b7b5039ba1ff4acb53d6c1f8b50cbc4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48319223257,
+              "id": 48363210584,
               "name": "Validar navegação e leitura mobile",
-              "head_sha": "592c4a354b7b5039ba1ff4acb53d6c1f8b50cbc4",
               "status": "completed",
-              "conclusion": "failure"
-            },
-            {
-              "id": 48319223441,
-              "name": "Validar geradores didáticos",
-              "head_sha": "592c4a354b7b5039ba1ff4acb53d6c1f8b50cbc4",
-              "status": "completed",
-              "conclusion": "failure"
+              "conclusion": "success",
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
             }
-          ]
+          ],
+          "previous": {
+            "runs": [
+              {
+                "id": 48361806398,
+                "name": "Validar navegação e leitura mobile",
+                "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 48361806467,
+                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 48361806536,
+                "name": "Validar geradores didáticos",
+                "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "id": 48361789358,
+                "name": "Backup, migrações e planejamento no navegador",
+                "head_sha": "d1134dec305ed109fc648f267f65b120a164613e",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48361485870,
+                "name": "Validar navegação e leitura mobile",
+                "head_sha": "2a17aae3f7871178059866929c7358a30937ccf1",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 48361485792,
+                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                "head_sha": "2a17aae3f7871178059866929c7358a30937ccf1",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 48361485876,
+                "name": "Validar geradores didáticos",
+                "head_sha": "2a17aae3f7871178059866929c7358a30937ccf1",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "id": 48319223225,
+                "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+                "head_sha": "592c4a354b7b5039ba1ff4acb53d6c1f8b50cbc4",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 48319223257,
+                "name": "Validar navegação e leitura mobile",
+                "head_sha": "592c4a354b7b5039ba1ff4acb53d6c1f8b50cbc4",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "id": 48319223441,
+                "name": "Validar geradores didáticos",
+                "head_sha": "592c4a354b7b5039ba1ff4acb53d6c1f8b50cbc4",
+                "status": "completed",
+                "conclusion": "failure"
+              }
+            ]
+          }
         },
         "pending": [
-          "Verificar runs do HEAD d1134de e sucessores; corrigir falhas recuperáveis. Não usar sucesso anterior como prova de versão nova.",
           "Conferir cobertura atômica do edital/erratas, BASE-TI e TI-LIT-151–156, TI-LIT-195, matriz e questões; verificar fontes FURB oficiais e todas as recomendações remanescentes.",
           "Inspecionar capturas reais 385 CSS DPR3 (POCO aproximado) e desktop e todos os estados relevantes; corrigir sobreposições/legibilidade; teste de aparelho físico não realizado.",
-          "Integrar PR somente após CI pertinente terminal e satisfatório; confirmar Pages e identidade dos assets e verificação publicada. Sem homologação ou início de A02."
+          "Reconciliar os workflows de push do commit integrador do PR #9, confirmar Pages e identidade de HTML/CSS/JS e verificações públicas de código e quizzes. Não homologar nem iniciar Aula 02."
         ],
-        "next_action": "Reconciliar workflow de geradores 48363210491 e demais runs do candidato, corrigir falhas restantes, confirmar integração/publicação; reconciliar checkpoint e reservas da main antes do merge. Não homologar nem emitir novo prompt com CI ativo.",
+        "next_action": "Localizar commit integrador (pais aa0c4c3c655e24e00a6093e30993dc35022ef715 e ad1df6b374fc2fe4eac66a3e24866182b7f3418c), consultar todos os runs de push/Pages, corrigir somente falhas recuperáveis e confirmar publicação; manter homologação visual/semântica pendente.",
         "prior_checkpoint": {
           "execution_id": "a01-ci-fix-20261209-1340-7e9b",
           "at": "2026-12-09T13:59:43.564Z",
@@ -11544,7 +11541,7 @@
         "followup_vinculos_20261209": {
           "execution_id": "a01-vinculos-fix-20261209-7c92",
           "reference_head": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c",
-          "status": "implementado_aguardando_validacao",
+          "status": "aceito",
           "file": "scripts/verificar-vinculos-ima.mjs",
           "failure": {
             "run": 48361806536,
@@ -11553,7 +11550,8 @@
           },
           "verified": [
             "Compilação sintática do script completo em JavaScript após remoção dos imports e definição de root para ambiente de teste.",
-            "Seção de rastreabilidade A01 e classificação de 47 aulas executada com assert equivalente em memória contra JSON e HTML reais do candidato; 37 IDs, 36 válidos, um anulado; TI-LIT-195 e BASE-TI conferidos. Não executada integralmente a primeira parte de 264 vínculos em 53 arquivos; CI responsável."
+            "Seção de rastreabilidade A01 e classificação de 47 aulas executada com assert equivalente em memória contra JSON e HTML reais do candidato; 37 IDs, 36 válidos, um anulado; TI-LIT-195 e BASE-TI conferidos. Não executada integralmente a primeira parte de 264 vínculos em 53 arquivos; CI responsável.",
+            "CI integral no HEAD corretivo: geradores 48363210491, auditoria mobile 48363210456 e navegação/leitura 48363210584 todos completed/success. Job 148515088230 confirma 264 vínculos em 53 páginas, 10 grupos, 47 aulas, 37 IDs e diff de gerados limpo."
           ],
           "runs": [
             {
@@ -11566,19 +11564,58 @@
             {
               "id": 48363210456,
               "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-              "status": "in_progress",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
             },
             {
               "id": 48363210584,
               "name": "Validar navegação e leitura mobile",
-              "status": "in_progress",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
             }
           ],
-          "next_action": "Reconciliar workflow de geradores 48363210491 e demais runs do candidato, corrigir falhas restantes, confirmar integração/publicação; reconciliar checkpoint e reservas da main antes do merge. Não homologar nem emitir novo prompt com CI ativo."
+          "next_action": "Falha original superada; não reimplementar nem repetir validação equivalente. Verificar somente CI/publicação do integrador e pendências de aceite da Aula 01."
+        },
+        "followup_integracao_20261209": {
+          "execution_id": "a01-integracao-20261209-1808-f27c",
+          "status": "implementado_aguardando_validacao",
+          "reference_head": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c",
+          "base_head": "aa0c4c3c655e24e00a6093e30993dc35022ef715",
+          "pull_request": 9,
+          "verified": [
+            "Todos os três workflows do candidato concluídos com sucesso; main divergente somente no registro de auditoria, preservado.",
+            "Integração por árvore validada do candidato com registro reconciliado, pais main e PR, atualização de ref com expected_sha, sem force. Reservas próprias liberadas atomicamente; contador 1 preservado."
+          ],
+          "runs": [
+            {
+              "id": 48363210491,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
+            },
+            {
+              "id": 48363210456,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
+            },
+            {
+              "id": 48363210584,
+              "name": "Validar navegação e leitura mobile",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
+            }
+          ],
+          "pending": [
+            "Verificar execução de push/Pages do commit integrador, código e quiz publicados; reconciliar estado terminal.",
+            "Aceite visual/semântico e homologação explícita do usuário continuam pendentes."
+          ],
+          "next_action": "Localizar commit integrador (pais aa0c4c3c655e24e00a6093e30993dc35022ef715 e ad1df6b374fc2fe4eac66a3e24866182b7f3418c), consultar todos os runs de push/Pages, corrigir somente falhas recuperáveis e confirmar publicação; manter homologação visual/semântica pendente."
         }
       },
       "ima-2026-11-25": {

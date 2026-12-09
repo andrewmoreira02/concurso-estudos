@@ -463,9 +463,21 @@
             {
               "href": "aulas/ima-2027-01-07.html#d32-2-1",
               "label": "Padrões GoF — famílias e 23 padrões"
+            },
+            {
+              "href": "aulas/ima-2026-11-24.html#d24-2-1",
+              "label": "OO: classes, encapsulamento, composição e relações UML"
+            },
+            {
+              "href": "aulas/ima-2026-11-24.html#d24-2-2",
+              "label": "Polimorfismo, sobrecarga, sobrescrita e retorno covariante"
+            },
+            {
+              "href": "aulas/ima-2026-11-24.html#d24-2-3",
+              "label": "Princípios SOLID e direção das dependências"
             }
           ],
-          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes. 23 padrões GoF, famílias, exemplos e questões incluídos em d32-2-1. Aceite semântico ainda pendente.",
+          "note": "Aulas 28–32 complementam o grupo com teoria, exemplos e questões, em conjunto com acervo prévio. Classificação editorial preliminar; auditoria atômica e curadoria ampla pendentes. 23 padrões GoF, famílias, exemplos e questões incluídos em d32-2-1. Aceite semântico ainda pendente. A Aula 01 acrescenta fundamentos de OO, relações UML e SOLID; não substitui a cobertura específica de BPMN e GoF das Aulas 28–32. Aceite semântico permanece pendente.",
           "practice": "aulas/questoes-ima-2027-01-07.html",
           "effort_minutes": 140
         },
@@ -667,9 +679,13 @@
             {
               "href": "aulas/ima-2026-12-15.html#d14-2-2",
               "label": "Pytest"
+            },
+            {
+              "href": "aulas/ima-2026-11-24.html#d24-1-2",
+              "label": "Estruturas Python: listas, conjuntos, mapas, pilhas, filas e hashing"
             }
           ],
-          "note": "Aulas 10 e 14; aprofundamento de OO em Python com classes, instâncias, herança e composição. Curadoria FURB pendente. Aula 10 complementada com estado de classe, duck typing, estruturas e closures. Aceite semântico pendente. FastAPI/ASGI, Django MVT e SQLAlchemy: complementos de aplicação. Aceite semântico pendente.",
+          "note": "Aulas 10 e 14; aprofundamento de OO em Python com classes, instâncias, herança e composição. Curadoria FURB pendente. Aula 10 complementada com estado de classe, duck typing, estruturas e closures. Aceite semântico pendente. FastAPI/ASGI, Django MVT e SQLAlchemy: complementos de aplicação. Aceite semântico pendente. A Aula 01 fornece apoio em estruturas de dados implementadas em Python; a Aula 10 continua sendo a âncora principal para comprehensions, iteradores, geradores e decoradores. Aceite semântico permanece pendente.",
           "practice": "aulas/questoes-ima-2026-12-15.html",
           "effort_minutes": 200
         },
@@ -1759,8 +1775,38 @@
     "support": [
       {
         "id": "BASE-TI",
-        "title": "Fundamentos de algoritmos e estruturas (pré-requisito de programação; pertinência literal ao edital ainda a auditar)",
-        "effort_minutes": 55
+        "title": "Fundamentos de algoritmos e estruturas — apoio complementar",
+        "effort_minutes": 55,
+        "scope_note": "BASE-TI é um agrupamento pedagógico interno, não um código literal autônomo do edital. No Anexo V, para Analista de Informática, o edital enumera Python 3 e estruturas de dados. Busca linear/binária, análise de complexidade, recursão e estruturas específicas são aprofundamentos de apoio para explicar esses conteúdos, não requisitos literais independentes. A Errata nº 01 foi conferida e retifica vagas/requisitos/prova de títulos, sem alterar o Anexo V.",
+        "question_ids": [
+          "ima-alg-furb26-q36-modulo-adapt-v1",
+          "ima-alg-furb26-q38-recursion-adapt-v1",
+          "ima-d24-audit3-recursao-ramificada"
+        ],
+        "classification": "complementar",
+        "explicit_edital_terms": [
+          "Python 3",
+          "Estruturas de dados"
+        ],
+        "complementary_topics": [
+          "Análise de complexidade",
+          "Busca linear e busca binária",
+          "Recursão",
+          "Pilha e fila",
+          "Tabela hash"
+        ],
+        "official_source_evidence": [
+          {
+            "url": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/6e92d322-854e-4590-8338-b953838877ff.pdf",
+            "location": "Edital nº 001/2026, Anexo V, Analista de Informática, página 60 do PDF",
+            "supports": "Enumera Python 3 e estruturas de dados no conteúdo programático."
+          },
+          {
+            "url": "https://concursos.furb.br/informacoes/584/",
+            "location": "Página oficial do concurso; Errata nº 01, publicada em 12/11/2026",
+            "supports": "Errata conferida; retificações de vagas, requisitos e prova de títulos, sem alteração do conteúdo programático do Anexo V."
+          }
+        ]
       }
     ]
   },

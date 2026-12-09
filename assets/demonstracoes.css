@@ -13,7 +13,7 @@
 
 /* Numeração não altera o texto copiável. */
 .ce-debug-code-line::before { content: attr(data-line); display: inline-block; min-width: 2.2ch; margin-inline-end: .65ch; text-align: end; color: #a5b7c8; user-select: none; }
-.ce-debug-code-line.ce-debug-active { background: #263f59; outline: 1px solid #86e2f2; border-radius: 2px; }
+.ce-debug-code-line.ce-debug-active { background: #1b3047; outline: 1px solid #86e2f2; border-radius: 2px; }
 .ce-debug-code-line.ce-debug-active::before { color: #fce58b; font-weight: bold; }
 .ce-debug-line-label { display: inline-block; margin-inline-start: .6rem; color: #a5f3fc; }
 .ce-demo-controls select { color: #e8f5ff; background: #132b3b; border: 1px solid #578098; padding: .5rem; min-height: 44px; border-radius: 8px; }
@@ -98,4 +98,55 @@
 .ce-lesson-page .ce-demo-navigation-obscuring:not(:focus-within) {
   visibility: hidden;
   pointer-events: none;
+}
+
+
+/* Saída real e métricas didáticas ficam separadas das variáveis do programa. */
+.ce-debug-collection[data-demo-visual-kind="output"] { border-left: 3px solid #8fd3a9; background: #102b23; padding: .45rem; border-radius: 8px; }
+.ce-debug-collection[data-demo-visual-kind="output"] .ce-debug-cell { border-color: #62b58a; background: #15392c; color: #d8ffe7; }
+.ce-debug-collection[data-demo-visual-kind="metrics"] { border-left: 3px solid #b8a0ff; background: #241e3a; padding: .45rem; border-radius: 8px; }
+.ce-debug-collection[data-demo-visual-kind="metrics"] .ce-debug-cell { border-color: #8d78cf; background: #30274b; color: #eee7ff; }
+.ce-debug-collection[data-demo-visual-kind="variables"] { border-left: 3px solid #70d8ee; padding-left: .45rem; }
+
+
+/* Identidade visual semântica das coleções; rótulos continuam explícitos para não depender só da cor. */
+.ce-debug-collection[data-debug-collection="vetor"] {
+  --ce-collection-border: #65c5df; --ce-collection-bg: #12354a;
+  --ce-collection-fg: #e8f8ff; --ce-collection-muted: #b8dce8;
+}
+.ce-debug-collection[data-debug-collection="lista"] {
+  --ce-collection-border: #5bb8d1; --ce-collection-bg: #123744;
+  --ce-collection-fg: #e6fbff; --ce-collection-muted: #b4dce5;
+}
+.ce-debug-collection[data-debug-collection="pilha"] {
+  --ce-collection-border: #c5a8ff; --ce-collection-bg: #30264b;
+  --ce-collection-fg: #f1eaff; --ce-collection-muted: #d2c5f2;
+}
+.ce-debug-collection[data-debug-collection="fila"] {
+  --ce-collection-border: #8fe0b2; --ce-collection-bg: #153b31;
+  --ce-collection-fg: #e2fff0; --ce-collection-muted: #b9e7ce;
+}
+.ce-debug-collection[data-debug-collection="conjunto"] {
+  --ce-collection-border: #4fd1a5; --ce-collection-bg: #124337;
+  --ce-collection-fg: #ddfff2; --ce-collection-muted: #aee9d4;
+}
+.ce-debug-collection[data-debug-collection="mapa"] {
+  --ce-collection-border: #c5a8ff; --ce-collection-bg: #392b55;
+  --ce-collection-fg: #f1eaff; --ce-collection-muted: #d2c5f2;
+}
+.ce-debug-collection[data-debug-collection="hash"] {
+  --ce-collection-border: #ffbf69; --ce-collection-bg: #49321f;
+  --ce-collection-fg: #fff1d6; --ce-collection-muted: #f0d2a6;
+}
+.ce-debug-collection[data-debug-collection="fila-circular"] {
+  --ce-collection-border: #b8a0ff; --ce-collection-bg: #30264b;
+  --ce-collection-fg: #f1eaff; --ce-collection-muted: #d2c5f2;
+}
+.ce-debug-collection[data-debug-collection] .ce-debug-cell:not(.ce-debug-selected):not(.ce-debug-discarded) {
+  border-color: var(--ce-collection-border);
+  background: var(--ce-collection-bg);
+  color: var(--ce-collection-fg);
+}
+.ce-debug-collection[data-debug-collection] .ce-debug-cell small {
+  color: var(--ce-collection-muted, #b7c9d5);
 }

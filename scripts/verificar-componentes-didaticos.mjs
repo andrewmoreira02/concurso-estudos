@@ -15,6 +15,10 @@ const collectionVisual=renderDemoVisuals([{kind:"collection",collection:"conjunt
 assert.match(collectionVisual,/data-debug-collection="conjunto"/);
 assert.doesNotMatch(collectionVisual,/<small>/);
 assert.throws(()=>renderDemoVisuals([{kind:"collection",collection:"inexistente",title:"x",cells:[{value:"1"}]}]),/Coleção visual inválida/);
+const outputVisual=renderDemoVisuals([{kind:"output",title:"Saída real",cells:[{label:"resultado",value:"5"}]}]);
+const metricsVisual=renderDemoVisuals([{kind:"metrics",title:"Métricas didáticas",cells:[{label:"sondagens",value:"2"}]}]);
+assert.match(outputVisual,/data-demo-visual-kind="output"/);assert.match(outputVisual,/Saída real/);
+assert.match(metricsVisual,/data-demo-visual-kind="metrics"/);assert.match(metricsVisual,/Métricas didáticas/);
 const q=JSON.parse(readFileSync(new URL("../modelos/questionario.exemplo.json",import.meta.url),"utf8"));
 const h=renderQuiz(q);assert.match(h,/data-ce-quiz/);assert.match(h,/data-ce-question="modelo-grafico-1"/);assert.equal((h.match(/type="radio"/g)||[]).length,4);assert.match(h,/data-ce-explanation hidden/);assert.match(h,/ce-bars/);
 assert.throws(()=>renderQuiz({...q,questions:[{...q.questions[0],correct:"z"}]}));

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "source": {
     "edital": "001/2026",
     "page": 60,
@@ -3543,36 +3543,42 @@
         {
           "id": "ima-alg-2-1-q2",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão sobre encapsulamento e proteção de invariantes por operações públicas controladas.",
           "anchor_verified_in_complement": null
         },
         {
           "id": "ima-alg-furb23-q26-v2",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Adaptação temática da questão 26 da FURB (2023), sobre despacho dinâmico de método implementado por classe concreta.",
           "anchor_verified_in_complement": null
         },
         {
           "id": "ima-d24-audit3-abstracao",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão que distingue abstração de encapsulamento.",
           "anchor_verified_in_complement": null
         },
         {
           "id": "ima-alg-2-1-q1",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Q3 revisada: atributo Pedido→Pagamento com existência independente e compartilhamento; associação é correta, composição exige ciclo de vida controlado pelo todo.",
           "anchor_verified_in_complement": null
         },
         {
           "id": "ima-d24-aprofundamento-20261207-3",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão sobre a notação UML da composição e a posição do losango preenchido.",
+          "anchor_verified_in_complement": null
+        },
+        {
+          "id": "ima-d24-audit3-polimorfismo-integrado",
+          "question_href": "aulas/questoes-ima-2026-11-24.html#ima-d24-audit3-polimorfismo-integrado",
+          "evidence": "Questão integradora autoral sobre sobrescrita, sobrecarga pelo tipo estático e retorno covariante.",
           "anchor_verified_in_complement": null
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e questões candidatas conferidas no HTML/JSON da Aula 01 em bbc460951d0729071ae6c21ac7ccfc3c307d5b33: d24-2-1/d24-2-2: abstração, invariantes, associação/composição UML e despacho dinâmico; Q3 D, Q4 B, Q7 A, Q15 D, Q24 A. Enunciados, alternativas e justificativas coerentes; classificação permanece candidata até aceite integral e reconciliação das matrizes."
+      "verification": "A teoria das seções d24-2-1 e d24-2-2 cobre classes, objetos, atributos, métodos, encapsulamento, associação, agregação, composição, herança, polimorfismo, sobrecarga, sobrescrita e retorno covariante. A Q3 foi revisada para explicitar que Pagamento existe independentemente e pode ser compartilhado, tornando Associação a resposta inequívoca; a Q15 avalia composição pelo ciclo de vida; a questão integradora de polimorfismo cobre despacho dinâmico, sobrecarga e retorno covariante. Exemplos Java e diagramas UML complementam a teoria. Evidência revisada; aceite semântico global permanece pendente."
     },
     {
       "id": "TI-LIT-152",
@@ -3586,12 +3592,12 @@
         {
           "id": "ima-d24-audit3-srp",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão sobre responsabilidades com razões independentes para mudança (SRP).",
           "anchor_verified_in_complement": null
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e questões candidatas conferidas no HTML/JSON da Aula 01 em bbc460951d0729071ae6c21ac7ccfc3c307d5b33: d24-2-3: motivos independentes de mudança, exemplo cálculo/formatação; Q27 A. Enunciados, alternativas e justificativas coerentes; classificação permanece candidata até aceite integral e reconciliação das matrizes."
+      "verification": "Teoria e exemplo antes/depois de SRP na seção d24-2-3; questão candidata ima-d24-audit3-srp. Aceite semântico permanece pendente de revisão final."
     },
     {
       "id": "TI-LIT-153",
@@ -3605,12 +3611,12 @@
         {
           "id": "ima-d24-audit3-ocp",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão sobre extensão por estratégias sem alterar o núcleo estável (OCP).",
           "anchor_verified_in_complement": null
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e questões candidatas conferidas no HTML/JSON da Aula 01 em bbc460951d0729071ae6c21ac7ccfc3c307d5b33: d24-2-3: extensão por estratégia sem alterar núcleo; Q28 C. Enunciados, alternativas e justificativas coerentes; classificação permanece candidata até aceite integral e reconciliação das matrizes."
+      "verification": "Teoria e demonstração de OCP na seção d24-2-3; questão candidata ima-d24-audit3-ocp. Aceite semântico permanece pendente de revisão final."
     },
     {
       "id": "TI-LIT-154",
@@ -3624,12 +3630,12 @@
         {
           "id": "ima-alg-audit2-d24-2-v1",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão sobre fortalecimento indevido de pré-condição por subtipo e violação de LSP.",
           "anchor_verified_in_complement": null
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e questões candidatas conferidas no HTML/JSON da Aula 01 em bbc460951d0729071ae6c21ac7ccfc3c307d5b33: d24-2-3: pré/pós-condições e substituibilidade; Q10 D. Enunciados, alternativas e justificativas coerentes; classificação permanece candidata até aceite integral e reconciliação das matrizes."
+      "verification": "Teoria de substituibilidade e contratos na seção d24-2-3; questão candidata ima-alg-audit2-d24-2-v1 testa fortalecimento de pré-condição. Aceite semântico permanece pendente de revisão final."
     },
     {
       "id": "TI-LIT-155",
@@ -3643,12 +3649,12 @@
         {
           "id": "ima-d24-aprofundamento-20261207-4",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão sobre ISP: clientes não devem implementar operações que não utilizam.",
           "anchor_verified_in_complement": null
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e questões candidatas conferidas no HTML/JSON da Aula 01 em bbc460951d0729071ae6c21ac7ccfc3c307d5b33: d24-2-3: operações irrelevantes e contratos segregados; Q16 E. Enunciados, alternativas e justificativas coerentes; classificação permanece candidata até aceite integral e reconciliação das matrizes."
+      "verification": "Teoria de interfaces específicas e exemplo ISP na seção d24-2-3; questão candidata ima-d24-aprofundamento-20261207-4. Aceite semântico permanece pendente de revisão final."
     },
     {
       "id": "TI-LIT-156",
@@ -3662,18 +3668,18 @@
         {
           "id": "ima-alg-d24-23-v1",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão sobre DIP: regra de alto nível passa a depender de abstração em vez de classe concreta.",
           "anchor_verified_in_complement": null
         },
         {
           "id": "ima-d24-audit3-di-dip",
           "question_href": "aulas/questoes-ima-2026-11-24.html",
-          "evidence": null,
+          "evidence": "Questão que distingue injeção de dependência por construtor da efetiva inversão da direção das dependências.",
           "anchor_verified_in_complement": null
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e questões candidatas conferidas no HTML/JSON da Aula 01 em bbc460951d0729071ae6c21ac7ccfc3c307d5b33: d24-2-3: política depende de abstração, DI não garante DIP; Q8 D e Q32 D. Enunciados, alternativas e justificativas coerentes; classificação permanece candidata até aceite integral e reconciliação das matrizes."
+      "verification": "Teoria de DIP e injeção de dependência na seção d24-2-3; questões candidatas ima-alg-d24-23-v1 e ima-d24-audit3-di-dip distinguem abstração de técnica de injeção. Aceite semântico permanece pendente de revisão final."
     },
     {
       "id": "TI-LIT-157",
@@ -4684,7 +4690,8 @@
       "objective": "Escolher set/dict e interpretar comprehension",
       "mandatory_theory_candidates": [
         "aulas/ima-2026-12-10.html#d10-1-1",
-        "aulas/ima-2026-12-10.html#d10-1-2"
+        "aulas/ima-2026-12-10.html#d10-1-2",
+        "aulas/ima-2026-11-24.html#d24-1-2"
       ],
       "question_candidates": [
         {
@@ -4702,10 +4709,50 @@
           "anchor_verified_in_complement": [
             "aulas/ima-2026-12-10.html#d10-1-2"
           ]
+        },
+        {
+          "id": "ima-d24-audit3-conjunto",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão aplica unicidade de set e associação chave-valor de dict, cobrindo a parte de coleções do objetivo.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-custos",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão compara custos de operações em estruturas sequenciais e lista ligada.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-hash",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão avalia colisões, baldes e encadeamento no uso de estruturas baseadas em hash.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-prioridade",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão distingue fila de prioridade e fila FIFO, aplicando estruturas de dados.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
+        },
+        {
+          "id": "ima-d24-audit3-circular",
+          "question_href": "aulas/questoes-ima-2026-11-24.html",
+          "evidence": "A questão aplica índices circulares, capacidade e estado de uma fila.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-11-24.html#d24-1-2"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aula 01 (d24-1-2) oferece evidência de apoio para listas, conjuntos, mapas, hashing, pilhas e filas; suas questões avaliam operações e custos dessas estruturas. Aula 10 permanece como âncora principal para comprehensions e demais construções específicas de Python. A cobertura é candidata e não constitui aceite semântico."
     },
     {
       "id": "TI-LIT-196",

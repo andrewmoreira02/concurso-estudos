@@ -37,14 +37,14 @@ for (const slug of editorialSlugs()) {
 // Demonstrações: contrato, escape, dependências condicionais e preservação de leitura.
 const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
 const resultadoDemo=renderLesson(aulaComDemo);
-assert.equal((resultadoDemo.match(/data-ce-mobile-table="compact"/g)||[]).length,4);
+assert.equal((resultadoDemo.match(/data-ce-mobile-table="compact"/g)||[]).length,5);
 assert.equal((resultadoDemo.match(/data-ce-demo data-ce-debugger aria-label=/g)||[]).length,16);
 assert.equal((resultadoDemo.match(/data-ce-read=/g)||[]).length,6);
 assert.match(resultadoDemo,/assets\/demonstracoes\.js/);
 assert.equal((resultadoDemo.match(/data-demo-action="pause">Reproduzir/g)||[]).length,16);
 assert.equal((resultadoDemo.match(/data-demo-tip-toggle/g)||[]).length,16);
 const totalDicas=aulaComDemo.modules.flatMap(m=>m.sections).flatMap(s=>s.blocks).filter(b=>b.type==="demo").flatMap(b=>b.steps).filter(s=>typeof s.tip==="string"&&s.tip.trim()).length;
-assert.equal(totalDicas,90);
+assert.ok(totalDicas>=90,'As dicas didáticas devem permanecer em quantidade suficiente sem fixar um total exato.');
 assert.equal((resultadoDemo.match(/data-demo-tip>/g)||[]).length,totalDicas);
 const dicaInvalida=structuredClone(aulaComDemo);
 dicaInvalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps[0].tip="";
@@ -54,7 +54,13 @@ dicaEscape.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps[0].tip="
 assert.match(renderLesson(dicaEscape),/&lt;script&gt;teste&lt;\/script&gt;/);
 assert.doesNotMatch(html,/assets\/demonstracoes\.js/);
 assert.doesNotMatch(resultadoDemo,/<code>[^<]*assert /);
-assert.match(resultadoDemo,/busca binária: 2 sondagens/);
+assert.match(resultadoDemo,/data-demo-visual-kind="metrics"/);
+assert.match(resultadoDemo,/Sondagens na busca bem-sucedida/);
+assert.match(resultadoDemo,/Sondagens na busca sem alvo/);
+assert.match(resultadoDemo,/resultado_encontrado/);
+assert.match(resultadoDemo,/resultado_ausente/);
+assert.match(resultadoDemo,/primeira linha/);
+assert.match(resultadoDemo,/segunda linha/);
 assert.match(resultadoDemo,/saída:\n10\n0/);
 const invalida=structuredClone(aulaComDemo);invalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps=[];assert.throws(()=>renderLesson(invalida),/2–30/);
 
@@ -98,13 +104,13 @@ const expectedOutputs={
 "ISP: não impor operações irrelevantes":"impresso\nsem scanner\nimpresso\ndigitalizado",
 "DIP: política depende de contrato":"email: feito\nemail: feito\nmensagem: feito",
 "Busca linear: sucesso e ausência":"2\n-1",
-"Busca binária: alvo ausente":"-1",
 "Lista, conjunto e mapa: operações":"[1, 2, 3]\n[1, 2, 3]\n12 12\n{'Ana': 12}",
- "Busca binária: execução demonstrada":"5",
+  "Busca binária: sucesso e ausência":"5\n-1",
  "Pilha e fila: mesma entrada, saídas diferentes":"pilha: C\npilha: B\npilha: A\nfila: A\nfila: B\nfila: C",
  "Soma iterativa: acumulador em movimento":"10",
- "Soma recursiva: construção e retorno da pilha":"10\n0",
- "Java: sobrescrita e sobrecarga":"au\nObject",
+  "Soma recursiva: construção e retorno da pilha":"10\n0",
+  "Fibonacci: recursão ramificada e chamadas repetidas":"3",
+  "Sobrecarga, sobrescrita e retorno covariante":"au\nObject\nCao",
   "Fila circular: índices, retorno e estados cheio/vazio":"Removidos: A B\nPróxima remoção: C\nCheia: True | Vazia: True"
 };
 const tmp=mkdtempSync(join(tmpdir(),"ce-demo-"));
@@ -117,12 +123,20 @@ try {
    assert.equal(code.type,"code");
    assert.ok(Object.hasOwn(expectedOutputs,demo.title),demo.title);
    let output;
-   if(demo.title.startsWith("Java:")){
+   if(code.language==="java"){
     const file=join(tmp,"Demonstracao.java");
     writeFileSync(file,code.code);
     output=execFileSync("java",[file],{encoding:"utf8",timeout:20000});
-   }else{
+    if(demo.title==="Java: encapsulamento, herança e composição"){
+      const casoVazio=code.code.replace("Pedido pedido = new PedidoEspecial();","System.out.println(new PedidoEspecial().total());\n        Pedido pedido = new PedidoEspecial();");
+      assert.notEqual(casoVazio,code.code,"Cenário de pedido vazio não inserido");
+      writeFileSync(file,casoVazio);
+      assert.equal(execFileSync("java",[file],{encoding:"utf8",timeout:20000}).trimEnd(),"0\n28","Pedido vazio não pode ter total negativo");
+    }
+   }else if(code.language==="python"){
     output=execFileSync("python3",["-c",code.code],{encoding:"utf8",timeout:10000});
+   }else{
+    throw new Error("Linguagem de execução não suportada: "+code.language);
    }
    assert.equal(output.trimEnd(),expectedOutputs[demo.title],demo.title);
    checked++;

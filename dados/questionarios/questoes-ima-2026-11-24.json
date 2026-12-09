@@ -53,24 +53,48 @@
     {
       "id": "ima-alg-2-1-q1",
       "kind": "autoral",
-      "prompt": "Um objeto Pedido usa uma classe Pagamento como um atributo, sem ser um tipo de Pagamento. A relação mais apropriada é:",
+      "prompt": "Um objeto Pedido mantém um atributo que referencia um objeto Pagamento. O Pagamento pode existir independentemente do pedido e ser compartilhado por outros objetos. Em um diagrama de classes UML, qual relação representa esse vínculo?",
       "options": {
-        "a": "Sobrescrita",
-        "b": "Generalização",
-        "c": "Herança",
-        "d": "Composição ou associação, conforme ciclo de vida"
+        "a": "Generalização.",
+        "b": "Composição.",
+        "c": "Associação.",
+        "d": "Dependência.",
+        "e": "Realização."
       },
-      "correct": "d",
-      "explanation": "O atributo representa um vínculo estrutural de Pedido com Pagamento, portanto associação. Pode ser especificamente composição se o modelo estabelecer relação todo-parte forte, com propriedade exclusiva da parte enquanto vinculada e destruição com o todo. A referência, por si só, não prova composição.",
+      "correct": "c",
+      "explanation": "A referência persistente entre Pedido e Pagamento representa uma associação. O enunciado informa que Pagamento existe independentemente e pode ser compartilhado; portanto, não há propriedade exclusiva nem ciclo de vida controlado pelo pedido. Composição exige justamente esse vínculo forte entre o todo e a parte.",
       "distractors": {
-        "a": "Sobrescrita é redefinição de método.",
-        "b": "Generalização é relação é-um.",
-        "c": "Pedido não é tipo de Pagamento."
+        "a": "Generalização representa uma relação de especialização entre tipos; Pedido não é um tipo de Pagamento.",
+        "b": "Composição exigiria que o ciclo de vida de Pagamento fosse controlado pelo Pedido e que a parte não fosse compartilhada.",
+        "d": "Dependência representa uso pontual; o atributo indica uma relação estrutural persistente.",
+        "e": "Realização relaciona uma classe a um contrato que ela implementa."
       },
       "section_ids": [
         "d24-2-1"
       ],
-      "difficulty": "básica"
+      "difficulty": "básica",
+      "revision_history": [
+        {
+          "revision": 1,
+          "prompt": "Um objeto Pedido usa uma classe Pagamento como um atributo, sem ser um tipo de Pagamento. A relação mais apropriada é:",
+          "options": {
+            "a": "Sobrescrita",
+            "b": "Generalização",
+            "c": "Herança",
+            "d": "Composição ou associação, conforme ciclo de vida"
+          },
+          "correct": "d",
+          "explanation": "O atributo representa um vínculo estrutural de Pedido com Pagamento, portanto associação. Pode ser especificamente composição se o modelo estabelecer relação todo-parte forte, com propriedade exclusiva da parte enquanto vinculada e destruição com o todo. A referência, por si só, não prova composição.",
+          "distractors": {
+            "a": "Sobrescrita é redefinição de método.",
+            "b": "Generalização é relação é-um.",
+            "c": "Pedido não é tipo de Pagamento."
+          },
+          "reason": "Versão anterior preservada antes da revisão editorial."
+        }
+      ],
+      "revision": 2,
+      "revision_note": "Revisão 2: torna a distinção entre associação e composição inequívoca ao explicitar a independência e o compartilhamento do objeto Pagamento."
     },
     {
       "id": "ima-alg-2-1-q2",
@@ -172,7 +196,8 @@
         "year": 2023,
         "question": "Questão 26",
         "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf",
-        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/282/anexos/EJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf"
+        "answer_key_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/282/anexos/EJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf",
+        "answer_key_official": true
       }
     },
     {
@@ -248,26 +273,50 @@
     {
       "id": "ima-d24-revisao-20261207-1",
       "kind": "autoral",
-      "prompt": "Uma central atende chamados por ordem de chegada e consulta seu estado pelo identificador único. Quais estruturas atendem, respectivamente, a esses requisitos?",
+      "prompt": "Uma fila inicialmente vazia recebe A, B e C, nessa ordem. Uma operação remove um elemento e, em seguida, D é inserido. Se todos os elementos restantes forem removidos até a fila ficar vazia, qual será a ordem de saída?",
       "options": {
-        "a": "Pilha e lista ligada.",
-        "b": "Fila e mapa por chave.",
-        "c": "Conjunto e pilha.",
-        "d": "Mapa e fila.",
-        "e": "Pilha e conjunto."
+        "a": "A, B, C, D.",
+        "b": "C, B, D.",
+        "c": "B, C, D.",
+        "d": "B, D, C.",
+        "e": "D, B, C."
       },
-      "correct": "b",
-      "explanation": "Fila preserva FIFO; mapa associa identificador a estado. Hash costuma permitir acesso médio O(1), não garantido no pior caso.",
+      "correct": "c",
+      "explanation": "A fila segue FIFO: o primeiro elemento inserido é o primeiro removido. A é retirado; B e C permanecem; D entra no final. As remoções seguintes produzem B, C e D.",
       "distractors": {
-        "a": "Pilha retira o último inserido.",
-        "c": "Conjunto controla unicidade, não FIFO.",
-        "d": "Mapa não garante ordem de chegada.",
-        "e": "Pilha não é FIFO; conjunto não associa chaves a estados."
+        "a": "Inclui A, que já foi removido na operação intermediária.",
+        "b": "Inverte a ordem dos elementos restantes, comportamento incompatível com FIFO.",
+        "d": "Coloca D antes de C, embora D tenha sido inserido depois.",
+        "e": "Coloca D na frente, como se a estrutura fosse uma pilha ou uma fila com prioridade."
       },
       "section_ids": [
         "d24-1-2"
       ],
-      "difficulty": "intermediária"
+      "difficulty": "intermediária",
+      "revision_history": [
+        {
+          "revision": 1,
+          "prompt": "Uma central atende chamados por ordem de chegada e consulta seu estado pelo identificador único. Quais estruturas atendem, respectivamente, a esses requisitos?",
+          "options": {
+            "a": "Pilha e lista ligada.",
+            "b": "Fila e mapa por chave.",
+            "c": "Conjunto e pilha.",
+            "d": "Mapa e fila.",
+            "e": "Pilha e conjunto."
+          },
+          "correct": "b",
+          "explanation": "Fila preserva FIFO; mapa associa identificador a estado. Hash costuma permitir acesso médio O(1), não garantido no pior caso.",
+          "distractors": {
+            "a": "Pilha retira o último inserido.",
+            "c": "Conjunto controla unicidade, não FIFO.",
+            "d": "Mapa não garante ordem de chegada.",
+            "e": "Pilha não é FIFO; conjunto não associa chaves a estados."
+          },
+          "reason": "Versão anterior preservada antes da revisão editorial."
+        }
+      ],
+      "revision": 2,
+      "revision_note": "Revisão 2: remove a sobreposição com a questão de conjunto/mapa e isola a propriedade FIFO da fila."
     },
     {
       "id": "ima-d24-revisao-20261207-2",
@@ -752,7 +801,20 @@
       "blocks": [
         {
           "type": "code",
-          "code": "def busca(v, x):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = (e + d) // 2\n        if v[m] == x:\n            return m\n        if v[m] < x:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1"
+          "code": "def busca_binaria(vetor_ordenado, valor_procurado):\n    esquerda = 0\n    direita = len(vetor_ordenado) - 1\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if vetor_ordenado[meio] == valor_procurado:\n            return meio\n        if vetor_ordenado[meio] < valor_procurado:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n    return -1\n\nprint(busca_binaria([2, 4, 6, 8, 10], 7))",
+          "language": "python"
+        }
+      ],
+      "revision": 2,
+      "revision_history": [
+        {
+          "revision": 1,
+          "code": "def busca(v, x):\n    e, d = 0, len(v) - 1\n    while e <= d:\n        m = (e + d) // 2\n        if v[m] == x:\n            return m\n        if v[m] < x:\n            e = m + 1\n        else:\n            d = m - 1\n    return -1",
+          "reason": "Versão anterior usava abreviações e não declarava explicitamente a linguagem; preservada para histórico."
+        },
+        {
+          "revision": 2,
+          "reason": "Código completo com nomes descritivos e linguagem Python explícita; enunciado e gabarito preservados."
         }
       ]
     },
@@ -808,10 +870,14 @@
         "organ": "Universidade Regional de Blumenau",
         "role": "Técnico em Assuntos de Informática",
         "year": 2026,
-        "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
-        "official_url": "https://concursos.furb.br/concurso/511",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-prova.pdf#page=12",
+        "official_url": "https://concursos.furb.br/informacoes/511/",
         "question": "Questão 36",
-        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12"
+        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
+        "answer_key_official": false,
+        "official_material": "Consulta Pública: Prova Objetiva com Gabarito Oficial",
+        "answer_key_note": "Cópia de consulta; o portal oficial da FURB disponibiliza a prova objetiva com gabarito oficial.",
+        "official_document_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/511/anexos/55bbccf2-b05d-4f97-b97b-79356a20219e.zip"
       }
     },
     {
@@ -842,11 +908,114 @@
         "organ": "Universidade Regional de Blumenau",
         "role": "Técnico em Assuntos de Informática",
         "year": 2026,
-        "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
-        "official_url": "https://concursos.furb.br/concurso/511",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-prova.pdf#page=12",
+        "official_url": "https://concursos.furb.br/informacoes/511/",
         "question": "Questão 38",
-        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12"
+        "answer_key_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/151047/furb-2026-furb-sc-tecnico-em-assuntos-de-informatica-gabarito.pdf#page=12",
+        "answer_key_official": false,
+        "official_material": "Consulta Pública: Prova Objetiva com Gabarito Oficial",
+        "answer_key_note": "Cópia de consulta; o portal oficial da FURB disponibiliza a prova objetiva com gabarito oficial.",
+        "official_document_url": "https://anexos.cdn.selecao.net.br/uploads/342/concursos/511/anexos/55bbccf2-b05d-4f97-b97b-79356a20219e.zip"
       }
+    },
+    {
+      "id": "ima-d24-audit3-recursao-ramificada",
+      "kind": "autoral",
+      "section_ids": [
+        "d24-1-3"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Considere a função recursiva abaixo, sem memorização. Qual alternativa descreve corretamente o custo de tempo e o espaço auxiliar máximo da pilha ao calcular fibonacci(n)?",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def fibonacci(numero):\n    if numero <= 1:\n        return numero\n    return fibonacci(numero - 1) + fibonacci(numero - 2)\n\nprint(fibonacci(4))"
+        }
+      ],
+      "options": {
+        "a": "Tempo Θ(n) e espaço auxiliar Θ(1), pois existe apenas uma função.",
+        "b": "Tempo exponencial Θ(φⁿ) (limitado superiormente por O(2ⁿ)) e espaço auxiliar O(n), pela profundidade da pilha.",
+        "c": "Tempo Θ(n log n) e espaço auxiliar Θ(log n), pois cada chamada divide o problema em duas metades independentes.",
+        "d": "Tempo Θ(n²) e espaço auxiliar Θ(n²), pois cada chamada guarda uma matriz de resultados.",
+        "e": "A função não termina, porque toda chamada recursiva gera duas novas chamadas."
+      },
+      "explanation": "Cada chamada com numero maior que 1 abre duas chamadas. A árvore repete subproblemas, como fibonacci(2), produzindo crescimento exponencial do total de chamadas. A profundidade máxima segue a cadeia numero, numero-1, ... até o caso-base, portanto a pilha auxiliar é O(n). Para a recorrência ingênua de Fibonacci, o crescimento exato é Θ(φⁿ), com φ=(1+√5)/2; O(2ⁿ) é um limite superior mais simples.",
+      "distractors": {
+        "a": "Confunde recursão ramificada com uma solução iterativa ou com uma recursão linear que mantém apenas um estado.",
+        "c": "A divisão em duas chamadas não reduz o tamanho para n/2; ela chama n-1 e n-2 e repete subproblemas.",
+        "d": "Não há matriz de tamanho n por n; o espaço é dominado pela profundidade da pilha, não pelo total de nós da árvore.",
+        "e": "O caso-base numero <= 1 encerra os ramos. A existência de duas chamadas não impede a terminação."
+      },
+      "objectives": [
+        "BASE-TI"
+      ],
+      "correct": "b",
+      "number": 35,
+      "coverage_classification": "complementar"
+    },
+    {
+      "id": "ima-d24-audit3-polimorfismo-integrado",
+      "kind": "autoral",
+      "section_ids": [
+        "d24-2-2"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Considere o código Java abaixo. Qual alternativa explica corretamente o despacho de falar(), a seleção da sobrecarga identificarTipo() e a validade do retorno covariante em copiar()?",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "java",
+          "code": "class Demonstracao {\n    static class Animal {\n        String falar() { return \"animal\"; }\n        Animal copiar() { return new Animal(); }\n    }\n    static class Cao extends Animal {\n        @Override\n        String falar() { return \"au\"; }\n        @Override\n        Cao copiar() { return new Cao(); }\n    }\n    static String identificarTipo(Object conteudo) { return \"Object\"; }\n    static String identificarTipo(String conteudo) { return \"String\"; }\n    public static void main(String[] argumentos) {\n        Animal animal = new Cao();\n        Object conteudo = \"texto\";\n        System.out.println(animal.falar());\n        System.out.println(identificarTipo(conteudo));\n        Cao copia = new Cao().copiar();\n        System.out.println(copia.getClass().getSimpleName());\n    }\n}"
+        }
+      ],
+      "options": {
+        "a": "animal.falar() executa Animal.falar(); identificarTipo(conteudo) seleciona String pelo objeto real; Cao.copiar() é inválido porque o retorno precisa ser exatamente Animal.",
+        "b": "animal.falar() executa Cao.falar(); identificarTipo(conteudo) seleciona Object pelo tipo estático da expressão; Cao.copiar() é válido porque Cao é subtipo de Animal.",
+        "c": "Sobrecarga e sobrescrita são sempre resolvidas em execução pelo tipo dinâmico do objeto.",
+        "d": "Métodos static participam do despacho dinâmico e métodos private são herdados normalmente.",
+        "e": "Retorno covariante permite alterar os parâmetros do método, mas exige manter exatamente o tipo de retorno da classe-base."
+      },
+      "explanation": "A sobrescrita é resolvida em execução pelo objeto concreto, então animal.falar() chama Cao.falar(). A sobrecarga é escolhida em compilação usando o tipo estático Object de conteudo, portanto identificarTipo(Object) é selecionado. Cao.copiar() pode retornar Cao porque esse tipo é subtipo de Animal e os parâmetros continuam iguais.",
+      "distractors": {
+        "a": "Troca tipo estático por dinâmico na sobrecarga e rejeita incorretamente o retorno covariante.",
+        "c": "A sobrecarga é resolvida em compilação; apenas a sobrescrita depende do objeto real em execução.",
+        "d": "Métodos static são ocultados, não despachados polimorficamente; métodos private não são sobrescritos.",
+        "e": "Retorno covariante especializa o tipo devolvido; não altera a lista de parâmetros."
+      },
+      "objectives": [
+        "TI-LIT-151"
+      ],
+      "correct": "b",
+      "number": 36,
+      "coverage_classification": "candidata_literal"
+    },
+    {
+      "id": "ima-d24-audit3-invariante",
+      "kind": "autoral",
+      "prompt": "Na busca binária sobre um vetor ordenado, os limites esquerda e direita são inclusivos. Qual afirmação descreve corretamente o invariante mantido antes de cada iteração?",
+      "options": {
+        "a": "Se o alvo existir, sua posição permanece dentro de [esquerda, direita]; as posições descartadas não podem conter o alvo.",
+        "b": "O intervalo sempre contém exatamente metade dos elementos do vetor original.",
+        "c": "O índice meio já contém o alvo antes da comparação.",
+        "d": "É seguro descartar metade do vetor mesmo quando ele não está ordenado.",
+        "e": "Os limites esquerda e direita devem permanecer iguais até o alvo ser encontrado."
+      },
+      "correct": "a",
+      "explanation": "Na inicialização, [0, n − 1] contém todos os índices. Se vetor[meio] < alvo, a ordenação prova que nenhuma posição até meio pode conter o alvo, então esquerda recebe meio + 1. Se vetor[meio] > alvo, nenhuma posição a partir de meio pode conter o alvo, então direita recebe meio − 1. Se houver igualdade, a busca termina com sucesso. Quando esquerda > direita, o intervalo está vazio e o alvo não existe.",
+      "distractors": {
+        "b": "O intervalo pode ter tamanhos diferentes após cada divisão, especialmente quando a quantidade de elementos é ímpar.",
+        "c": "meio é apenas a posição escolhida para comparação; o valor pode ser menor, maior ou igual ao alvo.",
+        "d": "Sem ordenação, a comparação com o meio não permite descartar nenhum dos lados com segurança.",
+        "e": "Os limites mudam a cada iteração para reduzir o intervalo e garantir progresso."
+      },
+      "section_ids": [
+        "d24-1-1"
+      ],
+      "difficulty": "intermediária",
+      "objectives": [
+        "BASE-TI-ALGORITMOS-INVARIANTE"
+      ]
     }
   ]
 }

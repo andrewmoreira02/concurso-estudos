@@ -14,7 +14,7 @@ try {
   assert.equal(await pagina.locator('[data-ce-demo]').count(), 16);
   assert.equal(await pagina.locator('[data-ce-debugger]').count(), 16);
   await pagina.locator('.ce-debug-code-line.ce-debug-active').first().waitFor();
-  assert.equal(await pagina.locator('[data-ce-debugger]').first().locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '16');
+  assert.equal(await pagina.locator('[data-ce-debugger]').first().locator('.ce-debug-code-line.ce-debug-active').getAttribute('data-line'), '14');
   const demonstracao = pagina.locator('[data-ce-demo]').first();
   const progresso = demonstracao.locator('[data-demo-progress]');
   const etapas = demonstracao.locator('.ce-demo-steps > li');
@@ -24,6 +24,24 @@ try {
   assert.equal(await demonstracao.locator('[data-demo-action="pause"]').textContent(),'Reproduzir');
   await pagina.waitForTimeout(9500);
   assert.match(await progresso.textContent(),/^Etapa 1 /,'Não iniciar ao entrar na área visível');
+  const vetor=demonstracao.locator('.ce-demo-steps > li:not([hidden]) .ce-debug-collection[data-debug-collection="vetor"]');
+  assert.equal(await vetor.count(),1,'Uma única representação do vetor na etapa visível');
+  assert.ok(await vetor.isVisible());
+  assert.equal(await vetor.locator('.ce-debug-cell').count(),8,'Vetor deve expor todos os índices');
+  for(let passo=0;passo<3;passo++)await demonstracao.locator('[data-demo-action="next"]').click();
+  assert.equal(await vetor.locator('.ce-debug-cell').count(),8,'Preservar índices na seleção');
+  const meioSelecionado=vetor.locator('.ce-debug-cell.ce-debug-selected');
+  assert.equal(await meioSelecionado.count(),1,'Resultado numérico de meio deve selecionar a célula central');
+  assert.equal((await meioSelecionado.locator('small').textContent()).trim(),'3');
+  assert.equal((await meioSelecionado.locator('span').textContent()).trim(),'15');
+  for(let passo=0;passo<2;passo++)await demonstracao.locator('[data-demo-action="next"]').click();
+  assert.equal(await vetor.locator('.ce-debug-cell').count(),8,'Preservar índices no descarte');
+  const descartados=vetor.locator('.ce-debug-cell.ce-debug-discarded');
+  assert.equal(await descartados.count(),4,'esquerda = meio + 1 deve descartar os quatro primeiros candidatos');
+  assert.deepEqual((await descartados.locator('small').allTextContents()).map(x=>x.trim()),['0','1','2','3']);
+  assert.deepEqual((await descartados.locator('span').allTextContents()).map(x=>x.trim()),['3','7','11','15']);
+  for(let passo=0;passo<5;passo++)await demonstracao.locator('[data-demo-action="previous"]').click();
+  assert.match(await progresso.textContent(),/^Etapa 1 /,'O teste do vetor deve restaurar o estado inicial');
   const dica=demonstracao.locator('.ce-demo-steps > li:not([hidden]) [data-demo-tip]');
   assert.ok(await dica.isVisible());
   await demonstracao.locator('[data-demo-tip-toggle]').click();
@@ -52,7 +70,9 @@ try {
   await demonstracao.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached'});
   await demonstracao.locator('[data-demo-action="pause"]').evaluate(b=>b.click());
   await pagina.waitForFunction(({elemento, total}) => elemento.textContent === 'Etapa ' + total + ' de ' + total, {elemento: await progresso.elementHandle(), total}, {timeout: total * 10000});
-  assert.match(await etapas.last().textContent(), /resultado = 5/);
+  const saidaReal = await etapas.last().locator('[data-demo-visual-kind="output"]').textContent();
+  assert.match(saidaReal, /primeira linha\s*5/);
+  assert.match(saidaReal, /segunda linha\s*-1/);
   assert.ok(await demonstracao.locator('.ce-debug-cell').count() > 0);
   assert.ok(await demonstracao.locator('.ce-debug-discarded').count() > 0);
   assert.ok(await demonstracao.locator('.ce-debug-changed').count() > 0);
@@ -61,8 +81,18 @@ try {
   assert.equal(await demonstracao.evaluate(elemento => elemento.scrollWidth <= elemento.clientWidth + 2), true);
 
   // Os estados de conjuntos, mapas e hash têm representação visual com semântica distinta.
+  const lista=pagina.locator('[data-debug-collection="lista"]').first();
+  assert.ok(await lista.count()>0,'Lista deve receber identidade semântica própria');
   const conjunto = pagina.locator('[data-debug-collection="conjunto"]').first();
   assert.equal(await conjunto.locator('.ce-debug-cell').count(), 3);
+  const corLista=await lista.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).borderTopColor);
+  const corConjunto=await conjunto.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).borderTopColor);
+  assert.notEqual(corLista,corConjunto,'Lista e conjunto devem ter cores distintas');
+  const fundoLista=await lista.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+  const fundoConjunto=await conjunto.locator('.ce-debug-cell').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+  assert.notEqual(fundoLista,fundoConjunto,'A distinção não pode depender apenas da borda');
+  const codigoColecoes=pagina.locator('pre code').filter({hasText:'conjunto = set(lista)'}).first();
+  assert.equal(await codigoColecoes.locator('.ce-syntax-type').filter({hasText:/^set$/}).count(),1,'set deve ser classificado como tipo Python');
   assert.equal(await conjunto.locator('.ce-debug-cell small').count(), 0);
   const mapas = pagina.locator('[data-debug-collection="mapa"]');
   assert.ok(await mapas.filter({hasText:'Chave: Bia'}).count()>0);
@@ -113,7 +143,7 @@ try {
 
   await pagina.close();
 
-  // Reprodução sob comando das quinze sequências com relógio controlado, sem esperar
+  // Reprodução sob comando das dezesseis sequências com relógio controlado, sem esperar
   // minutos reais de animação. A pausa por aba oculta é testada com evento simulado.
   const auto = await browser.newPage({viewport:{width:385,height:780},deviceScaleFactor:3,isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
   const inicioRelogio = new Date('2026-12-08T00:00:00Z');

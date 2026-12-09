@@ -118,23 +118,40 @@ function syntaxTokens(source,lang){
  const constants=new Set(["True","False","None","true","false","null","NULL","TRUE","FALSE","undefined","NaN","Infinity"]);
  const pythonTypes=new Set(["list","tuple","dict","set","str","int","float","bool","bytes","bytearray","complex","object","type","deque","ValueError","TypeError","IndexError","KeyError","OverflowError","NotImplementedError","Exception","RuntimeError","StopIteration"]);
  const pythonBuiltins=new Set(["print","len","range","enumerate","sorted","sum","min","max","abs","all","any","zip","map","filter","reversed","iter","next","isinstance","issubclass","super","open","input","round","divmod","hash","id","repr","ord","chr","getattr","setattr","hasattr","delattr","callable","property","classmethod","staticmethod"]);
- const javaTypes=new Set(["String","Object","Integer","Long","Double","Float","Boolean","Character","List","Set","Map","ArrayList","HashMap","HashSet","Deque","Queue","Stack","System","Math","BigDecimal","BigInteger","LocalDate","LocalDateTime","Optional","StringBuilder","Collections","Override"]);
+ const javaTypes=new Set(["String","Object","Integer","Long","Double","Float","Boolean","Character","List","Set","Map","ArrayList","HashMap","HashSet","Deque","Queue","Stack","System","Math","BigDecimal","BigInteger","LocalDate","LocalDateTime","Optional","StringBuilder","Collections","Override","ArrayDeque","Collection","Iterable","Iterator","Stream","Thread","Runnable","Exception","RuntimeException","IllegalArgumentException","boolean","byte","char","double","float","int","long","short","void"]);
  const comment=lang==="python"||lang==="shell"?"#[^\\r\\n]*":lang==="sql"?"--[^\\r\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$)":lang==="json"?"(?!)":"\\/\\/[^\\r\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$)";
  const quotes=lang==="python"?"\\x22\\x22\\x22[\\s\\S]*?(?:\\x22\\x22\\x22|$)|\\x27{3}[\\s\\S]*?(?:\\x27{3}|$)|":lang==="javascript"?"\\x60(?:\\\\[\\s\\S]|[^\\x60\\\\])*\\x60|":"";
  const strings=quotes+(lang==="sql"?"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"":"\"(?:\\\\[\\s\\S]|[^\"\\\\\\r\\n])*\"|'(?:\\\\[\\s\\S]|[^'\\\\\\r\\n])*'");
- const re=new RegExp("(?<comment>"+comment+")|(?<string>"+strings+")|(?<number>\\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d[\\d_]*(?:\\.[\\d_]*)?(?:[eE][+-]?[\\d_]+)?)\\b)|(?<operator>===|!==|==|!=|<=|>=|:=|\\+=|-=|\\*=|\\/=|\\/\\/=|\\*\\*|\\/\\/|->|[=+*/%<>!&|^~])|(?<name>[\\p{L}_$][\\p{L}\\p{N}_$]*)","gu");
- const tokens=[];let last=0;
- for(const m of source.matchAll(re)){
+ const baseOperators=["==","!=","<=",">=","+=","-=","*=","/=","%=","&=","|=","^=","<<=",">>=","<<",">>","=","+","-","*","/","%","<",">","!","&","|","^","~","?",":"];
+ const extraOperators={
+  python:["//=","**=","@=","//","**",":=","@"],
+  javascript:["===","!==",">>>=",">>>","**=","**","&&=","||=","??=","&&","||","++","--","=>","??","?."],
+  java:[">>>=",">>>","&&","||","++","--","->","::"],
+  c:["&&","||","++","--","->","::"],
+  sql:["<>","||","::","->>","->","!~","~*","!~*"],
+  shell:["&&","||",";;",";&",";;&","++","--","**"],
+  json:[]
+ };
+ const operatorPattern=[...new Set([...baseOperators,...(extraOperators[lang]||[])])].sort((a,b)=>b.length-a.length).map(op=>op.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&")).join("|");
+ const re=new RegExp("(?<comment>"+comment+")|(?<string>"+strings+")|(?<number>\\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d[\\d_]*(?:\\.[\\d_]*)?(?:[eE][+-]?[\\d_]+)?)\\b)|(?<operator>"+operatorPattern+")|(?<name>[\\p{L}_$][\\p{L}\\p{N}_$]*)","gu");
+ const matches=[...source.matchAll(re)];
+ const declaredTypes=new Set();
+ for(let i=1;i<matches.length;i++){
+   const a=matches[i-1],b=matches[i];
+   if(a.groups.name!==undefined&&b.groups.name!==undefined&&/^(?:class|interface|enum|record|struct)$/.test(a[0])&&/^\s+$/.test(source.slice(a.index+a[0].length,b.index)))declaredTypes.add(b[0]);
+ }
+  const tokens=[];let last=0;
+ for(const m of matches){
   if(m.index>last)tokens.push({kind:"",value:source.slice(last,m.index)});
   let kind=m.groups.comment!==undefined?"comment":m.groups.string!==undefined?"string":m.groups.number!==undefined?"number":m.groups.operator!==undefined?"operator":"variable";
   if(m.groups.name!==undefined){
    const name=m[0],normalized=lang==="sql"?name.toUpperCase():name;
    const before=source.slice(0,m.index),after=source.slice(m.index+name.length),call=/^\s*\(/.test(after),method=call&&/\.\s*$/.test(before);
    if(constants.has(name)||lang==="sql"&&constants.has(normalized))kind="literal";
+   else if(lang==="python"&&pythonTypes.has(name)||lang==="java"&&javaTypes.has(name)||declaredTypes.has(name))kind="type";
    else if(key.has(normalized))kind="keyword";
-   else if(lang==="python"&&pythonTypes.has(name)||lang==="java"&&javaTypes.has(name))kind="type";
    else if(lang==="python"&&pythonBuiltins.has(name)&&call)kind="builtin";
-   else if(method)kind="method";
+   else if(method||lang==="java"&&call)kind="method";
    else if(call)kind="function";
    else if(/^[A-Z][A-Z0-9_]{1,}$/.test(name))kind="constant";
   }
@@ -160,7 +177,8 @@ function highlightLessonCode(root){
    code.replaceChildren(fragment);
  }
 }
-function responsiveLessonContent(root){
+window.CEHighlightLessonCode=root=>highlightLessonCode(root||document);
+ function responsiveLessonContent(root){
  highlightLessonCode(root);
  // Expand header/body cell spans into a column matrix before generating labeled cards.
  function grid(rows){

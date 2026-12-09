@@ -1706,3 +1706,11 @@ CI do primeiro commit: [matriz 47972525409](https://github.com/andrewmoreira02/c
 ## 08/12/2026 — reconciliação mobile do lote 22–26
 
 Matriz [48130657356](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48130657356) aprovada nas seis larguras e consolidação; navegação [48130657325](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48130657325) aprovada nos dois jobs. Revisão ae083db, somente alterações documentais posteriores. Inspeção visual individual, perfil POCO F8 Pro e demais pendências MEL-MOBILE continuam abertos.
+
+
+## Captura de depuradores: cabeçalho e código
+
+- Para cada demonstração, validar o estado inicial, um estado intermediário e o resultado final.
+- Capturar separadamente o viewport ancorado no título (`h4` do depurador) e o viewport focado no bloco de código. Uma captura de elemento ou uma rolagem intencional até o código pode retirar o título do enquadramento sem que exista sobreposição.
+- Ao validar o cabeçalho, rolar o próprio título para o início do viewport, conferir seus limites e verificar que um elemento fixo não o encobre. Não inferir falha visual apenas por uma captura recortada do elemento.
+- Manter a matriz de larguras 320, 360, 390, 430, 768 e 1280 CSS px; o perfil POCO aproximado de 385 CSS px, DPR 3 e altura 780 é uma simulação, não teste em aparelho físico.

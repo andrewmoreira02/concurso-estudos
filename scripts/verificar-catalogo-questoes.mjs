@@ -38,7 +38,42 @@ for(const l of lessons){
  }
  const marker='href="'+href+'">Questões ('+ids.length+')';
  if(!catalog.includes(marker))errors.push(l.id+': contagem/link do catálogo divergente');
+ const card=catalog.split('<article').find(x=>x.includes('data-lesson-id="'+l.id+'"'))?.split('</article>')[0]||'';
+ const summary=card.match(/(\d+)\s+válid[oa]s?\s*·\s*(\d+)\s+anulad[oa]s?/i);
+ if((annulled>0&&!summary)||(summary&&(Number(summary[1])!==ids.length-annulled||Number(summary[2])!==annulled)))errors.push(l.id+': resumo de válidas/anuladas do catálogo divergente');
 }
+
+const a01=json('dados/questionarios/questoes-ima-2026-11-24.json');
+const q31=a01.questions.find(q=>q.id==='ima-d24-audit3-rastreio');
+const q31code=q31?.blocks?.find(b=>b.type==='code');
+if(!q31code||q31code.language!=='python'||!['esquerda','direita','meio','vetor_ordenado','valor_procurado'].every(w=>q31code.code.includes(w))||/\b(?:e|d|m)\s*=/.test(q31code.code))errors.push('Aula 01: Q31 precisa usar Python explícito e nomes descritivos');
+if(q31?.revision!==2)errors.push('Aula 01: histórico de revisão da Q31 ausente');
+const byId=id=>a01.questions.find(q=>q.id===id);
+const q3=byId('ima-alg-2-1-q1'),q11=byId('ima-d24-revisao-20261207-1');
+if(q3?.revision!==2||q3.correct!=='c'||!q3.prompt.includes('independentemente')||!q3.revision_history?.some(x=>x.revision===1))errors.push('Aula 01: Q3 precisa distinguir associação/composição e preservar revisão anterior');
+if(q11?.revision!==2||q11.correct!=='c'||!q11.prompt.includes('fila')||!q11.revision_history?.some(x=>x.revision===1))errors.push('Aula 01: Q11 precisa avaliar FIFO sem redundância e preservar revisão anterior');
+const q20=byId('ima-d24-audit3-conjunto'),q29=byId('ima-d24-audit3-circular');
+const q20Text=[q20?.prompt||'',...Object.values(q20?.options||{}),q20?.explanation||''].join(' ').toLowerCase();
+if(q20?.correct!=='c'||!q20Text.includes('conjunto')||!/(mapa|dicion[aá]rio|dict)/.test(q20Text))errors.push('Aula 01: Q20 deve avaliar conjunto e mapa');
+if(q29?.correct!=='c'||!q29.explanation.includes('3')||!q29.explanation.includes('4')||!q29.explanation.includes('0'))errors.push('Aula 01: Q29 deve demonstrar corretamente a volta dos índices circulares');
+const q7=byId('ima-alg-furb23-q26-v2');
+if(q7?.source?.answer_key_official!==true)errors.push('Aula 01: gabarito oficial da adaptação FURB 2023 não identificado');
+for(const id of ['ima-alg-furb26-q36-modulo-adapt-v1','ima-alg-furb26-q38-recursion-adapt-v1']){
+ const q=byId(id);
+ if(q?.kind!=='adaptada'||q.source?.bank!=='FURB'||!q.source.url?.includes('/arquivo_prova/')||!q.source.answer_key_url?.includes('/arquivo_gabarito/')||q.source.official_url!=='https://concursos.furb.br/informacoes/511/'||!q.source.official_document_url?.endsWith('.zip')||q.source.answer_key_official!==false)errors.push('Aula 01: fonte/gabarito/página/documento oficial da adaptação FURB 2026 incompletos ('+id+')');
+}
+const quizHtml=read('aulas/questoes-ima-2026-11-24.html');
+const quizIds=[...quizHtml.matchAll(/data-ce-question="([^"]+)"/g)].map(x=>x[1]);
+if(JSON.stringify(quizIds)!==JSON.stringify(a01.questions.map(q=>q.id)))errors.push('Aula 01: HTML do questionário não corresponde aos IDs do JSON');
+if(!quizHtml.includes('Página oficial do concurso')||!quizHtml.includes('Caderno e gabarito oficiais (ZIP)')||!quizHtml.includes('Gabarito de referência')||!quizHtml.includes('Gabarito oficial'))errors.push('Aula 01: links de fonte e gabaritos não estão visíveis no HTML');
+const literal=json('dados/rastreabilidade-ti-literal.json');
+for(const id of ['TI-LIT-151','TI-LIT-152','TI-LIT-153','TI-LIT-154','TI-LIT-155','TI-LIT-156'])if(!literal.objectives.some(x=>x.id===id))errors.push('Matriz literal sem objetivo '+id);
+const complements=json('dados/rastreabilidade-ti-complementos.json');
+if(!complements.objectives.some(x=>x.objective_id==='BASE-TI'&&x.lesson_id==='ima-2026-11-24'))errors.push('BASE-TI complementar da Aula 01 não está registrado separadamente da matriz literal');
+if(a01.questions.length!==37||a01.questions.filter(q=>!q.annulled).length!==36||a01.questions.filter(q=>q.annulled).length!==1)errors.push('Aula 01: versão atual exige 37 itens, 36 válidos e 1 anulado');
+if(!a01.questions.some(q=>q.id==='ima-d24-audit3-invariante'&&!q.annulled))errors.push('Aula 01: questão de invariante ausente');
+if(!a01.questions.some(q=>q.id==='ima-d24-audit3-recursao-ramificada'&&q.kind==='autoral'&&q.objectives?.includes('BASE-TI')))errors.push('Aula 01: questão autoral de recursão ramificada sem classificação complementar');
+if(!a01.questions.some(q=>q.id==='ima-d24-audit3-polimorfismo-integrado'&&q.kind==='autoral'&&q.objectives?.includes('TI-LIT-151')))errors.push('Aula 01: questão integradora de polimorfismo ausente');
 
 const complementary=conf.adaptive_study.lessons.filter(l=>l.question_scope==='ima-complementar');
 const optional=conf.calendar.complementary_practice||[];

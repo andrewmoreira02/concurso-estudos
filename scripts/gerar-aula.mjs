@@ -37,7 +37,7 @@ export function renderLesson(d) {
  }).join("\n");
  const demoAssets=modules.some(module=>module.sections.some(section=>section.blocks.some(block=>block.type==="demo")))?`<link rel="stylesheet" href="../assets/demonstracoes.css?v=${demoAssetVersion("css")}"><script src="../assets/demonstracoes.js?v=${demoAssetVersion("js")}" defer></script>`:"";
  const sources=list(d.sources,"sources").map(x=>`<li><a href="${sourceUrl(x.url)}">${str(x.label,"fonte")}</a></li>`).join("");
- const questions=d.questions?.length?`<section class="nl-chapter" id="questoes"><h2>Questões sugeridas</h2><p>Pratique em uma página separada, quando for oportuno.</p><ul>${d.questions.map(q=>`<li><a href="${quizUrl(q.href)}">${str(q.label,"questões")}</a></li>`).join("")}</ul></section>`:"";
+ const questions=d.questions?.length?`<section class="nl-chapter" id="questoes"><h2>Questões sugeridas</h2><ul>${d.questions.map(q=>`<li><a href="${quizUrl(q.href)}">${str(q.label,"questões")}</a></li>`).join("")}</ul></section>`:"";
  return `<!doctype html>
 <!-- GERADO POR scripts/gerar-aula.mjs. Edite apenas o JSON de origem. -->
 <html lang="pt-BR" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09121d"><meta name="description" content="${desc}"><title>${title} | Concurso Estudos</title>

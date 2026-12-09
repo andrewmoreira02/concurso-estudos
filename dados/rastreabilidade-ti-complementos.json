@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-07",
-  "scope": "Complementos implementados após issue #7; não é matriz semântica integral nem aceite de todos os objetivos.",
+  "updated": "2026-12-09",
+  "scope": "Complementos implementados após issue #7; não é matriz semântica integral nem aceite de todos os objetivos. BASE-TI permanece classificado como fundamento complementar, não como objetivo literal confirmado.",
   "source": {
     "official": "https://concursos.furb.br/informacoes/584",
     "reference": "Anexo V, página 60; Errata 01",
@@ -153,6 +153,12 @@
       "old": 9,
       "new": 19,
       "added": 10
+    },
+    {
+      "id": "ima-2026-11-24",
+      "old": 0,
+      "new": 1,
+      "added": 1
     }
   ],
   "objectives": [
@@ -2325,6 +2331,38 @@
       "evidence": "Cada artefato possui compromisso associado no Scrum Guide.",
       "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
       "origin": "autoral"
+    },
+    {
+      "objective_id": "BASE-TI",
+      "objective": "BASE-TI — fundamentos complementares de algoritmos de busca, análise de complexidade e recursão, com aprofundamento geral de estruturas de dados. A parte literal de estruturas de dados Python também é rastreada em TI-LIT-195.",
+      "lesson_id": "ima-2026-11-24",
+      "anchors": [
+        "aulas/ima-2026-11-24.html#d24-1-1",
+        "aulas/ima-2026-11-24.html#d24-1-2",
+        "aulas/ima-2026-11-24.html#d24-1-3"
+      ],
+      "question_id": "ima-d24-audit3-recursao-ramificada",
+      "question_href": "aulas/questoes-ima-2026-11-24.html",
+      "answer": "Na recursão ingênua de Fibonacci, as chamadas se ramificam; o tempo cresce Θ(φⁿ), enquanto a pilha de chamadas usa O(n) espaço.",
+      "evidence": "A seção 1.1 apresenta busca, índices, complexidade e o invariante do intervalo; a seção 1.2 aprofunda vetores, listas, conjuntos, mapas, pilhas, filas, hashing e fila circular; a seção 1.3 explica recursão, casos-base, chamadas pendentes, retornos e ramificação. Cinco diagramas SVG ilustram crescimento, busca binária, pilha/fila, fila circular e recursão de Fibonacci. As questões autorais e adaptações FURB avaliam aplicação dos conceitos.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral",
+      "notes": "BASE-TI registra a extensão complementar de busca, complexidade e recursão; não deve incrementar contadores literais. A seção 1.2 também subsidia o item literal TI-LIT-195 (estruturas de dados Python), sem substituir a cobertura de comprehensions da Aula 10."
+    },
+    {
+      "objective_id": "BASE-TI-ALGORITMOS-INVARIANTE",
+      "objective": "Preservar o invariante do intervalo inclusivo na busca binária e justificar o término por intervalo vazio.",
+      "lesson_id": "ima-2026-11-24",
+      "anchors": [
+        "aulas/ima-2026-11-24.html#d24-1-1"
+      ],
+      "question_id": "ima-d24-audit3-invariante",
+      "question_href": "aulas/questoes-ima-2026-11-24.html",
+      "answer": "Se o alvo existir, seu índice permanece em [esquerda, direita]; quando esquerda > direita, não há posição candidata e o alvo está ausente.",
+      "evidence": "A subseção d24-1-1 explicita inicialização, manutenção e término do invariante; o diagrama e o depurador mostram o descarte seguro de candidatos; a questão autoral avalia a propriedade e os distratores.",
+      "classification": "teoria_e_questao_acrescentadas_aceite_pendente",
+      "origin": "autoral",
+      "notes": "Conteúdo complementar de algoritmos; não atribuir literalidade ao Anexo V."
     }
   ]
 }

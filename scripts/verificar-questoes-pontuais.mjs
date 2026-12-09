@@ -167,7 +167,9 @@ for(const [id,question,correct,section] of [
  const q=furb26.questions.find(x=>x.id===id);
  assert(q&&q.kind==='adaptada'&&q.correct===correct&&q.section_ids.includes(section),'Adaptação FURB ausente/inválida: '+id);
  assert(q.source?.bank==='FURB'&&q.source.year===2026&&q.source.question===question,'Procedência FURB incorreta: '+id);
- assert(/^https:\/\/arquivos\.qconcursos\.com\/prova\/arquivo_gabarito\/151047\//.test(q.source.url),'Caderno/gabarito não verificável: '+id);
- assert(q.source.answer_key_url===q.source.url&&q.source.official_url==='https://concursos.furb.br/concurso/511','Referências oficiais incompletas: '+id);
+ assert(/^https:\/\/arquivos\.qconcursos\.com\/prova\/arquivo_prova\/151047\//.test(q.source.url),'Caderno de prova não verificável: '+id);
+ assert(/^https:\/\/arquivos\.qconcursos\.com\/prova\/arquivo_gabarito\/151047\//.test(q.source.answer_key_url),'Gabarito de referência não verificável: '+id);
+ assert(q.source.url!==q.source.answer_key_url,'Caderno e gabarito devem ser referências distintas: '+id);
+ assert(q.source.official_url==='https://concursos.furb.br/informacoes/511/'&&/^https:\/\/anexos\.cdn\.selecao\.net\.br\/uploads\/342\/concursos\/511\/anexos\/[a-f0-9-]+\.zip$/.test(q.source.official_document_url||''),'Referência oficial do concurso não verificável: '+id);
 }
 console.log('SUCESSO: 38 decisões históricas e cinco complementos IMA conferidos, sem importar resultados.');

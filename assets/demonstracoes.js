@@ -48,6 +48,13 @@
       }
       return dados;
     }
+    // Estados podem registrar expressão e resultado juntos: "meio = (...) // 2 = 3".
+    // A visualização usa o valor final sem executar ou avaliar a expressão.
+    function numeroEstado(valor){
+      const texto=String(valor??"").trim();
+      const resultado=texto.match(/=\s*(-?\d+(?:\.\d+)?)\s*$/);
+      return Number(resultado?resultado[1]:texto);
+    }
     let vetorFixo=null,limites=null,conjuntoFixo=null,mapaFixo=null,baldesFixos=null,baldeSelecionado=null;
     const colecoesFixas=new Map();
     for(const [indice,etapa] of etapas.entries()){
@@ -73,15 +80,15 @@
       const vetor=estado.match(/^vetor\s*=\s*\[([^\[\]]*)\]/m);
       if(vetor)vetorFixo=vetor[1].split(",").map(valor=>valor.trim()).filter(Boolean);
       if(vetorFixo){
-        if(atual.has("esquerda")&&atual.has("direita"))limites=[Number(atual.get("esquerda")),Number(atual.get("direita"))];
-        const centro=atual.has("meio")?Number(atual.get("meio")):atual.has("indice")?Number(atual.get("indice")):null;
-        colecoes.push(["Vetor — índices",vetorFixo,centro,limites]);
+        if(atual.has("esquerda")&&atual.has("direita"))limites=[numeroEstado(atual.get("esquerda")),numeroEstado(atual.get("direita"))];
+        const centro=atual.has("meio")?numeroEstado(atual.get("meio")):atual.has("indice")?numeroEstado(atual.get("indice")):null;
+        colecoes.push(["Vetor — índices",vetorFixo,centro,limites,null,"vetor"]);
       }
-      for(const [chave,rotulo] of [["lista","Lista"],["pilha","Pilha — base → topo"],["fila","Fila — frente → fim"]]){
+      for(const [chave,rotulo,tipo] of [["lista","Lista","lista"],["pilha","Pilha — base → topo","pilha"],["fila","Fila — frente → fim","fila"]]){
         const padrao=new RegExp("^"+chave+"\\s*(?:=|:)\\s*\\[([^\\[\\]]*)\\]","m");
         const match=estado.match(padrao);
         if(match)colecoesFixas.set(chave,match[1].split(",").map(valor=>valor.trim()).filter(Boolean));
-        if(colecoesFixas.has(chave))colecoes.push([rotulo,colecoesFixas.get(chave),null,null]);
+        if(colecoesFixas.has(chave))colecoes.push([rotulo,colecoesFixas.get(chave),null,null,null,tipo]);
       }
       // Conjuntos não têm posições; mapas exibem chaves; o modelo hash tem baldes indexados.
       // São projeções dos estados declarados, sem executar ou avaliar código.
