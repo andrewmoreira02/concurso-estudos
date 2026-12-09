@@ -4,6 +4,11 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { verificarSaidas, verificarSaidasDOM } from './verificar-saidas-depuradores.mjs';
+
+const roteirosSaida=verificarSaidas();
+console.log('Saídas reais: programas executados e prefixos cumulativos verificados.');
+
 const chrome = process.env.CHROME_BIN || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
 if (!chrome) throw Error('Chromium/Chrome não encontrado');
 const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox','--allow-file-access-from-files','--disable-dev-shm-usage'] });
@@ -11,6 +16,7 @@ const url = pathToFileURL(resolve('aulas/ima-2026-11-24.html')).href;
 try {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'no-preference' });
   await pagina.goto(url);
+  await verificarSaidasDOM(pagina,roteirosSaida);
   assert.equal(await pagina.locator('[data-ce-demo]').count(), 16);
   assert.equal(await pagina.locator('[data-ce-debugger]').count(), 16);
   await pagina.locator('.ce-debug-code-line.ce-debug-active').first().waitFor();
