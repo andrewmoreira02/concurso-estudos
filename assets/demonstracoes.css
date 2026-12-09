@@ -150,3 +150,32 @@
 .ce-debug-collection[data-debug-collection] .ce-debug-cell small {
   color: var(--ce-collection-muted, #b7c9d5);
 }
+
+/* Estados estruturados: padrão compartilhado, compacto e com quebra intrínseca.
+   A sequência de stdout ocupa uma linha lógica por célula, inclusive repetições. */
+.ce-demo .ce-demo-declared-visual { gap: .3rem; margin-block: .35rem; }
+.ce-demo .ce-debug-collection:is([data-demo-visual-kind="variables"],[data-demo-visual-kind="metrics"],[data-demo-visual-kind="output"]) {
+  min-width: 0; padding: .3rem .4rem; border-radius: 6px;
+}
+.ce-demo .ce-debug-collection:is([data-demo-visual-kind="variables"],[data-demo-visual-kind="metrics"]) > .ce-debug-cells {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: .25rem;
+}
+.ce-demo .ce-debug-collection[data-demo-visual-kind="output"] > .ce-debug-cells {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: .15rem;
+}
+.ce-demo .ce-debug-collection[data-demo-visual-kind="output"] .ce-debug-cell {
+  display: grid; grid-template-columns: minmax(0,5.8rem) minmax(0,1fr); align-items: baseline;
+  gap: .35rem; text-align: start; min-width: 0; padding: .15rem .35rem;
+}
+.ce-demo .ce-debug-collection[data-demo-visual-kind="output"] .ce-debug-cell > span {
+  white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace,monospace;
+}
+.ce-demo .ce-debug-collection:is([data-demo-visual-kind="variables"],[data-demo-visual-kind="metrics"]) .ce-debug-cell {
+  min-width: 0; text-align: start; padding: .15rem .35rem; gap: .05rem;
+}
+.ce-demo .ce-debug-collection:is([data-demo-visual-kind="variables"],[data-demo-visual-kind="metrics"],[data-demo-visual-kind="output"]) .ce-debug-collection-label {
+  margin-bottom: .2rem;
+}
+.ce-demo .ce-demo-steps > li:has(> .ce-demo-declared-visual) > .ce-demo-state {
+  margin-block: .25rem; padding: .25rem .35rem; border: 0; border-radius: 0; background: transparent;
+}

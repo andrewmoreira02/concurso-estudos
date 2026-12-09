@@ -23,7 +23,36 @@ function executar(codigo) {
   assert.ifError(resultado.error);
   assert.equal(resultado.status,0,resultado.stderr);
   assert.equal(resultado.stderr,'','Programa não deve emitir erros');
-  return resultado.stdout.replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n');
+  const stdout=resultado.stdout.replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n');
+  // A execução direta é a referência; o segundo processo Python observa a linha
+  // de cada chamada a print sem alterar sua saída. Java A01 tem println
+  // incondicional no main, uma vez por instrução, em ordem de código.
+  let eventosReais;
+  if(python){
+   const rastreador=[
+    'import builtins, json, runpy, sys',
+    'original = builtins.print',
+    'eventos = []',
+    'def observar(*args, **kwargs):',
+    '    eventos.append(sys._getframe(1).f_lineno)',
+    '    return original(*args, **kwargs)',
+    'builtins.print = observar',
+    'try:',
+    '    runpy.run_path(sys.argv[1], run_name="__main__")',
+    'finally:',
+    '    builtins.print = original',
+    'original(json.dumps(eventos), file=sys.stderr)'
+   ].join('\n');
+   const observado=spawnSync('python3',['-c',rastreador,arquivo],{encoding:'utf8',cwd:pasta,timeout:30000,maxBuffer:1024*1024});
+   assert.ifError(observado.error);
+   assert.equal(observado.status,0,observado.stderr);
+   assert.equal(observado.stdout,resultado.stdout,'Rastreamento não pode alterar stdout');
+   eventosReais=JSON.parse(observado.stderr);
+  } else {
+   eventosReais=codigo.code.split('\n').flatMap((linha,i)=>/System\.out\.println\s*\(/.test(linha)?[i+1]:[]);
+  }
+  assert.equal(eventosReais.length,stdout.length,'Uma linha de stdout por evento nesta família de exemplos');
+  return {stdout,eventosReais};
  } finally {rmSync(pasta,{recursive:true,force:true});}
 }
 export function verificarSaidas(fonte='dados/aulas-diarias/ima-2026-11-24.json',eventos=A01) {
@@ -34,13 +63,14 @@ export function verificarSaidas(fonte='dados/aulas-diarias/ima-2026-11-24.json',
  }
  assert.equal(exemplos.length,eventos.length);
  return exemplos.map(({demo,codigo},i)=>{
-  const stdout=executar(codigo), impressoes=eventos[i], linhas=codigo.code.split('\n'), esperado=[];
+  const {stdout,eventosReais}=executar(codigo), impressoes=eventos[i], linhas=codigo.code.split('\n'), esperado=[];
   assert.equal(stdout.length,impressoes.length,demo.title+' — número de impressões');
   assert.equal(new Set(impressoes).size,impressoes.length);
   let acumulado=[];
   demo.steps.forEach((etapa,k)=>{
    if(impressoes.includes(k+1)){
     assert.match(linhas[etapa.line-1],/(?:\bprint\s*\(|System\.out\.println\s*\()/,demo.title+' — linha de impressão');
+    assert.equal(etapa.line,eventosReais[acumulado.length],demo.title+' — linha efetivamente impressa');
     acumulado.push(stdout[acumulado.length]);
    }
    const grupos=(etapa.visuals||[]).filter(g=>g.kind==='output');
