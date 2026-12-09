@@ -1814,60 +1814,49 @@
               "type": "table",
               "title": "Custos típicos das operações",
               "headers": [
-                "Estrutura e operação",
-                "Custo usual",
-                "Condição ou pior caso"
+                "Operação",
+                "Custo e observação"
               ],
               "rows": [
                 [
                   "Vetor dinâmico · acesso por índice",
-                  "Θ(1)",
-                  "Acesso direto."
+                  "Custo: Θ(1). Condição: acesso direto."
                 ],
                 [
                   "Vetor dinâmico · inserir/remover no meio",
-                  "Θ(n)",
-                  "Desloca os elementos seguintes."
+                  "Custo: Θ(n). Condição: desloca os elementos seguintes."
                 ],
                 [
                   "Vetor dinâmico · anexar ao fim",
-                  "O(1) amortizado",
-                  "Uma realocação isolada pode custar Θ(n)."
+                  "Custo: O(1) amortizado. Pior caso: uma realocação isolada pode custar Θ(n)."
                 ],
                 [
                   "Lista ligada · localizar posição",
-                  "Θ(n)",
-                  "É necessário percorrer os nós."
+                  "Custo: Θ(n). Condição: é necessário percorrer os nós."
                 ],
                 [
                   "Lista ligada · inserir após nó localizado",
-                  "Θ(1)",
-                  "Localizar o nó pode custar Θ(n)."
+                  "Custo: Θ(1). Atenção: localizar o nó pode custar Θ(n)."
                 ],
                 [
                   "Pilha · inserir/remover no topo",
-                  "O(1) amortizado",
-                  "O redimensionamento do vetor pode custar Θ(n)."
+                  "Custo: O(1) amortizado. Pior caso: o redimensionamento do vetor pode custar Θ(n)."
                 ],
                 [
                   "Fila circular · inserir/remover",
-                  "Θ(1)",
-                  "Atualiza índices e contador; não desloca elementos."
+                  "Custo: Θ(1). Condição: atualiza índices e contador; não desloca elementos."
                 ],
                 [
                   "Tabela hash · buscar/inserir/remover",
-                  "O(1) esperado",
-                  "Θ(n) no pior caso, com muitas colisões."
+                  "Custo: O(1) esperado. Pior caso: Θ(n), com muitas colisões."
                 ],
                 [
                   "Árvore balanceada · buscar/inserir/remover",
-                  "O(log n)",
-                  "Busca por intervalo: O(log n + k)."
+                  "Custo: O(log n). Busca por intervalo: O(log n + k)."
                 ],
                 [
                   "Fila de prioridade (heap binário)",
-                  "Consultar topo: O(1); inserir/remover: O(log n)",
-                  "A ordem é por prioridade, não FIFO; inserir/remover percorre a altura do heap."
+                  "Consultar topo: O(1). Inserir/remover: O(log n). A ordem é por prioridade, não FIFO; inserir/remover percorre a altura do heap."
                 ]
               ]
             },
@@ -5282,7 +5271,7 @@
                   "title": "Validar e alterar",
                   "state": "3 > 0 → verdadeiro\nquantidade = 3",
                   "explanation": "O método preserva a quantidade não negativa.",
-                  "tip": "O método público pode impor uma regra de validade.",
+                  "tip": "A validação no método de entrada protege a invariante. Neste exemplo, adicionar tem acesso de pacote porque não declara public.",
                   "visuals": [
                     {
                       "kind": "references",
@@ -5600,39 +5589,32 @@
               "title": "Polimorfismo em Java: como a chamada é resolvida",
               "headers": [
                 "Regra",
-                "Resolução",
-                "Armadilha"
+                "Como funciona e cuidado"
               ],
               "rows": [
                 [
                   "Sobrecarga (overload)",
-                  "Mesmo nome e parâmetros diferentes; escolha em compilação, considerando tipos estáticos.",
-                  "O tipo dinâmico do objeto não escolhe a sobrecarga."
+                  "Escolhida em compilação pelos tipos estáticos dos argumentos. Cuidado: o tipo dinâmico do objeto não escolhe a sobrecarga."
                 ],
                 [
                   "Sobrescrita (override)",
-                  "Mesma assinatura redefinida na subclasse; implementação escolhida em execução pelo objeto real.",
-                  "A referência pode ser Animal e o objeto ser Cao."
+                  "Mesma assinatura redefinida na subclasse; a implementação é escolhida em execução pelo objeto real. Exemplo: a referência pode ser Animal e o objeto, Cao."
                 ],
                 [
                   "Método static",
-                  "Associado à classe; pode ser ocultado, não sobrescrito por despacho dinâmico.",
-                  "Não confundir ocultação com override."
+                  "Associado à classe e ocultável, não sobrescrito por despacho dinâmico. Cuidado: não confundir ocultação com override."
                 ],
                 [
                   "Método private",
-                  "Não é herdado como método sobrescrevível.",
-                  "Uma declaração de mesmo nome na subclasse não sobrescreve o método privado."
+                  "Não é herdado como método sobrescrevível. Uma declaração de mesmo nome na subclasse não sobrescreve o método privado."
                 ],
                 [
                   "Método final",
-                  "Não pode ser sobrescrito na subclasse.",
-                  "A implementação não pode ser substituída."
+                  "Não pode ser sobrescrito na subclasse."
                 ],
                 [
                   "Retorno covariante",
-                  "A sobrescrita pode retornar um subtipo do retorno original, sem alterar os parâmetros.",
-                  "Não é sobrecarga: não depende de mudar a lista de parâmetros."
+                  "A sobrescrita pode retornar um subtipo do retorno original sem alterar os parâmetros. Não é sobrecarga."
                 ]
               ]
             },
