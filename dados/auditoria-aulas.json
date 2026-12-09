@@ -7507,27 +7507,6 @@
         "reserved_at": "2026-12-08T03:52:27.398Z",
         "expires_at": "2026-12-08T05:52:27.398Z",
         "status": "reserved"
-      },
-      "ima-2026-11-24": {
-        "execution_id": "a01-vinculos-fix-20261209-7c92",
-        "fence_token": "a01-vinculos-fix-20261209-7c92",
-        "reserved_at": "2026-12-09T17:27:42Z",
-        "expires_at": "2026-12-09T19:27:42.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-vinculos-fix-20261209-7c92",
-        "fence_token": "a01-vinculos-fix-20261209-7c92",
-        "reserved_at": "2026-12-09T17:27:42Z",
-        "expires_at": "2026-12-09T19:27:42.000Z",
-        "status": "reserved"
-      },
-      "global:ti-literal": {
-        "execution_id": "a01-vinculos-fix-20261209-7c92",
-        "fence_token": "a01-vinculos-fix-20261209-7c92",
-        "reserved_at": "2026-12-09T17:27:42Z",
-        "expires_at": "2026-12-09T19:27:42.000Z",
-        "status": "reserved"
       }
     },
     "checkpoints": {
@@ -8888,7 +8867,7 @@
       "ima-2026-11-24": {
         "execution_id": "a01-final-ci-20261209-1709-b7e2",
         "status": "implementado_aguardando_validacao",
-        "reference_head": "d1134dec305ed109fc648f267f65b120a164613e",
+        "reference_head": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c",
         "pull_request": 9,
         "materials": [
           "ima-2026-11-24"
@@ -8985,7 +8964,7 @@
           "Inspecionar capturas reais 385 CSS DPR3 (POCO aproximado) e desktop e todos os estados relevantes; corrigir sobreposições/legibilidade; teste de aparelho físico não realizado.",
           "Integrar PR somente após CI pertinente terminal e satisfatório; confirmar Pages e identidade dos assets e verificação publicada. Sem homologação ou início de A02."
         ],
-        "next_action": "Retomar na PR #9, consultar HEAD/runs e logs, reservar novamente por CAS antes de editar; reconciliar alterações documentais da main sem desfazer implementações. Continuar Aula 01; nenhum novo prompt enquanto houver CI ativo.",
+        "next_action": "Reconciliar workflow de geradores 48363210491 e demais runs do candidato, corrigir falhas restantes, confirmar integração/publicação; reconciliar checkpoint e reservas da main antes do merge. Não homologar nem emitir novo prompt com CI ativo.",
         "prior_checkpoint": {
           "execution_id": "a01-ci-fix-20261209-1340-7e9b",
           "at": "2026-12-09T13:59:43.564Z",
@@ -11533,6 +11512,45 @@
             "status": "in_progress",
             "note": "A primeira execução revelou duas falhas de teste; asserção de métricas foi atualizada e as dicas/fontes foram complementadas. Aguardar novos runs no HEAD atual."
           }
+        },
+        "followup_vinculos_20261209": {
+          "execution_id": "a01-vinculos-fix-20261209-7c92",
+          "reference_head": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c",
+          "status": "implementado_aguardando_validacao",
+          "file": "scripts/verificar-vinculos-ima.mjs",
+          "failure": {
+            "run": 48361806536,
+            "job": 148510187609,
+            "reason": "SyntaxError: Invalid regular expression flags; escapes duplicados na linha 44"
+          },
+          "verified": [
+            "Compilação sintática do script completo em JavaScript após remoção dos imports e definição de root para ambiente de teste.",
+            "Seção de rastreabilidade A01 e classificação de 47 aulas executada com assert equivalente em memória contra JSON e HTML reais do candidato; 37 IDs, 36 válidos, um anulado; TI-LIT-195 e BASE-TI conferidos. Não executada integralmente a primeira parte de 264 vínculos em 53 arquivos; CI responsável."
+          ],
+          "runs": [
+            {
+              "id": 48363210491,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
+            },
+            {
+              "id": 48363210456,
+              "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
+            },
+            {
+              "id": 48363210584,
+              "name": "Validar navegação e leitura mobile",
+              "status": "in_progress",
+              "conclusion": null,
+              "head_sha": "ad1df6b374fc2fe4eac66a3e24866182b7f3418c"
+            }
+          ],
+          "next_action": "Reconciliar workflow de geradores 48363210491 e demais runs do candidato, corrigir falhas restantes, confirmar integração/publicação; reconciliar checkpoint e reservas da main antes do merge. Não homologar nem emitir novo prompt com CI ativo."
         }
       },
       "ima-2026-11-25": {
