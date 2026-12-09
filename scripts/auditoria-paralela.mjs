@@ -34,17 +34,76 @@ export function renew(s,{run,ids,now=Date.now()}) {
 export function releaseGlobal(s,{run,now=Date.now()}) {
   const out=structuredClone(s),p=state(out);owner(p,'global:integration',run,now);delete p.leases['global:integration'];return out;
 }
-export function checkpoint(s,{run,id,evidence,now=Date.now()}) {
-  const out=structuredClone(s),p=state(out);owner(p,id,run,now);assert(evidence?.next_action&&evidence?.pending?.length,'Checkpoint needs pending work and next action');p.checkpoints[id]={...evidence,execution_id:run,at:new Date(now).toISOString()};delete p.leases[id];return out;
+// New checkpoints use a compact versioned contract; legacy records remain readable.
+const cpStatuses = new Set(['parcial','implementado_aguardando_validacao','validacao_falhou','bloqueio_externo']);
+const sha = v => typeof v==='string' && /^[0-9a-f]{40}$/i.test(v);
+const opaque = v => typeof v==='string' && /^[A-Za-z0-9_-]{16,128}$/.test(v);
+const stringList = a => Array.isArray(a) && a.every(v=>typeof v==='string'&&v.trim().length>0);
+const recursiveKeys = new Set(['prior_checkpoint','prior_audit_current']);
+function noRecursiveEvidence(v) {
+  if (!v || typeof v!=='object') return;
+  for (const [k,child] of Object.entries(v)) {
+    assert(!recursiveKeys.has(k),'Use a Git reference instead of recursive evidence: '+k);
+    noRecursiveEvidence(child);
+  }
+}
+function cycleFor(previous,run,explicit) {
+  const inherited=previous?.cycle_id??previous?.execution_id;
+  if(inherited&&explicit) assert(inherited===explicit,'Cannot change a resumed audit cycle');
+  const cycle=explicit??inherited??run;
+  assert(opaque(cycle),'Stable opaque cycle_id required');return cycle;
+}
+export function validateCheckpoint(e) {
+  assert(e?.schema_version===2&&opaque(e.cycle_id)&&cpStatuses.has(e.status),'Invalid checkpoint version/cycle/state');
+  assert(sha(e.head)&&typeof e.branch==='string'&&e.branch.trim(),'Checkpoint needs HEAD and branch');
+  assert(stringList(e.files)&&stringList(e.commits)&&e.commits.every(sha),'Checkpoint needs file/commit lists');
+  assert(Array.isArray(e.runs)&&e.runs.every(r=>r&&typeof r==='object'&&(typeof r.id==='string'||Number.isSafeInteger(r.id))&&typeof r.status==='string'),'Checkpoint needs run observations');
+  assert(stringList(e.pending)&&e.pending.length>0&&typeof e.next_action==='string'&&e.next_action.trim(),'Checkpoint needs pending work and next action');
+  if(e.status==='implementado_aguardando_validacao') assert(e.commits.length>0,'Implemented checkpoint needs commit');
+  if(e.status==='bloqueio_externo') assert(typeof e.blocker==='string'&&e.blocker.trim(),'Blocked checkpoint needs concrete blocker');
+  if(e.prior_checkpoint_ref!==undefined) assert(sha(e.prior_checkpoint_ref),'Invalid prior checkpoint Git commit');
+  noRecursiveEvidence(e);
+  assert(JSON.stringify(e).length<=24000,'Checkpoint too large: preserve evidence by Git/issue reference');
+  return true;
+}
+export function release(s,{run,ids,now=Date.now()}) {
+  validNow(now);const out=structuredClone(s),p=state(out);
+  for(const id of new Set(ids)) owner(p,id,run,now);
+  for(const id of new Set(ids)) delete p.leases[id];
+  return out;
+}
+export function checkpoint(s,{run,id,evidence,releaseIds=[],now=Date.now()}) {
+  validNow(now);const out=structuredClone(s),p=state(out);owner(p,id,run,now);
+  const previous=p.checkpoints[id],cycle_id=cycleFor(previous,run,evidence?.cycle_id);
+  const cp={...evidence,schema_version:2,cycle_id,execution_id:run,at:new Date(now).toISOString()};
+  if(previous) assert(sha(cp.prior_checkpoint_ref),'Replacement checkpoint needs prior Git commit reference');
+  validateCheckpoint(cp);
+  assert(stringList(releaseIds),'Invalid releaseIds');
+  const ids=new Set([id,...releaseIds]);
+  if(p.leases['global:integration']?.execution_id===run) ids.add('global:integration');
+  for(const target of ids) owner(p,target,run,now);
+  p.checkpoints[id]=cp;
+  for(const target of ids) delete p.leases[target];
+  return out;
 }
 export function complete(s,{run,id,evidence,now=Date.now()}) {
-  const out=structuredClone(s),p=state(out),key=run+':'+id;if(p.completed[key])return out;
-  owner(p,id,run,now);assert(evidence?.theory_verified===true&&evidence?.questions_verified===true&&evidence?.tests_verified===true&&evidence?.deploy_verified===true&&evidence?.commits?.length,'Evidence of integrated acceptance required');
+  validNow(now);const out=structuredClone(s),p=state(out),key=run+':'+id;if(p.completed[key])return out;
+  owner(p,id,run,now);
+  const previous=p.checkpoints[id],cycle_id=cycleFor(previous,run,evidence?.cycle_id),cycleKey=cycle_id+':'+id;
+  assert(!p.completed_cycles?.[cycleKey],'Audit cycle already accepted; release owned lease without new increment');
+  assert(!p.completed[cycleKey],'Legacy audit cycle already accepted');
+  assert(evidence?.theory_verified===true&&evidence?.questions_verified===true&&evidence?.tests_verified===true&&evidence?.deploy_verified===true&&evidence?.commits?.length,'Evidence of integrated acceptance required');
+  assert(stringList(evidence.commits)&&evidence.commits.every(sha),'Acceptance needs commit SHAs');
+  assert(evidence.pending===undefined||(Array.isArray(evidence.pending)&&evidence.pending.length===0),'Acceptance cannot retain pending work');
+  noRecursiveEvidence(evidence);
   const l=out.lessons[id];assert(l&&l.status!=='arquivado'&&Number.isInteger(l.count)&&l.count>=0);
   const corrective=(out.integrated_audit?.corrective_queue??[]).find(x=>x.id===id&&x.status!=='concluida');
+  if(previous?.count_after>previous?.count_before&&!corrective) throw Error('Legacy checkpoint may already have been counted; reconcile before acceptance');
   const before=l.count;if(!corrective)l.count++;else corrective.status='concluida';
-  const event={...evidence,execution_id:run,date:new Date(now).toISOString(),count_before:before,count_after:l.count};
-  l.last_audit=event.date.slice(0,10);(l.history??=[]).push(event);p.completed[key]=event;delete p.leases[id];delete p.checkpoints[id];
+  const event={...evidence,cycle_id,execution_id:run,date:new Date(now).toISOString(),count_before:before,count_after:l.count};
+  l.last_audit=event.date.slice(0,10);(l.history??=[]).push(event);p.completed[key]=event;
+  (p.completed_cycles??={})[cycleKey]=key;
+  delete p.leases[id];delete p.checkpoints[id];
   if(out.integrated_audit?.checkpoint?.id===id)delete out.integrated_audit.checkpoint;
   return out;
 }
