@@ -6,7 +6,7 @@ import {VISUAL_TYPES,renderVisual} from "./componentes-visuais.mjs";
  const paragraphs=v=>list(v,"parágrafos").map(x=>typeof x==="string"?`<p>${str(x,"parágrafo")}</p>`:x&&typeof x==="object"&&!Array.isArray(x)?`<p><strong>${str(x.term,"termo")}:</strong> ${str(x.text,"explicação")}</p>`:fail("Parágrafo inválido")).join("");
  const items=(v,ordered=false)=>`<${ordered?"ol":"ul"}>${list(v,"itens").map(x=>`<li>${str(x,"item")}</li>`).join("")}</${ordered?"ol":"ul"}>`;
 // Visualizações declaradas por etapa; compartilham o roteiro e o CSS do depurador.
-function renderDemoVisuals(groups){
+export function renderDemoVisuals(groups){
  if(groups===undefined)return "";
  if(!Array.isArray(groups)||groups.length<1||groups.length>8)fail("Grupos visuais inválidos");
  const kinds=new Set(["frames","references","dependencies","collection","interval","variables","metrics","output"]);
