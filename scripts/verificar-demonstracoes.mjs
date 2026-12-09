@@ -203,6 +203,7 @@ try {
         await auto.clock.runFor(500);
         if(await exemplo.locator('[data-demo-progress]').textContent()!=='Etapa '+passo+' de '+etapas)break;
       }
+      assert.equal(await exemplo.locator('.ce-debug-cell[aria-label]:not([role="group"])').count(),0,'Células rotuladas precisam de role=group: '+titulo+'; etapa '+(passo+1));
       assert.equal(await exemplo.locator('[data-demo-progress]').textContent(),'Etapa '+(passo+1)+' de '+etapas,
         'Reprodução sob comando: '+titulo+'; etapa '+(passo+1)+'; código visível='+await exemplo.getAttribute('data-demo-in-view')+'; botão='+await exemplo.locator('[data-demo-action="pause"]').textContent());
     }

@@ -3578,7 +3578,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "A teoria das seções d24-2-1 e d24-2-2 cobre classes, objetos, atributos, métodos, encapsulamento, associação, agregação, composição, herança, polimorfismo, sobrecarga, sobrescrita e retorno covariante. A Q3 foi revisada para explicitar que Pagamento existe independentemente e pode ser compartilhado, tornando Associação a resposta inequívoca; a Q15 avalia composição pelo ciclo de vida; a questão integradora de polimorfismo cobre despacho dinâmico, sobrecarga e retorno covariante. Exemplos Java e diagramas UML complementam a teoria. Evidência revisada; aceite semântico global permanece pendente."
+      "verification": "Revisão semântica em 09/12/2026: d24-2-1 cobre classe/objeto, atributos/métodos, encapsulamento, herança e composição; d24-2-2 cobre abstração, despacho dinâmico, sobrecarga, sobrescrita, tipo estático/dinâmico e retorno covariante. As questões candidatas tratam encapsulamento, associação versus composição, abstração e polimorfismo. Padrões GoF e arquitetura permanecem objetivos distintos. Classificação evidencia_candidata_aceite_pendente mantida; esta análise não equivale à homologação humana."
     },
     {
       "id": "TI-LIT-152",
@@ -3597,7 +3597,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e exemplo antes/depois de SRP na seção d24-2-3; questão candidata ima-d24-audit3-srp. Aceite semântico permanece pendente de revisão final."
+      "verification": "Revisão semântica em 09/12/2026: d24-2-3 apresenta SRP por motivo independente de mudança; o exemplo separa regra de negócio, apresentação e persistência, e o depurador acompanha cálculo versus formato. A questão ima-d24-audit3-srp avalia razões independentes. Classificação evidencia_candidata_aceite_pendente mantida até homologação."
     },
     {
       "id": "TI-LIT-153",
@@ -3616,7 +3616,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria e demonstração de OCP na seção d24-2-3; questão candidata ima-d24-audit3-ocp. Aceite semântico permanece pendente de revisão final."
+      "verification": "Revisão semântica em 09/12/2026: d24-2-3 explica extensão sem modificação indevida; a estratégia de frete demonstra extensão sem editar o núcleo, com depurador antes/depois. A questão ima-d24-audit3-ocp avalia a distinção. Classificação evidencia_candidata_aceite_pendente mantida até homologação."
     },
     {
       "id": "TI-LIT-154",
@@ -3635,7 +3635,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria de substituibilidade e contratos na seção d24-2-3; questão candidata ima-alg-audit2-d24-2-v1 testa fortalecimento de pré-condição. Aceite semântico permanece pendente de revisão final."
+      "verification": "Revisão semântica em 09/12/2026: d24-2-3 explica substituibilidade e contrato observável; ContaBloqueada demonstra como fortalecer pré-condição quebra o contrato, e o depurador LSP acompanha o despacho. A questão ima-alg-audit2-d24-2-v1 avalia a violação. Classificação evidencia_candidata_aceite_pendente mantida até homologação."
     },
     {
       "id": "TI-LIT-155",
@@ -3654,7 +3654,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria de interfaces específicas e exemplo ISP na seção d24-2-3; questão candidata ima-d24-aprofundamento-20261207-4. Aceite semântico permanece pendente de revisão final."
+      "verification": "Revisão semântica em 09/12/2026: d24-2-3 explica segregação por capacidade. O exemplo e o depurador ISP foram fortalecidos: o cliente chama apenas imprimir, mas o contrato amplo exige digitalizar; a dependência indevida existe antes de qualquer chamada ou exceção. A questão ima-d24-aprofundamento-20261207-4 avalia a dependência desnecessária. Classificação evidencia_candidata_aceite_pendente mantida até homologação."
     },
     {
       "id": "TI-LIT-156",
@@ -3679,7 +3679,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Teoria de DIP e injeção de dependência na seção d24-2-3; questões candidatas ima-alg-d24-23-v1 e ima-d24-audit3-di-dip distinguem abstração de técnica de injeção. Aceite semântico permanece pendente de revisão final."
+      "verification": "Revisão semântica em 09/12/2026: d24-2-3 distingue DIP de injeção; o exemplo/depurador mostram a política dependendo de abstração e recebendo colaborador. As questões ima-alg-d24-23-v1 e ima-d24-audit3-di-dip distinguem inversão da direção de dependências e técnica de injeção. Classificação evidencia_candidata_aceite_pendente mantida até homologação."
     },
     {
       "id": "TI-LIT-157",
@@ -4752,7 +4752,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Aula 01 (d24-1-2) oferece evidência de apoio para listas, conjuntos, mapas, hashing, pilhas e filas; suas questões avaliam operações e custos dessas estruturas. Aula 10 permanece como âncora principal para comprehensions e demais construções específicas de Python. A cobertura é candidata e não constitui aceite semântico."
+      "verification": "Revisão semântica em 09/12/2026: A01 d24-1-2 oferece apoio para set/dict, hash e custos de operações; Aula 10, seções d10-1-1 e d10-1-2, é a âncora principal para comprehensions. A questão ima-d24-audit3-conjunto avalia a parte de coleções; os itens da Aula 10 avaliam comprehension. A Aula 01 não cobre o objetivo integral; manter evidência candidata e não certificar cobertura completa."
     },
     {
       "id": "TI-LIT-196",
