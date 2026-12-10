@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T23:08:36Z",
+  "updated_at": "2026-12-10T01:33:16.171Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -6936,7 +6936,7 @@
         "withoutLinks": []
       }
     ],
-    "note": "66 grupos com material conforme verificação estrutural anterior; 7 aulas complementadas nesta execução com 56 novos itens e mapas de objetivos. Auditoria literal de todos os subitens ainda não certificada.",
+    "note": "66 grupos com material conforme verificação estrutural anterior; 7 aulas complementadas nesta execução com 56 novos itens e mapas de objetivos. Auditoria literal de todos os subitens ainda não certificada. Reconciliação técnica específica da Aula 01 registrada em 10/12/2026; não altera semantic_complete global.",
     "groups_with_material": 66,
     "groups_total": 66,
     "semantic_complete": false,
@@ -7176,7 +7176,32 @@
         "evidencia_candidata_aceite_pendente": 353,
         "parcial_requer_revisao": 0
       },
-      "status": "matriz_operacional_pendente_aceite"
+      "status": "matriz_operacional_pendente_aceite",
+      "a01_reconciliation": {
+        "date": "2026-12-10",
+        "status": "aceite_tecnico_especifico_a01_concluido",
+        "accepted_literal": [
+          "TI-LIT-151",
+          "TI-LIT-152",
+          "TI-LIT-153",
+          "TI-LIT-154",
+          "TI-LIT-155",
+          "TI-LIT-156"
+        ],
+        "accepted_complementary": [
+          "BASE-TI",
+          "BASE-TI-ALGORITMOS-INVARIANTE"
+        ],
+        "partial": [
+          {
+            "id": "TI-LIT-195",
+            "scope": "set/dict apoiados na A01; comprehensions permanecem na Aula 10."
+          }
+        ],
+        "global_matrix_status": "matriz_operacional_pendente_aceite",
+        "global_semantic_complete": false,
+        "note": "O aceite semântico técnico desta aula não altera a classificação agregada dos 353 objetivos nem encerra a issue #7."
+      }
     }
   },
   "integrated_audit": {
@@ -7216,7 +7241,7 @@
             "ima-alg-d24-23-v1"
           ]
         },
-        "note": "Complementação publicada; gerador, auditoria mobile e navegação/leitura global confirmados com sucesso para f3948384c36fac26e505f128bea786e37d6367c7 em 06/12/2026. Contador original 1 preservado; sem incremento no mesmo ciclo.",
+        "note": "Registro histórico da complementação inicial de 06/12 (oito questões naquele ciclo). O snapshot da publicação final e o encerramento técnico pós-PR 11 estão em postpublication_snapshot; contador original 1 preservado.",
         "commits": [
           "e713e98576d2af1d9ca5e269effa788ffaf9e651",
           "57ca9f6da8351f8f529ee9bcf54255271edf4123",
@@ -7228,7 +7253,116 @@
           47608590153,
           47608590133
         ],
-        "pending_global_runs": []
+        "pending_global_runs": [],
+        "postpublication_snapshot": {
+          "date": "2026-12-10",
+          "status": "encerrada_tecnicamente_aguardando_homologacao_humana",
+          "pull_request": 11,
+          "validated_code_head": "6105434f56319ab083b0be19fc3b8cb3dcc399d2",
+          "approved_candidate": "dc169e1a181ae4e8a656b4412da2c690e026f476",
+          "published_url": "https://andrewmoreira02.github.io/concurso-estudos/aulas/ima-2026-11-24.html",
+          "workflows": [
+            {
+              "id": 48444655519,
+              "name": "Validar geradores didáticos",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655519"
+            },
+            {
+              "id": 48444654667,
+              "name": "GitHub Pages build and deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444654667"
+            },
+            {
+              "id": 48444655498,
+              "name": "Evidências visuais dos depuradores",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655498"
+            },
+            {
+              "id": 48444655614,
+              "name": "Aceite funcional integral dos questionários",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655614"
+            },
+            {
+              "id": 48444655488,
+              "name": "Validar navegação e leitura mobile",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655488"
+            },
+            {
+              "id": 48444655496,
+              "name": "Auditoria mobile - conteúdo completo sem rolagem lateral",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655496"
+            },
+            {
+              "id": 48444655579,
+              "name": "Verificar código no site publicado",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655579"
+            },
+            {
+              "id": 48444655593,
+              "name": "Regressão dirigida IMA 32–34",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655593"
+            }
+          ],
+          "metrics": {
+            "sections": 6,
+            "debuggers": 16,
+            "steps": 243,
+            "questions": 37,
+            "valid_questions": 36,
+            "annulled_questions": 1,
+            "authorial_questions": 34,
+            "adapted_questions": 3
+          },
+          "audit_counter": 1,
+          "reservations_active_after_close": 0,
+          "improvements_removed": [
+            "04",
+            "23",
+            "24",
+            "25"
+          ],
+          "matrix_scope": {
+            "accepted_literal": [
+              "TI-LIT-151",
+              "TI-LIT-152",
+              "TI-LIT-153",
+              "TI-LIT-154",
+              "TI-LIT-155",
+              "TI-LIT-156"
+            ],
+            "accepted_complementary": [
+              "BASE-TI",
+              "BASE-TI-ALGORITMOS-INVARIANTE"
+            ],
+            "partial": [
+              {
+                "id": "TI-LIT-195",
+                "scope": "set/dict na A01; comprehensions permanecem na Aula 10."
+              }
+            ],
+            "global_semantic_complete": false,
+            "issue_7_closed": false
+          },
+          "pending": [
+            "Homologação humana explícita do usuário; não iniciar Aula 02 antes da aprovação."
+          ]
+        }
       },
       {
         "id": "ima-2026-11-25",
@@ -7483,20 +7617,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-24": {
-        "execution_id": "a01-postpublication-20261210-0115",
-        "reserved_at": "2026-12-10T01:15:00Z",
-        "expires_at": "2026-12-10T03:15:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-postpublication-20261210-0115",
-        "reserved_at": "2026-12-10T01:15:00Z",
-        "expires_at": "2026-12-10T03:15:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -8855,16 +8976,22 @@
       "ima-2026-11-24": {
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
-        "execution_id": "a01-integracao-final-20261209-2158",
-        "at": "2026-12-10T00:58:00Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "dc169e1a181ae4e8a656b4412da2c690e026f476",
+        "execution_id": "a01-postpublication-20261210-0115",
+        "at": "2026-12-10T01:33:16.171Z",
+        "status": "parcial",
+        "head": "8a5d045bf3cc769b9af344158fceaa22fdcb6a81",
         "branch": "main",
         "commits": [
           "1a15745207d691831b42bd5017e15e753520971c",
           "0cce4a80c4e7088ad969ca7073356eb6344e90f1",
           "938cb1a5b0dcdbeb148454e9feaf063114a9babf",
-          "dc169e1a181ae4e8a656b4412da2c690e026f476"
+          "dc169e1a181ae4e8a656b4412da2c690e026f476",
+          "6105434f56319ab083b0be19fc3b8cb3dcc399d2",
+          "ce5e6dc9dbe6cf4dba738b0375cc40cdc39bcf65",
+          "2045a5c03d71cacc19a03df76a07a3f156f5b1f4",
+          "fa52f4162ba3a487323f8af90c3df6e1a366be63",
+          "3e2cd715e340d2e1da257c97084dff8ceb1deff1",
+          "8a5d045bf3cc769b9af344158fceaa22fdcb6a81"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -8880,9 +9007,13 @@
           "scripts/capturar-depuradores.mjs",
           ".github/workflows/auditar-depuradores-visual.yml",
           "dados/rastreabilidade-ti-literal.json",
-          "dados/rastreabilidade-ti-complementos.json"
+          "dados/rastreabilidade-ti-complementos.json",
+          "melhorias.md",
+          "docs/CONTINUIDADE_E_AUTOMACOES.md",
+          "dados/cobertura-ima.json",
+          "dados/auditoria-aulas.json"
         ],
-        "prior_checkpoint_ref": "4c6f7394ce66bcda1779490ed4405a39ee34b5a5",
+        "prior_checkpoint_ref": "6105434f56319ab083b0be19fc3b8cb3dcc399d2",
         "pull_request": 11,
         "runs": [
           {
@@ -8908,6 +9039,62 @@
             "status": "completed",
             "conclusion": "success",
             "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48438298569"
+          },
+          {
+            "id": 48444655519,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655519"
+          },
+          {
+            "id": 48444654667,
+            "name": "GitHub Pages build and deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444654667"
+          },
+          {
+            "id": 48444655498,
+            "name": "Evidências visuais dos depuradores",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655498"
+          },
+          {
+            "id": 48444655614,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655614"
+          },
+          {
+            "id": 48444655488,
+            "name": "Validar navegação e leitura mobile",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655488"
+          },
+          {
+            "id": 48444655496,
+            "name": "Auditoria mobile - conteúdo completo sem rolagem lateral",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655496"
+          },
+          {
+            "id": 48444655579,
+            "name": "Verificar código no site publicado",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655579"
+          },
+          {
+            "id": 48444655593,
+            "name": "Regressão dirigida IMA 32–34",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655593"
           }
         ],
         "verified": [
@@ -8927,13 +9114,17 @@
           "Corrigida a quebra em CSS compartilhado com inline-block responsivo apenas de tokens de identificadores sintáticos, preservando tamanhos, cores e texto copiável e admitindo quebra se token individual não couber. Hash de blob CSS 09d1b64e4d69; HTML A01 regenerado por substituição exata da versão, código, IDs e conteúdo inalterados. Novo assert dirigido exige getSimpleName inteiro nos dois perfis. Candidato dc169e1a.",
           "Artefato 16350318723 do candidato dc169e1a, run 48438298577 success, baixado e aberto. Inspeção visual efetiva em montagens dos PNGs dos 16 depuradores, em ambos perfis 385×780 DPR3 e 1280×900 DPR1: estados inicial/intermediário/final e foco (128 imagens consultadas, não apenas geradas). Destaque sintático, controles, dicas presentes, foco visível e saídas acumuladas legíveis nas áreas capturadas, sem sobreposições bloqueantes observadas. Algumas capturas iniciais longas são recortes de viewport (ex. fila circular, Fibonacci e SRP), não mostram todo o painel de uma vez; manifesto e outros estados complementam, não alegar inspeção pixel a pixel de áreas fora do recorte. Manifesto dos 96 estados sem overflow horizontal >3px em demo/código/estado/controles. getSimpleName inteiro no código nos seis estados aferidos; texto corrido da instrução final ainda pode quebrar o identificador, sem perda de conteúdo. Aceite visual do código amostrado; não reabrir melhoria por mera preferência de quebra textual. Geradores e auditoria responsiva do candidato aprovados. 48438298569 ainda em execução na última consulta; não integrar antes de resultado pertinente.",
           "Navegação 48438298569: jobs smoke-mobile e smoke-adaptive e todos os passos aprovados.",
-          "Integração preparada a partir da árvore exata do candidato; main divergente exclusivamente em fila e registro de auditoria, preservados. Reservas liberadas atomicamente na integração por expected_sha."
+          "Integração preparada a partir da árvore exata do candidato; main divergente exclusivamente em fila e registro de auditoria, preservados. Reservas liberadas atomicamente na integração por expected_sha.",
+          "Reconciliação pós-integração: os oito workflows e todos os jobs/etapas terminaram com sucesso; nenhum teste foi enfraquecido ou repetido.",
+          "GitHub Pages publicado; verificação no site servido confirmou identidade de HTML/CSS/JS versionados, diagramas, sintaxe e cinco tabelas em seis larguras; zero overflow horizontal nos painéis verificados.",
+          "Snapshot de origem preservado: 16 depuradores, 243 etapas, seis subseções, 37 questões, 36 válidas, uma anulada, 34 autorais e três adaptadas.",
+          "Matrizes reconciliadas no escopo A01: TI-LIT-151–156 e BASE-TI/invariante com aceite semântico técnico; TI-LIT-195 parcial. semantic_complete global permanece false e issue #7 permanece aberta.",
+          "Melhorias 04, 23, 24 e 25 retiradas da fila; contador pedagógico preservado em 1; nenhuma reserva alheia foi alterada."
         ],
         "pending": [
-          "Reconciliar workflows push do commit integrador, Pages e identidade dos arquivos públicos.",
-          "Após comprovação, retirar 04/23/24/25 e consolidar fila/checkpoint; homologação humana pendente. Não iniciar A02."
+          "Homologação humana explícita do usuário; não iniciar Aula 02 antes da aprovação."
         ],
-        "next_action": "Localizar commit integrador com pais f649aaa3c2737f83de5182a9e54eb548f1363934 e dc169e1a181ae4e8a656b4412da2c690e026f476; consultar runs push e Pages, verificar identidade pública e fechar somente após sucesso.",
+        "next_action": "Apresentar a Aula 01 publicada ao usuário para homologação humana explícita; não iniciar Aula 02.",
         "reservations_released": true,
         "count_before": 1,
         "count_after": 1
