@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:07:00Z",
+  "updated_at": "2026-12-10T15:12:00Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7683,38 +7683,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-28": {
-        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
-        "reserved_at": "2026-12-10T15:07:00Z",
-        "expires_at": "2026-12-10T17:07:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
-        "reserved_at": "2026-12-10T15:07:00Z",
-        "expires_at": "2026-12-10T17:07:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-25": {
-        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
-        "reserved_at": "2026-12-10T15:07:00Z",
-        "expires_at": "2026-12-10T17:07:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-26": {
-        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
-        "reserved_at": "2026-12-10T15:07:00Z",
-        "expires_at": "2026-12-10T17:07:00Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-27": {
-        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
-        "reserved_at": "2026-12-10T15:07:00Z",
-        "expires_at": "2026-12-10T17:07:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -8439,188 +8408,292 @@
         "count_after": 1
       },
       "ima-2026-11-25": {
-        "execution_id": "manual-a02a05-20261210-0823-6c7f4d91",
-        "at": "2026-12-10T11:50:00Z",
-        "status": "integrado_ci_e_publicacao_aprovados_pendente_complemento_e_revisao_humana",
-        "count_before": 1,
-        "count_after": 1,
-        "sections_improved": 24,
-        "questions_before": 113,
-        "questions_after": 113,
-        "added_questions": 0,
-        "findings": [
-          "PR #14 integrado em fdde3a86c0c9797955d19678a91fb0e0b5856234.",
-          "24 subseções e 113 questões preservadas; IDs de leitura e questões mantidos.",
-          "17 diagramas SVG adicionados; quatro HTMLs e quatro questionários gerados a partir dos JSONs.",
-          "Seis workflows de validação pós-integração e Pages concluíram em sucesso."
+        "schema_version": 2,
+        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
+        "cycle_id": "mel-a02-a05-organizacao-20261210",
+        "lesson_id": "ima-2026-11-25",
+        "status": "implementado_aguardando_validacao",
+        "head": "fc48eca206dad6342df1fb1b35a327a49a66d8e2",
+        "branch": "completion/a02-a05-20261210",
+        "at": "2026-12-10T15:12:00Z",
+        "prior_checkpoint_ref": "c64a3ba9cc7f244dac009cbc30d72b321dad8b73",
+        "files": [
+          "dados/aulas-diarias/ima-2026-11-25.json",
+          "dados/questionarios/questoes-ima-2026-11-25.json",
+          "aulas/ima-2026-11-25.html",
+          "aulas/questoes-ima-2026-11-25.html",
+          "docs/MATRIZ_COBERTURA_A02_A05.md",
+          ".github/workflows/validar-geradores.yml"
         ],
-        "verified": [
-          "IDs das 24 subseções preservados.",
-          "IDs, enunciados, alternativas, gabaritos e classificações de procedência das 113 questões preservados.",
-          "Validar geradores didáticos: 48537212836 sucesso.",
-          "Questionários: 48537212878 sucesso.",
-          "Auditoria mobile: 48537212892 sucesso.",
-          "Navegação e leitura mobile: 48537212763 sucesso.",
-          "Regressão dirigida IMA 32–34: 48537212797 sucesso.",
-          "Verificação de código no site publicado: 48537212748 sucesso.",
-          "GitHub Pages: 48537209668 sucesso."
-        ],
-        "pending": [
-          "Aprofundar a Aula 05 sobre a Lei 15.190/2025 e alterações correlatas, com conferência de vigência e incidência.",
-          "Completar metadados e links oficiais dos cadernos/gabaritos nas questões adaptadas FURB e validar sua renderização.",
-          "Conferir a matriz de objetivos do edital e o mapeamento atômico objetivo → subseção → explicação → questão válida.",
-          "Revisão visual e homologação humana das quatro aulas pelo usuário."
+        "commits": [
+          "fdde3a86c0c9797955d19678a91fb0e0b5856234",
+          "4805f3730c422f8858e3e6811e00603cbcfe0b98",
+          "3318dd6802fe2e49adc884762a90303bcdde1286",
+          "fc48eca206dad6342df1fb1b35a327a49a66d8e2"
         ],
         "runs": [
-          48537212836,
-          48537212878,
-          48537212892,
-          48537212763,
-          48537212797,
-          48537212748,
-          48537209668
+          {
+            "id": 48572449345,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449475,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449589,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833856,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833805,
+            "conclusion": "failure",
+            "detail": "320px: geometria alterada durante captura na página histórica revisao-casan-ima.html; demais cinco larguras passaram"
+          },
+          {
+            "id": 48577030043,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030055,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030060,
+            "status": "in_progress"
+          }
         ],
-        "next_action": "Concluir os complementos legais e a rastreabilidade de fontes nos JSONs de origem, regenerar HTMLs e repetir validações; depois apresentar Aulas 02–05 para homologação do usuário. Não iniciar A06.",
-        "lesson_id": "ima-2026-11-25",
-        "question_count": 18
+        "verified": [
+          "24 IDs de subseção e 113 IDs/gabaritos de questões preservados no lote; 7 adaptações FURB mapeadas para campos oficiais renderizados.",
+          "Reprodução dos cinco HTMLs afetados comparada por hash Git aos artefatos do CI anterior; novos derivados incluídos no PR e checagem estrita restaurada.",
+          "Correção de distratores C/D em ima-gerais-d5-27-v1, sem alterar enunciado, alternativas ou gabarito.",
+          "A01 e A06 fora das alterações; contadores não incrementados."
+        ],
+        "pending": [
+          "Confirmar CI do candidato exato; investigar falha de captura 320px se persistir.",
+          "Integrar PR #15 somente com CI aprovado; conferir Pages e hashes servidos.",
+          "Revisão visual e homologação humana; avaliar item específico sobre LGLA conforme matriz (complemento)."
+        ],
+        "next_action": "Reconciliar runs 48577030043/48577030055/48577030060 do PR #15, sem repetir implementação. Se sucesso, conferir HEAD e leases, integrar e verificar publicação; se falha, corrigir causa comprovada. Não iniciar A06 nem alterar A01."
       },
       "ima-2026-11-26": {
-        "execution_id": "manual-a02a05-20261210-0823-6c7f4d91",
-        "at": "2026-12-10T11:50:00Z",
-        "status": "integrado_ci_e_publicacao_aprovados_pendente_complemento_e_revisao_humana",
-        "count_before": 1,
-        "count_after": 1,
-        "sections_improved": 24,
-        "questions_before": 113,
-        "questions_after": 113,
-        "added_questions": 0,
-        "findings": [
-          "PR #14 integrado em fdde3a86c0c9797955d19678a91fb0e0b5856234.",
-          "24 subseções e 113 questões preservadas; IDs de leitura e questões mantidos.",
-          "17 diagramas SVG adicionados; quatro HTMLs e quatro questionários gerados a partir dos JSONs.",
-          "Seis workflows de validação pós-integração e Pages concluíram em sucesso."
+        "schema_version": 2,
+        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
+        "cycle_id": "mel-a02-a05-organizacao-20261210",
+        "lesson_id": "ima-2026-11-26",
+        "status": "implementado_aguardando_validacao",
+        "head": "fc48eca206dad6342df1fb1b35a327a49a66d8e2",
+        "branch": "completion/a02-a05-20261210",
+        "at": "2026-12-10T15:12:00Z",
+        "prior_checkpoint_ref": "c64a3ba9cc7f244dac009cbc30d72b321dad8b73",
+        "files": [
+          "dados/aulas-diarias/ima-2026-11-26.json",
+          "dados/questionarios/questoes-ima-2026-11-26.json",
+          "aulas/ima-2026-11-26.html",
+          "aulas/questoes-ima-2026-11-26.html",
+          "docs/MATRIZ_COBERTURA_A02_A05.md",
+          ".github/workflows/validar-geradores.yml"
         ],
-        "verified": [
-          "IDs das 24 subseções preservados.",
-          "IDs, enunciados, alternativas, gabaritos e classificações de procedência das 113 questões preservados.",
-          "Validar geradores didáticos: 48537212836 sucesso.",
-          "Questionários: 48537212878 sucesso.",
-          "Auditoria mobile: 48537212892 sucesso.",
-          "Navegação e leitura mobile: 48537212763 sucesso.",
-          "Regressão dirigida IMA 32–34: 48537212797 sucesso.",
-          "Verificação de código no site publicado: 48537212748 sucesso.",
-          "GitHub Pages: 48537209668 sucesso."
-        ],
-        "pending": [
-          "Aprofundar a Aula 05 sobre a Lei 15.190/2025 e alterações correlatas, com conferência de vigência e incidência.",
-          "Completar metadados e links oficiais dos cadernos/gabaritos nas questões adaptadas FURB e validar sua renderização.",
-          "Conferir a matriz de objetivos do edital e o mapeamento atômico objetivo → subseção → explicação → questão válida.",
-          "Revisão visual e homologação humana das quatro aulas pelo usuário."
+        "commits": [
+          "fdde3a86c0c9797955d19678a91fb0e0b5856234",
+          "4805f3730c422f8858e3e6811e00603cbcfe0b98",
+          "3318dd6802fe2e49adc884762a90303bcdde1286",
+          "fc48eca206dad6342df1fb1b35a327a49a66d8e2"
         ],
         "runs": [
-          48537212836,
-          48537212878,
-          48537212892,
-          48537212763,
-          48537212797,
-          48537212748,
-          48537209668
+          {
+            "id": 48572449345,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449475,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449589,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833856,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833805,
+            "conclusion": "failure",
+            "detail": "320px: geometria alterada durante captura na página histórica revisao-casan-ima.html; demais cinco larguras passaram"
+          },
+          {
+            "id": 48577030043,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030055,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030060,
+            "status": "in_progress"
+          }
         ],
-        "next_action": "Concluir os complementos legais e a rastreabilidade de fontes nos JSONs de origem, regenerar HTMLs e repetir validações; depois apresentar Aulas 02–05 para homologação do usuário. Não iniciar A06.",
-        "lesson_id": "ima-2026-11-26",
-        "question_count": 16
+        "verified": [
+          "24 IDs de subseção e 113 IDs/gabaritos de questões preservados no lote; 7 adaptações FURB mapeadas para campos oficiais renderizados.",
+          "Reprodução dos cinco HTMLs afetados comparada por hash Git aos artefatos do CI anterior; novos derivados incluídos no PR e checagem estrita restaurada.",
+          "Correção de distratores C/D em ima-gerais-d5-27-v1, sem alterar enunciado, alternativas ou gabarito.",
+          "A01 e A06 fora das alterações; contadores não incrementados."
+        ],
+        "pending": [
+          "Confirmar CI do candidato exato; investigar falha de captura 320px se persistir.",
+          "Integrar PR #15 somente com CI aprovado; conferir Pages e hashes servidos.",
+          "Revisão visual e homologação humana; avaliar item específico sobre LGLA conforme matriz (complemento)."
+        ],
+        "next_action": "Reconciliar runs 48577030043/48577030055/48577030060 do PR #15, sem repetir implementação. Se sucesso, conferir HEAD e leases, integrar e verificar publicação; se falha, corrigir causa comprovada. Não iniciar A06 nem alterar A01."
       },
       "ima-2026-11-27": {
-        "execution_id": "manual-a02a05-20261210-0823-6c7f4d91",
-        "at": "2026-12-10T11:50:00Z",
-        "status": "integrado_ci_e_publicacao_aprovados_pendente_complemento_e_revisao_humana",
-        "count_before": 1,
-        "count_after": 1,
-        "sections_improved": 24,
-        "questions_before": 113,
-        "questions_after": 113,
-        "added_questions": 0,
-        "findings": [
-          "PR #14 integrado em fdde3a86c0c9797955d19678a91fb0e0b5856234.",
-          "24 subseções e 113 questões preservadas; IDs de leitura e questões mantidos.",
-          "17 diagramas SVG adicionados; quatro HTMLs e quatro questionários gerados a partir dos JSONs.",
-          "Seis workflows de validação pós-integração e Pages concluíram em sucesso."
+        "schema_version": 2,
+        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
+        "cycle_id": "mel-a02-a05-organizacao-20261210",
+        "lesson_id": "ima-2026-11-27",
+        "status": "implementado_aguardando_validacao",
+        "head": "fc48eca206dad6342df1fb1b35a327a49a66d8e2",
+        "branch": "completion/a02-a05-20261210",
+        "at": "2026-12-10T15:12:00Z",
+        "prior_checkpoint_ref": "c64a3ba9cc7f244dac009cbc30d72b321dad8b73",
+        "files": [
+          "dados/aulas-diarias/ima-2026-11-27.json",
+          "dados/questionarios/questoes-ima-2026-11-27.json",
+          "aulas/ima-2026-11-27.html",
+          "aulas/questoes-ima-2026-11-27.html",
+          "docs/MATRIZ_COBERTURA_A02_A05.md",
+          ".github/workflows/validar-geradores.yml"
         ],
-        "verified": [
-          "IDs das 24 subseções preservados.",
-          "IDs, enunciados, alternativas, gabaritos e classificações de procedência das 113 questões preservados.",
-          "Validar geradores didáticos: 48537212836 sucesso.",
-          "Questionários: 48537212878 sucesso.",
-          "Auditoria mobile: 48537212892 sucesso.",
-          "Navegação e leitura mobile: 48537212763 sucesso.",
-          "Regressão dirigida IMA 32–34: 48537212797 sucesso.",
-          "Verificação de código no site publicado: 48537212748 sucesso.",
-          "GitHub Pages: 48537209668 sucesso."
-        ],
-        "pending": [
-          "Aprofundar a Aula 05 sobre a Lei 15.190/2025 e alterações correlatas, com conferência de vigência e incidência.",
-          "Completar metadados e links oficiais dos cadernos/gabaritos nas questões adaptadas FURB e validar sua renderização.",
-          "Conferir a matriz de objetivos do edital e o mapeamento atômico objetivo → subseção → explicação → questão válida.",
-          "Revisão visual e homologação humana das quatro aulas pelo usuário."
+        "commits": [
+          "fdde3a86c0c9797955d19678a91fb0e0b5856234",
+          "4805f3730c422f8858e3e6811e00603cbcfe0b98",
+          "3318dd6802fe2e49adc884762a90303bcdde1286",
+          "fc48eca206dad6342df1fb1b35a327a49a66d8e2"
         ],
         "runs": [
-          48537212836,
-          48537212878,
-          48537212892,
-          48537212763,
-          48537212797,
-          48537212748,
-          48537209668
+          {
+            "id": 48572449345,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449475,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449589,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833856,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833805,
+            "conclusion": "failure",
+            "detail": "320px: geometria alterada durante captura na página histórica revisao-casan-ima.html; demais cinco larguras passaram"
+          },
+          {
+            "id": 48577030043,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030055,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030060,
+            "status": "in_progress"
+          }
         ],
-        "next_action": "Concluir os complementos legais e a rastreabilidade de fontes nos JSONs de origem, regenerar HTMLs e repetir validações; depois apresentar Aulas 02–05 para homologação do usuário. Não iniciar A06.",
-        "lesson_id": "ima-2026-11-27",
-        "question_count": 34
+        "verified": [
+          "24 IDs de subseção e 113 IDs/gabaritos de questões preservados no lote; 7 adaptações FURB mapeadas para campos oficiais renderizados.",
+          "Reprodução dos cinco HTMLs afetados comparada por hash Git aos artefatos do CI anterior; novos derivados incluídos no PR e checagem estrita restaurada.",
+          "Correção de distratores C/D em ima-gerais-d5-27-v1, sem alterar enunciado, alternativas ou gabarito.",
+          "A01 e A06 fora das alterações; contadores não incrementados."
+        ],
+        "pending": [
+          "Confirmar CI do candidato exato; investigar falha de captura 320px se persistir.",
+          "Integrar PR #15 somente com CI aprovado; conferir Pages e hashes servidos.",
+          "Revisão visual e homologação humana; avaliar item específico sobre LGLA conforme matriz (complemento)."
+        ],
+        "next_action": "Reconciliar runs 48577030043/48577030055/48577030060 do PR #15, sem repetir implementação. Se sucesso, conferir HEAD e leases, integrar e verificar publicação; se falha, corrigir causa comprovada. Não iniciar A06 nem alterar A01."
       },
       "ima-2026-11-28": {
-        "execution_id": "manual-a02a05-20261210-0823-6c7f4d91",
-        "at": "2026-12-10T11:50:00Z",
-        "status": "integrado_ci_e_publicacao_aprovados_pendente_complemento_e_revisao_humana",
-        "count_before": 1,
-        "count_after": 1,
-        "sections_improved": 24,
-        "questions_before": 113,
-        "questions_after": 113,
-        "added_questions": 0,
-        "findings": [
-          "PR #14 integrado em fdde3a86c0c9797955d19678a91fb0e0b5856234.",
-          "24 subseções e 113 questões preservadas; IDs de leitura e questões mantidos.",
-          "17 diagramas SVG adicionados; quatro HTMLs e quatro questionários gerados a partir dos JSONs.",
-          "Seis workflows de validação pós-integração e Pages concluíram em sucesso."
+        "schema_version": 2,
+        "execution_id": "manual-a02a05-reconcile-20261210-71c9",
+        "cycle_id": "mel-a02-a05-organizacao-20261210",
+        "lesson_id": "ima-2026-11-28",
+        "status": "implementado_aguardando_validacao",
+        "head": "fc48eca206dad6342df1fb1b35a327a49a66d8e2",
+        "branch": "completion/a02-a05-20261210",
+        "at": "2026-12-10T15:12:00Z",
+        "prior_checkpoint_ref": "c64a3ba9cc7f244dac009cbc30d72b321dad8b73",
+        "files": [
+          "dados/aulas-diarias/ima-2026-11-28.json",
+          "dados/questionarios/questoes-ima-2026-11-28.json",
+          "aulas/ima-2026-11-28.html",
+          "aulas/questoes-ima-2026-11-28.html",
+          "docs/MATRIZ_COBERTURA_A02_A05.md",
+          ".github/workflows/validar-geradores.yml"
         ],
-        "verified": [
-          "IDs das 24 subseções preservados.",
-          "IDs, enunciados, alternativas, gabaritos e classificações de procedência das 113 questões preservados.",
-          "Validar geradores didáticos: 48537212836 sucesso.",
-          "Questionários: 48537212878 sucesso.",
-          "Auditoria mobile: 48537212892 sucesso.",
-          "Navegação e leitura mobile: 48537212763 sucesso.",
-          "Regressão dirigida IMA 32–34: 48537212797 sucesso.",
-          "Verificação de código no site publicado: 48537212748 sucesso.",
-          "GitHub Pages: 48537209668 sucesso."
-        ],
-        "pending": [
-          "Aprofundar a Aula 05 sobre a Lei 15.190/2025 e alterações correlatas, com conferência de vigência e incidência.",
-          "Completar metadados e links oficiais dos cadernos/gabaritos nas questões adaptadas FURB e validar sua renderização.",
-          "Conferir a matriz de objetivos do edital e o mapeamento atômico objetivo → subseção → explicação → questão válida.",
-          "Revisão visual e homologação humana das quatro aulas pelo usuário."
+        "commits": [
+          "fdde3a86c0c9797955d19678a91fb0e0b5856234",
+          "4805f3730c422f8858e3e6811e00603cbcfe0b98",
+          "3318dd6802fe2e49adc884762a90303bcdde1286",
+          "fc48eca206dad6342df1fb1b35a327a49a66d8e2"
         ],
         "runs": [
-          48537212836,
-          48537212878,
-          48537212892,
-          48537212763,
-          48537212797,
-          48537212748,
-          48537209668
+          {
+            "id": 48572449345,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449475,
+            "conclusion": "success"
+          },
+          {
+            "id": 48572449589,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833856,
+            "conclusion": "success"
+          },
+          {
+            "id": 48575833805,
+            "conclusion": "failure",
+            "detail": "320px: geometria alterada durante captura na página histórica revisao-casan-ima.html; demais cinco larguras passaram"
+          },
+          {
+            "id": 48577030043,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030055,
+            "status": "in_progress"
+          },
+          {
+            "id": 48577030060,
+            "status": "in_progress"
+          }
         ],
-        "next_action": "Concluir os complementos legais e a rastreabilidade de fontes nos JSONs de origem, regenerar HTMLs e repetir validações; depois apresentar Aulas 02–05 para homologação do usuário. Não iniciar A06.",
-        "lesson_id": "ima-2026-11-28",
-        "question_count": 45
+        "verified": [
+          "24 IDs de subseção e 113 IDs/gabaritos de questões preservados no lote; 7 adaptações FURB mapeadas para campos oficiais renderizados.",
+          "Reprodução dos cinco HTMLs afetados comparada por hash Git aos artefatos do CI anterior; novos derivados incluídos no PR e checagem estrita restaurada.",
+          "Correção de distratores C/D em ima-gerais-d5-27-v1, sem alterar enunciado, alternativas ou gabarito.",
+          "A01 e A06 fora das alterações; contadores não incrementados."
+        ],
+        "pending": [
+          "Confirmar CI do candidato exato; investigar falha de captura 320px se persistir.",
+          "Integrar PR #15 somente com CI aprovado; conferir Pages e hashes servidos.",
+          "Revisão visual e homologação humana; avaliar item específico sobre LGLA conforme matriz (complemento)."
+        ],
+        "next_action": "Reconciliar runs 48577030043/48577030055/48577030060 do PR #15, sem repetir implementação. Se sucesso, conferir HEAD e leases, integrar e verificar publicação; se falha, corrigir causa comprovada. Não iniciar A06 nem alterar A01."
       },
       "ima-2027-01-18": {
         "schema_version": 2,
