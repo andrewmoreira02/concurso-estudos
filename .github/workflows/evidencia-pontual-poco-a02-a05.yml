@@ -1,0 +1,87 @@
+name: Evidência pontual A02-A05 — POCO
+on:
+  push:
+    branches: [audit/a02-a05-poco-20261210]
+permissions:
+  contents: read
+jobs:
+  captura:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          node scripts/regerar-materiais.mjs --check
+          npm install --no-save playwright-core@1.55.1
+          npx playwright install --with-deps chromium
+      - name: Capturar páginas e estados no perfil oficial
+        run: |
+          cat > .audit-poco-a02a05.mjs <<'EOF'
+          import {chromium} from 'playwright-core';
+          import assert from 'node:assert/strict';
+          import {readFileSync,mkdirSync,writeFileSync,existsSync} from 'node:fs';
+          import {createServer} from 'node:http';
+          import {resolve,sep,extname} from 'node:path';
+          import {once} from 'node:events';
+          import {execFileSync} from 'node:child_process';
+          const root=resolve('.'),profile=JSON.parse(readFileSync('config/mobile-profiles.json','utf8')).profiles['poco-f8-pro-approx'];
+          const server=createServer((req,res)=>{try{const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));assert(path.startsWith(root+sep));res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'}[extname(path)]||'application/octet-stream'});res.end(readFileSync(path));}catch{res.writeHead(404);res.end();}});
+          server.listen(0,'127.0.0.1');await once(server,'listening');const base='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});mkdirSync('poco-evidence',{recursive:true});const results=[];
+          const capture=(el,name)=>el.screenshot({path:'poco-evidence/'+name+'.png',animations:'disabled',scale:'css',timeout:15000});
+          const snap=(p,name)=>p.screenshot({path:'poco-evidence/'+name+'.png',animations:'disabled',scale:'css'});
+          async function audit(d){
+            const context=await browser.newContext({viewport:profile.viewport,deviceScaleFactor:profile.deviceScaleFactor,isMobile:profile.isMobile,hasTouch:profile.hasTouch});
+            await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+            const page=await context.newPage(),errors=[],r={lesson:d,components:[],quiz:[],variants:[],errors};results.push(r);
+            page.on('pageerror',e=>errors.push(e.message));
+            try{
+              const path='aulas/ima-2026-11-'+d+'.html',qpath='aulas/questoes-ima-2026-11-'+d+'.html';
+              r.blobs=Object.fromEntries([path,qpath].map(p=>[p,execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim()]));
+              await page.goto(base+'/'+path,{waitUntil:'networkidle'});
+              await page.addStyleTag({content:'html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}'});
+              r.viewport=await page.evaluate(()=>({w:innerWidth,h:innerHeight,dpr:devicePixelRatio,scroll:document.documentElement.scrollWidth}));
+              assert.deepEqual(r.viewport,{w:385,h:780,dpr:3,scroll:385});
+              await snap(page,d+'-lesson-top');
+              const index=page.getByRole('button',{name:'Abrir índice'});if(await index.count()){await index.click();await snap(page,d+'-index-open');await page.getByRole('button',{name:'Recolher índice'}).click();}
+              const marks=page.locator('article.nl-section [data-ce-read]');assert.equal(await marks.count(),6);
+              const links=await page.locator('#questoes a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+              const selector='article.nl-section :is(.ce-visual-example,.ce-visual,.ce-vd-mobile,.ce-mobile-table-cards,.diagram,.table-scroll,.tablewrap,.table-wrap,.nl-table-wrap,pre,.formula,.ce-formula-card,.ce-fraction-formula,.teaching-figure,.uml-symbol-card,svg[role="img"],img,table)';
+              const candidates=page.locator(selector);
+              for(let i=0;i<await candidates.count();i++){const el=candidates.nth(i);if(!await el.isVisible()||await el.evaluate((e,s)=>!!e.parentElement.closest(s),selector))continue;const info=await el.evaluate(e=>({section:e.closest('article').id,tag:e.tagName,text:(e.innerText||e.getAttribute('alt')||'').slice(0,120)}));const name=d+'-component-'+String(r.components.length+1).padStart(2,'0');await capture(el,name);r.components.push({name,...info});}
+              await marks.first().check();assert(await marks.first().isChecked());await capture(page.locator('article.nl-section .nl-end-read').first(),d+'-lido-on');await marks.first().uncheck();assert(!await marks.first().isChecked());await capture(page.locator('article.nl-section .nl-end-read').first(),d+'-lido-off');
+              await page.goto(base+'/'+qpath,{waitUntil:'networkidle'});const form=page.locator('form[data-ce-quiz]');await form.locator('[data-ce-question]').first().waitFor();await snap(page,d+'-quiz-top');
+              let ids=[],block=0;
+              do{
+                const items=await form.locator('[data-ce-question]').evaluateAll(fs=>fs.map(f=>({id:f.dataset.ceQuestion,answer:f.dataset.correct,choices:[...f.querySelectorAll('input[type=radio]')].map(r=>r.value)})));
+                assert(items.length);block++;const prefix=d+'-quiz-'+String(block).padStart(2,'0');await capture(form.locator('[data-ce-question]').first(),prefix+'-question');
+                assert.equal(await form.evaluate(f=>window.ConcursoQuiz.submit(f)),false);
+                if(block===1)await capture(form.locator('[data-ce-question]').first(),prefix+'-incomplete');
+                await form.evaluate((f,items)=>items.forEach((q,i)=>{const answer=i===0?q.choices.find(x=>x!==q.answer):q.answer;[...f.querySelectorAll('input[type=radio]')].find(r=>r.name===q.id&&r.value===answer).checked=true;}),items);
+                assert.equal(await form.evaluate(f=>window.ConcursoQuiz.submit(f)),true);
+                const feedback=form.locator('[data-ce-feedback] .ce-quiz-feedback-list>li');assert.equal(await feedback.count(),items.length);
+                assert.equal(await feedback.evaluateAll(fs=>fs.filter(x=>x.scrollWidth>x.clientWidth+2||x.getBoundingClientRect().right>innerWidth+2).length),0);
+                await capture(feedback.first(),prefix+'-wrong');if(items.length>1&&block===1)await capture(feedback.nth(1),prefix+'-correct');
+                assert.equal(await form.evaluate(f=>window.ConcursoQuiz.submit(f)),false);
+                ids.push(...items.map(q=>q.id));r.quiz.push({block,ids:items.map(q=>q.id)});
+                const next=form.getByRole('button',{name:'Próximo bloco de questões →'});if(!await next.count())break;assert(block<100);await next.click();await next.waitFor({state:'detached',timeout:5000});
+              }while(true);
+              assert.equal(ids.length,({25:18,26:16,27:34,28:45})[d]);assert.equal(new Set(ids).size,ids.length);
+              for(const href of links.filter(h=>h.includes('?'))){await page.goto(base+'/aulas/'+href,{waitUntil:'networkidle'});const q=page.locator('form[data-ce-quiz] [data-ce-question]');await q.first().waitFor();const first=await q.evaluateAll(fs=>fs.map(f=>f.dataset.ceQuestion));assert(first.length&&first.every(id=>ids.includes(id)));const name=d+'-range-'+String(r.variants.length+1).padStart(2,'0');await snap(page,name);r.variants.push({href,first,name});}
+              assert.deepEqual(errors,[]);r.ok=true;console.log('OK '+JSON.stringify({d,components:r.components.length,blocks:r.quiz.length,variants:r.variants.length,questions:ids.length,viewport:r.viewport}));
+            }catch(e){r.ok=false;r.error=String(e);console.error('FAIL '+d+' '+e);}finally{await context.close();}
+          }
+          try{await Promise.all([25,26,27,28].map(audit));}finally{await browser.close();server.closeAllConnections?.();await new Promise(ok=>server.close(ok));writeFileSync('poco-evidence/resultados.json',JSON.stringify({profile,results},null,2));}
+          if(results.length!==4||results.some(r=>!r.ok))process.exitCode=1;
+          EOF
+          node .audit-poco-a02a05.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: poco-a02-a05
+          path: poco-evidence/
+          if-no-files-found: error
+          retention-days: 14
