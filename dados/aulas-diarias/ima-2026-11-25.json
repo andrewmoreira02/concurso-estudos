@@ -50,11 +50,11 @@
             {
               "type": "diagram",
               "file": "assets/diagramas/ima-der-cliente-pedido.svg",
-              "title": "DER vertical: Cliente abre Ordem de Serviço",
               "alt": "Entidades Cliente e Ordem de Serviço, ligadas por abre, cardinalidade 1 para 0..N.",
               "explanation": [
                 "Cada ordem pertence a um cliente; o cliente pode ter zero ou muitas ordens. A FK fica em Ordem de Serviço."
-              ]
+              ],
+              "caption": "DER vertical: Cliente abre Ordem de Serviço"
             },
             {
               "type": "concept",
@@ -72,7 +72,8 @@
             },
             {
               "type": "code",
-              "code": "CREATE TABLE cliente (id integer PRIMARY KEY, nome text NOT NULL);\nCREATE TABLE pedido (\n  id integer PRIMARY KEY,\n  cliente_id integer NOT NULL REFERENCES cliente(id),\n  status text NOT NULL\n);"
+              "code": "CREATE TABLE cliente (id integer PRIMARY KEY, nome text NOT NULL);\nCREATE TABLE pedido (\n  id integer PRIMARY KEY,\n  cliente_id integer NOT NULL REFERENCES cliente(id),\n  status text NOT NULL\n);",
+              "language": "sql"
             }
           ],
           "legacy_source": {
@@ -94,6 +95,42 @@
               "paragraphs": [
                 "A chave primária identifica unicamente cada linha e não admite NULL. A chave estrangeira liga a outra tabela e impõe integridade referencial. UNIQUE impede duplicações, CHECK restringe valores e NOT NULL torna o preenchimento obrigatório. Uma FK pode referenciar uma chave candidata UNIQUE, inclusive na própria tabela; o tratamento de NULL em UNIQUE depende do SGBD. CHECK rejeita condições falsas, mas pode aceitar UNKNOWN: combine com NOT NULL se o campo for obrigatório.",
                 "NULL significa dado ausente ou desconhecido. Comparar coluna = NULL não identifica nulos em SQL: use IS NULL. A lógica SQL trabalha com verdadeiro, falso e desconhecido; por isso condições com NULL exigem atenção."
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Chaves e restrições: garantias distintas",
+              "headers": [
+                "Regra",
+                "O que garante",
+                "Atenção de prova"
+              ],
+              "rows": [
+                [
+                  "PRIMARY KEY",
+                  "Identifica cada linha; é única e não nula.",
+                  "Pode ser composta por mais de uma coluna."
+                ],
+                [
+                  "FOREIGN KEY",
+                  "Relaciona com chave existente; mantém integridade referencial.",
+                  "Pode aceitar NULL se a coluna não for NOT NULL."
+                ],
+                [
+                  "UNIQUE",
+                  "Impede duplicação dos valores/chaves definidos.",
+                  "Tratamento de NULL varia conforme o SGBD."
+                ],
+                [
+                  "CHECK",
+                  "Restringe valores por uma condição lógica.",
+                  "Em PostgreSQL, UNKNOWN não viola CHECK."
+                ],
+                [
+                  "NOT NULL",
+                  "Exige preenchimento da coluna.",
+                  "Não substitui PK, UNIQUE ou FK."
+                ]
               ]
             },
             {
@@ -129,7 +166,7 @@
               "type": "concept",
               "title": "Aprofundamento para a prova",
               "paragraphs": [
-                "Em SQL, UNKNOWN não passa no WHERE, mas uma restrição CHECK aceita UNKNOWN em SGBDs usuais. Exemplo: CHECK (saldo >= 0) não impede saldo NULL; para obrigar preenchimento, combine NOT NULL. Uma PK composta torna não nulos todos os componentes."
+                "Em PostgreSQL, CHECK é violada quando a expressão resulta em FALSE; TRUE ou NULL (UNKNOWN) é aceito. Assim, CHECK (saldo >= 0) não obriga saldo a ser informado: combine com NOT NULL. Confirme a regra específica do SGBD utilizado."
               ]
             },
             {
@@ -160,6 +197,17 @@
                 "1ª Forma Normal: cada campo deve conter valor atômico segundo o modelo; evite listas de telefones em uma única célula. 2ª Forma Normal: estando na 1FN, cada atributo não primo deve depender funcionalmente da totalidade de cada chave candidata, sem dependência parcial. Atributo primo é aquele que pertence a alguma chave candidata. 3ª Forma Normal: no caso didático usual, elimina dependências transitivas entre atributos não primos; a definição formal considera todas as dependências funcionais não triviais, conforme explicado adiante.",
                 "Normalizar diminui redundâncias e anomalias de inserção, alteração e exclusão. Não é obrigatório separar tudo em tabelas excessivas: a modelagem deve considerar as regras do negócio e consultas reais."
               ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/ima-bd-normalizacao-1fn-3fn.svg",
+              "alt": "Diagrama em quatro etapas que mostra valores atômicos na 1FN, dependência da chave inteira na 2FN e eliminação de dependência transitiva na 3FN.",
+              "explanation": [
+                "A 1FN organiza valores atômicos e elimina grupos repetitivos.",
+                "A 2FN remove dependências parciais de atributos não primos em uma chave candidata.",
+                "A 3FN trata dependências transitivas problemáticas; a decomposição deve permitir junção sem perda."
+              ],
+              "caption": "Normalização: da tabela única à decomposição"
             },
             {
               "type": "example",
@@ -329,7 +377,8 @@
             },
             {
               "type": "code",
-              "code": "SELECT status, COUNT(*) AS total\nFROM pedido\nWHERE cliente_id = 7\nGROUP BY status\nHAVING COUNT(*) >= 2\nORDER BY total DESC, status;"
+              "code": "SELECT status, COUNT(*) AS total\nFROM pedido\nWHERE cliente_id = 7\nGROUP BY status\nHAVING COUNT(*) >= 2\nORDER BY total DESC, status;",
+              "language": "sql"
             }
           ],
           "legacy_source": {
@@ -353,6 +402,16 @@
                 "Quando há várias linhas correspondentes, a junção aumenta o número de linhas. Por isso a contagem posterior deve ser feita com consciência: COUNT(o.id) conta ordens, COUNT(*) em LEFT JOIN conta inclusive a linha do cliente sem ordem.",
                 "RIGHT JOIN preserva todas as linhas da direita, mesmo sem correspondência à esquerda. FULL OUTER JOIN preserva as linhas sem par de ambos os lados, além das correspondências; preenche as colunas ausentes com NULL. Exemplo: A(id) contém 1 e 2, B(id) contém 2 e 3. Na junção por igualdade, INNER retorna (2,2); LEFT retorna também (1,NULL); RIGHT retorna também (NULL,3); FULL retorna os três pares. CROSS JOIN combina todas as linhas de A com todas as linhas de B, sem condição de igualdade. A ordem das linhas não é garantida sem ORDER BY."
               ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/ima-bd-joins-4-tipos.svg",
+              "alt": "Quatro painéis com o mesmo conjunto de chaves demonstram quais linhas cada tipo de JOIN preserva.",
+              "explanation": [
+                "Use o mesmo predicado de junção para comparar os resultados.",
+                "NULL nas colunas de um lado indica ausência de correspondência; não significa zero."
+              ],
+              "caption": "INNER, LEFT, RIGHT e FULL: comparação visual"
             },
             {
               "type": "example",
@@ -471,7 +530,8 @@
             },
             {
               "type": "code",
-              "code": "SELECT c.id, c.nome, COUNT(p.id) AS aprovados\nFROM cliente AS c\nLEFT JOIN pedido AS p\n  ON p.cliente_id = c.id AND p.status = 'aprovado'\nGROUP BY c.id, c.nome\nORDER BY c.id;"
+              "code": "SELECT c.id, c.nome, COUNT(p.id) AS aprovados\nFROM cliente AS c\nLEFT JOIN pedido AS p\n  ON p.cliente_id = c.id AND p.status = 'aprovado'\nGROUP BY c.id, c.nome\nORDER BY c.id;",
+              "language": "sql"
             }
           ],
           "legacy_source": {
@@ -494,6 +554,17 @@
                 "Uma transação reúne várias operações em uma unidade de trabalho. Atomicidade exige tudo ou nada; Consistência respeita restrições; Isolamento trata interferência entre transações; Durabilidade mantém resultados confirmados conforme a garantia do SGBD.",
                 "COMMIT confirma; ROLLBACK desfaz alterações ainda não confirmadas. O nível de isolamento importa: leituras sujas, não repetíveis, fantasmas e conflitos de escrita são comportamentos distintos."
               ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/ima-bd-transacao-acid.svg",
+              "alt": "Fluxo de uma transferência com BEGIN, débito, crédito e COMMIT; falhas antes da confirmação exigem ROLLBACK.",
+              "explanation": [
+                "Atomicidade evita confirmar apenas metade da operação.",
+                "A aplicação deve verificar as linhas afetadas e abortar se a origem ou o destino não corresponder às regras.",
+                "O diagrama é conceitual; o código abaixo usa PL/pgSQL do PostgreSQL."
+              ],
+              "caption": "Transação ACID: caminho de sucesso e de falha"
             },
             {
               "type": "example",
@@ -541,12 +612,6 @@
               ]
             },
             {
-              "type": "text",
-              "paragraphs": [
-                "Fechamento: reconstrua os conceitos e os exemplos de memória, confira as lacunas e abra as questões separadas. Extensão opcional: aprofundar dificuldades, sem preencher tempo artificialmente."
-              ]
-            },
-            {
               "type": "concept",
               "title": "Aprofundamento para a prova",
               "paragraphs": [
@@ -588,7 +653,8 @@
             },
             {
               "type": "code",
-              "code": "BEGIN;\nUPDATE conta SET saldo = saldo - 30\nWHERE id = 1 AND saldo >= 30;\n-- Se nenhuma linha foi alterada, ROLLBACK e interromper.\nUPDATE conta SET saldo = saldo + 30 WHERE id = 2;\n-- Se o destino não existe, ROLLBACK e interromper.\nCOMMIT;"
+              "code": "-- Exemplo PostgreSQL / PL/pgSQL: execute em um banco de teste.\nCREATE TABLE conta (\n  id INTEGER PRIMARY KEY,\n  saldo NUMERIC(12,2) NOT NULL CHECK (saldo >= 0)\n);\n\nINSERT INTO conta (id, saldo) VALUES\n  (1, 100.00),\n  (2, 50.00);\n\nCREATE OR REPLACE FUNCTION transferir(\n  p_origem INTEGER,\n  p_destino INTEGER,\n  p_valor NUMERIC\n) RETURNS VOID\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  linhas INTEGER;\nBEGIN\n  IF p_valor <= 0 OR p_origem = p_destino THEN\n    RAISE EXCEPTION 'Parâmetros inválidos';\n  END IF;\n\n  UPDATE conta\n     SET saldo = saldo - p_valor\n   WHERE id = p_origem\n     AND saldo >= p_valor;\n  GET DIAGNOSTICS linhas = ROW_COUNT;\n  IF linhas <> 1 THEN\n    RAISE EXCEPTION 'Conta de origem inexistente ou saldo insuficiente';\n  END IF;\n\n  UPDATE conta\n     SET saldo = saldo + p_valor\n   WHERE id = p_destino;\n  GET DIAGNOSTICS linhas = ROW_COUNT;\n  IF linhas <> 1 THEN\n    RAISE EXCEPTION 'Conta de destino inexistente';\n  END IF;\nEND;\n$$;\n\nBEGIN;\nSELECT transferir(1, 2, 30.00);\nCOMMIT;\n\nSELECT id, saldo FROM conta ORDER BY id;\n-- Se a função lançar exceção, a transação fica abortada: execute ROLLBACK.",
+              "language": "sql"
             },
             {
               "type": "concept",
@@ -596,6 +662,10 @@
               "paragraphs": [
                 "ACID: atomicidade é tudo ou nada; consistência preserva invariantes e restrições definidas quando transações corretas são executadas; isolamento controla interferência concorrente; durabilidade preserva efeitos confirmados conforme garantias e configuração. Consistência não é apenas leitura do último valor nem é sinônimo de consistência eventual de sistemas distribuídos."
               ]
+            },
+            {
+              "type": "warning",
+              "text": "Este exemplo é específico de PostgreSQL. Se a função lançar uma exceção, não confirme a transação: execute ROLLBACK no cliente. O COMMIT só deve ocorrer quando a chamada terminar sem erro."
             }
           ],
           "legacy_source": {
