@@ -111,3 +111,9 @@ Usar identificadores descritivos, sem abreviações evitáveis. Preservar sintax
 - Usar SVG acessível quando a relação espacial/estrutural for mais clara em figura (vetor, pilha/fila, árvore de chamadas, referências e dependências). Manter texto de apoio e descrição alternativa; não substituir a teoria por imagem.
 - Demonstrações começam pausadas, avançam por controles explícitos e mantêm código, estado, saída e dicas compreensíveis sem narração.
 - Evitar repetir o mesmo programa para demonstrar sucesso e ausência: preferir uma implementação e um roteiro que percorra ambos os casos.
+
+### Estados dos depuradores: variáveis, stdout e métricas
+- Usar os grupos declarativos `variables`, `output` e `metrics` apenas para variáveis/retornos reais, linhas efetivamente impressas e medidas didáticas, respectivamente. Retorno não é impressão; não inserir conceitos como LIFO/FIFO em métricas quantitativas.
+- `output` contém o prefixo cumulativo de stdout, com uma célula por linha e ordem/repetições preservadas; não aparece antes da primeira impressão. Dividir etapas que agreguem impressões distintas quando necessário e destacar a instrução efetivamente executada. O navegador reproduz um roteiro, não executa o programa.
+- O CSS compartilhado de demonstrações usa grade intrínseca para variáveis/métricas, saída em coluna única e estado textual compacto sem suprimir dados. Preservar fallback estático, código integral e visualizações de coleções.
+- Usar `scripts/verificar-saidas-depuradores.mjs` para comparar a execução dos programas com todos os prefixos declarados, conferindo os eventos e o DOM. A suíte de demonstrações integra a validação. Para novos roteiros, registrar independentemente as etapas de impressão e as linhas de código correspondentes; não derivar o resultado esperado do próprio painel.

@@ -61,7 +61,15 @@ assert.match(resultadoDemo,/resultado_encontrado/);
 assert.match(resultadoDemo,/resultado_ausente/);
 assert.match(resultadoDemo,/primeira linha/);
 assert.match(resultadoDemo,/segunda linha/);
-assert.match(resultadoDemo,/saída:\n10\n0/);
+// O stdout agora é estrutural, não um texto misturado ao estado do programa.
+const recursiva=resultadoDemo.match(/<section class="ce-demo" data-ce-demo data-ce-debugger aria-label="Soma recursiva: construção e retorno da pilha">[\s\S]*?<\/section>/)?.[0];
+assert.ok(recursiva,'Depurador de soma recursiva ausente');
+const saidasRecursivas=[...recursiva.matchAll(/<li data-demo-line="\d+">[\s\S]*?<\/li>/g)].map(([etapa])=>{
+ const painel=etapa.match(/data-demo-visual-kind="output"[\s\S]*?<div class="ce-debug-cells">([\s\S]*?)<\/div>/)?.[1];
+ return painel?[...painel.matchAll(/<small>[^<]*<\/small><span>([^<]*)<\/span>/g)].map(m=>m[1]):[];
+});
+assert.equal(saidasRecursivas.length,26);
+assert.deepEqual(saidasRecursivas,Array.from({length:26},(_,i)=>i<20?[]:i<25?["10"]:["10","0"]),'Saída recursiva somente após cada impressão, cumulativa');
 const invalida=structuredClone(aulaComDemo);invalida.modules[0].sections[0].blocks.find(b=>b.type==="demo").steps=[];assert.throws(()=>renderLesson(invalida),/2–30/);
 
 
