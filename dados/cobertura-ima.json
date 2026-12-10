@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "exam": "IMA-SC 2027 — Analista de Informática",
   "date": "2027-02-14",
   "title": "Matriz por tópicos do Anexo V IMA/SC 001/2026 — Analista de Informática (ANA)",
@@ -1929,6 +1929,61 @@
         "RLM-09"
       ],
       "note": "Conferência direta de subseções; vínculo editorial, não aceite semântico. TI-09 usa as seções diárias de AES/RSA/ECC, SHA-256/BCrypt e ICP-Brasil em vez de material apenas tangencial."
+    },
+    "a01_postpublication": {
+      "date": "2026-12-10",
+      "lesson_id": "ima-2026-11-24",
+      "status": "aceite_tecnico_especifico_concluido_aguardando_homologacao_humana",
+      "pull_request": 11,
+      "validated_commit": "6105434f56319ab083b0be19fc3b8cb3dcc399d2",
+      "approved_candidate": "dc169e1a181ae4e8a656b4412da2c690e026f476",
+      "objectives": {
+        "literal_accepted": [
+          "TI-LIT-151",
+          "TI-LIT-152",
+          "TI-LIT-153",
+          "TI-LIT-154",
+          "TI-LIT-155",
+          "TI-LIT-156"
+        ],
+        "complementary_accepted": [
+          "BASE-TI",
+          "BASE-TI-ALGORITMOS-INVARIANTE"
+        ],
+        "partial": [
+          {
+            "id": "TI-LIT-195",
+            "scope": "set/dict apoiados na A01; comprehensions permanecem na Aula 10."
+          }
+        ]
+      },
+      "evidence": {
+        "semantic_review": "PR 11, comentário 7569653267 e semantic_acceptance nas matrizes TI literal/complementos.",
+        "postintegration_runs": [
+          48444655519,
+          48444654667,
+          48444655498,
+          48444655614,
+          48444655488,
+          48444655496,
+          48444655579,
+          48444655593
+        ],
+        "public_site": "Verificação de identidade e comportamento no Pages, com HTML/assets versionados, diagramas, sintaxe e cinco tabelas em seis larguras; sem overflow horizontal nos painéis verificados."
+      },
+      "lesson_snapshot": {
+        "sections": 6,
+        "debuggers": 16,
+        "steps": 243,
+        "questions": 37,
+        "valid_questions": 36,
+        "annulled_questions": 1,
+        "authorial_questions": 34,
+        "adapted_questions": 3
+      },
+      "audit_counter": 1,
+      "scope_limit": "Aceite técnico apenas do escopo da Aula 01. Não certifica os demais objetivos do Anexo V, não altera o status global da matriz e não encerra issue #7.",
+      "human_approval": "Pendente de homologação explícita do usuário; não iniciar Aula 02 antes dela."
     }
   }
 }
