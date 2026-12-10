@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T20:39:04.429Z",
+  "updated_at": "2026-12-10T23:52:00.000Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -865,7 +865,30 @@
           "question_count": 16,
           "previously_validated_count": 8,
           "newly_validated_count": 8,
-          "final_acceptance_ref": "audit-20261206-2214-b8e7c2f1:ima-2026-12-09"
+          "final_acceptance_ref": "audit-20261206-2214-b8e7c2f1:ima-2026-12-09",
+          "provenance_reconciliation": {
+            "date": "2026-12-10",
+            "question_id": "ima-d09-furb23-q19-v1",
+            "previous_kind": "adaptada",
+            "corrected_kind": "autoral",
+            "reason": "A FURB Q19 original trata de referências a métodos (Method References); o item do quiz trata de peek(), findFirst() e Optional, sem correspondência temática suficiente para ser classificado como adaptação. O enunciado, o gabarito B e as justificativas permanecem inalterados.",
+            "id_preserved": true,
+            "aula_09": {
+              "total_questions": 16,
+              "previously_validated": 8,
+              "newly_validated": 8,
+              "newly_adapted": 2,
+              "newly_autoral": 6
+            },
+            "lote_a06_a10": {
+              "total_questions": 86,
+              "previously_validated": 48,
+              "newly_validated": 38,
+              "adapted_total": 5,
+              "autoral_total": 81
+            },
+            "counters_incremented": false
+          }
         }
       ]
     },
