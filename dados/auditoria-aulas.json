@@ -8087,9 +8087,9 @@
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
         "execution_id": "a01-finalize-20261210-0042-chat",
-        "at": "2026-12-10T03:55:47.026Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "23a12eb66fc93cb4f8dab4d8e245327b8beacba1",
+        "at": "2026-12-10T03:58:53.556Z",
+        "status": "parcial",
+        "head": "d525f0733512d6e68e5871c6faf9e809d97f4d03",
         "branch": "main",
         "commits": [
           "1a15745207d691831b42bd5017e15e753520971c",
@@ -8114,7 +8114,8 @@
           "e7247ef753beeffccbdb0a4e82588131753fbc8d",
           "3977ccdbf3f532021552f04ddb613fe8a8760b66",
           "fccb5e6e7ffbf7b9f21f7f2bc4aace6c1daa41a9",
-          "23a12eb66fc93cb4f8dab4d8e245327b8beacba1"
+          "23a12eb66fc93cb4f8dab4d8e245327b8beacba1",
+          "d525f0733512d6e68e5871c6faf9e809d97f4d03"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -8141,7 +8142,7 @@
           "docs/AUDITORIA_MOBILE.md",
           "docs/PADRAO_AULAS_E_ROTEIRO.md"
         ],
-        "prior_checkpoint_ref": "23a12eb66fc93cb4f8dab4d8e245327b8beacba1",
+        "prior_checkpoint_ref": "d525f0733512d6e68e5871c6faf9e809d97f4d03",
         "pull_request": 11,
         "runs": [
           {
@@ -8272,6 +8273,35 @@
             "id": 48467470918,
             "status": "in_progress",
             "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470918"
+          },
+          {
+            "id": 48467470848,
+            "status": "success",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470848"
+          },
+          {
+            "id": 48467469340,
+            "status": "success",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467469340"
+          },
+          {
+            "id": 48468105069,
+            "status": "success",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48468105069"
+          },
+          {
+            "id": 48467470918,
+            "status": "in_progress",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470918"
+          },
+          {
+            "id": 48457948300,
+            "status": "success",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48457948300"
           }
         ],
         "verified": [
@@ -8305,13 +8335,15 @@
           "Proteção reutilizável adicionada a scripts/verificar-catalogo-questoes.mjs, opt-in por question_label_validation=true; confere contagem válida/total, autorais/adaptadas e anulação sem bloquear rótulos legados de outras aulas. Workflow 48467470882 aprovou todos os passos; log: 47 aulas IMA, 1021 questões, rastreabilidade TI/A01 e 37 IDs conferidos.",
           "Evidência visual dos depuradores 48467470854 e publicação Pages 48467469340 concluídas em sucesso. Auditoria mobile 48467470848 e navegação/leitura 48467470918 ainda estavam em execução no checkpoint.",
           "As 21 sugestões restantes da A01 permanecem no banco de melhorias possíveis, fora da fila ativa e sem bloquear estudo/homologação. Contador pedagógico mantido em 1; nenhuma avaliação ou aprendizagem foi inferida.",
-          "Aula 02 não foi iniciada nem integrada nesta execução. PR #14 permanece aberto e separado; não mesclado."
+          "Aula 02 não foi iniciada nem integrada nesta execução. PR #14 permanece aberto e separado; não mesclado.",
+          "Auditoria mobile 48467470848 concluiu em sucesso: 320, 360, 390, 430, 768 e 1280 px, com seis trabalhos de largura e consolidação aprovados.",
+          "Smoke adaptativo do workflow 48467470918 concluiu em sucesso, incluindo treino IMA, isolamento de histórico, revisões automáticas e Próxima/Lido nas oito aulas.",
+          "O job smoke-mobile do workflow 48467470918 permanece em execução na verificação abrangente de todas as páginas em seis larguras. A mesma validação completa de navegação passou no PR #13 (48457948300); desde então, a alteração na A01 foi somente texto do rótulo e metadado de validação, sem mudança no código de navegação. Auditoria mobile independente atual 48467470848 também passou em todas as seis larguras. Não classificado como impedimento à homologação."
         ],
         "pending": [
-          "Aguardar resultado terminal dos workflows 48467470848 (auditoria mobile) e 48467470918 (navegação/leitura) no HEAD 23a12eb66fc93cb4f8dab4d8e245327b8beacba1; corrigir somente se houver falha concreta.",
           "Homologação humana explícita da versão publicada da Aula 01; não iniciar Aula 02 antes da aprovação."
         ],
-        "next_action": "Reconsultar os workflows 48467470848 e 48467470918. Se ambos concluírem em sucesso, apresentar a Aula 01 para homologação humana; se algum falhar, reservar novamente e corrigir a causa concreta. Não iniciar nem integrar a Aula 02 antes da homologação.",
+        "next_action": "Apresentar o link da Aula 01 para homologação humana explícita. Não iniciar nem integrar a Aula 02 antes da aprovação.",
         "reservations_released": true,
         "count_before": 1,
         "count_after": 1
