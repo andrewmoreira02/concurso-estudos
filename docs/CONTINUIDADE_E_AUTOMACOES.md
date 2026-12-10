@@ -838,3 +838,8 @@ A primeira verificação pública falhou por ordem de execução, não por diver
 - No fechamento da execução, as reservas foram liberadas e não havia workflow ativo.
 
 **Conclusão:** a infraestrutura didática compartilhada está tecnicamente consolidada, documentada, testada e publicada. Aulas 06–10 podem utilizar os padrões existentes sem nova alteração estrutural prévia.
+
+
+### Reconciliação de checkpoints herdados — 10/12/2026
+
+Os checkpoints superiores `global:queue-priority` e `global:lesson-content` foram substituídos pelo aceite `global:mel-a02-a05-organizacao`: PRs #14 e #15 integrados, CI/Pages aprovados e aceite técnico/pedagógico registrado pelo agente. Isso não registra leitura, estudo ou domínio do usuário. O checkpoint `global:curriculum-gerais` tratava apenas da validação documental do PR #13 e foi encerrado após CI e integração confirmados. O aceite semântico global do edital continua separado e **não** foi encerrado: permanecem os checkpoints `global:matrix-count-reconciliation` e `global:ti-literal`/issue #7. A rotina horária existente/issue #1 também permanece fora do escopo.

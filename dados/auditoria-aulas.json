@@ -7779,38 +7779,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
-        "reserved_at": "2026-12-10T20:13:32.433Z",
-        "expires_at": "2026-12-10T22:13:32.433Z",
-        "status": "reserved"
-      },
-      "global:curriculum-gerais": {
-        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
-        "reserved_at": "2026-12-10T20:13:32.433Z",
-        "expires_at": "2026-12-10T22:13:32.433Z",
-        "status": "reserved"
-      },
-      "global:lesson-content": {
-        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
-        "reserved_at": "2026-12-10T20:13:32.433Z",
-        "expires_at": "2026-12-10T22:13:32.433Z",
-        "status": "reserved"
-      },
-      "global:queue-priority": {
-        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
-        "reserved_at": "2026-12-10T20:13:32.433Z",
-        "expires_at": "2026-12-10T22:13:32.433Z",
-        "status": "reserved"
-      },
-      "global:shared-components": {
-        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
-        "reserved_at": "2026-12-10T20:13:32.433Z",
-        "expires_at": "2026-12-10T22:13:32.433Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -12470,70 +12439,6 @@
             "latest_published_workflow": 48122265449
           },
           "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
-        }
-      },
-      "global:curriculum-gerais": {
-        "schema_version": 2,
-        "cycle_id": "curriculum-gerais-20261207-1207-71ca",
-        "execution_id": "mel-mobile-profile-20261210-b1",
-        "at": "2026-12-10T02:39:22.040Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "f996dc60f6b6548f21690d113ec6c823550efbe4",
-        "branch": "feat/mobile-audit-profile-and-tips-20261210",
-        "files": [
-          "docs/PADRAO_AULAS_E_ROTEIRO.md",
-          "docs/AUDITORIA_MOBILE.md",
-          "melhorias.md"
-        ],
-        "commits": [
-          "f996dc60f6b6548f21690d113ec6c823550efbe4"
-        ],
-        "runs": [
-          {
-            "id": 48457948298,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Evidências visuais dos depuradores"
-          },
-          {
-            "id": 48457948300,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Validar navegação e leitura mobile"
-          },
-          {
-            "id": 48457948418,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Validar geradores didáticos"
-          },
-          {
-            "id": 48457948447,
-            "status": "queued",
-            "conclusion": null,
-            "name": "Auditoria mobile - conteudo completo sem rolagem lateral"
-          }
-        ],
-        "verified": [
-          "Padrão de aulas atualizado para usar perfil mobile centralizado e dicas contextuais acessíveis; documentação de auditoria e fila atualizadas.",
-          "Nenhuma contagem, classificação ou estado curricular foi alterado; os 154 objetivos e contagens existentes permanecem como estavam."
-        ],
-        "pending": [
-          "Aguardar CI do PR #13 e verificar a documentação integrada no main.",
-          "Não confundir atualização do padrão com aceite semântico de aulas ou conclusão da inspeção visual global."
-        ],
-        "next_action": "Após CI e integração, verificar o padrão no main e manter as pendências de auditoria manual registradas.",
-        "prior_checkpoint_ref": "451e44fdfed9132e8a23deba2cd8b6a2eae387ee",
-        "metrics": {
-          "objectives": 154,
-          "counts": {
-            "I": 154,
-            "C": 0,
-            "P": 0,
-            "A": 0,
-            "D": 0
-          },
-          "corrections_integrated": 34
         }
       },
       "ima-2027-01-21": {
@@ -17463,97 +17368,6 @@
             }
           ]
         }
-      },
-      "global:queue-priority": {
-        "schema_version": 2,
-        "cycle_id": "reclassify-a01-optional-add-a02-a05-20261210",
-        "execution_id": "reclassify-a01-optional-add-a02-a05-close-20261210",
-        "at": "2026-12-10T02:02:09.677Z",
-        "status": "parcial",
-        "head": "bd1147398098fd6bc168c5810cd875b4d51dbf95",
-        "branch": "main",
-        "files": [
-          "melhorias.md"
-        ],
-        "commits": [
-          "8c332cd983ebdd24ea4f42c8cff6d52a62d4b3fe",
-          "bd1147398098fd6bc168c5810cd875b4d51dbf95"
-        ],
-        "runs": [],
-        "verified": [
-          "As 21 recomendações da Aula 01 foram movidas da fila ativa para banco explicitamente opcional e não bloqueante; IDs e textos preservados.",
-          "As melhorias 04, 23, 24 e 25 continuam fora do banco, pois já foram concluídas.",
-          "Foi cadastrada a tarefa autorizada MEL-A02-A05-ORGANIZACAO como lote único para as Aulas 02–05.",
-          "A prioridade compartilhado-primeiro foi reforçada: componentes/geradores/CSS/JS reutilizáveis com benefício comprovado antes de ajustes locais.",
-          "A exceção autorizada para preparar A02–A05 não constitui homologação da A01 ou das aulas seguintes e não autoriza A06.",
-          "Consultados workflows dos commits da fila e do checkpoint: nenhum workflow foi acionado; não há CI/deploy ativo desta alteração documental."
-        ],
-        "pending": [
-          "Executar o lote MEL-A02-A05-ORGANIZACAO com revisão integrada das quatro aulas; apresentar para revisão do usuário, sem homologação automática e sem iniciar Aula 06."
-        ],
-        "next_action": "Fornecer prompt operacional para executar MEL-A02-A05-ORGANIZACAO, priorizando primeiro melhorias compartilhadas com benefício demonstrável.",
-        "reservations_released": true,
-        "prior_checkpoint_ref": "bd1147398098fd6bc168c5810cd875b4d51dbf95"
-      },
-      "global:lesson-content": {
-        "status": "implementado_aguardando_validacao",
-        "head": "c746f7a2587ac0e594f602aeaab704360be5a3c6",
-        "branch": "feat/ima-a02-a05-organizacao-20261210",
-        "files": [
-          "assets/diagramas/ima-bd-normalizacao-1fn-3fn.svg",
-          "assets/diagramas/ima-bd-joins-4-tipos.svg",
-          "assets/diagramas/ima-bd-transacao-acid.svg",
-          "assets/diagramas/ima-seg-sqli-xss.svg",
-          "assets/diagramas/ima-seg-csrf.svg",
-          "assets/diagramas/ima-seg-bola.svg",
-          "assets/diagramas/ima-seg-jwt-validacao.svg",
-          "assets/diagramas/ima-adm-organizacao.svg",
-          "assets/diagramas/ima-adm-poderes-abuso.svg",
-          "assets/diagramas/ima-adm-elementos-atributos.svg",
-          "assets/diagramas/ima-adm-processo.svg",
-          "assets/diagramas/ima-amb-art225.svg",
-          "assets/diagramas/ima-amb-competencias.svg",
-          "assets/diagramas/ima-amb-lc140.svg",
-          "assets/diagramas/ima-amb-pnma.svg",
-          "assets/diagramas/ima-amb-sisnama.svg",
-          "assets/diagramas/ima-amb-instrumentos.svg",
-          "dados/aulas-diarias/ima-2026-11-25.json",
-          "dados/aulas-diarias/ima-2026-11-26.json",
-          "dados/aulas-diarias/ima-2026-11-27.json",
-          "dados/aulas-diarias/ima-2026-11-28.json",
-          "dados/questionarios/questoes-ima-2026-11-25.json",
-          "dados/questionarios/questoes-ima-2026-11-26.json",
-          "dados/questionarios/questoes-ima-2026-11-27.json",
-          "dados/questionarios/questoes-ima-2026-11-28.json",
-          "aulas/ima-2026-11-25.html",
-          "aulas/ima-2026-11-26.html",
-          "aulas/ima-2026-11-27.html",
-          "aulas/ima-2026-11-28.html",
-          "aulas/questoes-ima-2026-11-25.html",
-          "aulas/questoes-ima-2026-11-26.html",
-          "aulas/questoes-ima-2026-11-27.html",
-          "aulas/questoes-ima-2026-11-28.html"
-        ],
-        "commits": [
-          "e362999af751cd593d6f64a551be752b9ca277bb",
-          "a497b8c3b768c1021b98ba79e0a8a5851a2c4730",
-          "ce4d2d3f3a6a27c38fc7e300c4f6d52b6c7f6401",
-          "0d6eee458f1ac26110c2cfed951904997a0d8c82",
-          "082719f28e8aa793a184e9ca8d8b51dd74f15706",
-          "c746f7a2587ac0e594f602aeaab704360be5a3c6"
-        ],
-        "runs": [],
-        "pending": [
-          "PR #14 aberto; aguardar workflows de geradores, quizzes e validação mobile.",
-          "Após integração, verificar validação de todos os questionários e publicação no GitHub Pages.",
-          "Homologação humana das Aulas 02–05; não presumir estudo ou domínio."
-        ],
-        "next_action": "Aguardar CI do PR #14; integrar somente quando a reserva global de integração estiver liberada e todos os checks aprovados.",
-        "schema_version": 2,
-        "cycle_id": "mel-a02-a05-org-20261210-batch01",
-        "execution_id": "mel-a02-a05-org-20261210-batch01",
-        "at": "2026-12-10T03:24:14.496Z",
-        "prior_checkpoint_ref": "e09ca082ab148726176859dc0f172b44d6a01ca3"
       }
     },
     "completed": {
@@ -25454,6 +25268,17 @@
             ],
             "next_action": "Concluir inspeção visual dirigida, consultar resultados do ajuste A02 e fechar somente critérios já demonstrados. Não iniciar A06."
           }
+        },
+        "checkpoint_reconciliation": {
+          "date": "2026-12-10",
+          "status": "aceito",
+          "superseded_top_level_checkpoints": [
+            "global:queue-priority",
+            "global:lesson-content"
+          ],
+          "reason": "O lote A02–A05 foi integrado e aceito técnica e pedagogicamente pelo agente no registro global:mel-a02-a05-organizacao; a antiga etapa de prompt/integração não permanece pendente.",
+          "human_study_or_mastery_inferred": false,
+          "prior_checkpoint_ref": "928016cbbecfdd9be5d015a21eca12a8ea46b3b1"
         }
       },
       "global:shared-components": {
@@ -25546,7 +25371,10 @@
           "global:lesson-editorial-cleanup",
           "global:mobile-audit",
           "global:automatic-didactic-examples",
-          "global:integration"
+          "global:integration",
+          "global:queue-priority",
+          "global:lesson-content",
+          "global:curriculum-gerais"
         ],
         "superseded_a02_a05_acceptance": "global:mel-a02-a05-organizacao",
         "verified": [
@@ -25566,7 +25394,12 @@
           "Não foi repetida inspeção manual exaustiva de todas as capturas/páginas; não era necessária para o aceite técnico e foi expressamente excluída pelo responsável.",
           "Refinamentos visuais não impeditivos já registrados na matriz A02–A05 (texto pequeno/justaposto em alguns SVGs e quebra de palavras em tabelas estreitas, com alternativa textual) não exigem alteração estrutural compartilhada."
         ],
-        "prior_checkpoint_ref": "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e"
+        "prior_checkpoint_ref": "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e",
+        "superseded_checkpoints": [
+          "global:queue-priority",
+          "global:lesson-content",
+          "global:curriculum-gerais"
+        ]
       },
       "global:lesson-editorial-cleanup": {
         "execution_id": "shared-components-acceptance-20261210-8a1f5c",
@@ -25613,6 +25446,55 @@
         ],
         "pending": [],
         "prior_checkpoint_ref": "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e"
+      },
+      "global:lesson-content": {
+        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
+        "date": "2026-12-10",
+        "status": "aceito_tecnico_pedagogicamente",
+        "validated_commit": "27427c79d1e5bd80a69fb13b0e3ced0639a4810c",
+        "superseded_by": "global:mel-a02-a05-organizacao",
+        "scope": "Integração e aceite técnico/pedagógico do lote A02–A05; não é registro de leitura, estudo ou domínio do usuário.",
+        "tests": [
+          48614769737,
+          48614769722,
+          48614769799,
+          48614880497,
+          48614959320
+        ],
+        "pending": [],
+        "human_study_or_mastery_inferred": false,
+        "prior_checkpoint_ref": "928016cbbecfdd9be5d015a21eca12a8ea46b3b1"
+      },
+      "global:queue-priority": {
+        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
+        "date": "2026-12-10",
+        "status": "reconciliado",
+        "superseded_by": "global:mel-a02-a05-organizacao",
+        "verified": [
+          "A tarefa MEL-A02-A05-ORGANIZACAO foi executada e aceita; o prompt operacional e a priorização compartilhado-primeiro não permanecem pendentes."
+        ],
+        "pending": [],
+        "prior_checkpoint_ref": "928016cbbecfdd9be5d015a21eca12a8ea46b3b1"
+      },
+      "global:curriculum-gerais-docs": {
+        "execution_id": "checkpoint-reconciliation-20261210-2b4c9e",
+        "date": "2026-12-10",
+        "status": "aceito_documentacao",
+        "validated_commit": "f996dc60f6b6548f21690d113ec6c823550efbe4",
+        "scope": "Somente integração e validação da documentação de padrão de aulas/perfil mobile do PR #13; não representa aceite semântico global do edital.",
+        "tests": [
+          48457948298,
+          48457948300,
+          48457948418,
+          48457948447,
+          48632751165,
+          48632751291,
+          48634903882,
+          48635233778
+        ],
+        "pending": [],
+        "semantic_acceptance": "permanece separado nos checkpoints global:matrix-count-reconciliation e global:ti-literal",
+        "prior_checkpoint_ref": "928016cbbecfdd9be5d015a21eca12a8ea46b3b1"
       }
     }
   }
