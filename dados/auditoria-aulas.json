@@ -7683,20 +7683,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-25": {
-        "execution_id": "manual-a02-links-20261210-9e7c",
-        "reserved_at": "2026-12-10T18:17:00Z",
-        "expires_at": "2026-12-10T20:17:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "manual-a02-links-20261210-9e7c",
-        "reserved_at": "2026-12-10T18:17:00Z",
-        "expires_at": "2026-12-10T20:17:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -8422,14 +8409,14 @@
       },
       "ima-2026-11-25": {
         "schema_version": 2,
-        "execution_id": "manual-close-a02a05-20261210-c7f2",
+        "execution_id": "manual-a02-links-20261210-9e7c",
         "cycle_id": "mel-a02-a05-organizacao-20261210",
         "lesson_id": "ima-2026-11-25",
         "status": "implementado_aguardando_validacao",
-        "head": "b8c8cadd2e32854eb285b41978187f9f2e620488",
+        "head": "27427c79d1e5bd80a69fb13b0e3ced0639a4810c",
         "branch": "main",
-        "at": "2026-12-10T18:08:00Z",
-        "prior_checkpoint_ref": "9dc1256d23ca59de8565bfd8c40fe899efb6d935",
+        "at": "2026-12-10T18:18:00Z",
+        "prior_checkpoint_ref": "06f86f025ed54ce8ef8c1aacb2157954d3d009c1",
         "files": [
           "dados/aulas-diarias/ima-2026-11-25.json",
           "dados/questionarios/questoes-ima-2026-11-25.json",
@@ -8445,7 +8432,8 @@
           "fc48eca206dad6342df1fb1b35a327a49a66d8e2",
           "9fc5355df5a3f9a6e0338abb08712582528cc235",
           "3c656e0a3a223b0e131779f9ba4ffb02d94c0b01",
-          "b8c8cadd2e32854eb285b41978187f9f2e620488"
+          "b8c8cadd2e32854eb285b41978187f9f2e620488",
+          "27427c79d1e5bd80a69fb13b0e3ced0639a4810c"
         ],
         "runs": [
           {
@@ -8564,13 +8552,14 @@
           "PR #15 integrado e merge confirmado; HEAD da integração 9fc5355df5a3f9a6e0338abb08712582528cc235.",
           "Fila atualizada: aceite técnico e pedagógico pelo agente, experiência do estudante opcional.",
           "Revisão das 24 subseções e dos exemplos concluída em 10/12, aproveitando fontes e auditorias anteriores; 113 questões revisadas no checkpoint anterior. LGLA é complemento ao recorte ANA; não exige questão por cota. CI pós-merge e pós-correção legal integralmente verde, seis larguras e HTML publicado idêntico, Pages confirmado. Artefato oficial 16431337793 contém relatório consolidado sem erros e capturas; inspeção visual POCO ainda em curso.",
-          "Ajustada explicação da consulta LEFT JOIN: contagem inclui todos os clientes; HAVING COUNT(p.id)=0 seleciona apenas os sem pedido aprovado. HTML regenerado localmente no artefato oficial Pages e hashes Git idênticos ao commit; regerar-materiais --check: 100 arquivos aprovados."
+          "Ajustada explicação da consulta LEFT JOIN: contagem inclui todos os clientes; HAVING COUNT(p.id)=0 seleciona apenas os sem pedido aprovado. HTML regenerado localmente no artefato oficial Pages e hashes Git idênticos ao commit; regerar-materiais --check: 100 arquivos aprovados.",
+          "Rótulos de três links de prática complementar A02 distinguidos do questionário diário de 18 itens, sem mudar destinos ou IDs. Gerador oficial 100 arquivos --check e hashes Git JSON/HTML conferidos."
         ],
         "pending": [
-          "Confirmar CI/Pages do ajuste textual A02 b8c8cadd2e32854eb285b41978187f9f2e620488",
-          "Inspeção visual no perfil POCO aproximado e registro final de evidências, sem repetir CI anterior."
+          "Confirmar CI e publicação do ajuste textual final A02.",
+          "Inspecionar capturas POCO e variantes de microaulas no banco próprio; captura oficial 16435754373 demonstra viewport 385×780/DPR3, 50 componentes e 42 blocos/113 questões, sem erros JS; falha do teste nas práticas complementares por premissa incorreta, corrigida em branch isolada."
         ],
-        "next_action": "Concluir inspeção visual dirigida, consultar resultados do ajuste A02 e fechar somente critérios já demonstrados. Não iniciar A06."
+        "next_action": "Aproveitar evidências existentes; confirmar apenas rótulos publicados e práticas complementares, inspeção visual e fechamento. Sem reauditoria."
       },
       "ima-2026-11-26": {
         "schema_version": 2,
