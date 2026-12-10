@@ -17804,9 +17804,9 @@
         "schema_version": 2,
         "cycle_id": "mel-a02-a05-followup-20261210",
         "execution_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "at": "2026-12-10T14:27:00Z",
+        "at": "2026-12-10T14:45:00Z",
         "status": "implementado_aguardando_validacao",
-        "head": "e3c33e2f26d42e432aa4fb1cd0423de2a93bcb80",
+        "head": "3224904163ddad89928a95797d7decaa92b34d1f",
         "branch": "completion/a02-a05-20261210",
         "files": [
           ".github/workflows/validar-geradores.yml",
@@ -17830,18 +17830,24 @@
           "a4578b0b4f03e5ec23567f4fcb01dea01ef4fb33",
           "b3c66e262d8f139a4771016211545e9e17071969",
           "5d6d25536dfb2da741971f65fb3edd53a22ed4ca",
-          "e3c33e2f26d42e432aa4fb1cd0423de2a93bcb80"
+          "e3c33e2f26d42e432aa4fb1cd0423de2a93bcb80",
+          "3224904163ddad89928a95797d7decaa92b34d1f"
         ],
-        "runs": [],
+        "runs": [
+          "48571205781 — Validar geradores didáticos: success",
+          "48571205288 — Validar navegação e leitura mobile: queued",
+          "48571205595 — Auditoria mobile: queued"
+        ],
         "pending": [
-          "Regenerar os quatro HTMLs de aulas e os quatro HTMLs de questionários exclusivamente com scripts/regerar-materiais.mjs.",
-          "Executar todos os verificadores solicitados e os demais testes/workflows existentes; não enfraquecer testes.",
-          "Conferir catálogo, planejamento, progresso, navegação, mobile e GitHub Pages após regeneração.",
-          "Revisão visual e homologação humana das Aulas 02–05; não presumir estudo nem iniciar Aula 06."
+          "Concluir validar-mobile e auditoria-mobile no HEAD do PR.",
+          "Marcar PR #15 pronto e integrar somente com todos os checks aprovados.",
+          "Acompanhar workflow de push em main, geração dos derivados e validação de catálogo/publicação.",
+          "Verificar o GitHub Pages após a publicação.",
+          "Apresentar as Aulas 02–05 para homologação humana; não presumir estudo nem iniciar Aula 06."
         ],
-        "next_action": "Abrir PR do branch completion/a02-a05-20261210; usar o artefato de HTML regenerado do workflow para atualizar os oito derivados; repetir CI e integrar somente com todos os checks aprovados. Não alterar A01/A06.",
-        "prior_checkpoint_ref": "c6114204d428fc83c9fef208355899dc29c5096d",
-        "scope": "MEL-A02-A05-ORGANIZACAO — complementos e validação"
+        "next_action": "Aguardar os dois workflows mobile no HEAD atual. Se aprovados, marcar PR #15 pronto, confirmar ausência de concorrência/leases, integrar com expected_head_sha, acompanhar os workflows de main e verificar o site publicado. Não alterar Aula 01 nem iniciar Aula 06.",
+        "prior_checkpoint_ref": "c41ce23244db76011198e358c7fc2ce0c7267f5d",
+        "scope": "MEL-A02-A05-ORGANIZACAO — follow-up PR #15"
       }
     },
     "completed": {
