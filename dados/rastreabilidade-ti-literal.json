@@ -642,14 +642,18 @@
         {
           "id": "ima-audit-07-1-v1",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Avalia que TCP é um fluxo de bytes: uma leitura pode retornar parte dos dados disponíveis e não preserva limites de mensagens.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-1-1"
+          ]
         },
         {
           "id": "ima-audit-07-2-v1",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Distingue o quadro de enlace, reencapsulado a cada salto, do pacote IP que segue no percurso.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-1-1"
+          ]
         },
         {
           "id": "ima-d07-ti-udp-v1",
@@ -661,7 +665,22 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-07 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-07",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d07-1-1"
+        ],
+        "question_ids": [
+          "ima-audit-07-1-v1",
+          "ima-audit-07-2-v1",
+          "ima-d07-ti-udp-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-027",
@@ -676,30 +695,55 @@
         {
           "id": "ima-redes-1-q1",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Calcula a quantidade de hosts utilizáveis em uma sub-rede /27, descontando endereço de rede e broadcast.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-1-2"
+          ]
         },
         {
           "id": "ima-audit-07-3-v1",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Aplica máscara /27 e identifica corretamente a sub-rede que contém o endereço apresentado.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-1-2"
+          ]
         },
         {
           "id": "ima-audit-07-4-v1",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Dimensiona VLSM para redes com necessidades distintas de 60 e 28 hosts.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-1-3"
+          ]
         },
         {
           "id": "ima-audit-07-5-v1",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Reconhece condições de agregação de rotas: prefixos contíguos e alinhados.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-1-3"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-07 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-07",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d07-1-2",
+          "d07-1-3"
+        ],
+        "question_ids": [
+          "ima-redes-1-q1",
+          "ima-audit-07-3-v1",
+          "ima-audit-07-4-v1",
+          "ima-audit-07-5-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-028",
@@ -713,8 +757,10 @@
         {
           "id": "ima-redes-1-q2",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Aplica longest-prefix match e seleciona a rota mais específica entre prefixos concorrentes.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-2-1"
+          ]
         },
         {
           "id": "ima-d07-ti-routing-v1",
@@ -726,7 +772,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-07 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-07",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d07-2-1"
+        ],
+        "question_ids": [
+          "ima-redes-1-q2",
+          "ima-d07-ti-routing-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-029",
@@ -755,7 +815,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-07 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-07",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d07-2-3"
+        ],
+        "question_ids": [
+          "ima-d07-ti-dns-records-v1",
+          "ima-d07-ti-dns-role-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-030",
@@ -784,7 +858,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-07 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-07",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d07-2-3"
+        ],
+        "question_ids": [
+          "ima-d07-ti-dhcp-dora-v1",
+          "ima-d07-ti-dhcp-relay-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-031",
@@ -798,18 +886,36 @@
         {
           "id": "ima-redes-2-q2",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Distingue PAT, que traduz portas, de NAT que traduz somente endereços.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-2-2"
+          ]
         },
         {
           "id": "ima-audit-07-7-v1",
           "question_href": "aulas/questoes-ima-2026-12-07.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Reconhece os blocos IPv4 privados definidos pela RFC 1918.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-07.html#d07-2-2"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-07 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-07",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d07-2-2"
+        ],
+        "question_ids": [
+          "ima-redes-2-q2",
+          "ima-audit-07-7-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-032",
@@ -2361,7 +2467,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-1-2"
+        ],
+        "question_ids": [
+          "ima-d08-ti-governance-v1",
+          "ima-d08-ti-governance-direction-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-097",
@@ -2382,7 +2502,20 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-1-2"
+        ],
+        "question_ids": [
+          "ima-d08-ti-governance-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-098",
@@ -2397,8 +2530,10 @@
         {
           "id": "ima-itil-1-q1",
           "question_href": "aulas/questoes-ima-2026-12-08.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Diferencia utilidade de garantia (warranty) e identifica disponibilidade como aspecto de garantia.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-08.html#d08-1-1"
+          ]
         },
         {
           "id": "ima-d08-ti-valuechain-v1",
@@ -2410,7 +2545,22 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-1-1",
+          "d08-1-2"
+        ],
+        "question_ids": [
+          "ima-itil-1-q1",
+          "ima-d08-ti-valuechain-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-099",
@@ -2447,7 +2597,22 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-1-2"
+        ],
+        "question_ids": [
+          "ima-d08-ti-svs-v1",
+          "ima-d08-ti-valuechain-v1",
+          "ima-d08-ti-guiding-principles-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-100",
@@ -2476,7 +2641,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-1-2"
+        ],
+        "question_ids": [
+          "ima-d08-ti-dimensions-v1",
+          "ima-d08-ti-guiding-principles-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-101",
@@ -2490,12 +2669,27 @@
         {
           "id": "ima-audit-08-3-v1",
           "question_href": "aulas/questoes-ima-2026-12-08.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Distingue incidente, cujo foco é restaurar o serviço, de problema, cujo foco é investigar causas.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-08.html#d08-2-1"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-2-1"
+        ],
+        "question_ids": [
+          "ima-audit-08-3-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-102",
@@ -2509,12 +2703,27 @@
         {
           "id": "ima-audit-08-3-v1",
           "question_href": "aulas/questoes-ima-2026-12-08.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Distingue incidente, cujo foco é restaurar o serviço, de problema, cujo foco é investigar causas.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-08.html#d08-2-1"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-2-1"
+        ],
+        "question_ids": [
+          "ima-audit-08-3-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-103",
@@ -2543,7 +2752,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-2-2"
+        ],
+        "question_ids": [
+          "ima-d08-ti-change-v1",
+          "ima-d08-ti-emergency-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-104",
@@ -2613,12 +2836,28 @@
         {
           "id": "ima-audit-08-4-v1",
           "question_href": "aulas/questoes-ima-2026-12-08.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Calcula o tempo de indisponibilidade permitido a partir de um SLA mensal de 99,5%.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-08.html#d08-2-2"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-2-2"
+        ],
+        "question_ids": [
+          "ima-d08-ti-ola-v1",
+          "ima-audit-08-4-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-107",
@@ -2639,7 +2878,20 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-2-2"
+        ],
+        "question_ids": [
+          "ima-d08-ti-ola-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-108",
@@ -2660,7 +2912,20 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-08 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-08",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d08-2-1"
+        ],
+        "question_ids": [
+          "ima-d08-ti-desk-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-109",
@@ -4496,7 +4761,8 @@
       "objective": "Interpretar tipos, coleções, exceções e APIs de Java 11",
       "mandatory_theory_candidates": [
         "aulas/ima-2026-12-09.html#d09-1-1",
-        "aulas/ima-2026-12-09.html#d09-1-2"
+        "aulas/ima-2026-12-09.html#d09-1-2",
+        "aulas/ima-2026-12-09.html#d09-2-1"
       ],
       "question_candidates": [
         {
@@ -4526,18 +4792,50 @@
         {
           "id": "ima-java-1-q1",
           "question_href": "aulas/questoes-ima-2026-12-09.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Distingue comparação de referência com == de igualdade lógica por equals em objetos String.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-1-1"
+          ]
         },
         {
           "id": "ima-java-1-q2",
           "question_href": "aulas/questoes-ima-2026-12-09.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Identifica Map como associação chave-valor e reconhece que chaves são únicas.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-1-2"
+          ]
+        },
+        {
+          "id": "ima-d09-furb23-q15-v1",
+          "question_href": "aulas/questoes-ima-2026-12-09.html",
+          "evidence": "Verifica a regra de interface funcional: exatamente um método abstrato, apto a receber lambda ou referência de método.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-2-1"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-09 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-09",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d09-1-1",
+          "d09-1-2",
+          "d09-2-1"
+        ],
+        "question_ids": [
+          "ima-d09-ti-checked-v1",
+          "ima-d09-ti-j11-v1",
+          "ima-d09-ti-collection-v1",
+          "ima-java-1-q1",
+          "ima-java-1-q2",
+          "ima-d09-furb23-q15-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-183",
@@ -4557,20 +4855,30 @@
           ]
         },
         {
-          "id": "ima-java-2-q1",
-          "question_href": "aulas/questoes-ima-2026-12-09.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
-        },
-        {
           "id": "ima-audit-09-4-v1",
           "question_href": "aulas/questoes-ima-2026-12-09.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Distingue visibilidade de volatile de atomicidade: incremento composto continua sujeito a condição de corrida.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-2-2"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-09 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-09",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d09-2-2"
+        ],
+        "question_ids": [
+          "ima-d09-ti-executor-v1",
+          "ima-audit-09-4-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-184",
@@ -4592,12 +4900,55 @@
         {
           "id": "ima-audit-09-3-v1",
           "question_href": "aulas/questoes-ima-2026-12-09.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Reconhece reduce como operação terminal e aplica Integer::sum para agregar os elementos.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-2-1"
+          ]
+        },
+        {
+          "id": "ima-java-2-q1",
+          "question_href": "aulas/questoes-ima-2026-12-09.html",
+          "evidence": "Classifica filter como operação intermediária de uma pipeline Stream.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-2-1"
+          ]
+        },
+        {
+          "id": "ima-d09-furb23-q19-v1",
+          "question_href": "aulas/questoes-ima-2026-12-09.html",
+          "evidence": "Avalia execução preguiçosa de Stream: peek só atua quando findFirst consome o elemento e a saída combina as duas impressões.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-2-1"
+          ]
+        },
+        {
+          "id": "ima-d09-furb23-q30-v1",
+          "question_href": "aulas/questoes-ima-2026-12-09.html",
+          "evidence": "Distingue parallelStream e operações stateless (filter/map) de operações stateful.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-09.html#d09-2-1"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-09 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-09",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d09-2-1"
+        ],
+        "question_ids": [
+          "ima-d09-ti-stream-v1",
+          "ima-audit-09-3-v1",
+          "ima-java-2-q1",
+          "ima-d09-furb23-q19-v1",
+          "ima-d09-furb23-q30-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-185",
@@ -4825,30 +5176,55 @@
         {
           "id": "ima-python-1-q1",
           "question_href": "aulas/questoes-ima-2026-12-10.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Rastreia aliasing e mutabilidade: duas variáveis podem referenciar a mesma lista e append altera o objeto compartilhado.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-10.html#d10-1-1"
+          ]
         },
         {
           "id": "ima-python-1-q2",
           "question_href": "aulas/questoes-ima-2026-12-10.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Identifica o risco de argumento padrão mutável compartilhado entre chamadas da mesma função.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-10.html#d10-1-2"
+          ]
         },
         {
           "id": "ima-audit-10-1-v1",
           "question_href": "aulas/questoes-ima-2026-12-10.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Distingue cópia superficial de cópia profunda e identifica referências internas ainda compartilhadas.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-10.html#d10-1-1"
+          ]
         },
         {
           "id": "ima-audit-10-2-v1",
           "question_href": "aulas/questoes-ima-2026-12-10.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Aplica nonlocal para reatribuir uma variável pertencente ao escopo envolvente.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-10.html#d10-1-2"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-10 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-10",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d10-1-1",
+          "d10-1-2"
+        ],
+        "question_ids": [
+          "ima-python-1-q1",
+          "ima-python-1-q2",
+          "ima-audit-10-1-v1",
+          "ima-audit-10-2-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-195",
@@ -4919,7 +5295,7 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Revisão semântica em 09/12/2026: A01 d24-1-2 oferece apoio para set/dict, hash e custos de operações; Aula 10, seções d10-1-1 e d10-1-2, é a âncora principal para comprehensions. A questão ima-d24-audit3-conjunto avalia a parte de coleções; os itens da Aula 10 avaliam comprehension. A Aula 01 não cobre o objetivo integral; manter evidência candidata e não certificar cobertura completa.",
+      "verification": "Aceite individual registrado para ima-2026-12-10 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
       "semantic_acceptance": {
         "lesson_id": "ima-2026-11-24",
         "candidate": "0cce4a80c4e7088ad969ca7073356eb6344e90f1",
@@ -4927,6 +5303,22 @@
         "scope": "A01 d24-1-2: escolha de set/dict, questão ima-d24-audit3-conjunto. Comprehensions permanecem na Aula 10, não auditada nesta rodada.",
         "evidence": "PR 11, comentário 7569653267 e revisão integral das 37 questões; fontes FURB 2023 Q26 (original B) e 2026 Q36/Q38 (originais A/C) confrontadas com cópias dos cadernos e gabaritos e portais oficiais. Links diretos CDN indisponíveis na consulta; cópias verificadas.",
         "date": "2026-12-09"
+      },
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-10",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d10-1-1",
+          "d10-1-2",
+          "d24-1-2"
+        ],
+        "question_ids": [
+          "ima-d10-ti-python-structures-v1",
+          "ima-d10-ti-comprehension-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
       }
     },
     {
@@ -4956,7 +5348,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-10 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-10",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d10-1-1"
+        ],
+        "question_ids": [
+          "ima-d10-ti-classstate-v1",
+          "ima-d10-ti-duck-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-197",
@@ -4970,8 +5376,10 @@
         {
           "id": "ima-python-2-q2",
           "question_href": "aulas/questoes-ima-2026-12-10.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Reconhece a transformação de decorator como aplicação do decorador à função e reatribuição do resultado.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-10.html#d10-2-2"
+          ]
         },
         {
           "id": "ima-d10-ti-closure-v1",
@@ -4983,7 +5391,21 @@
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-10 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-10",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d10-2-2"
+        ],
+        "question_ids": [
+          "ima-python-2-q2",
+          "ima-d10-ti-closure-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-198",
@@ -4997,18 +5419,36 @@
         {
           "id": "ima-python-2-q1",
           "question_href": "aulas/questoes-ima-2026-12-10.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Identifica yield como produção de valor que suspende a execução de um gerador.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-10.html#d10-2-1"
+          ]
         },
         {
           "id": "ima-audit-10-3-v1",
           "question_href": "aulas/questoes-ima-2026-12-10.html",
-          "evidence": null,
-          "anchor_verified_in_complement": null
+          "evidence": "Rastreia consumo parcial de gerador: next avança um item e list consome os itens restantes.",
+          "anchor_verified_in_complement": [
+            "aulas/ima-2026-12-10.html#d10-2-1"
+          ]
         }
       ],
       "classification": "evidencia_candidata_aceite_pendente",
-      "verification": "Não constitui aceite: confirmar conteúdo da âncora, enunciado completo, alternativas, adequação FURB e versões."
+      "verification": "Aceite individual registrado para ima-2026-12-10 em 2026-12-10; a classificação global permanece candidata até a auditoria integral do edital. Não encerra a Issue #7.",
+      "lesson_acceptance": {
+        "lesson_id": "ima-2026-12-10",
+        "status": "aceito_individualmente",
+        "date": "2026-12-10",
+        "section_ids": [
+          "d10-2-1"
+        ],
+        "question_ids": [
+          "ima-python-2-q1",
+          "ima-audit-10-3-v1"
+        ],
+        "validated_commit": "68168eadeb3868380772c8848101401b29b130f5",
+        "evidence": "Cobertura teórica, âncoras e questões conferidas individualmente contra o objetivo do edital; enunciado, alternativas, gabarito, justificativas e adequação foram revisados. O aceite não encerra a matriz TI global."
+      }
     },
     {
       "id": "TI-LIT-199",
@@ -8565,5 +9005,44 @@
   "counts": {
     "evidencia_candidata_aceite_pendente": 353,
     "parcial_requer_revisao": 0
+  },
+  "last_lot_acceptance": {
+    "date": "2026-12-10",
+    "lesson_ids": [
+      "ima-2026-12-07",
+      "ima-2026-12-08",
+      "ima-2026-12-09",
+      "ima-2026-12-10"
+    ],
+    "objective_ids": [
+      "TI-LIT-026",
+      "TI-LIT-027",
+      "TI-LIT-028",
+      "TI-LIT-029",
+      "TI-LIT-030",
+      "TI-LIT-031",
+      "TI-LIT-096",
+      "TI-LIT-097",
+      "TI-LIT-098",
+      "TI-LIT-099",
+      "TI-LIT-100",
+      "TI-LIT-101",
+      "TI-LIT-102",
+      "TI-LIT-103",
+      "TI-LIT-106",
+      "TI-LIT-107",
+      "TI-LIT-108",
+      "TI-LIT-182",
+      "TI-LIT-183",
+      "TI-LIT-184",
+      "TI-LIT-194",
+      "TI-LIT-195",
+      "TI-LIT-196",
+      "TI-LIT-197",
+      "TI-LIT-198"
+    ],
+    "status": "aceito_individualmente",
+    "global_matrix_complete": false,
+    "note": "25 objetivos aceitos individualmente neste lote; os 353 objetivos globais e a Issue #7 permanecem abertos."
   }
 }

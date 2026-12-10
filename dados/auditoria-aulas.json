@@ -261,7 +261,7 @@
     "ima-2026-11-29": {
       "count": 1,
       "initial_order": 6,
-      "last_audit": "2026-12-06",
+      "last_audit": "2026-12-10",
       "history": [
         {
           "theory_verified": true,
@@ -312,13 +312,26 @@
           "date": "2026-12-06T16:31:53.267Z",
           "count_before": 0,
           "count_after": 1
+        },
+        {
+          "type": "same_cycle_finalization",
+          "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-1325-8f3c9b7e",
+          "date": "2026-12-10",
+          "count_before": 1,
+          "count_after": 1,
+          "incremented": false,
+          "question_count": 20,
+          "previously_validated_count": 12,
+          "newly_validated_count": 8,
+          "final_acceptance_ref": "audit-20261206-1325-8f3c9b7e:ima-2026-11-29"
         }
       ]
     },
     "ima-2026-12-07": {
       "count": 1,
       "initial_order": 7,
-      "last_audit": "2026-12-07",
+      "last_audit": "2026-12-10",
       "history": [
         {
           "theory_verified": true,
@@ -490,13 +503,26 @@
           "date": "2026-12-07T01:18:00.000Z",
           "count_before": 0,
           "count_after": 1
+        },
+        {
+          "type": "same_cycle_finalization",
+          "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "date": "2026-12-10",
+          "count_before": 1,
+          "count_after": 1,
+          "incremented": false,
+          "question_count": 19,
+          "previously_validated_count": 12,
+          "newly_validated_count": 7,
+          "final_acceptance_ref": "audit-20261206-2214-b8e7c2f1:ima-2026-12-07"
         }
       ]
     },
     "ima-2026-12-08": {
       "count": 1,
       "initial_order": 8,
-      "last_audit": "2026-12-07",
+      "last_audit": "2026-12-10",
       "history": [
         {
           "theory_verified": true,
@@ -652,13 +678,26 @@
           "date": "2026-12-07T01:18:00.000Z",
           "count_before": 0,
           "count_after": 1
+        },
+        {
+          "type": "same_cycle_finalization",
+          "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "date": "2026-12-10",
+          "count_before": 1,
+          "count_after": 1,
+          "incremented": false,
+          "question_count": 18,
+          "previously_validated_count": 8,
+          "newly_validated_count": 10,
+          "final_acceptance_ref": "audit-20261206-2214-b8e7c2f1:ima-2026-12-08"
         }
       ]
     },
     "ima-2026-12-09": {
       "count": 1,
       "initial_order": 9,
-      "last_audit": "2026-12-07",
+      "last_audit": "2026-12-10",
       "history": [
         {
           "theory_verified": true,
@@ -814,13 +853,26 @@
           "date": "2026-12-07T01:18:00.000Z",
           "count_before": 0,
           "count_after": 1
+        },
+        {
+          "type": "same_cycle_finalization",
+          "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "date": "2026-12-10",
+          "count_before": 1,
+          "count_after": 1,
+          "incremented": false,
+          "question_count": 16,
+          "previously_validated_count": 8,
+          "newly_validated_count": 8,
+          "final_acceptance_ref": "audit-20261206-2214-b8e7c2f1:ima-2026-12-09"
         }
       ]
     },
     "ima-2026-12-10": {
       "count": 1,
       "initial_order": 10,
-      "last_audit": "2026-12-07",
+      "last_audit": "2026-12-10",
       "history": [
         {
           "theory_verified": true,
@@ -976,6 +1028,19 @@
           "date": "2026-12-07T01:18:00.000Z",
           "count_before": 0,
           "count_after": 1
+        },
+        {
+          "type": "same_cycle_finalization",
+          "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "date": "2026-12-10",
+          "count_before": 1,
+          "count_after": 1,
+          "incremented": false,
+          "question_count": 13,
+          "previously_validated_count": 8,
+          "newly_validated_count": 5,
+          "final_acceptance_ref": "audit-20261206-2214-b8e7c2f1:ima-2026-12-10"
         }
       ]
     },
@@ -7779,56 +7844,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-29": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-07": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-08": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-09": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      },
-      "ima-2026-12-10": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      },
-      "global:ti-literal": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      },
-      "global:curriculum-gerais": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
-        "reserved_at": "2026-12-10T21:30:00.000Z",
-        "expires_at": "2026-12-10T23:30:00.000Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -13805,7 +13821,7 @@
       "ima-2026-11-29": {
         "execution_id": "curriculum-gerais-20261207-1207-71ca",
         "status": "partial",
-        "pending": "Validar CI e aceite semântico integral sem incremento nesta etapa.",
+        "pending": "A auditoria semântica global da matriz geral permanece aberta; o aceite individual dos nove objetivos atribuídos à Aula 06 foi concluído.",
         "updated_at": "2026-12-07T15:07:00Z",
         "expired_lease_reconciliation": {
           "lease": {
@@ -13840,6 +13856,24 @@
             "latest_published_workflow": 48122265449
           },
           "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
+        },
+        "lesson_acceptance": {
+          "status": "aceito_individualmente",
+          "date": "2026-12-10",
+          "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "objective_ids": [
+            "G-001",
+            "G-010",
+            "G-011",
+            "G-012",
+            "G-013",
+            "G-071",
+            "G-072",
+            "G-074",
+            "G-075"
+          ],
+          "final_acceptance_ref": "audit-20261206-1325-8f3c9b7e:ima-2026-11-29",
+          "global_audit_remains_open": true
         }
       },
       "global:followup-regressions": {
@@ -14597,261 +14631,6 @@
                 47973868160,
                 47973868084,
                 47973868124
-              ],
-              "failure": [],
-              "cancelled": []
-            }
-          ],
-          "current_global": {
-            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
-            "success": [
-              48110984417,
-              48110984301,
-              48110738578,
-              48110499061,
-              48110499432,
-              48110499148,
-              48110499300,
-              48110982795
-            ],
-            "latest_geradores": 48122265384,
-            "latest_backup": 48122265495,
-            "latest_pages": 48122264975,
-            "latest_published_workflow": 48122265449
-          },
-          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
-        }
-      },
-      "ima-2026-12-07": {
-        "execution_id": "audit-ti-20261207-2254-b6dfc2",
-        "at": "2026-12-08T02:18:00Z",
-        "status": "complementos_semanticos_integrados_aguardando_validacao",
-        "prior_count": 1,
-        "increment_for_same_cycle": false,
-        "integration_commit": "4d867e8b220b0bde7fd15815451fb6a338a3eb5f",
-        "questions_before": 12,
-        "questions_after": 19,
-        "added_questions": 7,
-        "issue_comment_id": 7503326584,
-        "pending": [
-          "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
-        ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
-        "ci_reconciliacao_20261208": {
-          "execution_id": "mel-reconcile-20261208-1743-f62c",
-          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
-          "historical_runs": [
-            {
-              "commit_prefix": "4d867e8",
-              "success": [
-                47966945018,
-                47966945095,
-                47966944953,
-                47966944948,
-                47966945015,
-                47966944943
-              ],
-              "failure": [],
-              "cancelled": []
-            }
-          ],
-          "current_global": {
-            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
-            "success": [
-              48110984417,
-              48110984301,
-              48110738578,
-              48110499061,
-              48110499432,
-              48110499148,
-              48110499300,
-              48110982795
-            ],
-            "latest_geradores": 48122265384,
-            "latest_backup": 48122265495,
-            "latest_pages": 48122264975,
-            "latest_published_workflow": 48122265449
-          },
-          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
-        }
-      },
-      "ima-2026-12-08": {
-        "status": "partial",
-        "execution_id": "audit-ti13-20261207-2346-91b2",
-        "reference_head": "1148f394c8f5f44c9213b011209b742189158201",
-        "prior_checkpoint": {
-          "execution_id": "audit-ti-20261207-2254-b6dfc2",
-          "at": "2026-12-08T02:18:00Z",
-          "status": "complementos_semanticos_integrados_aguardando_validacao",
-          "prior_count": 1,
-          "increment_for_same_cycle": false,
-          "integration_commit": "4d867e8b220b0bde7fd15815451fb6a338a3eb5f",
-          "questions_before": 8,
-          "questions_after": 16,
-          "added_questions": 8,
-          "issue_comment_id": 7503326584,
-          "pending": [
-            "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
-          ],
-          "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados."
-        },
-        "verified": [
-          "Novo item autoral ima-d08-ti-governance-direction-v1 para TI-LIT-096; geradores reproduziram HTML original e regeneraram derivados; IDs anteriores preservados."
-        ],
-        "pending": [
-          "CI, deploy, validação independente da aula e curadoria FURB."
-        ],
-        "next_action": "Validar commit integrado e concluir aceite semântico.",
-        "published_commit": "14d457f8968ae4ac8fc5049979395361af408a60",
-        "commits": [
-          "14d457f8968ae4ac8fc5049979395361af408a60"
-        ],
-        "complementos_verificados": [
-          {
-            "execution_id": "casan-curadoria-20261208-1330-d8c2",
-            "question": "ima-d08-ti-guiding-principles-v1",
-            "commit": "8e1876adbb1ee1522518beb2bdd839752f88912c",
-            "tests": [
-              {
-                "id": 48072857303,
-                "conclusion": "success"
-              },
-              {
-                "id": 48072279292,
-                "conclusion": "success"
-              },
-              {
-                "id": 48072279267,
-                "conclusion": "success"
-              },
-              {
-                "id": 48072856984,
-                "step": "verificar-questoes-pontuais.mjs --published",
-                "conclusion": "success"
-              }
-            ],
-            "note": "Complemento pontual testado; não altera contador nem certifica aceite integral."
-          }
-        ],
-        "ci_reconciliacao_20261208": {
-          "execution_id": "mel-reconcile-20261208-1743-f62c",
-          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
-          "historical_runs": [
-            {
-              "commit_prefix": "14d457f",
-              "success": [
-                47973868369,
-                47973868088,
-                47973868149,
-                47973868160,
-                47973868084,
-                47973868124
-              ],
-              "failure": [],
-              "cancelled": []
-            }
-          ],
-          "current_global": {
-            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
-            "success": [
-              48110984417,
-              48110984301,
-              48110738578,
-              48110499061,
-              48110499432,
-              48110499148,
-              48110499300,
-              48110982795
-            ],
-            "latest_geradores": 48122265384,
-            "latest_backup": 48122265495,
-            "latest_pages": 48122264975,
-            "latest_published_workflow": 48122265449
-          },
-          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
-        }
-      },
-      "ima-2026-12-09": {
-        "execution_id": "audit-ti-20261207-2254-b6dfc2",
-        "at": "2026-12-08T02:18:00Z",
-        "status": "complementos_semanticos_integrados_aguardando_validacao",
-        "prior_count": 1,
-        "increment_for_same_cycle": false,
-        "integration_commit": "4d867e8b220b0bde7fd15815451fb6a338a3eb5f",
-        "questions_before": 8,
-        "questions_after": 13,
-        "added_questions": 5,
-        "issue_comment_id": 7503326584,
-        "pending": [
-          "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
-        ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
-        "ci_reconciliacao_20261208": {
-          "execution_id": "mel-reconcile-20261208-1743-f62c",
-          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
-          "historical_runs": [
-            {
-              "commit_prefix": "4d867e8",
-              "success": [
-                47966945018,
-                47966945095,
-                47966944953,
-                47966944948,
-                47966945015,
-                47966944943
-              ],
-              "failure": [],
-              "cancelled": []
-            }
-          ],
-          "current_global": {
-            "baseline": "24cc8410273291c7440d9fee450db4173454e9c8",
-            "success": [
-              48110984417,
-              48110984301,
-              48110738578,
-              48110499061,
-              48110499432,
-              48110499148,
-              48110499300,
-              48110982795
-            ],
-            "latest_geradores": 48122265384,
-            "latest_backup": 48122265495,
-            "latest_pages": 48122264975,
-            "latest_published_workflow": 48122265449
-          },
-          "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
-        }
-      },
-      "ima-2026-12-10": {
-        "execution_id": "audit-ti-20261207-2254-b6dfc2",
-        "at": "2026-12-08T02:18:00Z",
-        "status": "complementos_semanticos_integrados_aguardando_validacao",
-        "prior_count": 1,
-        "increment_for_same_cycle": false,
-        "integration_commit": "4d867e8b220b0bde7fd15815451fb6a338a3eb5f",
-        "questions_before": 8,
-        "questions_after": 13,
-        "added_questions": 5,
-        "issue_comment_id": 7503326584,
-        "pending": [
-          "Conferir CI e deploy do descendente; revisar objetivos da matriz literal e evidências; validação semântica e visual sem incremento de contador."
-        ],
-        "next_action": "Retomar pela issue #7 e dados/rastreabilidade-ti-literal.json; não duplicar itens integrados.",
-        "ci_reconciliacao_20261208": {
-          "execution_id": "mel-reconcile-20261208-1743-f62c",
-          "reference_head": "b39769163d34dc65dca129d718edcc7caa04974e",
-          "historical_runs": [
-            {
-              "commit_prefix": "4d867e8",
-              "success": [
-                47966945018,
-                47966945095,
-                47966944953,
-                47966944948,
-                47966945015,
-                47966944943
               ],
               "failure": [],
               "cancelled": []
@@ -17165,7 +16944,41 @@
           "pending": [
             "Reconciliar CI da matriz corrigida e BASE-TI, sem alterar classificação global."
           ]
-        }
+        },
+        "accepted_individual_objectives": [
+          "TI-LIT-026",
+          "TI-LIT-027",
+          "TI-LIT-028",
+          "TI-LIT-029",
+          "TI-LIT-030",
+          "TI-LIT-031",
+          "TI-LIT-096",
+          "TI-LIT-097",
+          "TI-LIT-098",
+          "TI-LIT-099",
+          "TI-LIT-100",
+          "TI-LIT-101",
+          "TI-LIT-102",
+          "TI-LIT-103",
+          "TI-LIT-106",
+          "TI-LIT-107",
+          "TI-LIT-108",
+          "TI-LIT-182",
+          "TI-LIT-183",
+          "TI-LIT-184",
+          "TI-LIT-194",
+          "TI-LIT-195",
+          "TI-LIT-196",
+          "TI-LIT-197",
+          "TI-LIT-198"
+        ],
+        "accepted_individual_lessons": [
+          "ima-2026-12-07",
+          "ima-2026-12-08",
+          "ima-2026-12-09",
+          "ima-2026-12-10"
+        ],
+        "individual_acceptance_note": "25 objetivos das Aulas 07–10 aceitos individualmente; a matriz TI global continua parcial, com seus 353 objetivos fora do escopo deste lote."
       },
       "global:matrix-count-reconciliation": {
         "execution_id": "audit-matrix-reconcile-20261207-2357-3e21",
@@ -17468,7 +17281,298 @@
         "execution_id": "audit-20261206-1325-8f3c9b7e",
         "date": "2026-12-06T16:31:53.267Z",
         "count_before": 0,
-        "count_after": 1
+        "count_after": 1,
+        "final_question_count": 20,
+        "finalized_at": "2026-12-10T21:30:00.000Z",
+        "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+        "final_acceptance": {
+          "status": "aceito_definitivamente_para_estudo",
+          "finalized_at": "2026-12-10T21:30:00.000Z",
+          "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-1325-8f3c9b7e",
+          "same_cycle_completion": true,
+          "counter_incremented": false,
+          "counter_before": 1,
+          "counter_after": 1,
+          "validated_content_commit": "68168eadeb3868380772c8848101401b29b130f5",
+          "prior_checkpoint_ref": "68168eadeb3868380772c8848101401b29b130f5",
+          "question_count": 20,
+          "previously_validated_count": 12,
+          "newly_validated_count": 8,
+          "valid_question_count": 20,
+          "question_type_counts": {
+            "autoral": 17,
+            "adaptada": 3,
+            "original": 0
+          },
+          "question_ids": [
+            "ima-d29-pa1-v1",
+            "ima-d29-pa2-v1",
+            "ima-d29-pg1-v1",
+            "ima-d29-pg2-v1",
+            "ima-d29-graf1-v1",
+            "ima-d29-furb23-q8-v1",
+            "ima-d29-media1-v1",
+            "ima-d29-media2-v1",
+            "ima-d29-furb23-q5-v1",
+            "ima-d29-press1-v1",
+            "ima-d29-furb23-q3-v1",
+            "ima-d29-conect1-v1",
+            "ima-gerais-d6-13-v1",
+            "ima-gerais-d6-14-v1",
+            "ima-gerais-d6-15-v1",
+            "ima-gerais-d6-16-v1",
+            "ima-gerais-d6-17-v1",
+            "ima-gerais-d6-18-v1",
+            "ima-gerais-d6-19-v1",
+            "ima-gerais-d6-20-v1"
+          ],
+          "section_map": {
+            "d29-1-1": [
+              "ima-d29-pa1-v1",
+              "ima-d29-pa2-v1"
+            ],
+            "d29-1-2": [
+              "ima-d29-pg1-v1",
+              "ima-d29-pg2-v1"
+            ],
+            "d29-2-1": [
+              "ima-d29-graf1-v1",
+              "ima-d29-furb23-q8-v1",
+              "ima-gerais-d6-13-v1",
+              "ima-gerais-d6-19-v1",
+              "ima-gerais-d6-20-v1"
+            ],
+            "d29-2-2": [
+              "ima-d29-media1-v1",
+              "ima-d29-media2-v1",
+              "ima-gerais-d6-14-v1"
+            ],
+            "d29-3-1": [
+              "ima-d29-furb23-q5-v1",
+              "ima-d29-press1-v1"
+            ],
+            "d29-3-2": [
+              "ima-d29-furb23-q3-v1",
+              "ima-d29-conect1-v1",
+              "ima-gerais-d6-15-v1",
+              "ima-gerais-d6-16-v1",
+              "ima-gerais-d6-17-v1",
+              "ima-gerais-d6-18-v1"
+            ]
+          },
+          "objective_ids": [
+            "G-001",
+            "G-010",
+            "G-011",
+            "G-012",
+            "G-013",
+            "G-071",
+            "G-072",
+            "G-074",
+            "G-075"
+          ],
+          "objective_count": 9,
+          "objective_coverage": [
+            {
+              "objective_id": "G-001",
+              "question_ids": [
+                "ima-d29-furb23-q5-v1",
+                "ima-d29-press1-v1"
+              ],
+              "section_ids": [
+                "d29-3-1"
+              ]
+            },
+            {
+              "objective_id": "G-010",
+              "question_ids": [
+                "ima-d29-furb23-q3-v1",
+                "ima-gerais-d6-16-v1",
+                "ima-gerais-d6-17-v1"
+              ],
+              "section_ids": [
+                "d29-3-2"
+              ]
+            },
+            {
+              "objective_id": "G-011",
+              "question_ids": [
+                "ima-gerais-d6-16-v1"
+              ],
+              "section_ids": [
+                "d29-3-2"
+              ]
+            },
+            {
+              "objective_id": "G-012",
+              "question_ids": [
+                "ima-d29-furb23-q3-v1",
+                "ima-gerais-d6-16-v1"
+              ],
+              "section_ids": [
+                "d29-3-2"
+              ]
+            },
+            {
+              "objective_id": "G-013",
+              "question_ids": [
+                "ima-d29-conect1-v1",
+                "ima-gerais-d6-15-v1",
+                "ima-gerais-d6-18-v1"
+              ],
+              "section_ids": [
+                "d29-3-2"
+              ]
+            },
+            {
+              "objective_id": "G-071",
+              "question_ids": [
+                "ima-d29-graf1-v1",
+                "ima-d29-furb23-q8-v1",
+                "ima-gerais-d6-13-v1",
+                "ima-gerais-d6-19-v1",
+                "ima-gerais-d6-20-v1"
+              ],
+              "section_ids": [
+                "d29-2-1"
+              ]
+            },
+            {
+              "objective_id": "G-072",
+              "question_ids": [
+                "ima-d29-media1-v1",
+                "ima-d29-media2-v1",
+                "ima-gerais-d6-14-v1"
+              ],
+              "section_ids": [
+                "d29-2-2"
+              ]
+            },
+            {
+              "objective_id": "G-074",
+              "question_ids": [
+                "ima-d29-pa1-v1",
+                "ima-d29-pa2-v1"
+              ],
+              "section_ids": [
+                "d29-1-1"
+              ]
+            },
+            {
+              "objective_id": "G-075",
+              "question_ids": [
+                "ima-d29-pg1-v1",
+                "ima-d29-pg2-v1"
+              ],
+              "section_ids": [
+                "d29-1-2"
+              ]
+            }
+          ],
+          "theory_verified": true,
+          "curricular_coverage_verified": true,
+          "examples_and_calculations_verified": true,
+          "questions_independently_solved": true,
+          "answers_and_distractors_verified": true,
+          "source_validation": {
+            "edital_and_errata_checked": true,
+            "furb_adapted_reused": 3,
+            "furb_adapted_new": 0,
+            "furb_2023_official_answer_key": false,
+            "furb_answer_key_letters": null
+          },
+          "corrections": {
+            "editorial_wording_refinements": 0,
+            "answer_key_corrections": 0,
+            "annulled_questions": 0
+          },
+          "technical_validation": {
+            "generated_html": true,
+            "quiz_html": true,
+            "catalog": true,
+            "quiz_auto_correction": true,
+            "navigation": true,
+            "read_tracking": true,
+            "persistence": true,
+            "mobile": true,
+            "accessibility_target_pages": true,
+            "published": true,
+            "code_review": true,
+            "automated_javac": false
+          },
+          "mobile_validation": {
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768,
+              1280
+            ],
+            "horizontal_overflow": false,
+            "target_page_accessibility_violations": 0,
+            "target_page_accessibility_incomplete": 0,
+            "sitewide_color_contrast_incomplete": 547,
+            "sitewide_incomplete_outside_target_lessons": true
+          },
+          "runs": {
+            "generator": {
+              "run_id": 48649116567,
+              "status": "success"
+            },
+            "quizzes": {
+              "run_id": 48649116679,
+              "status": "success"
+            },
+            "navigation": {
+              "run_id": 48649116590,
+              "status": "success"
+            },
+            "regression": {
+              "run_id": 48649116552,
+              "status": "success"
+            },
+            "mobile_audit": {
+              "run_id": 48649117582,
+              "status": "success",
+              "pages": 171,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "checks": 7443,
+              "analyses": 1026,
+              "captures": 2464,
+              "axe_incomplete": 547,
+              "axe_rule": "color-contrast",
+              "target_lesson_axe_violations": 0,
+              "target_lesson_axe_incomplete": 0
+            },
+            "published_site": {
+              "run_id": 48649116479,
+              "status": "success"
+            },
+            "pages_deployment": {
+              "run_id": 48649160857,
+              "status": "success",
+              "commit": "68168eadeb3868380772c8848101401b29b130f5"
+            },
+            "backup_migrations_planning": {
+              "run_id": 48649116551,
+              "status": "success"
+            }
+          },
+          "limitations": [
+            "Não houve teste em aparelho físico nem com leitor de tela real; foram executados testes automatizados em seis larguras de viewport e testes de teclado/navegação.",
+            "A suíte existente não compila automaticamente todos os blocos Java estáticos; os exemplos foram revisados sintática e semanticamente contra Java 11+, sem afirmar execução automatizada por javac.",
+            "A auditoria mobile global registrou 547 resultados incompletos de color-contrast em páginas fora das Aulas 06–10; não houve violações nem resultados incompletos nas cinco páginas-alvo."
+          ]
+        }
       },
       "audit-20261206-1601-f24c9e71:ima-2026-12-18": {
         "theory_verified": true,
@@ -18573,7 +18677,262 @@
         "execution_id": "audit-20261206-2214-b8e7c2f1",
         "date": "2026-12-07T01:18:00.000Z",
         "count_before": 0,
-        "count_after": 1
+        "count_after": 1,
+        "final_question_count": 19,
+        "finalized_at": "2026-12-10T21:30:00.000Z",
+        "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+        "final_acceptance": {
+          "status": "aceito_definitivamente_para_estudo",
+          "finalized_at": "2026-12-10T21:30:00.000Z",
+          "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "same_cycle_completion": true,
+          "counter_incremented": false,
+          "counter_before": 1,
+          "counter_after": 1,
+          "validated_content_commit": "68168eadeb3868380772c8848101401b29b130f5",
+          "prior_checkpoint_ref": "68168eadeb3868380772c8848101401b29b130f5",
+          "question_count": 19,
+          "previously_validated_count": 12,
+          "newly_validated_count": 7,
+          "valid_question_count": 19,
+          "question_type_counts": {
+            "autoral": 19,
+            "adaptada": 0,
+            "original": 0
+          },
+          "question_ids": [
+            "ima-redes-1-q1",
+            "ima-redes-1-q2",
+            "ima-redes-2-q1",
+            "ima-redes-2-q2",
+            "ima-audit-07-1-v1",
+            "ima-audit-07-2-v1",
+            "ima-audit-07-3-v1",
+            "ima-audit-07-4-v1",
+            "ima-audit-07-5-v1",
+            "ima-audit-07-6-v1",
+            "ima-audit-07-7-v1",
+            "ima-audit-07-8-v1",
+            "ima-d07-ti-routing-v1",
+            "ima-d07-ti-dns-records-v1",
+            "ima-d07-ti-dns-role-v1",
+            "ima-d07-ti-dhcp-dora-v1",
+            "ima-d07-ti-dhcp-relay-v1",
+            "ima-d07-ti-ipv6-v1",
+            "ima-d07-ti-udp-v1"
+          ],
+          "section_map": {
+            "d07-1-2": [
+              "ima-redes-1-q1",
+              "ima-audit-07-3-v1",
+              "ima-d07-ti-ipv6-v1"
+            ],
+            "d07-2-1": [
+              "ima-redes-1-q2",
+              "ima-audit-07-6-v1",
+              "ima-d07-ti-routing-v1"
+            ],
+            "d07-2-3": [
+              "ima-redes-2-q1",
+              "ima-audit-07-8-v1",
+              "ima-d07-ti-dns-records-v1",
+              "ima-d07-ti-dns-role-v1",
+              "ima-d07-ti-dhcp-dora-v1",
+              "ima-d07-ti-dhcp-relay-v1"
+            ],
+            "d07-2-2": [
+              "ima-redes-2-q2",
+              "ima-audit-07-7-v1"
+            ],
+            "d07-1-1": [
+              "ima-audit-07-1-v1",
+              "ima-audit-07-2-v1",
+              "ima-d07-ti-udp-v1"
+            ],
+            "d07-1-3": [
+              "ima-audit-07-4-v1",
+              "ima-audit-07-5-v1"
+            ]
+          },
+          "objective_ids": [
+            "TI-LIT-026",
+            "TI-LIT-027",
+            "TI-LIT-028",
+            "TI-LIT-029",
+            "TI-LIT-030",
+            "TI-LIT-031"
+          ],
+          "objective_count": 6,
+          "objective_coverage": [
+            {
+              "objective_id": "TI-LIT-026",
+              "question_ids": [
+                "ima-audit-07-1-v1",
+                "ima-audit-07-2-v1",
+                "ima-d07-ti-udp-v1"
+              ],
+              "section_ids": [
+                "d07-1-1"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-027",
+              "question_ids": [
+                "ima-redes-1-q1",
+                "ima-audit-07-3-v1",
+                "ima-audit-07-4-v1",
+                "ima-audit-07-5-v1"
+              ],
+              "section_ids": [
+                "d07-1-2",
+                "d07-1-3"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-028",
+              "question_ids": [
+                "ima-redes-1-q2",
+                "ima-d07-ti-routing-v1"
+              ],
+              "section_ids": [
+                "d07-2-1"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-029",
+              "question_ids": [
+                "ima-d07-ti-dns-records-v1",
+                "ima-d07-ti-dns-role-v1"
+              ],
+              "section_ids": [
+                "d07-2-3"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-030",
+              "question_ids": [
+                "ima-d07-ti-dhcp-dora-v1",
+                "ima-d07-ti-dhcp-relay-v1"
+              ],
+              "section_ids": [
+                "d07-2-3"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-031",
+              "question_ids": [
+                "ima-redes-2-q2",
+                "ima-audit-07-7-v1"
+              ],
+              "section_ids": [
+                "d07-2-2"
+              ]
+            }
+          ],
+          "theory_verified": true,
+          "curricular_coverage_verified": true,
+          "examples_and_calculations_verified": true,
+          "questions_independently_solved": true,
+          "answers_and_distractors_verified": true,
+          "source_validation": {
+            "edital_and_errata_checked": true,
+            "furb_adapted_reused": 0,
+            "furb_adapted_new": 0,
+            "furb_2023_official_answer_key": false,
+            "furb_answer_key_letters": null
+          },
+          "corrections": {
+            "editorial_wording_refinements": 0,
+            "answer_key_corrections": 0,
+            "annulled_questions": 0
+          },
+          "technical_validation": {
+            "generated_html": true,
+            "quiz_html": true,
+            "catalog": true,
+            "quiz_auto_correction": true,
+            "navigation": true,
+            "read_tracking": true,
+            "persistence": true,
+            "mobile": true,
+            "accessibility_target_pages": true,
+            "published": true,
+            "code_review": true,
+            "automated_javac": false
+          },
+          "mobile_validation": {
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768,
+              1280
+            ],
+            "horizontal_overflow": false,
+            "target_page_accessibility_violations": 0,
+            "target_page_accessibility_incomplete": 0,
+            "sitewide_color_contrast_incomplete": 547,
+            "sitewide_incomplete_outside_target_lessons": true
+          },
+          "runs": {
+            "generator": {
+              "run_id": 48649116567,
+              "status": "success"
+            },
+            "quizzes": {
+              "run_id": 48649116679,
+              "status": "success"
+            },
+            "navigation": {
+              "run_id": 48649116590,
+              "status": "success"
+            },
+            "regression": {
+              "run_id": 48649116552,
+              "status": "success"
+            },
+            "mobile_audit": {
+              "run_id": 48649117582,
+              "status": "success",
+              "pages": 171,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "checks": 7443,
+              "analyses": 1026,
+              "captures": 2464,
+              "axe_incomplete": 547,
+              "axe_rule": "color-contrast",
+              "target_lesson_axe_violations": 0,
+              "target_lesson_axe_incomplete": 0
+            },
+            "published_site": {
+              "run_id": 48649116479,
+              "status": "success"
+            },
+            "pages_deployment": {
+              "run_id": 48649160857,
+              "status": "success",
+              "commit": "68168eadeb3868380772c8848101401b29b130f5"
+            },
+            "backup_migrations_planning": {
+              "run_id": 48649116551,
+              "status": "success"
+            }
+          },
+          "limitations": [
+            "Não houve teste em aparelho físico nem com leitor de tela real; foram executados testes automatizados em seis larguras de viewport e testes de teclado/navegação.",
+            "A suíte existente não compila automaticamente todos os blocos Java estáticos; os exemplos foram revisados sintática e semanticamente contra Java 11+, sem afirmar execução automatizada por javac.",
+            "A auditoria mobile global registrou 547 resultados incompletos de color-contrast em páginas fora das Aulas 06–10; não houve violações nem resultados incompletos nas cinco páginas-alvo."
+          ]
+        }
       },
       "audit-20261206-2214-b8e7c2f1:ima-2026-12-08": {
         "theory_verified": true,
@@ -18728,7 +19087,304 @@
         "execution_id": "audit-20261206-2214-b8e7c2f1",
         "date": "2026-12-07T01:18:00.000Z",
         "count_before": 0,
-        "count_after": 1
+        "count_after": 1,
+        "final_question_count": 18,
+        "finalized_at": "2026-12-10T21:30:00.000Z",
+        "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+        "final_acceptance": {
+          "status": "aceito_definitivamente_para_estudo",
+          "finalized_at": "2026-12-10T21:30:00.000Z",
+          "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "same_cycle_completion": true,
+          "counter_incremented": false,
+          "counter_before": 1,
+          "counter_after": 1,
+          "validated_content_commit": "68168eadeb3868380772c8848101401b29b130f5",
+          "prior_checkpoint_ref": "68168eadeb3868380772c8848101401b29b130f5",
+          "question_count": 18,
+          "previously_validated_count": 8,
+          "newly_validated_count": 10,
+          "valid_question_count": 18,
+          "question_type_counts": {
+            "autoral": 18,
+            "adaptada": 0,
+            "original": 0
+          },
+          "question_ids": [
+            "ima-itil-1-q1",
+            "ima-itil-1-q2",
+            "ima-itil-2-q1",
+            "ima-itil-2-q2",
+            "ima-audit-08-1-v1",
+            "ima-audit-08-2-v1",
+            "ima-audit-08-3-v1",
+            "ima-audit-08-4-v1",
+            "ima-d08-ti-governance-v1",
+            "ima-d08-ti-svs-v1",
+            "ima-d08-ti-dimensions-v1",
+            "ima-d08-ti-valuechain-v1",
+            "ima-d08-ti-change-v1",
+            "ima-d08-ti-emergency-v1",
+            "ima-d08-ti-ola-v1",
+            "ima-d08-ti-desk-v1",
+            "ima-d08-ti-governance-direction-v1",
+            "ima-d08-ti-guiding-principles-v1"
+          ],
+          "section_map": {
+            "d08-1-1": [
+              "ima-itil-1-q1",
+              "ima-audit-08-1-v1"
+            ],
+            "d08-1-2": [
+              "ima-itil-1-q2",
+              "ima-audit-08-2-v1",
+              "ima-d08-ti-governance-v1",
+              "ima-d08-ti-svs-v1",
+              "ima-d08-ti-dimensions-v1",
+              "ima-d08-ti-valuechain-v1",
+              "ima-d08-ti-governance-direction-v1",
+              "ima-d08-ti-guiding-principles-v1"
+            ],
+            "d08-2-1": [
+              "ima-itil-2-q1",
+              "ima-audit-08-3-v1",
+              "ima-d08-ti-desk-v1"
+            ],
+            "d08-2-2": [
+              "ima-itil-2-q2",
+              "ima-audit-08-4-v1",
+              "ima-d08-ti-change-v1",
+              "ima-d08-ti-emergency-v1",
+              "ima-d08-ti-ola-v1"
+            ]
+          },
+          "objective_ids": [
+            "TI-LIT-096",
+            "TI-LIT-097",
+            "TI-LIT-098",
+            "TI-LIT-099",
+            "TI-LIT-100",
+            "TI-LIT-101",
+            "TI-LIT-102",
+            "TI-LIT-103",
+            "TI-LIT-106",
+            "TI-LIT-107",
+            "TI-LIT-108"
+          ],
+          "objective_count": 11,
+          "objective_coverage": [
+            {
+              "objective_id": "TI-LIT-096",
+              "question_ids": [
+                "ima-d08-ti-governance-v1",
+                "ima-d08-ti-governance-direction-v1"
+              ],
+              "section_ids": [
+                "d08-1-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-097",
+              "question_ids": [
+                "ima-d08-ti-governance-v1"
+              ],
+              "section_ids": [
+                "d08-1-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-098",
+              "question_ids": [
+                "ima-itil-1-q1",
+                "ima-d08-ti-valuechain-v1"
+              ],
+              "section_ids": [
+                "d08-1-1",
+                "d08-1-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-099",
+              "question_ids": [
+                "ima-d08-ti-svs-v1",
+                "ima-d08-ti-valuechain-v1",
+                "ima-d08-ti-guiding-principles-v1"
+              ],
+              "section_ids": [
+                "d08-1-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-100",
+              "question_ids": [
+                "ima-d08-ti-dimensions-v1",
+                "ima-d08-ti-guiding-principles-v1"
+              ],
+              "section_ids": [
+                "d08-1-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-101",
+              "question_ids": [
+                "ima-audit-08-3-v1"
+              ],
+              "section_ids": [
+                "d08-2-1"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-102",
+              "question_ids": [
+                "ima-audit-08-3-v1"
+              ],
+              "section_ids": [
+                "d08-2-1"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-103",
+              "question_ids": [
+                "ima-d08-ti-change-v1",
+                "ima-d08-ti-emergency-v1"
+              ],
+              "section_ids": [
+                "d08-2-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-106",
+              "question_ids": [
+                "ima-d08-ti-ola-v1",
+                "ima-audit-08-4-v1"
+              ],
+              "section_ids": [
+                "d08-2-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-107",
+              "question_ids": [
+                "ima-d08-ti-ola-v1"
+              ],
+              "section_ids": [
+                "d08-2-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-108",
+              "question_ids": [
+                "ima-d08-ti-desk-v1"
+              ],
+              "section_ids": [
+                "d08-2-1"
+              ]
+            }
+          ],
+          "theory_verified": true,
+          "curricular_coverage_verified": true,
+          "examples_and_calculations_verified": true,
+          "questions_independently_solved": true,
+          "answers_and_distractors_verified": true,
+          "source_validation": {
+            "edital_and_errata_checked": true,
+            "furb_adapted_reused": 0,
+            "furb_adapted_new": 0,
+            "furb_2023_official_answer_key": false,
+            "furb_answer_key_letters": null
+          },
+          "corrections": {
+            "editorial_wording_refinements": 1,
+            "answer_key_corrections": 0,
+            "annulled_questions": 0
+          },
+          "technical_validation": {
+            "generated_html": true,
+            "quiz_html": true,
+            "catalog": true,
+            "quiz_auto_correction": true,
+            "navigation": true,
+            "read_tracking": true,
+            "persistence": true,
+            "mobile": true,
+            "accessibility_target_pages": true,
+            "published": true,
+            "code_review": true,
+            "automated_javac": false
+          },
+          "mobile_validation": {
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768,
+              1280
+            ],
+            "horizontal_overflow": false,
+            "target_page_accessibility_violations": 0,
+            "target_page_accessibility_incomplete": 0,
+            "sitewide_color_contrast_incomplete": 547,
+            "sitewide_incomplete_outside_target_lessons": true
+          },
+          "runs": {
+            "generator": {
+              "run_id": 48649116567,
+              "status": "success"
+            },
+            "quizzes": {
+              "run_id": 48649116679,
+              "status": "success"
+            },
+            "navigation": {
+              "run_id": 48649116590,
+              "status": "success"
+            },
+            "regression": {
+              "run_id": 48649116552,
+              "status": "success"
+            },
+            "mobile_audit": {
+              "run_id": 48649117582,
+              "status": "success",
+              "pages": 171,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "checks": 7443,
+              "analyses": 1026,
+              "captures": 2464,
+              "axe_incomplete": 547,
+              "axe_rule": "color-contrast",
+              "target_lesson_axe_violations": 0,
+              "target_lesson_axe_incomplete": 0
+            },
+            "published_site": {
+              "run_id": 48649116479,
+              "status": "success"
+            },
+            "pages_deployment": {
+              "run_id": 48649160857,
+              "status": "success",
+              "commit": "68168eadeb3868380772c8848101401b29b130f5"
+            },
+            "backup_migrations_planning": {
+              "run_id": 48649116551,
+              "status": "success"
+            }
+          },
+          "limitations": [
+            "Não houve teste em aparelho físico nem com leitor de tela real; foram executados testes automatizados em seis larguras de viewport e testes de teclado/navegação.",
+            "A suíte existente não compila automaticamente todos os blocos Java estáticos; os exemplos foram revisados sintática e semanticamente contra Java 11+, sem afirmar execução automatizada por javac.",
+            "A auditoria mobile global registrou 547 resultados incompletos de color-contrast em páginas fora das Aulas 06–10; não houve violações nem resultados incompletos nas cinco páginas-alvo."
+          ]
+        }
       },
       "audit-20261206-2214-b8e7c2f1:ima-2026-12-09": {
         "theory_verified": true,
@@ -18883,7 +19539,228 @@
         "execution_id": "audit-20261206-2214-b8e7c2f1",
         "date": "2026-12-07T01:18:00.000Z",
         "count_before": 0,
-        "count_after": 1
+        "count_after": 1,
+        "final_question_count": 16,
+        "finalized_at": "2026-12-10T21:30:00.000Z",
+        "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+        "final_acceptance": {
+          "status": "aceito_definitivamente_para_estudo",
+          "finalized_at": "2026-12-10T21:30:00.000Z",
+          "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "same_cycle_completion": true,
+          "counter_incremented": false,
+          "counter_before": 1,
+          "counter_after": 1,
+          "validated_content_commit": "68168eadeb3868380772c8848101401b29b130f5",
+          "prior_checkpoint_ref": "68168eadeb3868380772c8848101401b29b130f5",
+          "question_count": 16,
+          "previously_validated_count": 8,
+          "newly_validated_count": 8,
+          "valid_question_count": 16,
+          "question_type_counts": {
+            "autoral": 13,
+            "adaptada": 3,
+            "original": 0
+          },
+          "question_ids": [
+            "ima-java-1-q1",
+            "ima-java-1-q2",
+            "ima-java-2-q1",
+            "ima-java-2-q2",
+            "ima-audit-09-1-v1",
+            "ima-audit-09-2-v1",
+            "ima-audit-09-3-v1",
+            "ima-audit-09-4-v1",
+            "ima-d09-ti-checked-v1",
+            "ima-d09-ti-j11-v1",
+            "ima-d09-ti-collection-v1",
+            "ima-d09-ti-executor-v1",
+            "ima-d09-ti-stream-v1",
+            "ima-d09-furb23-q15-v1",
+            "ima-d09-furb23-q19-v1",
+            "ima-d09-furb23-q30-v1"
+          ],
+          "section_map": {
+            "d09-1-1": [
+              "ima-java-1-q1",
+              "ima-audit-09-1-v1",
+              "ima-d09-ti-checked-v1",
+              "ima-d09-ti-j11-v1"
+            ],
+            "d09-1-2": [
+              "ima-java-1-q2",
+              "ima-audit-09-2-v1",
+              "ima-d09-ti-collection-v1"
+            ],
+            "d09-2-1": [
+              "ima-java-2-q1",
+              "ima-audit-09-3-v1",
+              "ima-d09-ti-stream-v1",
+              "ima-d09-furb23-q15-v1",
+              "ima-d09-furb23-q19-v1",
+              "ima-d09-furb23-q30-v1"
+            ],
+            "d09-2-2": [
+              "ima-java-2-q2",
+              "ima-audit-09-4-v1",
+              "ima-d09-ti-executor-v1"
+            ]
+          },
+          "objective_ids": [
+            "TI-LIT-182",
+            "TI-LIT-183",
+            "TI-LIT-184"
+          ],
+          "objective_count": 3,
+          "objective_coverage": [
+            {
+              "objective_id": "TI-LIT-182",
+              "question_ids": [
+                "ima-d09-ti-checked-v1",
+                "ima-d09-ti-j11-v1",
+                "ima-d09-ti-collection-v1",
+                "ima-java-1-q1",
+                "ima-java-1-q2",
+                "ima-d09-furb23-q15-v1"
+              ],
+              "section_ids": [
+                "d09-1-1",
+                "d09-1-2",
+                "d09-2-1"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-183",
+              "question_ids": [
+                "ima-d09-ti-executor-v1",
+                "ima-audit-09-4-v1"
+              ],
+              "section_ids": [
+                "d09-2-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-184",
+              "question_ids": [
+                "ima-d09-ti-stream-v1",
+                "ima-audit-09-3-v1",
+                "ima-java-2-q1",
+                "ima-d09-furb23-q19-v1",
+                "ima-d09-furb23-q30-v1"
+              ],
+              "section_ids": [
+                "d09-2-1"
+              ]
+            }
+          ],
+          "theory_verified": true,
+          "curricular_coverage_verified": true,
+          "examples_and_calculations_verified": true,
+          "questions_independently_solved": true,
+          "answers_and_distractors_verified": true,
+          "source_validation": {
+            "edital_and_errata_checked": true,
+            "furb_adapted_reused": 0,
+            "furb_adapted_new": 3,
+            "furb_2023_official_answer_key": true,
+            "furb_answer_key_letters": {
+              "Q15": "D",
+              "Q19": "D",
+              "Q30": "E"
+            }
+          },
+          "corrections": {
+            "editorial_wording_refinements": 0,
+            "answer_key_corrections": 0,
+            "annulled_questions": 0
+          },
+          "technical_validation": {
+            "generated_html": true,
+            "quiz_html": true,
+            "catalog": true,
+            "quiz_auto_correction": true,
+            "navigation": true,
+            "read_tracking": true,
+            "persistence": true,
+            "mobile": true,
+            "accessibility_target_pages": true,
+            "published": true,
+            "code_review": true,
+            "automated_javac": false
+          },
+          "mobile_validation": {
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768,
+              1280
+            ],
+            "horizontal_overflow": false,
+            "target_page_accessibility_violations": 0,
+            "target_page_accessibility_incomplete": 0,
+            "sitewide_color_contrast_incomplete": 547,
+            "sitewide_incomplete_outside_target_lessons": true
+          },
+          "runs": {
+            "generator": {
+              "run_id": 48649116567,
+              "status": "success"
+            },
+            "quizzes": {
+              "run_id": 48649116679,
+              "status": "success"
+            },
+            "navigation": {
+              "run_id": 48649116590,
+              "status": "success"
+            },
+            "regression": {
+              "run_id": 48649116552,
+              "status": "success"
+            },
+            "mobile_audit": {
+              "run_id": 48649117582,
+              "status": "success",
+              "pages": 171,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "checks": 7443,
+              "analyses": 1026,
+              "captures": 2464,
+              "axe_incomplete": 547,
+              "axe_rule": "color-contrast",
+              "target_lesson_axe_violations": 0,
+              "target_lesson_axe_incomplete": 0
+            },
+            "published_site": {
+              "run_id": 48649116479,
+              "status": "success"
+            },
+            "pages_deployment": {
+              "run_id": 48649160857,
+              "status": "success",
+              "commit": "68168eadeb3868380772c8848101401b29b130f5"
+            },
+            "backup_migrations_planning": {
+              "run_id": 48649116551,
+              "status": "success"
+            }
+          },
+          "limitations": [
+            "Não houve teste em aparelho físico nem com leitor de tela real; foram executados testes automatizados em seis larguras de viewport e testes de teclado/navegação.",
+            "A suíte existente não compila automaticamente todos os blocos Java estáticos; os exemplos foram revisados sintática e semanticamente contra Java 11+, sem afirmar execução automatizada por javac.",
+            "A auditoria mobile global registrou 547 resultados incompletos de color-contrast em páginas fora das Aulas 06–10; não houve violações nem resultados incompletos nas cinco páginas-alvo."
+          ]
+        }
       },
       "audit-20261206-2214-b8e7c2f1:ima-2026-12-10": {
         "theory_verified": true,
@@ -19038,7 +19915,236 @@
         "execution_id": "audit-20261206-2214-b8e7c2f1",
         "date": "2026-12-07T01:18:00.000Z",
         "count_before": 0,
-        "count_after": 1
+        "count_after": 1,
+        "final_question_count": 13,
+        "finalized_at": "2026-12-10T21:30:00.000Z",
+        "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+        "final_acceptance": {
+          "status": "aceito_definitivamente_para_estudo",
+          "finalized_at": "2026-12-10T21:30:00.000Z",
+          "finalization_execution_id": "audit-20261210-a06a10-finalize-3d8a1b7c",
+          "cycle_id": "audit-20261206-2214-b8e7c2f1",
+          "same_cycle_completion": true,
+          "counter_incremented": false,
+          "counter_before": 1,
+          "counter_after": 1,
+          "validated_content_commit": "68168eadeb3868380772c8848101401b29b130f5",
+          "prior_checkpoint_ref": "68168eadeb3868380772c8848101401b29b130f5",
+          "question_count": 13,
+          "previously_validated_count": 8,
+          "newly_validated_count": 5,
+          "valid_question_count": 13,
+          "question_type_counts": {
+            "autoral": 13,
+            "adaptada": 0,
+            "original": 0
+          },
+          "question_ids": [
+            "ima-python-1-q1",
+            "ima-python-1-q2",
+            "ima-python-2-q1",
+            "ima-python-2-q2",
+            "ima-audit-10-1-v1",
+            "ima-audit-10-2-v1",
+            "ima-audit-10-3-v1",
+            "ima-audit-10-4-v1",
+            "ima-d10-ti-classstate-v1",
+            "ima-d10-ti-duck-v1",
+            "ima-d10-ti-python-structures-v1",
+            "ima-d10-ti-closure-v1",
+            "ima-d10-ti-comprehension-v1"
+          ],
+          "section_map": {
+            "d10-1-1": [
+              "ima-python-1-q1",
+              "ima-audit-10-1-v1",
+              "ima-d10-ti-classstate-v1",
+              "ima-d10-ti-duck-v1",
+              "ima-d10-ti-python-structures-v1"
+            ],
+            "d10-1-2": [
+              "ima-python-1-q2",
+              "ima-audit-10-2-v1",
+              "ima-d10-ti-comprehension-v1"
+            ],
+            "d10-2-1": [
+              "ima-python-2-q1",
+              "ima-audit-10-3-v1"
+            ],
+            "d10-2-2": [
+              "ima-python-2-q2",
+              "ima-audit-10-4-v1",
+              "ima-d10-ti-closure-v1"
+            ]
+          },
+          "objective_ids": [
+            "TI-LIT-194",
+            "TI-LIT-195",
+            "TI-LIT-196",
+            "TI-LIT-197",
+            "TI-LIT-198"
+          ],
+          "objective_count": 5,
+          "objective_coverage": [
+            {
+              "objective_id": "TI-LIT-194",
+              "question_ids": [
+                "ima-python-1-q1",
+                "ima-python-1-q2",
+                "ima-audit-10-1-v1",
+                "ima-audit-10-2-v1"
+              ],
+              "section_ids": [
+                "d10-1-1",
+                "d10-1-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-195",
+              "question_ids": [
+                "ima-d10-ti-python-structures-v1",
+                "ima-d10-ti-comprehension-v1"
+              ],
+              "section_ids": [
+                "d10-1-1",
+                "d10-1-2",
+                "d24-1-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-196",
+              "question_ids": [
+                "ima-d10-ti-classstate-v1",
+                "ima-d10-ti-duck-v1"
+              ],
+              "section_ids": [
+                "d10-1-1"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-197",
+              "question_ids": [
+                "ima-python-2-q2",
+                "ima-d10-ti-closure-v1"
+              ],
+              "section_ids": [
+                "d10-2-2"
+              ]
+            },
+            {
+              "objective_id": "TI-LIT-198",
+              "question_ids": [
+                "ima-python-2-q1",
+                "ima-audit-10-3-v1"
+              ],
+              "section_ids": [
+                "d10-2-1"
+              ]
+            }
+          ],
+          "theory_verified": true,
+          "curricular_coverage_verified": true,
+          "examples_and_calculations_verified": true,
+          "questions_independently_solved": true,
+          "answers_and_distractors_verified": true,
+          "source_validation": {
+            "edital_and_errata_checked": true,
+            "furb_adapted_reused": 0,
+            "furb_adapted_new": 0,
+            "furb_2023_official_answer_key": false,
+            "furb_answer_key_letters": null
+          },
+          "corrections": {
+            "editorial_wording_refinements": 0,
+            "answer_key_corrections": 0,
+            "annulled_questions": 0
+          },
+          "technical_validation": {
+            "generated_html": true,
+            "quiz_html": true,
+            "catalog": true,
+            "quiz_auto_correction": true,
+            "navigation": true,
+            "read_tracking": true,
+            "persistence": true,
+            "mobile": true,
+            "accessibility_target_pages": true,
+            "published": true,
+            "code_review": true,
+            "automated_javac": false
+          },
+          "mobile_validation": {
+            "widths": [
+              320,
+              360,
+              390,
+              430,
+              768,
+              1280
+            ],
+            "horizontal_overflow": false,
+            "target_page_accessibility_violations": 0,
+            "target_page_accessibility_incomplete": 0,
+            "sitewide_color_contrast_incomplete": 547,
+            "sitewide_incomplete_outside_target_lessons": true
+          },
+          "runs": {
+            "generator": {
+              "run_id": 48649116567,
+              "status": "success"
+            },
+            "quizzes": {
+              "run_id": 48649116679,
+              "status": "success"
+            },
+            "navigation": {
+              "run_id": 48649116590,
+              "status": "success"
+            },
+            "regression": {
+              "run_id": 48649116552,
+              "status": "success"
+            },
+            "mobile_audit": {
+              "run_id": 48649117582,
+              "status": "success",
+              "pages": 171,
+              "widths": [
+                320,
+                360,
+                390,
+                430,
+                768,
+                1280
+              ],
+              "checks": 7443,
+              "analyses": 1026,
+              "captures": 2464,
+              "axe_incomplete": 547,
+              "axe_rule": "color-contrast",
+              "target_lesson_axe_violations": 0,
+              "target_lesson_axe_incomplete": 0
+            },
+            "published_site": {
+              "run_id": 48649116479,
+              "status": "success"
+            },
+            "pages_deployment": {
+              "run_id": 48649160857,
+              "status": "success",
+              "commit": "68168eadeb3868380772c8848101401b29b130f5"
+            },
+            "backup_migrations_planning": {
+              "run_id": 48649116551,
+              "status": "success"
+            }
+          },
+          "limitations": [
+            "Não houve teste em aparelho físico nem com leitor de tela real; foram executados testes automatizados em seis larguras de viewport e testes de teclado/navegação.",
+            "A suíte existente não compila automaticamente todos os blocos Java estáticos; os exemplos foram revisados sintática e semanticamente contra Java 11+, sem afirmar execução automatizada por javac.",
+            "A auditoria mobile global registrou 547 resultados incompletos de color-contrast em páginas fora das Aulas 06–10; não houve violações nem resultados incompletos nas cinco páginas-alvo."
+          ]
+        }
       },
       "audit-20261206-2214-b8e7c2f1:ima-2026-12-11": {
         "theory_verified": true,
@@ -25662,6 +26768,13 @@
           "global:integration"
         ]
       }
+    },
+    "completed_cycles": {
+      "audit-20261206-1325-8f3c9b7e:ima-2026-11-29": "audit-20261206-1325-8f3c9b7e:ima-2026-11-29",
+      "audit-20261206-2214-b8e7c2f1:ima-2026-12-07": "audit-20261206-2214-b8e7c2f1:ima-2026-12-07",
+      "audit-20261206-2214-b8e7c2f1:ima-2026-12-08": "audit-20261206-2214-b8e7c2f1:ima-2026-12-08",
+      "audit-20261206-2214-b8e7c2f1:ima-2026-12-09": "audit-20261206-2214-b8e7c2f1:ima-2026-12-09",
+      "audit-20261206-2214-b8e7c2f1:ima-2026-12-10": "audit-20261206-2214-b8e7c2f1:ima-2026-12-10"
     }
   }
 }
