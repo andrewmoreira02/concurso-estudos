@@ -87,4 +87,4 @@
 2. Os sete IDs de adaptações e as respostas adaptadas permanecem inalterados; foram acrescentados metadados de gabarito original e links oficiais.
 3. A cobertura teórica e a presença de questão foram avaliadas separadamente. Em particular, a ampliação legal da Aula 05 não cria, por si só, uma questão específica sobre a LGLA.
 4. O mapa de rastreabilidade conserva a classificação de evidência candidata/aceite pendente. Não houve incremento de contadores de auditoria nem homologação humana.
-5. A geração dos oito HTMLs correspondentes e a validação pelos workflows são etapas técnicas obrigatórias antes de considerar os materiais prontos para homologação.
+5. O gerador oficial já foi executado no CI para os oito HTMLs correspondentes; quatro derivados mudaram (Aula 05 e questionários das Aulas 02–04) e quatro permaneceram idênticos. O artefato de revisão preserva a saída gerada, sem edição manual de HTML. A validação dos workflows, publicação no Pages e homologação humana ainda são etapas pendentes.
