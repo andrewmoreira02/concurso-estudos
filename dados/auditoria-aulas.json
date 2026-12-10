@@ -7483,26 +7483,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-24": {
-        "execution_id": "a01-final-20261209-2056-f27c",
-        "reserved_at": "2026-12-10T00:09:48.772Z",
-        "expires_at": "2026-12-10T02:09:48.772Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "a01-final-20261209-2056-f27c",
-        "reserved_at": "2026-12-10T00:09:48.772Z",
-        "expires_at": "2026-12-10T02:09:48.772Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-final-20261209-2056-f27c",
-        "reserved_at": "2026-12-10T00:09:48.772Z",
-        "expires_at": "2026-12-10T02:09:48.772Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -8861,14 +8842,15 @@
       "ima-2026-11-24": {
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
-        "execution_id": "a01-reconcile-20261209-2046-c91f",
-        "at": "2026-12-09T23:52:23.408Z",
+        "execution_id": "a01-final-20261209-2056-f27c",
+        "at": "2026-12-10T00:13:55.571Z",
         "status": "implementado_aguardando_validacao",
-        "head": "56ce60162d937cffc597377ba0197e4b41a4b029",
+        "head": "08851bad31ef10a3779b332ba0afd6c9ccc14aa4",
         "branch": "a01-saidas-cumulativas-20261209",
         "commits": [
           "1a15745207d691831b42bd5017e15e753520971c",
-          "0cce4a80c4e7088ad969ca7073356eb6344e90f1"
+          "0cce4a80c4e7088ad969ca7073356eb6344e90f1",
+          "938cb1a5b0dcdbeb148454e9feaf063114a9babf"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -8880,9 +8862,13 @@
           "docs/PADRAO_AULA_DIARIA.md",
           ".github/workflows/validar-mobile.yml",
           "dados/questionarios/questoes-ima-2026-11-24.json",
-          "aulas/questoes-ima-2026-11-24.html"
+          "aulas/questoes-ima-2026-11-24.html",
+          "scripts/capturar-depuradores.mjs",
+          ".github/workflows/auditar-depuradores-visual.yml",
+          "dados/rastreabilidade-ti-literal.json",
+          "dados/rastreabilidade-ti-complementos.json"
         ],
-        "prior_checkpoint_ref": "6dc068807cb02dc5c279ec506dc2896ec1de7f1e",
+        "prior_checkpoint_ref": "68163a07379e39d2fc2a88094aa3e0aa01d280c3",
         "pull_request": 11,
         "runs": [
           {
@@ -8906,8 +8892,8 @@
           {
             "id": 48432766217,
             "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48432766104,
@@ -8924,8 +8910,8 @@
           {
             "id": 48434372986,
             "name": "Validar navegação e leitura mobile",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48434373076,
@@ -8936,8 +8922,36 @@
           {
             "id": 48434372750,
             "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48437610132,
+            "name": "Evidências visuais dos depuradores",
+            "status": "completed",
+            "conclusion": "success",
+            "head": "938cb1a5b0dcdbeb148454e9feaf063114a9babf"
+          },
+          {
+            "id": 48437609892,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
             "status": "in_progress",
-            "conclusion": null
+            "conclusion": null,
+            "head": "938cb1a5b0dcdbeb148454e9feaf063114a9babf"
+          },
+          {
+            "id": 48437610008,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null,
+            "head": "938cb1a5b0dcdbeb148454e9feaf063114a9babf"
+          },
+          {
+            "id": 48437609861,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success",
+            "head": "938cb1a5b0dcdbeb148454e9feaf063114a9babf"
           }
         ],
         "verified": [
@@ -8948,15 +8962,18 @@
           "Candidato anterior 1a157452: geradores 48432766189 e auditoria mobile 48432766104 aprovados integralmente; seis larguras 320/360/390/430/768/1280 e consolidação. Navegação 48432766217: etapa de reprodução/acessibilidade dos depuradores aprovada; consultar resultado terminal.",
           "Inspeção visual efetiva parcial: artefatos 16346709427 (390 × 780 CSS) e 16348617253 (1280 × 900), do candidato 1a157452. Em 390, abertura e recortes 1/2/3/4/6/46/49/95/140/167/168/169/183/189/195/197/215/216/217/218; em 1280, abertura e recortes 1/2/3/4/6/26. Diagramas de busca, recursão, estruturas e UML, tabela de polimorfismo, índice, cores sintáticas e cálculo central legíveis nas amostras. Código Java no recorte 218 quebra getSimpleName entre linhas; investigar no perfil 385, sem reduzir fonte indiscriminadamente. Capturas estáticas não comprovam saídas/controles em todos os estados; 390 não equivale a 385 DPR3. A aula HTML e seus assets não mudaram no sucessor; apenas o texto da questão 31 mudou.",
           "Questionário: 37 itens, 36 válidos, 1 anulado, 34 autorais, 3 adaptados; todos possuem justificativas para distratores. Conferidos enunciados, alternativas e gabaritos; Q31, Q35 e Q36 também com código completo. Q3 ima-alg-2-1-q1 é C (associação), não A como indicado no comentário anterior. Q31 corrigida no candidato 0cce4a80: enunciado agora usa busca_binaria como no programa, sem alteração de resposta/ID/opções. Diff confirmado exclusivamente nos dois arquivos de questionário. Referências de adaptações presentes; verificação integral das fontes oficiais e explicações de todos os distratores ainda pendente.",
-          "Matrizes abertas: TI-LIT-151–156 têm revisão candidata; TI-LIT-195 distribui set/dict em A01 e comprehensions em A10; BASE-TI e invariante são complementares. Não alterar classificações globais antes do aceite técnico conforme contrato. Evidência anterior: comentário 7569653267, corrigindo Q3 para C. Biblioteca privada localizada e consultada por trechos das regras, índice, estado e plano IMA e histórico; não houve atualização privada nem inferência de estudo."
+          "Matrizes abertas: TI-LIT-151–156 têm revisão candidata; TI-LIT-195 distribui set/dict em A01 e comprehensions em A10; BASE-TI e invariante são complementares. Não alterar classificações globais antes do aceite técnico conforme contrato. Evidência anterior: comentário 7569653267, corrigindo Q3 para C. Biblioteca privada localizada e consultada por trechos das regras, índice, estado e plano IMA e histórico; não houve atualização privada nem inferência de estudo.",
+          "Os seis workflows dos candidatos 1a157452 e 0cce4a80 terminaram com sucesso. Navegação atual: smoke-mobile e smoke-adaptive e todos os passos aprovados, incluindo reprodução e acessibilidade dos 16 depuradores.",
+          "Revisadas nesta rodada as justificativas individuais das 37 questões, sem alteração de gabaritos ou IDs. FURB 2023 Analista de Sistemas Q26 original B (adaptação Q7 A), FURB 2026 Técnico em Assuntos de Informática Q36 original A e Q38 original C (adaptações Q33 A e Q34 C): cadernos e cópias dos gabaritos confrontados visualmente; portais oficiais 282 e 511 confirmam publicação. CDN direta/ZIP oficial não acessíveis pela consulta, portanto não afirmar identidade byte a byte com cópia oficial. Referências: https://concursos.furb.br/informacoes/282/ e https://concursos.furb.br/informacoes/511/; https://arquivos.qconcursos.com/prova/arquivo_gabarito/97700/furb-2023-furb-sc-auxiliar-em-assuntos-de-informatica-gabarito.pdf e fontes já registradas no JSON.",
+          "No candidato 938cb1a5, registradas evidências semânticas em semantic_acceptance das matrizes TI-LIT-151–156 e BASE-TI/invariante, e contribuição parcial TI-LIT-195 sem auditar A10. Classificações agregadas conservadas até integração/publicação; aceite técnico separado de homologação humana. O diff altera apenas duas matrizes, script de captura e workflow; HTML/JSON de aula/quiz e assets idênticos a 0cce4a80.",
+          "Capturas efetivamente reinspecionadas: artefatos 16346709427 (390 CSS) e 16348617253 (1280 CSS), recorte 218 em ambos: getSimpleName é dividido em 390; em desktop inteiro e legível. Não afirmar inspeção 385 ou dos 16 estados. Adicionado script de captura reutilizável e workflow dirigido para 385×780 DPR3 e desktop 1280×900, estados inicial/intermediário/final, foco e manifesto com geometria/identificador."
         ],
         "pending": [
-          "Reconciliar todos os runs do sucessor 0cce4a80 e predecessores, sem repetir testes equivalentes; o novo candidato modifica só o enunciado Q31 e seu HTML gerado. Conferir gerador e quiz, depois validar dependências e resultados pertinentes; não enfraquecer testes.",
-          "Melhoria 24: completar inspeção visual efetiva, inclusive os 16 depuradores em início/intermediário/fim, saídas cumulativas, métricas, tooltips, foco, fallback, controles e viewport 385 × 780 DPR3 e desktop; investigar quebra do identificador getSimpleName e confirmar ausência de sobreposição. Reusar recortes já inspecionados da aula inalterada. Não considerar screenshot gerado como inspecionado.",
-          "Melhoria 25: terminar revisão das justificativas individuais e das fontes FURB de três adaptações; reconciliar formalmente TI-LIT-151–156, BASE-TI e contribuição parcial TI-LIT-195, sem auditar A10 nem depender da homologação humana.",
-          "Integrar PR 11 somente após critérios pertinentes, com reserva e fencing, confirmar CI pós-merge/Pages e identidade pública; atualizar fila e rastreabilidade, manter contador 1 e pedir homologação explícita. Não iniciar A02."
+          "Melhoria 24: reconciliar workflow dirigido 48437610132 do candidato 938cb1a5, baixar artefato depuradores-visual-a01, abrir e inspecionar efetivamente os PNGs de todos os 16 depuradores nos dois perfis, inclusive foco, estados e controles. Verificar manifesto, investigar quebra de getSimpleName; corrigir por componente compartilhado se necessário, sem redução indiscriminada de fonte ou ocultação de código. Reusar recortes estáticos prévios equivalentes.",
+          "Melhoria 25: evidência semântica formal gravada na branch; conferir geradores e preservar classificação parcial TI-LIT-195. Se for necessária identidade direta das fontes oficiais, acessar CDN/ZIP por via alternativa; cópias dos três itens/gabaritos já conferidas. Não repetir a revisão das 37 questões sem mudança.",
+          "Reconciliar runs do candidato 938cb1a5; reaproveitar testes equivalentes do 0cce4a80, pois HTML/quiz/assets não mudaram. Após aceite visual pertinente, re-reservar aula, global e integração por CAS, conferir HEAD/fencing, integrar PR 11, confirmar CI pós-merge e Pages/identidade dos arquivos, concluir fila/matrizes. Contador 1; não iniciar A02."
         ],
-        "next_action": "Consultar HEAD PR 11 e os runs do sucessor 0cce4a80; aproveitar evidência equivalente do candidato anterior. Concluir 24/25, integrar, verificar Pages, manter contador 1; não iniciar A02.",
+        "next_action": "Consultar 48437610132 e demais runs do candidato 938cb1a5. Inspecionar capturas dirigidas, corrigir quebra se necessária, integrar e publicar com evidência. Não recriar 04/23, não repetir revisão semântica concluída, não iniciar A02.",
         "reservations_released": true,
         "count_before": 1,
         "count_after": 1
