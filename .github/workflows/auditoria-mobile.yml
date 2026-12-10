@@ -38,7 +38,9 @@ permissions:
 
 jobs:
   auditar:
-    runs-on: ubuntu-latest
+    # Playwright --with-deps ainda depende de pacotes ausentes no runner Ubuntu 26.04.
+    # Fixar 24.04 preserva a instalação completa e mantém todas as verificações.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
