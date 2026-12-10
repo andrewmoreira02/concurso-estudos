@@ -800,3 +800,41 @@ O fluxo operacional vigente é o de melhorias.md e o contrato de docs/REGRA_AUDI
 - As matrizes registram aceite semântico técnico específico de TI-LIT-151–156 e dos complementos BASE-TI/invariante. TI-LIT-195 permanece parcial na A01 (set/dict); comprehensions continuam atribuídas à Aula 10. A matriz curricular global permanece com `semantic_complete:false` e o backlog global da issue [#7](https://github.com/andrewmoreira02/concurso-estudos/issues/7) não foi encerrado nem recebeu crédito indevido.
 - As melhorias 04, 23, 24 e 25 da auditoria da A01 foram retiradas da fila após a confirmação dos critérios técnicos, publicação e reconciliação das matrizes. Histórico anterior permanece nos comentários do PR e nos commits. Não foram repetidas auditorias equivalentes nem reimplementadas melhorias aprovadas.
 - Reservas de A01 e de integração foram usadas apenas durante esta reconciliação e liberadas; releitura confirmou zero leases ativas. **A etapa pós-publicação do PR #11 e as melhorias 04/23/24/25 estão tecnicamente encerradas. As outras 21 recomendações da Aula 01 permanecem na fila e não foram reavaliadas nesta execução. A versão publicada aguarda homologação humana explícita; não iniciar a Aula 02 antes dela.**
+
+
+## Consolidação definitiva dos componentes compartilhados — 10/12/2026
+
+### Reconciliação dos PRs
+
+Os PRs [#11](https://github.com/andrewmoreira02/concurso-estudos/pull/11), [#12](https://github.com/andrewmoreira02/concurso-estudos/pull/12), [#13](https://github.com/andrewmoreira02/concurso-estudos/pull/13), [#14](https://github.com/andrewmoreira02/concurso-estudos/pull/14) e [#15](https://github.com/andrewmoreira02/concurso-estudos/pull/15) estão integrados à `main`. Não havia PR aberto nem workflow em execução no fechamento. O aceite técnico A02–A05 permanece no registro `global:mel-a02-a05-organizacao`; não houve reimplementação desses PRs.
+
+### Componentes compartilhados
+
+- Geradores/templates: a proteção editorial não mantém exceções. Todos os JSONs diários entram em `editorialSlugs()`; a revisão CASAN passou a ser verificada e a descrição da Aula 47 foi substituída por resumo curricular. O template compartilhado de microaula não exibe mais a nota metaeditorial; a explicação sobre Lido e a separação das questões foram preservadas.
+- Demonstrações/código: o motor compartilhado mantém 16 depuradores, 243 etapas e 90 dicas contextuais; reprodução somente sob comando, estados/explicações e dicas com suporte a teclado e ARIA. Depurador continua opcional por aula.
+- Recursos visuais: o contrato compartilhado existente contempla imagem, diagrama, fluxo, gráfico e relação UML; tabelas e demonstrações são renderizadas pelos módulos comuns. Não foi comprovada falta estrutural que justifique criar outro componente neste ciclo.
+- Mobile/acessibilidade: perfil de referência centralizado, seis larguras automatizadas e testes dos controles. A auditoria atual cobre 171 URLs sem lista fixa.
+- Funcionalidades: questionários, correção automática, anuladas, navegação, leitura reversível, backup, planejamento e regressões mantiveram os testes existentes aprovados.
+
+### Testes e publicação
+
+- [Geradores 48632751165](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48632751165) — sucesso.
+- [Questionários 48632751137](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48632751137) — sucesso.
+- [Navegação/leitura 48632751124](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48632751124) — sucesso.
+- [Auditoria mobile 48632751291](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48632751291) — sucesso; 171 URLs, 7.443 verificações, 1.026 análises e 2.461 capturas.
+- [Regressão IMA 32–34 48632751231](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48632751231) — sucesso.
+- [Backup, migrações e planejamento 48632751319](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48632751319) — sucesso.
+- [Código publicado 48634903882](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48634903882) — sucesso depois de incluir regeneração dos HTMLs antes da comparação.
+- [GitHub Pages 48635233778](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48635233778) — sucesso.
+
+A primeira verificação pública falhou por ordem de execução, não por divergência de produção: o site já continha o HTML regenerado enquanto o checkout ainda continha o derivado antigo. O workflow `.github/workflows/verificar-codigo-publicado.yml` agora executa `scripts/regerar-materiais.mjs` antes da comparação. A execução sucessora confirmou o site publicado.
+
+### Encerramento e continuidade
+
+- Removidos da fila ativa `MEL-LIMPEZA-EDITORIAL` e `MEL-MOBILE`; issue #2 encerrada com limites de escopo registrados.
+- O motor compartilhado está pronto para reutilização nas Aulas 06–10 sem alteração estrutural inicial. Um novo componente só deve ser criado se houver necessidade didática concreta não atendida pelo contrato atual.
+- Permanecem separadas as auditorias pedagógicas por aula e o aceite semântico global do edital (issue #7). A automação horária existente `MEL-AUTO` também permanece fora do escopo desta execução. As 21 sugestões opcionais da Aula 01 não foram reabertas.
+- Nenhuma automação nova, integração externa ou alteração em Supabase foi criada. Nenhum contador de estudo ou progresso pessoal foi alterado.
+- No fechamento da execução, as reservas foram liberadas e não havia workflow ativo.
+
+**Conclusão:** a infraestrutura didática compartilhada está tecnicamente consolidada, documentada, testada e publicada. Aulas 06–10 podem utilizar os padrões existentes sem nova alteração estrutural prévia.

@@ -7779,38 +7779,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
-        "reserved_at": "2026-12-10T20:08:04.289Z",
-        "expires_at": "2026-12-10T22:08:04.289Z",
-        "status": "reserved"
-      },
-      "global:lesson-editorial-cleanup": {
-        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
-        "reserved_at": "2026-12-10T20:08:04.289Z",
-        "expires_at": "2026-12-10T22:08:04.289Z",
-        "status": "reserved"
-      },
-      "global:mobile-audit": {
-        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
-        "reserved_at": "2026-12-10T20:08:04.289Z",
-        "expires_at": "2026-12-10T22:08:04.289Z",
-        "status": "reserved"
-      },
-      "global:automatic-didactic-examples": {
-        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
-        "reserved_at": "2026-12-10T20:08:04.289Z",
-        "expires_at": "2026-12-10T22:08:04.289Z",
-        "status": "reserved"
-      },
-      "global:shared-components": {
-        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
-        "reserved_at": "2026-12-10T20:08:04.289Z",
-        "expires_at": "2026-12-10T22:08:04.289Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -11297,73 +11266,6 @@
           },
           "scope": "Observação histórica dos runs e regressão global aprovada em descendente; não equivale a aceite semântico, inspeção visual individual ou identidade de todas as dependências. Não repetir implementação; verificar apenas evidência por objetivo/versão ainda ausente."
         }
-      },
-      "global:mobile-audit": {
-        "schema_version": 2,
-        "cycle_id": "mel-mobile-doc-20261208-1815-71c4",
-        "execution_id": "mel-mobile-profile-20261210-b1",
-        "at": "2026-12-10T02:39:22.040Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "f996dc60f6b6548f21690d113ec6c823550efbe4",
-        "branch": "feat/mobile-audit-profile-and-tips-20261210",
-        "files": [
-          "config/mobile-profiles.json",
-          "assets/demonstracoes.js",
-          "scripts/capturar-depuradores.mjs",
-          "scripts/verificar-demonstracoes.mjs",
-          "scripts/verificar-mobile.mjs",
-          "scripts/consolidar-auditoria-mobile.mjs",
-          "scripts/testar-perfis-mobile.mjs",
-          ".github/workflows/auditoria-mobile.yml",
-          ".github/workflows/auditar-depuradores-visual.yml",
-          "aulas/ima-2026-11-24.html",
-          "docs/AUDITORIA_MOBILE.md",
-          "docs/PADRAO_AULAS_E_ROTEIRO.md",
-          "melhorias.md"
-        ],
-        "commits": [
-          "f996dc60f6b6548f21690d113ec6c823550efbe4"
-        ],
-        "runs": [
-          {
-            "id": 48457948298,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Evidências visuais dos depuradores"
-          },
-          {
-            "id": 48457948300,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Validar navegação e leitura mobile"
-          },
-          {
-            "id": 48457948418,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Validar geradores didáticos"
-          },
-          {
-            "id": 48457948447,
-            "status": "queued",
-            "conclusion": null,
-            "name": "Auditoria mobile - conteudo completo sem rolagem lateral"
-          }
-        ],
-        "verified": [
-          "Perfil POCO F8 Pro aproximado 385×780 CSS/DPR3 e desktop 1280×900 centralizados em config/mobile-profiles.json; captura consome o contrato, sem hardcode duplicado.",
-          "Dicas contextuais recebem IDs e associação aria-controls, aria-expanded sincronizado e role note; testes cobrem clique, Espaço, Enter e todas as páginas.",
-          "Workflow visual reage a alterações no motor, estilos, template, perfil e testes; matriz geral de seis larguras preservada.",
-          "Relatório consolidado agrupa inconclusivos axe por regra, viewport e alvo sem tratá-los como violações confirmadas; padrão e backlog atualizados."
-        ],
-        "pending": [
-          "Aguardar os workflows 48457948298, 48457948300 e 48457948447 do HEAD f996; geradores 48457948418 já passaram.",
-          "Inspecionar artefato visual dos 16 depuradores nos perfis POCO aproximado e desktop; revisar o resumo axe e seus alvos.",
-          "Inspeção visual individual das 171 páginas/estados e revisão manual dos inconclusivos continuam pendentes; não declarar aceite visual nem certificação WCAG.",
-          "Após CI, integrar, confirmar Pages e equivalência dos assets/HTMLs publicados."
-        ],
-        "next_action": "Reconciliar os três workflows do HEAD f996; inspecionar artefatos e inconclusivos axe, corrigir falhas reais e só então integrar PR #13.",
-        "prior_checkpoint_ref": "c14d52fc9c2c7c226e940aada1b60335bc7e44c8"
       },
       "legislacao-casan": {
         "execution_id": "audit-20261208-0017-casan-6b12",
@@ -17296,66 +17198,6 @@
         ],
         "next_action": "Continuar auditoria por objetivo e material livre; não confundir contagem de candidatos com aceite."
       },
-      "global:lesson-editorial-cleanup": {
-        "schema_version": 2,
-        "cycle_id": "mel-editorial-42-46-20261208-bc27",
-        "execution_id": "mel-cleanup-global-20261210-a1",
-        "at": "2026-12-10T02:39:22.040Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "63be602e6ba303fa49d9a6aec5508f5bf08d6c24",
-        "branch": "fix/editorial-cleanup-42-46-20261210",
-        "files": [
-          "aulas.html",
-          "aulas/ima-2027-01-19.html",
-          "aulas/ima-2027-01-20.html",
-          "aulas/ima-2027-01-21.html",
-          "aulas/ima-2027-01-22.html",
-          "aulas/ima-2027-01-23.html",
-          "dados/aulas-diarias/ima-2027-01-19.json",
-          "dados/aulas-diarias/ima-2027-01-20.json",
-          "dados/aulas-diarias/ima-2027-01-21.json",
-          "dados/aulas-diarias/ima-2027-01-22.json",
-          "dados/aulas-diarias/ima-2027-01-23.json",
-          "scripts/limpeza-editorial.mjs",
-          "scripts/verificar-gerador-aulas.mjs",
-          "melhorias.md"
-        ],
-        "commits": [
-          "63be602e6ba303fa49d9a6aec5508f5bf08d6c24"
-        ],
-        "runs": [
-          {
-            "id": 48456805414,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Validar navegação e leitura mobile"
-          },
-          {
-            "id": 48456805441,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Validar geradores didáticos"
-          },
-          {
-            "id": 48456805517,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Auditoria mobile - conteudo completo sem rolagem lateral"
-          }
-        ],
-        "verified": [
-          "PR #12 rebased sobre o HEAD atual; 14 arquivos, cinco descrições JSON/HTML/cartões, proteção editorial e fila.",
-          "20 IDs Lido preservados (quatro por aula); nenhuma alteração em teoria, questões, gabaritos, minutos, estados ou contadores.",
-          "Geradores e auditoria mobile do HEAD 63be concluídos com sucesso; revalidação de navegação ainda em execução."
-        ],
-        "pending": [
-          "Aguardar navegação 48456805414; depois integrar PR #12 com SHA esperado e confirmar Pages.",
-          "Comparar os cinco HTMLs e aulas.html publicados com os arquivos testados; corrigir eventual diferença.",
-          "Inspeção visual e aceite pedagógico das aulas permanecem fora desta limpeza técnica; não iniciar nova homologação."
-        ],
-        "next_action": "Aguardar 48456805414; se sucesso, integrar PR #12, verificar Pages e igualdade dos cinco HTMLs e catálogo.",
-        "prior_checkpoint_ref": "c7aa8aa3616d71c605d1439058c4f516220b5a8b"
-      },
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
@@ -17591,67 +17433,6 @@
           ]
         }
       },
-      "global:automatic-didactic-examples": {
-        "schema_version": 2,
-        "cycle_id": "mel-play-dicas-20261208-b6d3",
-        "execution_id": "mel-mobile-profile-20261210-b1",
-        "at": "2026-12-10T02:39:22.040Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "f996dc60f6b6548f21690d113ec6c823550efbe4",
-        "branch": "feat/mobile-audit-profile-and-tips-20261210",
-        "files": [
-          "assets/demonstracoes.js",
-          "scripts/capturar-depuradores.mjs",
-          "scripts/verificar-demonstracoes.mjs",
-          "scripts/verificar-mobile.mjs",
-          "scripts/testar-perfis-mobile.mjs",
-          "config/mobile-profiles.json",
-          "aulas/ima-2026-11-24.html",
-          ".github/workflows/auditar-depuradores-visual.yml"
-        ],
-        "commits": [
-          "f996dc60f6b6548f21690d113ec6c823550efbe4"
-        ],
-        "runs": [
-          {
-            "id": 48457948298,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Evidências visuais dos depuradores"
-          },
-          {
-            "id": 48457948300,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Validar navegação e leitura mobile"
-          },
-          {
-            "id": 48457948418,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Validar geradores didáticos"
-          },
-          {
-            "id": 48457948447,
-            "status": "queued",
-            "conclusion": null,
-            "name": "Auditoria mobile - conteudo completo sem rolagem lateral"
-          }
-        ],
-        "verified": [
-          "Motor compartilhado das dicas contextuais agora informa associação ARIA e estado expandido; preserva aria-pressed por compatibilidade.",
-          "Testes de demonstração e captura verificam IDs, estado visível/oculto, clique, Espaço e Enter; captura mantém os 16 depuradores e dois perfis.",
-          "Workflow visual passa a disparar quando motor/estilos, template, perfil ou testes mudam."
-        ],
-        "pending": [
-          "Aguardar os workflows 48457948298, 48457948300 e 48457948447 do HEAD f996; geradores 48457948418 já passaram.",
-          "Inspecionar artefato visual dos 16 depuradores nos perfis POCO aproximado e desktop; revisar o resumo axe e seus alvos.",
-          "Inspeção visual individual das 171 páginas/estados e revisão manual dos inconclusivos continuam pendentes; não declarar aceite visual nem certificação WCAG.",
-          "Após CI, integrar, confirmar Pages e equivalência dos assets/HTMLs publicados."
-        ],
-        "next_action": "Reconciliar os três workflows do HEAD f996; inspecionar artefatos e inconclusivos axe, corrigir falhas reais e só então integrar PR #13.",
-        "prior_checkpoint_ref": "1f5d2bf18bb9045f6d410d74bdbe332f037038a4"
-      },
       "global:queue-priority": {
         "schema_version": 2,
         "cycle_id": "reclassify-a01-optional-add-a02-a05-20261210",
@@ -17742,171 +17523,6 @@
         "execution_id": "mel-a02-a05-org-20261210-batch01",
         "at": "2026-12-10T03:24:14.496Z",
         "prior_checkpoint_ref": "e09ca082ab148726176859dc0f172b44d6a01ca3"
-      },
-      "global:integration": {
-        "schema_version": 2,
-        "cycle_id": "mel-a02-a05-followup-20261210",
-        "execution_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "at": "2026-12-10T14:45:00Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "3224904163ddad89928a95797d7decaa92b34d1f",
-        "branch": "completion/a02-a05-20261210",
-        "files": [
-          ".github/workflows/validar-geradores.yml",
-          "dados/aulas-diarias/ima-2026-11-28.json",
-          "dados/questionarios/questoes-ima-2026-11-25.json",
-          "dados/questionarios/questoes-ima-2026-11-26.json",
-          "dados/questionarios/questoes-ima-2026-11-27.json",
-          "dados/questionarios/questoes-ima-2026-11-28.json",
-          "dados/rastreabilidade-ti-literal.json",
-          "docs/MATRIZ_COBERTURA_A02_A05.md",
-          "melhorias.md"
-        ],
-        "commits": [
-          "df95b21146cdf22951089df71f537e16fb88b696",
-          "df94ae10d225c1ea4944a7483ec25e5b05d72937",
-          "19c3c299e4a772b6fbd253b11812d1dfc0b71a30",
-          "f1e99469c6fc1c13e708479e245de0d81932d77d",
-          "c1f93b0f647d58d4311e238fb84b47283aee550b",
-          "1fff92b33d3a083a3102914837a7c3155fe86435",
-          "e805a6831d9b98d0794a1f9fd4bb774391aca9a8",
-          "a4578b0b4f03e5ec23567f4fcb01dea01ef4fb33",
-          "b3c66e262d8f139a4771016211545e9e17071969",
-          "5d6d25536dfb2da741971f65fb3edd53a22ed4ca",
-          "e3c33e2f26d42e432aa4fb1cd0423de2a93bcb80",
-          "3224904163ddad89928a95797d7decaa92b34d1f"
-        ],
-        "runs": [
-          "48571205781 — Validar geradores didáticos: success",
-          "48571205288 — Validar navegação e leitura mobile: queued",
-          "48571205595 — Auditoria mobile: queued"
-        ],
-        "pending": [
-          "Concluir validar-mobile e auditoria-mobile no HEAD do PR.",
-          "Marcar PR #15 pronto e integrar somente com todos os checks aprovados.",
-          "Acompanhar workflow de push em main, geração dos derivados e validação de catálogo/publicação.",
-          "Verificar o GitHub Pages após a publicação.",
-          "Apresentar as Aulas 02–05 para homologação humana; não presumir estudo nem iniciar Aula 06."
-        ],
-        "next_action": "Aguardar os dois workflows mobile no HEAD atual. Se aprovados, marcar PR #15 pronto, confirmar ausência de concorrência/leases, integrar com expected_head_sha, acompanhar os workflows de main e verificar o site publicado. Não alterar Aula 01 nem iniciar Aula 06.",
-        "prior_checkpoint_ref": "c41ce23244db76011198e358c7fc2ce0c7267f5d",
-        "scope": "MEL-A02-A05-ORGANIZACAO — follow-up PR #15"
-      },
-      "global:shared-components": {
-        "schema_version": 2,
-        "cycle_id": "shared-components-20261210-4f7a8c2e",
-        "execution_id": "shared-components-publish-check-20261210-5d8a1c",
-        "at": "2026-12-10T20:02:15.312Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "27552bf1851f20ad300c3808d5fb294d08e62525",
-        "branch": "main",
-        "files": [
-          "scripts/limpeza-editorial.mjs",
-          "scripts/verificar-gerador-aulas.mjs",
-          "dados/aulas-diarias/ima-2027-01-25.json",
-          "aulas/ima-2027-01-25.html",
-          "aulas/microaula-ima.html",
-          "aulas.html",
-          "docs/PADRAO_AULAS_E_ROTEIRO.md",
-          "melhorias.md",
-          "dados/auditoria-aulas.json",
-          ".github/workflows/verificar-codigo-publicado.yml"
-        ],
-        "commits": [
-          "638ec899ddb6ccd17637c6c179779c324990a58e",
-          "3a6280a5ce704e494d2e673a89288cf0b190df35",
-          "4e6203f9c60b5dc835ad3ae72604af84a7cdaf4d",
-          "27552bf1851f20ad300c3808d5fb294d08e62525"
-        ],
-        "runs": [
-          {
-            "id": 48632751165,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Validar geradores didáticos",
-            "attempt": 1
-          },
-          {
-            "id": 48632751137,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Aceite funcional integral dos questionários",
-            "attempt": 1
-          },
-          {
-            "id": 48632751124,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Validar navegação e leitura mobile",
-            "attempt": 1
-          },
-          {
-            "id": 48632751291,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
-            "attempt": 1
-          },
-          {
-            "id": 48632751231,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Regressão dirigida IMA 32–34",
-            "attempt": 1
-          },
-          {
-            "id": 48632751319,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "Backup, migrações e planejamento no navegador",
-            "attempt": 1
-          },
-          {
-            "id": 48633086218,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "pages build and deployment",
-            "attempt": 1
-          },
-          {
-            "id": 48632751265,
-            "status": "completed",
-            "conclusion": "failure",
-            "name": "Verificar código no site publicado",
-            "attempt": 2
-          },
-          {
-            "id": 48634903882,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Verificar código no site publicado",
-            "attempt": 1
-          },
-          {
-            "id": 48634902454,
-            "status": "completed",
-            "conclusion": "success",
-            "name": "pages build and deployment",
-            "attempt": 1
-          }
-        ],
-        "verified": [
-          "A proteção editorial deixou de excluir aulas: pendingEditorialSlugs está vazio e editorialSlugs retorna todos os JSONs diários.",
-          "Aula 47 corrigida na fonte JSON e no cartão do catálogo; HTML derivado regenerado automaticamente no commit 3a6280a.",
-          "Template de microaula perdeu a nota editorial administrativa; semântica de Lido e separação das questões preservadas.",
-          "O verificador inclui os dois templates compartilhados e mantém os testes existentes de demonstrações, códigos, quizzes e leitura.",
-          "Workflow Validar geradores didáticos 48632751165 concluiu com sucesso.",
-          "Auditoria mobile atual: 7.443 verificações, 1.026 análises e 2.461 capturas em 171 URLs; seis larguras concluídas com sucesso.",
-          "Navegação/leitura mobile, quizzes, backup/planejamento e regressão IMA 32–34 concluídos com sucesso.",
-          "O teste publicado anterior comparou o site atualizado com HTML antigo do checkout (commit anterior à regeneração); o diff mostra que o site já servia a descrição nova.",
-          "Workflow de publicação alterado para regenerar HTML derivado a partir dos JSONs antes da comparação pública; novo run 48634903882 em execução."
-        ],
-        "pending": [
-          "Concluir Verificar código no site publicado, run 48634903882 (com regeneração prévia).",
-          "Concluir GitHub Pages, run 48634902454."
-        ],
-        "next_action": "Aguardar os dois runs pendentes. Se ambos concluírem com sucesso, registrar aceite final, reconciliar a contagem histórica, remover os dois itens P2 e encerrar a issue #2 com os limites de escopo documentados. Não repetir auditoria visual manual.",
-        "prior_checkpoint_ref": "f4d3256d6f8bbd6ec79f21c39ffd2e5a62a71d36"
       }
     },
     "completed": {
@@ -24662,6 +24278,54 @@
             ],
             "documentation": "docs/AUDITORIA_MOBILE.md"
           }
+        },
+        "post_pr13_reconciliation": {
+          "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+          "date": "2026-12-10",
+          "status": "aceito_com_limites",
+          "validated_commit": "f996dc60f6b6548f21690d113ec6c823550efbe4",
+          "current_regression_commit": "638ec899ddb6ccd17637c6c179779c324990a58e",
+          "published_check_commit": "27552bf1851f20ad300c3808d5fb294d08e62525",
+          "runs": [
+            48457948298,
+            48457948300,
+            48457948418,
+            48457948447,
+            48632751291,
+            48634903882,
+            48635233778
+          ],
+          "metrics": {
+            "urls": 171,
+            "checks": 7443,
+            "analyses": 1026,
+            "captures": 2461,
+            "axe_incomplete_nodes": 547
+          },
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            768,
+            1280
+          ],
+          "published_widths": [
+            320,
+            360,
+            385,
+            390,
+            430,
+            1280
+          ],
+          "axe_incomplete_covered_by_prior_manual_measurements": true,
+          "issue_2_state": "closed",
+          "remaining_scope": [
+            "Sem teste em aparelho físico ou leitor de tela.",
+            "Sem certificação WCAG.",
+            "Sem inspeção manual exaustiva de todas as capturas; não requerida para o aceite técnico atual."
+          ],
+          "pending": []
         }
       },
       "global:links-ima-5-6": {
@@ -25760,6 +25424,164 @@
             "next_action": "Concluir inspeção visual dirigida, consultar resultados do ajuste A02 e fechar somente critérios já demonstrados. Não iniciar A06."
           }
         }
+      },
+      "global:shared-components": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "date": "2026-12-10",
+        "status": "aceito",
+        "validated_commit": "27552bf1851f20ad300c3808d5fb294d08e62525",
+        "published_commit": "b1d895a79d9773f7ef9aa8a4ef779c0b397343f8",
+        "current_head_before_final_docs_commit": "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e",
+        "commits": [
+          "638ec899ddb6ccd17637c6c179779c324990a58e",
+          "3a6280a5ce704e494d2e673a89288cf0b190df35",
+          "4e6203f9c60b5dc835ad3ae72604af84a7cdaf4d",
+          "27552bf1851f20ad300c3808d5fb294d08e62525",
+          "b1d895a79d9773f7ef9aa8a4ef779c0b397343f8",
+          "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e"
+        ],
+        "tests": [
+          {
+            "id": 48457948298,
+            "name": "Evidências visuais dos depuradores",
+            "conclusion": "success"
+          },
+          {
+            "id": 48457948300,
+            "name": "Validar navegação e leitura mobile (PR13)",
+            "conclusion": "success"
+          },
+          {
+            "id": 48457948418,
+            "name": "Validar geradores didáticos (PR13)",
+            "conclusion": "success"
+          },
+          {
+            "id": 48457948447,
+            "name": "Auditoria mobile (PR13)",
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751165,
+            "name": "Validar geradores didáticos",
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751137,
+            "name": "Aceite funcional integral dos questionários",
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751124,
+            "name": "Validar navegação e leitura mobile",
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751291,
+            "name": "Auditoria mobile — 171 URLs, seis larguras",
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751231,
+            "name": "Regressão dirigida IMA 32–34",
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751319,
+            "name": "Backup, migrações e planejamento no navegador",
+            "conclusion": "success"
+          },
+          {
+            "id": 48634903882,
+            "name": "Verificar código no site publicado após regeneração",
+            "conclusion": "success"
+          },
+          {
+            "id": 48635233778,
+            "name": "GitHub Pages — publicação do HEAD validado",
+            "conclusion": "success"
+          }
+        ],
+        "superseded_runs": [
+          {
+            "id": 48632751265,
+            "conclusion": "failure",
+            "reason": "Falso negativo: a verificação pública comparou o HTML novo servido pelo site com o HTML antigo do checkout anterior à regeneração.",
+            "fixed_by": "O workflow passou a executar scripts/regerar-materiais.mjs antes da comparação; run 48634903882 concluiu com sucesso."
+          }
+        ],
+        "previous_checkpoints": [
+          "global:shared-components",
+          "global:lesson-editorial-cleanup",
+          "global:mobile-audit",
+          "global:automatic-didactic-examples",
+          "global:integration"
+        ],
+        "superseded_a02_a05_acceptance": "global:mel-a02-a05-organizacao",
+        "verified": [
+          "PRs #11–#15 reconciliados e integrados; nenhum PR aberto ou workflow ativo na consulta final.",
+          "Geradores, HTML derivado, catálogo, questionários, correção automática, navegação, leitura individual, backup, planejamento, responsividade e publicação passaram nos testes registrados.",
+          "Infraestrutura visual compartilhada existente: image, diagram, flow, chart e uml-relation; tabelas e demonstrações são renderizadas pelos módulos compartilhados.",
+          "Motor de demonstrações opcional reutilizado: 16 depuradores, 243 etapas e 90 dicas; reprodução sob comando e dicas acessíveis por teclado/ARIA.",
+          "Perfil mobile centralizado; seis larguras automatizadas e perfil POCO F8 Pro aproximado 385×780 CSS/DPR3.",
+          "Proteção editorial sem exceções, aplicada a todos os JSONs diários e aos templates compartilhados de microaula/questões.",
+          "Aula 47 corrigida apenas na descrição; revisão CASAN incluída na proteção; IDs, teoria, exemplos, questões e progresso preservados.",
+          "Issue #2 encerrada com limites documentados; 547 nós axe incomplete já cobertos por medições manuais do aceite anterior."
+        ],
+        "ready_for_aulas_06_10": true,
+        "pending": [],
+        "remaining_scope": [
+          "Não houve teste em aparelho físico, leitor de tela ou certificação WCAG.",
+          "Não foi repetida inspeção manual exaustiva de todas as capturas/páginas; não era necessária para o aceite técnico e foi expressamente excluída pelo responsável.",
+          "Refinamentos visuais não impeditivos já registrados na matriz A02–A05 (texto pequeno/justaposto em alguns SVGs e quebra de palavras em tabelas estreitas, com alternativa textual) não exigem alteração estrutural compartilhada."
+        ],
+        "prior_checkpoint_ref": "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e"
+      },
+      "global:lesson-editorial-cleanup": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "date": "2026-12-10",
+        "status": "aceito",
+        "validated_commit": "638ec899ddb6ccd17637c6c179779c324990a58e",
+        "commits": [
+          "638ec899ddb6ccd17637c6c179779c324990a58e",
+          "3a6280a5ce704e494d2e673a89288cf0b190df35"
+        ],
+        "changes": [
+          "pendingEditorialSlugs vazio; editorialSlugs inclui todos os JSONs de dados/aulas-diarias sem exceções.",
+          "Aula 47 recebeu descrição curricular e cartão do catálogo atualizado.",
+          "revisao-casan-ima deixou de ser exceção e passou a ser verificada.",
+          "Template microaula-ima perdeu a nota metaeditorial; semântica de Lido e separação das questões preservadas.",
+          "Verificador testa templates de microaula e questões."
+        ],
+        "tests": [
+          48632751165,
+          48634903882
+        ],
+        "pending": [],
+        "prior_checkpoint_ref": "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e"
+      },
+      "global:automatic-didactic-examples": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "date": "2026-12-10",
+        "status": "aceito",
+        "validated_commit": "9fc5355df5a3f9a6e0338abb08712582528cc235",
+        "scope": "Motor compartilhado e acessibilidade; auditoria pedagógica por aula permanece separada.",
+        "components": {
+          "debuggers": 16,
+          "steps": 243,
+          "contextual_tips": 90,
+          "reproduction": "somente sob comando",
+          "keyboard_access": "clique, Espaço e Enter",
+          "aria": "aria-controls, aria-expanded e role note"
+        },
+        "tests": [
+          48457948298,
+          48457948418,
+          48632751165,
+          48632751291
+        ],
+        "pending": [],
+        "prior_checkpoint_ref": "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e"
       }
     }
   }
