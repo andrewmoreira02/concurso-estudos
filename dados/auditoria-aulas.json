@@ -7779,7 +7779,38 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "global:integration": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "reserved_at": "2026-12-10T20:08:04.289Z",
+        "expires_at": "2026-12-10T22:08:04.289Z",
+        "status": "reserved"
+      },
+      "global:lesson-editorial-cleanup": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "reserved_at": "2026-12-10T20:08:04.289Z",
+        "expires_at": "2026-12-10T22:08:04.289Z",
+        "status": "reserved"
+      },
+      "global:mobile-audit": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "reserved_at": "2026-12-10T20:08:04.289Z",
+        "expires_at": "2026-12-10T22:08:04.289Z",
+        "status": "reserved"
+      },
+      "global:automatic-didactic-examples": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "reserved_at": "2026-12-10T20:08:04.289Z",
+        "expires_at": "2026-12-10T22:08:04.289Z",
+        "status": "reserved"
+      },
+      "global:shared-components": {
+        "execution_id": "shared-components-acceptance-20261210-8a1f5c",
+        "reserved_at": "2026-12-10T20:08:04.289Z",
+        "expires_at": "2026-12-10T22:08:04.289Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
