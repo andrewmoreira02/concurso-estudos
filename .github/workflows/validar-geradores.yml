@@ -27,16 +27,8 @@ jobs:
         if: success() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: aulas-geradas-a02-a05
-          path: |
-            aulas/ima-2026-11-25.html
-            aulas/ima-2026-11-26.html
-            aulas/ima-2026-11-27.html
-            aulas/ima-2026-11-28.html
-            aulas/questoes-ima-2026-11-25.html
-            aulas/questoes-ima-2026-11-26.html
-            aulas/questoes-ima-2026-11-27.html
-            aulas/questoes-ima-2026-11-28.html
+          name: html-gerados-pr
+          path: aulas/*.html
           if-no-files-found: error
           retention-days: 3
       - run: node scripts/verificar-gerador-aulas.mjs
