@@ -104,6 +104,17 @@
               ]
             },
             {
+              "type": "diagram",
+              "file": "assets/diagramas/ima-seg-sqli-xss.svg",
+              "alt": "Diagrama em duas trilhas que compara a interpretação SQL no servidor e a execução de HTML/JavaScript no navegador.",
+              "explanation": [
+                "SQL Injection exige separar parâmetros da sintaxe SQL e limitar privilégios.",
+                "XSS exige codificação contextual ou APIs seguras de texto; CSP é defesa adicional.",
+                "Validação de entrada, isoladamente, não substitui proteção no ponto de uso."
+              ],
+              "caption": "SQL Injection e XSS: o ponto em que dado vira código"
+            },
+            {
               "type": "example",
               "situation": "Exibir e pesquisar um nome informado pelo usuário com segurança.",
               "steps": [
@@ -210,6 +221,16 @@
               ]
             },
             {
+              "type": "diagram",
+              "file": "assets/diagramas/ima-seg-csrf.svg",
+              "alt": "Fluxo de ataque em que o navegador envia cookie de sessão automaticamente e controles que vinculam a operação à intenção legítima.",
+              "explanation": [
+                "HttpOnly reduz leitura do cookie por scripts, mas não bloqueia seu envio automático.",
+                "Token antifalsificação, validação de origem e SameSite atuam em conjunto; operações de alteração não devem usar GET."
+              ],
+              "caption": "CSRF: cookie automático e intenção do usuário"
+            },
+            {
               "type": "example",
               "situation": "Impedir alteração de e-mail não autorizada pela intenção do usuário.",
               "steps": [
@@ -227,12 +248,6 @@
             {
               "type": "warning",
               "text": "CORS não é defesa suficiente contra CSRF; uma requisição pode ser enviada mesmo quando a resposta não pode ser lida por JavaScript."
-            },
-            {
-              "type": "text",
-              "paragraphs": [
-                "CSRF explora credenciais enviadas automaticamente; XSS executa conteúdo na origem. SameSite reduz alguns casos de CSRF, mas não é defesa universal. GET não deve alterar estado."
-              ]
             },
             {
               "type": "concept",
@@ -275,6 +290,16 @@
                 "Autenticação verifica quem é o usuário; autorização decide o que ele pode fazer. Em APIs, a checagem precisa ocorrer também no objeto específico solicitado: ter sessão válida não significa poder consultar qualquer cliente_id fornecido na URL.",
                 "BOLA (Broken Object Level Authorization) ocorre quando uma API não valida corretamente se um usuário pode acessar determinado objeto. Uma política RBAC ajuda a definir papéis, mas a regra fina de pertencimento ou responsabilidade continua necessária."
               ]
+            },
+            {
+              "type": "diagram",
+              "file": "assets/diagramas/ima-seg-bola.svg",
+              "alt": "Dois usuários com o mesmo papel geral tentam acessar o mesmo recurso; o servidor verifica o vínculo entre usuário e objeto.",
+              "explanation": [
+                "Autenticação identifica o sujeito; autorização decide se ele pode acessar aquele objeto.",
+                "O ID presente na URL não concede permissão; a regra deve ser aplicada no servidor."
+              ],
+              "caption": "BOLA/IDOR: autorização no objeto solicitado"
             },
             {
               "type": "example",
@@ -454,6 +479,17 @@
               ]
             },
             {
+              "type": "diagram",
+              "file": "assets/diagramas/ima-seg-jwt-validacao.svg",
+              "alt": "Diagrama que distingue JWS de três partes e JWE de cinco partes e apresenta a validação antes da autorização por objeto.",
+              "explanation": [
+                "JWS assina/MAC e protege integridade; não torna o conteúdo confidencial.",
+                "Decodificar Base64URL não valida o token.",
+                "Algoritmo, chave, emissor, audiência e tempo devem ser validados conforme o perfil confiável."
+              ],
+              "caption": "JWT: JWS, JWE e sequência de validação"
+            },
+            {
               "type": "example",
               "situation": "Validar um token de acesso destinado à API correta.",
               "steps": [
@@ -471,18 +507,6 @@
             {
               "type": "warning",
               "text": "Nunca aceite o algoritmo declarado pelo próprio token sem uma lista de algoritmos permitidos pelo servidor."
-            },
-            {
-              "type": "text",
-              "paragraphs": [
-                "JWT assinado não é necessariamente confidencial. Valide assinatura, algoritmo permitido, emissor, audiência e validade temporal conforme o protocolo."
-              ]
-            },
-            {
-              "type": "text",
-              "paragraphs": [
-                "Fechamento: reconstrua os conceitos e os exemplos de memória, confira as lacunas e abra as questões separadas. Extensão opcional: aprofundar dificuldades, sem preencher tempo artificialmente."
-              ]
             },
             {
               "type": "concept",

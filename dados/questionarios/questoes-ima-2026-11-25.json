@@ -63,9 +63,9 @@
       "correct": "a",
       "explanation": "HAVING filtra grupos depois da agregação; WHERE filtra linhas antes da formação dos grupos.",
       "distractors": {
-        "b": "JOIN relaciona tabelas.",
-        "c": "WHERE filtra antes da agregação.",
-        "d": "ORDER BY ordena."
+        "b": "JOIN combina linhas de tabelas conforme uma condição de junção; não filtra grupos já agregados.",
+        "c": "WHERE filtra linhas antes do GROUP BY; condições sobre o resultado de COUNT(*) por grupo pertencem a HAVING.",
+        "d": "ORDER BY apenas ordena as linhas do resultado; não filtra grupos nem substitui HAVING."
       },
       "section_ids": [
         "d25-2-1"
@@ -107,9 +107,9 @@
       "correct": "c",
       "explanation": "ROLLBACK reverte modificações pendentes na transação, conforme o comportamento do SGBD e das instruções usadas.",
       "distractors": {
-        "a": "Não cria bloqueio permanente.",
-        "b": "COMMIT confirma.",
-        "d": "Criação de tabela é DDL."
+        "a": "ROLLBACK não bloqueia linhas permanentemente; ele desfaz alterações pendentes e encerra a unidade de trabalho conforme o SGBD.",
+        "b": "COMMIT confirma as alterações pendentes; ROLLBACK é o comando usado para desfazê-las antes da confirmação.",
+        "d": "CREATE TABLE é uma instrução DDL; ROLLBACK atua sobre a transação atual, e o suporte transacional a DDL varia entre SGBDs."
       },
       "section_ids": [
         "d25-2-3"
@@ -134,7 +134,7 @@
       "correct": "b",
       "explanation": "Uma FK exige que o valor não nulo corresponda a uma chave referenciada existente.",
       "distractors": {
-        "a": "O cliente existe.",
+        "a": "A referência aponta para uma linha de Cliente existente; portanto, a FK encontra a chave referenciada e a integridade é satisfeita.",
         "c": "FK não exige unicidade no lado que referencia.",
         "d": "Alterar atributo não-chave não rompe a FK.",
         "e": "SELECT não modifica registros."
@@ -397,7 +397,7 @@
       "distractors": {
         "a": "Fantasma altera conjunto de linhas.",
         "c": "Não é necessário ler dado não confirmado.",
-        "d": "Não envolve FK.",
+        "d": "A atualização perdida decorre de gravações concorrentes sobre o mesmo valor; não depende de uma chave estrangeira ou de referência entre tabelas.",
         "e": "Não exige falha após confirmação."
       },
       "section_ids": [
