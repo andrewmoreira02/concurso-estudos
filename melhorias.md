@@ -122,7 +122,7 @@ Implementação integrada em `638ec899`; HTML da Aula 47 regenerado pelo workflo
 
 #### MEL-MOBILE | validação final da infraestrutura compartilhada (issue #2)
 
-PR #13 integrado; evidências visuais dos depuradores, navegação, geradores e seis larguras passaram nos runs `48457948298`, `48457948300`, `48457948418` e `48457948447`. A regressão atual após a consolidação está em andamento no checkpoint `global:shared-components`. Não iniciar nova inspeção exaustiva de capturas: não há defeito responsivo impeditivo confirmado. Após os runs atuais e Pages, registrar os limites (sem teste físico, leitor de tela ou certificação WCAG) e encerrar a issue #2 sem alegar esses testes.
+PR #13 integrado; evidências visuais dos depuradores, navegação, geradores e seis larguras passaram nos runs `48457948298`, `48457948300`, `48457948418` e `48457948447`. A regressão atual após a consolidação está em andamento no checkpoint `global:shared-components`. Não iniciar nova inspeção exaustiva de capturas: não há defeito responsivo impeditivo confirmado. O teste publicado anterior falhou por corrida entre o checkout com HTML antigo e o site já atualizado; o workflow agora regenera os HTMLs antes da comparação (commit 27552bf; novo run 48634903882). Aguardar esse run e Pages; não reimplementar nem iniciar auditoria visual manual.
 
 #### MEL-AUTO | comprovar automação editorial horária existente (issue #1)
 

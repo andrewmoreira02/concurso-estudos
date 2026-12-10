@@ -7779,20 +7779,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "shared-components-publish-check-20261210-5d8a1c",
-        "reserved_at": "2026-12-10T20:00:23.675Z",
-        "expires_at": "2026-12-10T22:00:23.675Z",
-        "status": "reserved"
-      },
-      "global:shared-components": {
-        "execution_id": "shared-components-publish-check-20261210-5d8a1c",
-        "reserved_at": "2026-12-10T20:00:23.675Z",
-        "expires_at": "2026-12-10T22:00:23.675Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -17777,10 +17764,10 @@
       "global:shared-components": {
         "schema_version": 2,
         "cycle_id": "shared-components-20261210-4f7a8c2e",
-        "execution_id": "shared-components-20261210-4f7a8c2e",
-        "at": "2026-12-10T19:51:16.219Z",
+        "execution_id": "shared-components-publish-check-20261210-5d8a1c",
+        "at": "2026-12-10T20:02:15.312Z",
         "status": "implementado_aguardando_validacao",
-        "head": "3a6280a5ce704e494d2e673a89288cf0b190df35",
+        "head": "27552bf1851f20ad300c3808d5fb294d08e62525",
         "branch": "main",
         "files": [
           "scripts/limpeza-editorial.mjs",
@@ -17791,66 +17778,85 @@
           "aulas.html",
           "docs/PADRAO_AULAS_E_ROTEIRO.md",
           "melhorias.md",
-          "dados/auditoria-aulas.json"
+          "dados/auditoria-aulas.json",
+          ".github/workflows/verificar-codigo-publicado.yml"
         ],
         "commits": [
           "638ec899ddb6ccd17637c6c179779c324990a58e",
-          "3a6280a5ce704e494d2e673a89288cf0b190df35"
+          "3a6280a5ce704e494d2e673a89288cf0b190df35",
+          "4e6203f9c60b5dc835ad3ae72604af84a7cdaf4d",
+          "27552bf1851f20ad300c3808d5fb294d08e62525"
         ],
         "runs": [
           {
             "id": 48632751165,
             "status": "completed",
             "conclusion": "success",
-            "name": "Validar geradores didáticos"
+            "name": "Validar geradores didáticos",
+            "attempt": 1
           },
           {
             "id": 48632751137,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Aceite funcional integral dos questionários"
+            "status": "completed",
+            "conclusion": "success",
+            "name": "Aceite funcional integral dos questionários",
+            "attempt": 1
           },
           {
             "id": 48632751124,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Validar navegação e leitura mobile"
+            "status": "completed",
+            "conclusion": "success",
+            "name": "Validar navegação e leitura mobile",
+            "attempt": 1
           },
           {
             "id": 48632751291,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Auditoria mobile - conteudo completo sem rolagem lateral"
-          },
-          {
-            "id": 48632751265,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Verificar código no site publicado"
+            "status": "completed",
+            "conclusion": "success",
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "attempt": 1
           },
           {
             "id": 48632751231,
-            "status": "in_progress",
-            "conclusion": null,
-            "name": "Regressão dirigida IMA 32–34"
+            "status": "completed",
+            "conclusion": "success",
+            "name": "Regressão dirigida IMA 32–34",
+            "attempt": 1
           },
           {
             "id": 48632751319,
             "status": "completed",
             "conclusion": "success",
-            "name": "Backup, migrações e planejamento no navegador"
+            "name": "Backup, migrações e planejamento no navegador",
+            "attempt": 1
           },
           {
-            "id": 48632796641,
+            "id": 48633086218,
             "status": "completed",
             "conclusion": "success",
-            "name": "pages build and deployment"
+            "name": "pages build and deployment",
+            "attempt": 1
           },
           {
-            "id": 48632747055,
+            "id": 48632751265,
             "status": "completed",
-            "conclusion": "cancelled",
-            "name": "pages build and deployment"
+            "conclusion": "failure",
+            "name": "Verificar código no site publicado",
+            "attempt": 2
+          },
+          {
+            "id": 48634903882,
+            "status": "in_progress",
+            "conclusion": null,
+            "name": "Verificar código no site publicado",
+            "attempt": 1
+          },
+          {
+            "id": 48634902454,
+            "status": "completed",
+            "conclusion": "success",
+            "name": "pages build and deployment",
+            "attempt": 1
           }
         ],
         "verified": [
@@ -17858,18 +17864,18 @@
           "Aula 47 corrigida na fonte JSON e no cartão do catálogo; HTML derivado regenerado automaticamente no commit 3a6280a.",
           "Template de microaula perdeu a nota editorial administrativa; semântica de Lido e separação das questões preservadas.",
           "O verificador inclui os dois templates compartilhados e mantém os testes existentes de demonstrações, códigos, quizzes e leitura.",
-          "Workflow Validar geradores didáticos 48632751165 concluiu com sucesso."
+          "Workflow Validar geradores didáticos 48632751165 concluiu com sucesso.",
+          "Auditoria mobile atual: 7.443 verificações, 1.026 análises e 2.461 capturas em 171 URLs; seis larguras concluídas com sucesso.",
+          "Navegação/leitura mobile, quizzes, backup/planejamento e regressão IMA 32–34 concluídos com sucesso.",
+          "O teste publicado anterior comparou o site atualizado com HTML antigo do checkout (commit anterior à regeneração); o diff mostra que o site já servia a descrição nova.",
+          "Workflow de publicação alterado para regenerar HTML derivado a partir dos JSONs antes da comparação pública; novo run 48634903882 em execução."
         ],
         "pending": [
-          "Concluir Aceite funcional integral dos questionários 48632751137.",
-          "Concluir Validar navegação e leitura mobile 48632751124.",
-          "Concluir Auditoria mobile 48632751291.",
-          "Concluir Verificar código no site publicado 48632751265.",
-          "Concluir Regressão dirigida IMA 32–34 48632751231.",
-          "Concluir Backup, migrações e planejamento no navegador 48632751319.",
-          "Concluir GitHub Pages 48632796641 após o commit de HTML gerado."
+          "Concluir Verificar código no site publicado, run 48634903882 (com regeneração prévia).",
+          "Concluir GitHub Pages, run 48634902454."
         ],
-        "next_action": "Aguardar os runs listados, conferir jobs/etapas efetivos e Pages no HEAD validado. Não repetir implementação nem iniciar auditoria visual exaustiva; se houver falha, corrigir somente a causa comprovada."
+        "next_action": "Aguardar os dois runs pendentes. Se ambos concluírem com sucesso, registrar aceite final, reconciliar a contagem histórica, remover os dois itens P2 e encerrar a issue #2 com os limites de escopo documentados. Não repetir auditoria visual manual.",
+        "prior_checkpoint_ref": "f4d3256d6f8bbd6ec79f21c39ffd2e5a62a71d36"
       }
     },
     "completed": {
