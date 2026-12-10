@@ -58,15 +58,6 @@ jobs:
             git commit -m "chore(site): regenerate generated lesson and quiz pages"
             git push origin HEAD:main
           fi
-      - name: Validar HTML regenerado no pull request
+      - name: Exigir HTML gerado no pull request
         if: github.event_name == 'pull_request'
-        shell: bash
-        run: |
-          mapfile -t pages < <(git diff --name-only -- aulas/ | sort)
-          for page in "${pages[@]}"; do
-            case "$page" in
-              aulas/*.html) test -s "$page" ;;
-              *) echo "Arquivo derivado inesperado: $page"; exit 1 ;;
-            esac
-          done
-          printf 'HTMLs regenerados e disponíveis para revisão: %s\\n' "${pages[*]:-nenhum arquivo alterado}"
+        run: git diff --exit-code -- aulas/
