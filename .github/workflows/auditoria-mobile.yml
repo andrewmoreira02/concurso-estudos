@@ -12,9 +12,12 @@ on:
       - "scripts/verificar-mobile.mjs"
       - "scripts/auditoria-mobile-dependencias.mjs"
       - "scripts/testar-auditoria-mobile-dependencias.mjs"
+      - "scripts/testar-perfis-mobile.mjs"
+      - "config/mobile-profiles.json"
       - "scripts/consolidar-auditoria-mobile.mjs"
       - ".github/workflows/auditoria-mobile.yml"
   pull_request:
+    types: [opened, synchronize, reopened]
     paths:
       - "*.html"
       - "aulas/**"
@@ -24,6 +27,8 @@ on:
       - "scripts/verificar-mobile.mjs"
       - "scripts/auditoria-mobile-dependencias.mjs"
       - "scripts/testar-auditoria-mobile-dependencias.mjs"
+      - "scripts/testar-perfis-mobile.mjs"
+      - "config/mobile-profiles.json"
       - "scripts/consolidar-auditoria-mobile.mjs"
       - ".github/workflows/auditoria-mobile.yml"
   workflow_dispatch:
@@ -87,6 +92,8 @@ jobs:
           node-version: "22"
       - name: Regenerar materiais antes de validar manifesto e dependências
         run: node scripts/regerar-materiais.mjs
+      - name: Validar perfil de referência e controles de dicas
+        run: node scripts/testar-perfis-mobile.mjs
       - uses: actions/download-artifact@v4
         with:
           pattern: auditoria-mobile-*

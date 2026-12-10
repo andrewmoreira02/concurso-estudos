@@ -59,7 +59,7 @@ No site, reutilizar `ce-formula-card`, `ce-formula-equation`, `ce-legend`, `ce-e
 - `scripts/verificar-conteudo-rlm.mjs`: garante presença e densidade mínima das 71 subseções da aula RLM.
 - `scripts/verificar-lido-final.mjs`: testa DOM de 129 controles Lido posicionados após conteúdo e quadros/legendas PA/PG.
 - `scripts/auditar-conteudo-aulas.mjs`: revisa RLM, Engenharia e Português; falha quando alguma subseção não tem teoria mínima nem diagrama. Os itens com 35–84 palavras sem diagrama são sinalizados para curadoria, não automaticamente reprovados.
-- `scripts/verificar-mobile.mjs`: testa 320/390/430px e navegação.
+- `scripts/verificar-mobile.mjs`: testa 320/360/390/430/768/1280 px, navegação e associação acessível das dicas contextuais.
 - `scripts/verificar-sincronizacao.mjs` e `scripts/verificar-adaptacao.mjs`: mantêm compatibilidade de dados e recomendações. CI deve passar antes da publicação.
 
 **Pendências editoriais identificadas após a correção das seções críticas:** 13 trechos concisos em RLM (m1-s2, m2-s6, m3-s1, m3-s3, m10-s3, m10-s4, m10-s5, m11-s2 a m11-s7) e 11 em Engenharia/Qualidade (etapa-1-3, etapa-1-4, etapa-2-1, etapa-3-1, etapa-3-2, etapa-4-3, etapa-5-2, etapa-6-2, etapa-8-1, etapa-8-2, etapa-9-2). Eles têm algum conteúdo e NÃO devem ser rotulados como vazios: avaliar e aprofundar segundo a necessidade pedagógica em próximas rodadas. Português: nenhum trecho conciso sinalizado na auditoria.
@@ -115,6 +115,8 @@ Em aulas novas usar `assets/new-lesson.css`, `assets/new-lesson.js`, `assets/les
 - Em **320, 360, 390 e 430 px**, verificar não só `html.scrollWidth` mas cada contêiner rolável, SVG, tabela, fórmula, código, quiz e índice; nenhum conteúdo essencial pode exigir rolagem lateral interna ou externa.
 - Para figuras com quatro ou mais elementos em colunas, preferir representação vertical semântica com texto integral e rótulos explícitos no celular. Não reduzir SVG de 660 unidades a texto microscópico; manter alternativa textual e relações entre conceitos.
 - Registrar em `docs/AUDITORIA_MOBILE.md` cada HTML com SHA do próprio arquivo e SHA de CSS/JS dependentes, resoluções realmente testadas e evidência. Qualquer alteração dessas dependências invalida o estado `verificado` até novo teste.
+- Perfil de referência POCO F8 Pro: usar exclusivamente `config/mobile-profiles.json` (`poco-f8-pro-approx`: Chromium, retrato, 385 × 780 CSS, DPR 3, `isMobile`/`hasTouch`); é simulação aproximada, não teste físico nem inferência da resolução real. O perfil desktop 1280 × 900 também fica no mesmo contrato. Não duplicar viewport/DPR em scripts.
+- Dicas contextuais dos depuradores devem ser controles expansíveis acessíveis: IDs estáveis por instância, `aria-controls` resolvível, `aria-expanded` sincronizado com a visibilidade e suporte a clique, Espaço e Enter. Preferir dica acionável e legível no celular a tooltip exclusivamente por hover. Mudanças no motor/estilos devem disparar captura visual e auditoria mobile.
 - Não fechar a issue #2 sem varredura dinâmica de todas as aulas e páginas de questões e capturas inspecionadas. Uma correção pontual deve ser marcada `corrigido, aguardando teste`.
 
 

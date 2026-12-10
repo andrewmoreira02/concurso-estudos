@@ -35,7 +35,27 @@ for(const width of widths){
 }
 if(!pages||results.length!==pages*widths.length)errors.push('Inventário global incompleto');
 if(process.env.CE_MATRIX_RESULT!=='success')errors.push('Matriz não aprovada: '+process.env.CE_MATRIX_RESULT);
-const out={generatedAt:new Date().toISOString(),revision,widths,pages,assertions,errors,dependencyVersion,publicManifest,captures:captured.size,accessibilityMode:'violações automatizadas bloqueiam; revisão manual obrigatória',results};
+const axeRules=new Map();
+for(const result of results){
+ for(const finding of result.accessibility?.incomplete||[]){
+  const item=axeRules.get(finding.id)||{id:finding.id,impact:finding.impact||null,occurrences:0,viewports:new Set(),targets:new Set(),examples:[]};
+  item.viewports.add(result.width);
+  item.occurrences+=Number(finding.nodes||finding.details?.length||0);
+  for(const detail of finding.details||[]){
+   const target=Array.isArray(detail.target)?detail.target.join(' '):String(detail.target||'');
+   if(target)item.targets.add(target);
+   if(item.examples.length<5)item.examples.push({file:result.file,width:result.width,target,summary:detail.summary||''});
+  }
+  axeRules.set(finding.id,item);
+ }
+}
+const axeIncompleteSummary={
+ reviewRequired:axeRules.size>0,
+ ruleCount:axeRules.size,
+ occurrences:[...axeRules.values()].reduce((sum,item)=>sum+item.occurrences,0),
+ rules:[...axeRules.values()].map(item=>({id:item.id,impact:item.impact,occurrences:item.occurrences,viewports:[...item.viewports].sort((a,b)=>a-b),uniqueTargets:item.targets.size,targets:[...item.targets].slice(0,8),examples:item.examples}))
+};
+const out={generatedAt:new Date().toISOString(),revision,widths,pages,assertions,errors,dependencyVersion,publicManifest,captures:captured.size,accessibilityMode:'violações automatizadas bloqueiam; inconclusivos exigem revisão manual e não são violações confirmadas',axeIncompleteSummary,results};
 writeFileSync('artifacts/auditoria-mobile.json',JSON.stringify(out,null,2));
 if(errors.length)throw Error(errors.length+' falhas de auditoria/consolidação: '+errors.slice(0,10).join(' | '));
-console.log('SUCESSO: '+assertions+' verificações, '+results.length+' análises e '+captured.size+' capturas em '+pages+' URLs.');
+console.log('SUCESSO: '+assertions+' verificações, '+results.length+' análises e '+captured.size+' capturas em '+pages+' URLs. AXE incompleto: '+axeIncompleteSummary.occurrences+' ocorrências em '+axeIncompleteSummary.ruleCount+' regras; revisão manual obrigatória.');
