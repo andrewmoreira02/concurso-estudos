@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T01:44:30.482Z",
+  "updated_at": "2026-12-10T02:01:22.670Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7665,14 +7665,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "reclassify-a01-optional-add-a02-a05-20261210",
-        "reserved_at": "2026-12-10T01:59:40.201Z",
-        "expires_at": "2026-12-10T03:59:40.203Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -21917,6 +21910,35 @@
             "fix": "Compactação habilitada explicitamente apenas por renderBlocks; renderBlock isolado dos questionários conserva HTML anterior; teste de escopo."
           }
         }
+      },
+      "global:queue-priority": {
+        "schema_version": 2,
+        "cycle_id": "reclassify-a01-optional-add-a02-a05-20261210",
+        "execution_id": "reclassify-a01-optional-add-a02-a05-20261210",
+        "at": "2026-12-10T02:01:22.670Z",
+        "status": "parcial",
+        "head": "8c332cd983ebdd24ea4f42c8cff6d52a62d4b3fe",
+        "branch": "main",
+        "files": [
+          "melhorias.md"
+        ],
+        "commits": [
+          "8c332cd983ebdd24ea4f42c8cff6d52a62d4b3fe"
+        ],
+        "runs": [],
+        "verified": [
+          "As 21 recomendações da Aula 01 foram movidas da fila ativa para banco explicitamente opcional e não bloqueante; IDs e textos preservados.",
+          "As melhorias 04, 23, 24 e 25 continuam fora do banco, pois já foram concluídas.",
+          "Foi cadastrada a tarefa autorizada MEL-A02-A05-ORGANIZACAO como lote único para as Aulas 02–05.",
+          "A prioridade compartilhado-primeiro foi reforçada: componentes/geradores/CSS/JS reutilizáveis com benefício comprovado antes de ajustes locais.",
+          "A exceção autorizada para preparar A02–A05 não constitui homologação da A01 ou das aulas seguintes e não autoriza A06."
+        ],
+        "pending": [
+          "Consultar CI acionado pelo commit da fila e reconciliar todos os workflows pertinentes até estado terminal.",
+          "Entregar prompt operacional para executar MEL-A02-A05-ORGANIZACAO; aguardar revisão do usuário após o lote."
+        ],
+        "next_action": "Após CI terminal, fornecer prompt para execução integrada das Aulas 02–05, priorizando melhorias compartilhadas e preservando a Aula 01 e a Aula 06.",
+        "reservations_released": true
       }
     },
     "completed": {
