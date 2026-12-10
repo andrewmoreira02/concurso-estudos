@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T03:18:26.440Z",
+  "updated_at": "2026-12-10T03:24:14.496Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -18375,7 +18375,7 @@
       },
       "global:lesson-content": {
         "status": "implementado_aguardando_validacao",
-        "head": "082719f28e8aa793a184e9ca8d8b51dd74f15706",
+        "head": "c746f7a2587ac0e594f602aeaab704360be5a3c6",
         "branch": "feat/ima-a02-a05-organizacao-20261210",
         "files": [
           "assets/diagramas/ima-bd-normalizacao-1fn-3fn.svg",
@@ -18417,19 +18417,21 @@
           "a497b8c3b768c1021b98ba79e0a8a5851a2c4730",
           "ce4d2d3f3a6a27c38fc7e300c4f6d52b6c7f6401",
           "0d6eee458f1ac26110c2cfed951904997a0d8c82",
-          "082719f28e8aa793a184e9ca8d8b51dd74f15706"
+          "082719f28e8aa793a184e9ca8d8b51dd74f15706",
+          "c746f7a2587ac0e594f602aeaab704360be5a3c6"
         ],
         "runs": [],
         "pending": [
-          "Abrir PR e executar validações de geradores, questões, vínculos e publicação.",
-          "Verificar a publicação no GitHub Pages após integração.",
+          "PR #14 aberto; aguardar workflows de geradores, quizzes e validação mobile.",
+          "Após integração, verificar validação de todos os questionários e publicação no GitHub Pages.",
           "Homologação humana das Aulas 02–05; não presumir estudo ou domínio."
         ],
-        "next_action": "Abrir PR da branch, aguardar CI e verificar o site publicado; depois solicitar homologação humana.",
+        "next_action": "Aguardar CI do PR #14; integrar somente quando a reserva global de integração estiver liberada e todos os checks aprovados.",
         "schema_version": 2,
         "cycle_id": "mel-a02-a05-org-20261210-batch01",
         "execution_id": "mel-a02-a05-org-20261210-batch01",
-        "at": "2026-12-10T03:18:26.440Z"
+        "at": "2026-12-10T03:24:14.496Z",
+        "prior_checkpoint_ref": "e09ca082ab148726176859dc0f172b44d6a01ca3"
       }
     },
     "completed": {
