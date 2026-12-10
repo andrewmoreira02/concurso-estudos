@@ -29,14 +29,14 @@ for(const l of lessons){
   else {
    const label=String(sourceQuestion.label||'');
    const valid=ids.length-annulled;
-   const firstCount=label.match(/\\b(\\d+)\\s+(questões?|itens?)\\b(?:\\s+(válidas?|anuladas?))?/i);
+   const firstCount=label.match(/\b(\d+)\s+(questões?|itens?)\b(?:\s+(válidas?|anuladas?))?/i);
    if(!firstCount)errors.push(l.id+': rótulo do questionário sem contagem numérica');
    else {
     const qualifier=(firstCount[3]||'').toLowerCase();
     const expected=qualifier.startsWith('válid')?valid:qualifier.startsWith('anulad')?annulled:ids.length;
     if(Number(firstCount[1])!==expected)errors.push(l.id+': rótulo da aula informa '+firstCount[1]+' '+firstCount[2]+'; questionário exige '+expected);
    }
-   const totalExplicit=label.match(/\\bde\\s+(\\d+)\\s+(?:questões?|itens?)\\b/i);
+   const totalExplicit=label.match(/\bde\s+(\d+)\s+(?:questões?|itens?)\b/i);
    if(totalExplicit&&Number(totalExplicit[1])!==ids.length)errors.push(l.id+': total explícito no rótulo da aula divergente');
    const authorialTotal=q.questions.filter(x=>x.kind==='autoral').length;
    const adaptedTotal=q.questions.filter(x=>x.kind==='adaptada').length;
@@ -45,19 +45,20 @@ for(const l of lessons){
    const authorialAnnulled=q.questions.filter(x=>x.kind==='autoral'&&x.annulled===true).length;
    const adaptedAnnulled=q.questions.filter(x=>x.kind==='adaptada'&&x.annulled===true).length;
    const labelCounts=[
-    ['autorais válidas',/\\b(\\d+)\\s+autorais?\\s+válidas?\\b/i,authorialValid],
-    ['adaptadas válidas',/\\b(\\d+)\\s+adaptadas?\\s+válidas?\\b/i,adaptedValid],
-    ['autorais',/\\b(\\d+)\\s+autorais?\\b(?!\\s+válidas?\\b)/i,authorialTotal],
-    ['adaptadas',/\\b(\\d+)\\s+adaptadas?\\b(?!\\s+válidas?\\b)/i,adaptedTotal],
-    ['questões autorais anuladas',/\\b(\\d+)\\s+questão\\s+autoral\\s+anulada\\b/i,authorialAnnulled],
-    ['questões adaptadas anuladas',/\\b(\\d+)\\s+questão\\s+adaptada\\s+anulada\\b/i,adaptedAnnulled],
-    ['itens anulados',/\\b(\\d+)\\s+(?:questões?|itens?)\\s+anulados?\\b/i,annulled]
+    ['autorais válidas',/\b(\d+)\s+autorais?\s+válidas?\b/i,authorialValid],
+    ['adaptadas válidas',/\b(\d+)\s+adaptadas?\s+válidas?\b/i,adaptedValid],
+    ['autorais',/\b(\d+)\s+autorais?\b(?!\s+válidas?\b)/i,authorialTotal],
+    ['adaptadas',/\b(\d+)\s+adaptadas?\b(?!\s+válidas?\b)/i,adaptedTotal],
+    ['questões autorais anuladas',/\b(\d+)\s+questão\s+autoral\s+anulada\b/i,authorialAnnulled],
+    ['questões adaptadas anuladas',/\b(\d+)\s+questão\s+adaptada\s+anulada\b/i,adaptedAnnulled],
+    ['itens anulados',/\b(\d+)\s+(?:questões?|itens?)\s+anulados?\b/i,annulled]
    ];
    for(const [kind,pattern,expected] of labelCounts){
     const match=label.match(pattern);
     if(match&&Number(match[1])!==expected)errors.push(l.id+': rótulo '+kind+' informa '+match[1]+'; JSON tem '+expected);
    }
-   if(annulled>0&&!labelCounts.some(([,pattern])=>pattern.test(label)))errors.push(l.id+': rótulo omite a anulação preservada');
+   const annulledMentioned=labelCounts.some(([kind,pattern])=>kind.includes('anulad')&&pattern.test(label));
+   if(annulled>0&&!annulledMentioned)errors.push(l.id+': rótulo omite a anulação preservada');
   }
  }
  const counts=[
