@@ -7683,20 +7683,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-24": {
-        "execution_id": "a01-finalize-20261210-0042-chat",
-        "reserved_at": "2026-12-10T03:44:36.746Z",
-        "expires_at": "2026-12-10T05:44:36.746Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-finalize-20261210-0042-chat",
-        "reserved_at": "2026-12-10T03:44:36.746Z",
-        "expires_at": "2026-12-10T05:44:36.746Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -8099,10 +8086,10 @@
       "ima-2026-11-24": {
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
-        "execution_id": "a01-postpublication-finalize-20261210-0150",
-        "at": "2026-12-10T01:44:30.482Z",
-        "status": "parcial",
-        "head": "d9dd6a4a72104931028cbc71131f718a7e32bae4",
+        "execution_id": "a01-finalize-20261210-0042-chat",
+        "at": "2026-12-10T03:55:47.026Z",
+        "status": "implementado_aguardando_validacao",
+        "head": "23a12eb66fc93cb4f8dab4d8e245327b8beacba1",
         "branch": "main",
         "commits": [
           "1a15745207d691831b42bd5017e15e753520971c",
@@ -8120,7 +8107,14 @@
           "7fc1043e774ac0997b9cddeae7afc613076cdf50",
           "0138a68441ba78fb517fbd102592e3781de6d7d9",
           "006acbace9a48f5cac99c4605af8e176b06b58bf",
-          "d9dd6a4a72104931028cbc71131f718a7e32bae4"
+          "d9dd6a4a72104931028cbc71131f718a7e32bae4",
+          "70df446ea77221e18ba61c52d623f0b86219806a",
+          "3be8c65adb06302cc8301ebd69583fd3c995229e",
+          "efe9ec19578bd3b28ed031d1e75d5ebf5aca037d",
+          "e7247ef753beeffccbdb0a4e82588131753fbc8d",
+          "3977ccdbf3f532021552f04ddb613fe8a8760b66",
+          "fccb5e6e7ffbf7b9f21f7f2bc4aace6c1daa41a9",
+          "23a12eb66fc93cb4f8dab4d8e245327b8beacba1"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -8140,9 +8134,14 @@
           "melhorias.md",
           "docs/CONTINUIDADE_E_AUTOMACOES.md",
           "dados/cobertura-ima.json",
-          "dados/auditoria-aulas.json"
+          "dados/auditoria-aulas.json",
+          "scripts/verificar-catalogo-questoes.mjs",
+          "assets/demonstracoes.js",
+          "config/mobile-profiles.json",
+          "docs/AUDITORIA_MOBILE.md",
+          "docs/PADRAO_AULAS_E_ROTEIRO.md"
         ],
-        "prior_checkpoint_ref": "361836ab74ed57a1e78bd51dacc1c26aacceb75c",
+        "prior_checkpoint_ref": "23a12eb66fc93cb4f8dab4d8e245327b8beacba1",
         "pull_request": 11,
         "runs": [
           {
@@ -8245,6 +8244,34 @@
             "status": "completed",
             "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48449142301",
             "conclusion": "success"
+          },
+          {
+            "id": 48467470882,
+            "status": "success",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470882"
+          },
+          {
+            "id": 48467470854,
+            "status": "success",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470854"
+          },
+          {
+            "id": 48467469340,
+            "status": "success",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467469340"
+          },
+          {
+            "id": 48467470848,
+            "status": "in_progress",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470848"
+          },
+          {
+            "id": 48467470918,
+            "status": "in_progress",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470918"
           }
         ],
         "verified": [
@@ -8272,13 +8299,19 @@
           "Melhorias 04, 23, 24 e 25 retiradas da fila; contador pedagógico preservado em 1; nenhuma reserva alheia foi alterada.",
           "Escopo do encerramento delimitado: somente validação pós-publicação do PR #11 e melhorias 04/23/24/25 foram fechadas nesta execução; outras 21 recomendações permanecem na fila, sem reauditoria ou aceite inventado.",
           "Workflows administrativos adicionais acionados pela atualização da matriz: geradores 48449142201 e auditoria mobile 48449142268 aprovados; navegação/leitura 48449142301 permanece em execução, com smoke-adaptive aprovado e smoke-mobile ativo.",
-          "Todos os workflows administrativos adicionais acionados pela atualização da matriz terminaram com sucesso: geradores 48449142201, auditoria mobile 48449142268 e navegação/leitura 48449142301; ambos os jobs smoke do último aprovados."
+          "Todos os workflows administrativos adicionais acionados pela atualização da matriz terminaram com sucesso: geradores 48449142201, auditoria mobile 48449142268 e navegação/leitura 48449142301; ambos os jobs smoke do último aprovados.",
+          "PR #13 integrado no commit 3be8c65adb06302cc8301ebd69583fd3c995229e após quatro workflows do PR em sucesso; centraliza perfil POCO aproximado 385×780 CSS/DPR3, desktop 1280×900 e acessibilidade ARIA das dicas, preservando seis larguras automatizadas.",
+          "Rótulo da A01 corrigido na fonte JSON para 36 questões válidas de 37 itens: 33 autorais válidas, 3 adaptadas válidas e 1 questão autoral anulada preservada. HTML regenerado automaticamente no commit e7247ef753beeffccbdb0a4e82588131753fbc8d; fonte e HTML comparados e iguais.",
+          "Proteção reutilizável adicionada a scripts/verificar-catalogo-questoes.mjs, opt-in por question_label_validation=true; confere contagem válida/total, autorais/adaptadas e anulação sem bloquear rótulos legados de outras aulas. Workflow 48467470882 aprovou todos os passos; log: 47 aulas IMA, 1021 questões, rastreabilidade TI/A01 e 37 IDs conferidos.",
+          "Evidência visual dos depuradores 48467470854 e publicação Pages 48467469340 concluídas em sucesso. Auditoria mobile 48467470848 e navegação/leitura 48467470918 ainda estavam em execução no checkpoint.",
+          "As 21 sugestões restantes da A01 permanecem no banco de melhorias possíveis, fora da fila ativa e sem bloquear estudo/homologação. Contador pedagógico mantido em 1; nenhuma avaliação ou aprendizagem foi inferida.",
+          "Aula 02 não foi iniciada nem integrada nesta execução. PR #14 permanece aberto e separado; não mesclado."
         ],
         "pending": [
-          "Homologação humana explícita da versão publicada pelo usuário; não iniciar Aula 02 antes da aprovação.",
-          "As outras 21 recomendações da Aula 01 permanecem na fila e não foram reavaliadas nem declaradas concluídas nesta execução."
+          "Aguardar resultado terminal dos workflows 48467470848 (auditoria mobile) e 48467470918 (navegação/leitura) no HEAD 23a12eb66fc93cb4f8dab4d8e245327b8beacba1; corrigir somente se houver falha concreta.",
+          "Homologação humana explícita da versão publicada da Aula 01; não iniciar Aula 02 antes da aprovação."
         ],
-        "next_action": "Apresentar a versão publicada da Aula 01 para homologação humana explícita; preservar as outras 21 recomendações na fila e não iniciar Aula 02 antes da aprovação.",
+        "next_action": "Reconsultar os workflows 48467470848 e 48467470918. Se ambos concluírem em sucesso, apresentar a Aula 01 para homologação humana; se algum falhar, reservar novamente e corrigir a causa concreta. Não iniciar nem integrar a Aula 02 antes da homologação.",
         "reservations_released": true,
         "count_before": 1,
         "count_after": 1
