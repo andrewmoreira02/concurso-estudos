@@ -17,6 +17,9 @@ jobs:
           node scripts/regerar-materiais.mjs --check
           npm install --no-save playwright-core@1.55.1
           npx playwright install --with-deps chromium
+          BROWSER="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -print -quit)"
+          test -n "$BROWSER"
+          echo "CHROME_BIN=$BROWSER" >> "$GITHUB_ENV"
       - name: Capturar páginas e estados no perfil oficial
         run: |
           cat > .audit-poco-a02a05.mjs <<'EOF'
@@ -30,7 +33,7 @@ jobs:
           const root=resolve('.'),profile=JSON.parse(readFileSync('config/mobile-profiles.json','utf8')).profiles['poco-f8-pro-approx'];
           const server=createServer((req,res)=>{try{const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));assert(path.startsWith(root+sep));res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'}[extname(path)]||'application/octet-stream'});res.end(readFileSync(path));}catch{res.writeHead(404);res.end();}});
           server.listen(0,'127.0.0.1');await once(server,'listening');const base='http://127.0.0.1:'+server.address().port;
-          const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});mkdirSync('poco-evidence',{recursive:true});const results=[];
+          const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--disable-dev-shm-usage']});mkdirSync('poco-evidence',{recursive:true});const results=[];
           const capture=(el,name)=>el.screenshot({path:'poco-evidence/'+name+'.png',animations:'disabled',scale:'css',timeout:15000});
           const snap=(p,name)=>p.screenshot({path:'poco-evidence/'+name+'.png',animations:'disabled',scale:'css'});
           async function audit(d){
