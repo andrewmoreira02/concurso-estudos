@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T02:52:40.922Z",
+  "updated_at": "2026-12-10T03:18:26.440Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7694,36 +7694,6 @@
         "execution_id": "mel-cleanup-merge-20261210-a2",
         "reserved_at": "2026-12-10T02:41:51.332Z",
         "expires_at": "2026-12-10T04:41:51.332Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-25": {
-        "execution_id": "mel-a02-a05-org-20261210-batch01",
-        "reserved_at": "2026-12-10T02:52:40.922Z",
-        "expires_at": "2026-12-10T04:52:40.922Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-26": {
-        "execution_id": "mel-a02-a05-org-20261210-batch01",
-        "reserved_at": "2026-12-10T02:52:40.922Z",
-        "expires_at": "2026-12-10T04:52:40.922Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-27": {
-        "execution_id": "mel-a02-a05-org-20261210-batch01",
-        "reserved_at": "2026-12-10T02:52:40.922Z",
-        "expires_at": "2026-12-10T04:52:40.922Z",
-        "status": "reserved"
-      },
-      "ima-2026-11-28": {
-        "execution_id": "mel-a02-a05-org-20261210-batch01",
-        "reserved_at": "2026-12-10T02:52:40.922Z",
-        "expires_at": "2026-12-10T04:52:40.922Z",
-        "status": "reserved"
-      },
-      "global:lesson-content": {
-        "execution_id": "mel-a02-a05-org-20261210-batch01",
-        "reserved_at": "2026-12-10T02:52:40.922Z",
-        "expires_at": "2026-12-10T04:52:40.922Z",
         "status": "reserved"
       }
     },
@@ -18402,6 +18372,64 @@
         "next_action": "Fornecer prompt operacional para executar MEL-A02-A05-ORGANIZACAO, priorizando primeiro melhorias compartilhadas com benefício demonstrável.",
         "reservations_released": true,
         "prior_checkpoint_ref": "bd1147398098fd6bc168c5810cd875b4d51dbf95"
+      },
+      "global:lesson-content": {
+        "status": "implementado_aguardando_validacao",
+        "head": "082719f28e8aa793a184e9ca8d8b51dd74f15706",
+        "branch": "feat/ima-a02-a05-organizacao-20261210",
+        "files": [
+          "assets/diagramas/ima-bd-normalizacao-1fn-3fn.svg",
+          "assets/diagramas/ima-bd-joins-4-tipos.svg",
+          "assets/diagramas/ima-bd-transacao-acid.svg",
+          "assets/diagramas/ima-seg-sqli-xss.svg",
+          "assets/diagramas/ima-seg-csrf.svg",
+          "assets/diagramas/ima-seg-bola.svg",
+          "assets/diagramas/ima-seg-jwt-validacao.svg",
+          "assets/diagramas/ima-adm-organizacao.svg",
+          "assets/diagramas/ima-adm-poderes-abuso.svg",
+          "assets/diagramas/ima-adm-elementos-atributos.svg",
+          "assets/diagramas/ima-adm-processo.svg",
+          "assets/diagramas/ima-amb-art225.svg",
+          "assets/diagramas/ima-amb-competencias.svg",
+          "assets/diagramas/ima-amb-lc140.svg",
+          "assets/diagramas/ima-amb-pnma.svg",
+          "assets/diagramas/ima-amb-sisnama.svg",
+          "assets/diagramas/ima-amb-instrumentos.svg",
+          "dados/aulas-diarias/ima-2026-11-25.json",
+          "dados/aulas-diarias/ima-2026-11-26.json",
+          "dados/aulas-diarias/ima-2026-11-27.json",
+          "dados/aulas-diarias/ima-2026-11-28.json",
+          "dados/questionarios/questoes-ima-2026-11-25.json",
+          "dados/questionarios/questoes-ima-2026-11-26.json",
+          "dados/questionarios/questoes-ima-2026-11-27.json",
+          "dados/questionarios/questoes-ima-2026-11-28.json",
+          "aulas/ima-2026-11-25.html",
+          "aulas/ima-2026-11-26.html",
+          "aulas/ima-2026-11-27.html",
+          "aulas/ima-2026-11-28.html",
+          "aulas/questoes-ima-2026-11-25.html",
+          "aulas/questoes-ima-2026-11-26.html",
+          "aulas/questoes-ima-2026-11-27.html",
+          "aulas/questoes-ima-2026-11-28.html"
+        ],
+        "commits": [
+          "e362999af751cd593d6f64a551be752b9ca277bb",
+          "a497b8c3b768c1021b98ba79e0a8a5851a2c4730",
+          "ce4d2d3f3a6a27c38fc7e300c4f6d52b6c7f6401",
+          "0d6eee458f1ac26110c2cfed951904997a0d8c82",
+          "082719f28e8aa793a184e9ca8d8b51dd74f15706"
+        ],
+        "runs": [],
+        "pending": [
+          "Abrir PR e executar validações de geradores, questões, vínculos e publicação.",
+          "Verificar a publicação no GitHub Pages após integração.",
+          "Homologação humana das Aulas 02–05; não presumir estudo ou domínio."
+        ],
+        "next_action": "Abrir PR da branch, aguardar CI e verificar o site publicado; depois solicitar homologação humana.",
+        "schema_version": 2,
+        "cycle_id": "mel-a02-a05-org-20261210-batch01",
+        "execution_id": "mel-a02-a05-org-20261210-batch01",
+        "at": "2026-12-10T03:18:26.440Z"
       }
     },
     "completed": {
