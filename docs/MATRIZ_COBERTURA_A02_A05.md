@@ -62,10 +62,10 @@
 | 02 | Mesmo caderno/cargo | 68 | D | `ima-bd-furb25-q68-v1` |
 | 03 | Mesmo caderno/cargo | 52 | E | `ima-seg-furb25-q52-v1` |
 | 03 | Mesmo caderno/cargo | 59 | E | `ima-seg-furb25-q59-v1` |
-| 04 | Câmara Municipal de Brusque/2024 — Analista de TI | **59** | A | `ima-d27-aprofundamento-20261207-1` |
+| 04 | Câmara Municipal de Brusque/2024 — Analista de TI | **60** | A | `ima-d27-aprofundamento-20261207-1` |
 | 05 | Câmara Municipal de Brusque/2024 — Procurador | 38 | E | `ima-d28-aprofundamento-20261207-5` |
 
-**Divergência da Aula 04:** a adaptação existente trata do acesso do titular aos próprios dados pessoais em processo administrativo. No caderno de Analista de TI de Brusque, esse enunciado é a questão 59; a questão 60 trata de mitigação de sniffing em rede corporativa. O gabarito oficial indica A para ambas, mas são enunciados diferentes. Portanto, manter o metadado 59 é a decisão respaldada pela fonte; não alterar para 60 sem substituir a adaptação por outro enunciado.
+**Conferência da Aula 04:** a adaptação existente trata do acesso do titular aos próprios dados pessoais em processo administrativo e corresponde à questão 60 do caderno de Analista de TI de Brusque. O gabarito oficial definitivo indica A para a questão 60. A numeração 59 registrada anteriormente foi corrigida; a questão 59 é outro enunciado. O ID e a alternativa adaptada permanecem inalterados.
 
 ### Fontes oficiais FURB
 
