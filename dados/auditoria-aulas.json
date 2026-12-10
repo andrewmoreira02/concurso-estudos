@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T02:01:22.670Z",
+  "updated_at": "2026-12-10T02:02:09.677Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7665,14 +7665,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "reclassify-a01-optional-add-a02-a05-close-20261210",
-        "reserved_at": "2026-12-10T02:01:58.077Z",
-        "expires_at": "2026-12-10T04:01:58.077Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -21921,16 +21914,17 @@
       "global:queue-priority": {
         "schema_version": 2,
         "cycle_id": "reclassify-a01-optional-add-a02-a05-20261210",
-        "execution_id": "reclassify-a01-optional-add-a02-a05-20261210",
-        "at": "2026-12-10T02:01:22.670Z",
+        "execution_id": "reclassify-a01-optional-add-a02-a05-close-20261210",
+        "at": "2026-12-10T02:02:09.677Z",
         "status": "parcial",
-        "head": "8c332cd983ebdd24ea4f42c8cff6d52a62d4b3fe",
+        "head": "bd1147398098fd6bc168c5810cd875b4d51dbf95",
         "branch": "main",
         "files": [
           "melhorias.md"
         ],
         "commits": [
-          "8c332cd983ebdd24ea4f42c8cff6d52a62d4b3fe"
+          "8c332cd983ebdd24ea4f42c8cff6d52a62d4b3fe",
+          "bd1147398098fd6bc168c5810cd875b4d51dbf95"
         ],
         "runs": [],
         "verified": [
@@ -21938,14 +21932,15 @@
           "As melhorias 04, 23, 24 e 25 continuam fora do banco, pois já foram concluídas.",
           "Foi cadastrada a tarefa autorizada MEL-A02-A05-ORGANIZACAO como lote único para as Aulas 02–05.",
           "A prioridade compartilhado-primeiro foi reforçada: componentes/geradores/CSS/JS reutilizáveis com benefício comprovado antes de ajustes locais.",
-          "A exceção autorizada para preparar A02–A05 não constitui homologação da A01 ou das aulas seguintes e não autoriza A06."
+          "A exceção autorizada para preparar A02–A05 não constitui homologação da A01 ou das aulas seguintes e não autoriza A06.",
+          "Consultados workflows dos commits da fila e do checkpoint: nenhum workflow foi acionado; não há CI/deploy ativo desta alteração documental."
         ],
         "pending": [
-          "Consultar CI acionado pelo commit da fila e reconciliar todos os workflows pertinentes até estado terminal.",
-          "Entregar prompt operacional para executar MEL-A02-A05-ORGANIZACAO; aguardar revisão do usuário após o lote."
+          "Executar o lote MEL-A02-A05-ORGANIZACAO com revisão integrada das quatro aulas; apresentar para revisão do usuário, sem homologação automática e sem iniciar Aula 06."
         ],
-        "next_action": "Após CI terminal, fornecer prompt para execução integrada das Aulas 02–05, priorizando melhorias compartilhadas e preservando a Aula 01 e a Aula 06.",
-        "reservations_released": true
+        "next_action": "Fornecer prompt operacional para executar MEL-A02-A05-ORGANIZACAO, priorizando primeiro melhorias compartilhadas com benefício demonstrável.",
+        "reservations_released": true,
+        "prior_checkpoint_ref": "bd1147398098fd6bc168c5810cd875b4d51dbf95"
       }
     },
     "completed": {
