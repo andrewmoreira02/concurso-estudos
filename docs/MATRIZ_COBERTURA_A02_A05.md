@@ -1,13 +1,13 @@
 # Matriz de cobertura — Aulas 02 a 05 (IMA)
 
-**Escopo:** 24 subseções, 113 questões preservadas. Esta matriz cruza objetivos do edital já cadastrados, subseções, evidência teórica, demonstrações e questões. Ela não representa homologação pedagógica nem altera o estado de estudo do usuário.
+**Escopo:** 24 subseções, 113 questões preservadas. Esta matriz cruza objetivos do edital já cadastrados, subseções, evidência teórica, demonstrações e questões. Registra o aceite técnico e pedagógico do lote editorial pelo agente, sem homologação humana obrigatória e sem alterar o estado de estudo do usuário.
 
 ## Critério de classificação
 
 - **Integral:** o objetivo está explicitamente mapeado e a subseção apresenta teoria e demonstração coerentes; há questão válida alinhada.
 - **Parcial:** existe teoria ou questão, mas falta profundidade, alinhamento direto ou a cobertura principal continua em outro material.
 - **Complementar:** conteúdo útil, mas sem objetivo atômico identificado na matriz vigente ou além do recorte explícito do objetivo.
-- As questões **autorais** são identificadas como tais. As **adaptadas FURB** só são tratadas como históricas quando caderno, cargo, ano, número e gabarito original foram verificados. A classificação técnica existente no JSON permanece `evidencia_candidata_aceite_pendente`; não se converteu revisão editorial em aceite.
+- As questões **autorais** são identificadas como tais. As **adaptadas FURB** só são tratadas como históricas quando caderno, cargo, ano, número e gabarito original foram verificados. A classificação dos objetivos no mapa curricular permanece independente deste aceite editorial.
 
 ## Aula 02 — Modelagem relacional, SQL e transações
 
@@ -86,5 +86,19 @@
 1. Os totais permanecem 24 subseções e 113 questões (18 + 16 + 34 + 45).
 2. Os sete IDs de adaptações e as respostas adaptadas permanecem inalterados; foram acrescentados metadados de gabarito original e links oficiais.
 3. A cobertura teórica e a presença de questão foram avaliadas separadamente. Em particular, a ampliação legal da Aula 05 não cria, por si só, uma questão específica sobre a LGLA.
-4. O mapa de rastreabilidade conserva a classificação de evidência candidata/aceite pendente. Não houve incremento de contadores de auditoria nem homologação humana.
-5. A saída dos geradores oficiais em CI foi conferida por hash Git de blob para a Aula 05 e os quatro questionários. As sete adaptações usam também os campos efetivamente renderizados pelo gerador (`official_url`, `official_document_url` quando aplicável e `answer_key_official`). Os distratores C e D da questão `ima-gerais-d5-27-v1` foram alinhados ao enunciado, sem alterar ID, alternativas ou resposta. Cinco HTMLs derivados foram regenerados e incluídos no PR; as demais aulas do lote permanecem idênticas. O gate estrito `git diff --exit-code -- aulas/` foi restaurado, mantendo o artefato de revisão. Validação do novo candidato, Pages e homologação humana ainda pendentes.
+4. O mapa de rastreabilidade conserva os recortes integrais, parciais e complementares. O lote editorial está aceito pelo agente, sem incremento de contadores nem homologação humana.
+5. A saída dos geradores oficiais em CI foi conferida por hash Git de blob para a Aula 05 e os quatro questionários. As sete adaptações usam também os campos efetivamente renderizados pelo gerador (`official_url`, `official_document_url` quando aplicável e `answer_key_official`). Os distratores C e D da questão `ima-gerais-d5-27-v1` foram alinhados ao enunciado, sem alterar ID, alternativas ou resposta. Cinco HTMLs derivados foram regenerados e incluídos no PR; as demais aulas do lote permanecem idênticas. O gate estrito `git diff --exit-code -- aulas/` foi restaurado, mantendo o artefato de revisão. Validação pós-merge e publicação reconciliadas conforme o fechamento abaixo.
+
+## Fechamento editorial — 10/12/2026
+
+**MEL-A02-A05-ORGANIZACAO concluído.** Revisão das 24 subseções e 113 questões, preservando IDs e gabaritos. LGLA é complemento do recorte ANA, sem necessidade de criar questão por quota. A02: explicação de LEFT JOIN e HAVING corrigida (`b8c8cad`); três links do acervo receberam rótulos precisos (`27427c7`), sem mudar destinos. Nenhuma alteração na A01 ou A06, no progresso pessoal ou nos contadores.
+
+- Revisão independente das 24 subseções e 113 questões (18, 16, 34, 45); fontes e sete adaptações conferidas; recortes parciais mantidos; LGLA complementar sem questão artificial.
+- A02: exemplo LEFT JOIN/HAVING corrigido, verificado com dados sintéticos; três rótulos de práticas complementares corrigidos; IDs e gabaritos preservados.
+- Geradores oficiais: 100 arquivos; HTML servido confirmado. Oito páginas em seis larguras, sem overflow horizontal detectado; axe nos extremos sem violações ou inconclusivos nessas páginas.
+- POCO de referência: 50 componentes capturados, 42 blocos/113 questões exercitados, estados de envio/feedback e leitura; teste inicial de variantes falhou por premissa incorreta do script, substituído por teste específico dos 17 destinos no banco próprio, aprovado. Inspeção dirigida das quatro aulas, estados representativos de quiz e feedback dos 17 links.
+- Navegação integral aprovada em b8c8cad (48612859465); após essa versão só três rótulos de links mudaram, verificados diretamente em 48614880497. Reexecução global 48614769997 ainda em curso na consulta, não declarada aprovada.
+- Evidências CI: [48612859520](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48612859520), [48612859435](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48612859435), [48612859291](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48612859291), [48612859448](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48612859448), [48612859465](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48612859465), [48614769737](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48614769737), [48614769670](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48614769670), [48614769722](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48614769722), [48614769799](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48614769799), [48614880497](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48614880497).
+- Publicação: [48614767470](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48614767470) e [48614959320](https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48614959320), ambos aprovados.
+- Artefatos: 16431337793 (matriz mobile), 16435754373 (capturas POCO, estados e blocos), 16437344885 (17 variantes de prática complementar).
+- Limites: Inspeção visual dirigida, não exaustiva: alguns SVGs apresentam texto pequeno/justaposto e tabelas quebram palavras em viewport estreito; explicações textuais equivalentes permanecem disponíveis. Refinamento visual transversal não impeditivo, sem abrir ciclo adicional. POCO F8 Pro simulado em 385×780 CSS/DPR3, não aparelho físico nem certificação WCAG.
