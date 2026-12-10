@@ -22,6 +22,11 @@ console.log("Validação estrutural do gerador aprovada; não substitui teste de
 // Bloquear recados de planejamento em materiais limpos e quaisquer aulas novas.
 assert.match('Núcleo sugerido: 105 minutos de teoria',editorialDescriptionPattern);
 assert.match('Ajuste à disponibilidade.',editorialDescriptionPattern);
+assert.match('Núcleo regular de estudo: teoria, exemplos e recuperação.',editorialDescriptionPattern);
+assert.match('Publicação não comprova estudo.',editorialDescriptionPattern);
+assert.match('Núcleo sugerido de 120 minutos: teoria.',editorialBodyPattern);
+assert.match('Núcleo regular: teoria.',editorialBodyPattern);
+assert.doesNotMatch('Princípios de contagem e probabilidade.',editorialBodyPattern);
 assert.doesNotMatch('Planejamento público, orçamento e receitas',editorialDescriptionPattern);
 for (const slug of editorialSlugs()) {
  const source=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/"+slug+".json",import.meta.url),"utf8"));
