@@ -7779,7 +7779,14 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "global:integration": {
+        "execution_id": "manual-mel-exemplos-20261210-1735-9f2c",
+        "reserved_at": "2026-12-10T20:41:27.698Z",
+        "expires_at": "2026-12-10T22:41:27.698Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
