@@ -173,13 +173,20 @@
             },
             {
               "type": "warning",
-              "text": "Stream consumida não é reutilizável. parallelStream não garante ganho de desempenho."
+              "text": "Stream consumida não é reutilizável. parallelStream não garante ganho de desempenho; em paralelo, forEach não garante a ordem de encontro. Use forEachOrdered quando a preservação dessa ordem for requisito."
             },
             {
               "type": "text",
               "paragraphs": [
-                "Predicate<T> testa uma condição, Function<T,R> transforma, Supplier<T> fornece sem argumentos e Consumer<T> recebe sem retorno. Integer::sum pode substituir (a,b) -> a+b em reduce. Operações como findFirst retornam Optional em streams de objetos."
+                "Predicate<T> testa uma condição, Function<T,R> transforma, Supplier<T> fornece sem argumentos e Consumer<T> recebe sem retorno. Integer::sum pode substituir (a,b) -> a+b em reduce. Operações como findFirst retornam Optional em streams de objetos.",
+                "Uma interface funcional possui exatamente um método abstrato (desconsiderando métodos públicos de Object). Métodos default e static não contam para essa regra. A anotação @FunctionalInterface é opcional, mas faz o compilador verificar o contrato; lambdas e referências a métodos podem implementá-lo.",
+                "filter e map são operações intermediárias sem estado (stateless): cada elemento é processado sem depender dos anteriores. distinct e sorted são exemplos de operações com estado (stateful), pois precisam considerar outros elementos do fluxo.",
+                "peek também é intermediária e costuma ser útil para depuração. Sua ação acompanha os elementos efetivamente consumidos; não a use para efeitos colaterais essenciais à lógica do programa, pois o pipeline é preguiçoso e pode consumir apenas parte dos elementos."
               ]
+            },
+            {
+              "type": "code",
+              "code": "@FunctionalInterface\ninterface Comparador<T> {\n    boolean iguais(T primeiro, T segundo);\n}\n\nclass ExemploComparador {\n    public static void main(String[] args) {\n        Comparador<String> comparador = String::equals;\n        System.out.println(comparador.iguais(\"Java\", \"Java\"));\n    }\n}"
             }
           ],
           "id": "d09-2-1"
@@ -195,31 +202,14 @@
             {
               "type": "text",
               "paragraphs": [
-                {
-                  "term": "Thread",
-                  "text": "Unidade de execução que pode compartilhar memória. Concorrência não exige execução simultânea; paralelismo exige."
-                },
-                {
-                  "term": "Condição de corrida",
-                  "text": "Resultado depende de ordem não coordenada de operações."
-                },
-                {
-                  "term": "synchronized",
-                  "text": "Exclusão mútua pelo monitor e garantias de visibilidade."
-                },
-                {
-                  "term": "volatile",
-                  "text": "Visibilidade e ordenação, mas não atomicidade de incremento composto."
-                },
-                {
-                  "term": "ExecutorService",
-                  "text": "Gerencia tarefas; submit devolve Future. Encerrar adequadamente."
-                }
+                "AtomicInteger garante operações atômicas individuais, mas não torna uma sequência inteira uma transação. Use a mesma trava para proteger invariantes compartilhados.",
+                "Future.get pode bloquear e lançar InterruptedException se a thread que aguarda for interrompida, ou ExecutionException se a tarefa falhar. shutdown rejeita novas tarefas e permite que as já aceitas terminem, mas não espera o encerramento do executor; use awaitTermination quando precisar aguardar o pool.",
+                "No exemplo, cada Future guarda o resultado da sua tarefa. Os incrementos podem ocorrer em qualquer ordem, então os resultados individuais podem aparecer como 1 e 2 ou 2 e 1; o total final permanece 2."
               ]
             },
             {
               "type": "code",
-              "code": "AtomicInteger contador = new AtomicInteger(0);\n// Em várias threads:\ncontador.incrementAndGet();"
+              "code": "import java.util.concurrent.Callable;\nimport java.util.concurrent.ExecutionException;\nimport java.util.concurrent.ExecutorService;\nimport java.util.concurrent.Executors;\nimport java.util.concurrent.Future;\nimport java.util.concurrent.atomic.AtomicInteger;\n\npublic class ExemploConcorrencia {\n    public static void main(String[] args)\n            throws InterruptedException, ExecutionException {\n        ExecutorService executor = Executors.newFixedThreadPool(2);\n        AtomicInteger contador = new AtomicInteger(0);\n        Callable<Integer> incrementar = contador::incrementAndGet;\n\n        try {\n            Future<Integer> primeira = executor.submit(incrementar);\n            Future<Integer> segunda = executor.submit(incrementar);\n\n            int resultadoPrimeira = primeira.get();\n            int resultadoSegunda = segunda.get();\n\n            System.out.println(\"Tarefa 1: \" + resultadoPrimeira);\n            System.out.println(\"Tarefa 2: \" + resultadoSegunda);\n            System.out.println(\"Total: \" + contador.get());\n        } finally {\n            executor.shutdown();\n        }\n    }\n}"
             },
             {
               "type": "example",
@@ -260,6 +250,22 @@
     {
       "label": "Oracle — Java Tutorials",
       "url": "https://docs.oracle.com/javase/tutorial/"
+    },
+    {
+      "label": "Oracle — ExecutorService, Java SE 11",
+      "url": "https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/ExecutorService.html"
+    },
+    {
+      "label": "Oracle — Future, Java SE 11",
+      "url": "https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/Future.html"
+    },
+    {
+      "label": "Oracle — FunctionalInterface, Java SE 11",
+      "url": "https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/FunctionalInterface.html"
+    },
+    {
+      "label": "Oracle — Stream, Java SE 11",
+      "url": "https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html"
     }
   ],
   "questions": [

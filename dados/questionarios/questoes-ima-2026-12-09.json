@@ -301,6 +301,109 @@
         "d": "Stream consumida não é reutilizável.",
         "e": "Depende de carga, overhead e operações."
       }
+    },
+    {
+      "id": "ima-d09-furb23-q15-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d09-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Considere uma interface genérica destinada a comparar dois valores. Qual declaração é uma interface funcional válida e pode receber implementação por expressão lambda?",
+      "options": {
+        "a": "interface Comparador<T> { static boolean iguais(T a, T b); }",
+        "b": "interface Comparador<T> { default boolean iguais(T a, T b); }",
+        "c": "interface Comparador<T> { boolean iguais(T a, T b) { return java.util.Objects.equals(a, b); } }",
+        "d": "@FunctionalInterface interface Comparador<T> { boolean iguais(T a, T b); }",
+        "e": "interface Comparador<T> { default boolean iguais(T a, T b) { return java.util.Objects.equals(a, b); } }"
+      },
+      "correct": "d",
+      "explanation": "Uma interface funcional possui exatamente um método abstrato. A declaração d é válida e pode ser implementada por lambda ou referência de método. @FunctionalInterface é opcional, mas o compilador verifica a regra.",
+      "distractors": {
+        "a": "Método static em interface precisa de corpo e não é método abstrato.",
+        "b": "Método default precisa de corpo; a declaração apresentada é inválida.",
+        "c": "Um método de instância com corpo em interface precisa ser default, private ou static.",
+        "e": "A declaração é válida, mas contém somente método default; não há método abstrato para a lambda implementar."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "FURB",
+        "role": "Analista de Sistemas",
+        "year": 2023,
+        "question": "Q15",
+        "original_answer": "D",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf",
+        "answer_key_url": "https://concursos.furb.br/leitor-vlibras/pdf?pdf=https%3A%2F%2Fanexos.cdn.selecao.net.br%2Fuploads%2F342%2Fconcursos%2F282%2Fanexos%2FEJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf"
+      }
+    },
+    {
+      "id": "ima-d09-furb23-q19-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d09-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Considere um fluxo sequencial com um único elemento, o inteiro 3. A expressão Stream.of(3).peek(System.out::print).findFirst().orElse(0) é passada a System.out.println. Qual saída é exibida?",
+      "options": {
+        "a": "3",
+        "b": "33",
+        "c": "30",
+        "d": "0",
+        "e": "null"
+      },
+      "correct": "b",
+      "explanation": "findFirst é uma operação terminal e faz o pipeline consumir o único elemento. peek imprime 3; em seguida, System.out.println imprime o valor retornado por findFirst, também 3. A saída concatenada é 33.",
+      "distractors": {
+        "a": "Desconsidera a impressão realizada por peek.",
+        "c": "Confunde o valor de fallback de orElse com o elemento encontrado.",
+        "d": "Ignora que o fluxo contém um elemento e que findFirst o retorna.",
+        "e": "orElse devolve o valor presente no Optional; não imprime null neste cenário."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "FURB",
+        "role": "Analista de Sistemas",
+        "year": 2023,
+        "question": "Q19",
+        "original_answer": "D",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf",
+        "answer_key_url": "https://concursos.furb.br/leitor-vlibras/pdf?pdf=https%3A%2F%2Fanexos.cdn.selecao.net.br%2Fuploads%2F342%2Fconcursos%2F282%2Fanexos%2FEJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf"
+      }
+    },
+    {
+      "id": "ima-d09-furb23-q30-v1",
+      "kind": "adaptada",
+      "section_ids": [
+        "d09-2-1"
+      ],
+      "difficulty": "intermediária",
+      "prompt": "Sobre a API Stream do Java, analise as afirmações: I. Uma coleção pode fornecer parallelStream(), e o pipeline pode combinar filter(), map() e forEach(). II. Uma Stream é uma coleção que armazena os resultados e pode ser consumida repetidamente. III. filter() e map() são operações intermediárias com estado. Assinale a alternativa correta.",
+      "options": {
+        "a": "I e II, apenas.",
+        "b": "II e III, apenas.",
+        "c": "I e III, apenas.",
+        "d": "I, II e III.",
+        "e": "I, apenas."
+      },
+      "correct": "e",
+      "explanation": "A afirmação I é verdadeira. II é falsa porque Stream não armazena os dados como uma coleção e uma pipeline consumida não pode ser reutilizada. III é falsa: filter e map são stateless; distinct e sorted são exemplos de operações stateful.",
+      "distractors": {
+        "a": "Inclui II, que confunde Stream com coleção armazenadora e reutilizável.",
+        "b": "As afirmações II e III são falsas.",
+        "c": "III é falsa: filter e map não mantêm estado entre elementos.",
+        "d": "Inclui duas afirmações falsas.",
+        "e": "Somente a afirmação I está correta."
+      },
+      "source": {
+        "bank": "FURB",
+        "organ": "FURB",
+        "role": "Analista de Sistemas",
+        "year": 2023,
+        "question": "Q30",
+        "original_answer": "E",
+        "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/97697/furb-2023-furb-sc-analista-de-sistemas-prova.pdf",
+        "answer_key_url": "https://concursos.furb.br/leitor-vlibras/pdf?pdf=https%3A%2F%2Fanexos.cdn.selecao.net.br%2Fuploads%2F342%2Fconcursos%2F282%2Fanexos%2FEJyjPmlrUv3kWaqnwJwxPvqDnf1sK2KHAhYVKK6L.pdf"
+      }
     }
   ]
 }
