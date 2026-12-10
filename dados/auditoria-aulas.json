@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T03:24:14.496Z",
+  "updated_at": "2026-12-10T04:11:00.000Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -8087,9 +8087,9 @@
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
         "execution_id": "a01-finalize-20261210-0042-chat",
-        "at": "2026-12-10T03:58:53.556Z",
+        "at": "2026-12-10T04:11:00.000Z",
         "status": "parcial",
-        "head": "d525f0733512d6e68e5871c6faf9e809d97f4d03",
+        "head": "85b907e7d34adea900ef6728970978999a228e79",
         "branch": "main",
         "commits": [
           "1a15745207d691831b42bd5017e15e753520971c",
@@ -8115,7 +8115,8 @@
           "3977ccdbf3f532021552f04ddb613fe8a8760b66",
           "fccb5e6e7ffbf7b9f21f7f2bc4aace6c1daa41a9",
           "23a12eb66fc93cb4f8dab4d8e245327b8beacba1",
-          "d525f0733512d6e68e5871c6faf9e809d97f4d03"
+          "d525f0733512d6e68e5871c6faf9e809d97f4d03",
+          "85b907e7d34adea900ef6728970978999a228e79"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -8140,7 +8141,8 @@
           "assets/demonstracoes.js",
           "config/mobile-profiles.json",
           "docs/AUDITORIA_MOBILE.md",
-          "docs/PADRAO_AULAS_E_ROTEIRO.md"
+          "docs/PADRAO_AULAS_E_ROTEIRO.md",
+          "aulas.html"
         ],
         "prior_checkpoint_ref": "d525f0733512d6e68e5871c6faf9e809d97f4d03",
         "pull_request": 11,
@@ -8248,60 +8250,80 @@
           },
           {
             "id": 48467470882,
-            "status": "success",
+            "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470882"
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470882",
+            "name": "Validar geradores didáticos"
           },
           {
             "id": 48467470854,
-            "status": "success",
+            "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470854"
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470854",
+            "name": "Evidências visuais dos depuradores"
           },
           {
             "id": 48467469340,
-            "status": "success",
+            "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467469340"
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467469340",
+            "name": "GitHub Pages build and deployment"
           },
           {
             "id": 48467470848,
-            "status": "in_progress",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470848"
+            "status": "completed",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470848",
+            "name": "Auditoria mobile - conteúdo completo sem rolagem lateral",
+            "conclusion": "success"
           },
           {
             "id": 48467470918,
-            "status": "in_progress",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470918"
+            "status": "completed",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470918",
+            "name": "Validar navegação e leitura mobile",
+            "conclusion": "success"
           },
           {
             "id": 48467470848,
-            "status": "success",
+            "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470848"
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470848",
+            "name": "Auditoria mobile - conteúdo completo sem rolagem lateral"
           },
           {
             "id": 48467469340,
-            "status": "success",
+            "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467469340"
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467469340",
+            "name": "GitHub Pages build and deployment"
           },
           {
             "id": 48468105069,
-            "status": "success",
+            "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48468105069"
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48468105069",
+            "name": "GitHub Pages build and deployment"
           },
           {
             "id": 48467470918,
-            "status": "in_progress",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470918"
+            "status": "completed",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48467470918",
+            "name": "Validar navegação e leitura mobile",
+            "conclusion": "success"
           },
           {
             "id": 48457948300,
-            "status": "success",
+            "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48457948300"
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48457948300",
+            "name": "Validar navegação e leitura mobile após atualização da matriz"
+          },
+          {
+            "id": 48468478328,
+            "name": "GitHub Pages build and deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48468478328"
           }
         ],
         "verified": [
@@ -8338,12 +8360,20 @@
           "Aula 02 não foi iniciada nem integrada nesta execução. PR #14 permanece aberto e separado; não mesclado.",
           "Auditoria mobile 48467470848 concluiu em sucesso: 320, 360, 390, 430, 768 e 1280 px, com seis trabalhos de largura e consolidação aprovados.",
           "Smoke adaptativo do workflow 48467470918 concluiu em sucesso, incluindo treino IMA, isolamento de histórico, revisões automáticas e Próxima/Lido nas oito aulas.",
-          "O job smoke-mobile do workflow 48467470918 permanece em execução na verificação abrangente de todas as páginas em seis larguras. A mesma validação completa de navegação passou no PR #13 (48457948300); desde então, a alteração na A01 foi somente texto do rótulo e metadado de validação, sem mudança no código de navegação. Auditoria mobile independente atual 48467470848 também passou em todas as seis larguras. Não classificado como impedimento à homologação."
+          "O job smoke-mobile do workflow 48467470918 foi concluído com sucesso: todas as páginas em seis larguras, índice recolhível, navegação móvel, reprodução sob comando, acessibilidade, isolamento de histórico, revisões e marcação Lido passaram.",
+          "Reconciliação final em 10/12: a fonte JSON da Aula 01, o HTML gerado, a página de questões e o cartão do catálogo foram conferidos. O catálogo aponta para a aula e o questionário; são seis subseções, 16 depuradores e 243 etapas. O contador permanece 0/6 Lido, sem inferir leitura, estudo ou domínio.",
+          "Questionário conferido: 37 itens, 36 válidos, 33 autorais válidas, três adaptações válidas e uma questão autoral anulada preservada. As justificativas dos distratores foram verificadas; a anulação permanece fora da pontuação.",
+          "Fontes FURB: a adaptação de 2023/Q26 mantém gabarito original B separado do gabarito A da adaptação; as adaptações 2026/Q36 e Q38 têm respostas de referência A e C. O portal oficial 511 lista a consulta pública da prova com gabarito oficial; como o ZIP oficial não foi lido diretamente nesta sessão, o metadado answer_key_official:false foi preservado para 2026.",
+          "Edital/retificação: a página oficial FURB 584 lista o Edital 001/2026, a Errata 01 e as respostas às impugnações. A Errata 01 altera quadro de vagas, requisitos e prova de títulos, sem alterar o Anexo V de conteúdo de Analista de Informática. O Anexo V inclui orientação a objetos, SOLID e estruturas de dados Python. TI-LIT-151–156 têm aceite técnico específico; TI-LIT-195 permanece parcial (set/dict na A01, comprehensions na A10); BASE-TI e invariante são complementares, sem incrementar cobertura literal. A matriz global permanece semantic_complete:false.",
+          "Auditoria mobile final: o perfil POCO F8 Pro é uma referência simulada de 385×780 CSS/DPR 3, não um teste em aparelho físico. O run 48467470854 concluiu as capturas/validações visuais; o run 48467470848 concluiu as seis larguras 320, 360, 390, 430, 768 e 1280 px; o run 48467470918 concluiu o smoke mobile/adaptativo.",
+          "Publicação: o run Pages 48468478328 executou build, report-build-status e deploy, todos em sucesso, para o HEAD 85b907e7d34adea900ef6728970978999a228e79. A leitura HTTP direta do HTML não ficou disponível nesta sessão; não se declara comparação byte a byte da resposta pública. A verificação pública anterior 48444655579 havia concluído em sucesso.",
+          "Reservas e fila: nenhuma lease está ativa e nenhum workflow está em execução. Os runs Pages antigos 47900251878 e 47900169328 permanecem queued sem jobs e referem-se a commits anteriores; não foram tratados como trabalho ativo. PR #14 permanece aberto e separado, sem merge. A autorização anterior para A02–A05 foi superada pela instrução atual; não iniciar Aula 02 antes da homologação explícita da A01.",
+          "As 21 sugestões opcionais da A01 foram reconciliadas com evidências na versão atual; nenhuma pendência de implementação concreta foi identificada. As quatro melhorias 04/23/24/25 já constam concluídas. Não abrir novo ciclo de auditoria sem defeito reproduzível."
         ],
         "pending": [
-          "Homologação humana explícita da versão publicada da Aula 01; não iniciar Aula 02 antes da aprovação."
+          "Homologação humana explícita da versão publicada da Aula 01; não iniciar Aula 02 ou o lote A02–A05 antes da aprovação."
         ],
-        "next_action": "Apresentar o link da Aula 01 para homologação humana explícita. Não iniciar nem integrar a Aula 02 antes da aprovação.",
+        "next_action": "Apresentar o link da Aula 01 para homologação humana explícita. Não iniciar nem integrar o lote A02–A05 ou a Aula 02 antes da aprovação.",
         "reservations_released": true,
         "count_before": 1,
         "count_after": 1
