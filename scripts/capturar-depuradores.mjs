@@ -51,6 +51,7 @@ try{
      return {demo:box(el),codigo:box(code),controles:box(el.querySelector('.ce-demo-controls')),estado:box(state),linhaAtiva:el.querySelector('.ce-debug-active')?.getAttribute('data-line'),dica:!!state?.querySelector('[data-demo-tip]'),metricas:!!state?.querySelector('[data-demo-visual-kind="metrics"]'),saida:state?.querySelector('[data-demo-visual-kind="output"]')?.textContent||null,identificador};
     });
     relatorio.estados.push({nome,titulo,total,etapa:alvo+1,arquivo,...medidas});
+    if(medidas.identificador)assert.equal(medidas.identificador.quebrado,false,'getSimpleName não deve quebrar dentro do identificador em '+nome);
    }
    await d.locator(':scope > pre').focus();
    await page.keyboard.press('Tab');

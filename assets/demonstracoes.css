@@ -179,3 +179,13 @@
 .ce-demo .ce-demo-steps > li:has(> .ce-demo-declared-visual) > .ce-demo-state {
   margin-block: .25rem; padding: .25rem .35rem; border: 0; border-radius: 0; background: transparent;
 }
+
+/* Em telas estreitas, um identificador sintático que cabe sozinho não deve ser
+   partido no meio apenas para ocupar o espaço restante da linha. Mantém fonte,
+   cor e texto copiável; identificadores maiores que o painel ainda podem quebrar. */
+@media (max-width: 600px) {
+  .ce-demo[data-ce-debugger] .ce-debug-code-line :is(.ce-syntax-method,.ce-syntax-function,.ce-syntax-builtin,.ce-syntax-type) {
+    display: inline-block; max-width: 100%; white-space: normal;
+    overflow-wrap: anywhere; vertical-align: baseline;
+  }
+}
