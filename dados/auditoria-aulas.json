@@ -7664,7 +7664,20 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "ima-2026-11-24": {
+        "execution_id": "a01-postpublication-finalize-20261210-0150",
+        "reserved_at": "2026-12-10T01:43:55.524Z",
+        "expires_at": "2026-12-10T03:43:55.524Z",
+        "status": "reserved"
+      },
+      "global:integration": {
+        "execution_id": "a01-postpublication-finalize-20261210-0150",
+        "reserved_at": "2026-12-10T01:43:55.524Z",
+        "expires_at": "2026-12-10T03:43:55.524Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
