@@ -166,3 +166,8 @@ Nos blocos de código, declare language sempre que a linguagem não for inequív
 4. Em recursão, mostrar caso-base, chamadas pendentes, pilha e retornos; se houver ramificação, mostrar a árvore e subproblemas repetidos.
 5. Em orientação a objetos, demonstrar referências/tipos estático e dinâmico, despacho, sobrecarga, sobrescrita e retorno covariante com código executável.
 6. Usar diagramas SVG para relações e estruturas difíceis de inferir em parágrafos; manter alt text, legenda, contraste e conteúdo textual essencial.
+
+
+## Proteção editorial centralizada — 10/12/2026
+
+As descrições das aulas devem resumir os conteúdos curriculares, não apresentar agenda, núcleo de estudo, tempo disponível, prioridade ou avisos administrativos sobre publicação e aprendizagem. `scripts/limpeza-editorial.mjs` aplica a proteção a **todos** os arquivos `dados/aulas-diarias/*.json`, sem lista de exceções; o teste também verifica os templates compartilhados de microaula e questões. Corrigir a fonte JSON ou o template, nunca editar manualmente HTML gerado. O workflow `validar-geradores.yml` regenera os derivados, executa a proteção e valida catálogo e demais regressões antes da publicação.

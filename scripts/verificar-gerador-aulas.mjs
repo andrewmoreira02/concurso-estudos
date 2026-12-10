@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {renderLesson} from "./gerar-aula.mjs";
 import {newLessonAssetVersion} from "./versao-assets-aula.mjs";
-import {editorialSlugs,editorialDescriptionPattern,editorialBodyPattern} from "./limpeza-editorial.mjs";
+import {editorialSlugs,editorialDescriptionPattern,editorialBodyPattern,editorialTemplatePattern,pendingEditorialSlugs} from "./limpeza-editorial.mjs";
 const d=JSON.parse(readFileSync(new URL("../modelos/aula-diaria.exemplo.json",import.meta.url),"utf8"));
 const html=renderLesson(d);
 assert.ok(html.includes('<html lang="pt-BR" translate="no" class="notranslate">'));
@@ -38,6 +38,15 @@ for (const slug of editorialSlugs()) {
  const card=catalog.match(new RegExp('<article class="card course catalog-card" data-lesson-id="'+slug+'"[^]*?</article>'))?.[0];
  assert.ok(card,slug);assert.doesNotMatch(card,editorialDescriptionPattern,slug);
 }
+
+assert.deepEqual(pendingEditorialSlugs,[],"Nenhuma aula diária pode ser excluída da proteção editorial.");
+for (const path of ["../aulas/microaula-ima.html","../aulas/questoes-micro-ima.html"]) {
+ const template=readFileSync(new URL(path,import.meta.url),"utf8");
+ assert.doesNotMatch(template,editorialTemplatePattern,path);
+}
+const microTemplate=readFileSync(new URL("../aulas/microaula-ima.html",import.meta.url),"utf8");
+assert.match(microTemplate,/Uma marcação Lido registra só leitura; não confirma estudo nem domínio/);
+assert.match(microTemplate,/Questões ficam separadas/);
 
 // Demonstrações: contrato, escape, dependências condicionais e preservação de leitura.
 const aulaComDemo=JSON.parse(readFileSync(new URL("../dados/aulas-diarias/ima-2026-11-24.json",import.meta.url),"utf8"));
