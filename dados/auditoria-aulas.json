@@ -7779,14 +7779,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:integration": {
-        "execution_id": "manual-mel-exemplos-20261210-1735-9f2c",
-        "reserved_at": "2026-12-10T20:41:27.698Z",
-        "expires_at": "2026-12-10T22:41:27.698Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -25502,6 +25495,123 @@
         "pending": [],
         "semantic_acceptance": "permanece separado nos checkpoints global:matrix-count-reconciliation e global:ti-literal",
         "prior_checkpoint_ref": "928016cbbecfdd9be5d015a21eca12a8ea46b3b1"
+      },
+      "global:mel-exemplos-interativos": {
+        "execution_id": "manual-mel-exemplos-20261210-1735-9f2c",
+        "date": "2026-12-10",
+        "status": "aceito",
+        "scope": "Consolidação da infraestrutura compartilhada de exemplos didáticos interativos e preparação para reutilização nas aulas seguintes. A auditoria pedagógica de cada aula permanece em seus itens próprios.",
+        "evidence_head": "48d638d77c73ae1ac40fdf2e7b822aad85299908",
+        "validated_commit": "48d638d77c73ae1ac40fdf2e7b822aad85299908",
+        "published_commit": "48d638d77c73ae1ac40fdf2e7b822aad85299908",
+        "commits": [
+          "638ec899ddb6ccd17637c6c179779c324990a58e",
+          "3a6280a5ce704e494d2e673a89288cf0b190df35",
+          "4e6203f9c60b5dc835ad3ae72604af84a7cdaf4d",
+          "27552bf1851f20ad300c3808d5fb294d08e62525",
+          "b1d895a79d9773f7ef9aa8a4ef779c0b397343f8",
+          "a0890e7d4a7b2ebcc9e5102de212d95cf1d8184e",
+          "9fc5355df5a3f9a6e0338abb08712582528cc235",
+          "27427c79d1e5bd80a69fb13b0e3ced0639a4810c",
+          "48d638d77c73ae1ac40fdf2e7b822aad85299908"
+        ],
+        "tests": [
+          {
+            "id": 48457948298,
+            "conclusion": "success"
+          },
+          {
+            "id": 48457948300,
+            "conclusion": "success"
+          },
+          {
+            "id": 48457948418,
+            "conclusion": "success"
+          },
+          {
+            "id": 48457948447,
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751165,
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751137,
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751124,
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751291,
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751231,
+            "conclusion": "success"
+          },
+          {
+            "id": 48632751319,
+            "conclusion": "success"
+          },
+          {
+            "id": 48634903882,
+            "conclusion": "success"
+          },
+          {
+            "id": 48635233778,
+            "conclusion": "success"
+          },
+          {
+            "id": 48614769737,
+            "conclusion": "success"
+          },
+          {
+            "id": 48614769722,
+            "conclusion": "success"
+          },
+          {
+            "id": 48614769799,
+            "conclusion": "success"
+          },
+          {
+            "id": 48614880497,
+            "conclusion": "success"
+          },
+          {
+            "id": 48614959320,
+            "conclusion": "success"
+          }
+        ],
+        "deploy": [
+          48635233778,
+          48642401270
+        ],
+        "verified": [
+          "Checkpoint global:automatic-didactic-examples aceito: 16 depuradores, 243 etapas e 90 dicas contextuais; reprodução somente sob comando e controles por teclado/ARIA.",
+          "Checkpoint global:shared-components aceito: componentes visuais compartilhados, geradores, perfil mobile e publicação; seis larguras automatizadas.",
+          "Checkpoint global:lesson-editorial-cleanup aceito; templates e proteção editorial sem exceções.",
+          "Lote A02–A05 aceito em global:mel-a02-a05-organizacao; PRs #14 e #15 integrados e validações/publicação registradas.",
+          "A06–A10 podem reutilizar a infraestrutura sem alteração estrutural inicial; necessidades didáticas específicas continuam sujeitas à auditoria por aula."
+        ],
+        "pending": [],
+        "remaining_scope": [
+          "As auditorias pedagógicas individuais A40–A47 e demais materiais da fila permanecem separadas e não foram aceitas por este registro.",
+          "Não houve teste em aparelho físico, leitor de tela ou certificação WCAG; nenhuma dessas alegações é feita."
+        ],
+        "human_study_or_mastery_inferred": false,
+        "lesson_counters_changed": false,
+        "source_checkpoints": [
+          "global:automatic-didactic-examples",
+          "global:shared-components",
+          "global:lesson-editorial-cleanup",
+          "global:mel-a02-a05-organizacao"
+        ],
+        "released_resources": [
+          "global:integration"
+        ]
       }
     }
   }
