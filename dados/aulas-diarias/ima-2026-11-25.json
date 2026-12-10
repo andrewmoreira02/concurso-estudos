@@ -525,7 +525,7 @@
               "type": "concept",
               "title": "JOIN com contagem de linhas reais",
               "paragraphs": [
-                "Para listar clientes sem pedido aprovado, filtre o status em ON. COUNT(p.id) conta apenas pedidos correspondentes pois p.id é chave primária não nula."
+                "Para contar pedidos aprovados de todos os clientes, inclusive os que têm zero, filtre o status em ON. COUNT(p.id) conta apenas pedidos correspondentes pois p.id é chave primária não nula. Para listar somente os clientes sem pedido aprovado, acrescente HAVING COUNT(p.id) = 0 após GROUP BY."
               ]
             },
             {
