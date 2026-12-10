@@ -7683,80 +7683,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-25": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "ima-2026-11-26": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "ima-2026-11-27": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "ima-2026-11-28": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "quiz-ima-2026-11-25": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "quiz-ima-2026-11-26": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "quiz-ima-2026-11-27": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "quiz-ima-2026-11-28": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      },
-      "global:integration": {
-        "owner": "ChatGPT",
-        "run_id": "manual-a02a05-20261210-1118-7d2e9c41",
-        "base_sha": "54ea23ccc5b8229fea4e9b1a99dadb6e89a83af7",
-        "created_at": "2026-12-10T14:18:00Z",
-        "expires_at": "2026-12-10T15:45:00Z",
-        "reason": "MEL-A02-A05-ORGANIZACAO: conclusão de complementos legais, fontes e matriz; alterações isoladas em branch com CI antes da integração."
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -17874,49 +17801,47 @@
         "prior_checkpoint_ref": "e09ca082ab148726176859dc0f172b44d6a01ca3"
       },
       "global:integration": {
-        "execution_id": "manual-a02a05-20261210-0823-6c7f4d91",
-        "at": "2026-12-10T11:50:00Z",
-        "status": "integrado_ci_e_publicacao_aprovados_pendente_complemento_e_revisao_humana",
-        "count_before": 1,
-        "count_after": 1,
-        "sections_improved": 24,
-        "questions_before": 113,
-        "questions_after": 113,
-        "added_questions": 0,
-        "findings": [
-          "PR #14 integrado em fdde3a86c0c9797955d19678a91fb0e0b5856234.",
-          "24 subseções e 113 questões preservadas; IDs de leitura e questões mantidos.",
-          "17 diagramas SVG adicionados; quatro HTMLs e quatro questionários gerados a partir dos JSONs.",
-          "Seis workflows de validação pós-integração e Pages concluíram em sucesso."
+        "schema_version": 2,
+        "cycle_id": "mel-a02-a05-followup-20261210",
+        "execution_id": "manual-a02a05-20261210-1118-7d2e9c41",
+        "at": "2026-12-10T14:27:00Z",
+        "status": "implementado_aguardando_validacao",
+        "head": "e3c33e2f26d42e432aa4fb1cd0423de2a93bcb80",
+        "branch": "completion/a02-a05-20261210",
+        "files": [
+          ".github/workflows/validar-geradores.yml",
+          "dados/aulas-diarias/ima-2026-11-28.json",
+          "dados/questionarios/questoes-ima-2026-11-25.json",
+          "dados/questionarios/questoes-ima-2026-11-26.json",
+          "dados/questionarios/questoes-ima-2026-11-27.json",
+          "dados/questionarios/questoes-ima-2026-11-28.json",
+          "dados/rastreabilidade-ti-literal.json",
+          "docs/MATRIZ_COBERTURA_A02_A05.md",
+          "melhorias.md"
         ],
-        "verified": [
-          "IDs das 24 subseções preservados.",
-          "IDs, enunciados, alternativas, gabaritos e classificações de procedência das 113 questões preservados.",
-          "Validar geradores didáticos: 48537212836 sucesso.",
-          "Questionários: 48537212878 sucesso.",
-          "Auditoria mobile: 48537212892 sucesso.",
-          "Navegação e leitura mobile: 48537212763 sucesso.",
-          "Regressão dirigida IMA 32–34: 48537212797 sucesso.",
-          "Verificação de código no site publicado: 48537212748 sucesso.",
-          "GitHub Pages: 48537209668 sucesso."
+        "commits": [
+          "df95b21146cdf22951089df71f537e16fb88b696",
+          "df94ae10d225c1ea4944a7483ec25e5b05d72937",
+          "19c3c299e4a772b6fbd253b11812d1dfc0b71a30",
+          "f1e99469c6fc1c13e708479e245de0d81932d77d",
+          "c1f93b0f647d58d4311e238fb84b47283aee550b",
+          "1fff92b33d3a083a3102914837a7c3155fe86435",
+          "e805a6831d9b98d0794a1f9fd4bb774391aca9a8",
+          "a4578b0b4f03e5ec23567f4fcb01dea01ef4fb33",
+          "b3c66e262d8f139a4771016211545e9e17071969",
+          "5d6d25536dfb2da741971f65fb3edd53a22ed4ca",
+          "e3c33e2f26d42e432aa4fb1cd0423de2a93bcb80"
         ],
+        "runs": [],
         "pending": [
-          "Aprofundar a Aula 05 sobre a Lei 15.190/2025 e alterações correlatas, com conferência de vigência e incidência.",
-          "Completar metadados e links oficiais dos cadernos/gabaritos nas questões adaptadas FURB e validar sua renderização.",
-          "Conferir a matriz de objetivos do edital e o mapeamento atômico objetivo → subseção → explicação → questão válida.",
-          "Revisão visual e homologação humana das quatro aulas pelo usuário."
+          "Regenerar os quatro HTMLs de aulas e os quatro HTMLs de questionários exclusivamente com scripts/regerar-materiais.mjs.",
+          "Executar todos os verificadores solicitados e os demais testes/workflows existentes; não enfraquecer testes.",
+          "Conferir catálogo, planejamento, progresso, navegação, mobile e GitHub Pages após regeneração.",
+          "Revisão visual e homologação humana das Aulas 02–05; não presumir estudo nem iniciar Aula 06."
         ],
-        "runs": [
-          48537212836,
-          48537212878,
-          48537212892,
-          48537212763,
-          48537212797,
-          48537212748,
-          48537209668
-        ],
-        "next_action": "Concluir os complementos legais e a rastreabilidade de fontes nos JSONs de origem, regenerar HTMLs e repetir validações; depois apresentar Aulas 02–05 para homologação do usuário. Não iniciar A06.",
-        "scope": "Aulas 02–05 e publicação"
+        "next_action": "Abrir PR do branch completion/a02-a05-20261210; usar o artefato de HTML regenerado do workflow para atualizar os oito derivados; repetir CI e integrar somente com todos os checks aprovados. Não alterar A01/A06.",
+        "prior_checkpoint_ref": "c6114204d428fc83c9fef208355899dc29c5096d",
+        "scope": "MEL-A02-A05-ORGANIZACAO — complementos e validação"
       }
     },
     "completed": {
