@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T01:33:16.171Z",
+  "updated_at": "2026-12-10T01:43:09.784Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7241,7 +7241,7 @@
             "ima-alg-d24-23-v1"
           ]
         },
-        "note": "Registro histórico da complementação inicial de 06/12 (oito questões naquele ciclo). O snapshot da publicação final e o encerramento técnico pós-PR 11 estão em postpublication_snapshot; contador original 1 preservado.",
+        "note": "Registro histórico da complementação inicial de 06/12 (oito questões naquele ciclo). O snapshot abaixo encerra somente a validação pós-publicação do PR #11 e os itens 04/23/24/25; outras 21 recomendações permanecem na fila e não foram reavaliadas nesta execução. Contador original 1 preservado.",
         "commits": [
           "e713e98576d2af1d9ca5e269effa788ffaf9e651",
           "57ca9f6da8351f8f529ee9bcf54255271edf4123",
@@ -7256,7 +7256,7 @@
         "pending_global_runs": [],
         "postpublication_snapshot": {
           "date": "2026-12-10",
-          "status": "encerrada_tecnicamente_aguardando_homologacao_humana",
+          "status": "validacao_pos_publicacao_pr11_concluida_aguardando_homologacao_humana",
           "pull_request": 11,
           "validated_code_head": "6105434f56319ab083b0be19fc3b8cb3dcc399d2",
           "approved_candidate": "dc169e1a181ae4e8a656b4412da2c690e026f476",
@@ -7360,7 +7360,54 @@
             "issue_7_closed": false
           },
           "pending": [
-            "Homologação humana explícita do usuário; não iniciar Aula 02 antes da aprovação."
+            "Homologação humana explícita da versão publicada pelo usuário.",
+            "21 recomendações da Aula 01 permanecem na fila e não foram reavaliadas nem retiradas nesta execução; não declarar sua conclusão."
+          ],
+          "scope": "PR #11 integrado, publicação e oito workflows pós-integração reconciliados, mais conclusão das melhorias 04, 23, 24 e 25. Não representa conclusão das outras 21 recomendações listadas em melhorias.md.",
+          "queue_remaining": [
+            "01",
+            "02",
+            "03",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22"
+          ],
+          "additional_administrative_runs": [
+            {
+              "id": 48449142201,
+              "name": "Validar geradores didáticos após atualização da matriz",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48449142201"
+            },
+            {
+              "id": 48449142268,
+              "name": "Auditoria mobile após atualização da matriz",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48449142268"
+            },
+            {
+              "id": 48449142301,
+              "name": "Validar navegação e leitura mobile após atualização da matriz",
+              "status": "in_progress",
+              "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48449142301"
+            }
           ]
         }
       },
@@ -7617,20 +7664,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-24": {
-        "execution_id": "a01-postpublication-clarify-20261210-0145",
-        "reserved_at": "2026-12-10T01:42:20.264Z",
-        "expires_at": "2026-12-10T03:42:20.264Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "a01-postpublication-clarify-20261210-0145",
-        "reserved_at": "2026-12-10T01:42:20.264Z",
-        "expires_at": "2026-12-10T03:42:20.264Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "execution_id": "audit-20261207-2338-c6d31b9e",
@@ -8989,10 +9023,10 @@
       "ima-2026-11-24": {
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
-        "execution_id": "a01-postpublication-20261210-0115",
-        "at": "2026-12-10T01:33:16.171Z",
+        "execution_id": "a01-postpublication-clarify-20261210-0145",
+        "at": "2026-12-10T01:43:09.784Z",
         "status": "parcial",
-        "head": "8a5d045bf3cc769b9af344158fceaa22fdcb6a81",
+        "head": "7fc1043e774ac0997b9cddeae7afc613076cdf50",
         "branch": "main",
         "commits": [
           "1a15745207d691831b42bd5017e15e753520971c",
@@ -9004,7 +9038,10 @@
           "2045a5c03d71cacc19a03df76a07a3f156f5b1f4",
           "fa52f4162ba3a487323f8af90c3df6e1a366be63",
           "3e2cd715e340d2e1da257c97084dff8ceb1deff1",
-          "8a5d045bf3cc769b9af344158fceaa22fdcb6a81"
+          "8a5d045bf3cc769b9af344158fceaa22fdcb6a81",
+          "24c77fe89ba2396070e66f382a78b747ced04bb5",
+          "5a40c6371d40eddd504f03ae0f89b509172f44e1",
+          "7fc1043e774ac0997b9cddeae7afc613076cdf50"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -9026,7 +9063,7 @@
           "dados/cobertura-ima.json",
           "dados/auditoria-aulas.json"
         ],
-        "prior_checkpoint_ref": "6105434f56319ab083b0be19fc3b8cb3dcc399d2",
+        "prior_checkpoint_ref": "3fd91bca4ae9768cb9fd9480985551695d336083",
         "pull_request": 11,
         "runs": [
           {
@@ -9108,6 +9145,26 @@
             "status": "completed",
             "conclusion": "success",
             "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48444655593"
+          },
+          {
+            "id": 48449142201,
+            "name": "Validar geradores didáticos após atualização da matriz",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48449142201"
+          },
+          {
+            "id": 48449142268,
+            "name": "Auditoria mobile após atualização da matriz",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48449142268"
+          },
+          {
+            "id": 48449142301,
+            "name": "Validar navegação e leitura mobile após atualização da matriz",
+            "status": "in_progress",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48449142301"
           }
         ],
         "verified": [
@@ -9132,12 +9189,15 @@
           "GitHub Pages publicado; verificação no site servido confirmou identidade de HTML/CSS/JS versionados, diagramas, sintaxe e cinco tabelas em seis larguras; zero overflow horizontal nos painéis verificados.",
           "Snapshot de origem preservado: 16 depuradores, 243 etapas, seis subseções, 37 questões, 36 válidas, uma anulada, 34 autorais e três adaptadas.",
           "Matrizes reconciliadas no escopo A01: TI-LIT-151–156 e BASE-TI/invariante com aceite semântico técnico; TI-LIT-195 parcial. semantic_complete global permanece false e issue #7 permanece aberta.",
-          "Melhorias 04, 23, 24 e 25 retiradas da fila; contador pedagógico preservado em 1; nenhuma reserva alheia foi alterada."
+          "Melhorias 04, 23, 24 e 25 retiradas da fila; contador pedagógico preservado em 1; nenhuma reserva alheia foi alterada.",
+          "Escopo do encerramento delimitado: somente validação pós-publicação do PR #11 e melhorias 04/23/24/25 foram fechadas nesta execução; outras 21 recomendações permanecem na fila, sem reauditoria ou aceite inventado.",
+          "Workflows administrativos adicionais acionados pela atualização da matriz: geradores 48449142201 e auditoria mobile 48449142268 aprovados; navegação/leitura 48449142301 permanece em execução, com smoke-adaptive aprovado e smoke-mobile ativo."
         ],
         "pending": [
-          "Homologação humana explícita do usuário; não iniciar Aula 02 antes da aprovação."
+          "Workflow global de navegação/leitura 48449142301 ainda em execução; aguardar resultado terminal e corrigir somente falha concreta pertinente, sem reduzir testes ou alterar conteúdo A01.",
+          "Homologação humana explícita da versão publicada pelo usuário; não iniciar Aula 02. As outras 21 recomendações permanecem na fila."
         ],
-        "next_action": "Apresentar a Aula 01 publicada ao usuário para homologação humana explícita; não iniciar Aula 02.",
+        "next_action": "Aguardar conclusão do workflow 48449142301; depois apresentar a versão publicada da Aula 01 para homologação humana explícita, mantendo as outras 21 recomendações na fila e sem iniciar Aula 02.",
         "reservations_released": true,
         "count_before": 1,
         "count_after": 1
