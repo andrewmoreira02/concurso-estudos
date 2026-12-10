@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T04:11:00.000Z",
+  "updated_at": "2026-12-10T04:32:53.571Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -8087,9 +8087,9 @@
         "schema_version": 2,
         "cycle_id": "a01-final-ci-20261209-1709-b7e2",
         "execution_id": "a01-finalize-20261210-0042-chat",
-        "at": "2026-12-10T04:11:00.000Z",
+        "at": "2026-12-10T04:32:53.571Z",
         "status": "parcial",
-        "head": "85b907e7d34adea900ef6728970978999a228e79",
+        "head": "0885b5d55aba25843dd616e44e01dcf4e73af108",
         "branch": "main",
         "commits": [
           "1a15745207d691831b42bd5017e15e753520971c",
@@ -8116,7 +8116,8 @@
           "fccb5e6e7ffbf7b9f21f7f2bc4aace6c1daa41a9",
           "23a12eb66fc93cb4f8dab4d8e245327b8beacba1",
           "d525f0733512d6e68e5871c6faf9e809d97f4d03",
-          "85b907e7d34adea900ef6728970978999a228e79"
+          "85b907e7d34adea900ef6728970978999a228e79",
+          "0885b5d55aba25843dd616e44e01dcf4e73af108"
         ],
         "files": [
           "dados/aulas-diarias/ima-2026-11-24.json",
@@ -8142,7 +8143,8 @@
           "config/mobile-profiles.json",
           "docs/AUDITORIA_MOBILE.md",
           "docs/PADRAO_AULAS_E_ROTEIRO.md",
-          "aulas.html"
+          "aulas.html",
+          ".github/workflows/auditoria-mobile.yml"
         ],
         "prior_checkpoint_ref": "d525f0733512d6e68e5871c6faf9e809d97f4d03",
         "pull_request": 11,
@@ -8324,6 +8326,27 @@
             "status": "completed",
             "conclusion": "success",
             "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48468478328"
+          },
+          {
+            "id": 48471780228,
+            "name": "Auditoria mobile - Ubuntu latest 26.04 (falha de dependências, supersedida)",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48471780228"
+          },
+          {
+            "id": 48472066339,
+            "name": "Auditoria mobile - Ubuntu 24.04 (seis larguras e consolidação)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48472066339"
+          },
+          {
+            "id": 48472065473,
+            "name": "GitHub Pages build and deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48472065473"
           }
         ],
         "verified": [
@@ -8368,7 +8391,13 @@
           "Auditoria mobile final: o perfil POCO F8 Pro é uma referência simulada de 385×780 CSS/DPR 3, não um teste em aparelho físico. O run 48467470854 concluiu as capturas/validações visuais; o run 48467470848 concluiu as seis larguras 320, 360, 390, 430, 768 e 1280 px; o run 48467470918 concluiu o smoke mobile/adaptativo.",
           "Publicação: o run Pages 48468478328 executou build, report-build-status e deploy, todos em sucesso, para o HEAD 85b907e7d34adea900ef6728970978999a228e79. A leitura HTTP direta do HTML não ficou disponível nesta sessão; não se declara comparação byte a byte da resposta pública. A verificação pública anterior 48444655579 havia concluído em sucesso.",
           "Reservas e fila: nenhuma lease está ativa e nenhum workflow está em execução. Os runs Pages antigos 47900251878 e 47900169328 permanecem queued sem jobs e referem-se a commits anteriores; não foram tratados como trabalho ativo. PR #14 permanece aberto e separado, sem merge. A autorização anterior para A02–A05 foi superada pela instrução atual; não iniciar Aula 02 antes da homologação explícita da A01.",
-          "As 21 sugestões opcionais da A01 foram reconciliadas com evidências na versão atual; nenhuma pendência de implementação concreta foi identificada. As quatro melhorias 04/23/24/25 já constam concluídas. Não abrir novo ciclo de auditoria sem defeito reproduzível."
+          "As 21 sugestões opcionais da A01 foram reconciliadas com evidências na versão atual; nenhuma pendência de implementação concreta foi identificada. As quatro melhorias 04/23/24/25 já constam concluídas. Não abrir novo ciclo de auditoria sem defeito reproduzível.",
+          "A primeira auditoria após a atualização documental (48471780228) falhou somente na instalação Playwright da largura 320 px porque o runner Ubuntu 26.04 não disponibilizou pacotes apt exigidos por --with-deps; não houve falha de layout ou acessibilidade atribuída à Aula 01. As outras cinco larguras concluíram seus jobs.",
+          "Correção de causa-raiz no commit 0885b5d55aba25843dd616e44e01dcf4e73af108: o job de auditoria mobile foi fixado em ubuntu-24.04. O comando de instalação Playwright, a matriz, os asserts e os testes foram preservados.",
+          "Reexecução 48472066339 concluiu com sucesso em todas as seis larguras (320, 360, 390, 430, 768 e 1280 px), em todos os jobs de auditoria e na consolidação. A etapa de validação do perfil POCO F8 Pro e dos controles de dicas também passou.",
+          "Publicação do commit 0885b5d55aba25843dd616e44e01dcf4e73af108 confirmada pelo Pages run 48472065473: build, report-build-status e deploy concluídos com sucesso.",
+          "Fechamento operacional após a correção: nenhum workflow in_progress e nenhuma lease ativa. Os runs Pages antigos 47900251878 e 47900169328 continuam queued, mas sem jobs e em commits anteriores; o deploy do HEAD atual concluiu com sucesso.",
+          "A falha ambiental 48471780228 está supersedida pela execução 48472066339 bem-sucedida; não é pendência da Aula 01. A única pendência de homologação continua sendo a aprovação humana explícita do usuário."
         ],
         "pending": [
           "Homologação humana explícita da versão publicada da Aula 01; não iniciar Aula 02 ou o lote A02–A05 antes da aprovação."
