@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts playwright-core@1.55.1
+      - name: Regenerar HTML esperado a partir das fontes
+        run: node scripts/regerar-materiais.mjs
       - run: node scripts/verificar-codigo-publicado.mjs
       - run: node scripts/verificar-microaulas-ima.mjs --published
       - run: node scripts/verificar-questoes-pontuais.mjs --published
