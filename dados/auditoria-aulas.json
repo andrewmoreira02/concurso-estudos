@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:12:00Z",
+  "updated_at": "2026-12-10T16:56:17Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7683,20 +7683,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2026-11-28": {
-        "execution_id": "manual-a05-precision-20261210-d2c7",
-        "reserved_at": "2026-12-10T16:55:00Z",
-        "expires_at": "2026-12-10T18:55:00Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "manual-a05-precision-20261210-d2c7",
-        "reserved_at": "2026-12-10T16:55:00Z",
-        "expires_at": "2026-12-10T18:55:00Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -8767,14 +8754,14 @@
       },
       "ima-2026-11-28": {
         "schema_version": 2,
-        "execution_id": "manual-a02a05-close-20261210-8bf1",
+        "execution_id": "manual-a05-precision-20261210-d2c7",
         "cycle_id": "mel-a02-a05-organizacao-20261210",
         "lesson_id": "ima-2026-11-28",
         "status": "implementado_aguardando_validacao",
-        "head": "9fc5355df5a3f9a6e0338abb08712582528cc235",
+        "head": "668ad41e52337b8e497adea2be7b850f3b1795ce",
         "branch": "main",
-        "at": "2026-12-10T16:54:00Z",
-        "prior_checkpoint_ref": "a6327d5515c76bdd80b4129de01e281bd09d65c2",
+        "at": "2026-12-10T16:56:17Z",
+        "prior_checkpoint_ref": "0e3837b44541932dbc280b1f3ce9046616947f85",
         "files": [
           "dados/aulas-diarias/ima-2026-11-28.json",
           "dados/questionarios/questoes-ima-2026-11-28.json",
@@ -8789,7 +8776,8 @@
           "3318dd6802fe2e49adc884762a90303bcdde1286",
           "fc48eca206dad6342df1fb1b35a327a49a66d8e2",
           "9fc5355df5a3f9a6e0338abb08712582528cc235",
-          "3c656e0a3a223b0e131779f9ba4ffb02d94c0b01"
+          "3c656e0a3a223b0e131779f9ba4ffb02d94c0b01",
+          "668ad41e52337b8e497adea2be7b850f3b1795ce"
         ],
         "runs": [
           {
@@ -8862,6 +8850,36 @@
             "status": "in_progress",
             "conclusion": null,
             "name": "Validar navegação e leitura mobile"
+          },
+          {
+            "id": 48599002414,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48598993633,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48598993715,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48598994004,
+            "name": "Verificar código no site publicado",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48598993826,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null
           }
         ],
         "verified": [
@@ -8871,14 +8889,15 @@
           "A01 e A06 fora das alterações; contadores não incrementados.",
           "Três workflows do candidato exato fc48eca206dad6342df1fb1b35a327a49a66d8e2 concluídos com sucesso; falha anterior 320px não persistiu.",
           "PR #15 integrado e merge confirmado; HEAD da integração 9fc5355df5a3f9a6e0338abb08712582528cc235.",
-          "Fila atualizada: aceite técnico e pedagógico pelo agente, experiência do estudante opcional."
+          "Fila atualizada: aceite técnico e pedagógico pelo agente, experiência do estudante opcional.",
+          "Revisão independente de enunciados, alternativas, gabaritos e justificativas das 113 questões do lote, sem necessidade identificada de alterar gabaritos; fontes FURB aproveitadas da matriz verificada.",
+          "A05: correção do art. 22 §§ 4º–5º (vistoria anual obrigatória por amostragem e resultados), art. 26 caput e §9º (recorte temporal da LOC, exceção justificada e inaplicabilidade do efeito penal), ressalva a atividades da própria comunidade e justificativa do distrator sobre acesso de crianças à natureza. Fontes oficiais Planalto consultadas. JSON e derivados alterados juntos; IDs e gabaritos preservados."
         ],
         "pending": [
-          "Reconciliar workflows pós-merge, Pages e identidade do conteúdo servido.",
-          "Confirmar evidência semântica independente de teoria, exemplos e questões ainda não demonstrada; matriz distingue cobertura de recorte e conteúdo complementar.",
-          "Inspeção visual pertinente; decidir relevância de questão específica da LGLA complementar, sem cota artificial."
+          "Confirmar CI do commit 668ad41e, particularmente igualdade estrita do gerador e publicação dos HTMLs corrigidos; reconciliar mobile/navegação pós-merge.",
+          "Concluir evidências específicas de teoria, exemplos e apresentação das quatro aulas aproveitando auditorias existentes; somente lacunas efetivas. Verificar recorte do edital quanto à LGLA complementar."
         ],
-        "next_action": "Consultar runs pós-merge por SHA e Pages/HTML servido; verificar somente lacunas de evidência semântica e visual. Se comprovados critérios, retirar tarefa da fila sem exigir homologação humana; não iniciar A06 nem modificar A01."
+        "next_action": "Consultar runs por SHA 668ad41e e 9fc5355d e Pages, sem refazer correções já integradas; fechar somente após os critérios comprovados, sem homologação humana obrigatória."
       },
       "ima-2027-01-18": {
         "schema_version": 2,
