@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T02:02:09.677Z",
+  "updated_at": "2026-12-10T02:09:37.406Z",
   "rule": "Menor contador, depois ordem curricular vigente, ID como desempate; aulas históricas após ativas no empate. Nova aula sem registro = 0. Incremento somente após auditoria completa, inclusive se adequada sem mudanças.",
   "lessons": {
     "ima-2026-11-24": {
@@ -7682,18 +7682,6 @@
         "execution_id": "audit-20261210-a40-4c91e7a2",
         "reserved_at": "2026-12-10T02:02:46.106Z",
         "expires_at": "2026-12-10T04:02:46.106Z",
-        "status": "reserved"
-      },
-      "global:editorial-automation": {
-        "execution_id": "mel-auto-ops-20261210-0205-a1c2",
-        "reserved_at": "2026-12-10T02:06:18.210Z",
-        "expires_at": "2026-12-10T04:06:18.210Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "mel-auto-ops-20261210-0205-a1c2",
-        "reserved_at": "2026-12-10T02:06:18.210Z",
-        "expires_at": "2026-12-10T04:06:18.210Z",
         "status": "reserved"
       },
       "ima-2027-01-19": {
@@ -21358,10 +21346,10 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "mel-auto-hourly-20261209-2048-r9",
-        "at": "2026-12-09T20:48:35Z",
+        "execution_id": "mel-auto-ops-20261210-0205-a1c2",
+        "at": "2026-12-10T02:09:37.406Z",
         "status": "implementado_aguardando_validacao",
-        "head": "958aa2be8e96662b7eebd3b50657896e574cd0eb",
+        "head": "c8a2bdbe1718e711f7d746e62844990b844feb9f",
         "branch": "main",
         "files": [
           "AGENTS.md",
@@ -21369,7 +21357,8 @@
           "docs/REGRA_AUDITORIA_PARALELA.md",
           "melhorias.md",
           "scripts/auditoria-paralela.mjs",
-          "scripts/verificar-auditoria-paralela.mjs"
+          "scripts/verificar-auditoria-paralela.mjs",
+          "dados/auditoria-aulas.json"
         ],
         "commits": [
           "740cb35ce8c9fb880e3233ca98e796546b3761d3"
@@ -21451,6 +21440,62 @@
                 "steps": []
               }
             ]
+          },
+          {
+            "id": "87cdd6dc-2a34-8320-9684-a471543d453d",
+            "status": "completed",
+            "source": "automation_scheduler",
+            "scheduled_for": "2026-12-09T21:50:25Z",
+            "started_at": "2026-12-09T21:48:29.532996Z",
+            "completed_at": "2026-12-09T21:48:43.204320Z",
+            "result_available": false,
+            "counted": false,
+            "action_verified": false
+          },
+          {
+            "id": "7967063f-ac7c-8320-b8c2-6edf0a6054aa",
+            "status": "completed",
+            "source": "automation_scheduler",
+            "scheduled_for": "2026-12-09T22:50:25Z",
+            "started_at": "2026-12-09T22:49:54.287528Z",
+            "completed_at": "2026-12-09T22:50:09.272963Z",
+            "result_available": false,
+            "counted": false,
+            "action_verified": false
+          },
+          {
+            "id": "9711e25c-0f4c-8320-b607-73678935725a",
+            "status": "completed",
+            "source": "automation_scheduler",
+            "scheduled_for": "2026-12-09T23:50:25Z",
+            "started_at": "2026-12-09T23:48:04.501506Z",
+            "completed_at": "2026-12-09T23:48:23.404117Z",
+            "result_available": false,
+            "counted": false,
+            "action_verified": false
+          },
+          {
+            "id": "b978a71a-3ecc-8326-a78a-12b947cf44eb",
+            "status": "completed",
+            "source": "automation_scheduler",
+            "scheduled_for": "2026-12-10T00:50:25Z",
+            "started_at": "2026-12-10T00:52:33.787230Z",
+            "completed_at": "2026-12-10T00:52:55.223574Z",
+            "result_available": false,
+            "counted": false,
+            "action_verified": false
+          },
+          {
+            "id": "c54b8614-16d0-8326-992c-0141b5d1c0e6",
+            "status": "completed",
+            "source": "automation_scheduler",
+            "scheduled_for": "2026-12-10T01:50:25Z",
+            "started_at": "2026-12-10T01:47:09.612626Z",
+            "completed_at": "2026-12-10T01:47:27.559679Z",
+            "result_available": true,
+            "counted": false,
+            "action_verified": false,
+            "result_summary": "0 commits, 0 checkpoints, 0 reservations; unsupported scheduler-history query returned HTTP 404."
           }
         ],
         "prior_checkpoint_ref": "958aa2be8e96662b7eebd3b50657896e574cd0eb",
@@ -21460,24 +21505,77 @@
           "Integração por ref sem force e expected_sha; diff conferido de seis arquivos.",
           "Regras de homologação, continuidade e checkpoints atualizadas; suíte existente ampliada sem retirar asserts.",
           "Workflows do commit de implementação localizados; jobs consultados.",
-          "Reconsulta direta de 7 jobs dos três workflows: todos success, incluindo teste de auditoria paralela e deploy de encerramento."
+          "Reconsulta direta de 7 jobs dos três workflows: todos success, incluindo teste de auditoria paralela e deploy de encerramento.",
+          "Histórico consultado com mcp__Automations__peek; cinco IDs agendados anteriores à revisão atual confirmados, sem inferir resultado a partir de completed.",
+          "O último resultado disponível (c54b8614-16d0-8326-992c-0141b5d1c0e6) confirma zero commits/checkpoints/reservas; quatro resultados anteriores não expõem conteúdo e não foram contados.",
+          "Prompt da tarefa existente atualizado com sucesso em 2026-12-10T02:06:32.931916Z; exact_schedule, FREQ=HOURLY, America/Sao_Paulo e habilitação preservados; nenhuma tarefa duplicada.",
+          "Issue #1 atualizada com evidência e plano de verificação: comentário 7572454696.",
+          "A suíte scripts/verificar-auditoria-paralela.mjs já passou no job 148567219137 do run 48377806543; valida transformações locais, não a execução do scheduler.",
+          "Aula 01 e suas reservas não foram alteradas; homologação humana continua pendente e Aula 02 permanece bloqueada."
         ],
         "pending": [
-          "Comprovar três ocorrências horárias consecutivas por histórico do agendador e evidência durável; não contar sem identificador confirmado.",
-          "Investigar interrupções recorrentes e reconciliar eventuais sucessores pertinentes."
+          "Comprovar três disparos horários consecutivos posteriores à revisão do prompt em 2026-12-10T02:06:32.931916Z, cada um com ID confirmado e ação GitHub/CI/checkpoint durável; não contar execução manual, leitura isolada ou status completed.",
+          "Se o próximo disparo for no-op, registrar a evidência e executar uma tarefa P2 independente elegível na mesma rodada; investigar telemetria do executor somente por interfaces suportadas.",
+          "Manter a issue #1 aberta até 3/3 e reconsultar a publicação/CI dos commits de fechamento pertinentes."
         ],
-        "next_action": "Consultar histórico do agendador para identificar a ocorrência de 09/12 17:48 BRT e vincular ao commit deste checkpoint; reconsultar CI do fechamento e continuar primeira tarefa elegível.",
+        "next_action": "Após o disparo previsto para 09/12 às 23h50:25 BRT, consultar peek, registrar o ID e o conteúdo do resultado. Exigir uma ação real; se houver no-op, executar uma tarefa P2 global independente elegível, persistir checkpoint e liberar reservas próprias. Repetir nas ocorrências 00h50 e 01h50 BRT.",
+        "blocker": "O último disparo agendado disponível terminou sem ação (zero commits/checkpoints/reservas). O retorno de peek expõe somente o resultado mais recente e status dos anteriores; quatro resultados não têm conteúdo acessível, e não há trace interno para determinar a causa-raiz do executor. Prompt foi ajustado para usar peek e exigir ação por disparo; aguardando três ocorrências futuras verificáveis.",
         "scheduled_verification": {
           "required_consecutive": 3,
           "verified": [],
           "configuration_updated": true,
           "manual_execution_excluded": true,
-          "observed_candidate": {
-            "at": "2026-12-09T20:48:35Z",
-            "execution_id": "mel-auto-hourly-20261209-2048-r9",
-            "reservation_commit": "958aa2be8e96662b7eebd3b50657896e574cd0eb",
-            "scheduler_id_confirmed": false
-          }
+          "prompt_revision_at": "2026-12-10T02:06:32.931916Z",
+          "next_scheduled_for": "2026-12-09T23:50:25-03:00",
+          "observed_before_revision": [
+            {
+              "id": "87cdd6dc-2a34-8320-9684-a471543d453d",
+              "scheduled_for": "2026-12-09T21:50:25Z",
+              "started_at": "2026-12-09T21:48:29.532996Z",
+              "completed_at": "2026-12-09T21:48:43.204320Z",
+              "status": "completed",
+              "result_available": false,
+              "counted": false
+            },
+            {
+              "id": "7967063f-ac7c-8320-b8c2-6edf0a6054aa",
+              "scheduled_for": "2026-12-09T22:50:25Z",
+              "started_at": "2026-12-09T22:49:54.287528Z",
+              "completed_at": "2026-12-09T22:50:09.272963Z",
+              "status": "completed",
+              "result_available": false,
+              "counted": false
+            },
+            {
+              "id": "9711e25c-0f4c-8320-b607-73678935725a",
+              "scheduled_for": "2026-12-09T23:50:25Z",
+              "started_at": "2026-12-09T23:48:04.501506Z",
+              "completed_at": "2026-12-09T23:48:23.404117Z",
+              "status": "completed",
+              "result_available": false,
+              "counted": false
+            },
+            {
+              "id": "b978a71a-3ecc-8326-a78a-12b947cf44eb",
+              "scheduled_for": "2026-12-10T00:50:25Z",
+              "started_at": "2026-12-10T00:52:33.787230Z",
+              "completed_at": "2026-12-10T00:52:55.223574Z",
+              "status": "completed",
+              "result_available": false,
+              "counted": false
+            },
+            {
+              "id": "c54b8614-16d0-8326-992c-0141b5d1c0e6",
+              "scheduled_for": "2026-12-10T01:50:25Z",
+              "started_at": "2026-12-10T01:47:09.612626Z",
+              "completed_at": "2026-12-10T01:47:27.559679Z",
+              "status": "completed",
+              "result_available": true,
+              "counted": false,
+              "action_verified": false,
+              "result_summary": "0 commits, 0 checkpoints, 0 reservations; unsupported scheduler-history query returned HTTP 404."
+            }
+          ]
         }
       },
       "global:automatic-didactic-examples": {
