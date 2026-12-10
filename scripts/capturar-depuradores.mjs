@@ -1,6 +1,6 @@
 // Capturas reutilizáveis de estados reais; geração não implica inspeção humana.
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -10,20 +10,21 @@ mkdirSync(destino,{recursive:true});
 const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
 assert.ok(chrome,'Chrome não encontrado');
 const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--allow-file-access-from-files','--disable-dev-shm-usage']});
+const mobileProfiles=JSON.parse(readFileSync(resolve('config/mobile-profiles.json'),'utf8')).profiles;
 const perfis=[
- {nome:'poco-385',viewport:{width:385,height:780},deviceScaleFactor:3,isMobile:true,hasTouch:true},
- {nome:'desktop-1280',viewport:{width:1280,height:900},deviceScaleFactor:1,isMobile:false,hasTouch:false}
+ {nome:'poco-385',profileId:'poco-f8-pro-approx',viewport:mobileProfiles['poco-f8-pro-approx'].viewport,deviceScaleFactor:mobileProfiles['poco-f8-pro-approx'].deviceScaleFactor,isMobile:mobileProfiles['poco-f8-pro-approx'].isMobile,hasTouch:mobileProfiles['poco-f8-pro-approx'].hasTouch},
+ {nome:'desktop-1280',profileId:'desktop-1280',viewport:mobileProfiles['desktop-1280'].viewport,deviceScaleFactor:mobileProfiles['desktop-1280'].deviceScaleFactor,isMobile:mobileProfiles['desktop-1280'].isMobile,hasTouch:mobileProfiles['desktop-1280'].hasTouch}
 ];
 const relatorio={aula,commit:process.env.GITHUB_SHA||null,perfis:[],estados:[]};
 try{
- for(const {nome,...perfil} of perfis){
+ for(const {nome,profileId,...perfil} of perfis){
   const page=await browser.newPage({...perfil,reducedMotion:'reduce'});
   await page.goto(pathToFileURL(resolve(aula)).href);
   await page.locator('.ce-debug-active').first().waitFor();
   await page.evaluate(()=>document.fonts.ready);
   const demos=page.locator('[data-ce-debugger]'), quantidade=await demos.count();
   if(aula==='aulas/ima-2026-11-24.html')assert.equal(quantidade,16);
-  relatorio.perfis.push({nome,quantidade,...await page.evaluate(()=>({viewport:innerWidth,altura:innerHeight,dpr:devicePixelRatio}))});
+  relatorio.perfis.push({nome,profileId,profile:mobileProfiles[profileId],quantidade,...await page.evaluate(()=>({viewport:innerWidth,altura:innerHeight,dpr:devicePixelRatio}))});
   for(let i=0;i<quantidade;i++){
    const d=demos.nth(i), etapas=d.locator('.ce-demo-steps > li'), total=await etapas.count();
    const titulo=await d.getAttribute('aria-label'), prefixo=nome+'-'+String(i+1).padStart(2,'0');
@@ -58,7 +59,29 @@ try{
    await page.evaluate(()=>document.activeElement?.scrollIntoView({block:'center',behavior:'instant'}));
    await page.screenshot({path:destino+'/'+prefixo+'-foco.png',animations:'disabled',scale:'device'});
    const dica=d.locator('[data-demo-tip-toggle]');
-   if(await dica.isVisible()){await dica.evaluate(b=>b.click());assert.equal(await dica.getAttribute('aria-pressed'),'false');await dica.evaluate(b=>b.click())}
+   if(await dica.isVisible()){
+    const ids=(await dica.getAttribute('aria-controls')||'').split(/\s+/).filter(Boolean);
+    const tips=d.locator('[data-demo-tip]');
+    const totalTips=await tips.count();
+    const tipsExpandidas=()=>d.evaluate(root=>root.querySelectorAll('[data-demo-tip]:not([hidden])').length);
+    assert.ok(ids.length>0,'Dicas devem estar ligadas por aria-controls');
+    assert.ok(totalTips>0,'O depurador deve conter dicas');
+    assert.equal(await dica.getAttribute('aria-expanded'),'true');
+    assert.equal(await tipsExpandidas(),totalTips,'Estado expandido deve liberar todas as dicas');
+    await dica.click();
+    assert.equal(await dica.getAttribute('aria-expanded'),'false');
+    assert.equal(await tipsExpandidas(),0,'Ocultar dicas deve ocultar todos os conteúdos');
+    await dica.click();
+    assert.equal(await dica.getAttribute('aria-expanded'),'true');
+    assert.equal(await tipsExpandidas(),totalTips,'Mostrar dicas deve restaurar os conteúdos');
+    await dica.focus();
+    await dica.press('Space');
+    assert.equal(await dica.getAttribute('aria-expanded'),'false','Space deve ocultar as dicas');
+    assert.equal(await tipsExpandidas(),0);
+    await dica.press('Enter');
+    assert.equal(await dica.getAttribute('aria-expanded'),'true','Enter deve reabrir as dicas');
+    assert.equal(await tipsExpandidas(),totalTips);
+   }
   }
   await page.close();
  }

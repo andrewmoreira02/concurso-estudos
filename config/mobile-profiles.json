@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "poco-f8-pro-approx": {
+      "label": "POCO F8 Pro — simulação de referência",
+      "browser": "Chromium",
+      "orientation": "portrait",
+      "viewport": { "width": 385, "height": 780 },
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true,
+      "approximation": true,
+      "notes": "Simulação CSS 385×780/DPR3; não representa teste físico do aparelho nem determina sua resolução/escala real."
+    },
+    "desktop-1280": {
+      "label": "Desktop — referência",
+      "browser": "Chromium",
+      "orientation": "landscape",
+      "viewport": { "width": 1280, "height": 900 },
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "approximation": false,
+      "notes": "Viewport de regressão desktop."
+    }
+  }
+}

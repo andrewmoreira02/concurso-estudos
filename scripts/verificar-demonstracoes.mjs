@@ -49,11 +49,23 @@ try {
   for(let passo=0;passo<5;passo++)await demonstracao.locator('[data-demo-action="previous"]').click();
   assert.match(await progresso.textContent(),/^Etapa 1 /,'O teste do vetor deve restaurar o estado inicial');
   const dica=demonstracao.locator('.ce-demo-steps > li:not([hidden]) [data-demo-tip]');
+  const alternarDicas=demonstracao.locator('[data-demo-tip-toggle]');
+  const idsDicas=(await alternarDicas.getAttribute('aria-controls')||'').split(/\s+/).filter(Boolean);
+  assert.ok(idsDicas.length>0,'O controle deve referenciar suas dicas');
+  assert.equal(await alternarDicas.getAttribute('aria-expanded'),'true');
+  for(const id of idsDicas)assert.equal(await pagina.locator('#'+id).count(),1,'ID de dica deve ser único e resolvível');
   assert.ok(await dica.isVisible());
-  await demonstracao.locator('[data-demo-tip-toggle]').click();
+  await alternarDicas.click();
+  assert.equal(await alternarDicas.getAttribute('aria-expanded'),'false');
   assert.equal(await dica.isVisible(),false);
   assert.ok(await demonstracao.locator('.ce-demo-steps > li:not([hidden]) .ce-demo-explanation').isVisible());
-  await demonstracao.locator('[data-demo-tip-toggle]').click();
+  await alternarDicas.click();
+  assert.ok(await dica.isVisible());
+  await alternarDicas.focus();
+  await alternarDicas.press('Space');
+  assert.equal(await alternarDicas.getAttribute('aria-expanded'),'false','Space deve recolher a dica');
+  await alternarDicas.press('Enter');
+  assert.equal(await alternarDicas.getAttribute('aria-expanded'),'true','Enter deve expandir a dica');
   assert.ok(await dica.isVisible());
   await demonstracao.locator(':scope > pre').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
   await demonstracao.locator(':scope[data-demo-in-view="true"]').waitFor({state:'attached'});
@@ -127,6 +139,8 @@ try {
       if(await dicas.count()){
         const alternar=depurador.locator('[data-demo-tip-toggle]');
         assert.equal(await alternar.getAttribute('aria-pressed'),'true');
+        assert.equal(await alternar.getAttribute('aria-expanded'),'true');
+        assert.ok((await alternar.getAttribute('aria-controls')||'').trim().length>0);
         assert.ok(await dicas.isVisible(),'Dica da etapa atual deve estar visível');
         await alternar.evaluate(botao=>botao.click());
         assert.equal(await dicas.isVisible(),false);

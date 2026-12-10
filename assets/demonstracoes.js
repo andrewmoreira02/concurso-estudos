@@ -144,11 +144,24 @@
     const alternarDicas = demonstracao.querySelector("[data-demo-tip-toggle]");
     if (alternarDicas) {
       alternarDicas.hidden = false;
+      const dicas = [...demonstracao.querySelectorAll("[data-demo-tip]")];
+      const indice = [...document.querySelectorAll("[data-ce-demo]")].indexOf(demonstracao) + 1;
+      const baseId = demonstracao.id || "ce-demo-" + indice;
+      if (!demonstracao.id) demonstracao.id = baseId;
+      dicas.forEach((dica, index) => {
+        if (!dica.id) dica.id = baseId + "-tip-" + (index + 1);
+        dica.setAttribute("role", "note");
+      });
+      const ids = dicas.map(dica => dica.id).filter(Boolean);
+      if (ids.length) alternarDicas.setAttribute("aria-controls", ids.join(" "));
+      const inicialExpandido = alternarDicas.getAttribute("aria-pressed") === "true";
+      alternarDicas.setAttribute("aria-expanded", String(inicialExpandido));
       alternarDicas.addEventListener("click", () => {
-        const mostrar = alternarDicas.getAttribute("aria-pressed") !== "true";
+        const mostrar = alternarDicas.getAttribute("aria-expanded") !== "true";
         alternarDicas.setAttribute("aria-pressed", String(mostrar));
+        alternarDicas.setAttribute("aria-expanded", String(mostrar));
         alternarDicas.textContent = mostrar ? "Ocultar dicas" : "Mostrar dicas";
-        demonstracao.querySelectorAll("[data-demo-tip]").forEach(dica => { dica.hidden = !mostrar; });
+        dicas.forEach(dica => { dica.hidden = !mostrar; });
       });
     }
     const codigo = demonstracao.querySelector(":scope > pre > code");

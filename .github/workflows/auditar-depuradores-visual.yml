@@ -1,14 +1,32 @@
 name: Evidências visuais dos depuradores
 on:
   pull_request:
+    types: [opened, synchronize, reopened]
     paths:
       - 'scripts/capturar-depuradores.mjs'
+      - 'scripts/verificar-demonstracoes.mjs'
+      - 'scripts/testar-perfis-mobile.mjs'
+      - 'scripts/componentes-conteudo.mjs'
+      - 'assets/demonstracoes.js'
+      - 'assets/demonstracoes.css'
+      - 'config/mobile-profiles.json'
+      - 'aulas/ima-2026-11-24.html'
+      - 'dados/aulas-diarias/ima-2026-11-24.json'
       - '.github/workflows/auditar-depuradores-visual.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/capturar-depuradores.mjs'
+      - 'scripts/verificar-demonstracoes.mjs'
+      - 'scripts/testar-perfis-mobile.mjs'
+      - 'scripts/componentes-conteudo.mjs'
+      - 'assets/demonstracoes.js'
+      - 'assets/demonstracoes.css'
+      - 'config/mobile-profiles.json'
+      - 'aulas/ima-2026-11-24.html'
+      - 'dados/aulas-diarias/ima-2026-11-24.json'
       - '.github/workflows/auditar-depuradores-visual.yml'
+  workflow_dispatch:
 jobs:
   capturas:
     runs-on: ubuntu-latest
@@ -19,6 +37,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts playwright-core@1.55.1
+      - run: node scripts/testar-perfis-mobile.mjs
       - run: node --check scripts/capturar-depuradores.mjs
       - run: node scripts/capturar-depuradores.mjs
       - uses: actions/upload-artifact@v4

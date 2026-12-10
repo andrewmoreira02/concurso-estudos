@@ -276,6 +276,17 @@ try {
         check(await page.locator('form[data-ce-quiz],input[data-ce-read]').count()===0,file+' apresentou controles sem unidade');
         if(isLesson)check(!(await page.locator('#microActions').isVisible()),file+' exibiu ações de estudo sem unidade');
       }
+      const estadoDicas=await page.evaluate(()=>[...document.querySelectorAll('[data-demo-tip-toggle]')].map((button,index)=>{
+        const ids=(button.getAttribute('aria-controls')||'').split(/\s+/).filter(Boolean);
+        const nodes=ids.map(id=>document.getElementById(id));
+        const tips=nodes.filter(node=>node?.matches('[data-demo-tip]'));
+        return {index,expanded:button.getAttribute('aria-expanded'),pressed:button.getAttribute('aria-pressed'),ids:ids.length,missing:nodes.filter(node=>!node).length,invalid:nodes.filter(node=>node&&!node.matches('[data-demo-tip]')).length,total:tips.length,visible:tips.filter(node=>!node.hidden).length};
+      }));
+      for(const tip of estadoDicas){
+        check(tip.ids>0&&tip.missing===0&&tip.invalid===0&&tip.total===tip.ids,file+' dica sem associação aria-controls válida');
+        check((tip.expanded==='true'||tip.expanded==='false')&&tip.expanded===tip.pressed,file+' estado ARIA da dica inconsistente');
+        check(tip.expanded==='true'?tip.visible===tip.total:tip.visible===0,file+' visibilidade da dica diverge de aria-expanded');
+      }
       trace.state('interactive');
       const diagramCounts={'aulas/administracao-publica-ima.html':2,'aulas/algoritmos-oo.html':3,'aulas/banco-dados.html':2,'aulas/legislacao-ambiental-ima.html':2,'aulas/seguranca.html':2,'aulas/portugues-casan-19-11.html':2,'aulas/engenharia-qualidade.html':5,'aulas/rlm.html':10};
       if(diagramCounts[file]){
