@@ -7867,14 +7867,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:editorial-automation": {
-        "execution_id": "b9e65e78-941c-832a-a449-b033e00dbe75",
-        "reserved_at": "2026-12-11T22:50:12Z",
-        "expires_at": "2026-12-12T00:50:12Z",
-        "status": "em_execucao"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -16708,123 +16701,68 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "46a3ac8e-4af8-832e-a39a-48b8daa52d7f",
-        "at": "2026-12-11T17:49:06.392Z",
-        "status": "implementado_aguardando_validacao",
-        "head": "c2b7f34ff009524134fd5f29e0df9555705f3c48",
+        "execution_id": "b9e65e78-941c-832a-a449-b033e00dbe75",
+        "at": "2026-12-11T22:50:25Z",
+        "status": "parcial",
+        "head": "a5dd1e9192ab718cdca332e10850f531650a4249",
         "branch": "main",
         "files": [
-          "AGENTS.md",
-          "docs/CONTINUIDADE_E_AUTOMACOES.md",
-          "docs/REGRA_AUDITORIA_PARALELA.md",
-          "melhorias.md",
-          "scripts/auditoria-paralela.mjs",
-          "scripts/verificar-auditoria-paralela.mjs",
           "dados/auditoria-aulas.json"
         ],
         "commits": [
-          "740cb35ce8c9fb880e3233ca98e796546b3761d3",
-          "344fb56219d853a93cdd8b53baeaf33745581295",
-          "c2b7f34ff009524134fd5f29e0df9555705f3c48"
+          "a5dd1e9192ab718cdca332e10850f531650a4249"
         ],
         "runs": [
           {
-            "id": 48818459092,
+            "id": 48840455458,
+            "head_sha": "fdb04f7daf4e10b4e7ae4752fa4b4cc3b160f292",
             "jobs": [
               {
-                "id": 150100496455,
+                "id": 150178749120,
                 "conclusion": "success"
               },
               {
-                "id": 150100791340,
+                "id": 150179047182,
                 "conclusion": "success"
               },
               {
-                "id": 150100791575,
+                "id": 150179047342,
                 "conclusion": "success"
               }
             ]
           }
         ],
-        "prior_checkpoint_ref": "15ecb4adc6f03d2c197e861da1ac54265a8b0732",
+        "prior_checkpoint_ref": "fdb04f7daf4e10b4e7ae4752fa4b4cc3b160f292",
         "verified": [
-          "Pages do checkpoint anterior aprovado; três jobs success; lacuna 13h50 interrompe sequência."
+          "Deploy log confirms exact pages_build_version and Reported success; issue #1 comment 7637655164; CAS reservation confirmed."
         ],
         "pending": [
-          "Dois próximos disparos consecutivos com ação verificável"
+          "Two further consecutive scheduled runs with durable action",
+          "Check Pages for checkpoint commit if applicable"
         ],
-        "next_action": "Retomar tarefa elegível e registrar disparo; manter issue aberta.",
-        "blocker": "O último disparo agendado disponível terminou sem ação (zero commits/checkpoints/reservas). O retorno de peek expõe somente o resultado mais recente e status dos anteriores; quatro resultados não têm conteúdo acessível, e não há trace interno para determinar a causa-raiz do executor. Prompt foi ajustado para usar peek e exigir ação por disparo; aguardando três ocorrências futuras verificáveis.",
+        "next_action": "Reconcile current checkpoint and perform next eligible independent task; record scheduler ID and release leases.",
         "scheduled_verification": {
           "required_consecutive": 3,
           "verified": [
             {
-              "id": "46a3ac8e-4af8-832e-a39a-48b8daa52d7f",
-              "scheduled_for": "2026-12-11T17:50:25Z",
+              "id": "b9e65e78-941c-832a-a449-b033e00dbe75",
+              "scheduled_for": "2026-12-11T22:50:25Z",
               "action_verified": true,
               "counted": true,
-              "commit": "c2b7f34ff009524134fd5f29e0df9555705f3c48",
-              "issue_comment": 7629447093
+              "commit": "a5dd1e9192ab718cdca332e10850f531650a4249",
+              "issue_comment": 7637655164
             }
           ],
-          "configuration_updated": true,
-          "manual_execution_excluded": true,
           "prompt_revision_at": "2026-12-10T02:06:32.931916Z",
-          "next_scheduled_for": "2026-12-09T23:50:25-03:00",
-          "observed_before_revision": [
-            {
-              "id": "87cdd6dc-2a34-8320-9684-a471543d453d",
-              "scheduled_for": "2026-12-09T21:50:25Z",
-              "started_at": "2026-12-09T21:48:29.532996Z",
-              "completed_at": "2026-12-09T21:48:43.204320Z",
-              "status": "completed",
-              "result_available": false,
-              "counted": false
-            },
-            {
-              "id": "7967063f-ac7c-8320-b8c2-6edf0a6054aa",
-              "scheduled_for": "2026-12-09T22:50:25Z",
-              "started_at": "2026-12-09T22:49:54.287528Z",
-              "completed_at": "2026-12-09T22:50:09.272963Z",
-              "status": "completed",
-              "result_available": false,
-              "counted": false
-            },
-            {
-              "id": "9711e25c-0f4c-8320-b607-73678935725a",
-              "scheduled_for": "2026-12-09T23:50:25Z",
-              "started_at": "2026-12-09T23:48:04.501506Z",
-              "completed_at": "2026-12-09T23:48:23.404117Z",
-              "status": "completed",
-              "result_available": false,
-              "counted": false
-            },
-            {
-              "id": "b978a71a-3ecc-8326-a78a-12b947cf44eb",
-              "scheduled_for": "2026-12-10T00:50:25Z",
-              "started_at": "2026-12-10T00:52:33.787230Z",
-              "completed_at": "2026-12-10T00:52:55.223574Z",
-              "status": "completed",
-              "result_available": false,
-              "counted": false
-            },
-            {
-              "id": "c54b8614-16d0-8326-992c-0141b5d1c0e6",
-              "scheduled_for": "2026-12-10T01:50:25Z",
-              "started_at": "2026-12-10T01:47:09.612626Z",
-              "completed_at": "2026-12-10T01:47:27.559679Z",
-              "status": "completed",
-              "result_available": true,
-              "counted": false,
-              "action_verified": false,
-              "result_summary": "0 commits, 0 checkpoints, 0 reservations; unsupported scheduler-history query returned HTTP 404."
-            }
-          ],
+          "manual_execution_excluded": true,
           "last_gap": {
-            "id": "fb7dbb3e-80fc-832e-8fb5-3e6e7badbbf2",
+            "id": "8bab96b3-e91c-832a-b8a3-5a085c392d05",
             "counted": false
           }
-        }
+        },
+        "released_resources": [
+          "global:editorial-automation"
+        ]
       }
     },
     "completed": {
