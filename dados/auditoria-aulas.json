@@ -7867,14 +7867,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:editorial-automation": {
-        "execution_id": "46a3ac8e-4af8-832e-a39a-48b8daa52d7f",
-        "reserved_at": "2026-12-11T17:48:47.771Z",
-        "expires_at": "2026-12-11T19:48:47.771Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -16708,10 +16701,10 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "af826a9b-0e60-832e-9a12-7bcf3293b996",
-        "at": "2026-12-11T15:51:26Z",
+        "execution_id": "46a3ac8e-4af8-832e-a39a-48b8daa52d7f",
+        "at": "2026-12-11T17:49:06.392Z",
         "status": "implementado_aguardando_validacao",
-        "head": "344fb56219d853a93cdd8b53baeaf33745581295",
+        "head": "c2b7f34ff009524134fd5f29e0df9555705f3c48",
         "branch": "main",
         "files": [
           "AGENTS.md",
@@ -16724,119 +16717,47 @@
         ],
         "commits": [
           "740cb35ce8c9fb880e3233ca98e796546b3761d3",
-          "344fb56219d853a93cdd8b53baeaf33745581295"
+          "344fb56219d853a93cdd8b53baeaf33745581295",
+          "c2b7f34ff009524134fd5f29e0df9555705f3c48"
         ],
         "runs": [
           {
-            "id": 48772497584,
+            "id": 48818459092,
             "jobs": [
               {
-                "id": 149939939172,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497977,
-            "jobs": [
-              {
-                "id": 149939941607,
+                "id": 150100496455,
                 "conclusion": "success"
               },
               {
-                "id": 149939941964,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497629,
-            "jobs": [
-              {
-                "id": 149939939798,
+                "id": 150100791340,
                 "conclusion": "success"
               },
               {
-                "id": 149939940058,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939940130,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939940361,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939941011,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939941024,
-                "conclusion": "success"
-              },
-              {
-                "id": 149941958543,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497462,
-            "jobs": [
-              {
-                "id": 149939938834,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497546,
-            "jobs": [
-              {
-                "id": 149939939545,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772586554,
-            "jobs": [
-              {
-                "id": 149940272278,
-                "conclusion": "success"
-              },
-              {
-                "id": 149940526193,
-                "conclusion": "success"
-              },
-              {
-                "id": 149940526692,
+                "id": 150100791575,
                 "conclusion": "success"
               }
             ]
           }
         ],
-        "prior_checkpoint_ref": "e49014dd176616d36b723af4a348aa7f4fdd2e20",
+        "prior_checkpoint_ref": "15ecb4adc6f03d2c197e861da1ac54265a8b0732",
         "verified": [
-          "CAS recovery of expired lease; 15 jobs success including successor Pages; no pedagogical acceptance"
+          "Pages do checkpoint anterior aprovado; três jobs success; lacuna 13h50 interrompe sequência."
         ],
         "pending": [
-          "Two consecutive scheduled runs still required; issue #1 stays open"
+          "Dois próximos disparos consecutivos com ação verificável"
         ],
-        "next_action": "Verify next scheduler ID and perform eligible work; A40 questions and matrix pending.",
+        "next_action": "Retomar tarefa elegível e registrar disparo; manter issue aberta.",
         "blocker": "O último disparo agendado disponível terminou sem ação (zero commits/checkpoints/reservas). O retorno de peek expõe somente o resultado mais recente e status dos anteriores; quatro resultados não têm conteúdo acessível, e não há trace interno para determinar a causa-raiz do executor. Prompt foi ajustado para usar peek e exigir ação por disparo; aguardando três ocorrências futuras verificáveis.",
         "scheduled_verification": {
           "required_consecutive": 3,
           "verified": [
             {
-              "id": "af826a9b-0e60-832e-9a12-7bcf3293b996",
-              "scheduled_for": "2026-12-11T15:50:25Z",
+              "id": "46a3ac8e-4af8-832e-a39a-48b8daa52d7f",
+              "scheduled_for": "2026-12-11T17:50:25Z",
               "action_verified": true,
               "counted": true,
-              "commit": "344fb56219d853a93cdd8b53baeaf33745581295",
-              "issue_comment": 7626196676
+              "commit": "c2b7f34ff009524134fd5f29e0df9555705f3c48",
+              "issue_comment": 7629447093
             }
           ],
           "configuration_updated": true,
@@ -16893,7 +16814,7 @@
             }
           ],
           "last_gap": {
-            "id": "e401efe4-9440-832e-84f3-e19edabeee36",
+            "id": "fb7dbb3e-80fc-832e-8fb5-3e6e7badbbf2",
             "counted": false
           }
         }
