@@ -7867,14 +7867,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:editorial-automation": {
-        "execution_id": "af826a9b-0e60-832e-9a12-7bcf3293b996",
-        "reserved_at": "2026-12-11T15:51:26Z",
-        "expires_at": "2026-12-11T17:51:26Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -16708,10 +16701,10 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "mel-auto-ops-20261210-0205-a1c2",
-        "at": "2026-12-10T02:09:37.406Z",
+        "execution_id": "af826a9b-0e60-832e-9a12-7bcf3293b996",
+        "at": "2026-12-11T15:51:26Z",
         "status": "implementado_aguardando_validacao",
-        "head": "c8a2bdbe1718e711f7d746e62844990b844feb9f",
+        "head": "344fb56219d853a93cdd8b53baeaf33745581295",
         "branch": "main",
         "files": [
           "AGENTS.md",
@@ -16723,168 +16716,122 @@
           "dados/auditoria-aulas.json"
         ],
         "commits": [
-          "740cb35ce8c9fb880e3233ca98e796546b3761d3"
+          "740cb35ce8c9fb880e3233ca98e796546b3761d3",
+          "344fb56219d853a93cdd8b53baeaf33745581295"
         ],
         "runs": [
           {
-            "id": 48377806543,
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377806543",
-            "status": "completed",
+            "id": 48772497584,
             "jobs": [
               {
-                "id": 148567219137,
-                "name": "generated",
-                "status": "completed",
-                "conclusion": "success",
-                "steps": [
-                  {
-                    "name": "Run node scripts/verificar-auditoria-paralela.mjs",
-                    "status": "completed",
-                    "conclusion": "success",
-                    "number": 13
-                  }
-                ]
+                "id": 149939939172,
+                "conclusion": "success"
               }
             ]
           },
           {
-            "id": 48377804626,
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377804626",
-            "status": "completed",
+            "id": 48772497977,
             "jobs": [
               {
-                "id": 148567224715,
-                "name": "build",
-                "status": "completed",
-                "conclusion": "success",
-                "steps": []
+                "id": 149939941607,
+                "conclusion": "success"
               },
               {
-                "id": 148567488756,
-                "name": "deploy",
-                "status": "completed",
-                "conclusion": "success",
-                "steps": []
-              },
-              {
-                "id": 148567488866,
-                "name": "report-build-status",
-                "status": "completed",
-                "conclusion": "success",
-                "steps": []
+                "id": 149939941964,
+                "conclusion": "success"
               }
             ]
           },
           {
-            "id": 48377976688,
-            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48377976688",
-            "status": "completed",
+            "id": 48772497629,
             "jobs": [
               {
-                "id": 148567845679,
-                "name": "build",
-                "status": "completed",
-                "conclusion": "success",
-                "steps": []
+                "id": 149939939798,
+                "conclusion": "success"
               },
               {
-                "id": 148568208090,
-                "name": "report-build-status",
-                "status": "completed",
-                "conclusion": "success",
-                "steps": []
+                "id": 149939940058,
+                "conclusion": "success"
               },
               {
-                "id": 148568208257,
-                "name": "deploy",
-                "status": "completed",
-                "conclusion": "success",
-                "steps": []
+                "id": 149939940130,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939940361,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939941011,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939941024,
+                "conclusion": "success"
+              },
+              {
+                "id": 149941958543,
+                "conclusion": "success"
               }
             ]
           },
           {
-            "id": "87cdd6dc-2a34-8320-9684-a471543d453d",
-            "status": "completed",
-            "source": "automation_scheduler",
-            "scheduled_for": "2026-12-09T21:50:25Z",
-            "started_at": "2026-12-09T21:48:29.532996Z",
-            "completed_at": "2026-12-09T21:48:43.204320Z",
-            "result_available": false,
-            "counted": false,
-            "action_verified": false
+            "id": 48772497462,
+            "jobs": [
+              {
+                "id": 149939938834,
+                "conclusion": "success"
+              }
+            ]
           },
           {
-            "id": "7967063f-ac7c-8320-b8c2-6edf0a6054aa",
-            "status": "completed",
-            "source": "automation_scheduler",
-            "scheduled_for": "2026-12-09T22:50:25Z",
-            "started_at": "2026-12-09T22:49:54.287528Z",
-            "completed_at": "2026-12-09T22:50:09.272963Z",
-            "result_available": false,
-            "counted": false,
-            "action_verified": false
+            "id": 48772497546,
+            "jobs": [
+              {
+                "id": 149939939545,
+                "conclusion": "success"
+              }
+            ]
           },
           {
-            "id": "9711e25c-0f4c-8320-b607-73678935725a",
-            "status": "completed",
-            "source": "automation_scheduler",
-            "scheduled_for": "2026-12-09T23:50:25Z",
-            "started_at": "2026-12-09T23:48:04.501506Z",
-            "completed_at": "2026-12-09T23:48:23.404117Z",
-            "result_available": false,
-            "counted": false,
-            "action_verified": false
-          },
-          {
-            "id": "b978a71a-3ecc-8326-a78a-12b947cf44eb",
-            "status": "completed",
-            "source": "automation_scheduler",
-            "scheduled_for": "2026-12-10T00:50:25Z",
-            "started_at": "2026-12-10T00:52:33.787230Z",
-            "completed_at": "2026-12-10T00:52:55.223574Z",
-            "result_available": false,
-            "counted": false,
-            "action_verified": false
-          },
-          {
-            "id": "c54b8614-16d0-8326-992c-0141b5d1c0e6",
-            "status": "completed",
-            "source": "automation_scheduler",
-            "scheduled_for": "2026-12-10T01:50:25Z",
-            "started_at": "2026-12-10T01:47:09.612626Z",
-            "completed_at": "2026-12-10T01:47:27.559679Z",
-            "result_available": true,
-            "counted": false,
-            "action_verified": false,
-            "result_summary": "0 commits, 0 checkpoints, 0 reservations; unsupported scheduler-history query returned HTTP 404."
+            "id": 48772586554,
+            "jobs": [
+              {
+                "id": 149940272278,
+                "conclusion": "success"
+              },
+              {
+                "id": 149940526193,
+                "conclusion": "success"
+              },
+              {
+                "id": 149940526692,
+                "conclusion": "success"
+              }
+            ]
           }
         ],
-        "prior_checkpoint_ref": "958aa2be8e96662b7eebd3b50657896e574cd0eb",
+        "prior_checkpoint_ref": "e49014dd176616d36b723af4a348aa7f4fdd2e20",
         "verified": [
-          "Atualização da automação existente retornou success=true; cadência FREQ=HOURLY preservada.",
-          "Reserva MEL-AUTO e integração por CAS confirmada; PRs abertos consultados (zero).",
-          "Integração por ref sem force e expected_sha; diff conferido de seis arquivos.",
-          "Regras de homologação, continuidade e checkpoints atualizadas; suíte existente ampliada sem retirar asserts.",
-          "Workflows do commit de implementação localizados; jobs consultados.",
-          "Reconsulta direta de 7 jobs dos três workflows: todos success, incluindo teste de auditoria paralela e deploy de encerramento.",
-          "Histórico consultado com mcp__Automations__peek; cinco IDs agendados anteriores à revisão atual confirmados, sem inferir resultado a partir de completed.",
-          "O último resultado disponível (c54b8614-16d0-8326-992c-0141b5d1c0e6) confirma zero commits/checkpoints/reservas; quatro resultados anteriores não expõem conteúdo e não foram contados.",
-          "Prompt da tarefa existente atualizado com sucesso em 2026-12-10T02:06:32.931916Z; exact_schedule, FREQ=HOURLY, America/Sao_Paulo e habilitação preservados; nenhuma tarefa duplicada.",
-          "Issue #1 atualizada com evidência e plano de verificação: comentário 7572454696.",
-          "A suíte scripts/verificar-auditoria-paralela.mjs já passou no job 148567219137 do run 48377806543; valida transformações locais, não a execução do scheduler.",
-          "Aula 01 e suas reservas não foram alteradas; homologação humana continua pendente e Aula 02 permanece bloqueada."
+          "CAS recovery of expired lease; 15 jobs success including successor Pages; no pedagogical acceptance"
         ],
         "pending": [
-          "Comprovar três disparos horários consecutivos posteriores à revisão do prompt em 2026-12-10T02:06:32.931916Z, cada um com ID confirmado e ação GitHub/CI/checkpoint durável; não contar execução manual, leitura isolada ou status completed.",
-          "Se o próximo disparo for no-op, registrar a evidência e executar uma tarefa P2 independente elegível na mesma rodada; investigar telemetria do executor somente por interfaces suportadas.",
-          "Manter a issue #1 aberta até 3/3 e reconsultar a publicação/CI dos commits de fechamento pertinentes."
+          "Two consecutive scheduled runs still required; issue #1 stays open"
         ],
-        "next_action": "Após o disparo previsto para 09/12 às 23h50:25 BRT, consultar peek, registrar o ID e o conteúdo do resultado. Exigir uma ação real; se houver no-op, executar uma tarefa P2 global independente elegível, persistir checkpoint e liberar reservas próprias. Repetir nas ocorrências 00h50 e 01h50 BRT.",
+        "next_action": "Verify next scheduler ID and perform eligible work; A40 questions and matrix pending.",
         "blocker": "O último disparo agendado disponível terminou sem ação (zero commits/checkpoints/reservas). O retorno de peek expõe somente o resultado mais recente e status dos anteriores; quatro resultados não têm conteúdo acessível, e não há trace interno para determinar a causa-raiz do executor. Prompt foi ajustado para usar peek e exigir ação por disparo; aguardando três ocorrências futuras verificáveis.",
         "scheduled_verification": {
           "required_consecutive": 3,
-          "verified": [],
+          "verified": [
+            {
+              "id": "af826a9b-0e60-832e-9a12-7bcf3293b996",
+              "scheduled_for": "2026-12-11T15:50:25Z",
+              "action_verified": true,
+              "counted": true,
+              "commit": "344fb56219d853a93cdd8b53baeaf33745581295",
+              "issue_comment": 7626196676
+            }
+          ],
           "configuration_updated": true,
           "manual_execution_excluded": true,
           "prompt_revision_at": "2026-12-10T02:06:32.931916Z",
@@ -16937,7 +16884,11 @@
               "action_verified": false,
               "result_summary": "0 commits, 0 checkpoints, 0 reservations; unsupported scheduler-history query returned HTTP 404."
             }
-          ]
+          ],
+          "last_gap": {
+            "id": "e401efe4-9440-832e-84f3-e19edabeee36",
+            "counted": false
+          }
         }
       }
     },
