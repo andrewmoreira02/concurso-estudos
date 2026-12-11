@@ -7867,7 +7867,26 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {},
+    "leases": {
+      "ima-2027-01-16": {
+        "execution_id": "manual-a40-20261211-0821-f3b8",
+        "reserved_at": "2026-12-11T11:21:52.983Z",
+        "expires_at": "2026-12-11T13:21:52.983Z",
+        "status": "reserved"
+      },
+      "global:curriculum-gerais": {
+        "execution_id": "manual-a40-20261211-0821-f3b8",
+        "reserved_at": "2026-12-11T11:21:52.983Z",
+        "expires_at": "2026-12-11T13:21:52.983Z",
+        "status": "reserved"
+      },
+      "global:integration": {
+        "execution_id": "manual-a40-20261211-0821-f3b8",
+        "reserved_at": "2026-12-11T11:21:52.983Z",
+        "expires_at": "2026-12-11T13:21:52.983Z",
+        "status": "reserved"
+      }
+    },
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
