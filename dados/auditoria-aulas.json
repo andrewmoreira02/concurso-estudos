@@ -7867,424 +7867,84 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "ima-2027-01-16": {
-        "execution_id": "manual-a40-20261211-0821-f3b8",
-        "reserved_at": "2026-12-11T11:21:52.983Z",
-        "expires_at": "2026-12-11T13:21:52.983Z",
-        "status": "reserved"
-      },
-      "global:curriculum-gerais": {
-        "execution_id": "manual-a40-20261211-0821-f3b8",
-        "reserved_at": "2026-12-11T11:21:52.983Z",
-        "expires_at": "2026-12-11T13:21:52.983Z",
-        "status": "reserved"
-      },
-      "global:integration": {
-        "execution_id": "manual-a40-20261211-0821-f3b8",
-        "reserved_at": "2026-12-11T11:21:52.983Z",
-        "expires_at": "2026-12-11T13:21:52.983Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
         "cycle_id": "audit-20261207-2338-c6d31b9e",
-        "execution_id": "audit-20261210-a40-4c91e7a2",
-        "at": "2026-12-10T02:26:48.118Z",
-        "status": "bloqueio_externo",
-        "head": "8c8800125053fe43e077c4ecbbda3a47d907e4de",
+        "execution_id": "manual-a40-20261211-0821-f3b8",
+        "at": "2026-12-11T11:23:09.172Z",
+        "status": "implementado_aguardando_validacao",
+        "head": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
         "branch": "main",
-        "prior_checkpoint_ref": "8c8800125053fe43e077c4ecbbda3a47d907e4de",
         "files": [
-          "melhorias.md",
-          "dados/auditoria-aulas.json",
           "dados/aulas-diarias/ima-2027-01-16.json",
-          "aulas/ima-2027-01-16.html",
-          "dados/questionarios/questoes-ima-2027-01-16.json",
-          "aulas/questoes-ima-2027-01-16.html",
-          "dados/concursos.json",
-          "aulas.html",
-          "dados/rastreabilidade-gerais-ima.json",
-          "scripts/gerar-aula.mjs",
-          "scripts/gerar-questoes.mjs",
-          "scripts/regerar-materiais.mjs",
-          "scripts/verificar-rastreabilidade-gerais.mjs",
-          "scripts/verificar-catalogo-questoes.mjs",
-          ".github/workflows/validar-geradores.yml"
+          "aulas/ima-2027-01-16.html"
         ],
         "commits": [
           "087946794a6ee106f77224e33228b7d42bb116c0",
           "bda22585f4abac0b3938fbce811720fc8f77500e",
-          "8c8800125053fe43e077c4ecbbda3a47d907e4de"
+          "8c8800125053fe43e077c4ecbbda3a47d907e4de",
+          "b4bf6ffcf3b1982fc24727c688df2dc389f41044"
         ],
+        "prior_checkpoint_ref": "dd3389126ece2a13ea11a839e21095c542579015",
         "runs": [
           {
-            "id": 48182103737,
-            "status": "success",
-            "scope": "gerador",
-            "commit": "087946794a6ee106f77224e33228b7d42bb116c0"
+            "id": 48772497584,
+            "name": "Aceite funcional integral dos questionários",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48772497584"
           },
           {
-            "id": 48182103644,
-            "status": "success",
-            "scope": "quiz",
-            "commit": "087946794a6ee106f77224e33228b7d42bb116c0"
+            "id": 48772497977,
+            "name": "Validar navegação e leitura mobile",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48772497977"
           },
           {
-            "id": 48182103595,
-            "status": "success",
-            "scope": "mobile",
-            "commit": "087946794a6ee106f77224e33228b7d42bb116c0"
+            "id": 48772497629,
+            "name": "Auditoria mobile - conteudo completo sem rolagem lateral",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48772497629"
           },
           {
-            "id": 48182103662,
-            "status": "success",
-            "scope": "navegacao",
-            "commit": "087946794a6ee106f77224e33228b7d42bb116c0"
+            "id": 48772497462,
+            "name": "Verificar código no site publicado",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48772497462"
           },
           {
-            "id": 48182103732,
-            "status": "failure",
-            "scope": "codigo_publicado",
-            "commit": "087946794a6ee106f77224e33228b7d42bb116c0"
+            "id": 48772497546,
+            "name": "Validar geradores didáticos",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48772497546"
           },
           {
-            "id": 48182464937,
-            "status": "success",
-            "scope": "geradores",
-            "commit": "bda22585f4abac0b3938fbce811720fc8f77500e"
-          },
-          {
-            "id": 48182313870,
-            "status": "success",
-            "scope": "pages_build",
-            "commit": "713c2d76506f03eef01eff04441624258bf3acf4"
-          },
-          {
-            "id": 48182459031,
-            "status": "success",
-            "scope": "pages_build",
-            "commit": "bda22585f4abac0b3938fbce811720fc8f77500e"
-          },
-          {
-            "id": 48182462797,
-            "status": "success",
-            "scope": "codigo_publicado",
-            "commit": "bda22585f4abac0b3938fbce811720fc8f77500e"
+            "id": 48772495222,
+            "name": "pages build and deployment",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/andrewmoreira02/concurso-estudos/actions/runs/48772495222"
           }
         ],
-        "count_before": 0,
-        "count_after": 0,
-        "questions_before": 50,
-        "questions_after": 50,
-        "added_questions": 0,
-        "autoral": 50,
-        "adapted": 0,
-        "sections_improved": 4,
-        "section_map": {
-          "d40-1-1": [
-            "ima-d40-q1",
-            "ima-audit-d40-1-v1",
-            "ima-d40-objetivo-9-v1",
-            "ima-d40-complemento-17-v1",
-            "ima-d40-aceite-26-v1"
-          ],
-          "d40-1-2": [
-            "ima-d40-q2",
-            "ima-audit-d40-2-v1",
-            "ima-d40-objetivo-10-v1",
-            "ima-d40-objetivo-11-v1",
-            "ima-d40-complemento-18-v1",
-            "ima-d40-complemento-19-v1",
-            "ima-d40-complemento-20-v1",
-            "ima-gerais-d40-26-v1",
-            "ima-gerais-d40-29-v1",
-            "ima-gerais-d40-30-v1",
-            "ima-gerais-d40-36-v1",
-            "ima-d40-aceite-27-v1",
-            "ima-d40-aceite-28-v1",
-            "ima-d40-final-43-v1",
-            "ima-d40-final-44-v1",
-            "ima-d40-igualdade-50-v1"
-          ],
-          "d40-2-1": [
-            "ima-d40-q3",
-            "ima-audit-d40-3-v1",
-            "ima-d40-objetivo-12-v1",
-            "ima-d40-objetivo-13-v1",
-            "ima-d40-objetivo-14-v1",
-            "ima-d40-complemento-21-v1",
-            "ima-d40-complemento-22-v1",
-            "ima-gerais-d40-27-v1",
-            "ima-gerais-d40-31-v1",
-            "ima-d40-aceite-29-v1",
-            "ima-d40-final-45-v1"
-          ],
-          "d40-2-2": [
-            "ima-d40-q4",
-            "ima-audit-d40-4-v1",
-            "ima-d40-objetivo-15-v1",
-            "ima-d40-objetivo-16-v1",
-            "ima-d40-complemento-23-v1",
-            "ima-d40-complemento-24-v1",
-            "ima-d40-complemento-25-v1",
-            "ima-gerais-d40-28-v1",
-            "ima-gerais-d40-32-v1",
-            "ima-gerais-d40-33-v1",
-            "ima-gerais-d40-34-v1",
-            "ima-gerais-d40-35-v1",
-            "ima-gerais-d40-37-v1",
-            "ima-d40-aceite-30-v1",
-            "ima-d40-final-46-v1",
-            "ima-d40-final-47-v1",
-            "ima-d40-final-48-v1",
-            "ima-d40-final-49-v1"
-          ]
-        },
-        "objective_map": {
-          "objetivos fundamentais": [
-            "ima-d40-q1"
-          ],
-          "reunião": [
-            "ima-d40-q2"
-          ],
-          "habeas data": [
-            "ima-d40-q3"
-          ],
-          "regresso": [
-            "ima-d40-q4"
-          ],
-          "relações internacionais": [
-            "ima-audit-d40-1-v1"
-          ],
-          "condições de reunião": [
-            "ima-audit-d40-2-v1"
-          ],
-          "mandado de injunção": [
-            "ima-audit-d40-3-v1"
-          ],
-          "EC 138/2025 acumulação": [
-            "ima-audit-d40-4-v1"
-          ],
-          "separação dos poderes e soberania": [
-            "ima-d40-objetivo-9-v1"
-          ],
-          "dissolução de associação": [
-            "ima-d40-objetivo-10-v1"
-          ],
-          "contraditório": [
-            "ima-d40-objetivo-11-v1"
-          ],
-          "direitos sociais": [
-            "ima-d40-objetivo-12-v1"
-          ],
-          "HC e MS": [
-            "ima-d40-objetivo-13-v1"
-          ],
-          "ação popular": [
-            "ima-d40-objetivo-14-v1"
-          ],
-          "prazo concurso": [
-            "ima-d40-objetivo-15-v1"
-          ],
-          "responsabilidade objetiva": [
-            "ima-d40-objetivo-16-v1"
-          ],
-          "indissolubilidade e não intervenção": [
-            "ima-d40-complemento-17-v1"
-          ],
-          "inviolabilidade do domicílio": [
-            "ima-d40-complemento-18-v1"
-          ],
-          "certidões": [
-            "ima-d40-complemento-19-v1"
-          ],
-          "proteção de dados": [
-            "ima-d40-complemento-20-v1"
-          ],
-          "direitos trabalhistas": [
-            "ima-d40-complemento-21-v1"
-          ],
-          "liberdade sindical": [
-            "ima-d40-complemento-22-v1"
-          ],
-          "publicidade e impessoalidade": [
-            "ima-d40-complemento-23-v1"
-          ],
-          "função de confiança e comissão": [
-            "ima-d40-complemento-24-v1"
-          ],
-          "estabilidade": [
-            "ima-d40-complemento-25-v1"
-          ],
-          "asilo político e integração": [
-            "ima-d40-aceite-26-v1"
-          ],
-          "manifestação, acesso ao Judiciário e prova ilícita": [
-            "ima-d40-aceite-27-v1"
-          ],
-          "função social e associação": [
-            "ima-d40-aceite-28-v1"
-          ],
-          "licença à gestante e greve": [
-            "ima-d40-aceite-29-v1"
-          ],
-          "contratação temporária e prioridade": [
-            "ima-d40-aceite-30-v1"
-          ],
-          "presunção de inocência, assistência jurídica e publicidade processual": [
-            "ima-d40-final-43-v1"
-          ],
-          "legalidade, intimidade e sigilo da fonte": [
-            "ima-d40-final-44-v1"
-          ],
-          "negociação coletiva e unicidade sindical": [
-            "ima-d40-final-45-v1"
-          ],
-          "princípios LIMPE": [
-            "ima-d40-final-46-v1"
-          ],
-          "criação e autorização de entidades": [
-            "ima-d40-final-47-v1"
-          ],
-          "perda do cargo e reintegração": [
-            "ima-d40-final-48-v1"
-          ],
-          "acumulação e mandato eletivo": [
-            "ima-d40-final-49-v1"
-          ],
-          "igualdade constitucional (CF art. 5 caput/I e art. 3 III/IV)": [
-            "ima-d40-igualdade-50-v1"
-          ]
-        },
-        "official_check": {
-          "date": "2026-12-10",
-          "url": "https://concursos.furb.br/informacoes/584/",
-          "edital": "Edital IMA-SC 001/2026; Anexo V, pp. 58–60; princípios fundamentais, direitos e deveres individuais/coletivos, direitos sociais e disposições constitucionais da Administração Pública.",
-          "exam_date": "14/02/2027 — conferida no edital oficial.",
-          "latest_errata": "Errata 01, 12/11/2026; conferida; não altera o Anexo V.",
-          "legislation": [
-            "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc140.htm",
-            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
-            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm"
-          ]
-        },
         "verified": [
-          "Quatro subseções lidas integralmente; 50 questões revisadas, com 250 alternativas, 50 gabaritos e 200 justificativas de distratores.",
-          "Validação estrutural: 50 IDs únicos; cinco opções distintas por item; gabarito presente; explicação e quatro distratores presentes; todos os section_ids válidos.",
-          "Todas as 50 questões existentes estão rotuladas como autorais; IDs e ordem sincronizados entre JSON, HTML do quiz e adaptive_study.question_ids.",
-          "Contagens atuais conferem: 50 questões no JSON, 50 no catálogo adaptativo e 50 no calendário especial; nenhum contador de auditoria foi incrementado.",
-          "Edital oficial e Errata 01 consultados; Anexo V e data da prova conferidos. EC 140, 141 e 142/2026 e texto constitucional oficial consultados.",
-          "Revisão identificou correção necessária: critério ambiental do art. 43 está no § 4º, não no § 2º.",
-          "Aceite semântico, visual e de publicação atual permanecem pendentes; não há declaração de conclusão integral."
-        ],
-        "findings": [
-          "d40-2-2: corrigir referência ao art. 43, § 2º, para § 4º.",
-          "d40-2-1: incluir art. 39, § 3º, com a lista expressa de direitos do art. 7º estendidos aos servidores; acrescentar questão direta.",
-          "d40-2-2: completar a progressão etária do art. 3º da EC 140/2026 e explicar a regra alternativa do art. 4º; acrescentar questões sobre § 5º-A e transição.",
-          "d40-2-2: detalhar o art. 40, § 7º, da EC 142/2026, identificando os servidores do art. 198, § 4º-B (ACS/ACE) e o piso do art. 201, § 2º; acrescentar questão.",
-          "d40-1-2: aprofundar art. 5º, XLVI-A, LXXX e LXXXI, incluindo regime especial, tutela da vítima, finalidade da pena e expropriação de ativos criminais sem indenização.",
-          "d40-1-2: distinguir art. 5º, XXIII/XXIV (função social e desapropriação comum) do art. 5º, XLVI-A, alínea e (expropriação penal específica).",
-          "d40-2-2: art. 37, XX, e art. 169, §§ 3º–6º, estão na teoria, mas não possuem questões diretas.",
-          "A matriz G-084, G-087 e G-090 precisa refletir as lacunas avaliativas; criar G-155 a G-157 para art. 37, XX, art. 169, §§ 3º–6º, e art. 39, § 3º."
-        ],
-        "audit_current": {
-          "execution_id": "audit-20261210-a40-4c91e7a2",
-          "reviewed_at": "2026-12-10T02:26:48.118Z",
-          "questions_reviewed": 50,
-          "alternatives_reviewed": 250,
-          "answer_keys_reviewed": 50,
-          "distractor_explanations_reviewed": 200,
-          "all_authoral": true,
-          "unique_question_ids": true,
-          "five_distinct_options_per_question": true,
-          "complete_explanations": true,
-          "section_ids_valid": true,
-          "adaptive_question_ids_match": true,
-          "quiz_html_contains_all_ids": true,
-          "current_question_count": 50,
-          "semantic_acceptance": false,
-          "visual_acceptance": false,
-          "pages_current_confirmed": false,
-          "review_scope": "Revisão integral dos 50 enunciados, 250 alternativas, gabaritos e justificativas dos distratores; conferência estrutural e normativa pontual. A cobertura semântica integral ainda não foi aceita devido às lacunas listadas."
-        },
-        "tests": {
-          "previous_commit": "087946794a6ee106f77224e33228b7d42bb116c0",
-          "previous_runs": {
-            "generator": 48182103737,
-            "quiz": 48182103644,
-            "mobile": 48182103595,
-            "navigation": 48182103662,
-            "published_code_failure": 48182103732
-          },
-          "followup_commit": "bda22585f4abac0b3938fbce811720fc8f77500e",
-          "followup_runs": {
-            "generator": 48182464937,
-            "pages_build": 48182459031,
-            "published_code": 48182462797
-          },
-          "visual_artifact": 16127280083,
-          "visual_acceptance": false,
-          "pages_current_confirmed": false,
-          "current_html_diff_after_last_deploy": {
-            "lesson": "translate=no e data-ce-mobile-table adicionados; cache-busting de CSS/JS atualizado; um parágrafo editorial removido.",
-            "quiz": "cache-busting de CSS/JS atualizado.",
-            "note": "Essas mudanças posteriores não foram cobertas pela implantação verificada no commit bda22585."
-          }
-        },
-        "matrix_current": {
-          "objectives": 154,
-          "counts": {
-            "I": 154,
-            "C": 0,
-            "P": 0,
-            "A": 0,
-            "D": 0
-          },
-          "rows_to_reclassify": [
-            "G-084",
-            "G-087",
-            "G-090"
-          ],
-          "rows_to_add": [
-            "G-155",
-            "G-156",
-            "G-157"
-          ],
-          "planned_counts_after_reconciliation": {
-            "I": 151,
-            "C": 0,
-            "P": 6,
-            "A": 0,
-            "D": 0
-          },
-          "note": "Nenhuma alteração foi feita na matriz nesta rodada, pois global:integration está reservado por outro agente."
-        },
-        "question_plan": [
-          "51 — função social, desapropriação comum e expropriação penal específica.",
-          "52 — alcance e regime especial do art. 5º, XLVI-A.",
-          "53 — direitos das vítimas e finalidade da pena (art. 5º, LXXX e LXXXI).",
-          "54 — regra permanente do art. 40, § 5º-A, e transição do art. 3º da EC 140.",
-          "55 — regra alternativa de transição do art. 4º da EC 140.",
-          "56 — art. 40, § 7º, da EC 142 e alcance do art. 198, § 4º-B.",
-          "57 — autorização legislativa para subsidiárias e participação (art. 37, XX).",
-          "58 — redução de despesas e perda de cargo por excesso (art. 169, §§ 3º–6º).",
-          "59 — direitos do art. 7º estendidos aos servidores pelo art. 39, § 3º."
+          "PR #12 integrado, nenhuma reserva anterior ativa; bloqueio antigo superado.",
+          "Jobs dos runs 48182103662 (2), 48182103644 (1), 48182103595 (7), 48182462797 (1) consultados: 11/11 success.",
+          "Art. 43 §4º e EC 140 arts. 3º/4º conferidos no Planalto; dois trechos corrigidos no JSON e HTML; parse e IDs de subseções preservados. Questão ima-gerais-d40-37-v1 já apontava §4º; não alterada.",
+          "HEAD anterior 31e423c: Pages 48677486501 success. Sem novo aceite pedagógico."
         ],
         "pending": [
-          "Aguardar liberação das reservas global:integration, global:mobile-audit e global:automatic-didactic-examples do agente mel-mobile-profile-20261210-b1.",
-          "Aguardar resolução/integração do PR #12, atualmente aberto e mergeable=false; ele altera aulas.html e melhorias.md, superfícies necessárias para sincronizar catálogo e fila.",
-          "Corrigir a teoria da Aula 40 conforme os achados, gerar novamente o HTML e atualizar as fontes oficiais.",
-          "Adicionar as nove questões autorais 51–59 sem alterar os 50 IDs existentes; validar gabaritos, alternativas e justificativas.",
-          "Atualizar a matriz (G-084/G-087/G-090 para P enquanto houver lacunas; acrescentar G-155–G-157; total planejado 157 objetivos, I151/P6).",
-          "Sincronizar adaptive_study.question_ids, calendar.special, aulas.html e melhorias.md; manter as contagens consistentes em 59 itens.",
-          "Reexecutar CI, validação de fontes, quiz, navegação, persistência, seis larguras mobile, inspeção visual integral e verificação do conteúdo efetivamente publicado no Pages."
+          "Confirmar CI e publicação do commit b4bf6ffcf3b1982fc24727c688df2dc389f41044; verificar jobs/logs se falha.",
+          "Completar nove questões autorais 51–59, preservar 50 IDs e revisar conteúdo/gabaritos/distratores.",
+          "Atualizar matriz por objetivos comprovados (G-084/G-087/G-090 e novos G-155–G-157 conforme checkpoint anterior), catálogo, calendário e derivados; não declarar contagem planejada como resultado.",
+          "Concluir revisão semântica, inspeção visual e publicação integral antes do aceite ou incremento."
         ],
-        "next_action": "Retomar a Aula 40 após liberação do bloqueio global e resolução do PR #12. Reconsultar HEAD, PRs e reservas; reservar A40, global:curriculum-gerais e global:integration via CAS; aplicar em um único ciclo as correções teóricas, nove questões e atualização da matriz/catálogo/agenda; executar geradores e validações; confirmar publicação e inspeção visual integral. Só então registrar aceite e incrementar o contador uma única vez.",
-        "blocker": "O recurso global:integration, junto de global:mobile-audit e global:automatic-didactic-examples, está reservado por mel-mobile-profile-20261210-b1 até 2026-12-10T04:17:36.552Z. O PR #12 permanece aberto e mergeable=false, alterando aulas.html e melhorias.md. Não sobrescrever arquivos nem disputar essas reservas."
+        "next_action": "Consultar os seis runs listados pelo SHA; corrigir falhas recuperáveis; reservar A40 e globais por CAS e completar questões/rastreabilidade/catálogo; regenerar e validar; somente aceitar quando todo o escopo estiver comprovado."
       },
       "ima-2026-11-24": {
         "schema_version": 2,
