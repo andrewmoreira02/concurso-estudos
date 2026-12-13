@@ -7867,14 +7867,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:editorial-automation": {
-        "execution_id": "1aa711e5-7d60-8332-b0ec-9c27a974c518",
-        "reserved_at": "2026-12-13T18:50:42Z",
-        "expires_at": "2026-12-13T20:50:42Z",
-        "status": "em_execucao"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -16708,18 +16701,18 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "b861ca56-a644-8332-a75c-eeab8ac2aa5f",
-        "at": "2026-12-13T15:46:00Z",
+        "execution_id": "1aa711e5-7d60-8332-b0ec-9c27a974c518",
+        "at": "2026-12-13T18:50:42Z",
         "status": "parcial",
-        "head": "aa57f38b19378baaafe0f4c2b42c05069760c8b0",
+        "head": "b4ebecb933fa2ae803019f048a25eed1bc5475be",
         "branch": "main",
         "files": [
           "dados/auditoria-aulas.json"
         ],
         "commits": [
-          "aa57f38b19378baaafe0f4c2b42c05069760c8b0"
+          "b4ebecb933fa2ae803019f048a25eed1bc5475be"
         ],
-        "prior_checkpoint_ref": "dd3fb4b36c80fb94a59cb11293f83364ff99aeb4",
+        "prior_checkpoint_ref": "6bc8baf943227c89dd0b3ebb9e81fcd99e5ba20d",
         "runs": [
           {
             "id": 48772497977,
@@ -16828,14 +16821,15 @@
           }
         ],
         "verified": [
-          "CAS ownership confirmed; workflow jobs and steps checked; no lesson acceptance",
-          "Issue #1 comment 7675300552"
+          "CAS ownership confirmed",
+          "Issue #1 comment 7678188513",
+          "Prior sequence interrupted; push workflow lookup for 6bc8baf returned zero runs"
         ],
         "pending": [
-          "Two additional consecutive scheduled runs",
-          "Reconcile checkpoint commit CI and Pages equivalence; A40 semantic work remains pending"
+          "Two further consecutive scheduled runs",
+          "Reconcile Pages equivalence and A40 semantic work; no lesson acceptance"
         ],
-        "next_action": "Check CI for this checkpoint and record next confirmed scheduled run with durable action.",
+        "next_action": "Verify current checkpoint CI and next scheduled run; reconcile jobs/logs/deploy where available.",
         "scheduled_verification": {
           "required_consecutive": 3,
           "prompt_revision_at": "2026-12-13T14:52:44.653115Z",
@@ -16845,15 +16839,24 @@
               "id": "b861ca56-a644-8332-a75c-eeab8ac2aa5f",
               "scheduled_for": "2026-12-13T15:50:25Z",
               "action_verified": true,
-              "counted": true,
+              "counted": false,
               "commit": "aa57f38b19378baaafe0f4c2b42c05069760c8b0",
               "issue_comment": 7675300552
+            },
+            {
+              "id": "1aa711e5-7d60-8332-b0ec-9c27a974c518",
+              "scheduled_for": "2026-12-13T18:50:25Z",
+              "action_verified": true,
+              "counted": true,
+              "commit": "b4ebecb933fa2ae803019f048a25eed1bc5475be",
+              "issue_comment": 7678188513
             }
           ],
           "last_gap": {
-            "id": "6f67925a-0194-8332-9d52-7eb4f436e80b",
+            "id": "102ab13b-8974-8332-8acd-cfee8ec6a6ad",
             "counted": false
-          }
+          },
+          "consecutive": 1
         },
         "released_resources": [
           "global:editorial-automation"
