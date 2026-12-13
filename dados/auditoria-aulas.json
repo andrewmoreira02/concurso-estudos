@@ -7867,14 +7867,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:editorial-automation": {
-        "execution_id": "b861ca56-a644-8332-a75c-eeab8ac2aa5f",
-        "reserved_at": "2026-12-13T15:46:00Z",
-        "expires_at": "2026-12-13T17:46:00Z",
-        "status": "em_execucao"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -16708,62 +16701,150 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "b9e65e78-941c-832a-a449-b033e00dbe75",
-        "at": "2026-12-11T22:50:25Z",
+        "execution_id": "b861ca56-a644-8332-a75c-eeab8ac2aa5f",
+        "at": "2026-12-13T15:46:00Z",
         "status": "parcial",
-        "head": "a5dd1e9192ab718cdca332e10850f531650a4249",
+        "head": "aa57f38b19378baaafe0f4c2b42c05069760c8b0",
         "branch": "main",
         "files": [
           "dados/auditoria-aulas.json"
         ],
         "commits": [
-          "a5dd1e9192ab718cdca332e10850f531650a4249"
+          "aa57f38b19378baaafe0f4c2b42c05069760c8b0"
         ],
+        "prior_checkpoint_ref": "dd3fb4b36c80fb94a59cb11293f83364ff99aeb4",
         "runs": [
           {
-            "id": 48840455458,
-            "head_sha": "fdb04f7daf4e10b4e7ae4752fa4b4cc3b160f292",
+            "id": 48772497977,
+            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
+            "conclusion": "success",
             "jobs": [
               {
-                "id": 150178749120,
+                "id": 149939941607,
                 "conclusion": "success"
               },
               {
-                "id": 150179047182,
-                "conclusion": "success"
-              },
-              {
-                "id": 150179047342,
+                "id": 149939941964,
                 "conclusion": "success"
               }
             ]
+          },
+          {
+            "id": 48772497546,
+            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 149939939545,
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 48772497462,
+            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 149939938834,
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 48772497584,
+            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 149939939172,
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 48772497629,
+            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 149939939798,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939940058,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939940130,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939940361,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939941011,
+                "conclusion": "success"
+              },
+              {
+                "id": 149939941024,
+                "conclusion": "success"
+              },
+              {
+                "id": 149941958543,
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 48772495222,
+            "jobs": [
+              {
+                "id": 149939963324,
+                "conclusion": "success"
+              },
+              {
+                "id": 149940161468,
+                "conclusion": "success"
+              },
+              {
+                "id": 149940162170,
+                "conclusion": "cancelled"
+              }
+            ]
+          },
+          {
+            "id": 48840455458,
+            "head_sha": "fdb04f7daf4e10b4e7ae4752fa4b4cc3b160f292",
+            "conclusion": "success"
           }
         ],
-        "prior_checkpoint_ref": "fdb04f7daf4e10b4e7ae4752fa4b4cc3b160f292",
         "verified": [
-          "Deploy log confirms exact pages_build_version and Reported success; issue #1 comment 7637655164; CAS reservation confirmed."
+          "CAS ownership confirmed; workflow jobs and steps checked; no lesson acceptance",
+          "Issue #1 comment 7675300552"
         ],
         "pending": [
-          "Two further consecutive scheduled runs with durable action",
-          "Check Pages for checkpoint commit if applicable"
+          "Two additional consecutive scheduled runs",
+          "Reconcile checkpoint commit CI and Pages equivalence; A40 semantic work remains pending"
         ],
-        "next_action": "Reconcile current checkpoint and perform next eligible independent task; record scheduler ID and release leases.",
+        "next_action": "Check CI for this checkpoint and record next confirmed scheduled run with durable action.",
         "scheduled_verification": {
           "required_consecutive": 3,
+          "prompt_revision_at": "2026-12-13T14:52:44.653115Z",
+          "manual_execution_excluded": true,
           "verified": [
             {
-              "id": "b9e65e78-941c-832a-a449-b033e00dbe75",
-              "scheduled_for": "2026-12-11T22:50:25Z",
+              "id": "b861ca56-a644-8332-a75c-eeab8ac2aa5f",
+              "scheduled_for": "2026-12-13T15:50:25Z",
               "action_verified": true,
               "counted": true,
-              "commit": "a5dd1e9192ab718cdca332e10850f531650a4249",
-              "issue_comment": 7637655164
+              "commit": "aa57f38b19378baaafe0f4c2b42c05069760c8b0",
+              "issue_comment": 7675300552
             }
           ],
-          "prompt_revision_at": "2026-12-10T02:06:32.931916Z",
-          "manual_execution_excluded": true,
           "last_gap": {
-            "id": "8bab96b3-e91c-832a-b8a3-5a085c392d05",
+            "id": "6f67925a-0194-8332-9d52-7eb4f436e80b",
             "counted": false
           }
         },
