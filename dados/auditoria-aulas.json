@@ -7867,14 +7867,7 @@
     "manual_batch_size": 5,
     "hourly_batch_size": 1,
     "lease_minutes": 120,
-    "leases": {
-      "global:editorial-automation": {
-        "execution_id": "6eb75938-f040-8326-87a4-9d1707ae7a13",
-        "reserved_at": "2026-12-14T22:55:15Z",
-        "expires_at": "2026-12-15T00:55:15Z",
-        "status": "reserved"
-      }
-    },
+    "leases": {},
     "checkpoints": {
       "ima-2027-01-16": {
         "schema_version": 2,
@@ -16708,135 +16701,30 @@
       "global:editorial-automation": {
         "schema_version": 2,
         "cycle_id": "mel-reconcile-20261208-1826-72c9",
-        "execution_id": "1aa711e5-7d60-8332-b0ec-9c27a974c518",
-        "at": "2026-12-13T18:50:42Z",
+        "execution_id": "6eb75938-f040-8326-87a4-9d1707ae7a13",
+        "at": "2026-12-14T22:55:15Z",
         "status": "parcial",
-        "head": "b4ebecb933fa2ae803019f048a25eed1bc5475be",
+        "head": "b81707b35036be85f19f378d24970b467731346f",
         "branch": "main",
         "files": [
           "dados/auditoria-aulas.json"
         ],
         "commits": [
-          "b4ebecb933fa2ae803019f048a25eed1bc5475be"
+          "b81707b35036be85f19f378d24970b467731346f"
         ],
-        "prior_checkpoint_ref": "6bc8baf943227c89dd0b3ebb9e81fcd99e5ba20d",
-        "runs": [
-          {
-            "id": 48772497977,
-            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
-            "conclusion": "success",
-            "jobs": [
-              {
-                "id": 149939941607,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939941964,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497546,
-            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
-            "conclusion": "success",
-            "jobs": [
-              {
-                "id": 149939939545,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497462,
-            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
-            "conclusion": "success",
-            "jobs": [
-              {
-                "id": 149939938834,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497584,
-            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
-            "conclusion": "success",
-            "jobs": [
-              {
-                "id": 149939939172,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772497629,
-            "head_sha": "b4bf6ffcf3b1982fc24727c688df2dc389f41044",
-            "conclusion": "success",
-            "jobs": [
-              {
-                "id": 149939939798,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939940058,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939940130,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939940361,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939941011,
-                "conclusion": "success"
-              },
-              {
-                "id": 149939941024,
-                "conclusion": "success"
-              },
-              {
-                "id": 149941958543,
-                "conclusion": "success"
-              }
-            ]
-          },
-          {
-            "id": 48772495222,
-            "jobs": [
-              {
-                "id": 149939963324,
-                "conclusion": "success"
-              },
-              {
-                "id": 149940161468,
-                "conclusion": "success"
-              },
-              {
-                "id": 149940162170,
-                "conclusion": "cancelled"
-              }
-            ]
-          },
-          {
-            "id": 48840455458,
-            "head_sha": "fdb04f7daf4e10b4e7ae4752fa4b4cc3b160f292",
-            "conclusion": "success"
-          }
-        ],
+        "prior_checkpoint_ref": "17eb3990ad03e13d313f70ed1fabcc269a2afea1",
+        "runs": [],
         "verified": [
+          "Scheduler ID confirmed",
           "CAS ownership confirmed",
-          "Issue #1 comment 7678188513",
-          "Prior sequence interrupted; push workflow lookup for 6bc8baf returned zero runs"
+          "HEAD push lookup returned zero runs",
+          "Issue #1 comment 7716673013"
         ],
         "pending": [
           "Two further consecutive scheduled runs",
-          "Reconcile Pages equivalence and A40 semantic work; no lesson acceptance"
+          "Reconcile CI jobs/logs and Pages deployment; no lesson acceptance"
         ],
-        "next_action": "Verify current checkpoint CI and next scheduled run; reconcile jobs/logs/deploy where available.",
+        "next_action": "Verify checkpoint commit and CI, reconcile deploy and next scheduled run.",
         "scheduled_verification": {
           "required_consecutive": 3,
           "prompt_revision_at": "2026-12-13T14:52:44.653115Z",
@@ -16854,13 +16742,21 @@
               "id": "1aa711e5-7d60-8332-b0ec-9c27a974c518",
               "scheduled_for": "2026-12-13T18:50:25Z",
               "action_verified": true,
-              "counted": true,
+              "counted": false,
               "commit": "b4ebecb933fa2ae803019f048a25eed1bc5475be",
               "issue_comment": 7678188513
+            },
+            {
+              "id": "6eb75938-f040-8326-87a4-9d1707ae7a13",
+              "scheduled_for": "2026-12-14T22:50:25Z",
+              "action_verified": true,
+              "counted": true,
+              "commit": "b81707b35036be85f19f378d24970b467731346f",
+              "issue_comment": 7716673013
             }
           ],
           "last_gap": {
-            "id": "102ab13b-8974-8332-8acd-cfee8ec6a6ad",
+            "id": "3c0c2e26-12d4-8326-97ed-7ab2421d455b",
             "counted": false
           },
           "consecutive": 1
